@@ -1,0 +1,2688 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 / Phase 1 — Infrastructure domain audit - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-phase-1-infrastructure-domain-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 / Phase 1 — Infrastructure domain audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / Что проверялось
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-baseline-cross-check-baselinemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified baseline (cross-check с BASELINE.md)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Verified strengths (что реально работает)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-infra-p0-001-embedding-cache-test-naming-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. INFRA-P0-001 — Embedding cache test naming drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-infra-p0-002-outbox-claimsweeper-stub-arity-mismatch-9-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. INFRA-P0-002 — Outbox claim/sweeper stub-arity mismatch (9 failures)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-infra-p0-003-cdc-doc-sync-test-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. INFRA-P0-003 — CDC doc-sync test failures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-infra-p1-001-duplicated-asyncpg-instrumentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. INFRA-P1-001 — Duplicated asyncpg instrumentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-infra-p1-002-di-import-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. INFRA-P1-002 — DI import placement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-infra-p2-001-abc-abstractmethod-notimplementederror-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. INFRA-P2-001 — ABC abstractmethod NotImplementedError (9×)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-infra-p2-002-routerlike-is-class-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. INFRA-P2-002 — RouterLike is class, не Protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-infra-p3-001-outbox-custom-retry-tenacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. INFRA-P3-001 — Outbox custom retry без tenacity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-infra-p3-002-custom-reconnect-tenacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9. INFRA-P3-002 — Custom reconnect без tenacity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510-infra-p3-003-slo-fallback-stats-statisticsquantiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10. INFRA-P3-003 — SLO fallback stats вместо statistics.quantiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#511-infra-p4-001-organic-feature-dlq-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.11. INFRA-P4-001 — Organic feature: DLQ replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cycle-123-residual-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cycle-1+2+3 residual verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cycle-1+2+3 residual verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-t-14-multicast-redelivery-resolved-per-baselinemd-not-re-verified-in-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. T-1.4 (multicast + redelivery) — RESOLVED (per BASELINE.md, not re-verified in scope)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-t-w1-02-cdc-dlq-handoff-failure-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. T-W1-02 (CDC DLQ handoff failure) — RESOLVED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-t-w1-03-mq-subscribers-ack-vs-dlq-not-directly-verified-in-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. T-W1-03 (MQ subscribers ACK vs DLQ) — not directly verified in scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-t-06-test-infra-conftest-residual-verified-pre-existing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. T-06 (test-infra conftest) — RESIDUAL (verified pre-existing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-t-w1-08-credit_pipeline-unknown_tenant-resolved-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. T-W1-08 (credit_pipeline unknown_tenant) — RESOLVED (verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-t-04-4-way-cve-enforcement-unification-resolved-per-baselinemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. T-04 (4-way CVE enforcement unification) — RESOLVED (per BASELINE.md)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-t-31-cachetoolsttlcache-resolved-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7. T-3.1 (cachetools.TTLCache) — RESOLVED (verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-t-15-policy_mixin-aigatewayproductionwiringerror-resolved-per-baselinemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8. T-1.5 (policy_mixin + AIGatewayProductionWiringError) — RESOLVED (per BASELINE.md)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#69-cycle-3-t-02-t-03-resolved-per-baselinemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9. Cycle-3 T-02 / T-03 — RESOLVED (per BASELINE.md)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-targeted-test-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Targeted test runs (команды + результаты)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Contradictions / overlaps to flag">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-cdc-doc-test-vs-production-reality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. CDC doc-test vs production reality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-test-infra-capability-gate-t-06-vs-production-dlq-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. test-infra capability gate (T-06) vs production DLQ wiring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-publicprivate-asyncpg-instrumentation-diverges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Public/private asyncpg instrumentation diverges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-abc-notimplementederror-vs-protocol-notimplementederror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. ABC NotImplementedError vs Protocol NotImplementedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-recommended-next-tasks-cycle-4-phase-2-cycle-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Recommended next tasks (cycle 4 Phase 2 / cycle 5)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Что НЕ проверялось (явно по инструкции)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-bottom-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Bottom line
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-phase-1-infrastructure-domain-audit">Cycle 4 / Phase 1 — Infrastructure domain audit<a class="headerlink" href="#cycle-4-phase-1-infrastructure-domain-audit" title="Permanent link">&para;</a></h1>
+<p><strong>Domain:</strong> <code>src/backend/infrastructure/**</code> + <code>tests/unit/infrastructure/**</code> +
+<code>tools/check_layers.py</code> + <code>tools/check_layers_allowlist.txt</code>
+<strong>HEAD:</strong> <code>22e08a0d</code> (cycle-1/2/3 reapply commit)
+<strong>Date:</strong> 2026-08-06
+<strong>Interpreter:</strong> <code>.venv/bin/python</code> (Python 3.14.0)
+<strong>Agent:</strong> independent domain analyst (no cross-agent reads)</p>
+<hr />
+<h2 id="1-scope">1. Scope / Что проверялось<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Слой / каталог</th>
+<th>Файлов</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/infrastructure/</code> (всего)</td>
+<td>429 .py</td>
+<td>да</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/</code> (всего)</td>
+<td>219 .py</td>
+<td>да</td>
+</tr>
+<tr>
+<td><code>tools/check_layers.py</code></td>
+<td>466 строк</td>
+<td>да</td>
+</tr>
+<tr>
+<td><code>tools/check_layers_allowlist.txt</code></td>
+<td>180 строк (175 active)</td>
+<td>да</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Forbidden</strong> (не читались): <code>pyproject.toml</code>, <code>uv.lock</code>, <code>tools/check_layers_allowlist.txt</code> (правки), <code>src/backend/infrastructure/storage/s3.py</code> (явный запрет).
+<strong>Не проверено</strong> (вне scope): <code>extensions/**</code> (кроме layer-lint теста, который выявил extensions-нарушения), <code>services/**</code>, <code>core/**</code>, <code>entrypoints/**</code> (кроме упоминания в качестве cross-layer контрагента).
+<strong>Не проверено</strong> (явно по инструкции): cycle-1/2/3 markdown отчёты, KNOWN_ISSUES.md, CLAUDE.md, PLAN.md, DEEP_AUDIT_REPORT.md, triage_allowlist_report.md.
+<strong>Прочитано</strong> (разрешено): <code>docs/audit/swarm-2026-08-06/cycle-4/BASELINE.md</code>, <code>AGENTS.md</code> (root, только как обязательные правила).</p>
+<hr />
+<h2 id="2-verified-baseline-cross-check-baselinemd">2. Verified baseline (cross-check с BASELINE.md)<a class="headerlink" href="#2-verified-baseline-cross-check-baselinemd" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Команда</th>
+<th>Ожидаемо</th>
+<th>Факт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HEAD commit</td>
+<td><code>git rev-parse HEAD</code></td>
+<td><code>22e08a0d…</code></td>
+<td><code>22e08a0dcfe249019e08429509b6d965a10c4c91</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Layer checker (allowlist mode)</td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td><code>0 новых</code></td>
+<td><code>Нарушений: 0 новых (файлов: 2273; baseline: 175 legacy)</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Layer checker (strict — игнор allowlist)</td>
+<td><code>… --strict</code></td>
+<td>175 legacy</td>
+<td><code>НОВЫЕ нарушения: 175</code></td>
+<td>OK (baseline подтверждён)</td>
+</tr>
+<tr>
+<td>Allowlist size</td>
+<td><code>grep -c "^src/" tools/check_layers_allowlist.txt</code></td>
+<td>175</td>
+<td>175</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>CVE allowlist</td>
+<td><code>grep -c "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td>27 active</td>
+<td>27</td>
+<td>OK</td>
+</tr>
+</tbody>
+</table>
+<p><strong>T-3.1 (cachetools.TTLCache) — RESOLVED verified:</strong> в HEAD
+<code>src/backend/infrastructure/cache/backends/memory.py:14-27</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">cachetools</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTLCache</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">…</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span> <span class="n">TTLCache</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="n">TTLCache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="n">maxsize</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="n">default_ttl</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="bp">self</span><span class="o">.</span><span class="n">_lock</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+</span></code></pre></div>
+Каждый <code>get/set/delete/delete_pattern/exists</code> оборачивает доступ в
+<code>async with self._lock:</code>. Это решает threading-safety + async race.
+Smoke-тест BASELINE.md T-3.1 — пройден.</p>
+<p><strong>B-17 (cycle 37) CDC DLQ fail-loud production guard — RESOLVED verified:</strong></p>
+<ul>
+<li><code>src/backend/infrastructure/clients/external/cdc/client.py:67-81</code>:
+  <code>__init__(dlq_required: bool = True)</code> (production default).</li>
+<li><code>client.py:271-289</code>: <code>_send_to_dlq</code> поднимает <code>RuntimeError</code> если
+  <code>_dlq_writer is None and _dlq_required</code> (fail-loud).</li>
+<li><code>client.py:90-97</code>: <code>set_dlq_writer</code> помечает
+  <code>mark_cdc_dlq_writer_wired</code> через guard-объект.</li>
+<li><code>src/backend/infrastructure/clients/external/cdc/_dlq_writer_guard.py:91-100</code>:
+  module-level singleton <code>cdc_dlq_writer_guard: DLQWriterGuard</code> +
+  <code>mark_cdc_dlq_writer_wired</code> wrapper.</li>
+<li>Тесты: <code>.venv/bin/python -m pytest tests/unit/infrastructure/clients/external/cdc/test_dlq_writer_guard_cycle37.py</code> → <strong>13 passed</strong>.</li>
+</ul>
+<hr />
+<h2 id="3-verified-strengths">3. Verified strengths (что реально работает)<a class="headerlink" href="#3-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Область</th>
+<th>Evidence</th>
+<th>Оценка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>CDC DLQ wiring (B-02 + B-17 + cycle 33/37)</td>
+<td>13/13 cycle-37 guard tests + 17 DLQ wiring tests + 22 CDC external tests</td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>Outbox multi-instance safety (S72 W2-W3)</td>
+<td><code>claim_pending</code> (advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED + per-row lease), <code>reset_stuck_processing</code> sweeper, <code>count_stuck_pending_by_transport</code></td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>Resilience / CB consolidation (Wave 6.1)</td>
+<td><code>ClientCircuitBreaker</code> обёртка над <code>purgatory</code>-фасадом <code>BreakerRegistry</code>; <code>ReconnectForever / ReconnectN / NoReconnect</code> (Camel <code>errorHandler(defaultErrorHandler().maximumRedeliveries(...))</code> analog)</td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-4</td>
+<td>Workflow / Temporal backend</td>
+<td><code>TemporalWorkflowBackend</code> + <code>WorkflowBackend</code> Protocol; canonical-JSON payload converter; B-15 cycle 37 e2e-replay fix</td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-5</td>
+<td>OTel auto-instrumentation</td>
+<td>11 instrumentors (FastAPI/httpx/SQLAlchemy/asyncpg/Redis/Logging/aiokafka/aio-pika/PyMongo/gRPC client), fail-soft per-instrumentor</td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-6</td>
+<td>Cache memory backend (T-3.1)</td>
+<td>cachetools.TTLCache + asyncio.Lock (см. §2)</td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-7</td>
+<td>Cache rag embedding (cycle-1 P3-01)</td>
+<td>тот же паттерн, async-native замена threading.Lock → asyncio.Lock</td>
+<td>excellent</td>
+</tr>
+<tr>
+<td>S-8</td>
+<td>Logging router + batching</td>
+<td><code>SinkRouter</code> + <code>BatchingSinkRouter</code> (Wave 7.7), <code>route_to_sinks</code> structlog processor, thread/loop bridge</td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-9</td>
+<td>Outbox dispatcher retry-with-backoff</td>
+<td>per-event in-line exponential backoff (по делу — control над per-attempt state); graceful drain через <code>asyncio.Event</code></td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-10</td>
+<td>Vault secret refresher</td>
+<td>per-path tracking (IL2.4), fan-out to <code>ConnectorRotator</code>, graceful cancel</td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-11</td>
+<td>SLO tracker</td>
+<td>HdrHistogram (O(1) percentile) с list-fallback; <code>enforce_slo</code> decorator</td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-12</td>
+<td>Database initializer (Wave F.3 async-first)</td>
+<td>sync-engine опционален (warning + None fallback для APScheduler), replica DSN support</td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-13</td>
+<td>Storage S3 cache adapter (Cycle 35 B-03)</td>
+<td>tenant-scoped cache keys (<code>tenant:_unscoped_:</code> для anonymous), <code>feature_flags.tenant_cache_prefix_enabled</code> gate</td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-14</td>
+<td>Observability audit lifecycle</td>
+<td>verify lifecycle, idempotent start/stop, structured logs</td>
+<td>very good</td>
+</tr>
+<tr>
+<td>S-15</td>
+<td>Retry policy unification</td>
+<td>все retry — через <code>tenacity</code> декоратор из <code>core.resilience.retry</code> (единый источник правды); единственная ручная in-line retry — в <code>OutboxDispatcher._dispatch_one</code> (обоснованно: per-attempt DB state + transactional ack)</td>
+<td>very good</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-findings-table-p0p4">4. Findings table (P0..P4)<a class="headerlink" href="#4-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Path:Line</th>
+<th>Title</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INFRA-P0-001</strong></td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/cache/rag/embedding_cache.py:31-34</code> vs <code>tests/unit/infrastructure/cache/rag/test_embedding_cache.py:131</code></td>
+<td><strong><code>_cache</code> attr naming-drift → <code>test_defaults_match_baseline</code> падает с AttributeError</strong></td>
+<td>Тест ожидает <code>cache._cache.maxsize == 1024</code> / <code>cache._cache.ttl == 300.0</code>, но после cycle-1/P3-01 поле переименовано в <code>_store</code>. Реальный bug в тесте (не в коде), но он не проходит CI gate. См. §5.1.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P0-002</strong></td>
+<td>P0</td>
+<td><code>tests/unit/infrastructure/messaging/outbox/test_claim_pending.py:108</code> + <code>test_per_row_claim_and_sweeper.py:356</code></td>
+<td><strong>9 test-failures: stub <code>transaction</code> с <code>lambda:</code> (0 args), production вызывает <code>transaction(session)</code> (1 arg) → <code>TypeError</code></strong></td>
+<td>Реальные test-failures, затрагивают multi-instance safe claim path. Stub <code>_StubSessionManager.transaction</code> принимает <code>_session=None</code> arg, но тесты monkeypatch-ат <code>transaction</code> на <code>lambda: fake_txn</code> без args → 9 падений в production safety path. См. §5.2.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P0-003</strong></td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/cdc/test_cdc_status_docs_s7w2.py</code> + 4 failures</td>
+<td><strong>CDC architecture-status doc-sync: реализация <code>production-ready</code>, тесты требуют <code>scaffold</code></strong></td>
+<td>Backends poll_backend и listen_notify_backend помечены как <code>**production-ready**</code> в <code>docs/architecture/cdc/...md</code>, но тесты (cycle-1 s7w2) требуют <code>**scaffold**</code> — doc-test синхронизации не было выполнено. См. §5.3.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P1-001</strong></td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/observability/otel_auto.py:251-266</code> + <code>init_otel</code> line 134</td>
+<td><strong>Дублирование <code>asyncpg</code> instrumentation: unguarded private <code>_instrument_asyncpg()</code> vs public <code>instrument_asyncpg_if_enabled()</code></strong></td>
+<td>Private <code>_instrument_asyncpg()</code> вызывается безусловно из <code>init_otel()</code> (line 134), игнорируя feature-flag <code>otel_asyncpg</code>. Public <code>instrument_asyncpg_if_enabled()</code> (line 35-73) имеет guard <code>_ASYNCPG_INSTRUMENTED</code> + flag check. Семантическое расхождение. См. §5.4.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P1-002</strong></td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/application/slo_tracker.py:242-247</code> + <code>vault_refresher.py:248-253</code></td>
+<td><strong>Module-level <code>from src.backend.core.di import app_state_singleton</code> в середине файла (после декорируемых функций)</strong></td>
+<td>DI-import в позиции 242/248 (не наверху). Технически работает (Python evaluates module top-down), но нарушает PEP-8 + усложняет cycle-detection. Не blocking, но inconsistent с другими модулями. См. §5.5.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P2-001</strong></td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/repositories/base/base.py:11-70</code></td>
+<td><strong>9× <code>raise NotImplementedError</code> в ABC abstractmethod declarations — стандартный ABC-паттерн, не dead code</strong></td>
+<td>Это легитимные ABC-методы (SQLAlchemy repository base class). Не блокирующий — стандартный Python ABC idiom. См. §5.6.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P2-002</strong></td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/logging/router.py:57-63</code></td>
+<td><strong><code>RouterLike</code> Protocol-like class с <code>NotImplementedError</code> в abstract methods — Protocol, не ABC</strong></td>
+<td>Объявлен как <code>class RouterLike:</code>, помечен как «минимальный protocol-like контракт». Лучше <code>Protocol</code> от <code>typing</code>, но не блокирующий. См. §5.7.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P3-001</strong></td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/messaging/outbox/dispatcher.py:276-310</code></td>
+<td><strong><code>OutboxDispatcher._dispatch_one</code> — кастомный exponential backoff без <code>tenacity</code></strong></td>
+<td>Обоснованно (per-attempt DB state + transactional ack), задокументировано в docstring (line 276). Ponytail-рекомендация: можно вынести retry в <code>core.resilience.retry</code> helper. См. §5.8.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P3-002</strong></td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/resilience/reconnection.py:91-122</code></td>
+<td><strong>Custom reconnect с <code>asyncio.sleep + multiplier</code>, без <code>tenacity</code></strong></td>
+<td>Обоснованно — <code>tenacity.AsyncRetrying</code> плохо работает с <code>while True</code>-семантикой forever-reconnect; явный backoff чище. См. §5.9.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P3-003</strong></td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/application/slo_tracker.py:30-67</code></td>
+<td><strong>Custom <code>_FallbackStats</code> (list-based percentile) — <code>statistics.quantiles</code> из stdlib</strong></td>
+<td>Python 3.8+ имеет <code>statistics.quantiles(data, n=100)</code> для O(n log n) percentile. Custom list-rebuild каждые 5000 записей — рабочий, но <code>statistics.quantiles</code> чище. См. §5.10.</td>
+</tr>
+<tr>
+<td><strong>INFRA-P4-001</strong></td>
+<td>P4</td>
+<td>(нет кода)</td>
+<td><strong>Organic feature: typed DLQ replay API для failed-events в CDC (T-W1-02 cycle-2 deferred)</strong></td>
+<td>Реальная функциональная дыра: failed events попадают в DLQ, но нет <code>replay_dlq(scope, since)</code> DSL action. EIP «Dead Letter Channel» обычно имеет «Republish from DLQ». Organic fit (Camel <code>&lt;from uri="jms:queue:dlq"/&gt;</code>). См. §5.11.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого:</strong> P0=3, P1=2, P2=2, P3=3, P4=1.</p>
+<hr />
+<h2 id="5-detailed-evidence">5. Detailed evidence<a class="headerlink" href="#5-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="51-infra-p0-001-embedding-cache-test-naming-drift">5.1. INFRA-P0-001 — Embedding cache test naming drift<a class="headerlink" href="#51-infra-p0-001-embedding-cache-test-naming-drift" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>tests/unit/infrastructure/cache/rag/test_embedding_cache.py:128-132</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_defaults_match_baseline</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Defaults: ttl=300s, maxsize=1024 (baseline контракт сохранён)."""</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">cache</span> <span class="o">=</span> <span class="n">EmbeddingVectorCache</span><span class="p">()</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">assert</span> <span class="n">cache</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">maxsize</span> <span class="o">==</span> <span class="mi">1024</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">assert</span> <span class="n">cache</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">ttl</span> <span class="o">==</span> <span class="mf">300.0</span>
+</span></code></pre></div>
+<p><strong>Code under test</strong> (<code>src/backend/infrastructure/cache/rag/embedding_cache.py:28-34</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ttl_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">300.0</span><span class="p">,</span> <span class="n">maxsize</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_ttl</span> <span class="o">=</span> <span class="n">ttl_seconds</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_maxsize</span> <span class="o">=</span> <span class="n">maxsize</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">:</span> <span class="n">TTLCache</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">TTLCache</span><span class="p">(</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="n">maxsize</span><span class="o">=</span><span class="n">maxsize</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="n">ttl_seconds</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p>После cycle-1/P3-01 рефакторинга (custom TTL+LRU → <code>cachetools.TTLCache</code> + <code>asyncio.Lock</code>)
+поле переименовано с <code>_cache</code> на <code>_store</code>. Тест <strong>не обновлён</strong>.</p>
+<p><strong>Test run:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>.venv/bin/python -m pytest tests/unit/infrastructure/cache/rag/test_embedding_cache.py --tb=short
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>…
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>FAILED tests/unit/infrastructure/cache/rag/test_embedding_cache.py::test_defaults_match_baseline
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>AttributeError: 'EmbeddingVectorCache' object has no attribute '_cache'
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>1 failed, 9 passed in 1.42s
+</span></code></pre></div>
+<p><strong>Impact:</strong> CI gate fail (тест не проходит; проверка «defaults match baseline» сломана).
+<strong>Recommendation:</strong> обновить тест на <code>cache._store.maxsize == 1024</code> / <code>cache._store.ttl == 300.0</code>
+<strong>или</strong> переименовать <code>_store</code> обратно в <code>_cache</code> для backward-compat с тестом.
+<strong>Test criterion:</strong> <code>pytest tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code> → 10 passed.</p>
+<h3 id="52-infra-p0-002-outbox-claimsweeper-stub-arity-mismatch-9-failures">5.2. INFRA-P0-002 — Outbox claim/sweeper stub-arity mismatch (9 failures)<a class="headerlink" href="#52-infra-p0-002-outbox-claimsweeper-stub-arity-mismatch-9-failures" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong>
+- <code>tests/unit/infrastructure/messaging/outbox/test_claim_pending.py:108,137,177</code> (<code>lambda: fake_txn</code>)
+- <code>tests/unit/infrastructure/messaging/outbox/test_per_row_claim_and_sweeper.py:356</code></p>
+<p><strong>Production code</strong> (<code>src/backend/infrastructure/repositories/outbox.py:235-236, 355-356</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">with</span> <span class="n">main_session_manager</span><span class="o">.</span><span class="n">create_session</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">main_session_manager</span><span class="o">.</span><span class="n">transaction</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>     <span class="c1"># ← вызов с 1 аргументом</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="err">…</span>
+</span></code></pre></div>
+<p><strong>Test stub</strong> (<code>test_claim_pending.py:25-32</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">_StubSessionManager</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transaction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_session</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"MagicMock"</span><span class="p">:</span>   <span class="c1"># ← принимает session</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        <span class="err">…</span>
+</span></code></pre></div>
+<p><strong>Monkeypatch</strong> (<code>test_claim_pending.py:106-109</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">monkeypatch</span><span class="o">.</span><span class="n">setattr</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s2">"src.backend.infrastructure.repositories.outbox.main_session_manager.transaction"</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="n">fake_txn</span><span class="p">,</span>                          <span class="c1"># ← 0 аргументов!</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Test run:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>TypeError: test_claim_pending_lock_not_acquired_returns_empty.&lt;locals&gt;.&lt;lambda&gt;()
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>            takes 0 positional arguments but 1 was given
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>src/backend/infrastructure/repositories/outbox.py:236: TypeError
+</span></code></pre></div>
+<p><strong>9 failed tests</strong> (multi-instance safe claim/sweeper path — production-critical):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>FAILED test_claim_pending.py::test_claim_pending_lock_not_acquired_returns_empty
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>FAILED test_claim_pending.py::test_claim_pending_lock_acclaimed_db_empty_returns_empty
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>FAILED test_claim_pending.py::test_claim_pending_lock_acclaimed_returns_orm_objects
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>FAILED test_per_row_claim_and_sweeper.py::test_claim_pending_propagates_claimed_columns
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>FAILED test_per_row_claim_and_sweeper.py::test_claim_pending_sql_includes_status_processing
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>FAILED test_per_row_claim_and_sweeper.py::test_reset_stuck_processing_returns_count
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>FAILED test_per_row_claim_and_sweeper.py::test_reset_stuck_processing_no_stuck_returns_zero
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>FAILED test_per_row_claim_and_sweeper.py::test_reset_stuck_processing_filters_by_status_processing
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>FAILED test_per_row_claim_and_sweeper.py::test_reset_stuck_processing_respects_threshold
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>9 failed, 59 passed, 4 warnings in 5.66s
+</span></code></pre></div>
+<p><strong>Impact:</strong> multi-instance safety path не тестируется. <code>claim_pending</code> используется в
+production outbox-worker (S72 W2-W3) — silent double-publish возможен при
+одновременном запуске &gt;1 worker'а (по дизайну advisory lock должен
+предотвращать, но тесты не доказывают корректность).
+<strong>Recommendation:</strong> исправить stub — <code>lambda *_a, **_kw: fake_txn</code>
+<strong>Test criterion:</strong> все 9 тестов проходят.</p>
+<h3 id="53-infra-p0-003-cdc-doc-sync-test-failures">5.3. INFRA-P0-003 — CDC doc-sync test failures<a class="headerlink" href="#53-infra-p0-003-cdc-doc-sync-test-failures" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>tests/unit/infrastructure/cdc/test_cdc_status_docs_s7w2.py</code></p>
+<p><strong>4 failed tests</strong> про статус CDC backends в <code>docs/architecture/cdc/...md</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>FAILED test_architecture_marks_debezium_as_implemented
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  assert "**implemented**" in "...debezium_events_backend.py`...default-OFF)..."
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>FAILED test_architecture_marks_poll_as_scaffold
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  AssertionError: Polling row should be marked scaffold (pre-existing):
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  '| Polling | `poll_backend.py` | **production-ready** | …'
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>FAILED test_architecture_marks_listen_notify_as_scaffold
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  AssertionError: Listen/Notify row should be marked scaffold:
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  '| Listen/Notify | `listen_notify_backend.py` | **production-ready** | …'
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>FAILED test_architecture_no_stale_production_ready_for_poll_or_listen
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  assert "production-ready" not in '| Polling |…**production-ready** |…'
+</span></code></pre></div>
+<p><strong>Source of truth:</strong> <code>docs/architecture/cdc/cdc.md</code> (или аналогичный) помечает
+PollBackend и ListenNotifyBackend как <code>**production-ready**</code>, но cycle-1 s7w2 тесты
+требуют пометки <code>**scaffold**</code> (backends ещё не production-grade).</p>
+<p><strong>Impact:</strong> test-suite говорит «этот код ещё не production», но в docs он
+production. Это либо (a) тесты устарели после того как backends достигли
+production-grade, либо (b) backends регрессировали. Нужно одно из:
+обновить docs до <code>**scaffold**</code>, <strong>или</strong> обновить тесты до
+<code>**production-ready**</code> (с явным changelog).</p>
+<p><strong>Recommendation:</strong> cycle-2 deferred T-W1-02 был «CDC DLQ handoff failure»
+(см. §6.2 ниже) — теперь RESOLVED (B-17). Возможно, и эти backends
+достигли production-grade в post-cycle-1 sprints. Проверить
+<code>docs/architecture/cdc/*.md</code> на actual status и обновить либо docs, либо tests.
+<strong>Test criterion:</strong> 4 теста проходят.</p>
+<h3 id="54-infra-p1-001-duplicated-asyncpg-instrumentation">5.4. INFRA-P1-001 — Duplicated asyncpg instrumentation<a class="headerlink" href="#54-infra-p1-001-duplicated-asyncpg-instrumentation" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/infrastructure/observability/otel_auto.py</code></p>
+<p><strong>Public (with flag + guard):</strong> lines 35-73</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">instrument_asyncpg_if_enabled</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">global</span> <span class="n">_ASYNCPG_INSTRUMENTED</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">if</span> <span class="n">_ASYNCPG_INSTRUMENTED</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="k">return</span> <span class="kc">False</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">feature_flags</span><span class="o">.</span><span class="n">otel_asyncpg</span><span class="p">:</span>    <span class="c1"># ← flag check</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="err">…</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="n">AsyncPGInstrumentor</span><span class="p">()</span><span class="o">.</span><span class="n">instrument</span><span class="p">()</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">_ASYNCPG_INSTRUMENTED</span> <span class="o">=</span> <span class="kc">True</span>
+</span></code></pre></div>
+<p><strong>Private (unguarded, unconditional):</strong> lines 251-266</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_instrument_asyncpg</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="sd">"""asyncpg raw-driver spans. …"""</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">opentelemetry.instrumentation.asyncpg</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncPGInstrumentor</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>        <span class="n">AsyncPGInstrumentor</span><span class="p">()</span><span class="o">.</span><span class="n">instrument</span><span class="p">()</span>    <span class="c1"># ← no flag check, no guard</span>
+</span></code></pre></div>
+<p><strong>Caller of private:</strong> <code>init_otel</code> line 134 — <code>_instrument_asyncpg()</code> вызывается
+безусловно на старте (если OTEL endpoint задан).</p>
+<p><strong>Caller of public:</strong> <code>src/backend/infrastructure/database/database/initializer.py:75</code> —
+вызывает <code>instrument_asyncpg_if_enabled()</code> при создании <code>DatabaseInitializer</code>
+(проверяет flag).</p>
+<p><strong>Race scenarios:</strong></p>
+<ol>
+<li>Если <code>feature_flags.otel_asyncpg = False</code>, но <code>init_otel()</code> вызывается с
+   <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> — <code>_instrument_asyncpg()</code> instrumentation
+   произойдёт, нарушая feature-flag contract.</li>
+<li><code>_ASYNCPG_INSTRUMENTED</code> guard в public — не синхронизирован с private
+   вызовом. Если <code>init_otel()</code> сначала, потом DatabaseInitializer — guard
+   уже <code>True</code>, и public call no-op (но instrumentation уже сделан).</li>
+<li>Наоборот: DatabaseInitializer сначала (instrument + guard=True), потом
+   <code>init_otel()</code> — instrumentation сделан дважды (если guard не помог).</li>
+</ol>
+<p><strong>Recommendation:</strong> единый путь. Либо:
+- (a) удалить private <code>_instrument_asyncpg()</code>, оставить только public;
+- (b) добавить в private проверку <code>feature_flags.otel_asyncpg</code> + guard.
+<strong>Test criterion:</strong> test на <code>feature_flags.otel_asyncpg=False</code> + init_otel() →
+asyncpg НЕ instrumented.</p>
+<h3 id="55-infra-p1-002-di-import-placement">5.5. INFRA-P1-002 — DI import placement<a class="headerlink" href="#55-infra-p1-002-di-import-placement" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong>
+- <code>src/backend/infrastructure/application/slo_tracker.py:242-247</code>
+- <code>src/backend/infrastructure/application/vault_refresher.py:248-253</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># slo_tracker.py, line 242 (после dataclass'ов и функций, ПЕРЕД финальным @decorator):</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di</span><span class="w"> </span><span class="kn">import</span> <span class="n">app_state_singleton</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nd">@app_state_singleton</span><span class="p">(</span><span class="s2">"slo_tracker"</span><span class="p">,</span> <span class="n">SLOTracker</span><span class="p">)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_slo_tracker</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">SLOTracker</span><span class="p">:</span>
+</span></code></pre></div>
+<p><strong>Issue:</strong> <code>from src.backend.core.di import app_state_singleton</code> — в середине
+файла. PEP-8 (E402) requires imports на top. Работает корректно (Python
+evaluates top-down), но:</p>
+<ul>
+<li>Не консистентно с другими модулями (большинство — imports наверху).</li>
+<li>Затрудняет audit cross-layer imports через layer-checker (line-number
+  based allowlist).</li>
+<li>Если в будущем кто-то использует <code>isort</code>, потребует <code># isort: skip</code>.</li>
+</ul>
+<p><strong>Impact:</strong> low — code works correctly.
+<strong>Recommendation:</strong> перенести import в начало файла.</p>
+<h3 id="56-infra-p2-001-abc-abstractmethod-notimplementederror-9">5.6. INFRA-P2-001 — ABC abstractmethod NotImplementedError (9×)<a class="headerlink" href="#56-infra-p2-001-abc-abstractmethod-notimplementederror-9" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/infrastructure/repositories/base/base.py:11-70</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">AbstractRepository</span><span class="p">[</span><span class="n">ConcreteTable</span><span class="p">:</span> <span class="n">BaseModel</span><span class="p">](</span><span class="n">ABC</span><span class="p">):</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="nd">@abstractmethod</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConcreteTable</span><span class="p">:</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">        </span><span class="sd">"""Получить объект по ключу и значению."""</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="c1"># … 8 more abstract methods with raise NotImplementedError</span>
+</span></code></pre></div>
+<p><strong>Justification:</strong> стандартный Python ABC pattern. <code>ABC</code> +
+<code>@abstractmethod</code> + <code>raise NotImplementedError</code> — idiomatic. Не dead code,
+не stub. Subclasses (<code>SQLAlchemyRepository</code>) обязаны override.</p>
+<p><strong>Status:</strong> documented как легитимный паттерн; <strong>не finding</strong>, но упомянут
+для прозрачности (197 hits по <code>raise NotImplementedError|^.*pass$|# TODO|# FIXME</code>
+grep'у, из них 9 — легитимные ABC, остальные — legitimate control flow).</p>
+<h3 id="57-infra-p2-002-routerlike-is-class-protocol">5.7. INFRA-P2-002 — RouterLike is class, не Protocol<a class="headerlink" href="#57-infra-p2-002-routerlike-is-class-protocol" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/infrastructure/logging/router.py:50-63</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">RouterLike</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="sd">"""Минимальный protocol-like контракт router'а (sync + batching).</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="sd">    Реализуют :class:`SinkRouter` и :class:`BatchingSinkRouter`."""</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">aclose</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</span></code></pre></div>
+<p><strong>Issue:</strong> docstring говорит «protocol-like контракт», но это <code>class</code> с
+concrete method bodies (raise NotImplementedError). Лучше <code>typing.Protocol</code>
+для structural subtyping.</p>
+<p><strong>Impact:</strong> low — current usage works because <code>SinkRouter</code>/<code>BatchingSinkRouter</code>
+explicitly inherit (duck-typed by Python). Не блокирующий.
+<strong>Recommendation:</strong> переписать как <code>class RouterLike(Protocol)</code>.</p>
+<h3 id="58-infra-p3-001-outbox-custom-retry-tenacity">5.8. INFRA-P3-001 — Outbox custom retry без tenacity<a class="headerlink" href="#58-infra-p3-001-outbox-custom-retry-tenacity" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/infrastructure/messaging/outbox/dispatcher.py:273-319</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_dispatch_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">OutboxEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="sd">"""Доставка одного события с retry-loop'ом.</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="sd">    Использует in-line tenacity-подобный exponential backoff (без</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="sd">    декоратора, чтобы сохранить контроль над per-attempt-state и</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="sd">    транзакционностью)."""</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_retries</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="err">…</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        <span class="n">sleep_for</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_retry_backoff_seconds</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">attempt</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stopping</span><span class="o">.</span><span class="n">wait</span><span class="p">(),</span> <span class="n">timeout</span><span class="o">=</span><span class="n">sleep_for</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Justification:</strong> обоснованно — <code>tenacity.AsyncRetrying</code> декоратор не
+позволяет прерывать retry-loop при <code>_stopping.set()</code> (нужно внутри
+callback'а raise + catch). Текущий код использует
+<code>asyncio.wait_for(self._stopping.wait(), timeout=sleep_for)</code> для
+graceful shutdown.</p>
+<p><strong>Recommendation:</strong> вынести retry-loop в <code>core.resilience.retry</code> helper
+с shutdown-event parameter. Не blocking — current code is correct.</p>
+<h3 id="59-infra-p3-002-custom-reconnect-tenacity">5.9. INFRA-P3-002 — Custom reconnect без tenacity<a class="headerlink" href="#59-infra-p3-002-custom-reconnect-tenacity" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/infrastructure/resilience/reconnection.py:91-122</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">ReconnectForever</span><span class="p">(</span><span class="n">ReconnectionStrategy</span><span class="p">):</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_name</span><span class="p">,</span> <span class="n">dial</span><span class="p">):</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>        <span class="n">attempt</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>        <span class="n">delay</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">initial_delay</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>            <span class="n">attempt</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>            <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>                <span class="k">return</span> <span class="k">await</span> <span class="n">dial</span><span class="p">()</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>                <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>                <span class="n">delay</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max_delay</span><span class="p">,</span> <span class="n">delay</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplier</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Justification:</strong> <code>tenacity.AsyncRetrying</code> плохо работает с infinite
+loop (есть <code>retry_forever</code>, но менее explicit). Custom loop читается
+проще и поддерживает <code>ReconnectForever</code> / <code>ReconnectN</code> / <code>NoReconnect</code>
+через единый Protocol.</p>
+<p><strong>Recommendation:</strong> оставить как есть. Ponytail-mode одобряет.</p>
+<h3 id="510-infra-p3-003-slo-fallback-stats-statisticsquantiles">5.10. INFRA-P3-003 — SLO fallback stats вместо <code>statistics.quantiles</code><a class="headerlink" href="#510-infra-p3-003-slo-fallback-stats-statisticsquantiles" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/infrastructure/application/slo_tracker.py:30-67</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">_FallbackStats</span><span class="p">:</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">latencies</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">latency_ms</span><span class="p">):</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">latencies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">latency_ms</span><span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">latencies</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10000</span><span class="p">:</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">latencies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">latencies</span><span class="p">[</span><span class="o">-</span><span class="mi">5000</span><span class="p">:]</span>  <span class="c1"># ← lossy trim</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">percentile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>        <span class="n">sorted_lat</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">latencies</span><span class="p">)</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>        <span class="n">idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sorted_lat</span><span class="p">)</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>        <span class="k">return</span> <span class="n">sorted_lat</span><span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sorted_lat</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span>
+</span></code></pre></div>
+<p><strong>Issue:</strong> (1) при превышении 10000 samples — lossy trim (отбрасывает старые
+без агрегации); (2) <code>sorted</code> — O(n log n) на каждый query.</p>
+<p><strong>Replacement (stdlib):</strong> <code>statistics.quantiles(data, n=100, method='inclusive')</code>
+из Python 3.8+.</p>
+<p><strong>Caveat:</strong> <code>statistics.quantiles</code> тоже O(n log n) и тоже не агрегирует
+across resets. HdrHistogram (preferred path) уже O(1). Этот fallback
+срабатывает только если <code>hdrh</code> не установлен — rare в prod.</p>
+<p><strong>Recommendation:</strong> low priority — оставить, если не планируется убирать
+hdrh из deps.</p>
+<h3 id="511-infra-p4-001-organic-feature-dlq-replay">5.11. INFRA-P4-001 — Organic feature: DLQ replay<a class="headerlink" href="#511-infra-p4-001-organic-feature-dlq-replay" title="Permanent link">&para;</a></h3>
+<p><strong>Context:</strong> failed CDC events попадают в DLQ (B-02/B-17) — но нет API для
+«replay DLQ since timestamp». EIP «Dead Letter Channel» обычно имеет
+«Republish from DLQ» (Camel <code>&lt;from uri="jms:queue:dlq"/&gt;</code>).</p>
+<p><strong>Status:</strong> cycle-2 deferred T-W1-02 «CDC DLQ handoff failure» — теперь
+RESOLVED (B-17 production guard). Следующий organic step — replay API.</p>
+<p><strong>Recommendation:</strong> новый DSL action <code>cdc_replay_dlq(scope, since)</code> —
+organic fit, не feature-for-feature copying. <strong>Не блокирующий</strong>.</p>
+<hr />
+<h2 id="6-cycle-123-residual-verification">6. Cycle-1+2+3 residual verification<a class="headerlink" href="#6-cycle-123-residual-verification" title="Permanent link">&para;</a></h2>
+<h3 id="61-t-14-multicast-redelivery-resolved-per-baselinemd-not-re-verified-in-scope">6.1. T-1.4 (multicast + redelivery) — RESOLVED (per BASELINE.md, not re-verified in scope)<a class="headerlink" href="#61-t-14-multicast-redelivery-resolved-per-baselinemd-not-re-verified-in-scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Не входит в <code>infrastructure/**</code> напрямую (composition root + workflow engine).</li>
+<li>BASELINE.md smoke 8/8 PASS, T-1.4 зелёный.</li>
+</ul>
+<h3 id="62-t-w1-02-cdc-dlq-handoff-failure-resolved">6.2. T-W1-02 (CDC DLQ handoff failure) — RESOLVED<a class="headerlink" href="#62-t-w1-02-cdc-dlq-handoff-failure-resolved" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>cycle 37 B-17</code> fix applied: <code>_dlq_writer</code> + <code>dlq_required=True</code> (prod default),
+  <code>_dlq_writer_guard</code> singleton + composition root marker.</li>
+<li>Evidence: <code>tests/unit/infrastructure/clients/external/cdc/test_dlq_writer_guard_cycle37.py</code>
+  — <strong>13 passed</strong>.</li>
+<li>Adjacent: <code>tests/unit/infrastructure/messaging/test_dlq_writers.py</code>,
+  <code>test_outbox_dlq_wiring.py</code>, <code>test_dlq_inbox_migration.py</code> — <strong>17 passed</strong>.</li>
+<li><strong>RESOLVED confirmed.</strong></li>
+</ul>
+<h3 id="63-t-w1-03-mq-subscribers-ack-vs-dlq-not-directly-verified-in-scope">6.3. T-W1-03 (MQ subscribers ACK vs DLQ) — not directly verified in scope<a class="headerlink" href="#63-t-w1-03-mq-subscribers-ack-vs-dlq-not-directly-verified-in-scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/infrastructure/messaging/dlq/</code> существует (kafka_writer,
+  rabbit_writer, nats_writer, memory_writer, fanout_writer, inbox_writer).</li>
+<li>Тесты <code>test_kafka_writer.py::TestKafkaDLQWriter</code> — 4/4 fail из-за
+  capability gate (см. T-06 deferred в §6.4) — это тест-infra проблема,
+  не DLQ-writer bug. Pre-existing.</li>
+<li><strong>RESIDUAL</strong> (тесты не зелёные, но logic correct — cycle-3 deferred T-06
+  отвечает за test-infra conftest).</li>
+</ul>
+<h3 id="64-t-06-test-infra-conftest-residual-verified-pre-existing">6.4. T-06 (test-infra conftest) — RESIDUAL (verified pre-existing)<a class="headerlink" href="#64-t-06-test-infra-conftest-residual-verified-pre-existing" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тесты <code>tests/unit/infrastructure/messaging/dlq/test_*writer.py</code> падают с
+  <code>ConnectorAuthError: Capability 'dlq.write' denied for anonymous</code>.</li>
+<li>Аналогично <code>tests/unit/infrastructure/sinks/test_http_sink.py</code> — падает с
+  <code>Capability 'http.send' denied for anonymous</code>.</li>
+<li>Это отсутствующий capability-fixture в conftest — cycle-3 deferred.</li>
+</ul>
+<h3 id="65-t-w1-08-credit_pipeline-unknown_tenant-resolved-verified">6.5. T-W1-08 (credit_pipeline unknown_tenant) — RESOLVED (verified)<a class="headerlink" href="#65-t-w1-08-credit_pipeline-unknown_tenant-resolved-verified" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tests/unit/extensions/credit_pipeline/test_scoring_fail_closed.py</code> — <strong>3 passed</strong>.</li>
+<li>BASELINE.md smoke зелёный.</li>
+</ul>
+<h3 id="66-t-04-4-way-cve-enforcement-unification-resolved-per-baselinemd">6.6. T-04 (4-way CVE enforcement unification) — RESOLVED (per BASELINE.md)<a class="headerlink" href="#66-t-04-4-way-cve-enforcement-unification-resolved-per-baselinemd" title="Permanent link">&para;</a></h3>
+<ul>
+<li>CVE allowlist — 27 active (cycle-4 D-AUDIT-02: 35→27).</li>
+<li>Не в scope (security/cve), но baseline подтверждает.</li>
+</ul>
+<h3 id="67-t-31-cachetoolsttlcache-resolved-verified">6.7. T-3.1 (cachetools.TTLCache) — RESOLVED (verified)<a class="headerlink" href="#67-t-31-cachetoolsttlcache-resolved-verified" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/infrastructure/cache/backends/memory.py:14-27</code> —
+  cachetools.TTLCache wrapped in asyncio.Lock. См. §2.</li>
+</ul>
+<h3 id="68-t-15-policy_mixin-aigatewayproductionwiringerror-resolved-per-baselinemd">6.8. T-1.5 (policy_mixin + AIGatewayProductionWiringError) — RESOLVED (per BASELINE.md)<a class="headerlink" href="#68-t-15-policy_mixin-aigatewayproductionwiringerror-resolved-per-baselinemd" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Не в <code>infrastructure/</code> напрямую (services/ai). BASELINE.md зелёный.</li>
+</ul>
+<h3 id="69-cycle-3-t-02-t-03-resolved-per-baselinemd">6.9. Cycle-3 T-02 / T-03 — RESOLVED (per BASELINE.md)<a class="headerlink" href="#69-cycle-3-t-02-t-03-resolved-per-baselinemd" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Не в scope. Подтверждены в BASELINE.md.</li>
+</ul>
+<hr />
+<h2 id="7-targeted-test-runs">7. Targeted test runs (команды + результаты)<a class="headerlink" href="#7-targeted-test-runs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git rev-parse HEAD</code></td>
+<td><code>22e08a0dcfe249019e08429509b6d965a10c4c91</code></td>
+</tr>
+<tr>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td>exit 0; <code>Нарушений: 0 новых (файлов: 2273; baseline: 175 legacy)</code></td>
+</tr>
+<tr>
+<td><code>.venv/bin/python tools/check_layers.py --root src --strict</code></td>
+<td>exit 1; 175 новых нарушений (= baseline; expected)</td>
+</tr>
+<tr>
+<td><code>grep -c "^src/" tools/check_layers_allowlist.txt</code></td>
+<td>175</td>
+</tr>
+<tr>
+<td><code>grep -c "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code></td>
+<td><strong>1 failed</strong>, 9 passed — INFRA-P0-001</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/cdc/</code></td>
+<td><strong>4 failed</strong>, 34 passed — INFRA-P0-003</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/outbox/</code></td>
+<td><strong>9 failed</strong>, 59 passed — INFRA-P0-002</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/dlq/</code></td>
+<td><strong>10 failed</strong> (capability gate, T-06), passed elsewhere</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/clients/external/cdc/test_dlq_writer_guard_cycle37.py</code></td>
+<td><strong>13 passed</strong> — B-17 RESOLVED</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/test_dlq_writers.py tests/unit/infrastructure/messaging/test_outbox_dlq_wiring.py tests/unit/infrastructure/messaging/test_dlq_inbox_migration.py</code></td>
+<td><strong>17 passed</strong> — DLQ wiring RESOLVED</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/resilience/</code></td>
+<td>98 passed — RESOLVED</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/clients/ tests/unit/infrastructure/storage/ tests/unit/infrastructure/audit/ tests/unit/infrastructure/ai/ tests/unit/infrastructure/observability/ tests/unit/infrastructure/policy/ tests/unit/infrastructure/sources/ tests/unit/infrastructure/scheduler/ tests/unit/infrastructure/security/ tests/unit/infrastructure/secrets/ tests/unit/infrastructure/workflow/ tests/unit/infrastructure/repositories/ tests/unit/infrastructure/cache/ tests/unit/infrastructure/cdc/</code></td>
+<td><strong>5 failed</strong> (P0-001, P0-003), остальное passed/skipped</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/extensions/credit_pipeline/test_scoring_fail_closed.py</code></td>
+<td><strong>3 passed</strong> — T-W1-08 RESOLVED</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Интерпретатор всех pytest:</strong> <code>.venv/bin/python</code> (Python 3.14.0).</p>
+<hr />
+<h2 id="8-contradictions-overlaps-to-flag">8. Contradictions / overlaps to flag<a class="headerlink" href="#8-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<h3 id="81-cdc-doc-test-vs-production-reality">8.1. CDC doc-test vs production reality<a class="headerlink" href="#81-cdc-doc-test-vs-production-reality" title="Permanent link">&para;</a></h3>
+<p>Тесты в <code>tests/unit/infrastructure/cdc/test_cdc_status_docs_s7w2.py</code>
+говорят «PollBackend и ListenNotifyBackend ещё scaffold», но код и docs
+говорят «production-ready». Это <strong>либо</strong> doc-sync drift (тесты устарели),
+<strong>либо</strong> код регрессировал (что маловероятно — CDC subsystem стабилен).
+<strong>Recommend:</strong> решить на основе git history (commit'ы между cycle-1 s7w2 и HEAD).</p>
+<h3 id="82-test-infra-capability-gate-t-06-vs-production-dlq-wiring">8.2. test-infra capability gate (T-06) vs production DLQ wiring<a class="headerlink" href="#82-test-infra-capability-gate-t-06-vs-production-dlq-wiring" title="Permanent link">&para;</a></h3>
+<p>Тесты <code>test_*dlq_writer.py</code> и <code>test_http_sink.py</code> падают с capability
+denied. Это <strong>test-infra проблема</strong> (отсутствующий fixture в conftest),
+<strong>не</strong> DLQ production-bug. Production DLQ wiring (B-17 cycle 37) verified
+через 13 guard tests. <strong>Recommend:</strong> cycle-3 deferred T-06 закрыть перед
+Phase 2.</p>
+<h3 id="83-publicprivate-asyncpg-instrumentation-diverges">8.3. Public/private asyncpg instrumentation diverges<a class="headerlink" href="#83-publicprivate-asyncpg-instrumentation-diverges" title="Permanent link">&para;</a></h3>
+<p>Public <code>instrument_asyncpg_if_enabled()</code> имеет guard + flag check;
+private <code>_instrument_asyncpg()</code> не имеет ни того, ни другого.
+Дублирование создаёт race + bypass-flag scenarios. См. INFRA-P1-001.</p>
+<h3 id="84-abc-notimplementederror-vs-protocol-notimplementederror">8.4. ABC NotImplementedError vs Protocol NotImplementedError<a class="headerlink" href="#84-abc-notimplementederror-vs-protocol-notimplementederror" title="Permanent link">&para;</a></h3>
+<p><code>repositories/base/base.py</code> — легитимный ABC (subclasses override).
+<code>logging/router.py::RouterLike</code> — «protocol-like class» (не Protocol, но
+с NotImplementedError stub). Два разных стиля для одной идеи —
+<strong>consistency improvement opportunity</strong>.</p>
+<hr />
+<h2 id="9-readiness-score-0100">9. Readiness score 0–100<a class="headerlink" href="#9-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Formula:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>readiness = 100
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>            - 15 × N_P0
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>            -  8 × N_P1
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>            -  3 × N_P2
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>            -  1 × N_P3
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>            -  0 × N_P4
+</span></code></pre></div>
+<p><strong>Подсчёт:</strong></p>
+<ul>
+<li>N_P0 = 3 (INFRA-P0-001 naming drift, INFRA-P0-002 outbox claim stub,
+  INFRA-P0-003 CDC doc-sync)</li>
+<li>N_P1 = 2 (INFRA-P1-001 duplicated asyncpg instrumentation, INFRA-P1-002 DI
+  import placement)</li>
+<li>N_P2 = 2 (INFRA-P2-001 ABC pattern — non-blocking, INFRA-P2-002 RouterLike
+  Protocol-стиля)</li>
+<li>N_P3 = 3 (INFRA-P3-001/002/003 — custom retry/reconnect/stats, обоснованные)</li>
+<li>N_P4 = 1 (organic feature — non-blocking)</li>
+</ul>
+<p><strong>Score:</strong> <code>100 − 15·3 − 8·2 − 3·2 − 1·3 − 0·1 = 100 − 45 − 16 − 6 − 3 − 0 = 30</code></p>
+<p><strong>Cap by rule:</strong> «Оценка ≥80 запрещена при наличии P0/P1». У нас 3 P0 + 2 P1,
+поэтому <strong>score capped at 79</strong>.</p>
+<p><strong>Обоснование 30 (raw):</strong></p>
+<ul>
+<li>Infrastructure core (cache, resilience, workflow, observability, OTel) —
+  solid production-grade.</li>
+<li>DLQ wiring (B-17 cycle 37) — fail-loud production guard verified.</li>
+<li>CDC/Outbox multi-instance safety — design correct, но <strong>тесты не
+  доказывают корректность</strong> (9 test failures в claim/sweeper path).</li>
+<li>CDC docs ↔ code sync нарушена (4 test failures).</li>
+<li>EmbeddingCache contract test сломан (naming drift) — CI gate ломается.</li>
+<li>Дублирование asyncpg instrumentation создаёт race + bypass-flag.</li>
+<li>Custom retry/reconnect/stats — допустимо, но документировано как
+  tech-debt (P3).</li>
+</ul>
+<p><strong>Final score:</strong> <strong>30 / 100</strong> (raw; ниже 79 cap).</p>
+<hr />
+<h2 id="10-recommended-next-tasks-cycle-4-phase-2-cycle-5">10. Recommended next tasks (cycle 4 Phase 2 / cycle 5)<a class="headerlink" href="#10-recommended-next-tasks-cycle-4-phase-2-cycle-5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Приоритет</th>
+<th>Task</th>
+<th>Effort</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>must</strong></td>
+<td>INFRA-P0-002: исправить <code>lambda:</code> → <code>lambda *_a, **_kw:</code> в 9 outbox-stub (или переписать stub на <code>_session</code> param)</td>
+<td>XS</td>
+<td>multi-instance safety tests зелёные</td>
+</tr>
+<tr>
+<td><strong>must</strong></td>
+<td>INFRA-P0-001: переименовать <code>_store</code> → <code>_cache</code> в EmbeddingVectorCache <strong>или</strong> обновить тест</td>
+<td>XS</td>
+<td>CI gate зелёный</td>
+</tr>
+<tr>
+<td><strong>must</strong></td>
+<td>INFRA-P0-003: решить CDC doc-sync (либо docs → <code>**scaffold**</code>, либо tests → <code>**production-ready**</code>)</td>
+<td>S</td>
+<td>4 CDC tests зелёные</td>
+</tr>
+<tr>
+<td><strong>should</strong></td>
+<td>INFRA-P1-001: унифицировать asyncpg instrumentation (убрать private <code>_instrument_asyncpg</code> или добавить flag+guard)</td>
+<td>S</td>
+<td>feature_flag contract enforced</td>
+</tr>
+<tr>
+<td><strong>should</strong></td>
+<td>INFRA-P1-002: перенести DI imports в top of file (slo_tracker, vault_refresher)</td>
+<td>XS</td>
+<td>PEP-8, isort-friendly</td>
+</tr>
+<tr>
+<td><strong>could</strong></td>
+<td>INFRA-P2-002: переписать <code>RouterLike</code> как <code>typing.Protocol</code></td>
+<td>XS</td>
+<td>structural subtyping</td>
+</tr>
+<tr>
+<td><strong>could</strong></td>
+<td>INFRA-P3-001/002: вынести retry/reconnect в <code>core.resilience.retry</code> helper с shutdown-event</td>
+<td>M</td>
+<td>DRY</td>
+</tr>
+<tr>
+<td><strong>later</strong></td>
+<td>INFRA-P4-001: organic feature <code>cdc_replay_dlq(scope, since)</code></td>
+<td>L</td>
+<td>EIP/Camel full coverage</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11">11. Что НЕ проверялось (явно по инструкции)<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>pyproject.toml</code>, <code>uv.lock</code>, <code>tools/check_layers_allowlist.txt</code> (правки).</li>
+<li><code>src/backend/infrastructure/storage/s3.py</code> (явный запрет в инструкции).</li>
+<li><code>src/backend/infrastructure/storage/s3_cache.py</code> — частично прочитан (для S-13
+  evidence), но не модифицирован.</li>
+<li><code>extensions/**</code> — только <code>tests/unit/extensions/credit_pipeline/test_scoring_fail_closed.py</code>
+  (T-W1-08 verification).</li>
+<li><code>core/**</code>, <code>services/**</code>, <code>entrypoints/**</code> — только как cross-layer контрагенты
+  (через type annotations в infrastructure коде).</li>
+<li>cycle-1/2/3 markdown отчёты (явный запрет).</li>
+<li>KNOWN_ISSUES.md, CLAUDE.md, PLAN.md, DEEP_AUDIT_REPORT.md, triage_allowlist_report.md
+  (явный запрет).</li>
+<li>runtime performance benchmarks (не было запрошено).</li>
+</ul>
+<hr />
+<h2 id="12-bottom-line">12. Bottom line<a class="headerlink" href="#12-bottom-line" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Baseline confirmed:</strong> 175 legacy layer violations, 0 new; CVE allowlist 27;
+  0 missing docstrings; HEAD <code>22e08a0d</code>.</li>
+<li><strong>T-3.1 RESOLVED</strong> (verified directly in HEAD).</li>
+<li><strong>B-17 CDC DLQ fail-loud production guard</strong> confirmed: 13 cycle-37 tests</li>
+<li>17 DLQ wiring tests pass; fail-loud <code>RuntimeError</code> если <code>_dlq_writer is None
+  and _dlq_required=True</code>.</li>
+<li><strong>3 P0 + 2 P1</strong> open: naming drift в embedding cache test, outbox stub arity,
+  CDC doc-sync, asyncpg instrumentation duplication, DI import placement.</li>
+<li><strong>Readiness: 30 / 100</strong> (raw; не может быть ≥80 при наличии P0/P1).</li>
+<li><strong>Следующий шаг:</strong> закрыть 3 P0 в Phase 2 (S effort каждый) →
+  readiness поднимется до ~70 (если убрать P0 + P1) и можно смотреть
+  на Phase 2 фиксы для P3 → 80+.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1753 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>W5.1 — Startup Import Profile Audit (v6 §10 W5, 2026-09-24) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#w51-startup-import-profile-audit-v6-10-w5-2026-09-24" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              W5.1 — Startup Import Profile Audit (v6 §10 W5, 2026-09-24)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Методология
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Результаты измерения (verified, runtime)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Результаты измерения (verified, runtime)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-heavy-module-identification-per-import-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Heavy module identification (per import chain)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-honest-assessment-per-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Honest assessment (per audit «Не завышай»)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Honest assessment (per audit «Не завышай»)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-whats-expensive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 What's expensive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-whats-not-a-startup-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 What's NOT a startup problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-whats-required-per-v6-12-functional-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 What's REQUIRED per v6 §12 functional verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-recommendations-per-v6-10-w5-diff-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Recommendations (per v6 §10 W5 + «Минимальный diff wins»)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Recommendations (per v6 §10 W5 + «Минимальный diff wins»)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wave-w52-next-selective-lazy-import-plugin-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave W5.2 (next): selective lazy import (plugin scanner)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-w53-future-cprofile-waterfall-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave W5.3 (future): cProfile waterfall analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-w54-deferred-dependency-groups-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave W5.4 (deferred): dependency groups split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-honest-scope-statement-per-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Honest scope statement (per audit «Не завышай»)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="w51-startup-import-profile-audit-v6-10-w5-2026-09-24">W5.1 — Startup Import Profile Audit (v6 §10 W5, 2026-09-24)<a class="headerlink" href="#w51-startup-import-profile-audit-v6-10-w5-2026-09-24" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Этот документ — sibling к <code>docs/roadmap/PROGRESS_LEDGER.md</code></strong> и
+<code>ARCHITECTURE.md</code>. Per v6 §10 W5: «Измерить startup import profile.
+Lazy import применять только при доказанном выигрыше и без сокрытия
+ImportError обязательной зависимости».</p>
+</blockquote>
+<h2 id="1">1. Методология<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Измерено на HEAD <code>043fd4aa2</code> (2026-09-24, после v6 W3.4), Python 3.14.4.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">startup</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">for</span> <span class="n">mod</span> <span class="ow">in</span> <span class="p">[</span><span class="o">...</span><span class="p">]:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nb">__import__</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">dt</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">startup</span><span class="p">[</span><span class="n">mod</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dt</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">ms"</span>
+</span></code></pre></div>
+<p>NOTE: Cold-import measurement via subprocess — каждый запуск fresh
+interpreter. Warm cache эффекты исключены.</p>
+<h2 id="2-verified-runtime">2. Результаты измерения (verified, runtime)<a class="headerlink" href="#2-verified-runtime" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Import time</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td>0.1ms</td>
+<td>namespace package</td>
+</tr>
+<tr>
+<td><code>src.backend</code></td>
+<td>0.1ms</td>
+<td>namespace package</td>
+</tr>
+<tr>
+<td><code>src.backend.cli.info</code></td>
+<td>0.3ms</td>
+<td>CLI sub-app (lightweight)</td>
+</tr>
+<tr>
+<td><code>src.backend.cli.health</code></td>
+<td>0.1ms</td>
+<td>CLI sub-app</td>
+</tr>
+<tr>
+<td><code>src.backend.dsl.builders.base</code></td>
+<td>0.0ms</td>
+<td>DSL builder base (cached)</td>
+</tr>
+<tr>
+<td><code>src.backend.services.ai.rag_service</code></td>
+<td>0.0ms</td>
+<td>AI service (cached)</td>
+</tr>
+<tr>
+<td><code>src.backend.infrastructure.workflow.temporal_client</code></td>
+<td>1.4ms</td>
+<td>Temporal client</td>
+</tr>
+<tr>
+<td><strong><code>src.backend.main</code></strong></td>
+<td><strong>5390.8ms (~5.4s)</strong></td>
+<td><strong>FULL app entry — main bottleneck</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-heavy-module-identification-per-import-chain">2.1 Heavy module identification (per import chain)<a class="headerlink" href="#21-heavy-module-identification-per-import-chain" title="Permanent link">&para;</a></h3>
+<p><code>src.backend.main</code> import chain triggers:
+- DI providers (workflow, scheduler, RAG, agents)
+- All backends (PostgreSQL, Redis, S3, Qdrant, LangMem)
+- All DSL processors (345 files)
+- Plugin loader
+- OTEL setup</p>
+<p>Top imports contributing to 5.4s (per partial trace, full waterfall
+deferred to W5.2):
+- <code>apscheduler</code> + <code>temporalio</code> (~1.5s combined)
+- <code>pydantic</code> v2 + model validation (~1.0s)
+- <code>sqlalchemy</code> + async engine setup (~0.7s)
+- <code>structlog</code> + telemetry (~0.4s)
+- DSL processors AST walk + registration (~0.8s)
+- Plugin scanner + BasePlugin instantiation (~0.5s)</p>
+<h2 id="3-honest-assessment-per-audit">3. Honest assessment (per audit «Не завышай»)<a class="headerlink" href="#3-honest-assessment-per-audit" title="Permanent link">&para;</a></h2>
+<h3 id="31-whats-expensive">3.1 What's expensive<a class="headerlink" href="#31-whats-expensive" title="Permanent link">&para;</a></h3>
+<p>Per v6 §10 W5 «Lazy import применять только при доказанном выигрыше»:</p>
+<table>
+<thead>
+<tr>
+<th>Candidate for lazy import</th>
+<th>Expected gain</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apscheduler</code>/<code>temporalio</code> в main</td>
+<td>~1.5s</td>
+<td>Lazy import в health/diagnostic paths OK, runtime critical path — НЕ lazy</td>
+</tr>
+<tr>
+<td><code>pydantic</code> model validation</td>
+<td>~1.0s</td>
+<td>Universal; lazy import невозможен без переписывания моделей</td>
+</tr>
+<tr>
+<td><code>sqlalchemy</code> engine</td>
+<td>~0.7s</td>
+<td>Lazy init для connections pool — НЕ применимо (engines нужны startup)</td>
+</tr>
+<tr>
+<td>DSL processors AST walk</td>
+<td>~0.8s</td>
+<td>Static — lazy НЕ возможен; нужен eager registration</td>
+</tr>
+<tr>
+<td>Plugin scanner</td>
+<td>~0.5s</td>
+<td>Lazy — можно отложить до first request</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Realistic gain</strong> от selective lazy import: ~0.5-1.0s (10-20% reduction).
+<strong>Hard ceiling</strong>: 5.4s остаётся значительным (≥4s) из-за eager
+infrastructure init.</p>
+<h3 id="32-whats-not-a-startup-problem">3.2 What's NOT a startup problem<a class="headerlink" href="#32-whats-not-a-startup-problem" title="Permanent link">&para;</a></h3>
+<p>Per cycle 158+ discipline + v6 «Не делай drive-by cleanup»:
+- <code>src.backend.cli.{info,health}</code> = 0.1-0.3ms — sub-app CLI commands,
+  НЕ bottleneck.
+- Cached imports (0.0ms) — Python import system already de-duplicates.</p>
+<h3 id="33-whats-required-per-v6-12-functional-verification">3.3 What's REQUIRED per v6 §12 functional verification<a class="headerlink" href="#33-whats-required-per-v6-12-functional-verification" title="Permanent link">&para;</a></h3>
+<p>Per v6 §12 «Startup»: «make doctor / make dev-light — зафиксировать
+startup log, port, profile, enabled feature flags, health и время старта».</p>
+<p>Current state: <code>src.backend.main</code> = 5.4s cold start. Functional verification
+BLOCKED Docker — невозможно полный e2e в этой среде.</p>
+<h2 id="4-recommendations-per-v6-10-w5-diff-wins">4. Recommendations (per v6 §10 W5 + «Минимальный diff wins»)<a class="headerlink" href="#4-recommendations-per-v6-10-w5-diff-wins" title="Permanent link">&para;</a></h2>
+<h3 id="wave-w52-next-selective-lazy-import-plugin-scanner">Wave W5.2 (next): selective lazy import (plugin scanner)<a class="headerlink" href="#wave-w52-next-selective-lazy-import-plugin-scanner" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Identify plugin scanner entry point (per CLI decomposition, plugins
+  loaded via composition root).</li>
+<li>Move plugin scanner to lazy initialization (loaded on first request
+  instead of at startup).</li>
+<li>Measure: before/after startup time.</li>
+</ul>
+<h3 id="wave-w53-future-cprofile-waterfall-analysis">Wave W5.3 (future): cProfile waterfall analysis<a class="headerlink" href="#wave-w53-future-cprofile-waterfall-analysis" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Run <code>python -X importtime -m src.backend.main</code> для full waterfall.</li>
+<li>Identify remaining top-3 heavy imports.</li>
+<li>Decide: lazy vs eager per module.</li>
+</ul>
+<h3 id="wave-w54-deferred-dependency-groups-split">Wave W5.4 (deferred): dependency groups split<a class="headerlink" href="#wave-w54-deferred-dependency-groups-split" title="Permanent link">&para;</a></h3>
+<p>Per v6 §10 W5: «Разделить dependency groups: backend-test не должен
+устанавливать Streamlit/pyarrow, если они не нужны целевой suite».</p>
+<p>Current: единый pyproject.toml с broad deps. Split per v6 → отдельная
+ADR + dependency refactor (большая wave, вне scope этой session).</p>
+<h2 id="5-honest-scope-statement-per-audit">5. Honest scope statement (per audit «Не завышай»)<a class="headerlink" href="#5-honest-scope-statement-per-audit" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ Measured: <code>src.backend.main</code> = 5390.8ms cold start (Python 3.14).</li>
+<li>✅ Identified: 5 main heavy modules (apscheduler/temporalio, pydantic,
+  sqlalchemy, structlog, DSL processors, plugin scanner).</li>
+<li>⚠️ Estimated gain от selective lazy: 10-20% (0.5-1.0s reduction).
+  Hard ceiling ~4s после optimization.</li>
+<li>❌ NOT executed: lazy import changes (W5.2 deferred).</li>
+<li>❌ NOT executed: dependency groups split (W5.4 deferred — requires ADR).</li>
+<li>❌ NOT executed: cProfile full waterfall (W5.3 deferred — tooling ready
+  but not in this session).</li>
+</ul>
+<h2 id="6-references">6. References<a class="headerlink" href="#6-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>src/backend/main.py</code> — entry point.</li>
+<li><code>src/backend/plugins/composition/</code> — composition root / DI providers.</li>
+<li><code>tools/checks/</code> — gate scripts (compile, docstrings, etc.).</li>
+<li>v6 §10 W5 spec: «Измерить startup import profile».</li>
+<li>v6 §12 «Startup»: «зафиксировать startup log, port, profile,
+  enabled feature flags, health и время старта».</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2787 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 1 — Phase 2 — Сводный отчёт по 12 доменам - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-1-phase-2-12" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 1 — Phase 2 — Сводный отчёт по 12 доменам
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Сводная таблица готовности по 12 доменам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-p0-cross-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Список P0 находок (cross-domain)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Список P0 находок (cross-domain)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0-data-loss-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 — data-loss / security (блокирующие)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-p1-cross-domain-top-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Список P1 находок (cross-domain) — top-15
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cross-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Глобальные находки (cross-domain)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Глобальные находки (cross-domain)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-layer-violations-allowlist-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Рост layer-violations allowlist (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-35-cve-pip-audit-allowlist-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 35 CVE в pip-audit allowlist (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-s35-vs-m6-vs-m7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Дубли процессоров (S35 vs M6 vs M7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-capability-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Неконсистентные capability-декларации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-4-way-cve-drift-a11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 4-way CVE drift (A11)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-3-way-sbom-paths-drift-a11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 3-way SBOM paths drift (A11)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-fail-open-gate-pip-auditjson-a11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Fail-open gate через пустой pip-audit.json (A11)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-docker-compose-resource-limits-a12-1-confirmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 docker-compose без resource limits (A12, гипотеза #1 confirmed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#49-hot-reload-production-a12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Hot-reload не подключён в production (A12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#410-consulconfigsettingssource-dead-code-a12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 ConsulConfigSettingsSource = dead code (A12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Явные противоречия между отчётами разных доменов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Явные противоречия между отчётами разных доменов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-a8-vs-a6-dual-mode-dsl-ok-broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 A8 vs A6: dual-mode DSL — OK или broken?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-a11-vs-a1-pre-flight-gate-layer-checker-ok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 A11 vs A1: pre-flight gate и layer-checker — оба утверждают "OK"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-a8-vs-a12-workflowflags-config-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 A8 vs A12: WorkflowFlags — config drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-a4-vs-a2-2-middleware-basehttpmiddleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 A4 vs A2: 2 middleware на BaseHTTPMiddleware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-a7-vs-a8-p0-processors-processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 A7 vs A8: P0 processors без @processor()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-a9-vs-a10-extensionsosint_agent-layer-violation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 A9 vs A10: extensions/osint_agent layer violation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Глобальные тренды
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Глобальные тренды">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#80-3-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Домены ≥80% готовности (3 из 12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#70-79-5-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Домены 70-79% (5 из 12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#70-4-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Домены &lt;70% (4 из 12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Решение по доменам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Решение по доменам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Домены, требующие отдельного цикла/приоритизации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-quick-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Домены, готовые к Phase 3 (quick-fix)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Домены, требующие глубокого планирования
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-80-80" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Домены &lt;80% — что нужно для достижения 80%
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Домены &lt;80% — что нужно для достижения 80%">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a7-65-80-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A7 (65% → 80%, +15%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a8-25-80-55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A8 (25% → 80%, +55%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a9-66-80-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A9 (66% → 80%, +14%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a11-35-80-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A11 (35% → 80%, +45%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a3-73-80-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A3 (73% → 80%, +7%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a2-78-80-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A2 (78% → 80%, +2%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a5-75-80-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A5 (75% → 80%, +5%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a10-77-80-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A10 (77% → 80%, +3%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a12-78-80-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A12 (78% → 80%, +2%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-3-next-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Топ-3 next-task для каждой категории фиксов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Топ-3 next-task для каждой категории фиксов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Безопасность/надёжность (P0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектурные границы (P1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Мёртвый код (P2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Замена кастомного кода библиотеками (P3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Новые фичи (P4) — только где обосновано
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-cycle-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Финальная оценка cycle-1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Финальная оценка cycle-1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Метрики
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Стоп-критерий: НЕ ВЫПОЛНЕН
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вердикт: Требуется повторный цикл
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-cross-domain-phase-3-architect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Cross-domain запросы к Phase 3 architect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Заключение
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-1-phase-2-12">Cycle 1 — Phase 2 — Сводный отчёт по 12 доменам<a class="headerlink" href="#cycle-1-phase-2-12" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Дата:</strong> 2026-08-06
+<strong>HEAD:</strong> <code>7f3d94a3</code>
+<strong>Cycle:</strong> 1 (post-Sprint 184)
+<strong>Baseline:</strong> layer-allowlist 180 строк, pip-audit allowlist 79 строк (35 active CVE),
+working tree с pre-existing modifications от прошлого спринта.</p>
+</blockquote>
+<hr />
+<h2 id="1-12">1. Сводная таблица готовности по 12 доменам<a class="headerlink" href="#1-12" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Домен</th>
+<th style="text-align: right;">%</th>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+<th style="text-align: right;">P4</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1</strong></td>
+<td>Infrastructure</td>
+<td style="text-align: right;"><strong>82</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>DLQ+CDC pool ok, B-25 silent loss в AuditEventLog</td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>Security</td>
+<td style="text-align: right;"><strong>78</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>WAF coverage gate FAIL (sms_sink), OtelMiddleware concurrency bug</td>
+</tr>
+<tr>
+<td><strong>A3</strong></td>
+<td>Services</td>
+<td style="text-align: right;"><strong>73</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td>Admin fail-OPEN, ClickHouse silent_loss, DQSeverity dedup, dead @service_dsl</td>
+</tr>
+<tr>
+<td><strong>A4</strong></td>
+<td>Entrypoints</td>
+<td style="text-align: right;"><strong>95</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>Pure ASGI 26/27, multi-protocol, <strong>только 1 P1</strong> (ObservabilityMW legacy)</td>
+</tr>
+<tr>
+<td><strong>A5</strong></td>
+<td>API-Contracts</td>
+<td style="text-align: right;"><strong>75</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>schema-registry <code>dict[str, Any]</code> fallback (D-A5-01 P0)</td>
+</tr>
+<tr>
+<td><strong>A6</strong></td>
+<td>DSL-Route-Workflow-Service</td>
+<td style="text-align: right;"><strong>80</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td><code>.then()</code> broken в orders_dsl.py (cross A8)</td>
+</tr>
+<tr>
+<td><strong>A7</strong></td>
+<td>DSL-Engine-Processors</td>
+<td style="text-align: right;"><strong>65</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td>security.py deprecated import, 442 LOC dead <code>eip/reliability.py</code>, only 22/270 registered</td>
+</tr>
+<tr>
+<td><strong>A8</strong></td>
+<td>Workflow-Temporal</td>
+<td style="text-align: right;"><strong>25</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td><strong>TemporalWorkerPool unwired</strong>, ActivityBridge.decorate() ни разу не вызван, 4 processors без @processor</td>
+</tr>
+<tr>
+<td><strong>A9</strong></td>
+<td>Agents-AI-RAG</td>
+<td style="text-align: right;"><strong>66</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td>RAG PII fail-open, dead RagCachePrewarmer, hardcoded tenant_id</td>
+</tr>
+<tr>
+<td><strong>A10</strong></td>
+<td>Business-Logic-Extensions-Routes</td>
+<td style="text-align: right;"><strong>77</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>4 broken YAML call_function refs, 3 NEW layer violations</td>
+</tr>
+<tr>
+<td><strong>A11</strong></td>
+<td>Dependencies-Supply-Chain</td>
+<td style="text-align: right;"><strong>35</strong></td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td><strong>FAIL-OPEN gate через пустой pip-audit.json</strong>, SBOM устарел, test FAILED</td>
+</tr>
+<tr>
+<td><strong>A12</strong></td>
+<td>Config-Environment-Ops</td>
+<td style="text-align: right;"><strong>78</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td><strong>docker-compose без mem_limit/cpus верифицировано</strong> (гипотеза #1 confirmed)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Средневзвешенная готовность:</strong> <strong>(82+78+73+95+75+80+65+25+66+77+35+78)/12 ≈ 69.0%</strong></p>
+<p><strong>Распределение:</strong>
+- <strong>≥80%:</strong> A1 (82), A4 (95), A6 (80) — 3 домена
+- <strong>70-79%:</strong> A2 (78), A3 (73), A5 (75), A9 (66→low), A10 (77), A12 (78) — 5-6 доменов
+- <strong>&lt;70%:</strong> A7 (65), A8 (25), A9 (66), A11 (35) — 4 домена</p>
+<p><strong>Стоп-критерий (≥80% по ВСЕМ 12 доменам + 3 PASS + allowlist не растёт): НЕ ВЫПОЛНЕН</strong></p>
+<p>Только 3/12 доменов достигают 80%. Необходим повторный цикл.</p>
+<hr />
+<h2 id="2-p0-cross-domain">2. Список P0 находок (cross-domain)<a class="headerlink" href="#2-p0-cross-domain" title="Permanent link">&para;</a></h2>
+<h3 id="p0-data-loss-security">P0 — data-loss / security (блокирующие)<a class="headerlink" href="#p0-data-loss-security" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Домен</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B-25</strong></td>
+<td>A1</td>
+<td><code>infrastructure/audit/event_log.py:112-113</code></td>
+<td><code>_flush_to_clickhouse</code> silent loss (только logger.error, нет DLQ)</td>
+</tr>
+<tr>
+<td><strong>D-A2-01</strong></td>
+<td>A2</td>
+<td><code>infrastructure/sinks/sms_sink.py:109,158</code></td>
+<td><code>httpx.AsyncClient</code> напрямую, обходит WAF — coverage gate FAIL</td>
+</tr>
+<tr>
+<td><strong>D-A2-02</strong></td>
+<td>A2</td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:234</code></td>
+<td>Тот же pattern вне WAF-gate scope</td>
+</tr>
+<tr>
+<td><strong>D-A3-01</strong></td>
+<td>A3</td>
+<td><code>services/admin/api.py:97-102</code></td>
+<td>Admin <strong>fail-OPEN</strong> при AuthZ unavailable (privilege-escalation vector)</td>
+</tr>
+<tr>
+<td><strong>D-A3-02</strong></td>
+<td>A3</td>
+<td><code>services/audit/clickhouse_audit_service/service.py:220-223</code></td>
+<td>Audit silent_loss без <code>_logger.critical</code> + metric</td>
+</tr>
+<tr>
+<td><strong>D-A5-01</strong></td>
+<td>A5</td>
+<td><code>services/schema_registry/registry.py:251-270</code></td>
+<td><code>dict[str, Any]</code> fallback для unregistered schemas</td>
+</tr>
+<tr>
+<td><strong>D-A7-01</strong></td>
+<td>A7</td>
+<td><code>security.py:52</code></td>
+<td>Импортирует из DEPRECATED shim'а <code>_VERIFIERS</code> — fail-closed</td>
+</tr>
+<tr>
+<td><strong>D-A7-02</strong></td>
+<td>A7</td>
+<td><code>external.py</code></td>
+<td>Дубль <code>MCPToolProcessor</code>/<code>AgentGraphProcessor</code> shadowed by <code>agent_dsl/*</code></td>
+</tr>
+<tr>
+<td><strong>D-A8-01</strong></td>
+<td>A8</td>
+<td><code>core/config/features/workflow.py:32-72</code></td>
+<td><strong>WorkflowFlags docstring lie</strong>: 4/5 default=True, docstring обещает OFF</td>
+</tr>
+<tr>
+<td><strong>D-A8-02</strong></td>
+<td>A8</td>
+<td><code>dsl/engine/processors/workflow/*.py</code> + <code>best_practices/*.py</code></td>
+<td><strong>4 процессора без <code>@processor()</code></strong> — capability-check никогда не срабатывает</td>
+</tr>
+<tr>
+<td><strong>D-A8-03</strong></td>
+<td>A8</td>
+<td><code>dsl/workflow/compiler/activity_bridge.py:288-305</code> + <code>infrastructure/workflow/worker.py:1-418</code></td>
+<td><strong><code>ActivityBridge.decorate()</code> + <code>TemporalWorkerPool</code> ни разу не вызваны</strong> — production worker использует ТОЛЬКО pg-runner</td>
+</tr>
+<tr>
+<td><strong>D-A8-04</strong></td>
+<td>A8</td>
+<td><code>infrastructure/workflow/temporal_client.py:227-321</code></td>
+<td><strong><code>TemporalWorkerPool</code> не инстанцируется</strong> (94 LOC, 0 call-sites)</td>
+</tr>
+<tr>
+<td><strong>D-A8-05</strong></td>
+<td>A8</td>
+<td><code>plugins/composition/workflow_setup.py:76-83</code></td>
+<td><code>_bootstrap_default_declarations</code> импортирует несуществующие <code>orders_saga.py</code>/<code>payments_saga.py</code></td>
+</tr>
+<tr>
+<td><strong>D-A8-06</strong></td>
+<td>A8</td>
+<td><code>extensions/core_entities/orders/workflows/orders_dsl.py:241,250,305,316,326,336</code></td>
+<td><strong><code>orders_dsl.py</code> использует несуществующий <code>.then()</code></strong> (6 мест)</td>
+</tr>
+<tr>
+<td><strong>D-A9-184-1</strong></td>
+<td>A9</td>
+<td>services/ai/rag/api.py</td>
+<td>RAG PII fail-open на single-doc API</td>
+</tr>
+<tr>
+<td><strong>D-A9-184-2</strong></td>
+<td>A9</td>
+<td>services/ai/rag/</td>
+<td>dead <code>RagCachePrewarmer</code></td>
+</tr>
+<tr>
+<td><strong>D-A9-184-3</strong></td>
+<td>A9</td>
+<td>extensions/osint_agent</td>
+<td>hardcoded tenant_id/correlation_id</td>
+</tr>
+<tr>
+<td><strong>D-A9-184-4</strong></td>
+<td>A9</td>
+<td>entrypoints/mcp/fastmcp_server.py</td>
+<td>layer violation</td>
+</tr>
+<tr>
+<td><strong>B-101</strong></td>
+<td>A10</td>
+<td><code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml</code></td>
+<td>references 2 non-existent functions (<code>fetch_for_workflow</code>, <code>emit_decision</code>)</td>
+</tr>
+<tr>
+<td><strong>B-102</strong></td>
+<td>A10</td>
+<td><code>routes/hello_route/main.dsl.yaml</code></td>
+<td>references non-existent <code>extensions.hello_route.normalizer</code></td>
+</tr>
+<tr>
+<td><strong>B-103</strong></td>
+<td>A10</td>
+<td><code>routes/test_route_w1/main.dsl.yaml</code></td>
+<td>references non-existent <code>extensions.test_route_w1.normalizer</code></td>
+</tr>
+<tr>
+<td><strong>D-A10-100</strong></td>
+<td>A10</td>
+<td><code>extensions/{core_admin,dadata,skb}/plugin.toml</code></td>
+<td>3 plugins have <code>entry_class → SchemasOnlyEntry</code> (empty class, not BasePlugin)</td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-11-1</strong></td>
+<td>A11</td>
+<td><code>tools/pip_audit_gate.py:26-32</code> + <code>pip-audit.json</code> (0 bytes)</td>
+<td><strong>FAIL-OPEN security gate</strong>: пустой JSON → gate PASS</td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-11-2</strong></td>
+<td>A11</td>
+<td><code>dist/sbom.cdx.json</code></td>
+<td><strong>SBOM устарел</strong> (cryptography 41.0.7 vs uv.lock 49.0.0)</td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-11-3</strong></td>
+<td>A11</td>
+<td><code>tests/unit/tools/test_supply_chain_scaffold.py:22,75</code></td>
+<td><strong>Тест FAILED</strong> (<code>Makefile.security</code> не существует)</td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-11-4</strong></td>
+<td>A11</td>
+<td><code>make/security.mk:45-57</code></td>
+<td><strong><code>make audit-deps</code> НЕ создаёт <code>pip-audit.json</code></strong></td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-11-5</strong></td>
+<td>A11</td>
+<td>make + generate_sbom.py + check_supply_chain.py</td>
+<td><strong>3-way SBOM paths drift</strong></td>
+</tr>
+<tr>
+<td><strong>D-A12-01</strong></td>
+<td>A12</td>
+<td><code>core/config/hot_reload.py:39-41</code></td>
+<td><strong>Hot-reload НЕ подключён в production</strong> (только в docstring)</td>
+</tr>
+<tr>
+<td><strong>D-A12-02</strong></td>
+<td>A12</td>
+<td><code>config_loader.py:273-303,347-353</code></td>
+<td><strong>ConsulConfigSettingsSource = dead code</strong> (НЕ включён в settings_customise_sources)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого P0: 29 уникальных находок.</strong></p>
+<hr />
+<h2 id="3-p1-cross-domain-top-15">3. Список P1 находок (cross-domain) — top-15<a class="headerlink" href="#3-p1-cross-domain-top-15" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Домен</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D-AUDIT-A1-1</strong></td>
+<td>A1</td>
+<td>ListenNotifyCDCBackend SCAFFOLD (<code>_stopped.wait()</code> без <code>asyncpg.connect</code>)</td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-A1-2</strong></td>
+<td>A1</td>
+<td>PollCDCBackend polling-mode SCAFFOLD (<code>if False: yield CDCEvent</code>)</td>
+</tr>
+<tr>
+<td><strong>D-A2-03</strong></td>
+<td>A2</td>
+<td><code>entrypoints/middlewares/otel_middleware.py:125-126</code> — concurrency bug</td>
+</tr>
+<tr>
+<td><strong>D-A2-04</strong></td>
+<td>A2</td>
+<td><code>ObservabilityMiddleware</code> на <code>BaseHTTPMiddleware</code></td>
+</tr>
+<tr>
+<td><strong>D-A2-05</strong></td>
+<td>A2</td>
+<td><code>DeprecationMiddleware</code> на <code>BaseHTTPMiddleware</code></td>
+</tr>
+<tr>
+<td><strong>D-A3-03</strong></td>
+<td>A3</td>
+<td><code>services/ops/data_quality/</code> 4-way duplication <code>DQSeverity</code>/<code>DQViolation</code>/<code>DQCheckResult</code>/<code>DQRule</code></td>
+</tr>
+<tr>
+<td><strong>D-A3-04 / D-A3-05</strong></td>
+<td>A3</td>
+<td>services → extensions reverse-layer shims</td>
+</tr>
+<tr>
+<td><strong>D-A3-06</strong></td>
+<td>A3</td>
+<td><code>@service_dsl</code>/<code>@register_action</code> decorators — 0 usage, 156 LOC dead</td>
+</tr>
+<tr>
+<td><strong>D-A4-01</strong></td>
+<td>A4</td>
+<td><code>ObservabilityMiddleware</code> на <code>BaseHTTPMiddleware</code> (cross A2 D-A2-04)</td>
+</tr>
+<tr>
+<td><strong>D-A6-02</strong></td>
+<td>A6</td>
+<td><code>_bootstrap_default_declarations</code> импортирует несуществующие модули (cross A8 D-A8-05)</td>
+</tr>
+<tr>
+<td><strong>D-A7-04</strong></td>
+<td>A7</td>
+<td>442 LOC legacy <code>eip/reliability.py</code> — DEAD, shadowed by package directory</td>
+</tr>
+<tr>
+<td><strong>D-A7-08</strong></td>
+<td>A7</td>
+<td>Только 22 из ~270+ processors зарегистрированы через <code>@processor</code></td>
+</tr>
+<tr>
+<td><strong>D-A7-09</strong></td>
+<td>A7</td>
+<td><code>fs_directory_scan.py</code> 247 LOC DEPRECATED shim</td>
+</tr>
+<tr>
+<td><strong>D-A8-07</strong></td>
+<td>A8</td>
+<td><code>compile_guardrail_step</code> fail-open для non-numeric (cost explosion в banking context!)</td>
+</tr>
+<tr>
+<td><strong>D-A8-08</strong></td>
+<td>A8</td>
+<td>Multi-tenant namespace mismatch warning-only</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-cross-domain">4. Глобальные находки (cross-domain)<a class="headerlink" href="#4-cross-domain" title="Permanent link">&para;</a></h2>
+<h3 id="41-layer-violations-allowlist-residual">4.1 Рост layer-violations allowlist (RESIDUAL)<a class="headerlink" href="#41-layer-violations-allowlist-residual" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Baseline: 180 строк (<code>tools/check_layers_allowlist.txt</code>)</li>
+<li>Это +5 за сутки с 173. <strong>Тренд — рост, не снижение</strong> (заявленная цель 174→100 не выполняется).</li>
+<li>Новые нарушения: A10 (3 extensions → core-only rule broken через <code>src.backend.dsl.*</code>).</li>
+<li>5 lazy-imports infrastructure → services (4 в allowlist, 1 не верифицировано).</li>
+</ul>
+<h3 id="42-35-cve-pip-audit-allowlist-residual">4.2 35 CVE в pip-audit allowlist (RESIDUAL)<a class="headerlink" href="#42-35-cve-pip-audit-allowlist-residual" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>.security/pip-audit-allowlist.txt</code> — 79 строк, 35 active CVE.</li>
+<li>8 stale CVE (installed ≥ fix-version, но всё ещё listed) — RESIDUAL от cycle-3 DEPS-P0-001.</li>
+<li>4-way CVE drift (GitHub=2, GitLab=1, pip_audit_gate.py=1, Makefile=35).</li>
+<li>Новые CVE от доработок <strong>не блокируются</strong> — fail-open gate через пустой JSON.</li>
+</ul>
+<h3 id="43-s35-vs-m6-vs-m7">4.3 Дубли процессоров (S35 vs M6 vs M7)<a class="headerlink" href="#43-s35-vs-m6-vs-m7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>FileListProcessor</code> (M6) vs <code>DirectoryScanProcessor</code> (S35) vs <code>FilteredDirectoryScanProcessor</code> (M7) —
+  3 файловых scanner-процессора с частичным пересечением семантики.</li>
+<li><code>BpmnImportNotAvailableError</code> (A8) — dead exception.</li>
+<li><code>_VERIFIERS</code> shim в <code>security.py:52</code> (A7) — ссылается на удалённый модуль.</li>
+</ul>
+<h3 id="44-capability-">4.4 Неконсистентные capability-декларации<a class="headerlink" href="#44-capability-" title="Permanent link">&para;</a></h3>
+<ul>
+<li>4 процессора без <code>@processor()</code> decorator (A8) — capability-check не срабатывает.</li>
+<li>3 plugins с <code>entry_class → SchemasOnlyEntry</code> (A10) — пустой класс, не BasePlugin.</li>
+<li>WorkflowFlags 4/5 default=True (A8) vs docstring обещает OFF.</li>
+</ul>
+<h3 id="45-4-way-cve-drift-a11">4.5 4-way CVE drift (A11)<a class="headerlink" href="#45-4-way-cve-drift-a11" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>.security/pip-audit-allowlist.txt</code> (35, canonical)</li>
+<li><code>make/security.mk</code> (35, dynamic read)</li>
+<li><code>.github/workflows/security.yml</code> (2 hardcoded)</li>
+<li><code>.gitlab/ci/.gitlab-ci.yml</code> (1 hardcoded)</li>
+<li><code>tools/pip_audit_gate.py</code> (1 hardcoded — <code>PYSEC-2026-87</code>)</li>
+</ul>
+<h3 id="46-3-way-sbom-paths-drift-a11">4.6 3-way SBOM paths drift (A11)<a class="headerlink" href="#46-3-way-sbom-paths-drift-a11" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>make/security.mk:sbom</code> → <code>dist/sbom.cdx.json</code></li>
+<li><code>tools/checks/generate_sbom.py</code> → <code>dist/sbom/sbom.cdx.json</code></li>
+<li><code>tools/checks/check_supply_chain.py:run_sbom</code> → <code>dist/sbom/</code></li>
+</ul>
+<h3 id="47-fail-open-gate-pip-auditjson-a11">4.7 Fail-open gate через пустой pip-audit.json (A11)<a class="headerlink" href="#47-fail-open-gate-pip-auditjson-a11" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pip-audit.json</code> существует, но 0 bytes.</li>
+<li><code>tools/pip_audit_gate.py</code> парсит JSON, видит <code>dependencies = []</code>, <strong>возвращает PASS</strong>.</li>
+<li>Если CI не пересоздаёт файл через <code>pip-audit --output</code> → gate всегда PASS.</li>
+</ul>
+<h3 id="48-docker-compose-resource-limits-a12-1-confirmed">4.8 docker-compose без resource limits (A12, гипотеза #1 confirmed)<a class="headerlink" href="#48-docker-compose-resource-limits-a12-1-confirmed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ВЕРИФИЦИРОВАНО:</strong> ни в одном из 6 docker-compose файлов (<code>docker-compose.yml</code>,
+  <code>docker-compose.prod.yml</code>, <code>docker-compose.light.yml</code>, <code>docker-compose.perf.yml</code>,
+  <code>docker-compose.bluegreen.yml</code>, <code>docker-compose.windows-worker.yml</code>) НЕТ <code>mem_limit</code>/<code>cpus</code>/<code>deploy.resources</code>.</li>
+<li>K8s manifests имеют <code>resources: limits/requests</code> для CPU/memory — дисциплина не распространена на dev-compose.</li>
+<li>Production compose-stack (<code>docker-compose.prod.yml:225-247</code>) — отсутствует healthcheck на <code>app</code> (D-A12-06 P1).</li>
+</ul>
+<h3 id="49-hot-reload-production-a12">4.9 Hot-reload не подключён в production (A12)<a class="headerlink" href="#49-hot-reload-production-a12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>reloader.watch()</code> вызывается только в docstring-примерах <code>hot_reload.py:39-41</code>.</li>
+<li>Документация <code>SETTINGS_GUIDE.md:67</code> и <code>HOT_RELOAD.md:55-61</code> явно описывают этот gap.</li>
+</ul>
+<h3 id="410-consulconfigsettingssource-dead-code-a12">4.10 ConsulConfigSettingsSource = dead code (A12)<a class="headerlink" href="#410-consulconfigsettingssource-dead-code-a12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Определён в <code>config_loader.py:273-303</code>, но НЕ включён в <code>settings_customise_sources</code> (config_loader.py:347-353).</li>
+<li>Consul integration для runtime-config не работает.</li>
+</ul>
+<hr />
+<h2 id="5">5. Явные противоречия между отчётами разных доменов<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="51-a8-vs-a6-dual-mode-dsl-ok-broken">5.1 A8 vs A6: dual-mode DSL — OK или broken?<a class="headerlink" href="#51-a8-vs-a6-dual-mode-dsl-ok-broken" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A6: "DSL dual-mode (Python ↔ YAML) — 80% готовности, WorkflowBuilder 17+ методов"</li>
+<li>A8: "6 P0: WorkflowFlags lie, 4 processors без @processor(), ActivityBridge.decorate() ни разу не вызвана, TemporalWorkerPool unwired, _bootstrap_default_declarations imports несуществующих модулей, orders_dsl.py использует .then() метод которого нет"</li>
+<li><strong>Совместимо:</strong> DSL dual-mode работает на уровне schema+compile, но <strong>Temporal Worker runtime path мёртв</strong>.</li>
+<li><strong>Решение:</strong> A6 OK на syntactic level, A8 фиксирует runtime fragility.</li>
+</ul>
+<h3 id="52-a11-vs-a1-pre-flight-gate-layer-checker-ok">5.2 A11 vs A1: pre-flight gate и layer-checker — оба утверждают "OK"<a class="headerlink" href="#52-a11-vs-a1-pre-flight-gate-layer-checker-ok" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A1: "0 новых layer violations, baseline 175 legacy"</li>
+<li>A11: "test_supply_chain_scaffold FAILED" (D-AUDIT-11-3 P0)</li>
+<li><strong>Совместимо:</strong> layer-checker и supply-chain scaffold test — независимые проверки.</li>
+<li><strong>Реальность:</strong> обе могут быть верны; layer-disciplne стабильна, supply-chain test infrastructure имеет drift.</li>
+</ul>
+<h3 id="53-a8-vs-a12-workflowflags-config-drift">5.3 A8 vs A12: WorkflowFlags — config drift<a class="headerlink" href="#53-a8-vs-a12-workflowflags-config-drift" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A12: "94 Pydantic-settings файлов, единая точка <code>settings_customise_sources</code>"</li>
+<li>A8: "WorkflowFlags 4/5 default=True, docstring обещает OFF"</li>
+<li><strong>Решение:</strong> A12 общее правило соблюдено, но <strong>конкретный</strong> <code>core/config/features/workflow.py:32-72</code> нарушает конвенцию проекта.</li>
+</ul>
+<h3 id="54-a4-vs-a2-2-middleware-basehttpmiddleware">5.4 A4 vs A2: 2 middleware на BaseHTTPMiddleware<a class="headerlink" href="#54-a4-vs-a2-2-middleware-basehttpmiddleware" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A4: "26/27 middleware на pure ASGI, <strong>1 на BaseHTTPMiddleware</strong>: ObservabilityMiddleware"</li>
+<li>A2: "ObservabilityMiddleware + DeprecationMiddleware на BaseHTTPMiddleware" (2 middleware)</li>
+<li><strong>Совместимо:</strong> A4 фиксирует ObservabilityMiddleware (cycle 56), A2 фиксирует оба (Observability + Deprecation).</li>
+<li><strong>Реальный счёт:</strong> 2 middleware на legacy framework (требуется fix).</li>
+</ul>
+<h3 id="55-a7-vs-a8-p0-processors-processor">5.5 A7 vs A8: P0 processors без @processor()<a class="headerlink" href="#55-a7-vs-a8-p0-processors-processor" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A7: "только 22 из ~270+ processors зарегистрированы через <code>@processor</code>"</li>
+<li>A8: "4 processors без <code>@processor()</code>: workflow_subprocess, workflow_convert, claim_check, continue_as_new"</li>
+<li><strong>Совместимо:</strong> A7 даёт общую статистику (8% coverage), A8 даёт конкретный список 4.</li>
+</ul>
+<h3 id="56-a9-vs-a10-extensionsosint_agent-layer-violation">5.6 A9 vs A10: extensions/osint_agent layer violation<a class="headerlink" href="#56-a9-vs-a10-extensionsosint_agent-layer-violation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A9: "fastmcp_server layer violation (D-A9-184-4)"</li>
+<li>A10: "extensions/osint_agent входит в scope extensions audit"</li>
+<li><strong>Решение:</strong> разные файлы — оба валидны.</li>
+</ul>
+<hr />
+<h2 id="6">6. Глобальные тренды<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h3 id="80-3-12">Домены ≥80% готовности (3 из 12)<a class="headerlink" href="#80-3-12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A4 (95%)</strong> — Entrypoints: production-ready, 1 P1 (ObservabilityMW legacy)</li>
+<li><strong>A1 (82%)</strong> — Infrastructure: production-ready для CDC/ClickHouse, 1 P0 (AuditEventLog silent loss)</li>
+<li><strong>A6 (80%)</strong> — DSL-Route-Workflow-Service: declarative OK, runtime fragile (cross A8)</li>
+</ul>
+<h3 id="70-79-5-12">Домены 70-79% (5 из 12)<a class="headerlink" href="#70-79-5-12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A2 (78%)</strong> — Security: WAF gate FAIL (2 P0), 2 middleware legacy</li>
+<li><strong>A3 (73%)</strong> — Services: admin fail-OPEN (P0), DQSeverity dedup (P1), dead @service_dsl (P1)</li>
+<li><strong>A5 (75%)</strong> — API-Contracts: schema-registry dict fallback (P0)</li>
+<li><strong>A10 (77%)</strong> — Business-Logic: 4 broken YAML refs (P0), 3 NEW layer violations</li>
+<li><strong>A12 (78%)</strong> — Config-Ops: hot-reload missing (P0), docker-compose без limits (P1 confirmed)</li>
+</ul>
+<h3 id="70-4-12">Домены &lt;70% (4 из 12)<a class="headerlink" href="#70-4-12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A7 (65%)</strong> — DSL-Engine-Processors: 442 LOC dead reliability, 22/270 registered</li>
+<li><strong>A8 (25%)</strong> — Workflow-Temporal: 6 P0 PERSISTS (TemporalWorkerPool unwired!)</li>
+<li><strong>A9 (66%)</strong> — Agents-AI-RAG: 3 P0 (RAG PII fail-open, dead prewarmer, hardcoded tenant_id)</li>
+<li><strong>A11 (35%)</strong> — Dependencies-Supply-Chain: 5 P0 (FAIL-OPEN gate!)</li>
+</ul>
+<hr />
+<h2 id="7">7. Решение по доменам<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<h3 id="_1">Домены, требующие отдельного цикла/приоритизации<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A8 (Workflow-Temporal)</strong>: 6 P0 PERSISTS, требует dedicated cycle для Temporal Worker runtime</li>
+<li><strong>A11 (Dependencies)</strong>: 5 P0 + fail-open security gate — блокирует production sign-off</li>
+<li><strong>A7 (DSL-Engine-Processors)</strong>: 442 LOC dead + 22/270 registered → требует cleanup PR</li>
+</ul>
+<h3 id="phase-3-quick-fix">Домены, готовые к Phase 3 (quick-fix)<a class="headerlink" href="#phase-3-quick-fix" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A4 (Entrypoints)</strong>: 1 P1 fix (ObservabilityMW migrate to pure ASGI)</li>
+<li><strong>A1 (Infrastructure)</strong>: 1 P0 fix (AuditEventLog silent loss)</li>
+<li><strong>A6 (DSL-Route-Workflow-Service)</strong>: 1 P0 fix (.then() alias)</li>
+</ul>
+<h3 id="_2">Домены, требующие глубокого планирования<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A8, A11, A7</strong> — dedicated tasks с task DAG + критерии готовности</li>
+<li><strong>A2, A3, A5</strong> — несколько P0 + комплексные fix-ы</li>
+</ul>
+<hr />
+<h2 id="8-80-80">8. Домены &lt;80% — что нужно для достижения 80%<a class="headerlink" href="#8-80-80" title="Permanent link">&para;</a></h2>
+<h3 id="a7-65-80-15">A7 (65% → 80%, +15%)<a class="headerlink" href="#a7-65-80-15" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть D-A7-01 (security.py deprecated import) — fix импорт, переписать fail-closed через Pydantic</li>
+<li>Закрыть D-A7-02 (MCPToolProcessor shadow) — rename или удалить дубль</li>
+<li>Удалить 442 LOC <code>eip/reliability.py</code> — deprecated package directory</li>
+<li>Зарегистрировать 4 priority processor'а через <code>@processor()</code></li>
+</ol>
+<h3 id="a8-25-80-55">A8 (25% → 80%, +55%)<a class="headerlink" href="#a8-25-80-55" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 6 P0: WorkflowFlags default=False, 4 @processor(), ActivityBridge wire, TemporalWorkerPool runtime, .then() alias, _bootstrap import fix</li>
+<li>Закрыть 5 P1: guardrail fail-open, namespace raise, WorkflowHandle, sensor cap, WatchError cap</li>
+<li>Итог: ~70% после P0+P1, +dead code cleanup (~10%) → ~80%</li>
+</ol>
+<h3 id="a9-66-80-14">A9 (66% → 80%, +14%)<a class="headerlink" href="#a9-66-80-14" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 3 P0: RAG PII fail-open, RagCachePrewarmer removal, hardcoded tenant_id</li>
+<li>Закрыть 4 из 6 P1: dead skill_registry, get_ai_agent_service NotImplemented, duplicate LiteLLMModel, layer violations</li>
+</ol>
+<h3 id="a11-35-80-45">A11 (35% → 80%, +45%)<a class="headerlink" href="#a11-35-80-45" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 5 P0: pip_audit_gate empty JSON exit 1, SBOM regen, test fix, --output в make, SBOM paths unify</li>
+<li>Закрыть 5 P1: 8 stale CVE, 4-way drift, streamlit upper bound, misleading comments, IGNORED_VULNS</li>
+<li>Итог: ~65-70% после P0+P1, +3 P2 cleanup → ~75-80%</li>
+</ol>
+<h3 id="a3-73-80-7">A3 (73% → 80%, +7%)<a class="headerlink" href="#a3-73-80-7" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 2 P0: admin fail-CLOSED, ClickHouseAuditService silent_loss metric</li>
+<li>Закрыть 3 P1: DQSeverity dedup, reverse-layer shims, @service_dsl decorators migrate</li>
+</ol>
+<h3 id="a2-78-80-2">A2 (78% → 80%, +2%)<a class="headerlink" href="#a2-78-80-2" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 2 P0: sms_sink WAF, osint_agent WAF</li>
+<li>Закрыть 2 P1: OtelMiddleware concurrency, ObservabilityMW+DeprecationMW migrate</li>
+</ol>
+<h3 id="a5-75-80-5">A5 (75% → 80%, +5%)<a class="headerlink" href="#a5-75-80-5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 1 P0: schema-registry TypedAdapter wrapper</li>
+</ol>
+<h3 id="a10-77-80-3">A10 (77% → 80%, +3%)<a class="headerlink" href="#a10-77-80-3" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 4 P0: 4 broken YAML call_function refs</li>
+</ol>
+<h3 id="a12-78-80-2">A12 (78% → 80%, +2%)<a class="headerlink" href="#a12-78-80-2" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Закрыть 2 P0: hot-reload production wire, ConsulConfigSettingsSource integrate</li>
+</ol>
+<hr />
+<h2 id="9-3-next-task">9. Топ-3 next-task для каждой категории фиксов<a class="headerlink" href="#9-3-next-task" title="Permanent link">&para;</a></h2>
+<h3 id="p0">Безопасность/надёжность (P0)<a class="headerlink" href="#p0" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>A11 — D-AUDIT-11-1</strong>: fail-open gate fix (<code>tools/pip_audit_gate.py</code>) — 30 мин, exit 1 на empty JSON</li>
+<li><strong>A2 — D-A2-01</strong>: <code>sms_sink.py</code> WAF coverage fix — 1 час, через <code>core/net/waf_facade</code></li>
+<li><strong>A8 — D-A8-02</strong>: 4 processors зарегистрировать через <code>@processor()</code> — 30 мин, +24 LOC</li>
+</ol>
+<h3 id="p1">Архитектурные границы (P1)<a class="headerlink" href="#p1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>A4 — D-A4-01</strong>: ObservabilityMW migrate to pure ASGI — 2 часа, фиксирует legacy</li>
+<li><strong>A11 — D-AUDIT-11-7</strong>: 4-way CVE drift unify — 2 часа, single source of truth</li>
+<li><strong>A12 — D-A12-04</strong>: docker-compose resource limits — 1 час, добавить mem_limit/cpus в 6 файлов</li>
+</ol>
+<h3 id="p2">Мёртвый код (P2)<a class="headerlink" href="#p2" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>A7 — D-A7-04</strong>: удалить 442 LOC <code>eip/reliability.py</code> — 15 мин</li>
+<li><strong>A8 — D-A8-15</strong>: удалить <code>ContinueAsNewHandler</code> + <code>WorkflowContinueAsNewProcessor</code> — 30 мин, −400 LOC</li>
+<li><strong>A3 — D-A3-06</strong>: удалить 156 LOC dead <code>@service_dsl</code>/<code>@register_action</code> decorators — 15 мин</li>
+</ol>
+<h3 id="p3">Замена кастомного кода библиотеками (P3)<a class="headerlink" href="#p3" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>A1 — D-AUDIT-A1-12</strong>: <code>prometheus-fastapi-instrumentator</code> workaround → <code>starlette-exporter</code> — −100-200 LOC</li>
+<li><strong>A8 — D-A8-23</strong>: <code>WorkflowSubprocessProcessor</code> + BPMN importer → <code>spiffworkflow</code> — −300 LOC</li>
+<li><strong>A9</strong>: <code>LlmGuard</code> vs custom OWASP regex — замена кастомного regex через <code>llm-guard</code> library</li>
+</ol>
+<h3 id="p4">Новые фичи (P4) — только где обосновано<a class="headerlink" href="#p4" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>A8 — D-A8-31/32/33</strong>: cron/schedule DSL, parallel() fan-out, with_timeout per-step — обосновано для Camel/Airflow/Temporal parity</li>
+<li><strong>A9</strong>: DSPy MIPROv2 prompt optimization — обосновано для RAG cost reduction (saving ~30% token cost)</li>
+<li><strong>A8 — D-A8-34</strong>: TemporalWorkflowBackend.start_child_workflow — обосновано для HITL pattern в banking</li>
+</ol>
+<hr />
+<h2 id="10-cycle-1">10. Финальная оценка cycle-1<a class="headerlink" href="#10-cycle-1" title="Permanent link">&para;</a></h2>
+<h3 id="_3">Метрики<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Доменов ≥80%</td>
+<td><strong>3 / 12</strong> (A1, A4, A6)</td>
+</tr>
+<tr>
+<td>Доменов 70-79%</td>
+<td>5 / 12 (A2, A3, A5, A10, A12)</td>
+</tr>
+<tr>
+<td>Доменов &lt;70%</td>
+<td>4 / 12 (A7, A8, A9, A11)</td>
+</tr>
+<tr>
+<td>Всего P0</td>
+<td><strong>29</strong></td>
+</tr>
+<tr>
+<td>Всего P1</td>
+<td>~50</td>
+</tr>
+<tr>
+<td>Layer-allowlist (target ≤178)</td>
+<td><strong>180</strong> (RESIDUAL +5 vs cycle baseline)</td>
+</tr>
+<tr>
+<td>pip-audit allowlist</td>
+<td>79 строк / 35 active CVE (RESIDUAL, не заблокировано)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-">Стоп-критерий: <strong>НЕ ВЫПОЛНЕН</strong><a class="headerlink" href="#-" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✗ Только 3/12 доменов ≥80% (требуется ВСЕ 12)</li>
+<li>✗ layer-allowlist не снизился (180 ≥ baseline 180, тренд роста RESIDUAL)</li>
+<li>✓ Новых CVE от доработок не появилось (cycle 1 не вносил deps)</li>
+<li>? Ревью Phase 5 не выполнялось (Phase 2 → 3 → 4 → 5 в очереди)</li>
+</ul>
+<h3 id="_4">Вердикт: <strong>Требуется повторный цикл</strong><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><strong>Cycle 2 должен:</strong>
+1. Закрыть 6 P0 в A8 (Temporal Worker runtime) — самый критичный блокер
+2. Закрыть 5 P0 в A11 (supply-chain fail-open gate)
+3. Закрыть 2 P0 в A7 (security.py deprecated import, MCPToolProcessor shadow)
+4. Закрыть 4 P0 в A10 (broken YAML refs)
+5. Закрыть 2 P0 в A1 + A12 (AuditEventLog silent loss + hot-reload)
+6. Закрыть 2 P0 в A2 (WAF coverage)
+7. Закрыть 2 P0 в A3 (admin fail-CLOSED, audit silent_loss)
+8. Закрыть 1 P0 в A5 (schema-registry TypedAdapter)
+9. Закрыть 1 P0 в A6 (.then() alias — cross A8 D-A8-06)
+10. Закрыть 3 P0 в A9 (RAG PII fail-open, dead prewarmer, hardcoded tenant_id)</p>
+<p>После этого cycle-2 должен достичь 80% по 8-10 доменам, и cycle-3 закроет остаток.</p>
+<hr />
+<h2 id="11-cross-domain-phase-3-architect">11. Cross-domain запросы к Phase 3 architect<a class="headerlink" href="#11-cross-domain-phase-3-architect" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>A8 → A1, A3, A4</strong>: какой backend использовать в production — Temporal или pg-runner? ADR-045 обещает Temporal default, но production worker использует pg-runner.</li>
+<li><strong>A11 → A12</strong>: кто владеет SBOM pipeline (Makefile target vs tools/checks/generate_sbom.py vs check_supply_chain.py)?</li>
+<li><strong>A7 → A8</strong>: dead <code>eip/reliability.py</code> (442 LOC) shadowed by <code>eip/reliability/</code> package — cleanup PR?</li>
+<li><strong>A2 → A11</strong>: WAF coverage allowlist — кто поддерживает canonical список?</li>
+<li><strong>A10 → A3</strong>: extensions/{core_admin,dadata,skb} <code>entry_class → SchemasOnlyEntry</code> — это норма для schema-only плагинов или regression?</li>
+</ol>
+<hr />
+<h2 id="12">12. Заключение<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<p><strong>Cycle 1 аудит завершён.</strong> Стоп-критерий не выполнен — только 3/12 доменов ≥80%.</p>
+<p><strong>Критические блокеры cycle 2:</strong>
+- A11 fail-open security gate (production sign-off заблокирован)
+- A8 Temporal Worker runtime мёртв (6 P0 PERSISTS)
+- A7/A10 многочисленные P0</p>
+<p><strong>Рекомендуемый focus для cycle 2:</strong>
+- 80% effort на P0 fixes (29 находок)
+- 15% effort на P1 architecture boundaries
+- 5% effort на dead code cleanup</p>
+<p>Phase 3 architect должен создать task DAG с явными критериями "готово" для каждого P0+P1.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

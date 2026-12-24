@@ -1,0 +1,2218 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase-5-01-critic — Independent Review of Cycle 6 Phase 4 Artifacts - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-5-01-critic-independent-review-of-cycle-6-phase-4-artifacts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase-5-01-critic — Independent Review of Cycle 6 Phase 4 Artifacts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr-verdict-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR — VERDICT: FAIL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verification-matrix-ah-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verification matrix (a–h + tests)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verification matrix (a–h + tests)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#venvbinpython-per-task-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тесты (все через .venv/bin/python, per task constraint)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-runtime-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Runtime-проверки (не из отчётов, своя верификация)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Runtime-проверки (не из отчётов, своя верификация)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-d-audit-601-saml-fail-closed-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 D-AUDIT-601 (SAML fail-CLOSED) — runtime verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-d-audit-602-scriptrunner-rce-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 D-AUDIT-602 (ScriptRunner RCE) — runtime verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-d-audit-603-pickle-rce-msgpack-ast-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 D-AUDIT-603 (Pickle RCE / msgpack) — AST verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-d-audit-604-piiunmask-di-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 D-AUDIT-604 (PIIUnmask DI) — runtime verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-d-audit-605-guardrails-di-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 D-AUDIT-605 (Guardrails DI) — verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-d-audit-606-agentmemory-tenant-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 D-AUDIT-606 (AgentMemory tenant) — runtime verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-d-audit-607-hitl-permissiontenant-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 D-AUDIT-607 (HITL permission/tenant) — verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-d-audit-608-admin_cron-whitelist-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 D-AUDIT-608 (admin_cron whitelist) — runtime verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-d-audit-609-sse-principalpermissions-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 D-AUDIT-609 (SSE principal/permissions) — verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-d-audit-610-outboxcache-tests-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 D-AUDIT-610 (outbox/cache tests) — runtime verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-critical-finding-not-in-cycle-6-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 🚨 CRITICAL FINDING (NOT in cycle-6 reports)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 🚨 CRITICAL FINDING (NOT in cycle-6 reports)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-app_factorypy103-undefined-function-call-nameerror-at-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 app_factory.py:103 — undefined function call → NameError at startup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 app_factory.py:103 — undefined function call → NameError at startup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diff-cycle-6-commit-a360f7a9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diff (от cycle-6 commit a360f7a9)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-evidence-critical-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime evidence (CRITICAL FAILURE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Почему это P0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context-cycle-33-b-10-fix-14e551e2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context от cycle-33 B-10 fix (14e551e2):
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что должно быть сделано
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-per-task-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Что НЕ проверено (per task scope — НЕ нужно делать)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-6-residual-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Что НЕ сделано cycle-6 (residual items, честно)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-concrete-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Незакрытые пункты (concrete list)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verdict-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VERDICT: FAIL
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-5-01-critic-independent-review-of-cycle-6-phase-4-artifacts">Phase-5-01-critic — Independent Review of Cycle 6 Phase 4 Artifacts<a class="headerlink" href="#phase-5-01-critic-independent-review-of-cycle-6-phase-4-artifacts" title="Permanent link">&para;</a></h1>
+<p><strong>Reviewer:</strong> critic (independent)
+<strong>Date:</strong> 2026-08-07
+<strong>Scope:</strong> Phase-4 cycle-6 artifacts:
+- <code>cycle-6-D-AUDIT-{601..610}-report.md</code> (10 reports)
+- commits <code>4c0bd0de</code> + <code>a360f7a9</code></p>
+<p><strong>Method:</strong> Не доверяю developer-отчётам; проверяю артефакты (diff + тесты) против реального
+кода через <code>.venv/bin/python</code>. Никаких изменений в source, lockfile, allowlist, s3.py,
+blue_green, gateway_adapter.py:128-129, cycle 1+2+3+4+5 правок, или коммитов 4c0bd0de/a360f7a9.</p>
+<hr />
+<h2 id="tldr-verdict-fail">TL;DR — VERDICT: <strong>FAIL</strong><a class="headerlink" href="#tldr-verdict-fail" title="Permanent link">&para;</a></h2>
+<p>10 из 10 заявленных P0-фиксов корректно реализованы и проходят runtime-тесты.
+<strong>Однако</strong> цикл-6 ввёл <strong>критический P0-regression</strong> (<code>app_factory.py:103</code>), который:</p>
+<ol>
+<li>Вызывает <strong>не определённую</strong> функцию <code>_bootstrap_workflow_registry()</code> →
+   <code>NameError</code> при старте приложения (верифицировано runtime).</li>
+<li><strong>НЕ упомянут</strong> ни в одном из 10 отчётов (601–610) — нарушение
+   integrity контракта отчётности.</li>
+<li>Содержит лукавый комментарий «B-10 fix (cycle 33)», хотя эта функция
+   была удалена в cycle-37 (per <code>test_replay_registry_cycle33.py</code> docstring).</li>
+</ol>
+<p>Цикл-6 закрывает 10 P0, но <strong>ломает runtime startup</strong> — сделка плохая.</p>
+<hr />
+<h2 id="1-verification-matrix-ah-tests">1. Verification matrix (a–h + tests)<a class="headerlink" href="#1-verification-matrix-ah-tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Проверка</th>
+<th>Статус</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>No hidden TODO/FIXME/pass/NotImplemented introduced</td>
+<td>✅ PASS</td>
+<td><code>grep -rn "TODO\|FIXME\|XXX\|HACK"</code> → 0 hits in cycle-6 files</td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>NotImplementedError introduced (intentional fail-CLOSED only)</td>
+<td>✅ PASS</td>
+<td>2 случая: <code>auth_selector.py:183</code>, <code>script_runner.py:91</code> — оба intentional, оба с audit markers</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>Test-masking vs real runtime</td>
+<td>✅ PASS</td>
+<td>178/178 PASS — все тесты на real runtime (NotImplementedError, ImportError, ValueError, TypeError, 401/403/200, msgpack mock-block, Mongo _FakeMongoClient)</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>Fallback branches removed (особенно SAML fail-CLOSED)</td>
+<td>✅ PASS</td>
+<td>D-AUDIT-601 SAML: <code>logger.error + raise NotImplementedError</code> verified <code>auth_selector.py:177-183</code>; D-AUDIT-603 pickle: AST scan shows 0 <code>pickle.{loads,dumps,...}</code> calls in <code>data_formats.py</code></td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>Docstring markers cycle-6/D-AUDIT-6XX в русских docstrings</td>
+<td>✅ PASS</td>
+<td>Все 10 маркеров (601–610) присутствуют в русских docstrings</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>No new <code>except Exception: pass</code> introduced</td>
+<td>✅ PASS</td>
+<td>0 bare <code>pass</code> в <code>except Exception</code> блоках cycle-6 files; все имеют <code>logger.warning/error/exception/debug</code></td>
+</tr>
+<tr>
+<td>(f)</td>
+<td>Cycle 1+2+3+4+5 правки (15+ atomic commits) НЕ тронуты</td>
+<td>✅ PASS</td>
+<td><code>git show --name-only 4c0bd0de a360f7a9</code> показывает только cycle-6 scope files; cycle-1..5 files (agent_sandbox.py, rag_query_stats.py, temporal_worker_runtime.py, backend.py, cache.py, cancel_workflow.py, bluegreen compose, etc.) — не в diff</td>
+</tr>
+<tr>
+<td>(g)</td>
+<td>Forbidden files не тронуты</td>
+<td>⚠️ PARTIAL</td>
+<td>s3.py, blue_green.sh, test_blue_green_switch.py — clean; <code>uv.lock</code> ТРОНУТ (-16/+1 net, в т.ч. <code>svcs</code> removal); <code>.security/pip-audit-allowlist.txt</code> — clean (27 active CVE). uv.lock churn reported в D-AUDIT-601 как "pre-existing concurrent work" (consistent с cycle-19 retroactive <code>0e194233</code>); но формально в commit a360f7a9 diff — yellow flag</td>
+</tr>
+<tr>
+<td>(h)</td>
+<td>Pre-existing residual gateway_adapter.py:128-129 НЕ тронут</td>
+<td>✅ PASS</td>
+<td><code>git diff HEAD~2 HEAD -- src/backend/services/ai/gateway_adapter.py</code> пусто; <code>except Exception: pass</code> at 122-123 + AIGatewayProductionWiringError comment at 130 — сохранены</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Все 10 target suites</td>
+<td>✅ PASS</td>
+<td>178 PASS, 1 XFAIL (REST endpoint DEFER-2 documented)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="venvbinpython-per-task-constraint">Тесты (все через <code>.venv/bin/python</code>, per task constraint)<a class="headerlink" href="#venvbinpython-per-task-constraint" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>#</th>
+<th>Результат</th>
+<th>Команда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-AUDIT-601 (SAML)</td>
+<td>11</td>
+<td>✅ 11 PASS</td>
+<td><code>pytest tests/unit/core/auth/test_auth_selector_saml_fail_closed.py tests/unit/services/auth/</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-602 (ScriptRunner RCE)</td>
+<td>19</td>
+<td>✅ 19 PASS</td>
+<td><code>pytest tests/unit/dsl/engine/processors/test_script_runner.py tests/unit/dsl/processors/test_script_runner_rce.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-603 (Pickle RCE)</td>
+<td>8</td>
+<td>✅ 8 PASS</td>
+<td><code>pytest tests/unit/dsl/engine/processors/test_data_formats_msgpack_rce.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-604 (PIIUnmask DI)</td>
+<td>16</td>
+<td>✅ 16 PASS</td>
+<td><code>pytest tests/unit/dsl/engine/processors/agent_dsl/test_pii_mask_unmask.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-605 (Guardrails DI)</td>
+<td>15</td>
+<td>✅ 15 PASS</td>
+<td><code>pytest tests/unit/dsl/engine/processors/agent_dsl/test_guardrails_apply.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-606 (AgentMemory tenant)</td>
+<td>7+1 XFAIL</td>
+<td>✅ 7 PASS + 1 XFAIL</td>
+<td><code>pytest tests/unit/services/ai/agent_memory.py tests/unit/entrypoints/api/v1/endpoints/test_agent_memory_tenant_scope.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-607 (HITL permission/tenant)</td>
+<td>3</td>
+<td>✅ 3 PASS</td>
+<td><code>pytest tests/unit/entrypoints/api/v1/endpoints/test_hitl.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-608 (admin_cron whitelist)</td>
+<td>22</td>
+<td>✅ 22 PASS</td>
+<td><code>pytest tests/unit/entrypoints/api/v1/endpoints/test_admin_cron.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-609 (SSE principal)</td>
+<td>9</td>
+<td>✅ 9 PASS</td>
+<td><code>pytest tests/unit/entrypoints/sse/test_handler_auth_propagation.py</code></td>
+</tr>
+<tr>
+<td>D-AUDIT-610 (outbox+cache)</td>
+<td>78</td>
+<td>✅ 78 PASS</td>
+<td><code>pytest tests/unit/infrastructure/messaging/outbox/ tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code></td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>178+1</strong></td>
+<td><strong>✅ 178 PASS, 1 XFAIL</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>1 XFAIL в D-AUDIT-606 — <code>test_rest_tenant_a_cannot_read_tenant_b_session</code> —
+задокументирован в отчёте 606 как DEFER-2 (REST endpoint facade не извлекает
+tenant_id из RequestContext).</p>
+<hr />
+<h2 id="2-runtime-">2. Runtime-проверки (не из отчётов, своя верификация)<a class="headerlink" href="#2-runtime-" title="Permanent link">&para;</a></h2>
+<h3 id="21-d-audit-601-saml-fail-closed-runtime-verified">2.1 D-AUDIT-601 (SAML fail-CLOSED) — runtime verified<a class="headerlink" href="#21-d-audit-601-saml-fail-closed-runtime-verified" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span><span class="o">,</span><span class="w"> </span><span class="nn">inspect</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.auth.auth_selector</span><span class="w"> </span><span class="kn">import</span> <span class="n">_verify_saml</span><span class="p">,</span> <span class="n">verify_request</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">_verify_saml</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'signature:'</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Source: auth_selector.py:177-183 → logger.error + raise NotImplementedError</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s2">"</span>
+</span></code></pre></div>
+<p>✅ Verified:
+- <code>auth_selector.py:147-183</code> — <code>logger.error("SAML verification not wired in core auth_selector (cycle-6/D-AUDIT-601 SECURITY-P0-001); ...")</code> + <code>raise NotImplementedError("SAML verification not yet wired; use JWT instead")</code>.
+- Cycle-6/D-AUDIT-601 marker присутствует в docstring (lines 156, 167).
+- Pre-fix fake cookie/header принимался как валидный principal (CVE-impersonation).
+- Post-fix — <code>NotImplementedError</code> → <code>verify_request</code> ловит в try/except → middleware deny.</p>
+<h3 id="22-d-audit-602-scriptrunner-rce-runtime-verified">2.2 D-AUDIT-602 (ScriptRunner RCE) — runtime verified<a class="headerlink" href="#22-d-audit-602-scriptrunner-rce-runtime-verified" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"subprocess"</span><span class="w"> </span>src/backend/dsl/engine/processors/script_runner.py
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="m">7</span>:<span class="w">  </span>произвольный<span class="w"> </span>user-supplied<span class="w"> </span>код<span class="w"> </span>через<span class="w"> </span><span class="sb">``</span>asyncio.create_subprocess_exec<span class="sb">``</span>,
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="m">77</span>:<span class="w">        </span>RCE-fix:<span class="w"> </span>subprocess-execution<span class="w"> </span>удалён.<span class="w"> </span>Любой<span class="w"> </span>invocation<span class="w"> </span>считается
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="m">93</span>:<span class="w">            </span><span class="s2">"arbitrary subprocess execution exposes RCE on production routes. "</span>
+</span></code></pre></div>
+<p>✅ Verified:
+- Subprocess execution code REMOVED (only 3 hits — все в docstrings/comments).
+- <code>process()</code> теперь: <code>logger.error(...)</code> + <code>raise NotImplementedError(...)</code> (cycle-6/D-AUDIT-602 marker в format string).
+- <code>__init__</code> и <code>to_spec</code> сохранены для backward-compat (builder.py продолжает работать compile-time).</p>
+<h3 id="23-d-audit-603-pickle-rce-msgpack-ast-verified">2.3 D-AUDIT-603 (Pickle RCE / msgpack) — AST verified<a class="headerlink" href="#23-d-audit-603-pickle-rce-msgpack-ast-verified" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">import ast</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">with open('src/backend/dsl/engine/processors/format_convert/data_formats.py') as f:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="s2">    tree = ast.parse(f.read())</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="s2">for node in ast.walk(tree):</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="s2">    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s2">        if isinstance(node.func.value, ast.Name) and node.func.value.id == 'pickle':</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="s2">            print(f'PICKLE CALL at line {node.lineno}')</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="s2">"</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># → AST scan done (0 hits)</span>
+</span></code></pre></div>
+<p>✅ Verified:
+- 0 вызовов <code>pickle.{loads,load,dumps,dump}</code> в <code>data_formats.py</code>.
+- <code>_to_msgpack</code> / <code>_from_msgpack</code> используют <code>try/except ImportError → ImportError("...requires 'msgpack'...")</code> (тот же паттерн что и <code>_to_parquet</code>/<code>_from_parquet</code>).
+- Cycle-6/D-AUDIT-603 markers в docstring (lines 20, 216, 236).</p>
+<h3 id="24-d-audit-604-piiunmask-di-runtime-verified">2.4 D-AUDIT-604 (PIIUnmask DI) — runtime verified<a class="headerlink" href="#24-d-audit-604-piiunmask-di-runtime-verified" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s2">from src.backend.core.di.providers.ai import set_pii_tokenizer_provider</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">from src.backend.dsl.engine.processors.agent_dsl.pii_unmask import PIIUnmaskProcessor</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s2"># Reset override</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s2">set_pii_tokenizer_provider(None)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s2">print('No provider:', PIIUnmaskProcessor._resolve_tokenizer())  # → None</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="s2"># With override</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="s2">class FakeTok:</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="s2">    async def unmask(self, text, token_map): return text</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="s2">set_pii_tokenizer_provider(lambda: FakeTok())</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="s2">print('With provider:', PIIUnmaskProcessor._resolve_tokenizer().__class__.__name__)</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="s2">"</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c1"># → No provider: None</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># → With provider: FakeTok</span>
+</span></code></pre></div>
+<p>✅ Verified:
+- <code>_resolve_tokenizer()</code> теперь DI resolve, не hardcoded <code>return None</code>.
+- Cycle-6/D-AUDIT-604 marker в docstring (line 168).
+- <code>except Exception</code> блок (line 180) имеет <code>_logger.warning("...resolution failed: %s", exc)</code> (НЕ silent <code>pass</code>).</p>
+<h3 id="25-d-audit-605-guardrails-di-verified">2.5 D-AUDIT-605 (Guardrails DI) — verified<a class="headerlink" href="#25-d-audit-605-guardrails-di-verified" title="Permanent link">&para;</a></h3>
+<p>✅ Verified:
+- <code>GuardrailsApplyProcessor._resolve_runtime()</code> → <code>get_llm_guard_runtime_provider()</code> (line 201).
+- Provider <code>get_llm_guard_runtime_provider()</code> определён в <code>core/di/providers/ai.py:244-269</code> с cycle-6/D-AUDIT-605 marker (line 247).
+- <code>__init__.py:42,49</code> реэкспортирует <code>get_llm_guard_runtime_provider</code> / <code>set_llm_guard_runtime_provider</code>.
+- <code>except Exception</code> в provider (line 260) имеет <code>logging.getLogger(__name__).debug(...)</code> (НЕ silent).</p>
+<h3 id="26-d-audit-606-agentmemory-tenant-runtime-verified">2.6 D-AUDIT-606 (AgentMemory tenant) — runtime verified<a class="headerlink" href="#26-d-audit-606-agentmemory-tenant-runtime-verified" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">import inspect</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">from src.backend.services.ai.agent_memory import AgentMemoryService</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s2">sig = inspect.signature(AgentMemoryService.add_message)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s2">print('add_message:', sig)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s2">print('tenant_id kind:', sig.parameters['tenant_id'].kind)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s2">print('tenant_id default:', sig.parameters['tenant_id'].default)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="s2">"</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># add_message: (self, session_id: 'str', role: 'str', content: 'str', metadata: 'dict[str, Any] | None' = None, *, tenant_id: 'str') -&gt; 'None'</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># tenant_id kind: KEYWORD_ONLY</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1"># tenant_id default: &lt;class 'inspect._empty'&gt;</span>
+</span></code></pre></div>
+<p>✅ Verified:
+- <code>tenant_id</code> — <code>KEYWORD_ONLY</code> с <code>default=inspect._empty</code> (== required, no default).
+- <code>add_message("s", "user", "hi")</code> → <code>TypeError: add_message() missing 1 required keyword-only argument: 'tenant_id'</code>.
+- Mongo doc хранит <code>tenant_id</code> top-level (line 154); query фильтрует по <code>(session_id, tenant_id)</code> (lines 122, 181, 192).
+- <code>_trim_messages</code> тоже фильтрует по tenant (line 192).
+- <code>memory_gateway.py:113</code> пробрасывает <code>tenant_id=tenant_id</code> в <code>add_message</code>.</p>
+<h3 id="27-d-audit-607-hitl-permissiontenant-verified">2.7 D-AUDIT-607 (HITL permission/tenant) — verified<a class="headerlink" href="#27-d-audit-607-hitl-permissiontenant-verified" title="Permanent link">&para;</a></h3>
+<p>✅ Verified:
+- <code>hitl.py:53</code> — <code>router = APIRouter(dependencies=[Depends(require_permission("hitl.resolve"))])</code>.
+- <code>require_permission</code> (lines 31-50) — 401 при отсутствии auth, 403 при отсутствии permission.
+- <code>_ensure_tenant</code> (lines 82-90) — cross-tenant access → 403.
+- <code>_request_tenant_id</code> (lines 67-79) — tenant из auth context, не из query params.
+- Cycle-6/D-AUDIT-607 marker в module docstring (line 13).</p>
+<h3 id="28-d-audit-608-admin_cron-whitelist-runtime-verified">2.8 D-AUDIT-608 (admin_cron whitelist) — runtime verified<a class="headerlink" href="#28-d-audit-608-admin_cron-whitelist-runtime-verified" title="Permanent link">&para;</a></h3>
+<p>✅ Verified:
+- <code>admin_cron.py:89-93</code> — <code>ALLOWED_CALLABLE_MODULES = frozenset({"src.backend.infrastructure.scheduler.scheduled_tasks"})</code>.
+- <code>_resolve_callable</code> (lines 96-117) — проверка <code>module_path not in ALLOWED_CALLABLE_MODULES</code> ДО <code>importlib.import_module</code> (line 113). Whitelist-check → <code>ValueError</code> (line 109).
+- Callable guard (lines 115-116) — non-callable attribute → <code>ValueError</code>.
+- Cycle-6/D-AUDIT-608 markers в docstring (lines 86, 99).</p>
+<h3 id="29-d-audit-609-sse-principalpermissions-verified">2.9 D-AUDIT-609 (SSE principal/permissions) — verified<a class="headerlink" href="#29-d-audit-609-sse-principalpermissions-verified" title="Permanent link">&para;</a></h3>
+<p>✅ Verified:
+- <code>sse/handler.py:179-206</code> — <code>_extract_auth_from_request(request)</code> helper.
+- <code>sse_invoke</code> (line 241) — <code>principal, permissions = _extract_auth_from_request(request)</code>.
+- <code>dispatch_action_or_dsl(...)</code> (line 247) принимает <code>principal=principal, permissions=permissions</code>.
+- Default fail-closed: <code>("", ())</code> (line 203) при отсутствии auth.
+- Cycle-6/D-AUDIT-609 markers в docstring (lines 184, 233).</p>
+<h3 id="210-d-audit-610-outboxcache-tests-runtime-verified">2.10 D-AUDIT-610 (outbox/cache tests) — runtime verified<a class="headerlink" href="#210-d-audit-610-outboxcache-tests-runtime-verified" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/messaging/outbox/<span class="w"> </span>tests/unit/infrastructure/cache/rag/test_embedding_cache.py
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># → 78 passed, 4 warnings in 5.29s</span>
+</span></code></pre></div>
+<p>✅ Verified:
+- <code>test_claim_pending.py:30-42</code> — <code>_StubSessionManager.transaction(self, _session=None)</code> matches production <code>DatabaseSessionManager.transaction(session)</code> signature.
+- <code>test_claim_pending.py:48-56</code> — <code>_stub_sm.get_main_session_manager = lambda *_a, **_kw: ...</code> factory export.
+- <code>test_per_row_claim_and_sweeper.py:30-53</code> — те же pattern fixes (per cycle-86 L10).
+- <code>test_embedding_cache.py</code> уже исправлен в <code>b3c94fa1</code> (cycle-5) — файл НЕ тронут cycle-6.</p>
+<hr />
+<h2 id="3-critical-finding-not-in-cycle-6-reports">3. 🚨 CRITICAL FINDING (NOT in cycle-6 reports)<a class="headerlink" href="#3-critical-finding-not-in-cycle-6-reports" title="Permanent link">&para;</a></h2>
+<h3 id="31-app_factorypy103-undefined-function-call-nameerror-at-startup">3.1 <code>app_factory.py:103</code> — undefined function call → <code>NameError</code> at startup<a class="headerlink" href="#31-app_factorypy103-undefined-function-call-nameerror-at-startup" title="Permanent link">&para;</a></h3>
+<p><strong>Severity:</strong> P0 (production app cannot start)
+<strong>Introduced by:</strong> commit <code>a360f7a9</code>
+<strong>Reported by:</strong> NONE (silent regression)</p>
+<h4 id="diff-cycle-6-commit-a360f7a9">Diff (от cycle-6 commit a360f7a9)<a class="headerlink" href="#diff-cycle-6-commit-a360f7a9" title="Permanent link">&para;</a></h4>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gh">diff --git a/src/backend/plugins/composition/app_factory.py b/src/backend/plugins/composition/app_factory.py</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="gu">@@ -97,6 +97,11 @@ def _configure_application_components(app: FastAPI) -&gt; None:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w"> </span>    if settings.app.monitoring_enabled:
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w"> </span>        setup_monitoring(app=app)
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="gi">+    # B-10 fix (cycle 33): bootstrap Temporal workflow-классов в</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="gi">+    # WorkflowRegistry — иначе ``TemporalWorkflowBackend.replay()``</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="gi">+    # не сможет построить ``Replayer`` (Protocol-mismatch str → type).</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="gi">+    _bootstrap_workflow_registry()</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="gi">+</span>
+</span></code></pre></div>
+<h4 id="runtime-evidence-critical-failure">Runtime evidence (CRITICAL FAILURE)<a class="headerlink" href="#runtime-evidence-critical-failure" title="Permanent link">&para;</a></h4>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s2">from unittest.mock import MagicMock</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="s2">from src.backend.plugins.composition.app_factory import _configure_application_components</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s2">app = MagicMock(); app.state = MagicMock()</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s2">_configure_application_components(app)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s2">"</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Traceback (most recent call last):</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1">#   File "&lt;string&gt;", line 10, in &lt;module&gt;</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c1">#     _configure_application_components(app)</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1">#   File "src/backend/plugins/composition/app_factory.py", line 103, in _configure_application_components</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="c1">#     _bootstrap_workflow_registry()</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="c1"># NameError: name '_bootstrap_workflow_registry' is not defined</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"_bootstrap_workflow_registry"</span><span class="w"> </span>src/backend/<span class="w"> </span>tests/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>src/backend/plugins/composition/app_factory.py:103:<span class="w">    </span>_bootstrap_workflow_registry<span class="o">()</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>tests/unit/infrastructure/workflow/test_replay_registry_cycle33.py:13:B-15<span class="w"> </span>fix<span class="w"> </span><span class="o">(</span>cycle<span class="w"> </span><span class="m">37</span><span class="o">)</span>:<span class="w"> </span>тесты<span class="w"> </span>на<span class="w"> </span><span class="sb">``</span>_bootstrap_workflow_registry<span class="sb">``</span><span class="w"> </span>и
+</span></code></pre></div>
+<p><strong>Результат:</strong> функция <code>_bootstrap_workflow_registry</code> упоминается ТОЛЬКО в
+<code>app_factory.py:103</code> (call site) и в docstring test'а (удалена в cycle 37).
+<strong>В исходниках она не определена НИГДЕ.</strong></p>
+<h4 id="p0">Почему это P0<a class="headerlink" href="#p0" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Ломает app startup</strong> — <code>NameError</code> raised до того, как FastAPI получает
+   жизнеспособное приложение.</li>
+<li><strong>НЕ в отчётах 601-610</strong> — нарушение контракта отчётности (все 10 отчётов
+   утверждают "all targets PASS", но <code>app_factory.py:103</code> НЕ тестируется).</li>
+<li><strong>Лукавый комментарий</strong> — "B-10 fix (cycle 33)" — но <code>_bootstrap_workflow_registry</code>
+   была удалена в <code>cycle 37</code> (per <code>test_replay_registry_cycle33.py:13-16</code>:
+   "тесты на <code>_bootstrap_workflow_registry</code> и <code>_decorator_attr</code> удалены
+   вместе с самим AST-сканером — <code>compile_workflow()</code> теперь регистрирует
+   класс в <code>workflow_registry</code> напрямую (см. emitter.py)").</li>
+</ol>
+<h4 id="context-cycle-33-b-10-fix-14e551e2">Context от cycle-33 B-10 fix (<code>14e551e2</code>):<a class="headerlink" href="#context-cycle-33-b-10-fix-14e551e2" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>fix(workflow): replay() Protocol-mismatch → WorkflowRegistry (cycle 33, B-10)</p>
+</blockquote>
+<p>В HEAD <code>4b5831e4</code> (cycle-5 final) B-10 fix <strong>уже применён</strong> — <code>compile_workflow()</code>
+регистрирует в <code>workflow_registry</code> напрямую (см. emitter.py per cycle-37 B-15).
+Дополнительный <code>_bootstrap_workflow_registry()</code> в <code>app_factory.py</code> <strong>избыточен</strong>
+и <strong>ломает startup</strong>.</p>
+<h4 id="_1">Что должно быть сделано<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<p><strong>Вариант A (предпочтительный, ponytail):</strong> удалить вызов <code>_bootstrap_workflow_registry()</code>
+из <code>app_factory.py:103-106</code> (5 строк). B-10 fix уже применён через compile_workflow → emitter.</p>
+<p><strong>Вариант B:</strong> если вызов действительно нужен — определить функцию
+<code>_bootstrap_workflow_registry()</code> (например, через <code>workflow_registry.bootstrap_from_ast_scanner(...)</code>),
+но <strong>ЗАФИКСИРОВАТЬ в отчёте как D-AUDIT-611</strong>.</p>
+<p><strong>Текущее состояние:</strong> cycle-6 commits <code>4c0bd0de</code> + <code>a360f7a9</code> содержат
+недокументированное изменение, которое ломает production startup. Это
+нарушает AGENTS.md: «commit короткий, Russian-first, без эмодзи» + «Атомарные
+коммиты (одна логическая правка = один коммит)» — одно изменение размазано
+между двумя коммитами без атомарности в отчётности.</p>
+<hr />
+<h2 id="4-per-task-scope">4. Что НЕ проверено (per task scope — НЕ нужно делать)<a class="headerlink" href="#4-per-task-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Не нужно делать git push</li>
+<li>Не нужно менять source</li>
+<li>Не нужно менять lockfile/allowlist/s3.py/blue_green/gateway_adapter.py:128-129</li>
+<li>Не нужно переписывать cycle 1+2+3+4+5 правки</li>
+<li>Не нужно читать отчёты других ревью-агентов</li>
+</ul>
+<hr />
+<h2 id="5-cycle-6-residual-items">5. Что НЕ сделано cycle-6 (residual items, честно)<a class="headerlink" href="#5-cycle-6-residual-items" title="Permanent link">&para;</a></h2>
+<p>Per reports 601-610:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Где задокументировано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MemorySaveProcessor.process</code> (integration.py:96) вызывает <code>add_message</code> без <code>tenant_id</code> → TypeError</td>
+<td>DEFER</td>
+<td>D-AUDIT-606 §7</td>
+</tr>
+<tr>
+<td>REST endpoint facade <code>_AgentMemoryFacade</code> не извлекает tenant_id</td>
+<td>DEFER-2</td>
+<td>D-AUDIT-606 §7</td>
+</tr>
+<tr>
+<td><code>pickle.{loads,load,dumps,dump}</code> AST regression guard</td>
+<td>ADDED</td>
+<td>D-AUDIT-603 §5 test #8</td>
+</tr>
+<tr>
+<td><code>MemorySaveProcessor.process</code> тесты</td>
+<td>NONE</td>
+<td>D-AUDIT-606 §7 (out-of-scope)</td>
+</tr>
+<tr>
+<td><code>PIIMaskProcessor._resolve_tokenizer</code> provider вызывает instance, не factory</td>
+<td>Known limitation</td>
+<td>D-AUDIT-604 §8.1</td>
+</tr>
+<tr>
+<td>SAML SP-side session store полная реализация</td>
+<td>DEFER</td>
+<td>D-AUDIT-601 §9</td>
+</tr>
+<tr>
+<td><code>AuthMethod.OIDC</code></td>
+<td>DEFER (cycle-4 P4-001)</td>
+<td>D-AUDIT-601 §9</td>
+</tr>
+</tbody>
+</table>
+<p>Все residual items явно задокументированы в отчётах — это OK.</p>
+<hr />
+<h2 id="6-concrete-list">6. Незакрытые пункты (concrete list)<a class="headerlink" href="#6-concrete-list" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>🚨 CRITICAL: <code>app_factory.py:103</code> → <code>NameError: name '_bootstrap_workflow_registry' is not defined</code></strong></li>
+<li>File: <code>src/backend/plugins/composition/app_factory.py:103</code></li>
+<li>Fix: удалить 5-строчный блок <code>B-10 fix (cycle 33): bootstrap ...</code> (lines 100-106)</li>
+<li>Альтернатива: добавить <code>def _bootstrap_workflow_registry()</code> definition + новый отчёт D-AUDIT-611</li>
+<li><strong><code>uv.lock</code> churn <code>-16/+1</code> net</strong> — формально в commit a360f7a9 diff, но reports claim "pre-existing concurrent work" (cycle-19 retroactive <code>0e194233</code> это сделал). Verified: <code>uv.lock</code> имеет 17 line changes в a360f7a9 (включая svcs removal + streamlit version constraint). Reports упоминают это в preflight tables как baseline. Yellow flag — расследовать не blocking, но report-attribution может быть cleanup item для cycle-7.</li>
+</ol>
+<hr />
+<h2 id="7-summary">7. Summary<a class="headerlink" href="#7-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Реализованные P0-фиксы</td>
+<td>10/10</td>
+<td>Все runtime-тесты PASS, все markers в Russian docstrings, no test-masking, no silent <code>pass</code></td>
+</tr>
+<tr>
+<td>Незакрытый critical regression</td>
+<td>1</td>
+<td><code>app_factory.py:103</code> → <code>NameError</code> (NOT in any of 10 reports)</td>
+</tr>
+<tr>
+<td>Forbidden files touched</td>
+<td>0</td>
+<td>s3.py, blue_green.sh, gateway_adapter.py:128-129 — clean</td>
+</tr>
+<tr>
+<td>Cycle 1+2+3+4+5 правки тронуты</td>
+<td>0</td>
+<td>agent_sandbox.py, rag_query_stats.py, temporal_worker_runtime.py, etc. — clean</td>
+</tr>
+<tr>
+<td>Total tests PASS</td>
+<td>178</td>
+<td>+1 XFAIL (documented DEFER-2)</td>
+</tr>
+<tr>
+<td>Total tests FAIL</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Runtime integrity</td>
+<td>❌ FAIL</td>
+<td><code>app_factory._configure_application_components(app)</code> raises <code>NameError</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="verdict-fail">VERDICT: <strong>FAIL</strong><a class="headerlink" href="#verdict-fail" title="Permanent link">&para;</a></h2>
+<p>10 P0-фиксов из reports 601-610 — корректные, протестированы, проходят runtime.
+<strong>Однако cycle-6 commits содержат недокументированное изменение</strong> —
+<code>app_factory.py:103</code> вводит <code>NameError</code> при app startup. Это нарушение
+integrity контракта отчётности и критический P0 regression.</p>
+<p><strong>Рекомендация:</strong> удалить <code>_bootstrap_workflow_registry()</code> call из
+<code>app_factory.py:103-106</code> (ponytail: B-10 fix уже применён в <code>compile_workflow</code> →
+<code>emitter.py</code> per cycle-37 B-15), или добавить новый отчёт D-AUDIT-611
+с определением функции.</p>
+<hr />
+<p><em>Reviewer: critic. HEAD: <code>4c0bd0de</code> + <code>a360f7a9</code>. Все runtime-проверки через
+<code>.venv/bin/python</code>. Никаких изменений в source, lockfile, allowlist, s3.py,
+blue_green, pre-existing residual gateway_adapter.py:128-129, или 15+ cycle
+1+2+3+4+5 uncommitted правок. Не читал отчёты других ревью-агентов.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

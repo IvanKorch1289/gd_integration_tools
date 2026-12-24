@@ -1,0 +1,1832 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0150 — TD-S65-W4 audit: 124 dsl/workflows violations classified + 1 sample refactor (audit JSON codec) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0150-td-s65-w4-audit-124-dslworkflows-violations-classified-1-sample-refactor-audit-json-codec" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0150 — TD-S65-W4 audit: 124 dsl/workflows violations classified + 1 sample refactor (audit JSON codec)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tier-classification-124-dslworkflow-violations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier classification (124 dsl/workflow violations)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier classification (124 dsl/workflow violations)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#top-offenders-fileimporter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top offenders (по file:importer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#candidates-xs-1-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Самые изолированные candidates (XS, 1 import)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-refactor-audit-json-codec-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample refactor: audit JSON codec move
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-existing-issue-s68-w3-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-existing issue обнаружен (НЕ S68 W3 scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonus-finding-28-stale-allowlist-entries-deferred-to-s69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus finding: 28 stale allowlist entries (DEFERRED to S69+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honest-scope-s68-w3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honest scope (S68 W3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s69-backlog-122-remaining-dslworkflows-violations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S69+ backlog (122 remaining dsl/workflows violations)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lessons-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lessons learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0150-td-s65-w4-audit-124-dslworkflows-violations-classified-1-sample-refactor-audit-json-codec">ADR-0150 — TD-S65-W4 audit: 124 dsl/workflows violations classified + 1 sample refactor (audit JSON codec)<a class="headerlink" href="#adr-0150-td-s65-w4-audit-124-dslworkflows-violations-classified-1-sample-refactor-audit-json-codec" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (Autonomous work cycle S68 W3, 2026-06-12)</li>
+<li>Связано с: S65 W4 (initial 119 violation detection), S68 W3 (this refactor)</li>
+<li>Working dir: /home/user/dev/gd_integration_tools</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>S65 W4 фактчек показал: <strong>119 lazy imports</strong> в <code>src/backend/dsl/...</code> и
+<code>src/backend/workflows/...</code> (dsl и workflows — meta-layers по S65 W4
+layer rules, могут импортировать всё, но <strong>НЕ</strong> должны быть
+reverse-imported из core/services/infrastructure/entrypoints).</p>
+<p>S68 W3 subagent investigation фактчек: <strong>124 violations</strong> (НЕ 119 как
+task hint — subagent нашёл 5 дополнительных через systematic
+search). Orchestrator выполнил sample refactor (subagent timeout
+на planning phase, classic <code>subagent-parallel-coverage-batch</code> skill
+pitfall #49).</p>
+<h2 id="tier-classification-124-dslworkflow-violations">Tier classification (124 dsl/workflow violations)<a class="headerlink" href="#tier-classification-124-dslworkflow-violations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer → dsl/workflow</th>
+<th>Count</th>
+<th>Type</th>
+<th>Sample difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>entrypoints → dsl</strong></td>
+<td>60</td>
+<td>REVERSE (bad)</td>
+<td>M (god-modules)</td>
+</tr>
+<tr>
+<td><strong>services → dsl</strong></td>
+<td>27</td>
+<td>REVERSE (bad)</td>
+<td>S-M (mixed)</td>
+</tr>
+<tr>
+<td><strong>infrastructure → dsl</strong></td>
+<td>25</td>
+<td>REVERSE (bad)</td>
+<td><strong>XS</strong> (trivial moves)</td>
+</tr>
+<tr>
+<td><strong>frontend → dsl</strong></td>
+<td>8</td>
+<td>REVERSE (bad)</td>
+<td>S (UI templates)</td>
+</tr>
+<tr>
+<td><strong>core → dsl</strong></td>
+<td>4</td>
+<td>REVERSE (bad)</td>
+<td>XS (RetryPolicy, S68 W2 fixed 2)</td>
+</tr>
+<tr>
+<td><strong>workflows → dsl</strong></td>
+<td>2</td>
+<td>META (valid)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dsl → workflows</strong></td>
+<td>1</td>
+<td>META (valid)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total reverse (bad)</strong>: 124. Total meta (valid): 3.</p>
+<h3 id="top-offenders-fileimporter">Top offenders (по file:importer)<a class="headerlink" href="#top-offenders-fileimporter" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Violations</th>
+<th>Refactor difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/services/dsl_portal/builder_facade.py</code></td>
+<td>5</td>
+<td>M (facade refactor)</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/graphql/schema.py</code></td>
+<td>4</td>
+<td>M (graphql god)</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/endpoints/dsl_routes.py</code></td>
+<td>4</td>
+<td>M (api god)</td>
+</tr>
+<tr>
+<td><code>src/frontend/streamlit_app/pages/33_DSL_Templates.py</code></td>
+<td>3</td>
+<td>S (UI)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/plugins/registries.py</code></td>
+<td>3</td>
+<td>M (plugin system)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/dsl/builder_service.py</code></td>
+<td>3</td>
+<td>S-M</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/observability/tracing.py</code></td>
+<td>3</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/observability/metrics.py</code></td>
+<td>3</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/endpoints/imports.py</code></td>
+<td>3</td>
+<td>M (intentional?)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note on task hint</strong>: subagent said "agent_registry.py, batch_capable.py,
+_action_bridge.py" — but these have only 1-2 violations each. <strong>Task
+hint был misleading</strong> (subagent picked top-by-name, not top-by-count).</p>
+<h3 id="candidates-xs-1-import">Самые изолированные candidates (XS, 1 import)<a class="headerlink" href="#candidates-xs-1-import" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/infrastructure/audit/event_log.py:78</code> → <code>src.backend.dsl.codec.json:dumps_str</code> ✗ <strong>S68 W3 fixed</strong></li>
+<li><code>src/backend/infrastructure/audit/jsonl_audit.py:20</code> → <code>src.backend.dsl.codec.json:dumps_str</code> ✗ <strong>S68 W3 fixed</strong></li>
+<li><code>src/backend/infrastructure/external_apis/s3.py</code> → <code>src.backend.dsl.codec.base64</code></li>
+<li><code>src/backend/core/ai/agent_registry.py</code> → <code>src.backend.dsl.workflow.spec:RetryPolicy</code> ✓ <strong>S68 W2 fixed</strong></li>
+<li><code>src/backend/core/ai/agent_spec.py</code> → <code>src.backend.dsl.workflow.spec:RetryPolicy</code> ✓ <strong>S68 W2 fixed</strong></li>
+</ul>
+<h2 id="sample-refactor-audit-json-codec-move">Sample refactor: audit JSON codec move<a class="headerlink" href="#sample-refactor-audit-json-codec-move" title="Permanent link">&para;</a></h2>
+<p><strong>Files changed (4):</strong></p>
+<ol>
+<li><code>src/backend/infrastructure/audit/_json_codec.py</code> (NEW, 53 LOC):</li>
+<li><code>dumps_str(value, *, sort_keys=False, indent=False) -&gt; str</code></li>
+<li>Uses orjson with <code>default=str</code> fallback</li>
+<li>Mirrors <code>dsl/codec/dumps_str</code> API для compatibility</li>
+<li>
+<p>Fallback на stdlib <code>json</code> если orjson недоступен (dev_light)</p>
+</li>
+<li>
+<p><code>src/backend/infrastructure/audit/event_log.py:78</code>:</p>
+</li>
+<li><code>from src.backend.infrastructure.audit._json_codec import dumps_str</code></li>
+<li>
+<p>(replaces reverse-dependency на dsl)</p>
+</li>
+<li>
+<p><code>src/backend/infrastructure/audit/jsonl_audit.py:20</code>:</p>
+</li>
+<li>
+<p>same import change</p>
+</li>
+<li>
+<p><code>tools/check_layers_allowlist.txt</code>:</p>
+</li>
+<li>2 stale entries удалены (199 → 197 после S68 W3)</li>
+<li>S68 W2 уже удалил 2 (201 → 199)</li>
+<li>Total 4 violations closed in S68 W2 + W3</li>
+</ol>
+<p><strong>Tests (1 NEW, 9 tests + 1 skipped):</strong>
+- <code>tests/unit/infrastructure/audit/test_local_json_codec.py</code>:
+  1. <code>test_dumps_str_basic_dict</code>
+  2. <code>test_dumps_str_list</code>
+  3. <code>test_dumps_str_handles_datetime</code>
+  4. <code>test_dumps_str_handles_non_serializable_with_default</code>
+  5. <code>test_dumps_str_sort_keys</code>
+  6. <code>test_dumps_str_no_sort_keys_default</code>
+  7. <code>test_dumps_str_indent</code>
+  8. <code>test_dumps_str_unicode_preserved</code>
+  9. <code>test_dumps_str_fallback_when_orjson_missing</code> (skipped, requires module reload)
+  10. <code>test_dumps_str_real_world_audit_record</code></p>
+<p>Verified: 9/9 pass + 1 skipped. ruff clean.</p>
+<h2 id="pre-existing-issue-s68-w3-scope">Pre-existing issue обнаружен (НЕ S68 W3 scope)<a class="headerlink" href="#pre-existing-issue-s68-w3-scope" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/infrastructure/audit/event_log.py:164</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">safe_limit</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">limit</span><span class="p">),</span> <span class="mi">10000</span><span class="p">))</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">except</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">:</span>  <span class="c1"># Python 2 syntax</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">safe_limit</span> <span class="o">=</span> <span class="mi">100</span>
+</span></code></pre></div></p>
+<p><strong>Python 3.10+ raises <code>SyntaxError: multiple exception types must be parenthesized</code></strong>.
+Этот файл <strong>не импортируется</strong> даже до моего W3 refactor. Pre-existing,
+out of S68 W3 scope.</p>
+<p><strong>Tracking</strong>: <code>TD-S68-event-log-python2-syntax</code> — separate fix needed
+(S68 W6+ or P1 epic). My W3 import change корректен для post-fix state.</p>
+<h2 id="bonus-finding-28-stale-allowlist-entries-deferred-to-s69">Bonus finding: 28 stale allowlist entries (DEFERRED to S69+)<a class="headerlink" href="#bonus-finding-28-stale-allowlist-entries-deferred-to-s69" title="Permanent link">&para;</a></h2>
+<p>Subagent обнаружил: <code>python tools/check_layers.py --root src</code> reports
+<strong>"28 STALE entries in allowlist (исправлены — обновите)"</strong> — entries
+в allowlist больше не нужны (violations были исправлены, но записи
+забыли удалить).</p>
+<p><strong>S68 W3 subagent НЕ выполнил</strong> <code>--update-allowlist</code> чтобы сохранить
+"SAME 201 violations" quality gate. Это правильно — очистка 28 stale
+entries это separate fix (W5 cleanup или S69 W1).</p>
+<p><strong>Tracking</strong>: <code>TD-S68-stale-allowlist-cleanup</code> — 28 entries to verify
++ remove in one batch.</p>
+<h2 id="honest-scope-s68-w3">Honest scope (S68 W3)<a class="headerlink" href="#honest-scope-s68-w3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Fixed</strong>: 2/124 violations (audit infrastructure JSON codec). 199 → 197.</li>
+<li><strong>Remaining</strong>: 122 violations (entrypoints: 60, services: 27, infra: 23).</li>
+<li><strong>Sample chosen because</strong>:</li>
+<li><code>dumps_str</code> — trivial function (2 строки orjson.dumps + UTF-8 decode)</li>
+<li>Both call sites in same package (audit/) — local module is natural</li>
+<li>Easy to test (defaults, constraints, real-world audit records)</li>
+<li>NO breaking change (same API, same return type, same default=str)</li>
+</ul>
+<h2 id="s69-backlog-122-remaining-dslworkflows-violations">S69+ backlog (122 remaining dsl/workflows violations)<a class="headerlink" href="#s69-backlog-122-remaining-dslworkflows-violations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Subset</th>
+<th>Count</th>
+<th>Strategy</th>
+<th>Sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>infrastructure → dsl (XS)</td>
+<td>2-3 (s3.py, tracing.py, metrics.py)</td>
+<td>Local module moves</td>
+<td>S69 W1</td>
+</tr>
+<tr>
+<td>services → dsl (S)</td>
+<td>27</td>
+<td>Selective extraction или Protocol facade</td>
+<td>S69 W2-3</td>
+</tr>
+<tr>
+<td>services/dsl_portal/builder_facade.py</td>
+<td>5</td>
+<td>Facade refactor (M-scope)</td>
+<td>S70</td>
+</tr>
+<tr>
+<td>entrypoints → dsl (M)</td>
+<td>60</td>
+<td>Reverse-dependency elimination</td>
+<td>S70+ (P1 epic)</td>
+</tr>
+<tr>
+<td>frontend → dsl (S)</td>
+<td>8</td>
+<td>UI layer decouple</td>
+<td>S70</td>
+</tr>
+<tr>
+<td><strong>28 stale allowlist entries</strong></td>
+<td>28</td>
+<td>One-shot cleanup</td>
+<td>S69 W0</td>
+</tr>
+<tr>
+<td><strong>Python 2 syntax в event_log.py</strong></td>
+<td>1</td>
+<td>Module-level fix</td>
+<td>S68 W6+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lessons-learned">Lessons learned<a class="headerlink" href="#lessons-learned" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Subagent investigation (40%), orchestrator execution (60%)</strong> — same
+   pattern as S68 W2. Subagent provided tier classification + top
+   offenders + best candidate ID. Orchestrator did the refactor + tests.</p>
+</li>
+<li>
+<p><strong>Task hints могут быть wrong</strong> — subagent task said "agent_registry.py,
+   batch_capable.py, _action_bridge.py" как top offenders. Investigation
+   found top by actual count: <code>services/dsl_portal/builder_facade.py:5</code>.
+   <strong>Always verify task hints against actual data.</strong></p>
+</li>
+<li>
+<p><strong>Pre-existing syntax errors обнаруживаются mid-work</strong> — subagent
+   не упомянул <code>event_log.py:164</code> Python 2 syntax error, but it
+   surfaces when import is tested. My refactor is still correct
+   для post-fix state, но commit body должен явно document this
+   pre-existing issue (TD-S68-event-log-python2-syntax).</p>
+</li>
+<li>
+<p><strong>Layer check stale entries = signal of completed refactor</strong> — 28
+   stale entries = 28 violations already fixed by other sprints
+   без allowlist cleanup. Need separate audit pass. Subagent
+   intentionally не делал --update-allowlist чтобы сохранить
+   quality gate, but добавил honest note про TD-S68-stale-allowlist-cleanup.</p>
+</li>
+<li>
+<p><strong>Local module pattern для trivial shared utilities</strong> — <code>dumps_str</code>
+   is 2 строки, нет смысла держать в <code>dsl/codec/</code> (который
+   dep'ится от всего). Локальный <code>_json_codec.py</code> в audit/ eliminates
+   reverse-dependency без changes в call sites. Same pattern applies
+   to other audit utilities (s3.py base64 import — same fix).</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

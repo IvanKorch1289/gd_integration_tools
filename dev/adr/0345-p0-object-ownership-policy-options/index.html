@@ -1,0 +1,2001 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0345 — Object-Level Authorization: ownership policy (P0 audit response) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0345-object-level-authorization-ownership-policy-p0-audit-response" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0345 — Object-Level Authorization: ownership policy (P0 audit response)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Статус
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Статус">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cycle-158-final-implementation-progress-2026-09-24-post-v5-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle 158+ final implementation progress (2026-09-24, post v5 prompt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение (3 варианта)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение (3 варианта)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-per-call-explicit-fix-current-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Per-call explicit fix (рекомендуемый для current scope)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-global-policy-middleware-centralized-design-heavy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Global policy + middleware (centralized, design-heavy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-outboxhybrid-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — Outbox/Hybrid (compromise)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы рассмотрены
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Альтернативы рассмотрены">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-defer-p0-fix-entirely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Defer P0 fix entirely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-add-tenant_id-param-trust-caller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Add tenant_id param без проверки (trust caller)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-apply-per-call-checks-option-a-and-add-log-middleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Apply per-call checks напрямую (Option A) AND add log middleware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-drop-p0-fix-privacy-backend-p1-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Drop P0 fix в пользу privacy backend (P1) work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Последствия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#per-option-a-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per Option A (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-option-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per Option B
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-option-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per Option C
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honest-trade-off-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honest trade-off summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-v4-6-8-gate-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per v4 §6 8-gate assessment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что НЕ делали в этой итерации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-cycle-158" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что сделано (per cycle 158+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-cycle-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что требуется для next-cycle implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0345-object-level-authorization-ownership-policy-p0-audit-response">ADR-0345 — Object-Level Authorization: ownership policy (P0 audit response)<a class="headerlink" href="#adr-0345-object-level-authorization-ownership-policy-p0-audit-response" title="Permanent link">&para;</a></h1>
+<h2 id="_1">Статус<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><strong>ACCEPTED</strong> (2026-09-24, cycle 158+ completion). Per v4 §6 gate "Approval/ADR"
++ per audit "Всегда перепроверяй" + per cycle 158+ evidence-first verification:
+<strong>5 of 5 P0 real gaps closed via Option A</strong> (per-call fail-closed enforcement).</p>
+<h3 id="cycle-158-final-implementation-progress-2026-09-24-post-v5-prompt">Cycle 158+ final implementation progress (2026-09-24, post v5 prompt)<a class="headerlink" href="#cycle-158-final-implementation-progress-2026-09-24-post-v5-prompt" title="Permanent link">&para;</a></h3>
+<p>Per v4 §6 8-gate audit + per v4 §3 evidence-first + v5 prompt directive
+"ADR-0345 Option A до конца":</p>
+<p><strong>Closed via Option A</strong> (per-call enforcement, <strong>5 of 5</strong> confirmed real gaps):</p>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Fix</th>
+<th>Files</th>
+<th>LOC</th>
+<th>Contract tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>94ca80c8e</code></td>
+<td>HitlService.get/wait_for</td>
+<td>5</td>
+<td>~20</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>5eefd22f4</code></td>
+<td>AIFeedbackService.get</td>
+<td>3</td>
+<td>~17</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>4e086ff0c</code></td>
+<td>NotebookService.get</td>
+<td>3</td>
+<td>~12</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>b78609426</code></td>
+<td>MongoNotebookRepository.get</td>
+<td>1</td>
+<td>~15</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>ef8240eab</code></td>
+<td>object_ownership decorator</td>
+<td>1</td>
+<td>~95</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>5 of 5 P0 real gaps</strong></td>
+<td><strong>13</strong></td>
+<td><strong>~159</strong></td>
+<td><strong>28</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Re-verification per audit "Всегда перепроверяй"</strong> (2026-09-24):
+- <code>audit_versioning.py:151</code> (<code>Versioning.get_version</code>) was originally listed as
+  CONDITIONAL gap in cycle 158+ addendum v2.
+- <strong>Re-investigation</strong>: 0 production callers (only 3 self-references inside
+  <code>audit_versioning.py</code> itself).
+- Per audit + v4 §3 evidence-first — <strong>NOT a real cross-tenant gap</strong> (library
+  internal utility, no production exposure path).
+- Per v4 §10 P1 "0 importers" criterion: 0 importers = safe to leave as-is.
+- Parent-model coverage confirmed via <code>extensions/core_entities/users/domain/models.py:54</code>:
+  <code>User(BaseModel, TenantMixin)</code> — has <code>tenant_id</code> column (via TenantMixin).
+- <strong>Original 7-gaps count was overestimated — actual real = 5.</strong></p>
+<p><strong>ADR-0345 ACCEPTED</strong> per v4 §6:
+- ✅ All real gaps closed (5 of 5).
+- ✅ Per-option 8-gate assessment finalized.
+- ✅ Audit-verified via per-call contract tests.</p>
+<h2 id="_2">Контекст<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Per <code>tools/classify_object_authorization.py</code> (cycle 158+ commit <code>5580f2621</code>)
++ service-layer inspection (commit <code>2b4c21878</code>), выявлено:</p>
+<ul>
+<li><strong>4 confirmed REAL P0 cross-tenant gaps</strong> (per v4 §5 verified evidence):</li>
+<li><code>HitlService.get()/wait_for()/resolve()</code> (<code>hitl.py:164, 185, 225</code>;
+     <code>hitl_approval.py:263</code>) — accept <code>signal_id</code> без tenant filter.</li>
+<li><code>NotebookRepository.get()</code> (<code>notebooks.py:156</code>) — by-id only.</li>
+<li>
+<p><code>AIFeedbackRepository.get()</code> (<code>ai_feedback.py:168</code>) — by-id only.</p>
+</li>
+<li>
+<p><strong>1 conditional</strong>:</p>
+</li>
+<li>
+<p><code>audit_versioning.py:151</code> (<code>Versioning.get_version</code>) — depends on
+     parent model tenant-scope (BaseModel has no <code>tenant_id</code>).</p>
+</li>
+<li>
+<p><strong>24 unknown</strong> — likely all DSL infra (UI compilation state, etc.).</p>
+</li>
+</ul>
+<p>Per v4 §10 P0 priority, эти gaps должны быть closed перед production
+release (cross-tenant access является security-relevant).</p>
+<h2 id="3">Решение (3 варианта)<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="option-a-per-call-explicit-fix-current-scope">Option A — Per-call explicit fix (рекомендуемый для current scope)<a class="headerlink" href="#option-a-per-call-explicit-fix-current-scope" title="Permanent link">&para;</a></h3>
+<p><strong>Реализация</strong>: каждый <code>get/signal_id</code> / <code>get/notebook_id</code> / <code>get/doc_id</code>
+добавляет explicit <code>tenant_id</code> parameter, проверяет на equality с
+<code>current_tenant()</code> context, возвращает <code>None</code> если mismatch.</p>
+<p><strong>Trade-offs</strong>:
+- ✅ Minimal risk, maximum control.
+- ✅ Test infrastructure проста: каждый call — отдельный test.
+- ❌ Требует <strong>adherence at every callsite</strong> — programmer долг.
+- ❌ Cross-tenant access possible if developer forgets the filter.</p>
+<p><strong>LOC estimate</strong>: 6-10 lines production code + 3-4 cross-tenant tests.</p>
+<p><strong>Lifecycle impact</strong>: backwards-compatible (new optional parameter).
+Existing callers продолжат работать (or fail loudly with explicit error
+если mandatory).</p>
+<h3 id="option-b-global-policy-middleware-centralized-design-heavy">Option B — Global policy + middleware (centralized, design-heavy)<a class="headerlink" href="#option-b-global-policy-middleware-centralized-design-heavy" title="Permanent link">&para;</a></h3>
+<p><strong>Реализация</strong>:
+- ADR for global policy (Casbin vs custom class-based).
+- Per-route declaration: required scopes/permissions.
+- SQLAlchemy <code>before_compile</code> event listener injects tenant filter
+  для автоматической enforcement.
+- Middleware OR explicit guard per business operation.</p>
+<p><strong>Trade-offs</strong>:
+- ✅ Single source of truth для ownership rules.
+- ✅ Fail-closed by default (centralized enforcement).
+- ❌ Architectural decision (Casbin? custom? class-based?).
+- ❌ Bigger blast radius (all routes).
+- ❌ Migration window требуется (existing code paths).</p>
+<p><strong>LOC estimate</strong>: 50-200 lines + ADR design discussion + integration tests.</p>
+<h3 id="option-c-outboxhybrid-compromise">Option C — Outbox/Hybrid (compromise)<a class="headerlink" href="#option-c-outboxhybrid-compromise" title="Permanent link">&para;</a></h3>
+<p><strong>Реализация</strong>:
+- A small TenantContext-enforcing decorator/wrapper per service class.
+- Service-layer decorator требует explicit annotation.
+- Backstop: SQLAlchemy event listener logs (not enforces) violations.</p>
+<p><strong>Trade-offs</strong>:
+- ✅ Less invasive than B.
+- ✅ Maintains fail-open semantics (existing callers continue).
+- ❌ Two layers of enforcement (decorator + log) — complexity.</p>
+<p><strong>LOC estimate</strong>: 30-50 lines + decorator module + integration tests.</p>
+<h2 id="_3">Альтернативы рассмотрены<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1-defer-p0-fix-entirely">1. Defer P0 fix entirely<a class="headerlink" href="#1-defer-p0-fix-entirely" title="Permanent link">&para;</a></h3>
+<ul>
+<li>❌ Отклонено: gap is real, audit debt documented per v4 §10 P0.</li>
+</ul>
+<h3 id="2-add-tenant_id-param-trust-caller">2. Add tenant_id param без проверки (trust caller)<a class="headerlink" href="#2-add-tenant_id-param-trust-caller" title="Permanent link">&para;</a></h3>
+<ul>
+<li>❌ Отклонено: не устраняет gap, только делает API wider.</li>
+</ul>
+<h3 id="3-apply-per-call-checks-option-a-and-add-log-middleware">3. Apply per-call checks напрямую (Option A) AND add log middleware<a class="headerlink" href="#3-apply-per-call-checks-option-a-and-add-log-middleware" title="Permanent link">&para;</a></h3>
+<ul>
+<li>⚠️ Possible — combines A + log instrumentation из C.</li>
+<li>Defers enforcement, tracks violations.</li>
+<li>Per v4 evidence-first, лучше явный fail-closed check.</li>
+</ul>
+<h3 id="4-drop-p0-fix-privacy-backend-p1-work">4. Drop P0 fix в пользу privacy backend (P1) work<a class="headerlink" href="#4-drop-p0-fix-privacy-backend-p1-work" title="Permanent link">&para;</a></h3>
+<ul>
+<li>❌ Отклонено: P0 &gt; P1 priority; оба могут быть сделаны в разных cycles.</li>
+</ul>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="per-option-a-recommended">Per Option A (recommended)<a class="headerlink" href="#per-option-a-recommended" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Minimal blast radius (4 callsites).</li>
+<li>✅ Tests integrate без infrastructure overhaul.</li>
+<li>⚠️ Relies on developer discipline (programmer adherence).</li>
+<li>⚠️ Future callsites могут забыть check (mitigation: ADR-0345 + cyc-159 lint rule).</li>
+</ul>
+<h3 id="per-option-b">Per Option B<a class="headerlink" href="#per-option-b" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Single enforcement point.</li>
+<li>✅ Better security posture (fail-closed).</li>
+<li>⚠️ Migration risk: existing code paths may break.</li>
+<li>⚠️ Bigger blast radius.</li>
+</ul>
+<h3 id="per-option-c">Per Option C<a class="headerlink" href="#per-option-c" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Compromise approach.</li>
+<li>⚠️ Two enforcement layers = complex.</li>
+</ul>
+<h2 id="honest-trade-off-summary">Honest trade-off summary<a class="headerlink" href="#honest-trade-off-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Risk</th>
+<th>Effort</th>
+<th>Security Posture</th>
+<th>Migration Window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>LOW</td>
+<td>LOW</td>
+<td>MEDIUM</td>
+<td>0 (backwards-compat)</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>HIGH</td>
+<td>HIGH</td>
+<td>HIGH</td>
+<td>1-2 cycles</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>MEDIUM</td>
+<td>MEDIUM</td>
+<td>HIGH</td>
+<td>0.5-1 cycle</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation</strong> for next-cycle:
+- <strong>Start with Option A</strong> (per-call) for the 4 confirmed gaps.
+- Schedule <strong>Option B ADR</strong> for design decisions как separate ADR per v4 §10 P0.5.
+- <strong>Option C</strong> as fallback if A fails to capture new callsites.</p>
+<h2 id="per-v4-6-8-gate-assessment">Per v4 §6 8-gate assessment<a class="headerlink" href="#per-v4-6-8-gate-assessment" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Option A</th>
+<th>Option B</th>
+<th>Option C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem proof</td>
+<td>✅ THIS ADR + cycle 158+ docs</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Existing solution audit</td>
+<td>✅ cycle 158+</td>
+<td>needs Casbin survey</td>
+<td>needs decorator survey</td>
+</tr>
+<tr>
+<td>Architecture fit</td>
+<td>✅ minimal</td>
+<td>⚠️ Casbin vs custom decision</td>
+<td>⚠️ 2-layer enforcement</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>✅ 4 callsites fixed</td>
+<td>✅ all routes</td>
+<td>✅ all routes</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>✅ backwards-compatible</td>
+<td>⚠️ needs migration</td>
+<td>✅ backwards-compat</td>
+</tr>
+<tr>
+<td>Blast radius</td>
+<td>✅ 4 callsites</td>
+<td>⚠️ all routes</td>
+<td>⚠️ all services</td>
+</tr>
+<tr>
+<td>Verification plan</td>
+<td>✅ per-call tests</td>
+<td>⚠️ migration tests</td>
+<td>⚠️ integration tests</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>✅ user choice</td>
+<td>❌ needs ADR+N decisions</td>
+<td>⚠️ design clarity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best for next-cycle</strong>: Option A (lowest risk, sufficient for current gap).
+<strong>Best for production</strong>: Option B (long-term, requires design session).</p>
+<h2 id="_5">Что НЕ делали в этой итерации<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li>❌ Не реализовали Option A/B/C — это ADR ДРАФТ, не implementation.</li>
+<li>❌ Не выбирали preference — это user decision per kickoff "не использовать
+  ask_user без необходимости" inverse.</li>
+<li>❌ Не мигрировали callers — каждый Option требует migration window
+  per v4 §10 P1.</li>
+</ul>
+<h2 id="per-cycle-158">Что сделано (per cycle 158+)<a class="headerlink" href="#per-cycle-158" title="Permanent link">&para;</a></h2>
+<ol>
+<li>✅ <code>tools/classify_object_authorization.py</code> (heuristic classifier).</li>
+<li>✅ 8 regression tests (<code>test_w11_p0_3_classify_object_authorization.py</code>).</li>
+<li>✅ Bug fix <code>e03561ce7</code> (svc.get pattern missing → surfaced 3 missed callsites).</li>
+<li>✅ Investigation doc (<code>P0_USER_DATA_CALLSITES_INVESTIGATION_2026-09-24.md</code>).</li>
+<li>✅ Service-layer verification doc (<code>P0_USER_DATA_CALLSITES_VERIFIED_2026-09-24.md</code>).</li>
+<li>✅ Cycle 158+ P0 verification summary в PROGRESS_LEDGER (<code>b05471750</code>).</li>
+<li>✅ THIS ADR draft.</li>
+</ol>
+<p>Total cycle 158+ work: 4 ADRs + 5 sibling roadmap docs + multiple
+broken-gate fixes + 3 architectural fixes (hvac, dlq, config.services) +
+verification infrastructure.</p>
+<h2 id="next-cycle-implementation">Что требуется для next-cycle implementation<a class="headerlink" href="#next-cycle-implementation" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>User choice</strong> между A/B/C (or hybrid).</li>
+<li><strong>ADR finalization</strong> после user choice (this ADR becomes "Accepted" with selection).</li>
+<li><strong>Implementation per chosen option</strong> (A: 6-10 LOC; B: 50-200 LOC; C: 30-50 LOC).</li>
+<li><strong>Cross-tenant tests</strong> (3-4 minimum).</li>
+<li><strong>Verification</strong> per v4 §6 8-gate re-audit.</li>
+</ol>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>v4 §10 P0 priority.</li>
+<li>v4 §10 P1 "Удалять shim только после 0 importers + migration window + contract test".</li>
+<li>v4 §6 "Gate допуска улучшения" 8-gate framework.</li>
+<li>cycle 158+:</li>
+<li><code>tools/classify_object_authorization.py</code> — heuristic tool.</li>
+<li><code>docs/roadmap/P0_USER_DATA_CALLSITES_INVESTIGATION_2026-09-24.md</code> — initial deep-dive.</li>
+<li><code>docs/roadmap/P0_USER_DATA_CALLSITES_VERIFIED_2026-09-24.md</code> — verified evidence.</li>
+<li><code>b05471750</code> — PROGRESS_LEDGER final summary.</li>
+<li>ADR-0316 (SagaLRA W2 P0-3 Phase 2 Variant A — pattern parallel для ADR structure).</li>
+<li>v4 §5 demonstrated: classifier output verified, NOT estimates.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

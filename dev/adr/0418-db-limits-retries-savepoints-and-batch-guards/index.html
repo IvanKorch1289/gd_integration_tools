@@ -1,0 +1,1786 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0418 — Лимиты выборки, retry на сериализацию, savepoint'ы и гварды batch-шагов (волна 24, кластер F3) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0418-retry-savepoint-batch-24-f3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0418 — Лимиты выборки, retry на сериализацию, savepoint'ы и гварды batch-шагов (волна 24, кластер F3)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Лимит выборки — на базе, а не после
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-retry-begin-savepoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Retry на сериализацию — только BEGIN-этап; тело — под SAVEPOINT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Таймауты подключения и запроса — по драйверам
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-batch-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Гварды batch-шагов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0418-retry-savepoint-batch-24-f3">ADR-0418 — Лимиты выборки, retry на сериализацию, savepoint'ы и гварды batch-шагов (волна 24, кластер F3)<a class="headerlink" href="#adr-0418-retry-savepoint-batch-24-f3" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 24, кластер F3 — аудит лимитов и надёжности БД)</li>
+<li>Cycle: 183 (волна 24)</li>
+<li>Связан с:</li>
+<li>ADR-0393 (capability-гейт, tenant-скоуп и лимит выборки у DSL-шагов БД — этот ADR доводит лимит до БД и добавляет гварды batch-шагов),</li>
+<li>ADR-0383 / ADR-0386 (fail-closed raw-SQL guard, RLS-скоуп),</li>
+<li>ADR-0382 (тип результата по факту, а не по префиксу SQL; диалектные правила quoting),</li>
+<li>ADR-0381 (driver-specific <code>connect_args</code>: asyncpg / psycopg — расширено на MySQL, MSSQL, Oracle),</li>
+<li>ADR-0365 (канон валидации SQL-идентификаторов),</li>
+<li>ADR-0366 (runtime-резолвер capability),</li>
+<li>ADR-0305 (консолидация circuit breaker'ов), ADR-0399 (единый retry поверх tenacity)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/dsl/engine/processors/_sql_validation.py</code> (общий helper выборки),</li>
+<li><code>src/backend/dsl/engine/processors/components/databasequeryprocessor.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/jdbc_query.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/db_query_external.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/infra_db.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/batch.py</code>,</li>
+<li><code>src/backend/infrastructure/database/session_manager.py</code>,</li>
+<li><code>src/backend/infrastructure/database/database/initializer.py</code>,</li>
+<li><code>tests/unit/dsl/engine/processors/test_adr0418_*.py</code>,</li>
+<li><code>tests/unit/infrastructure/database/test_adr0418_*.py</code></li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Мультироевой аудит (волна 24, кластер F3) нашёл четыре дефекта в слое
+доступа к БД.</p>
+<p><strong>(1) Лимит выборки применялся ПОСЛЕ вытягивания результата [high].</strong>
+<code>MAX_RESULT_ROWS = 1000</code> объявлен ещё в ADR-0393, но ни один шаг его не
+применял «на базе»:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">_mapping</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()]</span>   <span class="c1"># весь результат в память</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">rows</span><span class="p">,</span> <span class="n">truncated</span> <span class="o">=</span> <span class="n">limit_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_max_rows</span><span class="p">)</span>   <span class="c1"># обрезка после</span>
+</span></code></pre></div>
+<p>Проба: <code>rows fetched from DB by fetchall(): 5000</code> → <code>kept after
+limit_rows: 1000</code>. Один <code>SELECT * FROM big_table</code> в DSL-роуте вытягивал
+в память процесса весь результат — DoS по памяти (и «съедание» воркера).
+Затронуты были все четыре SQL-шага: <code>databasequeryprocessor.py:163</code>,
+<code>jdbc_query.py:179</code>, <code>db_query_external.py:255</code>, <code>infra_db.py:198</code>.</p>
+<p><strong>(2) Нет retry на сериализацию и нет savepoint'ов [medium].</strong>
+<code>_RETRYABLE_CONNECT_ERRORS</code> в <code>session_manager.py</code> содержал только
+<code>OperationalError</code> / <code>InterfaceError</code> и срабатывал исключительно на
+этапе <code>connect</code>. PostgreSQL-конфликты сериализации (SQLSTATE <code>40001</code>) и
+дедлоки (<code>40P01</code>) — типичный сценарий двух конкурирующих транзакций —
+не повторялись вовсе: операция падала с первой попытки. <code>begin_nested</code>
+— 0 совпадений по репозиторию: тело транзакции шло без SAVEPOINT,
+поэтому ошибка тела откатывала <strong>всю</strong> транзакцию.</p>
+<p><strong>(3) <code>connect_timeout</code> / <code>command_timeout</code> мертвы для MySQL и MSSQL
+[medium].</strong> <code>DatabaseInitializer._get_connect_args</code> обрабатывал только
+PostgreSQL и Oracle (и у Oracle — только connect-таймаут). Проба:
+<code>mysql async={}</code>, <code>oracle async={'tcp_connect_timeout': 10}</code> —
+statement-timeout'а нет ни там, ни там.</p>
+<p><strong>(4) <code>batch_insert</code> / <code>batch_update</code> / <code>batch_delete</code> — без защитного
+контура [medium].</strong> В отличие от <code>db_crud</code> / <code>db_query</code> у batch-шагов
+не было:
+* <code>required_capability</code> (шаг писал в любую внешнюю БД);
+* квотирования идентификаторов (<code>f"INSERT INTO {self._table} ..."</code>);
+* tenant-скоупа;
+* лимита размера батча;
+* валидного профиля по умолчанию — <code>profile="default"</code> не существует, и
+  каждый такой шаг падал с <code>DatabaseError</code>.</p>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Лимит выборки — на базе, а не после<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Общий helper <code>fetch_limited_rows(result, *, limit)</code> в
+<code>_sql_validation.py</code> забирает из курсора <code>limit + 1</code> строк
+(<code>fetchmany</code>), а не весь результат (<code>fetchall</code>):</p>
+<ul>
+<li><strong>«лишняя» строка — маркер усечения.</strong> Если вернулось <code>limit + 1</code>
+  строк, значит в выборке есть ещё данные: результат помечается
+  усечённым (<code>db_truncated = True</code> в <code>Exchange.properties</code>), а сама
+  <code>limit</code>-я строка в payload <strong>не</strong> попадает. Ошибкой выборка не
+  считается — это штатное поведение «первые N строк»;</li>
+<li>payload не меняет форму (по-прежнему <code>list[dict]</code>), поэтому
+  потребители шагов не ломаются; маркер — отдельное свойство;</li>
+<li>все четыре шага переведены на helper: <code>databasequeryprocessor.py</code>,
+  <code>jdbc_query.py</code>, <code>db_query_external.py</code>, <code>infra_db.py</code>.</li>
+</ul>
+<p><strong>Предел и путь апгрейда (ponytail).</strong> <code>AsyncSession.execute()</code> и
+<code>AsyncConnection.execute()</code> в SQLAlchemy 2.0 возвращают <strong>буферизованный</strong>
+<code>CursorResult</code>: у asyncpg драйвер вытягивает строки в буфер на своей
+стороне. Поэтому ограничение гарантирует, что в память процесса
+попадёт не более <code>limit + 1</code> строк, но не гарантирует, что БД не
+передаст их драйверу. Настоящий «лимит на стороне БД» требует
+<code>LIMIT</code> в SQL либо server-side курсора (<code>session.stream()</code> /
+<code>execution_options(stream_results=True)</code>) — последний поддержан не всеми
+диалектами (aiosqlite — нет) и ломает переносимость, поэтому в этой
+волне не применяется.</p>
+<h3 id="2-retry-begin-savepoint">2. Retry на сериализацию — только BEGIN-этап; тело — под SAVEPOINT<a class="headerlink" href="#2-retry-begin-savepoint" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pg_sqlstate(exc)</code> / <code>is_retryable_transaction_error(exc)</code> — распознавание
+  SQLSTATE из <code>exc.orig</code> (asyncpg: <code>sqlstate</code>, psycopg: <code>sqlstate</code>);
+  повторяемые коды — <code>40001</code> (serialization_failure) и <code>40P01</code>
+  (deadlock_detected);</li>
+<li><code>DatabaseSessionManager.transaction()</code> открывает транзакцию и
+  SAVEPOINT на её тело. <strong>Повтор делается только на этом этапе</strong>: тело
+  транзакции ещё не выполнялось, частичных записей нет — повтор
+  безопасен. Backoff — экспоненциальный, через единый
+  <code>core.resilience.retry.retry_async</code> (tenacity). Тело транзакции
+  <strong>не</strong> переигрывается (оно не идемпотентно);</li>
+<li>ошибка тела откатывает <strong>savepoint</strong> (<code>ROLLBACK TO SAVEPOINT</code>), а не
+  всю транзакцию: внешняя транзакция остаётся открытой, и вызывающий
+  может её продолжить;</li>
+<li><code>retry_async</code> умеет повторять только по типу исключения, поэтому
+  ошибка с распознанным pgcode пере-оборачивается во внутренний маркер
+  <code>RetryableTransactionError</code>, а исходная ошибка БД возвращается
+  вызывающему после исчерпания попыток.</li>
+</ul>
+<h3 id="3">3. Таймауты подключения и запроса — по драйверам<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>СУБД (драйвер)</th>
+<th>connect-timeout</th>
+<th>statement-timeout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL (asyncpg)</td>
+<td><code>timeout</code></td>
+<td><code>command_timeout</code> (было)</td>
+</tr>
+<tr>
+<td>PostgreSQL (psycopg)</td>
+<td><code>connect_timeout</code></td>
+<td><code>options='-c statement_timeout=…'</code> (было)</td>
+</tr>
+<tr>
+<td>MySQL (aiomysql / pymysql)</td>
+<td><code>connect_timeout</code></td>
+<td><code>init_command='SET SESSION max_execution_time=…'</code></td>
+</tr>
+<tr>
+<td>MSSQL (aioodbc / pyodbc)</td>
+<td><code>timeout</code> (ODBC <code>SQL_ATTR_LOGIN_TIMEOUT</code>)</td>
+<td>— (см. предел)</td>
+</tr>
+<tr>
+<td>Oracle (oracledb)</td>
+<td><code>tcp_connect_timeout</code></td>
+<td><code>call_timeout</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Oracle:</strong> <code>call_timeout</code> oracledb <strong>не принимает</strong> в <code>connect()</code>
+  (<code>TypeError: connect_async() got an unexpected keyword argument
+  'call_timeout'</code>) — это свойство уже установленного соединения.
+  Поэтому значение возвращается в <code>_get_connect_args()</code> (единый источник
+  опций), но в <code>connect_args</code> движка не попадает: <code>_engine_kwargs()</code>
+  отделяет такие ключи (<code>_POST_CONNECT_SETTINGS</code>), а
+  <code>_apply_post_connect_settings()</code> выставляет их на соединении через
+  <code>connect</code>-event;</li>
+<li><strong>Пределы (ponytail).</strong> MySQL: <code>max_execution_time</code> действует только на
+  read-only запросы (для DML нужен <code>max_statement_time</code>, MySQL 8.0.26+).
+  MSSQL: лимит времени выполнения запроса (<code>SQL_ATTR_QUERY_TIMEOUT</code>)
+  задаётся per-cursor и через <code>connect_args</code> не передаётся.</li>
+</ul>
+<h3 id="4-batch-">4. Гварды batch-шагов<a class="headerlink" href="#4-batch-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Capability-гейт:</strong> <code>required_capability = "db.write"</code> + <code>auth_check</code>
+  (тот же канон, что у <code>db_crud</code> / <code>db_query</code>);</li>
+<li><strong>Квотирование идентификаторов:</strong> таблица, колонки и ключ оборачиваются
+  в кавычки по правилам диалекта целевой СУБД (канонический квотер
+  <code>db_crud._quote_identifier</code>, ADR-0382). Диалект берётся из
+  <code>bundle.settings.type</code>;</li>
+<li><strong>Tenant-скоуп:</strong> для <strong>основной</strong> БД скоуп определяется автоматически
+  по реестру tenant-aware таблиц (как в <code>db_crud</code>) и обязателен: без
+  tenant-контекста — fail-closed (<code>TenantIsolationError</code>), значение
+  чужого tenant'а в данных — тоже отказ. Для <strong>внешней</strong> БД схема
+  неизвестна, поэтому столбец tenant'а задаётся явно
+  (<code>tenant_column="tenant_id"</code>);</li>
+<li><strong>Лимит батча:</strong> <code>max_batch</code> (по умолчанию <code>MAX_BATCH_ROWS = 1000</code>);
+  превышение — понятная ошибка «разбейте операцию на несколько шагов»;</li>
+<li><strong>Валидный профиль по умолчанию:</strong> <code>profile="default"</code> теперь означает
+  <strong>основную БД приложения</strong> (<code>AUTO_PROFILE</code>) — единственную БД, которая
+  существует всегда. Раньше дефолт указывал на несуществующий профиль
+  внешней БД, и каждый такой шаг падал с <code>DatabaseError</code>. Явно заданный
+  профиль → внешняя БД из реестра (несуществующий профиль даёт понятную
+  ошибку реестра).</li>
+</ul>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Ошибка вместо маркера усечения.</strong> Отклонено: «первые N строк» —
+  штатный режим пагинации; ошибка ломала бы обычные выборки без
+  <code>ORDER BY</code>, а маркер даёт вызывающему ту же информацию без ложной
+  тревоги;</li>
+<li><strong><code>LIMIT</code> в SQL.</strong> Отклонено: шаг принимает произвольный SQL
+  (включая <code>WITH … SELECT</code> и DML с <code>RETURNING</code>), автоматическая
+  вставка <code>LIMIT</code> ломает семантику запроса и не переносима между
+  диалектами;</li>
+<li><strong><code>stream()</code> (server-side cursor).</strong> Отклонено в этой волне: не все
+  диалекты поддерживают server-side курсоры (aiosqlite — нет), поэтому
+  переносимость DSL-шагов падает. Зафиксировано как путь апгрейда;</li>
+<li><strong>Свой retry-цикл в <code>session_manager.py</code>.</strong> Отклонено: проект
+  консолидирует retry поверх tenacity (<code>core.resilience.retry</code>); новая
+  реализация размножила бы две семантики backoff;</li>
+<li><strong>Retry тела транзакции.</strong> Отклонено: тело не идемпотентно — повтор
+  после частичной записи продублировал бы данные. Повтор ограничен
+  BEGIN-этапом;</li>
+<li><strong>Полный откат транзакции вместо savepoint'а.</strong> Отклонено: теряется
+  работа, сделанная до savepoint'а внутри той же транзакции;</li>
+<li><strong>Batch → отдельный профиль по умолчанию из конфигурации.</strong> Отклонено:
+  выбор профиля зависит от окружения; «default» → основная БД
+  детерминирован и всегда валиден.</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> лимит выборки ограничивает память процесса уже на
+  уровне материализации; сериализационные конфликты переживаются
+  повтором вместо отказа операции; ошибка тела транзакции не сбрасывает
+  внешнюю транзакцию; batch-шаги получили capability-гейт, tenant-скоуп,
+  квотирование и лимит размера; дефолтный профиль batch-шага работоспособен;</li>
+<li><strong>Изменения контракта шагов:</strong> появляется свойство <code>db_truncated</code>
+  (<code>True</code>) — сигнал усечения выборки; batch-шаги при отсутствии
+  tenant-контекста на tenant-aware таблице основной БД теперь
+  fail-closed; <code>profile="default"</code> у batch-шагов означает основную БД
+  (для внешних БД профиль указывается явно);</li>
+<li><strong>Ограничения:</strong> statement-timeout для MSSQL (ODBC
+  <code>SQL_ATTR_QUERY_TIMEOUT</code>) не выставляется — требует per-cursor
+  настройки; <code>max_execution_time</code> в MySQL не покрывает DML;
+  драйверная буферизация результата (asyncpg) остаётся — лимит
+  ограничивает память процесса, но не трафик БД→драйвер;</li>
+<li><strong>Совместимость:</strong> SQL-текст batch-шагов теперь содержит кавычки
+  идентификаторов (<code>"orders"</code> вместо <code>orders</code>) — это корректно для всех
+  поддерживаемых диалектов и снимает проблему зарезервированных слов.</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/dsl/engine/processors/test_adr0418_db_result_limits.py</code> —
+  лимит применяется к курсору (<code>fetchmany(limit + 1)</code>), <code>fetchall()</code> не
+  вызывается, маркер усечения выставляется (7 тестов);</li>
+<li><code>tests/unit/infrastructure/database/test_adr0418_transaction_retry_savepoint.py</code> —
+  распознавание pgcode, повтор BEGIN-этапа на <code>40001</code>, откат savepoint
+  без отката всей транзакции (11 тестов);</li>
+<li><code>tests/unit/infrastructure/database/test_adr0418_connect_timeouts.py</code> —
+  <code>connect_args</code> для MySQL / MSSQL / Oracle, post-connect выставление
+  <code>call_timeout</code> (11 тестов);</li>
+<li><code>tests/unit/dsl/engine/processors/test_adr0418_batch_guards.py</code> —
+  capability-гейт, квотирование, tenant-скоуп, лимит батча, профиль по
+  умолчанию (18 тестов);</li>
+<li>гейты: <code>ruff check</code> (0), <code>tools/config_audit.py --scope orphans</code> (0),
+  <code>tools/check_layers.py --strict</code> (41 — без изменений),
+  <code>tools/checks/mypy_budget.py</code> (OK), <code>tools/check_docstrings.py</code> (0).</li>
+</ul>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0393 — capability-гейт, tenant-скоуп и лимит выборки у DSL-шагов БД;</li>
+<li>ADR-0382 — тип результата по факту и диалектные правила quoting;</li>
+<li>ADR-0381 — driver-specific <code>connect_args</code>;</li>
+<li>ADR-0365 — канон валидации SQL-идентификаторов;</li>
+<li>ADR-0366 — runtime-резолвер capability-гейта;</li>
+<li><code>docs/roadmap/PROD_READINESS_GAPS.md</code> — prod-readiness (ревизии волны 24).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

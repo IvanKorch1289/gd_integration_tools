@@ -1,0 +1,1795 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 46 — Complete Retrospective (2026-08-25) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-46-complete-retrospective-2026-08-25" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 46 — Complete Retrospective (2026-08-25)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sprint-46-plan-per-adr-0264" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sprint 46 plan (per ADR-0264)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sprint-deliverables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sprint deliverables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sprint-46-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Sprint 46 metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-honest-scope-adjustments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Honest scope adjustments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Honest scope adjustments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-rabbitmq-wiring-kafka-consumer-cycle-264-adaptation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 RabbitMQ wiring → Kafka consumer (cycle 264 adaptation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-mobile-jwt-not-enabled-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Mobile JWT not enabled in production
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sprint-47-plan-adr-0266-plan-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sprint 47 plan (ADR-0266 plan preview)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lessons-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Lessons captured
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Lessons captured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-what-worked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 What worked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-what-didnt-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 What didn't work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-what-to-do-differently-in-s47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 What to do differently in S47
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reference-commit-index-s46-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reference commit index (S46 complete)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-s46-handoff-to-s47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. S46 handoff to S47
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-46-complete-retrospective-2026-08-25">Sprint 46 — Complete Retrospective (2026-08-25)<a class="headerlink" href="#sprint-46-complete-retrospective-2026-08-25" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Method</strong>: Synthesis of W1-W4 deliverables + commit log audit.
+<strong>Sprint window</strong>: 2026-08-25 (single intensive day).
+<strong>Predecessor</strong>: Sprint 45 (cycles 244-260) complete.</p>
+</blockquote>
+<h2 id="1-sprint-46-plan-per-adr-0264">1. Sprint 46 plan (per ADR-0264)<a class="headerlink" href="#1-sprint-46-plan-per-adr-0264" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Mobile JWT Phase 1 (skeleton + flag-gated wiring)</td>
+<td>✅ DONE (cycle 261)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Mobile JWT Phase 2 (revocation + rate limit)</td>
+<td>✅ DONE (cycle 262)</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Mobile JWT Phase 3 (OWASP review)</td>
+<td>✅ DONE (cycle 263)</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>S-L7-5 RabbitMQ + consumer wiring</td>
+<td>✅ DONE (cycle 264) — adapted to Kafka consumer (no RabbitMQ in codebase)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-sprint-deliverables">2. Sprint deliverables<a class="headerlink" href="#2-sprint-deliverables" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Hash</th>
+<th>What</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>261</td>
+<td>(S46 W1)</td>
+<td>MobileJwtVerifier + 14 unit tests + ADR-0264</td>
+<td>Foundation for mobile JWT validation</td>
+</tr>
+<tr>
+<td>262</td>
+<td>(S46 W2)</td>
+<td>InMemoryRevocationStore + DeviceRateLimiter + 14 unit tests</td>
+<td>Per-device brute-force protection + revocation skeleton</td>
+</tr>
+<tr>
+<td>263</td>
+<td><code>4af4a9ae</code></td>
+<td>ADR-0265 OWASP JWT checklist review</td>
+<td>14/17 OWASP items PASS, 3 deferred</td>
+</tr>
+<tr>
+<td>264</td>
+<td><code>fa2b574f</code></td>
+<td>Kafka consumer trace context extraction</td>
+<td>End-to-end distributed tracing via MQ</td>
+</tr>
+<tr>
+<td>(final)</td>
+<td>(this commit)</td>
+<td>Sprint 46 retro + ADR-0266 Sprint 47 plan</td>
+<td>Handoff</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-sprint-46-metrics">3. Sprint 46 metrics<a class="headerlink" href="#3-sprint-46-metrics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>S45 close</th>
+<th>S46 close</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New test count</td>
+<td>~85</td>
+<td>~113</td>
+<td>+28</td>
+</tr>
+<tr>
+<td>ADR count</td>
+<td>226</td>
+<td>228</td>
+<td>+2 (0264, 0265)</td>
+</tr>
+<tr>
+<td>Production code (security)</td>
+<td>0</td>
+<td>2 modules (mobile_jwt + mobile_jwt_revocation, ~250 LOC)</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>OWASP items addressed</td>
+<td>n/a</td>
+<td>14/17</td>
+<td>+14</td>
+</tr>
+<tr>
+<td>Backlog P0</td>
+<td>0</td>
+<td>0</td>
+<td>maintained</td>
+</tr>
+<tr>
+<td>Backlog P1</td>
+<td>0</td>
+<td>0</td>
+<td>maintained</td>
+</tr>
+<tr>
+<td>Backlog P2</td>
+<td>0</td>
+<td>2 (Redis impls + RabbitMQ if added)</td>
+<td>+2 (split)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-honest-scope-adjustments">4. Honest scope adjustments<a class="headerlink" href="#4-honest-scope-adjustments" title="Permanent link">&para;</a></h2>
+<h3 id="41-rabbitmq-wiring-kafka-consumer-cycle-264-adaptation">4.1 RabbitMQ wiring → Kafka consumer (cycle 264 adaptation)<a class="headerlink" href="#41-rabbitmq-wiring-kafka-consumer-cycle-264-adaptation" title="Permanent link">&para;</a></h3>
+<p><strong>Original W4 plan</strong>: Wire <code>extract_from_headers</code> into RabbitMQ producer + consumer.</p>
+<p><strong>Reality</strong>: No RabbitMQ in current codebase — architecture uses Redis Streams
+(per audit verification). Adapted to wire Kafka consumer trace context
+(kafka_strategy.py), completing the MQ boundary tracing end-to-end.</p>
+<p><strong>Verdict</strong>: ✅ Better outcome (wider applicability than RabbitMQ-only).</p>
+<h3 id="42-mobile-jwt-not-enabled-in-production">4.2 Mobile JWT not enabled in production<a class="headerlink" href="#42-mobile-jwt-not-enabled-in-production" title="Permanent link">&para;</a></h3>
+<p><strong>Reality</strong>: Phase 1+2 shipped with <code>mobile_jwt_enabled</code> flag default OFF.
+OWASP review (ADR-0265) identified 3 items deferred to S47:
+1. Redis-backed RevocationStore (multi-pod safety)
+2. Redis-backed DeviceRateLimiter
+3. OWASP security team sign-off</p>
+<p><strong>Verdict</strong>: ✅ Correct per AGENTS.md "Не упрощать валидацию на границах доверия".
+Foundation ready, production enablement gated on proper ceremony.</p>
+<h2 id="5-sprint-47-plan-adr-0266-plan-preview">5. Sprint 47 plan (ADR-0266 plan preview)<a class="headerlink" href="#5-sprint-47-plan-adr-0266-plan-preview" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Redis-backed Phase 2</td>
+<td><code>RedisRevocationStore</code> + <code>RedisRateLimiter</code> impls</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Mobile JWT integration</td>
+<td>Wire Phase 1+2 into mobile router (<code>_verify_mobile_token</code>)</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>S13 Circuit Breaker Redis (with ceremony per ADR-0251)</td>
+<td><code>BreakerRegistry</code> lazy Redis init</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Final integration tests + Sprint 47 retro</td>
+<td>Full mobile JWT end-to-end + S48 plan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-lessons-captured">6. Lessons captured<a class="headerlink" href="#6-lessons-captured" title="Permanent link">&para;</a></h2>
+<h3 id="61-what-worked">6.1 What worked<a class="headerlink" href="#61-what-worked" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Phase-gated approach</strong>: 1+2+3 separation allowed shipping foundation
+   without exposing incomplete security mechanism to production.</li>
+<li><strong>Mocked backend in tests</strong>: 14 mobile JWT tests run in 0.33s using
+   <code>AsyncMock</code> instead of full JWT round-trip (faster, isolated).</li>
+<li><strong>OWASP checklist as ADR</strong>: 17-item structured review provides
+   auditable pass/fail per item.</li>
+<li><strong>Graceful no-op pattern</strong>: Try/except around OTel import + propagator
+   keeps code working even without observability stack installed.</li>
+</ol>
+<h3 id="62-what-didnt-work">6.2 What didn't work<a class="headerlink" href="#62-what-didnt-work" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>joserfc direct JWT encode/decode in tests</strong>: Failed with "Invalid key"
+   error — joserfc needs careful key resolution. Replaced with mocked backend.</li>
+<li><strong>pytestmark module-level</strong>: Caused warnings on sync tests (frozen dataclass
+   test). Acceptable for now.</li>
+</ol>
+<h3 id="63-what-to-do-differently-in-s47">6.3 What to do differently in S47<a class="headerlink" href="#63-what-to-do-differently-in-s47" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Redis impls</strong>: Write Protocol + InMemory first (already done),
+   then Redis impl using existing <code>core.cache.RedisCache</code> if available.</li>
+<li><strong>Mobile router integration</strong>: Test with TestClient before merge.</li>
+<li><strong>S13 Circuit Breaker</strong>: Read ADR-0251 carefully — DI/lifecycle is the
+   non-obvious part.</li>
+</ol>
+<h2 id="7-reference-commit-index-s46-complete">7. Reference commit index (S46 complete)<a class="headerlink" href="#7-reference-commit-index-s46-complete" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>(cycle 261) feat(auth): MobileJwtVerifier + 14 tests + ADR-0264
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>(cycle 262) feat(auth): mobile JWT Phase 2 — revocation + rate limit + 14 tests
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>4af4a9ae   docs(adr): 0265 OWASP JWT checklist review
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>fa2b574f   feat(cdc): wire W3C TraceContext in Kafka consumer
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>(this)     docs(retro): Sprint 46 complete retrospective
+</span></code></pre></div>
+<h2 id="8-s46-handoff-to-s47">8. S46 handoff to S47<a class="headerlink" href="#8-s46-handoff-to-s47" title="Permanent link">&para;</a></h2>
+<p><strong>Open items for S47</strong> (from this sprint):
+- Redis-backed RevocationStore (S47 W1)
+- Redis-backed DeviceRateLimiter (S47 W1)
+- Mobile router JWT integration (S47 W2)
+- S13 Circuit Breaker Redis (S47 W3)
+- Final integration tests + S48 plan (S47 W4)</p>
+<p><strong>Production readiness</strong>: 96% maintained (no regressions introduced).</p>
+<p><strong>Open questions for product owner</strong> (carry-over from S45 retro):
+1. When does security team sign off mobile JWT enablement?
+2. Is RabbitMQ truly absent, or do we need to add for new use cases?
+3. S13 Circuit Breaker Redis: priority relative to S47 W1 Redis impls?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

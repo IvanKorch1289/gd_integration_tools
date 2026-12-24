@@ -1,0 +1,1799 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0408 — Workflow-DLQ: контракт для исчерпавших попыток шагов + SLA-алертинг (волна 22, кластер B4) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0408-workflow-dlq-sla-22-b4" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0408 — Workflow-DLQ: контракт для исчерпавших попыток шагов + SLA-алертинг (волна 22, кластер B4)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-dlq-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. DLQ-контракт для исчерпанного шага workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sla-alert-gap-wf-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SLA-алертинг: метрика + alert-рул (GAP-WF-4.5 закрыт)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-runnerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Фикс пре-реквизита: runner.py не компилировался
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Честная фиксация в коде и документации
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0408-workflow-dlq-sla-22-b4">ADR-0408 — Workflow-DLQ: контракт для исчерпавших попыток шагов + SLA-алертинг (волна 22, кластер B4)<a class="headerlink" href="#adr-0408-workflow-dlq-sla-22-b4" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 22, кластер B4 — workflow-DLQ и SLA-алертинг)</li>
+<li>Cycle: 181 (волна 22)</li>
+<li>Связан с:</li>
+<li>ADR-0403 (волна 21: удаление мёртвого <code>SlaTracker</code>, честная фиксация «workflow-DLQ не реализована»),</li>
+<li>ADR-0394 (pg-runner: состояния event-log, lease, retry-бюджет <code>max_attempts</code>),</li>
+<li>ADR-0396 (компенсации и бюджет времени workflow — SLA hard-limit как <code>execution_timeout</code>),</li>
+<li>ADR-0399 (workflow-метрики pg-runner),</li>
+<li>ADR-0284 (матрица слоёв: <code>infrastructure → services</code> требует per-ADR)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/infrastructure/workflow/pg_runner_internals/workflow_dlq.py</code> (новый),</li>
+<li><code>src/backend/infrastructure/workflow/pg_runner_internals/__init__.py</code>,</li>
+<li><code>src/backend/infrastructure/workflow/runner.py</code>,</li>
+<li><code>src/backend/infrastructure/workflow/pg_runner_backend.py</code>,</li>
+<li><code>src/backend/core/observability/workflow_sla.py</code> (новый),</li>
+<li><code>src/backend/services/workflows/sla_alerting.py</code>,</li>
+<li><code>docs/ops/workflow-sla-alerts.md</code> (новый — alert-рул),</li>
+<li><code>docs/runbooks/hitl-stuck-workflow.md</code>,</li>
+<li><code>tests/unit/infrastructure/workflow/test_workflow_dlq_wave22.py</code> (новый),</li>
+<li><code>tests/unit/services/workflows/test_workflow_sla_metric_wave22.py</code> (новый)</li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Волна 21 (ADR-0403) зафиксировала два открытых долга по workflow:</p>
+<ol>
+<li><strong>Workflow-DLQ не реализован.</strong> Исчерпание retry-бюджета шага давало
+   терминальный <code>WorkflowStatus.failed</code> + метрику
+   <code>record_workflow_status</code> + текст ошибки в <code>workflow_instances.error</code>,
+   но <strong>нигде не оставалось</strong> самого исчерпанного шага: разбирать его
+   было негде. <code>PgRunnerWorkflowBackend.replay()</code> при этом бросает
+   <code>NotImplementedError</code> — это replay-gate (детерминизм history), а не
+   DLQ.</li>
+<li><strong>SLA-алертинг мёртв (GAP-WF-4.5).</strong> <code>SlaTracker</code> и
+   <code>SlaAlertDispatcher</code> удалены как неинстанцируемый код, а чистая
+   функция <code>evaluate_sla</code> не вызывалась нигде в <code>src/</code> → метрика
+   <code>workflow_sla_compliance_total</code> не эмитилась, Grafana-дашборд
+   <code>workflow_sla_compliance.json</code> и Prometheus-алерты не имели данных.</li>
+</ol>
+<p>Дополнительно (pre-existing, вне заявленного долга, но блокировало
+работу): <code>src/backend/infrastructure/workflow/runner.py</code> не компилировался —
+волна 19 (коммит <code>77b33e0b4</code>, ADR-0398/0399) вернула Python-2 синтаксис
+<code>except asyncio.CancelledError, Exception:</code>. Весь pg-runner стек
+(<code>runner</code>, <code>executor</code>, <code>worker</code>) не импортировался: unit-тесты падали на
+collection.</p>
+<p>Фактическое состояние проверено на волну 22: маршрут «шаг исчерпал
+попытки → терминальный FAILED» живёт в <code>runner.py::_apply_outcome</code>
+(ветки <code>FAILED</code> и <code>PAUSE</code> с <code>attempts &gt;= max_attempts</code>); точка решения о
+SLA — терминальный переход workflow'а, где известны <code>created_at</code>
+инстанса и бюджет времени.</p>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-dlq-workflow">1. DLQ-контракт для исчерпанного шага workflow<a class="headerlink" href="#1-dlq-workflow" title="Permanent link">&para;</a></h3>
+<p>Новый модуль <code>src/backend/infrastructure/workflow/pg_runner_internals/workflow_dlq.py</code>:</p>
+<ul>
+<li><code>build_exhausted_step_envelope(...)</code> — собирает обычный
+  <code>DLQEnvelope</code> (<code>infrastructure/messaging/dlq_base.py</code>) с
+  <code>transport="workflow"</code>:</li>
+<li><code>route_id</code>, <code>tenant_id</code> — из строки workflow-инстанса;</li>
+<li><code>step</code>, <code>attempts</code>, <code>max_attempts</code> — по исчерпавшемуся шагу;</li>
+<li><code>reason</code> — <code>DLQReason.RETRIES_EXHAUSTED</code>;</li>
+<li><code>metadata.payload_keys</code> — <strong>имена</strong> ключей входного payload'а;</li>
+<li><code>original_payload=None</code> — <strong>значения данных workflow в DLQ не
+    попадают</strong> (DLQ — сигнал о потерянном шаге, а не его архив);</li>
+<li><code>WorkflowDLQPublisher</code> — публикация через canonical <code>DLQWriter</code>
+  (тот же контракт, что у HTTP/SOAP/gRPC-транспортов):</li>
+<li><strong>идемпотентность</strong>: <code>dlq_id</code> детерминирован (<code>sha256(instance|step|attempt)</code>
+    — тот же ключ идемпотентности шага, что в event log'е), поэтому
+    повторный запуск того же шага не создаёт вторую запись
+    (<code>InboxDLQWriter</code> → <code>ON CONFLICT (dlq_id) DO NOTHING</code>, плюс
+    in-process дедупликация publisher'а);</li>
+<li>
+<p><strong>fail-loud</strong>: без writer'а — warning-лог + метрика
+    <code>workflow_dlq_publish_total{status="no_writer"}</code>; ошибка записи —
+    <code>status="error"</code>; workflow при этом не падает.</p>
+</li>
+<li>
+<p><strong>Переигровка (вторая половина контракта).</strong> ADR-0403 §Открытое
+  спрашивал: «что переигровывается, где хранится, кто разбирает».
+  Ответ волны 22: переигровывается <strong>исчерпанный шаг</strong> — тот самый,
+  который лежит в DLQ под transport'ом <code>workflow</code>.
+  <code>PgRunnerWorkflowBackend.replay()</code> (ветка <code>NotImplementedError</code>
+  заменена реализацией, ADR-0408) принимает JSON DLQ-записи
+  (<code>{"workflow_id": ..., "step": ..., "attempts": ...}</code>) и:
+  1) пишет событие <code>resumed</code> с <code>attempts_reset=True</code> (сброс
+     retry-бюджета — иначе следующая попытка сразу превысила бы
+     <code>max_attempts</code>, ADR-0398);
+  2) переводит инстанс в <code>pending</code> — runner подхватывает его и
+     исполняет шаг заново;
+  3) fail-loud: нечитаемая запись → <code>ValueError</code>, неизвестный
+     инстанс → <code>KeyError</code>, терминальный статус (<code>succeeded</code>/
+     <code>cancelled</code>) → <code>ValueError</code> («переигровывать нечего»).
+  Temporal-совместимый replay history pg-runner по-прежнему не
+  поддерживает (backend deprecated).</p>
+</li>
+</ul>
+<p>Точка подключения — <code>runner.py</code>: <code>DurableWorkflowRunner</code> получил
+<code>dlq_writer</code> (конструктор) и <code>set_dlq_writer()</code> (DI-мост, как у
+<code>CDCClient</code>). Публикация происходит в двух ветках терминального FAILED
+(<code>FAILED</code> с исчерпанным бюджетом и <code>PAUSE</code> с <code>attempts &gt;=
+max_attempts</code>). Writer по умолчанию — PG-<code>dlq_inbox</code> (тот же
+<code>InboxDLQWriter</code>, что у outbox-DLQ: pg-runner и DLQ живут в одной
+PostgreSQL); он подставляется лениво, поэтому контракт работает без
+правок composition root.</p>
+<h3 id="2-sla-alert-gap-wf-45">2. SLA-алертинг: метрика + alert-рул (GAP-WF-4.5 закрыт)<a class="headerlink" href="#2-sla-alert-gap-wf-45" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/core/observability/workflow_sla.py</code> — единственный
+  источник определения счётчиков (core, чтобы <code>infrastructure</code> не тянул
+  <code>services</code>, а <code>services</code> не зависел от <code>infrastructure</code>):
+  <code>workflow_sla_compliance_total{level=none|soft|hard}</code> и
+  <code>workflow_dlq_publish_total{status}</code>; чистая классификация
+  <code>classify_sla_breach(...)</code>.</li>
+<li><code>services/workflows/sla_alerting.py</code> — <code>evaluate_sla</code> теперь
+  делегирует классификацию и эмиссию метрики в core (без дублей
+  определения счётчика); <code>SlaBreachLevel</code> — алиас общего enum'а.</li>
+<li><strong>Рантайм-путь</strong>: <code>runner.py::_record_sla_compliance</code> оценивает SLA на
+  каждом терминальном переходе workflow'а (<code>succeeded</code> / <code>failed</code>).
+  Бюджет времени: <code>__sla_hard_limit_s</code> → <code>__execution_timeout_s</code>
+  (ADR-0396: <code>execution_timeout</code> = SLA hard-limit) → <code>run_timeout_s</code>
+  спеки workflow'а из реестра workflow'ов. Без бюджета метрика не
+  растёт (нечего оценивать). Soft-лимит (<code>__sla_soft_limit_s</code>)
+  используется, если он задан.</li>
+<li><strong>Alert-рул</strong>: <code>docs/ops/workflow-sla-alerts.md</code> — Prometheus/alertmanager
+  правила (нарушение SLA, деградация compliance, «DLQ не настроен»),
+  порог нарушения — бюджет времени workflow'а, согласованный с SLO
+  роутов (<code>route.toml::slo.timeout_ms</code>), агрегированный порог — error
+  budget 5 % (SLO-цель 95 %).</li>
+<li>Честная оговорка: <strong>эскалация email/Slack по-прежнему не
+  реализована</strong> — канала эскалации в репозитории нет. Уведомление о
+  нарушении приходит через Prometheus-алерт; сам трекер (<code>SlaTracker</code>)
+  не возвращался.</li>
+</ul>
+<h3 id="3-runnerpy">3. Фикс пре-реквизита: <code>runner.py</code> не компилировался<a class="headerlink" href="#3-runnerpy" title="Permanent link">&para;</a></h3>
+<p>Волна 19 оставила Python-2 синтаксис в <code>except</code>; исправлено на
+<code>except (asyncio.CancelledError, Exception):</code> — без этого невозможны ни
+DLQ-контракт, ни SLA-оценка (модуль не импортируется).</p>
+<h3 id="4">4. Честная фиксация в коде и документации<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pg_runner_backend.py</code>: раздел «Workflow-DLQ» переписан — DLQ для
+  исчерпанных шагов <strong>реализован</strong> (ADR-0408); <code>replay()</code> реализован
+  как переигровка исчерпанного шага по DLQ-записи (см. §1) — это
+  различие фиксируется в docstring'е и в тексте ошибок.</li>
+<li><code>docs/runbooks/hitl-stuck-workflow.md</code> приведён к фактической
+  семантике: терминальный <code>FAILED</code> + запись в DLQ + переигровка шага +
+  метрика SLA + alert-рул; формулировка «SLA-алертинг не реализован»
+  заменена на «эскалация email/Slack не реализована, детекция — по
+  метрике и алерту».</li>
+</ul>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Отдельная очередь <code>workflow_dlq</code> (своя таблица/топик).</strong>
+  Отклонено: ADR-0403 фиксирует, что переигровывать шаг нечем
+  (<code>workflow_events</code> — append-only event log, а не очередь
+  недоставленных сообщений). Задача кластера — <strong>сигнал</strong> о
+  потерянном шаге, а не архив и не механизм replay; DLQ-инфраструктура
+  (admin-API <code>/api/v1/admin/dlq/*</code>, cleanup, retention) уже существует
+  и дублировать её — долг.</li>
+<li><strong>Вернуть <code>SlaTracker</code> + dispatcher.</strong> Отклонено (ADR-0403):
+  инстанцировать его негде, канала эскалации нет. Оценка SLA не
+  требует фонового трекера — она выполняется в точке терминального
+  перехода, где данные и так есть.</li>
+<li><strong>Удалить <code>evaluate_sla</code> и дашборд</strong> (вариант «или» из owner-задачи).
+  Отклонено: дашборд <code>workflow_sla_compliance.json</code> и описание
+  feature-флага — вне зоны кластера; удаление сломало бы чужой
+  артефакт.</li>
+<li><strong>Только алерт-рул без кода.</strong> Отклонено: без эмиссии метрики правило
+  не имеет данных — это был бы «тихий зелёный» статус, ровно то, что
+  ADR-0403 называл источником ложной уверенности.</li>
+<li><strong>Новый конфиг-ключ для порога SLA.</strong> Отклонено: конфиг-ключи берутся
+  только из существующих моделей (<code>tools/config_audit.py --scope orphans</code>
+  → 0); порог живёт в существующих настройках SLO роутов.</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>pg-runner снова импортируется</strong>: до фикса <code>runner.py</code> был сломан с
+  волны 19 — unit-тесты workflow'ов падали на collection. Синтаксис
+  волны 19 — pre-existing регрессия, устранена попутно (пре-реквизит
+  контракта).</li>
+<li><strong>Метрики SLA/DLQ регистрируются в дефолтном <code>prometheus_client.REGISTRY</code>
+  явно.</strong> Фабрика <code>core/utils/metrics_registry.py</code> создаёт счётчики с
+  <code>registry=None</code> — в текущей версии prometheus_client такой счётчик
+  <strong>не</strong> попадает в дефолтный REGISTRY и не отдаётся на <code>/metrics</code>
+  (pre-existing долг всего проекта, вне зоны кластера). Явная
+  регистрация идемпотентна (дубликат игнорируется) — после исправления
+  фабрики её нужно убрать.</li>
+<li><strong>Значения данных workflow в DLQ не попадают</strong> — только метаданные
+  (имена ключей). Это осознанное ограничение: DLQ не архив.</li>
+<li><strong>Дубликаты в DLQ исключены</strong> по детерминированному <code>dlq_id</code>
+  (идемпотентность на уровне БД через <code>ON CONFLICT DO NOTHING</code>).</li>
+<li><strong>Семантика <code>replay()</code> у pg-runner изменена</strong>: вместо
+  <code>NotImplementedError</code> — переигровка исчерпанного шага по DLQ-записи.
+  Инвариант Sprint 7 «replay() не должен молча возвращаться» сохранён
+  (некорректный вход → fail-loud <code>ValueError</code>); тест
+  <code>tests/unit/infrastructure/workflow/test_pg_runner_replay_deprecated.py</code>
+  обновлён под новую семантику.</li>
+<li><strong>Вне зоны кластера (требует владельца):</strong></li>
+<li><code>docs/runbooks/dlq-replay.md</code> — утверждает, что workflow-шаги не
+    попадают в DLQ (формулировка волны 20 теперь неверна);</li>
+<li><code>docs/workflows/index.md</code> — раздел «Не реализовано» про workflow-DLQ;</li>
+<li><code>docs/roadmap/PROD_READINESS_GAPS.md</code> / <code>OWNER_TASKS.md</code> — реестр
+    owner-задач (GAP-WF-4.5 закрыт кодом);</li>
+<li><code>docs/adr/INDEX.md</code> — индекс ADR (генерируется отдельно, правилом
+    волны запрещено редактировать);</li>
+<li><code>deploy/</code> — доставка alert-рула в Prometheus (в репозитории нет
+    Prometheus rule-файлов; рул приведён в <code>docs/ops/</code>).</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/infrastructure/workflow/test_workflow_dlq_wave22.py</code> —
+  DLQ-поступление при исчерпании попыток (обе ветки терминального
+  FAILED), отсутствие дублей при повторе, состав envelope'а (в том числе
+  отсутствие значений данных), поведение без writer'а, DLQ-replay
+  (сброс бюджета + возврат в <code>pending</code>, fail-loud на мусорных данных)
+  (падало → зелёное).</li>
+<li><code>tests/unit/services/workflows/test_workflow_sla_metric_wave22.py</code> —
+  метрика SLA при нарушении (<code>level="hard"</code>/<code>"none"</code>), отсутствие метрики
+  без бюджета, эмиссия из чистой функции (падало → зелёное).</li>
+<li><code>tests/unit/services/workflows/test_sla_alerting_removed_wave21.py</code> —
+  трекер по-прежнему удалён; docstring фиксирует метрику + alert-рул;
+  ADR-0408 закрывает GAP-WF-4.5.</li>
+<li><code>tests/unit/infrastructure/workflow/test_pg_runner_backend_dlq_statement.py</code> —
+  <code>replay()</code> — replay-gate, не DLQ; DLQ-контракт в docstring модуля.</li>
+<li>Гейты: <code>ruff</code>; <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> (baseline 41 — без новых нарушений);
+  <code>tools/checks/mypy_budget.py</code> (бюджет 30); <code>tools/check_docstrings.py</code>;
+  <code>tools/generate_adr_index.py --check</code> (ожидаемо требует обновления
+  индекса ADR — владелец волны).</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Доставка alert-рула в Prometheus.</strong> В репозитории нет Prometheus
+   rule-файлов; рул описан в <code>docs/ops/workflow-sla-alerts.md</code>. Владелец:
+   K2 (messaging) + SRE.</li>
+<li><strong>Подключение <code>WorkflowFacade</code> к production-пути</strong> (иначе soft-лимит
+   SLA и <code>SlaPolicy</code> не доезжают до рантайма). Владелец: K3 DSL+Workflow.</li>
+<li><strong>Реестр owner-задач</strong> (<code>docs/roadmap/PROD_READINESS_GAPS.md</code>,
+   <code>docs/roadmap/OWNER_TASKS.md</code>) — обновить статус GAP-WF-4.5 и
+   workflow-DLQ. Владелец: roadmap.</li>
+<li><strong>Фабрика метрик</strong> (<code>core/utils/metrics_registry.py</code>) — счётчики не
+   регистрируются в дефолтном REGISTRY (pre-existing долг всего
+   проекта). Владелец: K2/SRE.</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0403 — удаление мёртвого <code>SlaTracker</code> и честная фиксация
+  «workflow-DLQ не реализована» (этот ADR закрывает оба пункта).</li>
+<li>ADR-0394 — retry-бюджет <code>max_attempts</code> и идемпотентность шага
+  (источник ключа <code>dlq_id</code>).</li>
+<li>ADR-0396 — SLA hard-limit как <code>execution_timeout</code> (бюджет времени
+  workflow'а) и компенсации при терминальном FAILED.</li>
+<li>ADR-0399 — workflow-метрики pg-runner (соседний слой наблюдаемости).</li>
+<li>ADR-0284 — матрица слоёв (per-ADR на межслойные импорты).</li>
+<li><code>docs/ops/workflow-sla-alerts.md</code> — alert-рул волны 22.</li>
+<li><code>docs/runbooks/hitl-stuck-workflow.md</code> — runbook (обновлён).</li>
+<li><code>docs/roadmap/PROD_READINESS_GAPS.md</code> — GAP-WF-4.5.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

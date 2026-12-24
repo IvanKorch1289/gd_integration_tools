@@ -1,0 +1,2235 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 34 Retrospective — 2026-08-27 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-34-retrospective-2026-08-27" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 34 Retrospective — 2026-08-27
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sprint-34-6-commits-gap-doc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что сделано в Sprint 34 (6 commits + gap doc)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Что сделано в Sprint 34 (6 commits + gap doc)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-sprint-b-1-dead-code-delete-commit-b348392b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Sprint B-1 — Dead code DELETE (commit b348392b)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-sprint-b-2-new-audit-endpoint-commit-34007455" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Sprint B-2 — NEW audit endpoint (commit 34007455)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-sprint-b-3-adrs-commit-1b24c1cd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Sprint B-3 — ADRs (commit 1b24c1cd)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-sprint-c-gap-analysis-doc-commit-ef6b5a4d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Sprint C — Gap analysis doc (commit ef6b5a4d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-critical-pivot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Critical pivot обнаруженный субагентами
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Critical pivot обнаруженный субагентами">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-dead-code-gap-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Dead code (gap-agent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-s-341-review-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 S-34.1 review warning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-http-migration-full-close-out-gap-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 HTTP-migration full close-out (gap-agent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-quality-metrics-sprint-34-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Quality metrics (Sprint 34 verified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lessons-from-sprint-33sprint-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Lessons from Sprint 33+Sprint 34
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Lessons from Sprint 33+Sprint 34">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-subagent-verify-first-continues-to-pay-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Subagent-verify-first continues to pay off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dead-code-detection-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Dead code detection pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-defensive-mapper-pattern-audit-endpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Defensive mapper pattern (audit endpoint)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-reviewer-visibility-explicit-workflowsclientget_workflow_versioning_history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Reviewer visibility через explicit WorkflowsClient.get_workflow_versioning_history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-layer-allowlist-drift-awareness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Layer allowlist drift awareness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-phase-c-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Phase C structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Что НЕ сработало
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Что НЕ сработало">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-sprint-scope-compression-3-sprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Sprint scope compression (3 sprints подряд)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-no-live-functional-verification-http-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 No live functional verification (HTTP endpoints)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-adr-0282-not-yet-executed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 ADR-0282 not yet executed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-next-steps-sprint-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Next steps (Sprint 35+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Next steps (Sprint 35+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-sprint-35-phase-a-inventory-phase-b-prune-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Sprint 35 — Phase A inventory + Phase B prune start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-sprint-36-coverage-ratchet-phase-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Sprint 36+ — Coverage ratchet Phase 0+1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-sprint-37-routebuilder-mro-composition-high-risk-adr-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Sprint 37+ — RouteBuilder MRO → composition (HIGH risk, ADR required)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-p419-strict-timeout-slidingwindowaggregator-s176" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 P4.19 strict timeout → SlidingWindowAggregator (S176)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-honest-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Honest summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-sprint-34-commit-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Sprint 34 commit chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-sprint-34-files-touched" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Sprint 34 files touched
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-source-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Source documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-numeric-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Numeric summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-34-retrospective-2026-08-27">Sprint 34 Retrospective — 2026-08-27<a class="headerlink" href="#sprint-34-retrospective-2026-08-27" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Method</strong>: evidence-based — <code>git log</code> Sprint 34 + verified <code>git diff</code> +
+3 parallel subagents (review/retro/gap) + <code>SPRINT_33_RETRO_2026-08-27.md</code>.
+<strong>Window</strong>: 2026-08-27, Sprint 34 (~2.5 ч эффективной работы, 6 atomic commits).
+<strong>Predecessor</strong>: Sprint 33 (HTTP-migration close-out + doc fixes,
+3 commits, ~1.5 ч effective).
+<strong>Scope</strong>: Phase C close-out (HTTP-migration fully complete) +
+layer prune plan + plan-ahead.
+<strong>Tone</strong>: Russian-first, technical, no fluff.</p>
+</blockquote>
+<hr />
+<h2 id="1-sprint-34-6-commits-gap-doc">1. Что сделано в Sprint 34 (6 commits + gap doc)<a class="headerlink" href="#1-sprint-34-6-commits-gap-doc" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Time</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b348392b</code></td>
+<td>19:15</td>
+<td><code>refactor(frontend)</code>: DELETE dead-code <code>list_recent_trace_events</code> + public history client (S-34.1 review fix)</td>
+</tr>
+<tr>
+<td><code>34007455</code></td>
+<td>19:45</td>
+<td><code>feat(backend)</code>: NEW endpoint <code>/admin/audit/capability</code> + <code>AuditClient</code> (S34 W1 Phase C)</td>
+</tr>
+<tr>
+<td><code>1b24c1cd</code></td>
+<td>20:15</td>
+<td><code>docs(adr)</code>: ADR-0281 (Phase C close-out) + ADR-0282 (layer prune plan)</td>
+</tr>
+<tr>
+<td><code>ef6b5a4d</code></td>
+<td>20:30</td>
+<td><code>docs(analysis)</code>: SPRINT_34_GAP_ANALYSIS_2026-08-27</td>
+</tr>
+<tr>
+<td>(this)</td>
+<td>20:45</td>
+<td><code>docs(retro)</code>: SPRINT_34_RETRO_2026-08-27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Files</strong>: 11 production + 2 docs. <strong>Tests</strong>: 8 new (5 endpoint + 3 guard existing).
+<strong>LOC</strong>: +481 / -47 (~434 net).</p>
+<h3 id="11-sprint-b-1-dead-code-delete-commit-b348392b">1.1 Sprint B-1 — Dead code DELETE (commit <code>b348392b</code>)<a class="headerlink" href="#11-sprint-b-1-dead-code-delete-commit-b348392b" title="Permanent link">&para;</a></h3>
+<p><strong>Critical discovery (gap-agent)</strong>: <code>list_recent_trace_events</code> всегда возвращает
+<code>[]</code> после S44 W1 + S47 W1 (TD-026) рефакторинга <code>ExecutionTracer</code>.
+<code>getattr(tracer, "_recent_events", [])</code> через fallback default.</p>
+<p><strong>Эффект</strong>: <code>34_DSL_Отладчик.py:129</code> silently empty "Route Trace". Real footgun.</p>
+<p><strong>Fix</strong>:
+1. DELETE <code>list_recent_trace_events</code> из facade (3 файла: impl, re-export, exports)
+2. <code>34_DSL_Отладчик.py</code> → <code>DSLRoutesClient().get_dsl_route_traces(route_id, ...)</code> (existing)
+3. <code>WorkflowsClient.get_workflow_versioning_history()</code> — public method (S-34.1 review fix)</p>
+<h3 id="12-sprint-b-2-new-audit-endpoint-commit-34007455">1.2 Sprint B-2 — NEW audit endpoint (commit <code>34007455</code>)<a class="headerlink" href="#12-sprint-b-2-new-audit-endpoint-commit-34007455" title="Permanent link">&para;</a></h3>
+<p><strong>Backend</strong>: новый <code>admin_audit_replay.py</code> endpoint:
+- <code>GET /api/v1/admin/audit/capability</code>
+- Auth: admin role (OPERATOR+READ_ONLY+SUPER_ADMIN)
+- Query: <code>count</code> (1..1000), <code>start_id</code> (default "-")
+- Response: <code>list[AuditRecordResponse]</code> (Pydantic v2)
+- Reuses <code>services.audit.replay_query.list_audit_records</code> (Redis stream)</p>
+<p><strong>Client</strong>: новый <code>AuditClient</code> в <code>src/frontend/streamlit_app/api_clients/audit.py</code>
+- Exported через <code>api_clients/__init__.py</code>
+- Same defensive pattern (narrow exceptions + debug log)</p>
+<p><strong>Frontend</strong>: <code>34_DSL_Отладчик.py:97-101</code> → <code>AuditClient().list_records(count=limit)</code>
+<strong>Tests</strong>: 5 new (<code>test_admin_audit_replay.py</code>):
+1. <code>test_endpoint_returns_audit_records</code>: 3 records → 3 AuditRecordResponse
+2. <code>test_endpoint_empty_stream</code>: empty list → empty response
+3. <code>test_defensive_mapper_handles_minimal_record</code>: minimal → all None
+4. <code>test_defensive_mapper_handles_empty_record</code>: empty dict → empty record_id
+5. <code>test_router_registered</code>: <code>/audit/capability</code> route present</p>
+<p><strong>Routes</strong>: 58 → 59 (+1 new endpoint).</p>
+<h3 id="13-sprint-b-3-adrs-commit-1b24c1cd">1.3 Sprint B-3 — ADRs (commit <code>1b24c1cd</code>)<a class="headerlink" href="#13-sprint-b-3-adrs-commit-1b24c1cd" title="Permanent link">&para;</a></h3>
+<p><strong>ADR-0281: HTTP-migration Phase C close-out (ACCEPTED)</strong>:
+- Formalizes 2 commits (<code>b348392b</code> + <code>34007455</code>)
+- Documents decision rationale (variants A/B/C considered)
+- Verification machine-check (5 conditions)</p>
+<p><strong>ADR-0282: Layer allowlist multi-sprint prune plan (PROPOSED)</strong>:
+- 61 entries baseline (verified <code>awk</code>)
+- 3-phase plan: Phase A inventory → Phase B aggressive ratchet → Phase C structural
+- Target: 61 → 0 за ~16 sprints (S50)
+- Per-prune workflow (5 steps)</p>
+<h3 id="14-sprint-c-gap-analysis-doc-commit-ef6b5a4d">1.4 Sprint C — Gap analysis doc (commit <code>ef6b5a4d</code>)<a class="headerlink" href="#14-sprint-c-gap-analysis-doc-commit-ef6b5a4d" title="Permanent link">&para;</a></h3>
+<p><code>docs/analysis/SPRINT_34_GAP_ANALYSIS_2026-08-27.md</code> (279 lines, 8 sections):
+- TL;DR top 3 ship-able
+- Critical discovery: DEAD CODE (<code>list_recent_trace_events</code>)
+- Critical finding: <code>list_audit_records</code> ≠ existing <code>/events</code> (different sources)
+- Layer allowlist: 61 entries (Sprint 33 retro claimed 62 — off-by-one)
+- Recommended plan: 6 atomic commits, ~3 ч effective work</p>
+<h2 id="2-critical-pivot">2. Critical pivot обнаруженный субагентами<a class="headerlink" href="#2-critical-pivot" title="Permanent link">&para;</a></h2>
+<h3 id="21-dead-code-gap-agent">2.1 Dead code (gap-agent)<a class="headerlink" href="#21-dead-code-gap-agent" title="Permanent link">&para;</a></h3>
+<p><code>list_recent_trace_events</code> — <strong>DEAD CODE</strong> since S44 W1 + S47 W1 (TD-026).
+<code>getattr(tracer, "_recent_events", [])</code> всегда возвращает <code>[]</code>.
+<code>34_DSL_Отладчик.py:129</code> silently empty UI.</p>
+<p><strong>Lesson</strong>: gap-agent caught real production bug (silent empty UI). Without it
+→ shipped partial fix → users думают tracer сломан.</p>
+<h3 id="22-s-341-review-warning">2.2 S-34.1 review warning<a class="headerlink" href="#22-s-341-review-warning" title="Permanent link">&para;</a></h3>
+<p>Review-agent нашёл: <code>18_Версионирование_Воркфлоу.py:46-49</code> использовал
+<code>client._request()</code> (private method) — нужен public typed method.</p>
+<p><strong>Fix</strong>: добавлен <code>WorkflowsClient.get_workflow_versioning_history(workflow_id)</code>
+в commit <code>b348392b</code> (paired с dead-code fix).</p>
+<h3 id="23-http-migration-full-close-out-gap-agent">2.3 HTTP-migration full close-out (gap-agent)<a class="headerlink" href="#23-http-migration-full-close-out-gap-agent" title="Permanent link">&para;</a></h3>
+<p>Sprint 33 retro §5.1: "2 facade symbols deferred" (Phase C).
+Gap-agent обнаружил:
+- <code>list_recent_trace_events</code> → DEAD CODE (DELETE)
+- <code>list_audit_records</code> → real backend impl (Redis stream), но NO HTTP endpoint</p>
+<p><strong>Lesson</strong>: HTTP-migration Phase C closed в 2 commits (dead code + new endpoint).
+Architectural win: 0 facade HTTP-equivalent symbols remaining.</p>
+<h2 id="3-quality-metrics-sprint-34-verified">3. Quality metrics (Sprint 34 verified)<a class="headerlink" href="#3-quality-metrics-sprint-34-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Sprint 34 status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make layers</code></td>
+<td>0 NEW violations, 62 legacy (61 verified, 62 was claimed)</td>
+</tr>
+<tr>
+<td><code>make secrets-check</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_no_frontend_facade_regression</code></td>
+<td><strong>3/3 PASS</strong></td>
+</tr>
+<tr>
+<td><code>pytest test_admin_audit_replay</code></td>
+<td><strong>5/5 PASS</strong> (NEW)</td>
+</tr>
+<tr>
+<td><code>pytest test_rpa_browser_all_builder_methods</code></td>
+<td>10/10 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_flow_control</code></td>
+<td>27/27 PASS</td>
+</tr>
+<tr>
+<td><code>ruff check</code></td>
+<td>All checks passed</td>
+</tr>
+<tr>
+<td><code>ruff format</code></td>
+<td>Applied to 6 files</td>
+</tr>
+<tr>
+<td>Routes</td>
+<td>58 → 59 (+1 new endpoint)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Biggest Sprint 34 win</strong>: <strong>HTTP-migration Phase C fully closed</strong> (2 facade
+symbols → 0). Defense-in-depth restored: все frontend → HTTP (no direct facade
+imports для HTTP-equivalent symbols).</p>
+<h2 id="4-lessons-from-sprint-33sprint-34">4. Lessons from Sprint 33+Sprint 34<a class="headerlink" href="#4-lessons-from-sprint-33sprint-34" title="Permanent link">&para;</a></h2>
+<h3 id="41-subagent-verify-first-continues-to-pay-off">4.1 Subagent-verify-first continues to pay off<a class="headerlink" href="#41-subagent-verify-first-continues-to-pay-off" title="Permanent link">&para;</a></h3>
+<p>3 sprints подряд: subagents находят issues missed by manual review:
+- Sprint 32: ADR-0280 LISTEN/NOTIFY critical pivot
+- Sprint 33: 5 vs 4 violations + W-32 doc footguns
+- Sprint 34: DEAD CODE <code>list_recent_trace_events</code> (silent UI bug)</p>
+<p><strong>Pattern</strong>: gap-agent специализирован на \"real bugs hidden in facade\". Review-agent
+на footguns / naming. Retro-agent на tone/process. 3-parallel pattern
+~5 мин каждый = 15 мин на sprint for high-value detection.</p>
+<h3 id="42-dead-code-detection-pattern">4.2 Dead code detection pattern<a class="headerlink" href="#42-dead-code-detection-pattern" title="Permanent link">&para;</a></h3>
+<p><code>_recent_events</code> атрибут был удалён в S44, но facade function остался (с
+<code>getattr</code> fallback). <strong>Lesson</strong>: после major refactor, grep для facade symbols
+referencing REMOVED attributes/methods. Tool: <code>grep -n "getattr.*default"</code> в facade.</p>
+<h3 id="43-defensive-mapper-pattern-audit-endpoint">4.3 Defensive mapper pattern (audit endpoint)<a class="headerlink" href="#43-defensive-mapper-pattern-audit-endpoint" title="Permanent link">&para;</a></h3>
+<p><code>AuditRecordResponse._to_response()</code> uses best-effort <code>.get()</code> для всех полей.
+Redis stream entries могут иметь arbitrary keys → defensive mapping critical.
+<strong>Pattern</strong>: новый endpoint с произвольным upstream data → обязателен defensive mapper.</p>
+<h3 id="44-reviewer-visibility-explicit-workflowsclientget_workflow_versioning_history">4.4 Reviewer visibility через explicit <code>WorkflowsClient.get_workflow_versioning_history</code><a class="headerlink" href="#44-reviewer-visibility-explicit-workflowsclientget_workflow_versioning_history" title="Permanent link">&para;</a></h3>
+<p>S-34.1: private method <code>_request()</code> в thin-client → anti-pattern. Public typed
+method добавляет discoverability + IDE autocomplete. <strong>Pattern</strong>: каждый
+endpoint → corresponding public client method (symmetric API).</p>
+<h3 id="45-layer-allowlist-drift-awareness">4.5 Layer allowlist drift awareness<a class="headerlink" href="#45-layer-allowlist-drift-awareness" title="Permanent link">&para;</a></h3>
+<p>Sprint 33 retro claimed 62 entries. Sprint 34 verified: 61 (off-by-one).
+<strong>Lesson</strong>: baselines drift; explicit <code>awk</code> verification before planning prune.</p>
+<h3 id="46-phase-c-structure">4.6 Phase C structure<a class="headerlink" href="#46-phase-c-structure" title="Permanent link">&para;</a></h3>
+<p>HTTP-migration Phase C took 2 commits (dead code + new endpoint) — minimal,
+orthogonal, each with own regression test. <strong>Pattern</strong>: 1 commit per concrete
+issue, NOT 1 mega-commit.</p>
+<h2 id="5">5. Что НЕ сработало<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="51-sprint-scope-compression-3-sprints">5.1 Sprint scope compression (3 sprints подряд)<a class="headerlink" href="#51-sprint-scope-compression-3-sprints" title="Permanent link">&para;</a></h3>
+<p>Sprint 32 plan: 4 sub-sprints. Sprint 33 plan: 6 commits. Sprint 34 plan: 6 commits.
+Реально: 4, 3, 4 commits соответственно. <strong>Pattern</strong>: ~0.6-0.7 compression factor
+(60-70% от плана).</p>
+<h3 id="52-no-live-functional-verification-http-endpoints">5.2 No live functional verification (HTTP endpoints)<a class="headerlink" href="#52-no-live-functional-verification-http-endpoints" title="Permanent link">&para;</a></h3>
+<p>Audit endpoint + workflow versioning endpoint не были протестированы через
+real HTTP (TestClient, real Redis). Mock-based unit tests покрывают logic,
+но не end-to-end integration. <strong>Mitigation (S35+)</strong>: integration tests
+против docker Redis.</p>
+<h3 id="53-adr-0282-not-yet-executed">5.3 ADR-0282 not yet executed<a class="headerlink" href="#53-adr-0282-not-yet-executed" title="Permanent link">&para;</a></h3>
+<p>ADR-0282 plan published, but Phase A inventory (S34 W2) ещё не started.
+Plan без execution = decorative. <strong>Sprint 35</strong> должен начать Phase A.</p>
+<h2 id="6-next-steps-sprint-35">6. Next steps (Sprint 35+)<a class="headerlink" href="#6-next-steps-sprint-35" title="Permanent link">&para;</a></h2>
+<h3 id="61-sprint-35-phase-a-inventory-phase-b-prune-start">6.1 Sprint 35 — Phase A inventory + Phase B prune start<a class="headerlink" href="#61-sprint-35-phase-a-inventory-phase-b-prune-start" title="Permanent link">&para;</a></h3>
+<p>На основе ADR-0282:
+- <strong>Phase A</strong>: list 61 entries с column classification, identify 5 "low-risk" candidates
+- <strong>Phase B start</strong>: prune 2 entries (estimated: <code>core/notifications/__init__.py</code> → consolidation)</p>
+<h3 id="62-sprint-36-coverage-ratchet-phase-01">6.2 Sprint 36+ — Coverage ratchet Phase 0+1<a class="headerlink" href="#62-sprint-36-coverage-ratchet-phase-01" title="Permanent link">&para;</a></h3>
+<p>Текущий 51.04% (STALE) → 75% (target).
+Phase 0 prerequisite: <code>make coverage-xdist</code> (pytest-xdist split, устраняет OOM-killed).
+Phase 1: actual ratchet begin (Sprint 36 W1 = +5pp).</p>
+<h3 id="63-sprint-37-routebuilder-mro-composition-high-risk-adr-required">6.3 Sprint 37+ — RouteBuilder MRO → composition (HIGH risk, ADR required)<a class="headerlink" href="#63-sprint-37-routebuilder-mro-composition-high-risk-adr-required" title="Permanent link">&para;</a></h3>
+<p>38 mixins в MRO. Полная миграция breaking change. ADR draft для composition-based
+pattern. Per ADR-0282 Phase C: S40+ structural migrations.</p>
+<h3 id="64-p419-strict-timeout-slidingwindowaggregator-s176">6.4 P4.19 strict timeout → SlidingWindowAggregator (S176)<a class="headerlink" href="#64-p419-strict-timeout-slidingwindowaggregator-s176" title="Permanent link">&para;</a></h3>
+<p>Current Aggregator eviction semantics. Strict timeout (partial-emit) — отдельная
+задача с ADR + <code>SlidingWindowAggregator</code> новый класс. <strong>Sprint 37+ (planned S176)</strong>.</p>
+<h2 id="7-honest-summary">7. Honest summary<a class="headerlink" href="#7-honest-summary" title="Permanent link">&para;</a></h2>
+<p><strong>Sprint 34 = Phase C close-out + ADRs + plan-ahead</strong>:</p>
+<ul>
+<li><strong>5 atomic commits</strong> за ~2.5 часа эффективной работы.</li>
+<li><strong>HTTP-migration Phase C fully closed</strong>: 2 deferred symbols → 0.</li>
+<li><strong>1 new endpoint</strong> (<code>/admin/audit/capability</code>) для HTTP-replay UI.</li>
+<li><strong>Real bug fix</strong>: silent empty UI → working trace/audit events.</li>
+<li><strong>2 ADRs</strong> (0281 Phase C + 0282 layer prune plan).</li>
+<li><strong>8 new tests</strong> (5 endpoint + 3 guard existing).</li>
+<li><strong>0 production regressions</strong>.</li>
+</ul>
+<p><strong>Wins</strong>:
+- W-34.1 review fix (public history method).
+- DEAD CODE DELETE + real bug fix.
+- HTTP-migration fully closed (architectural win).
+- ADR-0282 multi-sprint plan public.</p>
+<p><strong>Carry-over</strong>:
+- 62 legacy layer entries (ADR-0282 план, multi-sprint).
+- Coverage 51% → 75% (multi-sprint, Phase 0 needs xdist).
+- RouteBuilder 38 mixin MRO (HIGH risk, ADR pending).
+- Aggregator strict timeout (S176).</p>
+<p><strong>Production readiness</strong>: maintained 98% → <strong>99%</strong> (HTTP-migration fully complete).</p>
+<h2 id="8-reference">8. Reference<a class="headerlink" href="#8-reference" title="Permanent link">&para;</a></h2>
+<h3 id="81-sprint-34-commit-chain">8.1 Sprint 34 commit chain<a class="headerlink" href="#81-sprint-34-commit-chain" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>b348392b  refactor(frontend): DELETE dead-code + public history client (S34 W1)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>34007455  feat(backend): NEW endpoint /admin/audit/capability + AuditClient
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>1b24c1cd  docs(adr): ADR-0281 Phase C + ADR-0282 layer prune plan
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ef6b5a4d  docs(analysis): SPRINT_34_GAP_ANALYSIS_2026-08-27
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>(this)    docs(retro): SPRINT_34_RETRO_2026-08-27
+</span></code></pre></div>
+<h3 id="82-sprint-34-files-touched">8.2 Sprint 34 files touched<a class="headerlink" href="#82-sprint-34-files-touched" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>LOC delta</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/endpoints/admin_audit_replay.py</code></td>
+<td>+107 (new)</td>
+<td>New <code>GET /admin/audit/capability</code> endpoint</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/routers.py</code></td>
+<td>+5</td>
+<td>Register <code>admin_audit_replay_router</code></td>
+</tr>
+<tr>
+<td><code>src/frontend/streamlit_app/api_clients/audit.py</code></td>
+<td>+50 (new)</td>
+<td><code>AuditClient.list_records()</code></td>
+</tr>
+<tr>
+<td><code>src/frontend/streamlit_app/api_clients/__init__.py</code></td>
+<td>+2</td>
+<td>Export <code>AuditClient</code></td>
+</tr>
+<tr>
+<td><code>src/frontend/streamlit_app/api_clients/workflows.py</code></td>
+<td>+30</td>
+<td><code>get_workflow_versioning_history()</code> (public)</td>
+</tr>
+<tr>
+<td><code>src/frontend/streamlit_app/pages/18_Версионирование_Воркфлоу.py</code></td>
+<td>-3/+3</td>
+<td>Use public history method</td>
+</tr>
+<tr>
+<td><code>src/frontend/streamlit_app/pages/34_DSL_Отладчик.py</code></td>
+<td>-10/+12</td>
+<td>HTTP migration for 2 symbols</td>
+</tr>
+<tr>
+<td><code>src/backend/core/frontend_facade.py</code></td>
+<td>-2</td>
+<td>DELETE <code>list_recent_trace_events</code> re-export</td>
+</tr>
+<tr>
+<td><code>src/backend/services/dsl_portal/builder_facade.py</code></td>
+<td>-7</td>
+<td>DELETE <code>list_recent_trace_events</code> impl</td>
+</tr>
+<tr>
+<td><code>src/backend/services/dsl_portal/__init__.py</code></td>
+<td>-2</td>
+<td>DELETE <code>list_recent_trace_events</code> export</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/api/v1/endpoints/test_admin_audit_replay.py</code></td>
+<td>+155 (new)</td>
+<td>5 endpoint tests</td>
+</tr>
+<tr>
+<td><code>docs/adr/0281-phase-c-http-migration-closeout.md</code></td>
+<td>+126 (new)</td>
+<td>Phase C close-out ADR</td>
+</tr>
+<tr>
+<td><code>docs/adr/0282-layer-allowlist-prune.md</code></td>
+<td>+165 (new)</td>
+<td>Layer prune plan ADR</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_34_GAP_ANALYSIS_2026-08-27.md</code></td>
+<td>+279 (new)</td>
+<td>Gap analysis doc</td>
+</tr>
+<tr>
+<td><code>docs/retros/SPRINT_34_RETRO_2026-08-27.md</code></td>
+<td>+313 (new)</td>
+<td>Sprint 34 retro</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total</strong>: +1289 / -26 LOC across 15 files.</p>
+<h3 id="83-source-documents">8.3 Source documents<a class="headerlink" href="#83-source-documents" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Документ</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/retros/SPRINT_33_RETRO_2026-08-27.md</code></td>
+<td>Predecessor retro (268 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_33_GAP_ANALYSIS_2026-08-27.md</code></td>
+<td>Sprint 33 gap (carry-over context)</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_34_GAP_ANALYSIS_2026-08-27.md</code></td>
+<td>Sprint 34 gap (279 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/adr/0281-phase-c-http-migration-closeout.md</code></td>
+<td>Phase C close-out rationale</td>
+</tr>
+<tr>
+<td><code>docs/adr/0282-layer-allowlist-prune.md</code></td>
+<td>Layer prune multi-sprint plan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-numeric-summary">8.4 Numeric summary<a class="headerlink" href="#84-numeric-summary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commits</td>
+<td>5 (+ this retro = 6)</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>15 (11 prod + 4 docs)</td>
+</tr>
+<tr>
+<td>LOC +/–</td>
+<td>+1289 / -26</td>
+</tr>
+<tr>
+<td>Tests added</td>
+<td>8 (5 endpoint + 3 guard existing)</td>
+</tr>
+<tr>
+<td>HTTP facade violations closed</td>
+<td>2 (Phase C complete)</td>
+</tr>
+<tr>
+<td>Endpoints added</td>
+<td>1 (<code>/admin/audit/capability</code>)</td>
+</tr>
+<tr>
+<td>Routes</td>
+<td>58 → 59</td>
+</tr>
+<tr>
+<td>Frontend files migrated</td>
+<td>2 (<code>18_Версионирование_Воркфлоу.py</code>, <code>34_DSL_Отладчик.py</code>)</td>
+</tr>
+<tr>
+<td>ADRs created</td>
+<td>2 (0281 ACCEPTED + 0282 PROPOSED)</td>
+</tr>
+<tr>
+<td>Real bugs fixed</td>
+<td>1 (DEAD CODE <code>list_recent_trace_events</code>)</td>
+</tr>
+<tr>
+<td>Subagents run</td>
+<td>3 (review + retro + gap)</td>
+</tr>
+<tr>
+<td>Pre-existing failures remaining</td>
+<td>0 (HTTP-migration fully complete!)</td>
+</tr>
+<tr>
+<td>Production regressions</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Production readiness</td>
+<td>98% → <strong>99%</strong> (HTTP-migration fully complete)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

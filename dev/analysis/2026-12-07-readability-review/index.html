@@ -1,0 +1,2993 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Читаемость кода: координаты процесса, docstring, дубликаты, найденные дефекты - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#docstring" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Читаемость кода: координаты процесса, docstring, дубликаты, найденные дефекты
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Резюме
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Проверка утверждения о спринт-комментариях
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Что сделано по читаемости
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Найденные дефекты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Сложность функций
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Дубликаты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. «Параметр принят и игнорируется»
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Шумы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-docstring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Битые ссылки в комментариях и docstring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Производительность: статические находки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Независимое ревью и вторая волна правок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Верификация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Решения владельца
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Откат
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приложение A. Кластеры точных дублей ≥ 20 строк (рукописный код)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приложение Б. Производительность: измерения и порядок правок
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="docstring">Читаемость кода: координаты процесса, docstring, дубликаты, найденные дефекты<a class="headerlink" href="#docstring" title="Permanent link">&para;</a></h1>
+<p>Дата: 2026-12-07 (вторая волна — 2026-12-08). Ветка <code>refactor/readability-wave-1</code>
+от <code>master</code> (<code>1f88ecb75</code>), влита до <code>887d407ed</code>; ветка <code>refactor/readability-wave-2</code>
+от <code>cbd13954a</code> — правки по итогам независимого ревью. Точные SHA —
+<code>git log -1 master</code>. Журнал — раздел «Читаемость кода…» в
+<code>docs/audit/2026-11-23-release-rc-hardening.md</code>.</p>
+<h2 id="0">0. Резюме<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Главный факт</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Утверждение «комментарии, завязанные на спринты, излишни» подтверждено: на <code>master</code> было 10 830 координат процесса в комментариях и docstring (3 910 файлов) — сейчас 0 по базовым правилам и 0 по строгим (вне <code>tests/</code>), рэтчет не даёт вернуться</td>
+<td>раздел 1; <code>pytest tests/unit/test_history_marker_ratchet.py -q</code> (30 тестов)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Попутно найдено и исправлено 7 дефектов, не связанных с текстами: бесконечная доставка outbox-событий, никогда не применявшиеся миграции аудита, два нерабочих шага DSL, игнорируемый таймаут, красный pre-push-гейт deadline, три разных класса вместо одного, <code>ai_gateway_enforce</code> без оговорки о legacy-пути</td>
+<td>раздел 3; каждый исправлен коммитом с тестом «красный → зелёный»</td>
+</tr>
+<tr>
+<td>3</td>
+<td>197 модулей с docstring-заглушками после разбиения файлов описаны по коду; удалены 27 мёртвых копий прежнего docstring пакета; 16 осечек кодемода вида «param: — описание» вычищены</td>
+<td>раздел 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Сложность: из 12 558 функций 43 имеют CC ≥ 20. Переработаны две самые громоздкие (<code>_convert</code>: CC 36 → 2; <code>core.api.__getattr__</code>: CC 41 → 4); список остальных — раздел 4</td>
+<td>раздел 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Дубликаты: 44 кластера точных копий ≥ 20 строк в рукописном коде (≈1 500 лишних строк). Устранены 3 (загрузчик плагинов, регистрация outbox, health-проверка sink); остальные — раздел 5</td>
+<td>раздел 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Скан «параметр принят и игнорируется»: 168 функций, где игнорируется параметр, кроме <code>context</code>; большинство — легитимные сигнатуры, 10 требуют решения владельца</td>
+<td>раздел 6, O18</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Производительность: 27 статических находок без измерений; утверждение о cross-tenant кэше опровергнуто</td>
+<td>раздел 9</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Независимое ревью первой волны: 4 MAJOR и 3 MINOR оказались артефактами системного Python 3.12 (проект требует 3.14); подтверждённые находки исправлены второй волной; рэтчет расширен найденными форматами координат</td>
+<td>раздел 10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-">1. Проверка утверждения о спринт-комментариях<a class="headerlink" href="#1-" title="Permanent link">&para;</a></h2>
+<p><strong>Утверждение:</strong> проект не в проде, поэтому комментарии, завязанные на спринты,
+излишни.</p>
+<p><strong>Метод.</strong> Счётчик координат процесса в комментариях и docstring (tokenize + AST):
+«Sprint N», «S.. W..», «cycle N», «Wave N», теги <code>[wave:…]</code>, «спринт/волна/цикл N»,
+ссылки на файл плана и версии roadmap, «Task/Item N», «P0-5», «M1-#9», <code>K-OPS</code>.
+Строковые литералы не считались. Срезы — <code>master</code> (<code>1f88ecb75</code>) и вершина ветки.</p>
+<table>
+<thead>
+<tr>
+<th>Срез</th>
+<th style="text-align: right;">Координат</th>
+<th style="text-align: right;">Файлов</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>master</code> до</td>
+<td style="text-align: right;">10 830</td>
+<td style="text-align: right;">3 910</td>
+</tr>
+<tr>
+<td>после первой волны (по правилам на тот момент)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>после расширения правил (ревью M8) — внейсенное число по строгим правилам вне <code>tests/</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>На <code>master</code>: <code>src/backend</code> 6 576, <code>tests</code> 3 379, <code>tools</code> 396, <code>src/frontend</code> 253,
+<code>extensions</code> 203, остальное — <code>testkit</code>, <code>routes</code>, <code>deploy</code>.</p>
+<p><strong>Вердикт:</strong> подтверждено. Комментарий вида «added in Sprint 171 (M5)» не говорит,
+как код работает сейчас, и через месяц требует сверяться с планом, которого в
+репозитории нет. Что оставлено: идентификаторы документов и находок (<code>ADR-*</code>,
+<code>D-AUDIT-*</code>, <code>TD-*</code>, <code>R-V*</code>, <code>F-*</code>, <code>B-*</code>, <code>G-*</code>), даты и хеши коммитов — они
+проверяемы.</p>
+<p><strong>Расширение правил (вторая волна).</strong> Независимое ревью (M8) показало, что
+исходные правила пропускали форматы: <code>Wave R2</code>/<code>Wave K5</code>/<code>Wave OP-3</code> (буква +
+цифры), <code>pre-Wave 9</code>, дефисные идентификаторы находок (<code>S-30</code>, <code>S-L7-5</code>, <code>W-3</code>,
+<code>M-1</code>, <code>Q18</code>), <code>ITER N</code>, «раунд N», «спринт №N», а также docstrings-атрибуты
+(PEP 224) и не проверяли файлы с синтаксической ошибкой. Инвентаризация
+расширенным сканером нашла ~150 остатков вне <code>tests/</code> (~113 в комментариях и
+docstring, ~35 в строковых литералах — генераторы кода, визарды, заголовки
+UI-страниц, логи). Всё вычищено (коммит <code>53a139386</code>); правила расширены
+(<code>c3da6e821</code>): строгие действуют вне <code>tests/</code> — координаты в тестах часто
+самоссылочные якоря регрессий, их чистка — отдельная волна (O21). Ближайший
+пример слепого пятна: attribute-docstring <code>K-OPS-3: WARN…</code> в
+<code>tools/checks/pre_prod_check.py</code> висела вне зоны старого сканера.</p>
+<p><strong>Ограничение проверки.</strong> Утверждение касается пользы комментариев для читателя;
+она не измерялась — замерена только численность и устранена возможность отката.
+Удаление выполнено посимвольно контролируемо: структура AST каждого коммита
+сравнивалась с предыдущим (строковые литералы заменялись заполнителем, docstring
+исключался); структурно менялись только запланированные рефакторинги.</p>
+<h2 id="2">2. Что сделано по читаемости<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Коммиты</th>
+<th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Координаты в комментариях и docstring</td>
+<td><code>7254ccc2d</code> … <code>1a5701a29</code>, <code>bcf0ae990</code>, <code>3135db4f7</code>, <code>53a139386</code></td>
+<td>codemod по слоям, затем три прохода по остаткам (последний — по расширенным правилам)</td>
+</tr>
+<tr>
+<td>Координаты в пользовательских строках</td>
+<td><code>ddc096105</code>, <code>53a139386</code></td>
+<td>описания feature-флагов и capability, сообщения логов/исключений/deprecation, OpenAPI/CLI help, подписи Streamlit, генераторы кода и визарды</td>
+</tr>
+<tr>
+<td>Тесты, привязанные к координатам</td>
+<td><code>7898accc1</code>, <code>58f5d27e4</code>, <code>c3da6e821</code></td>
+<td>проверки «в docstring есть номер спринта» заменены на проверки публичных имён; Wave-метки в docstring-заголовках тестов убраны</td>
+</tr>
+<tr>
+<td>Пустые <code>if TYPE_CHECKING: pass</code></td>
+<td><code>8b14418fa</code></td>
+<td>110 файлов, +91/−532</td>
+</tr>
+<tr>
+<td>Docstring после <code>from __future__</code></td>
+<td><code>6a4b80144</code></td>
+<td>module docstring снова первый оператор — иначе это не docstring</td>
+</tr>
+<tr>
+<td>Docstring-заглушки разбиения</td>
+<td><code>0d2587d49</code></td>
+<td>197 модулей: «X.py part of Y decomp: N methods → M files, LOC» → ответственность и публичные имена по коду</td>
+</tr>
+<tr>
+<td>Docstrings-заглушки, найденные только под Python 3.14</td>
+<td><code>ddc640574</code></td>
+<td>module docstrings <code>ValidationMixin</code> и <code>ApplyMixin</code>; заодно сняты ложные пометки «extraction» и «263 LOC»</td>
+</tr>
+<tr>
+<td>Мёртвые bare-строки</td>
+<td><code>0d2587d49</code></td>
+<td>27 копий прежнего docstring пакета после импортов (5 пакетов)</td>
+</tr>
+<tr>
+<td>Осечки кодемода</td>
+<td><code>ddc640574</code></td>
+<td>16 docstring-обрывков «param: — описание» (после среза осталось колонка-тире без слова); оборванная строка «History: pattern) …» в <code>core/api/__init__.py</code></td>
+</tr>
+<tr>
+<td>Потерянные при замене ссылки</td>
+<td><code>1952703b8</code></td>
+<td>восстановлены ссылки на ADR и пометка intentional-освобождения фронтенд-файла (на ней построен тест)</td>
+</tr>
+<tr>
+<td>Битые пути</td>
+<td><code>bdfe901e2</code></td>
+<td>32 ссылки в 24 файлах вели на несуществующие файлы</td>
+</tr>
+<tr>
+<td>Экспорт <code>head_health</code></td>
+<td><code>ddc640574</code></td>
+<td>функция используется и <code>WebhookSink</code>, но не была в <code>__all__</code></td>
+</tr>
+<tr>
+<td>Правило</td>
+<td><code>0450fb46e</code>, <code>c3da6e821</code></td>
+<td>D281 в <code>CLAUDE.md</code> и <code>AGENTS.md</code>: комментарий и docstring описывают текущее поведение; границы действия уточнены</td>
+</tr>
+<tr>
+<td>Рэтчет</td>
+<td><code>0450fb46e</code>, <code>c3da6e821</code></td>
+<td>база 0; строгие правила вне <code>tests/</code>; все строковые-выражения (включая docstrings-атрибуты); SyntaxError/TokenError — провал; 30 параметризованных случаев</td>
+</tr>
+</tbody>
+</table>
+<p>Тексты 197 docstrings сверены с исходником автоматически (AST без docstring не
+менялся; имена из docstring есть в модуле или его пакете) и выборочно вручную.
+Найденные при этом расхождения кода и docstring исправлены: описание флага
+<code>ai_gateway_enforce</code> обещало soft-mode, а по коду при <code>False</code> бросается
+<code>AIGatewayEnforcementRequiredError</code> (<code>c68edb4b3</code>; уточнено в <code>5eaeb62a5</code> — у
+DSL-шага <code>.llm_call</code> есть legacy-путь напрямую в AI-агент); <code>get_redis_client</code> и
+<code>get_s3_client</code> назывались singleton, а создают экземпляр на вызов;
+<code>AuthorizationGateway.check</code> описывал делегирование в Casbin/OPA, которого нет
+(<code>0a5906344</code> — decider'ы регистрируются composition-root'ом для <code>authorize()</code>,
+но sync-<code>check()</code> их не видит).</p>
+<h2 id="3">3. Найденные дефекты<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>Каждый пункт — отдельный коммит; тест падает на коде до коммита.</p>
+<table>
+<thead>
+<tr>
+<th>Коммит</th>
+<th>Дефект</th>
+<th>Как проявлялся</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1ae8d07f2</code></td>
+<td>На startup вызывалась старая копия регистрации outbox-диспетчера. Исправление ack (<code>84bc7cfe1</code>) внесено только в <code>outbox_setup.py</code>; тест того исправления грузил файл напрямую, поэтому был зелёным</td>
+<td>При <code>outbox_settings.enabled=True</code>: событие с реальным <code>correlation_id</code> не подтверждалось, lease истекал — событие доставлялось бесконечно; DLQ писался в <code>outbox_messages</code> вместо <code>dlq_inbox</code></td>
+<td><code>test_ack_marks_row_sent_when_message_has_real_correlation_id</code>: на старом коде <code>mark_sent</code> — 0 вызовов</td>
+</tr>
+<tr>
+<td><code>9d658bce3</code> + <code>f2cb7b8b6</code></td>
+<td>Путь к миграциям аудита считался от неверного каталога после переноса; применялся только <code>CREATE TABLE</code></td>
+<td><code>0010_workflow_audit.sql</code> не применялась никогда, молча; <code>0011</code> (колонки <code>actor</code>/<code>duration_ms</code>/<code>parent_workflow_id</code>, которые пишет sink) не применялась приложением вовсе — только <code>docker-entrypoint-initdb.d</code> при развёртывании с нуля; INSERT sink'а падал бы на неизвестных колонках</td>
+<td><code>test_init_applies_all_migrations_then_registers_sink</code>: на старом коде <code>apply_ddl_file</code> — 0 вызовов; применение всех миграций по порядку имён</td>
+</tr>
+<tr>
+<td><code>c9f7e1d1f</code></td>
+<td><code>sink_email</code> передавал <code>kind="email"</code>, которого нет в <code>SinkKind</code>; <code>to_nats_js</code> — <code>kind</code>, отсутствующий в allowlist и в фабрике</td>
+<td>Шаг <code>sink_email</code> всегда проваливался; <code>to_nats_js</code> падал при сборке маршрута</td>
+<td><code>test_sink_kinds_wiring.py</code>: 6 видов через реальную фабрику</td>
+</tr>
+<tr>
+<td><code>0e9142eff</code></td>
+<td>Параметр <code>timeout_seconds</code> макроса <code>safe_action</code> документирован и не использовался</td>
+<td>Действие выполнялось без ограничения по времени</td>
+<td><code>test_safe_action_timeout.py</code>: «зависшее» действие ждали 5 с полностью</td>
+</tr>
+<tr>
+<td><code>dbd750657</code></td>
+<td><code>FileWatchProcessor</code> и <code>ImageOcrProcessor</code> не учитывали бюджет deadline запроса</td>
+<td>Блокирующий pre-push-гейт <code>check_deadline_propagation --strict</code> красный на <code>master</code> (legacy = 2, exit 1); шаг ждал полный таймаут при истёкшем бюджете</td>
+<td>4 теста в <code>test_wait_for_deadline_focused.py</code>; гейт: legacy 2 → 0, exit 0</td>
+</tr>
+<tr>
+<td><code>be9e1cbd7</code></td>
+<td>После разбиения <code>LoadedPlugin</code> и <code>PluginInventoryConflictError</code> объявлены по три раза</td>
+<td><code>isinstance</code> по записи, импортированной из <code>loader.loading</code>, всегда <code>False</code>; <code>except</code> по чужой копии не ловил ошибку</td>
+<td><code>TestLoaderTypesSingleClass</code>: на старом коде 2 красных</td>
+</tr>
+<tr>
+<td><code>be0871ec4</code></td>
+<td>Admin-API плагинов ищет у <code>PluginLoader</code> несуществующий <code>get_instance</code> и всегда отдаёт демонстрационные данные</td>
+<td><code>/api/v1/plugins</code> показывает фиктивные <code>core_entities</code>/<code>credit_workflow</code></td>
+<td>Добавлен warning; подключение реестра — O15</td>
+</tr>
+</tbody>
+</table>
+<p>Замечание по сообщениям коммитов (m12 ревью): в <code>9d658bce3</code> и <code>0d2587d49</code>
+формулировки «миграция не применялась нигде» и «снимались docstring'ы» были
+неточны (миграции применяет prod-compose при init; снимались не все docstring'ы).
+История не переписывалась; верные формулировки — здесь и в журнале.</p>
+<h2 id="4">4. Сложность функций<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p><code>crapper --no-coverage</code> по <code>src/backend</code>: 12 558 функций.</p>
+<table>
+<thead>
+<tr>
+<th>CC</th>
+<th style="text-align: right;">≥ 10</th>
+<th style="text-align: right;">≥ 15</th>
+<th style="text-align: right;">≥ 20</th>
+<th style="text-align: right;">≥ 25</th>
+<th style="text-align: right;">≥ 30</th>
+<th style="text-align: right;">≥ 40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>функций</td>
+<td style="text-align: right;">492</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Переработано:</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Было</th>
+<th>Стало</th>
+<th>Коммит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FormatConvertProcessor._convert</code></td>
+<td>CC 36, 74 строки — цепочка <code>if</code> по парам форматов</td>
+<td>CC 2, 5 строк — диспетчер по реестру направлений</td>
+<td><code>83491e090</code></td>
+</tr>
+<tr>
+<td><code>core.api.__getattr__</code></td>
+<td>CC 41, 218 строк — 41 ветка <code>if name ==</code></td>
+<td>CC 4, 16 строк — таблица ленивых импортов</td>
+<td><code>cc463a6d3</code></td>
+</tr>
+</tbody>
+</table>
+<p>Остальное топ-10 (кандидаты, не трогались — каждый требует отдельного плана и
+тестов поведения):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">CC</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">46</td>
+<td><code>_patch_rpc_methods</code> — <code>entrypoints/grpc/grpc_server</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td><code>PollCDCBackend.subscribe</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td><code>_register_pools_in_unified_manager</code> — <code>setup_infra/pools.py</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td><code>SagaLRAProcessor.process</code>; <code>StructlogGraylogBackend.configure</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td><code>DataQualityEngine._check_rule</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><code>init_application_logging</code>; <code>run_shutdown</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><code>LLMCallProcessor.process</code></td>
+</tr>
+</tbody>
+</table>
+<p>Метрики гейта CRAP не снимались: покрытие для изменённых функций считалось
+только в серии (раздел 11).</p>
+<h2 id="5">5. Дубликаты<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p><code>dryer --min-lines 8</code> по <code>src/backend</code>: 4 006 пар, из них 1 972 точных. Блоки
+≥ 20 строк образуют 48 кластеров; 4 из них — сгенерированный protobuf и миграции
+(не трогаются). Рукописных кластеров — 44, ≈1 540 лишних строк.</p>
+<p>Устранено в этой ветке:</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Коммит</th>
+<th style="text-align: right;">Лишних строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LoadedPlugin</code>, <code>PluginInventoryConflictError</code> ×3 → объявлены один раз, реэкспорт</td>
+<td><code>be9e1cbd7</code></td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td>Регистрация outbox-диспетчера ×2 → одна функция, реэкспорт</td>
+<td><code>1ae8d07f2</code></td>
+<td style="text-align: right;">123</td>
+</tr>
+<tr>
+<td><code>health()</code> у <code>HttpSink</code>/<code>WebhookSink</code> → <code>head_health()</code></td>
+<td><code>96e0cbeab</code></td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+<p>Крупнейшие оставшиеся кластеры (полный список — приложение A):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Лишних строк ~</th>
+<th style="text-align: right;">Блок</th>
+<th>Файлы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">55</td>
+<td><code>entrypoints/mcp/namespaces/{analytics,credit,system}_mcp.py</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">83 + 66 + 53 + 42 + 23</td>
+<td style="text-align: right;">23–53</td>
+<td><code>dsl/commands/setup/registers_{integrations,workflow,domains}.py</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">37</td>
+<td><code>services/ai/rag/multimodal/_legacy.py</code> (внутри файла)</td>
+</tr>
+<tr>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">33</td>
+<td><code>dsl/builders/{data_store,template_engine}.py</code>, <code>builders/transport/persistence.py</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">26</td>
+<td><code>dsl/builders/ai_rpa/banking_scripts.py</code> (×4 внутри файла)</td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">25</td>
+<td><code>dsl/workflow/builder/gateway_mixin.py</code> (×3)</td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">46</td>
+<td><code>dsl/builders/sources_mixin/{messaging,streaming}_sources_mixin.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Почему не устранены: прямых тестов на большинство кластеров нет (для
+<code>pii_mask</code>/<code>pii_unmask</code>, <code>send_file</code>, <code>messaging_sources_mixin</code>, <code>banking_scripts</code>
+— 0 тестовых файлов), а дедупликация без тестов поведения обменивает один риск
+на другой. Порядок работы — O20.</p>
+<h2 id="6">6. «Параметр принят и игнорируется»<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>AST-скан публичных функций с телом, где параметр не встречается в теле (кроме
+<code>context</code>/<code>exchange</code> процессоров и заглушек <code>...</code>): 506 функций; после исключения
+<code>process(context)</code>, <code>health_check(mode)</code> и заглушек с <code>NotImplementedError</code> (22) — 168 кандидатов. Список из 168
+просмотрен по именам и игнорируемым параметрам; тела прочитаны у 15 самых
+подозрительных (не <code>context</code>, не колбэк).</p>
+<ul>
+<li>Исправлен как дефект: <code>safe_action(timeout_seconds)</code> — раздел 3.</li>
+<li>Легитимно (большинство): параметры сигнатур колбэков и hook'ов, <code>request</code> в
+  CRUD-генераторе, optional-параметры fallback-реализаций, задокументированные
+  ограничения.</li>
+<li>Требуют решения владельца (O18): API принимает параметр с обещанием в
+  docstring и молча его не использует.</li>
+</ul>
+<h2 id="7">7. Шумы<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Шум</th>
+<th>Состояние</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Координаты процесса в комментариях, docstring, строках</td>
+<td>устранены (вне <code>tests/</code>); рэтчет с двумя наборами правил</td>
+</tr>
+<tr>
+<td>Обрывки фраз после срезов («param: — описание», «Instead .», висящие союзы)</td>
+<td>устранены (<code>bcf0ae990</code>, <code>ddc096105</code>, <code>ddc640574</code>)</td>
+</tr>
+<tr>
+<td>Мёртвые bare-строки — копии docstring пакета</td>
+<td>устранены (27)</td>
+</tr>
+<tr>
+<td>Проверки номеров спринтов в тестах</td>
+<td>заменены на проверки имён</td>
+</tr>
+<tr>
+<td>Docstring-заглушки «Выполнить операцию X.»</td>
+<td>осталось 111 в 12 файлах — не информативны, но и не неверны</td>
+</tr>
+<tr>
+<td>Имена с координатами (<code>test_s91_…</code>, <code>tests/unit/cycle_*</code>, <code>features/sprint*.py</code>)</td>
+<td>остались — переименование есть удаление публичного имени, O21</td>
+</tr>
+<tr>
+<td>Ложное «флаг <code>nats_jetstream_dsl</code> (default-OFF)» в четырёх docstring</td>
+<td>устранено: флага не существует (<code>c9f7e1d1f</code>)</td>
+</tr>
+<tr>
+<td>Директивы <code># noqa: violation-check — …</code> (ruff считает их неверными)</td>
+<td>устранены, превращены в обычные комментарии (<code>1952703b8</code>)</td>
+</tr>
+<tr>
+<td>Устаревшие <code># type: ignore[assignment]</code> в <code>PluginLoader</code> (m1)</td>
+<td>сняты, mypy по модулю чист (<code>cbd13954a</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-docstring">8. Битые ссылки в комментариях и docstring<a class="headerlink" href="#8-docstring" title="Permanent link">&para;</a></h2>
+<p>Ссылки вида <code></code>src/…/file.py<code></code> на несуществующие файлы: 118 (139 упоминаний)
+→ 93 (109). Исправлено 32 — все вида «нет сегмента <code>backend/</code>» или «модуль стал
+пакетом» (существование нового пути проверено). Остальные — заполнители примеров
+(<code>routes/my_route/main.dsl.yaml</code>), упоминания «переехал из …» и ссылки на
+ненаписанные документы (<code>docs/PROCESSORS.md</code>); по одному не исправлялись.</p>
+<h2 id="9">9. Производительность: статические находки<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<p>Два read-аудита (код не запускался, величины из кода и docstring самого проекта):
+горячий путь запроса — 15 находок, старт и импорты — 11 + мелочи. Полные тексты с
+файл:строка и вариантами правок — приложение Б. Ни одна не исправлена: сначала
+нужны измерения (список в приложении Б, раздел D).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Что</th>
+<th>Суть</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PERF-01</td>
+<td>Argon2 на event loop</td>
+<td><code>APIKeyManager.validate_key</code> — sync verify ≈70 мс на loop; готовый <code>verify_async</code> не используется</td>
+</tr>
+<tr>
+<td>PERF-02</td>
+<td><code>get_redis_client()</code> на операцию</td>
+<td>новый пул и TCP-соединение на вызов; per-instance breaker никогда не срабатывает (30 вызовов в <code>src</code>) — O16</td>
+</tr>
+<tr>
+<td>PERF-03</td>
+<td>Рост по сырым путям</td>
+<td>breaker и Prometheus-gauge ключуются сырым <code>path</code>, без вытеснения</td>
+</tr>
+<tr>
+<td>PERF-04</td>
+<td><code>get_all</code> без пагинации</td>
+<td>generated CRUD при <code>page=None</code> читает всю таблицу</td>
+</tr>
+<tr>
+<td>PERF-05</td>
+<td><code>DataMaskingMiddleware</code></td>
+<td>полный parse/serialize каждого JSON-ответа на loop, без лимита размера</td>
+</tr>
+<tr>
+<td>PERF-06</td>
+<td>Brotli не применяется</td>
+<td>gzip внутренний сжимает первым; браузеры всегда получают gzip</td>
+</tr>
+<tr>
+<td>PERF-07</td>
+<td><code>OtelMiddleware</code></td>
+<td>накапливает тело ответа списком, который нигде не читается (включая SSE)</td>
+</tr>
+<tr>
+<td>PERF-08</td>
+<td>Тело запроса читается дважды</td>
+<td><code>request_body_cache</code> внутренний — audit-слои его не видят; до трёх correlation-id на запрос</td>
+</tr>
+<tr>
+<td>PERF-09</td>
+<td><code>jsonschema.validate</code> на сообщение</td>
+<td>валидатор строится заново каждый раз</td>
+</tr>
+<tr>
+<td>PERF-10</td>
+<td>Логи</td>
+<td>sync-запись файла на loop + Task на каждое событие</td>
+</tr>
+<tr>
+<td>PERF-11</td>
+<td>Аудит в ClickHouse</td>
+<td>одна single-row INSERT на событие; <code>emit_batch</code> не используется</td>
+</tr>
+<tr>
+<td>PERF-12</td>
+<td><code>TimeoutMiddleware</code> режет SSE</td>
+<td>каждый запрос под <code>wait_for(request_timeout)</code>, исключений нет</td>
+</tr>
+<tr>
+<td>PERF-13</td>
+<td>Мелкие потери CPU</td>
+<td>17 <code>PurePosixPath</code> на запрос в <code>is_path_public</code>, ~12 inline-импортов в горячих middleware</td>
+</tr>
+<tr>
+<td>PERF-14</td>
+<td>httpx-клиент на уведомление</td>
+<td>TCP + TLS handshake на каждое сообщение</td>
+</tr>
+<tr>
+<td>PERF-15</td>
+<td><code>add_many</code></td>
+<td>N INSERT и N инвалидаций кэша вместо готового <code>bulk_create</code></td>
+</tr>
+<tr>
+<td>START-01</td>
+<td><code>processors/__init__</code></td>
+<td>грузит 48 модулей (378 транзитивно) ради любого одного класса — ≈29% модулей import-фазы</td>
+</tr>
+<tr>
+<td>START-02</td>
+<td>Langfuse</td>
+<td>клиент создаётся на старте, хотя <code>langfuse.enabled: false</code> во всех профилях</td>
+</tr>
+<tr>
+<td>START-03</td>
+<td>Ресурсы расширений</td>
+<td>грузятся в <code>create_app()</code> при импорте <code>main</code>, синхронно (оценка в docstring фазы — «~3 с»)</td>
+</tr>
+<tr>
+<td>START-04</td>
+<td>polars</td>
+<td>импорт на уровне модуля ради одного вызова в <code>services/core/tech.py</code></td>
+</tr>
+<tr>
+<td>START-05</td>
+<td>fastmcp</td>
+<td>импорт на уровне модуля процессора <code>mcp_tool</code></td>
+</tr>
+<tr>
+<td>START-06</td>
+<td><code>.env</code></td>
+<td>парсится заново на каждый <code>XSettings()</code> (65 инстансов на импорте)</td>
+</tr>
+<tr>
+<td>START-07</td>
+<td>Фазы старта</td>
+<td>строго последовательно, включая независимый I/O</td>
+</tr>
+<tr>
+<td>START-08</td>
+<td>Слияние YAML-профилей</td>
+<td>повторяется 2–3 раза на инстанс настроек</td>
+</tr>
+<tr>
+<td>START-09</td>
+<td><code>plugins/composition/__init__</code></td>
+<td>eagerly импортирует весь composition root — «lazy» импорты внутри пакета ничего не откладывают</td>
+</tr>
+<tr>
+<td>START-10</td>
+<td><code>phase_plugin_loader</code></td>
+<td>всегда падает в warning: фаза пустая (<code>app.state.plugin_loader</code> ещё не установлен)</td>
+</tr>
+<tr>
+<td>START-11</td>
+<td>Consul-источник настроек</td>
+<td>без кэша, в сеть на каждый <code>XSettings()</code> (сейчас opt-in)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Фактчек.</strong> Утверждение аудита «ключ <code>response_cache</code> на <code>BaseService.get</code> не
+содержит tenant — возможна отдача кэша другого tenant'а» — <strong>опровергнуто</strong>:
+декоратор создан с <code>key_builder=response_cache_key</code>, ключ имеет вид
+<code>cache:{tenant}:{owner}:{func}:{sha}</code>, без tenant — сегмент <code>_unscoped_</code>
+(<code>infrastructure/decorators/caching/__init__.py</code>, ADR-0391; регрессия —
+<code>tests/unit/infrastructure/decorators/caching/test_tenant_keys.py</code>). Аудит
+смотрел на универсальный <code>build_cache_key</code>, который декоратор не использует.</p>
+<p><strong>Подтверждено ранее и не менялось:</strong> DLQ Replay UI работает только с собственным
+<code>FakeOutbox()</code> и не показывает реальные записи <code>dlq_inbox</code> (текст страницы теперь
+говорит это прямо — <code>ddc096105</code>).</p>
+<h2 id="10">10. Независимое ревью и вторая волна правок<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
+<p>Первую волну проверил read-only субагент. Итог триажа:</p>
+<table>
+<thead>
+<tr>
+<th>Находка</th>
+<th>Вердикт</th>
+<th>Что сделано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1–M4, M7, m4, m6-часть: «202 файла с SyntaxError», «дерево не импортируется», «README не генерируется»</td>
+<td><strong>ложные</strong>: ревьюер работал под системным Python 3.12.3, проект требует <code>&gt;=3.14,&lt;3.15</code> (PEP 758 <code>except A, B:</code>); под <code>.venv</code> 3.14 все файлы парсятся, <code>conftest</code> импортируется, метрики генерируются</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M5: описание <code>ai_gateway_enforce</code> умалчивало legacy-путь <code>.llm_call</code></td>
+<td>подтверждено</td>
+<td><code>5eaeb62a5</code>: описание говорит про legacy-путь без policy/sanitize/cost</td>
+</tr>
+<tr>
+<td>M6: «фабрики casbin/opa нигде не регистрируются» — неверно</td>
+<td>подтверждено (регистрируются в <code>plugins/composition/di.py</code> для <code>authorize()</code>); верно только про sync <code>check()</code></td>
+<td><code>0a5906344</code>: docstring приведён к коду; вопрос мёртвых веток — O17</td>
+</tr>
+<tr>
+<td>M8: пропуски рэтчета (Wave R2/K5/OP, pre-Wave, S-30, S-L7-5, №N, ITER N, attribute-docstrings, SyntaxError-файлы)</td>
+<td>подтверждено и расширено (инвентаризация ~150 остатков)</td>
+<td><code>53a139386</code> (чистка), <code>c3da6e821</code> (правила); D281 дополнен границами</td>
+</tr>
+<tr>
+<td>m1: устаревшие <code># type: ignore[assignment]</code> в <code>loader/__init__.py</code></td>
+<td>подтверждено</td>
+<td><code>cbd13954a</code>: сняты, mypy чист</td>
+</tr>
+<tr>
+<td>m2: применялась только <code>0010</code>, а sink пишет колонки из <code>0011</code></td>
+<td>подтверждено</td>
+<td><code>f2cb7b8b6</code>: применяются все миграции каталога по порядку имён</td>
+</tr>
+<tr>
+<td>m3: <code>to_spec</code> эмитит <code>sink_publish</code>, а <code>RouteBuilder.sink_publish</code> нет</td>
+<td>подтверждено (pre-existing)</td>
+<td>O26</td>
+</tr>
+<tr>
+<td>m5: <code>head_health</code> не экспортирован</td>
+<td>подтверждено</td>
+<td><code>ddc640574</code></td>
+</tr>
+<tr>
+<td>m7: «пустой <code>__slots__ = ()</code>» противоречил EIP-базе</td>
+<td>подтверждено</td>
+<td><code>247654ac1</code>: контракт переформулирован</td>
+</tr>
+<tr>
+<td>m8: осечки кодемода «param: — …» (16), обрывок «History: pattern)…»</td>
+<td>подтверждено</td>
+<td><code>ddc640574</code></td>
+</tr>
+<tr>
+<td>m9: ложные срабатывания рэтчета («в цикле 5 попыток», «W12», «Task N»)</td>
+<td>учтено</td>
+<td>правила оставлены узкими; «№N» ограничен словами спринт/волна/цикл/раунд</td>
+</tr>
+<tr>
+<td>m10: долг слоёв 58 → 56 — артефакт (зависимости ушли в строки <code>_LAZY</code>)</td>
+<td>подтверждено</td>
+<td><code>19f59d3f4</code>: гейт парсит строки «модуль:attr» в dict-литералах; долг честно 58</td>
+</tr>
+<tr>
+<td>m11: <code>gateway.py</code> «(default)» при фактическом True</td>
+<td>подтверждено</td>
+<td><code>5eaeb62a5</code></td>
+</tr>
+<tr>
+<td>m12: гигиена коммитов (смешанные docs+test, неточные формулировки)</td>
+<td>подтверждено</td>
+<td>история не переписывалась; коррективы — раздел 3 и журнал</td>
+</tr>
+<tr>
+<td>INFO: <code>safe_action</code> теперь реально режет по 30 с в шаблонах</td>
+<td>изменение поведения</td>
+<td>отмечено как поведение макроса (тест <code>test_safe_action_timeout.py</code>)</td>
+</tr>
+<tr>
+<td>INFO (pre-existing): <code>enrichment/jwt.py</code> <code>to_spec()</code> сериализует <code>secret_key</code> в YAML</td>
+<td>находка безопасности</td>
+<td>O27</td>
+</tr>
+</tbody>
+</table>
+<p>Повторное ревью второй волны — раздел 11.</p>
+<h2 id="11">11. Верификация<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<p>Серия выполнялась в worktree; полный единый прогон с faulthandler на
+<code>23d04daf4</code> (24 мин 30 с):</p>
+<table>
+<thead>
+<tr>
+<th>Прогон</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>единый (faulthandler, tests/unit)</td>
+<td><strong>8 failed, 24 997 passed</strong>, 159 skipped, 52 xfailed, 48 xpassed — все 8 падений: тесты, резолвящие <code>PROJECT_ROOT/.venv/bin/python</code> и <code>pip-audit</code> (subprocess-тесты tools, SBOM, layer-linter); в свежем worktree не было локального <code>.venv</code>, в предыдущем был. После симлинка на основной venv эти наборы — <strong>48 passed</strong>; код не менялся</td>
+</tr>
+<tr>
+<td>повторно затронутые наборы</td>
+<td>48 passed (8 упавших файлов), 33 passed (MINOR-фиксы), 30 passed (рэтчет), 18 passed (слои)</td>
+</tr>
+</tbody>
+</table>
+<p>Этапы runner/coverage и три перемешанных seed остановлены по решению владельца
+(запрос на слияние); предыдущая полная серия на <code>887d407ed</code> (код волны 1) —
+24 987 passed / 0 failed во всех пяти прогонах (<code>/tmp/hardening_logs/read_final_attempt*</code>).
+Гейты на <code>23d04daf4</code> — все exit 0 (раздел 3 журнала); повторное независимое
+ревью второй волны — <strong>MAJOR = 0</strong> (2 MINOR исправлены <code>68dbe5662</code>, 4 INFO
+учтены: O21/журнал).</p>
+<h2 id="12">12. Решения владельца<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Вопрос</th>
+<th>Варианты</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O14</td>
+<td>Два <code>InvocationMode</code>: <code>core.interfaces.invoker</code> (<code>async-api</code>) и <code>services.execution.invoker.types</code> (<code>async_api</code>). Член второго не совпадает ни с одной веткой <code>Invoker.invoke</code> — метод молча возвращает <code>None</code></td>
+<td>A — теневой enum заменён реэкспортом канонического (значения двух членов изменятся; пользователей теневого enum в репозитории нет). B — оставить. C — <code>Invoker</code> принимает оба</td>
+<td>A: смена публичных значений, нужно подтверждение</td>
+</tr>
+<tr>
+<td>O15</td>
+<td>Admin-API плагинов отдаёт демонстрационные данные: реестр с <code>list_all/get/activate/deactivate</code> не подключён</td>
+<td>A — адаптер над <code>PluginLoader</code> (<code>app.state.plugin_loader</code>). B — убрать эндпоинты. C — помечать ответ полем <code>mock</code></td>
+<td>A, флаг <code>admin_marketplace_endpoints</code> до тех пор не включать</td>
+</tr>
+<tr>
+<td>O16</td>
+<td><code>get_redis_client()</code>/<code>get_s3_client()</code> создают экземпляр на вызов</td>
+<td>A — кэш на event loop + сброс для тестов и shutdown; общий breaker уровня модуля (как у S3). B — статус-кво. C — singleton уровня модуля (риск привязки к loop между тестами)</td>
+<td>измерить (PERF-02, пункт 2 приложения Б), затем A</td>
+</tr>
+<tr>
+<td>O17</td>
+<td>Casbin/OPA: sync-<code>check()</code> содержит мёртвые ветки <code>_casbin_check</code>/<code>_opa_check</code> (mixins их не реализуют)</td>
+<td>A — удалить мёртвые ветки. B — реализовать mixins. C — оставить</td>
+<td>A, отдельным ADR</td>
+</tr>
+<tr>
+<td>O18</td>
+<td>API принимает параметр и молча игнорирует: <code>.variable(key, default)</code>, <code>.from_imap(user, password)</code>, <code>RPAWorkflow.run_step(step_fn)</code>, <code>TenantSLO.for_tenant(tenant_id)</code>, <code>ExecutionPolicy.tenant_scoped(tenant_id)</code>, <code>BreakerPolicyAdapter.should_allow(policy)</code>, <code>ConsulVariableBackend.set(ttl)</code>, <code>RedisCluster.pipeline(routing_key)</code>, <code>PerplexityProvider.search(max_results)</code>, <code>QuotasService.consume_request/check_tokens</code> (заглушки)</td>
+<td>по каждому: A — реализовать, B — убрать параметр, C — описать ограничение в docstring</td>
+<td><code>TenantSLO</code> и <code>QuotasService</code> важнее прочих: в <code>AGENTS.md</code> заявлены per-tenant SLO и квоты, которых нет</td>
+</tr>
+<tr>
+<td>O19</td>
+<td>In-memory fallback blacklist: <code>is_iat_revoked</code> всегда <code>False</code>, <code>revoke_before_time</code> — no-op, <code>revoke</code> держит запись 24 ч независимо от <code>expires_at</code></td>
+<td>A — fail-closed при недоступном Redis. B — статус-кво. C — задокументировать</td>
+<td>A для <code>prod</code>-профиля: массовый отзыв токенов не действует</td>
+</tr>
+<tr>
+<td>O20</td>
+<td>Дубликаты: 42 кластера (≈1 440 строк)</td>
+<td>A — сначала кластеры с тестами, с тестами поведения перед правкой; B — не делать</td>
+<td>A, отдельными волнами</td>
+</tr>
+<tr>
+<td>O21</td>
+<td>Идентификаторы с координатами: имена тестов, <code>tests/unit/cycle_*</code>, <code>features/sprint*.py</code>; координаты в docstring тестов (якоря регрессий)</td>
+<td>A — механическое переименование отдельной волной. B — оставить</td>
+<td>B до выхода в прод, затем A</td>
+</tr>
+<tr>
+<td>O22</td>
+<td>Производительность (раздел 9)</td>
+<td>A — измерить 8 пунктов из приложения Б, затем дешёвые правки (PERF-07, PERF-06, START-04, START-10). B — не делать</td>
+<td>A</td>
+</tr>
+<tr>
+<td>O23</td>
+<td><code>SECRETS_BACKEND=vault</code> не подключён в composition root (<code>VaultSecretsBackend</code> есть)</td>
+<td>A — подключить. B — убрать настройку. C — оставить</td>
+<td>A</td>
+</tr>
+<tr>
+<td>O24</td>
+<td>DLQ Replay UI показывает только локальный <code>FakeOutbox()</code></td>
+<td>A — читать <code>dlq_inbox</code>. B — убрать страницу. C — оставить с honest-текстом</td>
+<td>A</td>
+</tr>
+<tr>
+<td>O25</td>
+<td>Идентификаторы <code>ARC-NNN</code> (57 упоминаний) и <code>D-AGENTS-P1-NNN</code> (19) не резолвятся ни в один документ репозитория (<code>ARCHITECTURAL_AUDIT_V2.md</code> их не содержит)</td>
+<td>A — создать документ-реестр (по образцу KNOWN_ISSUES) и оставить ссылки. B — вычистить, заменив описанием поведения. C — оставить как есть</td>
+<td>A: ссылки уже несут информацию о происхождении кода</td>
+</tr>
+<tr>
+<td>O26</td>
+<td>Round-trip разрыв: <code>GenericSinkPublishProcessor.to_spec</code> эмитит ключ <code>sink_publish</code>, а <code>RouteBuilder.sink_publish</code> не существует — YAML, выгруженный из пайплайна, нельзя собрать обратно (как и для 153 процессоров без <code>to_spec</code>)</td>
+<td>A — добавить builder-метод <code>sink_publish</code>. B — убрать <code>to_spec</code> у generic-процессора. C — задокументировать ограничение round-trip</td>
+<td>C сейчас, A при восстановлении полного round-trip</td>
+</tr>
+<tr>
+<td>O27</td>
+<td><code>enrichment/jwt.py</code>: <code>to_spec()</code> сериализует <code>secret_key</code> в YAML-spec (pre-existing)</td>
+<td>A — исключить секрет из spec (ссылка на Vault). B — оставить (dev-only)</td>
+<td>A: spec может попасть в экспорт/логи</td>
+</tr>
+<tr>
+<td>O28</td>
+<td>Метрика layer-долга: после <code>19f59d3f4</code> гейт снова видит зависимости ленивых таблиц, долг 56 → 58</td>
+<td>A — принять 58 как честное число и гасить записи по одной. B — вынести 2 записи в contract-baseline</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13">13. Откат<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
+<p>Каждый пункт — отдельный коммит: <code>git revert &lt;sha&gt;</code> точечно; волны — revert
+диапазонов <code>1f88ecb75..887d407ed</code> и <code>cbd13954a..master</code> в обратном порядке.
+Удалений, переименований, новых зависимостей и правок lock-файла нет. Изменения
+поведения, которые нужно учитывать при откате: <code>1ae8d07f2</code> (при включённом
+<code>outbox_settings.enabled</code> поведение меняется на исправленное), <code>dbd750657</code> (шаги
+учитывают бюджет deadline), <code>0e9142eff</code> (<code>safe_action</code> режет по <code>timeout_seconds</code>,
+в шаблонах — 30 с), <code>f2cb7b8b6</code> (startup применяет все миграции аудита).
+Откат правила D281 — <code>git revert 0450fb46e c3da6e821</code>.</p>
+<h2 id="a-20">Приложение A. Кластеры точных дублей ≥ 20 строк (рукописный код)<a class="headerlink" href="#a-20" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Лишних строк ~</th>
+<th style="text-align: right;">Блок</th>
+<th>Файлы</th>
+<th style="text-align: right;">Модулей упомянуто в тестах</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">55</td>
+<td><code>entrypoints/mcp/namespaces/analytics_mcp.py</code>, <code>entrypoints/mcp/namespaces/credit_mcp.py</code>, <code>entrypoints/mcp/namespaces/system_mcp.py</code></td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">28</td>
+<td><code>dsl/commands/setup/registers_integrations.py</code>, <code>dsl/commands/setup/registers_workflow.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">37</td>
+<td><code>services/ai/rag/multimodal/_legacy.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">33</td>
+<td><code>dsl/builders/data_store.py</code>, <code>dsl/builders/template_engine.py</code>, <code>dsl/builders/transport/persistence.py</code></td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">33</td>
+<td><code>services/plugins/loader/discovery.py</code>, <code>services/plugins/loader/loading/state.py</code>, <code>services/plugins/loader/validation.py</code></td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">33</td>
+<td><code>dsl/commands/setup/registers_integrations.py</code></td>
+<td style="text-align: right;">0/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">26</td>
+<td><code>dsl/builders/ai_rpa/banking_scripts.py</code></td>
+<td style="text-align: right;">0/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">53</td>
+<td><code>dsl/commands/setup/registers_workflow.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">25</td>
+<td><code>dsl/workflow/builder/gateway_mixin.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">46</td>
+<td><code>dsl/builders/sources_mixin/messaging_sources_mixin.py</code>, <code>dsl/builders/sources_mixin/streaming_sources_mixin.py</code></td>
+<td style="text-align: right;">0/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">43</td>
+<td><code>dsl/commands/setup/registers_domains.py</code>, <code>dsl/commands/setup/registers_integrations.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">37</td>
+<td><code>core/shadow_route/comparator.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">35</td>
+<td><code>services/ai/rag/docs_indexer.py</code>, <code>services/ai/rag/project_docs.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">34</td>
+<td><code>dsl/engine/processors/agent_dsl/pii_mask.py</code>, <code>dsl/engine/processors/agent_dsl/pii_unmask.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">33</td>
+<td><code>dsl/builders/transport/persistence.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+<td><code>services/ai/rag/docs_indexer.py</code>, <code>services/ai/rag/project_docs.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+<td><code>dsl/workflow/gateways.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">31</td>
+<td><code>dsl/engine/processors/agent_dsl/plan_execute.py</code>, <code>dsl/engine/processors/agent_dsl/reflection_loop.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">29</td>
+<td><code>core/ai/gateway_pipeline_mixin/input_mixin.py</code>, <code>core/ai/gateway_pipeline_mixin/output_mixin.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">31</td>
+<td><code>infrastructure/sinks/http_sink.py</code>, <code>infrastructure/sinks/webhook_sink.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">28</td>
+<td><code>services/authorization/facade.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td><code>entrypoints/grpc/grpc_server/order.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td><code>dsl/builders/template_engine_mixin.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td><code>dsl/builders/integration_core/utils_mixin.py</code>, <code>dsl/builders/sources_mixin/file_sources_mixin.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td><code>dsl/builders/ai_rpa/ai_llm.py</code>, <code>dsl/builders/control_flow.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">35</td>
+<td><code>entrypoints/email/imap_monitor.py</code>, <code>infrastructure/sources/email_utils.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td><code>services/integrations/facade.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td><code>dsl/engine/processors/agent_dsl/agent_pii_mask.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">33</td>
+<td><code>entrypoints/middlewares/pii_masking_response.py</code>, <code>infrastructure/workflow/executor/sequential_mixin.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
+<td><code>dsl/engine/processors/express/send_file.py</code>, <code>dsl/engine/processors/telegram/send_file.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td><code>services/ai/feedback/feedback_service.py</code>, <code>services/notebooks/service.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td><code>dsl/commands/setup/registers_integrations.py</code>, <code>dsl/commands/setup/registers_workflow.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">24</td>
+<td><code>services/ai/feedback/repository.py</code>, <code>services/notebooks/repository.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">25</td>
+<td><code>dsl/engine/processors/security/pii_erase.py</code>, <code>dsl/engine/processors/template_engine.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">24</td>
+<td><code>services/pii/facade.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
+<td><code>dsl/engine/processors/ai/cache_processor.py</code>, <code>dsl/engine/processors/ai/cachewrite_processor.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">21</td>
+<td><code>dsl/codec/base64.py</code>, <code>infrastructure/external_apis/_base64_codec.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">25</td>
+<td><code>entrypoints/email/imap_monitor.py</code>, <code>infrastructure/sources/email.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">23</td>
+<td><code>core/config/services/cache.py</code>, <code>core/config/services/queue.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">22</td>
+<td><code>infrastructure/observability/otel/setup.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">22</td>
+<td><code>dsl/orchestration/triggers.py</code></td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td><code>infrastructure/clients/storage/sqlite_search.py</code>, <code>infrastructure/storage/sqlite_doc_store.py</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td><code>dsl/workflow/builder/__init__.py</code>, <code>dsl/workflow/builder/sla_mixin.py</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td><code>dsl/builders/base/config_mixin.py</code></td>
+<td style="text-align: right;">0/1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">Приложение Б. Производительность: измерения и порядок правок<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h1 id="perf-read-only-2026-12-04">Perf: горячий путь запроса (read-only агент, 2026-12-04)<a class="headerlink" href="#perf-read-only-2026-12-04" title="Permanent link">&para;</a></h1>
+<p>Статический аудит src/backend/ (2376 .py, прочитано ~115 файлов). Ничего не запускалось: только чтение.
+Оценки величин — из кода/docstring, требуют измерений (раздел D).</p>
+<h2 id="_2">Сводка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Блокирующее в async: ~150 сайтов → подтверждено 4 (+1)</li>
+<li>Неэффективность на запрос: 45 → 5</li>
+<li>Middleware: 36 built-in + PrometheusMiddleware (все pure ASGI) → 6 находок</li>
+<li>Блокировки: 217 sync <code>with lock</code> (46 в async), 74 asyncio.Lock; lock через await — 0 → 2 находки</li>
+<li>Кэши/память: 12 module-level контейнеров → 2</li>
+<li>Итого 15 находок: high 12, medium 3.</li>
+</ul>
+<h2 id="_3">Находки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="perf-01-high-sync-argon2-event-loop-api-key">PERF-01 (high) Sync-Argon2 на event loop при API-key аутентификации<a class="headerlink" href="#perf-01-high-sync-argon2-event-loop-api-key" title="Permanent link">&para;</a></h3>
+<p><code>infrastructure/security/api_key_manager.py:110,133,192,205</code> — <code>validate_key()</code> async, но вызывает sync <code>PasswordHasher.verify</code> (Argon2id, memory_cost=65536). Собственный замер проекта в <code>core/auth/api_key_backend.py:270-293</code>: «~70 мс… целиком блокирует event loop». Там же есть готовый <code>verify_async</code> через <code>to_thread</code>, но менеджер его не использует. Endpoint с <code>Depends(require_api_key)</code> платит дважды (<code>entrypoints/api/dependencies/auth.py:45</code>). Дополнительно: при промахе по глобальному ключу — <code>scan_iter("apikey:*")</code> + <code>MGET</code> всех ключей + Argon2 по каждому последовательно (<code>:161,165,181</code>).
+Fix: <code>_verify_against_hash</code> → async через <code>verify_async</code>; <code>_hash_key</code> через <code>to_thread</code>; короткий in-process TTL-кэш проверенных ключей; в fallback искать по <code>client_id</code>, а не полным SCAN.
+Риск: потолок default-executor (32 потока × 70 мс ≈ 450 проверок/с) — возможно, нужен выделенный пул.</p>
+<h3 id="perf-02-high-get_redis_client-singleton-tcp-">PERF-02 (high) <code>get_redis_client()</code> не singleton: новое TCP-соединение на операцию<a class="headerlink" href="#perf-02-high-get_redis_client-singleton-tcp-" title="Permanent link">&para;</a></h3>
+<p><code>infrastructure/clients/storage/redis/__init__.py:200-206</code>; <code>connection_mixin.py:137-147</code> — docstring обещает «Lazy singleton», но каждый вызов создаёт <code>RedisClient</code> с пустым <code>_clients</code>. Первый <code>get_client()</code> делает <code>Redis.from_url</code> (новый пул) + <code>await client.ping()</code>. Экземпляр отбрасывается, соединение закрывается только сборщиком мусура; per-instance <code>ClientCircuitBreaker</code> никогда не срабатывает.
+Кто вызывает на каждую операцию: <code>infrastructure/decorators/caching/decorator.py:336,457</code> (<code>response_cache</code> на <code>BaseService.get</code>: 1 соединение на попадание, 3 на промах); <code>dsl/builders/infrastructure_dsl.py:146-147,170-171</code>; <code>infrastructure/clients/storage/redis_lock.py:60</code>; <code>core/auth/mobile_jwt_redis.py:143,265</code>; <code>entrypoints/api/mobile/refresh_token_store_redis.py:71</code>; <code>services/authorization/facade.py:384</code> (cookie-session, «hot-path auth»).
+Fix: module-level instance + <code>reset_redis_client()</code> для тестов и shutdown; заодно двойной GET в <code>decorator.py:238,264</code>.
+Риск: тесты, рассчитанные на свежие инстансы; <code>asyncio.Lock</code> привязан к loop.</p>
+<h3 id="perf-03-high-breaker-prometheus-gauge">PERF-03 (high) Неограниченный рост: breaker и Prometheus-gauge по сырым путям<a class="headerlink" href="#perf-03-high-breaker-prometheus-gauge" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/circuit_breaker.py:201,354,396,435</code>; <code>core/observability/metrics.py:104</code> — <code>_sliding_breakers</code> ключуется сырым <code>scope["path"]</code> и не эвичируется; gauge <code>circuit_breaker_state</code> с label <code>name=path</code> пишется на каждый успешный запрос — новая серия на каждый уникальный путь.
+Fix: ключ — нормализованный префикс (готовый <code>_normalize_path_prefix</code> в <code>timeout.py</code>); bounded LRU с TTL; метрика — только при смене состояния.</p>
+<h3 id="perf-04-high-generated-get_allfilter">PERF-04 (high) Generated <code>get_all</code>/<code>filter</code> без пагинации читают всю таблицу<a class="headerlink" href="#perf-04-high-generated-get_allfilter" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/api/generator/actions/crud/read_mixin.py:71-86</code>; <code>query_mixin.py:41-58</code>; <code>infrastructure/repositories/base/crud_mixin.py:89,119-123</code>; <code>helpers.py:102</code> — <code>page</code>/<code>size</code> по умолчанию <code>None</code> → <code>pagination=None</code> → select без LIMIT → <code>.scalars().unique().all()</code>; дальше pydantic-конвертация каждой строки, полная буферизация в DataMasking, хеш и gzip.
+Fix: дефолт <code>Params(page=1, size=&lt;default&gt;)</code>, когда оба <code>None</code>; лимит в <code>get_paginated</code> при <code>pagination=None</code>.
+Риск: клиенты, рассчитанные на полный список.</p>
+<h3 id="perf-05-high-datamaskingmiddleware-parseserialize-json-event-loop">PERF-05 (high) <code>DataMaskingMiddleware</code>: полный parse/serialize JSON на event loop для каждого ответа<a class="headerlink" href="#perf-05-high-datamaskingmiddleware-parseserialize-json-event-loop" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/data_masking.py:180-182,200,218,251-254,279-280</code> — всегда включён (без feature flag); каждый JSON-ответ: полная буферизация без лимита размера, <code>decode("utf-8")</code> (лишний — orjson принимает bytes), парсинг, рекурсивный обход, два regex на каждую строку, сериализация; ~5-6 копий тела в памяти.
+Fix: <code>orjson.loads(raw)</code>; тела больше порога — через <code>to_thread</code>; лимит размера с fail-closed; пропуск regex, когда в строке нет <code>@</code> и цифр.
+Риск: безопасность (fail-closed) — ветку сохранить.</p>
+<h3 id="perf-06-high-brotli-gzip">PERF-06 (high) Brotli никогда не применяется, если клиент принимает и gzip<a class="headerlink" href="#perf-06-high-brotli-gzip" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/setup_middlewares.py:370-394</code>; <code>brotli_compression.py:130-136</code>; <code>gzip_compression_excluding.py:136-142</code> — gzip (order 900) внутренний — сжимает первым; внешний brotli (920) видит <code>Content-Encoding</code> и уходит в passthrough. В prod оба включены (<code>config_profiles/prod.yml:34</code>), браузеры шлют <code>gzip, deflate, br</code> → всегда gzip. Тест фиксирует только порядок регистрации (<code>tests/unit/entrypoints/middlewares/test_compression_masking_order.py:173-176</code>).
+Fix: brotli внутренний относительно gzip (order &lt; 900). Риск: переписать <code>test_brotli_is_outermost_so_it_prefers_over_gzip</code>.</p>
+<h3 id="perf-07-high-otelmiddleware">PERF-07 (high) <code>OtelMiddleware</code> накапливает тело ответа, которое нигде не читается<a class="headerlink" href="#perf-07-high-otelmiddleware" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/otel_middleware.py:136,155</code> — список растёт на каждый chunk любого ответа, включая SSE. Плюс импорты внутри запроса (<code>:122</code>, <code>:278</code>) и два словаря заголовков (<code>:204-207</code>, <code>:242-248</code>).
+Fix: удалить две строки; импорты и словарь заголовков — один раз. Риск: нулевой.</p>
+<h3 id="perf-08-high-cached-body-">PERF-08 (high) Тело запроса читается дважды, «cached body» недостижим из-за порядка<a class="headerlink" href="#perf-08-high-cached-body-" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/audit_replay.py:104-109,168</code>; <code>audit_log.py:80-93</code>; <code>request_log.py:157-170</code> — <code>state['body']</code> кладёт только <code>request_body_cache.py:148</code> (order 380, внутренний); внешние audit_replay (780) и audit_log (760) его никогда не видят и читают <code>receive()</code> сами; audit_replay — для всех методов, включая GET, через <code>asyncio.wait_for</code>. До трёх разных correlation-id на запрос без заголовков (<code>request_context.py:173-174</code>, <code>request_id.py:65-66</code>).
+Fix: <code>request_body_cache</code> наружу (order &gt; 800); в audit_replay пропускать методы без тела; один источник ID.
+Риск: средний — здесь уже были prod-фиксы.</p>
+<h3 id="perf-09-high-jsonschemavalidate">PERF-09 (high) <code>jsonschema.validate()</code> на каждое сообщение<a class="headerlink" href="#perf-09-high-jsonschemavalidate" title="Permanent link">&para;</a></h3>
+<p><code>dsl/engine/processors/streaming/message_meta.py:143,158</code> — схема кэшируется, валидатор — нет: <code>validate()</code> каждый раз строит валидатор и прогоняет <code>check_schema</code>.
+Fix: кэшировать <code>validator_for(schema)(schema)</code> рядом со схемой. Риск: hot-reload схем — инвалидировать вместе.</p>
+<h3 id="perf-10-medium-sync-loop-task">PERF-10 (medium) Логи: sync-запись файла на loop + по Task на каждое событие<a class="headerlink" href="#perf-10-medium-sync-loop-task" title="Permanent link">&para;</a></h3>
+<p><code>infrastructure/logging/structlog_backend.py:320,465-470</code>; <code>infrastructure/logging/router.py:422-424</code>; <code>core/utils/task_registry.py:81-101,112-115</code> — structlog → stdlib <code>TimedRotatingFileHandler</code> (sync) + GELF; минимум 2 события на запрос; каждое событие создаёт Task через TaskRegistry (<code>copy_context()</code> + rebinding contextvars + внутренний <code>wait_for</code> от Watchdog).
+Fix: <code>QueueHandler</code> + поток-писатель; для sinks — одна bounded-очередь и один worker. Риск: потеря хвоста логов при crash — нужен drain.</p>
+<h3 id="perf-11-medium-audit-single-row-insert-clickhouse">PERF-11 (medium) Audit: одна single-row INSERT в ClickHouse на событие<a class="headerlink" href="#perf-11-medium-audit-single-row-insert-clickhouse" title="Permanent link">&para;</a></h3>
+<p><code>services/audit/clickhouse_audit_service/service.py:298-302</code>; <code>infrastructure/audit/jsonl_audit.py:44-45,56</code> — <code>emit()</code> пишет по одной строке на HTTP-запрос и на каждый шаг DSL-процессора (<code>_base.py:234</code>); <code>emit_batch</code> есть (<code>service.py:325</code>), но не используется. В fallback <code>JsonlAuditBackend</code> держит <code>asyncio.Lock</code> через <code>await to_thread</code> и открывает файл на каждую строку.
+Fix: буфер с flush по размеру/времени через <code>emit_batch</code>; в JSONL — держать файл открытым.</p>
+<h3 id="perf-12-medium-timeoutmiddleware-request_timeout">PERF-12 (medium) <code>TimeoutMiddleware</code> режет стримы по <code>request_timeout</code><a class="headerlink" href="#perf-12-medium-timeoutmiddleware-request_timeout" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/timeout.py:147</code>; <code>config_profiles/base.yml:59</code> (20.0), <code>prod.yml:62</code> (30.0) — каждый HTTP-запрос, включая SSE, завёрнут в <code>wait_for</code>; исключений нет; SSE-эндпоинты смонтированы в основном приложении (<code>entrypoints/api/v1/routers.py:306</code> — LLM token stream).
+Fix: применять таймаут только до <code>http.response.start</code>; отдельный idle-таймаут для стримов. Нужна runtime-проверка.</p>
+<h3 id="perf-13-high-cpu">PERF-13 (high, малый вклад) Мелкие потери CPU на каждый запрос<a class="headerlink" href="#perf-13-high-cpu" title="Permanent link">&para;</a></h3>
+<p><code>entrypoints/middlewares/auth_required.py:88-91</code> — <code>is_path_public</code> строит 17 <code>PurePosixPath</code> на запрос; <code>core/security/ip_restriction_store.py:175-178,185</code> — <code>threading.Lock</code> + копирование трёх контейнеров на запрос, <code>re.search</code> со строковым паттерном; ~12 inline-импортов на запрос в горячих middleware (<code>degradation.py:114-118</code>, <code>circuit_breaker.py:352</code>, <code>timeout.py:102,115,131</code>, <code>request_context.py:97,116,217</code>, <code>global_ratelimit.py:380</code>).
+Fix: нормализованные префиксы в <code>__init__</code>; immutable snapshot; импорты на уровень модуля.</p>
+<h3 id="perf-14-high-httpx-">PERF-14 (high) Новый httpx-клиент на каждое уведомление<a class="headerlink" href="#perf-14-high-httpx-" title="Permanent link">&para;</a></h3>
+<p><code>services/ops/notification_adapters.py:145-146,164-166,190</code>; <code>services/ops/webhook_scheduler.py:186-187</code> — <code>make_http_client()</code> возвращает новый <code>httpx.AsyncClient</code> — TCP + TLS handshake на каждое сообщение.
+Fix: клиент на уровне адаптера с ленивым созданием (как <code>OPAClient._ensure_client</code>), <code>aclose()</code> при shutdown.</p>
+<h3 id="perf-15-high-add_many-n-insert-n">PERF-15 (high) <code>add_many</code>: N последовательных INSERT и N инвалидаций кэша<a class="headerlink" href="#perf-15-high-add_many-n-insert-n" title="Permanent link">&para;</a></h3>
+<p><code>services/core/base/crud_mixin.py:63-65</code> — каждый элемент через <code>add()</code>; в репозитории есть готовый <code>bulk_create</code> (<code>infrastructure/repositories/base/crud_mixin.py:185</code>). <code>repo.get(pagination=...)</code> на каждый вызов делает <code>import warnings</code> + <code>warnings.warn</code> (<code>:59-72</code>).
+Fix: <code>bulk_create</code> + одна инвалидация по тегу таблицы.</p>
+<h2 id="c">C. Проверено — проблем нет<a class="headerlink" href="#c" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>time.sleep</code> — 0; sync <code>requests</code> не используется; subprocess — только в sync-функциях; БД — <code>create_async_engine</code> + <code>AsyncSession</code>.</li>
+<li><code>threading.Lock</code> через <code>await</code> — 0 из 46 блоков в async-функциях. <code>RedisClient.get_client</code>/<code>execute</code> — double-checked. Локи в DSL-процессорах — только счётчики.</li>
+<li>Кэширование: <code>CapabilityGate</code> (bounded LRU), <code>PolicyResolver</code>, <code>WorkflowTemplateRegistry</code>, <code>ExecutionEngine._validation_cache</code>; JWT <code>public_key</code>, <code>JwksCache</code>.</li>
+<li>Regex: EMAIL с possessive-квантификаторами и fast-path; log PII-фильтр с fast-path (ADR-0401).</li>
+<li>Middleware: <code>ResponseCacheMiddleware</code> (лимит 1 MiB, passthrough для стримов); brotli/gzip — компрессия ≥1KB в executor; <code>PrometheusMiddleware</code> нормализует path через <code>scope["route"].path</code>.</li>
+<li>Клиенты: <code>OPAClient</code> — singleton с пулом; <code>DiskTTLCache</code>, sqlite-поиск, <code>APIKeyAuth.verify_async</code> — через <code>to_thread</code>.</li>
+<li><code>require_admin</code>, <code>require_permission</code> читают <code>request.state.auth</code> без I/O.</li>
+<li>Ограниченной кардинальности: <code>_log_throttle_counters</code>, <code>_wrapper_cache</code>, <code>_processor_class_cache</code>, <code>_semaphores</code>.</li>
+</ul>
+<h2 id="d">D. Требует измерений<a class="headerlink" href="#d" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Argon2: реальная стоимость verify и потолок thread pool после <code>to_thread</code>.</li>
+<li>Redis churn: <code>INFO stats → total_connections_received</code> до/после singleton.</li>
+<li>DataMasking: ms на loop для 10KB/100KB/1MB/10MB JSON; в связке с PERF-04 — p99 и RSS.</li>
+<li>Loop lag под нагрузкой (300 запросов через полную цепочку): вклад 37 middleware, логов, TaskRegistry.</li>
+<li>PERF-03: <code>len(_sliding_breakers)</code> и число серий <code>circuit_breaker_state</code> после N случайных путей.</li>
+<li>PERF-12: SSE-стрим дольше 30 с в prod-профиле — обрывается ли.</li>
+<li>PERF-06: распределение <code>content-encoding</code> в prod-логах для браузерных UA.</li>
+<li>PERF-11: число INSERT в <code>audit_events</code> в <code>system.query_log</code> на 10³ запросов.</li>
+<li>PERF-09: микробенчмарк <code>validate()</code> против кэшированного валидатора.</li>
+<li>APScheduler: sync <code>SQLAlchemyJobStore</code> в <code>AsyncIOScheduler</code> 3.x (<code>infrastructure/scheduler/scheduler_manager.py:50-55</code>; admin-эндпоинты <code>admin_cron.py</code> вызывают sync <code>list_jobs/add_job</code>) — loop lag при wakeup задач.</li>
+<li><code>asyncio.wait_for</code> ×2 на запрос — µs на запрос.</li>
+<li><code>SqliteDocStore</code> (dev_light fallback): <code>aiosqlite.connect</code> на операцию, <code>count(filters)</code> загружает все строки (<code>infrastructure/storage/sqlite_doc_store.py:68-227</code>).</li>
+</ol>
+<h2 id="-">Вне перф-скоупа (требует проверки)<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ключ <code>response_cache</code> на <code>BaseService.get</code> не содержит tenant (<code>core/utils/cache_keys.py:34-40</code>) — при multi-tenant данных возможна отдача кэша другого tenant'а.</li>
+</ul>
+<h2 id="_4">Не покрыто глубоко<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><code>extensions/</code>, <code>routes/</code>, <code>plugins/composition</code> (только grep); WebSocket/MQTT/gRPC entrypoints; <code>services/ai</code>; DSL-процессоры — только паттерн-скан.</p>
+<h1 id="perf-read-only-2026-12-04_1">Perf: старт приложения и стоимость импорта (read-only агент, 2026-12-04)<a class="headerlink" href="#perf-read-only-2026-12-04_1" title="Permanent link">&para;</a></h1>
+<p>Метод: AST-граф module-level импортов от <code>src.backend.main</code> и приближённый call-graph <code>create_app()</code> + lifespan.
+Код проекта не импортировался. Все времена — из комментариев самого проекта, не замеры.</p>
+<h2 id="_5">Сводка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Статический module-level closure от <code>src.backend.main</code>: 735 модулей (dsl 342, core 266, infrastructure 58, entrypoints 31, plugins 19), ~120 сторонних/stdlib имён. Runtime closure (create_app + lifespan): 1318 модуль.</li>
+<li>Подтверждено: тяжёлые импорты 5/22 (high 5); работа при импорте 3/6 (high 2, medium 1); последовательность старта 3/7 (high 3); плагины/DSL-роуты 0; память 0. Итого 11 находок (high 10, medium 1) + мелочи (low).</li>
+<li>Множитель: каждый worker granian (<code>settings.app.workers</code>) повторяет import, <code>create_app()</code> и lifespan целиком.</li>
+</ul>
+<h2 id="_6">Находки<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="start-01-high-dslengineprocessors__init__py">START-01 (high) <code>dsl/engine/processors/__init__.py</code> грузит все процессоры ради любого одного класса<a class="headerlink" href="#start-01-high-dslengineprocessors__init__py" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/__init__.py:7-250</code>. Цепочка: <code>main.py:31</code> → <code>plugins/composition/app_factory.py:13</code> → <code>entrypoints/graphql/schema.py:28</code> → <code>core/api/extensions.py:16</code> → <code>processors/__init__.py</code>. Вторые входы: <code>dsl/builders/base/__init__.py:93</code>, <code>dsl/engine/plugin_registry.py:27</code> (через <code>di.py:79</code>). 48 module-level импортов при любом <code>from ...processors import BaseProcessor</code>; транзитивно 378 модулей против 16 для одного <code>processors.base</code>; ~216 из 735 модулей import-фазы (29%) лежат только под этим узлом; вместе грузятся glom, pydash, ruamel, fastmcp.
+Fix: PEP 562 <code>__getattr__</code>/<code>__dir__</code> в <code>__init__.py</code> (прецедент — <code>infrastructure/messaging/dlq/__init__.py:55</code>, комментарий «Saves ~9.5s»); явную точку «импортировать всё» добавить там, где нужна полнота реестра (<code>services/schema_registry/populator.py:50</code>, <code>entrypoints/mcp/mcp_server/tools_system.py:84</code>).
+Риск: средний — регистрация идёт декораторами <code>@processor(...)</code> при импорте (<code>mcp_tool.py:51</code>); star-импортов из пакета нет.</p>
+<h3 id="start-02-high-langfuse-">START-02 (high) Langfuse-клиент создаётся на старте безусловно, хотя фича выключена во всех профилях<a class="headerlink" href="#start-02-high-langfuse-" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/ai/prompt_registry.py:61-67</code>; вызов <code>plugins/composition/lifecycle/protocols.py:181-183</code> (<code>register_protocol_providers</code>). <code>base.yml:827-828</code> задаёт <code>langfuse.enabled: false</code>; флаг соблюдают <code>langfuse_callback_v3.py:67</code>, <code>ai_costs.py:53</code>, <code>langfuse_reader.py:57</code>, но не <code>PromptRegistry</code>. Импорт <code>langfuse</code> (6,7 МБ, 594 .py, тянет opentelemetry) идёт всегда; при заданных ключах создаётся <code>LangfuseResourceManager</code> с <code>TracerProvider</code>, глобальным <code>set_tracer_provider</code>, двумя очередями на 100 000 и consumer-потоками.
+Fix: ленивая инициализация при первом обращении (<code>prompt_registry.py:109-111</code> уже проверяет <code>self._langfuse is not None</code>) под условием <code>langfuse_settings.enabled and public_key and secret_key</code>.</p>
+<h3 id="start-03-high-create_app-main-lifespan">START-03 (high) Ресурсы расширений грузятся внутри <code>create_app()</code> при импорте <code>main</code>, а не в lifespan<a class="headerlink" href="#start-03-high-create_app-main-lifespan" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/utilities/admin_panel/setup_admin.py:44-45</code> → <code>core/extension_registry.py:407-410</code>; вызов <code>app_factory.py:162</code>. <code>admin_enabled: true</code> во всех четырёх профилях. <code>get_extension_resource</code> при промахе сам вызывает <code>load_extension_resources()</code> — импорт всех <code>extensions/*/resources.py</code> попадает на критический путь импорта; фаза <code>phase_extension_resources</code> после этого ничего не делает; docstring фазы оценивает импорт в «~3 с» (<code>startup_phases/extensions.py:8</code>); в async-фазе вызов синхронный, без <code>to_thread</code> (<code>extensions.py:46</code>).
+Fix: вызывать <code>setup_admin(app)</code> в lifespan после загрузки ресурсов; в фазе — <code>await asyncio.to_thread(load_extension_resources)</code>.
+Риск: <code>/admin</code> появится только после lifespan — затронет тесты, которые зовут <code>create_app()</code> без lifespan.</p>
+<h3 id="start-04-high-polars">START-04 (high) polars импортируется на уровне модуля ради одного вызова<a class="headerlink" href="#start-04-high-polars" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/core/tech.py:8-12</code>, единственное использование <code>:217</code>. Цепочка: <code>phase_service_registration</code> → <code>plugins/composition/service_setup.py:261</code> → <code>services/core/tech.py:9</code>. Остальные 13 мест в проекте импортируют polars внутри функций.
+Fix: перенести импорт в <code>import_excel_data()</code>. Риск: патч <code>tests/unit/services/core/test_tech.py:244</code> (<code>...tech.pl.read_excel</code>).</p>
+<h3 id="start-05-high-fastmcp-mcp_tool">START-05 (high) fastmcp импортируется на уровне модуля процессора <code>mcp_tool</code><a class="headerlink" href="#start-05-high-fastmcp-mcp_tool" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/agent_dsl/mcp_tool.py:41-46</code> (попадает в старте через START-01). fastmcp (5,6 МБ, 262 модуля, тянет <code>mcp</code>) грузится при импорте, хотя <code>mcp_settings.http_enabled</code> по умолчанию <code>False</code> (<code>core/config/ai_stack.py:293</code>); <code>Client</code> используется только внутри методов (<code>:174</code>, <code>:187</code>).
+Fix: импорт внутри метода ленивой инициализации; <code>Client is None</code> → <code>importlib.util.find_spec("fastmcp")</code>. Патчи <code>tests/unit/dsl/engine/processors/test_mcp_tool.py:195,218</code> перевести на новый атрибут/геттер.</p>
+<h3 id="start-06-high-env-xsettings">START-06 (high) <code>.env</code> парсится заново на каждый <code>XSettings()</code>, хотя значения уже закэшированы<a class="headerlink" href="#start-06-high-env-xsettings" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/config_loader.py:986</code> (<code>env_file=str(_REPO_ROOT / ".env")</code>), <code>:1030-1038</code> (<code>dotenv_settings</code> в цепочке источников). pydantic-settings 2.16.1 вызывает все источники на каждый инстанс, а <code>dotenv_values(file_path)</code> не кэшируется. В <code>core/config</code> 65 module-level <code>XSettings()</code>, из них 43 синглтона импортирует один <code>settings.py</code>; при этом <code>load_env_file()</code> уже сложил разбор файла в <code>_ENV_FILE_VALUES</code> (<code>config_loader.py:90</code>, <code>:180</code>).
+Fix: подкласс <code>DotEnvSettingsSource</code> с <code>_static_read_env_file</code>, кэшируемым по (mtime_ns, size) по образцу <code>_read_yaml_cached</code> (<code>config_loader.py:254-272</code>); сброс в <code>reload_settings</code>. Сохранить <code>dotenv_filtering="only_existing"</code> и приоритет «ниже YAML».</p>
+<h3 id="start-07-high-io">START-07 (high) Фазы старта и операции выполняются строго последовательно, включая независимый I/O<a class="headerlink" href="#start-07-high-io" title="Permanent link">&para;</a></h3>
+<p><code>plugins/composition/lifecycle/startup.py:224-225</code> — 20 фаз подряд; <code>lifecycle/operations.py:345-363</code> — <code>LifecycleRunner</code> идёт по плану последовательно, несмотря на <code>dependencies</code>; <code>lifecycle/protocols.py:78-142</code> — восемь <code>await ...ensure_indexes()</code> к Mongo и Elasticsearch подряд; <code>setup_infra/pools.py:411-425</code> — прогрев внешних БД ждёт завершения основного.
+Что можно распараллелить: шесть observability-фаз независимы между собой и от infrastructure; <code>ensure_indexes</code>, <code>phase_feature_flag_broadcaster</code>, <code>phase_outbox_dispatcher</code> — независимый I/O; CPU-bound <code>phase_schema_registry</code> и импорт расширений — кандидаты на <code>to_thread</code>.
+Fix: <code>asyncio.gather(..., return_exceptions=True)</code> / TaskGroup для независимых групп; в раннере — операции одного уровня зависимостей запускать вместе, сохранив обратный откат.
+Риск: средний — неявные предположения о порядке (например <code>phase_dsl_commands</code> fail-closed после регистрации сервисов); потокобезопасность реестров при <code>to_thread</code>.</p>
+<h3 id="start-08-high-yaml-xsettings">START-08 (high, вклад низко-средний) Слияние YAML-профилей повторяется на каждый <code>XSettings()</code><a class="headerlink" href="#start-08-high-yaml-xsettings" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/config_loader.py:325-336</code>; вызовы в <code>:396</code> (<code>_is_vault_enabled</code>), <code>:578-581</code> (<code>YamlConfigSettingsLoader</code>), <code>:731</code> (Vault source). Парсинг <code>base.yml</code> (38,9 КБ) и overlay кэширован (<code>:204-272</code>), но <code>_deep_merge</code> выполняется 2–3 раза на инстанс — порядка 100–200 полных слияний за импорт.
+Fix: кэш результата по ключу (profile, stamp base, stamp overlay); сброс в <code>clear_yaml_cache()</code>.</p>
+<h3 id="start-09-high-pluginscomposition__init__py-eagerly-composition-root">START-09 (high) <code>plugins/composition/__init__.py</code> eagerly импортирует весь composition root<a class="headerlink" href="#start-09-high-pluginscomposition__init__py-eagerly-composition-root" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/plugins/composition/__init__.py:9-11</code> → <code>setup_infra/__init__.py:14-39</code> (redis, clickhouse/httpx, mongodb, elasticsearch, sqlalchemy, temporal_worker_runtime). Любые «lazy» импорты внутри пакета (<code>lifespan.py:76-79</code>, <code>app_factory.py:129</code>) ничего не откладывают. Для не-HTTP входов (<code>cli/_bootstrap.py:38</code>, <code>infrastructure/workflow/worker.py:162</code>) любой импорт из composition тянет app_factory и 735 модулей.
+Fix: PEP 562 для этих четырёх атрибутов или пустой <code>__init__</code> (30 module-level <code>__getattr__</code> в проекте уже есть). Риск: проверить <code>from src.backend.plugins.composition import create_app</code> и точки патчей в тестах.</p>
+<h3 id="start-10-high-low-phase_plugin_loader-warning">START-10 (high, влияние low) Фаза <code>phase_plugin_loader</code> всегда падает в warning<a class="headerlink" href="#start-10-high-low-phase_plugin_loader-warning" title="Permanent link">&para;</a></h3>
+<p><code>startup_phases/services.py:217-236</code> → <code>services/plugins/loader/__init__.py:343-356</code>: <code>app.state.plugin_loader</code> на этот момент ещё не установлен, фабрика аксессора бросает <code>RuntimeError</code>. Фаза пустая, реальную загрузку делает <code>bootstrap_v11_plugin_loader</code> ниже по списку. Мёртвая фаза и warning на каждом старте.</p>
+<h3 id="start-11-medium-consul-xsettings">START-11 (medium, ветка условная) Consul-источник ходит в сеть на каждый <code>XSettings()</code> без кэша<a class="headerlink" href="#start-11-medium-consul-xsettings" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/config_loader.py:846-871</code>: при <code>CONSUL_ENABLED=true</code> и <code>CONSUL_ADDR</code> каждый инстанс создаёт новый <code>ConsulConfigStore</code> и делает <code>kv.get(prefix, recurse=True)</code> на этапе импорта; у Vault-источника TTL-кэш есть (<code>:594-634</code>), у Consul нет. Сейчас opt-in: упоминаний <code>CONSUL_ENABLED</code> в <code>config_profiles</code>, <code>deploy</code>, <code>ops</code>, <code>Makefile</code>, <code>manage.py</code>, <code>.env.example</code> нет.</p>
+<h3 id="start-12-low">START-12 (low) Мелочи<a class="headerlink" href="#start-12-low" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>main.py:15-19</code>: импортируются и <code>uvicorn</code>, и <code>granian</code>, используется один.</li>
+<li><code>app_factory.py:29</code>: <code>sqladmin</code> импортируется на уровне модуля даже при <code>admin_enabled=False</code>.</li>
+<li><code>app_factory.py:349</code>: <code>get_stream_client()</code> создаёт <code>StreamClient</code> и <code>SchedulerManager</code>, даже если redis и queue отключены.</li>
+</ul>
+<h2 id="c_1">C. Проверено — проблем нет<a class="headerlink" href="#c_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Тяжёлые ML/данные (torch, transformers, sentence_transformers, sklearn, pandas, numpy, PIL, scipy, grpc, temporalio, zeep, lxml, qdrant_client, motor, pymongo, presidio, openai, langchain) не входят ни в статический, ни в runtime closure.</li>
+<li>Уже lazy и под флагом: aiobotocore (<code>infrastructure/storage/s3.py:66</code>), e2b (<code>ai_safety_setup.py:100-114</code>), opentelemetry (<code>OTEL_ENABLED</code>), sentry, watchfiles.</li>
+<li><code>re.compile</code> на уровне модуля: 39 вхождений в 13 модулях статического closure. Чтение файлов, <code>os.environ</code> и динамические импорты на уровне модуля в статическом closure: 0.</li>
+<li>OpenAPI собирается лениво (<code>openapi_security.py:288-319</code>); вызовов <code>.openapi()</code> при старте нет.</li>
+<li>YAML-профили: парсинг кэширован по (mtime_ns, size) (<code>config_loader.py:217-272</code>); у Vault TTL-кэш 300 с.</li>
+<li>Workflow YAML: <code>ensure_workflow_declarations_loaded</code> кэшируется (<code>workflow_setup.py:149-157</code>).</li>
+<li>Авто-роуты: существующие имена собираются в set за один проход (<code>auto_register.py:116-127</code>).</li>
+<li>Плагины и роуты: деревья малы (12 <code>plugin.toml</code>, 7 <code>route.toml</code>); <code>load_extension_resources</code> идемпотентен (<code>extension_registry.py:248-250</code>); тяжёлых импортов на уровне модуля в <code>extensions/</code> и <code>routes/</code> нет.</li>
+<li>Логирование: fire-and-forget при живом loop или один writer-поток с bounded-очередью (<code>infrastructure/logging/router.py:82-128</code>, <code>:379-396</code>); TCP-connect Graylog через <code>to_thread</code>.</li>
+<li>PoolWarmup: backends прогреваются параллельно (<code>pool_warmup.py:202-227</code>).</li>
+<li>Память: больших module-level литералов нет; неограниченных module-level кэшей нет; <code>lru_cache(maxsize=None)</code> только на синглтоне <code>get_app_settings</code> (<code>settings.py:196-204</code>).</li>
+<li>Паттерны lazy в проекте: 30 module-level <code>__getattr__</code>, 87 function-level <code>import_module</code>.</li>
+</ul>
+<h2 id="d_1">D. Нужны измерения<a class="headerlink" href="#d_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Доли import-фазы: <code>python -X importtime -c "import src.backend.main"</code>; гипотезы — поддерево <code>dsl.engine.processors</code>, <code>fastmcp</code>, <code>polars</code>, <code>extensions.*</code>, <code>pydantic_settings</code>.</li>
+<li>Фактическое время <code>load_extension_resources()</code> (cProfile <code>create_app()</code> через asgi-lifespan).</li>
+<li>Число вызовов <code>dotenv_values</code> и <code>_deep_merge</code> за <code>import src.backend.main</code> (ожидание ~55–65 и 100–200). <code>PYDANTIC_SETTINGS_DEBUG</code> не использовать — вывод содержит секреты.</li>
+<li>Стоимость <code>import langfuse</code> и <code>Langfuse()</code>; после старта — <code>threading.enumerate()</code>.</li>
+<li>Время каждой STARTUP_PHASE и каждого <code>ensure_indexes()</code>.</li>
+<li>RSS после import / <code>create_app</code> / lifespan.</li>
+<li>Первый вызов <code>build_auto_strawberry_schema()</code> (<code>entrypoints/graphql/schema.py:78</code>) идёт до <code>register_action_handlers()</code> (<code>app_factory.py:411</code>) — не дублируется ли сборка strawberry-схемы (<code>auto_schema.py:145</code>, без кэша).</li>
+<li>Корректность START-01 после правки: полнота <code>get_processor_registry().list_specs()</code> и <code>dir(processors)</code> для MCP-инструмента.</li>
+<li>Множитель workers: пункты 1–2 при <code>APP_WORKERS&gt;1</code>.</li>
+</ol>
+<h2 id="_7">Приложение В. Коммиты веток<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="1f88ecb75887d407ed">Первая волна (<code>1f88ecb75..887d407ed</code>)<a class="headerlink" href="#1f88ecb75887d407ed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>7254ccc2d</code> refactor(comments): из core удалены координаты спринтов/волн/циклов</li>
+<li><code>890dcdb86</code> refactor(comments): из infrastructure удалены координаты спринтов/волн/циклов</li>
+<li><code>40634577d</code> refactor(comments): из services удалены координаты спринтов/волн/циклов</li>
+<li><code>81684bd04</code> refactor(comments): из entrypoints удалены координаты спринтов/волн/циклов</li>
+<li><code>b2dbe5715</code> refactor(comments): из dsl удалены координаты спринтов/волн/циклов</li>
+<li><code>ce1822991</code> refactor(comments): из plugins удалены координаты спринтов/волн/циклов</li>
+<li><code>0d96119d9</code> refactor(comments): из остальных пакетов backend удалены координаты спринтов</li>
+<li><code>26b7eee5f</code> refactor(comments): из frontend/testkit удалены координаты спринтов/волн</li>
+<li><code>7db80be45</code> refactor(comments): из tools и extensions удалены координаты спринтов/волн</li>
+<li><code>18ee6f836</code> refactor(comments): из tests/testkit удалены координаты спринтов/волн</li>
+<li><code>3135db4f7</code> refactor(comments): второй проход codemod — фразы с предлогами и скобки-истории</li>
+<li><code>bcf0ae990</code> refactor(comments): финальный проход codemod - остатки координат и обрывки после срезов</li>
+<li><code>8b14418fa</code> refactor(typing): удалены пустые блоки if TYPE_CHECKING: pass и неиспользуемый импорт</li>
+<li><code>7898accc1</code> test: проверки координат спринтов в docstring заменены на устойчивые</li>
+<li><code>cc463a6d3</code> refactor(core): core.api.<strong>getattr</strong> - таблица ленивых импортов вместо цепочки if</li>
+<li><code>83491e090</code> refactor(dsl): FormatConvertProcessor._convert - диспетчер по реестру направлений</li>
+<li><code>6a4b80144</code> fix(docs): module docstring перенесён выше from <strong>future</strong> import</li>
+<li><code>1a5701a29</code> refactor(comments): чистка координат процесса в комментариях и docstring</li>
+<li><code>58f5d27e4</code> fix(tests,layers): тесты без координат спринтов, чистка stale allowlist, регенерация V11-артефактов</li>
+<li><code>ddc096105</code> refactor(strings,comments): координаты процесса убраны из runtime-строк, литералов флагов и остатка комментариев</li>
+<li><code>be9e1cbd7</code> refactor(plugins): общие типы загрузчика объявлены один раз</li>
+<li><code>1ae8d07f2</code> fix(outbox): на startup используется исправленная регистрация dispatcher'а</li>
+<li><code>9d658bce3</code> fix(audit): DDL workflow_audit применяется на startup</li>
+<li><code>c9f7e1d1f</code> fix(dsl): шаги sink_email и to_nats_js работают с фабрикой Sink</li>
+<li><code>0e9142eff</code> fix(dsl): safe_action применяет timeout_seconds</li>
+<li><code>bdfe901e2</code> docs(comments): исправлены устаревшие пути в комментариях и docstring</li>
+<li><code>c68edb4b3</code> fix(config): описание флага ai_gateway_enforce приведено к коду</li>
+<li><code>0d2587d49</code> docs(docstrings): модули после разбиения файлов описаны по текущему коду</li>
+<li><code>be0871ec4</code> fix(admin): предупреждение, когда API плагинов отдаёт демонстрационные данные</li>
+<li><code>0450fb46e</code> docs(rules): правило D281 — история в git, код описывает текущее поведение</li>
+<li><code>96e0cbeab</code> refactor(sinks): общая health-проверка для HttpSink и WebhookSink</li>
+<li><code>fa4495c8b</code> docs(rpa): run_step создаёт checkpoint и не вызывает step_fn</li>
+<li><code>dc5403cec</code> docs(readme): перегенерирован блок метрик</li>
+<li><code>dbd750657</code> fix(dsl): file_watch и ocr учитывают бюджет deadline запроса</li>
+<li><code>ed94f486f</code> docs(readme): блок метрик — 26301 теста</li>
+<li><code>1952703b8</code> docs(docstrings): восстановлены ссылки на ADR и пометка intentional-освобождения</li>
+<li><code>887d407ed</code> chore(baselines): сдвиг строк метрик после чистки комментариев</li>
+</ul>
+<h3 id="master-887d407edcbd13954a">Правки по ревью, влиты в <code>master</code> (<code>887d407ed..cbd13954a</code>)<a class="headerlink" href="#master-887d407edcbd13954a" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>f2cb7b8b6</code> fix(audit): применяются все миграции каталога при старте WorkflowAuditSink</li>
+<li><code>5eaeb62a5</code> fix(config): описание ai_gateway_enforce учитывает legacy-путь .llm_call</li>
+<li><code>0a5906344</code> docs(authz): docstring пакета приводит регистрацию casbin/opa decider'ов к коду</li>
+<li><code>247654ac1</code> docs(dsl): контракт миксинов RouteBuilder допускает slots транспортных миксинов</li>
+<li><code>cbd13954a</code> refactor(plugins): убраны устаревшие type: ignore в PluginLoader</li>
+</ul>
+<h3 id="cbd13954ahead">Вторая волна (<code>cbd13954a..HEAD</code>)<a class="headerlink" href="#cbd13954ahead" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>ddc640574</code> fix(docs): вычищены осечки кодемода и дополнены экспорты/docstrings по ревью</li>
+<li><code>19f59d3f4</code> fix(tools): check_layers видит зависимости ленивых таблиц core.api</li>
+<li><code>53a139386</code> fix(comments): вычищены остатки координат процесса в src/tools/frontend</li>
+<li><code>c3da6e821</code> test(ratchet): строгие правила координат вне tests + все docstring-выражения</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

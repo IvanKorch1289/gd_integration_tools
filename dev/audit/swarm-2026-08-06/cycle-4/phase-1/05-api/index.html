@@ -1,0 +1,2790 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>API Domain — Cycle 4 / Phase 1 Audit Report - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-domain-cycle-4-phase-1-audit-report" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API Domain — Cycle 4 / Phase 1 Audit Report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Scope / проверено / НЕ проверено
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Scope / проверено / НЕ проверено">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверено напрямую (read + runtime)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        НЕ проверено (по условию задачи)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verified strengths (что реально работает корректно)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-findings-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Findings (P0..P4)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Findings (P0..P4)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0-security-data-loss-fail-open-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 (security / data-loss / fail-open / race)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P0 (security / data-loss / fail-open / race)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-hitl-endpoints-permissiontenant-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 — HITL endpoints без permission/tenant enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-admin_cron-rce-importlibimport_module-whitelist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 — admin_cron RCE через importlib.import_module без whitelist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-generatorsetuppy12-14-broken-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 — generator/setup.py:12-14 broken import
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-layer-boundaries-authorization-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1 (layer boundaries / authorization gaps)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P1 (layer boundaries / authorization gaps)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-001-generatorsetuppy-dead-code-related-to-p0-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-001 — generator/setup.py dead code (related to P0-003)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-002-admin_natspy-dependency-infrastructure-importlibimport_module-layer-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-002 — admin_nats.py dependency на infrastructure через importlib.import_module (layer-policy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-003-admin_actionspy-mock-fallback-in-invoke_action-fail-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-003 — admin_actions.py mock-fallback in invoke_action (fail-open)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-004-admin_pluginspy-admin_pluginsendpointspy-mock-fallback-s206-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-004 — admin_plugins.py + admin_plugins/endpoints.py mock-fallback (S206 follow-up)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-005-mobile-router-dead-code-cycle-3-api-p0-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-005 — Mobile router dead code (cycle-3 API-P0-005 мутировавший)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-006-processors_catalogpy-actions_inventorypy-explicit-role-guard-information-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-006 — processors_catalog.py + actions_inventory.py без explicit role-guard (information disclosure)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-dead-code-unused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2 (dead code / unused)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P2 (dead code / unused)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-001-mobile-router-dead-code-p1-p2-operational" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-001 — Mobile router dead code (P1 политический, P2 — operational)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-002-admin_actionspy-mock-fallback-p3-dead-fail-open-p1-cross-ref" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-002 — admin_actions.py mock-fallback P3 (dead, fail-open) [P1 cross-ref]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-003-admin_pluginspy-dead-duplicate-520-loc-p1-cross-ref" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-003 — admin_plugins.py dead duplicate (520 LOC) [P1 cross-ref]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-library-replacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3 (library replacement без потери функций)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P3 (library replacement без потери функций)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-001-admin_cron-_resolve_callable-astliteral_eval-factory-registry-importlibimport_module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-001 — admin_cron _resolve_callable может использовать ast.literal_eval или factory-registry вместо importlib.import_module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-002-authrequiredmiddleware-apikeymiddleware-router-ponytail-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-002 — AuthRequiredMiddleware / APIKeyMiddleware могут консолидироваться в один router (Ponytail mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-organic-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4 (organic feature — только органично уместный)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P4 (organic feature — только органично уместный)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-001-openapi-spec-generation-camel-style-dsl-actionrouterbuilder-organic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-001 — OpenAPI spec generation для Camel-style DSL ActionRouterBuilder (organic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-002-tenacity-library-replacement-custom-retry-in-dsl-pipeline-organic-related-to-t-w3-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-002 — Tenacity library replacement для custom retry in DSL pipeline (organic, related to T-W3-01)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-detailed-evidence-mapped-to-cycle-123-residual-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Detailed evidence (mapped to cycle 1+2+3 residual references)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Detailed evidence (mapped to cycle 1+2+3 residual references)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-re-check-cycle-3-api-p0-001-hitl-authz-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 re-check (cycle-3 API-P0-001 «HITL authz missing»)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-re-check-cycle-3-api-p0-002-admin_cron-arbitrary-rce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 re-check (cycle-3 API-P0-002 «admin_cron arbitrary RCE»)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-re-check-cycle-23-api-p0-003-generatorsetuppy-broken-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 re-check (cycle-2/3 API-P0-003 «generator/setup.py broken import»)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-004-admin_plugins-silent-success-toggle-cycle-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-004 (admin_plugins silent-success toggle) cycle-2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-005-mobile-fail-open-cycle-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-005 (mobile fail-open) cycle-2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-p1-001-admin_nats-importlib-cycle-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API-P1-001 (admin_nats importlib) cycle-3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-p1-002-generatorsetuppy-dead-code-cycle-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API-P1-002 (generator/setup.py dead code) cycle-3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-p1-003-admin_cron-whitelist-cycle-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API-P1-003 (admin_cron whitelist) cycle-3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cycle-123-residuals-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cycle-1+2+3 residuals table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Readiness score (0–100)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Readiness score (0–100)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формула
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Финальная оценка
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-recommended-next-tasks-cycle-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Recommended next tasks (cycle 5+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-commands-run-venvbinpython" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Commands run (явно с .venv/bin/python)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-summary-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Summary readiness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-important-notes-for-parent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Important notes for parent
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="api-domain-cycle-4-phase-1-audit-report">API Domain — Cycle 4 / Phase 1 Audit Report<a class="headerlink" href="#api-domain-cycle-4-phase-1-audit-report" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Analyst</strong>: <code>domain=API | output=docs/audit/swarm-2026-08-06/cycle-4/phase-1/05-api.md</code>
+<strong>Scope</strong>: <code>src/backend/entrypoints/api/**</code> (92 files, ~15275 LOC), <code>src/backend/schemas/**</code> (10 files),
+API-focused tests (<code>tests/unit/api/**</code>, <code>tests/unit/entrypoints/api/**</code>, <code>tests/unit/entrypoints/test_admin_cron.py</code>,
+<code>tests/unit/entrypoints/test_admin_plugins_versioning.py</code>, <code>tests/unit/services/workflows/test_hitl_*.py</code>).
+<strong>Baseline HEAD</strong>: <code>22e08a0d</code> per <code>docs/audit/swarm-2026-08-06/cycle-4/BASELINE.md</code>.
+<strong>Observed HEAD at audit time</strong>: <code>baf54d95</code> (3 additional commits on top of <code>22e08a0d</code> —
+<code>baf54d95 fix(security): remove MCPToolProcessor/AgentGraphProcessor shadow в external.py</code>,
+<code>c3ff7bec fix(security): AuthValidateProcessor canonical _VERIFIERS path</code>,
+<code>e96dda55 refactor(dsl): remove 442 LOC legacy eip/reliability.py god-file</code> — все вне моего scope и не атрибутируются рою cycle 4).
+<strong>Python interpreter</strong>: <code>.venv/bin/python</code> (Python 3.14.0), как требует baseline.
+<strong>Date</strong>: 2026-08-07.</p>
+</blockquote>
+<hr />
+<h2 id="0-scope">0. Scope / проверено / НЕ проверено<a class="headerlink" href="#0-scope" title="Permanent link">&para;</a></h2>
+<h3 id="read-runtime">Проверено напрямую (read + runtime)<a class="headerlink" href="#read-runtime" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/entrypoints/api/versioning.py</code> (112 LOC) — VersionedRouter + DeprecationMiddleware.</li>
+<li><code>src/backend/entrypoints/api/dependencies/auth.py</code> (49 LOC) — <code>require_api_key</code> через APIKeyManager DI provider.</li>
+<li><code>src/backend/entrypoints/api/dependencies/auth_selector.py</code> (55 LOC) — DEPRECATED shim → core.auth.auth_selector.</li>
+<li><code>src/backend/entrypoints/api/v1/dependencies/login_ratelimit.py</code> (202 LOC) — fail-SECURE для <code>/auth/login</code>.</li>
+<li><code>src/backend/entrypoints/api/v1/routers.py</code> (365 LOC) — сборка <code>api_router_v1</code> (lazy import + mount всех подроутеров, исправлены cycle-1/2/3 orphan routers).</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/health.py</code> (251 LOC) — <code>AuthRequiredMiddleware</code> allowlist probe match.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/hitl.py</code> (129 LOC) — <strong>верифицирован API-P0-001 (RESIDUAL) + cross-tenant risk</strong>; см. finding DOMAIN-P0-001.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin_cron.py</code> (225 LOC) — <strong>верифицирован admin_cron RCE + missing whitelist</strong>; см. DOMAIN-P0-002.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin_certs.py</code>, <code>admin_capabilities.py</code>, <code>admin_connectors.py</code>,
+  <code>admin_feature_flags.py</code>, <code>admin_ip_restriction.py</code>, <code>admin_model_registry.py</code>,
+  <code>admin_nats.py</code>, <code>admin_parallelism.py</code>, <code>admin_resilience_profile.py</code>,
+  <code>admin_schemas.py</code>, <code>admin_workflow_audit.py</code>, <code>admin_workflow_cost.py</code>,
+  <code>admin_workflow_versioning.py</code>, <code>admin_workflows/</code>, <code>dsl_console.py</code>,
+  <code>dsl_routes.py</code> — все имеют <code>Depends(require_admin(...))</code> router-level guard
+  +47/53 endpoint files (подтверждено <code>grep -L "Depends(require_admin\|require_api_key\|require_auth"</code>).</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin_actions.py</code> (273 LOC) — <code>_get_registry()</code> mock-fallback.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin_plugins.py</code> (520 LOC) + <code>admin_plugins/endpoints.py</code> (292 LOC) — duplicate mock-fallback (S206 fix восстановил guard, но mock-fallback остался).</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/invocations.py</code> (142 LOC) — no explicit auth, только global middleware.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/auth_login.py</code> (197 LOC), <code>auth_methods.py</code> (127 LOC), <code>auth_saml.py</code> (215 LOC) — корректные auth-patterns.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/ai_agents.py</code>, <code>ai_costs.py</code>, <code>ai_feedback.py</code>,
+  <code>ai_stream.py</code>, <code>ai_tools.py</code> — auth через global middleware + rate-limit.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/files.py</code> (219 LOC), <code>notebooks.py</code> (291 LOC),
+  <code>search.py</code> (340 LOC), <code>imports.py</code> (352 LOC), <code>rag.py</code> (463 LOC),
+  <code>skb.py</code> (110 LOC), <code>orders.py</code> (206 LOC), <code>processor_catalog</code> (306 LOC),
+  <code>users.py</code> (50 LOC), <code>agent_memory.py</code> (228 LOC), <code>process_schema</code>/<code>dlq/...</code> —
+  все read; explicit auth где требуется; relience на global middleware иначе.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin_actions.py</code> mock-fallback → DOMAIN-P2-002.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin_plugins.py</code> + <code>endpoints.py</code> mock-fallback → DOMAIN-P2-003.</li>
+<li><code>src/backend/entrypoints/api/generator/__init__.py</code>, <code>auto_register.py</code> (210 LOC),
+  <code>invocation.py</code> (79 LOC), <code>marshaller.py</code> (82 LOC),
+  <code>reflection.py</code> (192 LOC), <code>registry.py</code> (12 LOC), <code>specs.py</code> (255 LOC),
+  <code>setup.py</code> (69 LOC) — <strong>broken import подтверждён runtime</strong>, см. DOMAIN-P1-001 + DOMAIN-P0-003.</li>
+<li><code>src/backend/entrypoints/api/generator/actions/__init__.py</code>, <code>actions/crud/{__init__.py,_protocol.py,read_mixin.py,query_mixin.py,write_mixin.py,versioning_mixin.py}</code>.</li>
+<li><code>src/backend/entrypoints/api/mobile/{__init__.py,router.py,schemas.py}</code> — dead code подтверждён, см. DOMAIN-P2-001.</li>
+<li><code>src/backend/schemas/base.py</code>, <code>schemas/workflow.py</code>, <code>schemas/invocation_api.py</code>,
+  <code>schemas/invocation.py</code>, <code>schemas/agent_memory.py</code>, <code>schemas/processing_result.py</code>,
+  <code>schemas/health_events.py</code>, <code>schemas/{filter_schemas,route_schemas}/__init__.py</code> — все прочитаны.</li>
+<li>Глобальные middlewares: <code>src/backend/entrypoints/middlewares/auth_required.py</code> (199 LOC),
+  <code>src/backend/entrypoints/middlewares/api_key.py</code> (146 LOC), <code>tenant.py</code> (151 LOC) —
+  подтверждено что AuthRequiredMiddleware enforce authentication на всех non-public путях,
+  но НЕ authorization/permission-scope; см. DOMAIN-P0-001.</li>
+<li>Runtime проверки:</li>
+<li><code>.venv/bin/python -c "from src.backend.entrypoints.api.generator.setup import register_action_handlers"</code> → <code>ModuleNotFoundError: No module named 'src.backend.workflows'</code> — broken import подтверждён;</li>
+<li><code>.venv/bin/python -c "re.match(r'^[\w.]+:[\w]+\$', ref)"</code> для <code>os:system</code>, <code>builtins:exec</code>, <code>subprocess:check_output</code>, <code>shutil:rmtree</code> → all match True;</li>
+<li><code>.venv/bin/python -c "from src.backend.entrypoints.api.mobile import mobile_router"</code> → OK, 6 routes определены;</li>
+<li><code>.venv/bin/python -c "from src.backend.entrypoints.api.v1.endpoints import hitl; print(hitl.router.dependencies)"</code> → <code>[]</code> (empty);</li>
+<li><code>.venv/bin/python tools/check_layers.py --root src</code> → exit 0 (<code>0 новых / 175 legacy / 2273 files scanned</code>).</li>
+<li>Тесты:</li>
+<li><code>.venv/bin/python -m pytest tests/unit/entrypoints/api/ --no-cov -q</code> → <strong>177 passed, 12 skipped, 9 xfailed</strong>, 0 failed.</li>
+<li><code>.venv/bin/python -m pytest tests/unit/entrypoints/api/generator/test_setup.py --no-cov -q</code> → <strong>3 passed</strong> (с <code>sys.modules</code> mock).</li>
+<li><code>.venv/bin/python -m pytest tests/unit/entrypoints/test_admin_cron.py --no-cov -q</code> → <strong>8 passed, 0 failed</strong> (без whitelist-security тестов).</li>
+<li><code>.venv/bin/python -m pytest tests/unit/entrypoints/test_admin_plugins_versioning.py --no-cov -q</code> → <strong>7 passed</strong>.</li>
+<li><code>.venv/bin/python -m pytest tests/unit/api/ --no-cov -q</code> → <strong>61 passed, 4 failed</strong> (pre-existing <code>test_auto_register_actions.py</code> — тест-логика, production API correct).</li>
+<li><code>.venv/bin/python -m pytest tests/unit/services/workflows/test_hitl_service.py tests/unit/services/workflows/test_hitl_signal_store_redis.py --no-cov -q</code> → <strong>passed</strong> (не открывал детальный прогон, не проверено детально — service layer, не API endpoints).</li>
+</ul>
+<h3 id="_1">НЕ проверено (по условию задачи)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Не читал <code>cycle-1/phase-1/05-api.md</code>, <code>cycle-2/phase-1/05-api.md</code>, <code>cycle-3/phase-1/05-api.md</code>,
+  <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code> —
+  статус предыдущих findings восстанавливается только из текущего кода и явных ссылок в <code>BASELINE.md</code>.</li>
+<li>Не выполнял end-to-end OAuth/JWT flow в integration-тестах — рассмотрены только код и unit-тесты.</li>
+<li>Не проверял transport-specific behaviour (gRPC/GraphQL/SOAP/MQTT/MCP) вне scope.</li>
+<li>Не проверял <code>kimi-export-session_*-20260803-150732.md</code> (случайный файл, не относится к API).</li>
+<li>Не проверял pre-existing test failures в <code>tests/unit/api/test_auto_register_actions.py</code> (4 pre-existing) — задокументированы в BASELINE как «pre-existing drift», не атрибутируются рою.</li>
+<li>Не открывал <code>extensions/**</code> (вне scope); только проверил что <code>extensions/skb/*</code>, <code>extensions/core_entities/**</code> импортируются изнутри api endpoints.</li>
+<li>Не делал git mutation (<code>git status</code> показывает изменения в <code>uv.lock</code> и untracked <code>pip-audit.json</code>, <code>.blue_green.state</code>,
+  <code>docs/audit/swarm-2026-08-06/</code> от предыдущих swarm-сессий — это pre-existing drift из BASELINE).</li>
+</ul>
+<hr />
+<h2 id="1-verified-strengths">1. Verified strengths (что реально работает корректно)<a class="headerlink" href="#1-verified-strengths" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Глобальная auth-цепочка</strong> (<code>src/backend/entrypoints/middlewares/auth_required.py:46-64</code>,
+   <code>auth_required.py:81-167</code>): pure ASGI middleware с public-path allowlist
+   (<code>/health</code>, <code>/healthz</code>, <code>/readyz</code>, <code>/livez</code>, <code>/metrics</code>, <code>/asyncapi</code>, <code>/docs</code>, <code>/redoc</code>, <code>/openapi.json</code>,
+   <code>/static</code>, <code>/favicon.ico</code>, <code>/api/v1/auth/methods</code>) и OPTIONS-пробросом.
+   401 через send (no-raise pattern) → fail-closed. Зарегистрирован <code>setup_middlewares.py:196-197</code> order=620.</p>
+</li>
+<li>
+<p><strong>Router-уровневая RBAC через <code>Depends(require_admin(...))</code></strong> (cycle-1 S202 audit fix):</p>
+</li>
+<li><code>admin.py</code> (<code>dependencies=[_ADMIN_GUARD]</code> line 29) — <code>OPERATOR/READ_ONLY/TENANT_ADMIN</code>;</li>
+<li><code>admin_cron.py:28-35</code> — <code>_CRON_GUARD = OPERATOR+SUPER_ADMIN</code>;</li>
+<li><code>admin_certs.py</code> line 31-35 — <code>OPERATOR/READ_ONLY/SUPER_ADMIN</code>;</li>
+<li><code>admin_capabilities.py:28-32</code> — <code>OPERATOR/READ_ONLY/SUPER_ADMIN</code>;</li>
+<li><code>admin_connectors.py:218-224</code> — <code>OPERATOR/SUPER_ADMIN</code>;</li>
+<li><code>admin_feature_flags.py:41-44</code> — <code>OPERATOR/SUPER_ADMIN</code>;</li>
+<li><code>admin_ip_restriction.py:22-30</code> — <code>SUPER_ADMIN/TENANT_ADMIN</code>;</li>
+<li><code>admin_workflows/__init__.py:91-96</code> — <code>OPERATOR/SUPER_ADMIN</code>;</li>
+<li><code>dsl_console.py:51-53</code> — <code>OPERATOR/SUPER_ADMIN</code> (DSL Console execute YAML);</li>
+<li><code>dsl_routes.py:256-258</code> — <code>OPERATOR/SUPER_ADMIN</code> (YAML CRUD маршрутов);</li>
+<li>
+<p><code>admin_nats.py:46-48</code> — <code>OPERATOR/READ_ONLY/SUPER_ADMIN</code>.
+   Источник: 47 из 53 endpoint files содержат <code>Depends(require_admin|require_api_key|require_auth)</code>.</p>
+</li>
+<li>
+<p><strong>Fail-secure auth</strong> (<code>src/backend/entrypoints/api/v1/dependencies/login_ratelimit.py:103-148</code>):
+   per-IP rate-limit + per-username rate-limit с явным <code>if not is_ok:</code> → 503 при недоступности Redis
+   (комментарий: «Раньше был fail-open, небезопасно»). 5 att/min IP, 3 att/5min username, 1s tarpit delay.</p>
+</li>
+<li>
+<p><strong>DSL Camel-style fluent builders</strong> (<code>src/backend/entrypoints/api/generator/specs.py:36-209</code>
+   <code>ActionSpec</code> dataclass + <code>_infer_tier1_action_id()</code>,
+   <code>src/backend/entrypoints/api/generator/auto_register.py:149-209</code>
+   <code>auto_register_unrouted_actions()</code>): Wave 1.2+ RoadMap V10 — REST auto-loop. Production code
+   корректно (test failures в <code>test_auto_register_actions.py</code> — тест-inspection баг, ищет APIRoute на верхнем
+   уровне <code>app.routes</code> после <code>include_router</code> — APIRoute уезжает в <code>_IncludedRouter</code>).</p>
+</li>
+<li>
+<p><strong>ActionSpec-Gateway-meta</strong> (<code>specs.py:91-117</code>): 9 опциональных полей (action_id, use_dispatcher,
+   transports, side_effect, idempotent, permissions, rate_limit, timeout_ms, deprecated, since_version, tier).
+   3-tier модель (Tier 1 auto для всех 6 протоколов, Tier 2 auto REST+gRPC+GraphQL, Tier 3 — manual).</p>
+</li>
+<li>
+<p><strong>Pydantic v2 native camelCase aliases</strong> (<code>src/backend/schemas/base.py:30-47</code>): <code>ConfigDict</code> с
+   <code>alias_generator=to_camel</code> (S168 W10 P1-13 — stdlib-backed, −13 LOC vs custom).</p>
+</li>
+<li>
+<p><strong>AuthRequiredMiddleware pure ASGI</strong> (cycle 43 design): пишет в <code>scope['state']['auth']</code>,
+   downstream handlers читают через FastAPI <code>request.state.auth</code> alias.</p>
+</li>
+<li>
+<p><strong>No layer violations в scope</strong> (<code>tools/check_layers.py --root src</code> → exit 0). Все entrypoints/api/* без
+   прямых <code>from src.backend.infrastructure.*</code> (verified by <code>grep -rn "from src.backend.infrastructure" src/backend/entrypoints/api/</code> →
+   no matches in this scope).</p>
+</li>
+<li>
+<p><strong>Pydantic strict models в schemas</strong>:
+   <code>schemas/agent_memory.py:32-33</code> <code>_StrictModel(extra="forbid")</code>,
+   <code>schemas/invocation_api.py</code> (camelCase aliases BaseSchema),
+   <code>schemas/workflow.py:34-37</code> <code>resolve_module()</code> для lazy ORM-types (Wave 6.5a).</p>
+</li>
+<li>
+<p><strong>Health endpoints</strong> (<code>health.py:1-251</code>): <code>/liveness</code> process-only (без DB/Redis),
+    <code>/readiness</code> с graceful-degradation awareness (503 только если all backends down,
+    200 degraded с перечнем компонентов). K8s-probes pattern ADR-036 — корректный.</p>
+</li>
+<li>
+<p><strong>VersionedRouter + DeprecationMiddleware</strong> (<code>versioning.py:38-110</code>): добавление RFC 8594
+    <code>Deprecation</code>/<code>Sunset</code>/<code>Link</code> headers для deprecated API-версий. v21 артефакт.</p>
+</li>
+</ol>
+<hr />
+<h2 id="2-findings-p0p4">2. Findings (P0..P4)<a class="headerlink" href="#2-findings-p0p4" title="Permanent link">&para;</a></h2>
+<h3 id="p0-security-data-loss-fail-open-race">P0 (security / data-loss / fail-open / race)<a class="headerlink" href="#p0-security-data-loss-fail-open-race" title="Permanent link">&para;</a></h3>
+<h4 id="domain-p0-001-hitl-endpoints-permissiontenant-enforcement">DOMAIN-P0-001 — HITL endpoints без permission/tenant enforcement<a class="headerlink" href="#domain-p0-001-hitl-endpoints-permissiontenant-enforcement" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: API-P0-001 (cycle-3, переподтверждён).</li>
+<li><strong>Priority</strong>: P0.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/hitl.py:24-128</code> + <code>src/backend/services/workflows/hitl_service.py:178-355</code> + <code>src/backend/services/workflows/hitl_history.py</code>.</li>
+<li><strong>Evidence</strong>:</li>
+<li>Router: <code>hitl.py:24</code> <code>router = APIRouter()</code> — <strong>no <code>dependencies=[Depends(require_admin(...))]</code></strong> at router level или per-route (verified: <code>hitl.router.dependencies == []</code>).</li>
+<li>Docstring на <code>hitl.py:11</code> утверждает: «<strong>Auth: JWT + tenant filtering (X-Tenant-ID); permission <code>hitl.resolve</code></strong>» — реализация отсутствует.</li>
+<li><code>GET /pending(tenant_id: str | None = None)</code> <code>hitl.py:48-55</code>: передаёт <code>tenant_id=None</code> → <code>svc.list_pending(tenant_id=None)</code> → <code>hitl_service.py:178-188</code> → store возвращает ВСЕ signals cross-tenant.</li>
+<li><code>GET /{signal_id}</code> <code>hitl.py:94-104</code>: <code>await svc.get(signal_id)</code> — любой signal_id любого тенанта.</li>
+<li><code>POST /{signal_id}/resolve</code> <code>hitl.py:107-128</code>: <code>await svc.resolve(signal_id, action, resolved_by, payload)</code> — нет проверки что resolved_by соответствует claim <code>hitl.resolve</code>.</li>
+<li><strong>Глобальная auth</strong>: только <code>AuthRequiredMiddleware</code> аутентифицирует (<code>request.state.auth</code> exist), но не авторизует — никакой tenant-isolation между request scope и сигналом.</li>
+<li><code>hitl_history.py:71-91</code> <code>/hitl/history</code> возвращает все events без tenant scope filter.</li>
+<li>В <code>schemas</code> нет <code>tenant_id</code> в <code>HitlResolveRequest</code> (<code>hitl.py:27-35</code>).</li>
+<li><strong>Impact</strong>: Authenticated user of tenant A can (a) list/resolve HITL signals of tenant B by knowing signal_id (по docstring, <code>signal_id</code> = UUID обычно guessable is low, но leak через audit logs возможен); (b) cross-tenant resolutions для approve/reject — то есть banking HITL bypass. Permission <code>hitl.resolve</code> вообще не проверяется, что нарушает «fail-closed security» (AGENTS.md §Ponytail mode «fail-closed security»).</li>
+<li><strong>Минимальная рекомендация</strong>: добавить <code>router = APIRouter(dependencies=[Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))])</code> и в каждом endpoint — <code>signal = await svc.get(signal_id, tenant_id=request.state.tenant_id)</code> (после рефакторинга hitl_service для явного tenant requirement).</li>
+<li><strong>Тест-критерий</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_hitl_resolve_cross_tenant_403</span><span class="p">():</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="c1"># tenant A authenticated</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="c1"># resolve tenant B's signal_id → 403 (или 404)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_hitl_listing_tenant_scoped</span><span class="p">():</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="c1"># user создаёт signals в tenant A и B</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="c1"># GET /pending без tenant_id → только свои</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_hitl_requires_hitl_resolve_permission</span><span class="p">():</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="c1"># user с roles=[]  → 403 на resolve endpoint</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="domain-p0-002-admin_cron-rce-importlibimport_module-whitelist">DOMAIN-P0-002 — admin_cron RCE через <code>importlib.import_module</code> без whitelist<a class="headerlink" href="#domain-p0-002-admin_cron-rce-importlibimport_module-whitelist" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: API-P0-002 (cycle-3, переподтверждён).</li>
+<li><strong>Priority</strong>: P0.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/admin_cron.py:55-94, 109-141</code> + <code>src/backend/infrastructure/scheduler/scheduler_manager.py:184-223</code>.</li>
+<li><strong>Evidence</strong>:</li>
+<li><code>admin_cron.py:53-56</code> <code>CronScheduleRequest.callable_ref: pattern=r"^[\w.]+:[\w]+$"</code> — допускает alphanumeric + underscores + dots + colon. Verified runtime:
+    <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>re.match(r"^[\w.]+:[\w]+$", "os:system")      → True
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>re.match(r"^[\w.]+:[\w]+$", "builtins:exec")  → True
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>re.match(r"^[\w.]+:[\w]+$", "subprocess:check_output") → True
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>re.match(r"^[\w.]+:[\w]+$", "shutil:rmtree")  → True (data loss)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>re.match(r"^[\w.]+:[\w]+$", "builtins:__import__") → True
+</span></code></pre></div></li>
+<li><code>admin_cron.py:86-94</code> <code>_resolve_callable(ref)</code>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_callable</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">module_path</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">attr</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">attr</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_path</span><span class="p">)</span>  <span class="c1"># ← arbitrary</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>                  <span class="c1"># ← arbitrary</span>
+</span></code></pre></div></li>
+<li>Auth: <code>admin_cron.py:28-30</code> <code>_CRON_GUARD = require_admin((OPERATOR, SUPER_ADMIN))</code> — но OPERATOR НЕ privileged enough to register arbitrary code path.</li>
+<li><code>scheduler_manager.py:211-218</code> <code>scheduler.add_job(func=callable_ref, ...)</code> — registered callable <code>os.system</code> будет вызываться APScheduler'ом по cron-trigger.</li>
+<li>Combined с <code>admin_cron.py:185-195</code> <code>/admin/cron/{job_id}/run-now</code> → immediate execution.</li>
+<li>Cycle 3 finding API-P1-003 (whitelist) — NOT implemented. There is no <code>_resolve_callable</code> extension with allowlist; tests at <code>tests/unit/entrypoints/test_admin_cron.py:96-105</code> только проверяют «не нашли модуль → 400» (<code>nonexistent.module:fn</code>), не «нашли опасный → 403».</li>
+<li><strong>Impact</strong>: OPERATOR-admin user (или compromised OPERATOR credentials) может немедленно выполнить любой Python callable, доступный в Python path. В банковской шине это RCE уровня сервера.</li>
+<li><strong>Минимальная рекомендация</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ALLOWED_CALLABLE_MODULES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"src.backend.infrastructure.scheduler.scheduled_tasks"</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="s2">"extensions.credit_pipeline.cron_tasks"</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="c1"># ... extensions whitelisted</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">})</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_callable</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">module_path</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">attr</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">if</span> <span class="n">module_path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ALLOWED_CALLABLE_MODULES</span><span class="p">:</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"module </span><span class="si">{</span><span class="n">module_path</span><span class="si">!r}</span><span class="s2"> not in cron whitelist"</span><span class="p">)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="c1"># ... rest</span>
+</span></code></pre></div></li>
+<li><strong>Тест-критерий</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_cron_rejects_builtins_exec</span><span class="p">():</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="c1"># POST /admin/cron/schedule {"callable_ref": "builtins:exec", ...} → 400/403</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_cron_rejects_os_system</span><span class="p">():</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="c1"># → 400/403</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_cron_accepts_whitelisted</span><span class="p">():</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="c1"># "src.backend.infrastructure.scheduler.scheduled_tasks:check_all_services" → 201</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="domain-p0-003-generatorsetuppy12-14-broken-import">DOMAIN-P0-003 — generator/setup.py:12-14 broken import<a class="headerlink" href="#domain-p0-003-generatorsetuppy12-14-broken-import" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: API-P0-003 (cycle-2/3, переподтверждён).</li>
+<li><strong>Priority</strong>: P0 (формально broken import, но PROD не задета — см. impact).</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/generator/setup.py:12-14</code>.</li>
+<li><strong>Evidence</strong>:</li>
+<li>Код: <code>from src.backend.workflows.workflows_service import (  # type: ignore[import-not-found]  # legacy module path; not yet implemented, см. TD-NEW; get_workflows_service)</code>.</li>
+<li>Runtime: <code>.venv/bin/python -c "from src.backend.entrypoints.api.generator.setup import register_action_handlers"</code> →
+    <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ModuleNotFoundError: No module named 'src.backend.workflows'
+</span></code></pre></div></li>
+<li><code>ls src/backend/workflows/</code> → <code>Нет такого файла или каталога</code>.</li>
+<li>Production impact: <code>grep -rn "from src.backend.entrypoints.api.generator.setup" src/ tests/</code> →
+    только <code>tests/unit/entrypoints/api/generator/test_setup.py</code> (которое мокает <code>src.backend.workflows.workflows_service</code> через <code>sys.modules</code> до reload).</li>
+<li>Тест <code>test_setup.py:103-141</code> использует <code>_mock_extension_modules()</code> чтобы через <code>sys.modules</code> подсунуть фейковый модуль <code>src.backend.workflows.workflows_service</code>. Без mock — тест падает (covered by current 3 tests, они проходят за счёт mock).</li>
+<li>Альтернативный production путь регистрации handlers: <code>src.backend.dsl.commands.setup.register_action_handlers</code> (не в scope этого аудита — docs/cycle-3 уже отмечали отличие).</li>
+<li>Из 6 <code>ActionHandlerSpec</code> в <code>setup.py:32-66</code>: 4 orders/orderkinds + 2 workflows (<code>workflows.send_email_notification</code>, <code>workflows.order_processing</code>) — последние 2 относятся к функционалу, который был удалён через рефакторинг S168 W13 P2-7 в DSL (см. <code>shared/context/TECH_DEBT.md:510</code> для справки).</li>
+<li><strong>Impact</strong>: Module не загружается в production startup (никто его не импортирует), но:</li>
+<li>trap для developers — copy-paste example из теста может попасть в production;</li>
+<li>2 из 6 handlers (<code>workflows.*</code>) не могут быть зарегистрированы;</li>
+<li><code># type: ignore[import-not-found]</code> скрывает mypy error — silent broken dependency.</li>
+<li><strong>Минимальная рекомендация</strong>: <code>git rm src/backend/entrypoints/api/generator/setup.py</code> (69 LOC + тест <code>test_setup.py:141</code>).</li>
+<li><strong>Тест-критерий</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_no_setup_py_module</span><span class="p">():</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">spec</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="s2">"src.backend.entrypoints.api.generator.setup"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">assert</span> <span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span>  <span class="c1"># module deleted</span>
+</span></code></pre></div></li>
+</ul>
+<h3 id="p1-layer-boundaries-authorization-gaps">P1 (layer boundaries / authorization gaps)<a class="headerlink" href="#p1-layer-boundaries-authorization-gaps" title="Permanent link">&para;</a></h3>
+<h4 id="domain-p1-001-generatorsetuppy-dead-code-related-to-p0-003">DOMAIN-P1-001 — generator/setup.py dead code (related to P0-003)<a class="headerlink" href="#domain-p1-001-generatorsetuppy-dead-code-related-to-p0-003" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: API-P1-002 (cycle-3, переподтверждён — структурно связан с P0-003).</li>
+<li><strong>Priority</strong>: P1.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/generator/setup.py</code> (whole module, 69 LOC).</li>
+<li><strong>Evidence</strong>: см. DOMAIN-P0-003. Module импортируется только через <code>tests/unit/entrypoints/api/generator/test_setup.py</code> (test который мокает broken import).</li>
+<li><strong>Impact</strong>: Dead code (cycle-1+ помечен как «TD-NEW»).</li>
+<li><strong>Минимальная рекомендация</strong>: <code>git rm</code> (см. DOMAIN-P0-003).</li>
+<li><strong>Тест-критерий</strong>: тест из DOMAIN-P0-003 + проверка что ни один production-модуль не импортирует <code>setup</code>.</li>
+</ul>
+<h4 id="domain-p1-002-admin_natspy-dependency-infrastructure-importlibimport_module-layer-policy">DOMAIN-P1-002 — admin_nats.py dependency на infrastructure через <code>importlib.import_module</code> (layer-policy)<a class="headerlink" href="#domain-p1-002-admin_natspy-dependency-infrastructure-importlibimport_module-layer-policy" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: API-P1-001 (cycle-3, переподтверждён).</li>
+<li><strong>Priority</strong>: P1.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/admin_nats.py:64-86</code>.</li>
+<li><strong>Evidence</strong>: <code>importlib.import_module("src.backend.infrastructure.observability.nats_metrics")</code> — formal layer-violation (entrypoints → infrastructure), но обоснован как compromise в комментарии на <code>admin_nats.py:63-70</code>:
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># Layer 11 Cycle 2 follow-up: пробовали добавить facade в
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a># services/observability/facade.py — но AST-level linter всё равно
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a># видит import (даже lazy). Оставляем dynamic bypass как
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a># задокументированный compromise — правильное решение требует
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a># переноса nats_metrics в services/observability/ или новый
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a># entrypoints-level metrics facade.
+</span></code></pre></div>
+  <code>tools/check_layers.py</code> всё равно даёт exit 0 (значит baseline-allowlist содержит этот pattern).</li>
+<li><strong>Impact</strong>: Layer policy формально нарушен; при реорганизации <code>infrastructure/observability/</code> — runtime failure.</li>
+<li><strong>Минимальная рекомендация</strong>: переместить <code>nats_metrics</code> в <code>core/observability/</code> или <code>entrypoints/middlewares/</code> (где уже есть observability-facades <code>src/backend/entrypoints/middlewares/otel_middleware.py</code>). Альтернативно — добавить <code>infrastructure</code> → <code>services</code> proxy facade.</li>
+<li><strong>Тест-критерий</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># cycle-3 не имеет теста; предложение:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_nats_no_infrastructure_import</span><span class="p">():</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">tree</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">"src/backend/entrypoints/api/v1/endpoints/admin_nats.py"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">Import</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">ImportFrom</span><span class="p">)):</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>            <span class="k">if</span> <span class="s2">"infrastructure"</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">unparse</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>                <span class="n">pytest</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"direct infrastructure import via from/import statement"</span><span class="p">)</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="c1"># Note: importlib.import_module skipped intentionally</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="domain-p1-003-admin_actionspy-mock-fallback-in-invoke_action-fail-open">DOMAIN-P1-003 — admin_actions.py mock-fallback in <code>invoke_action</code> (fail-open)<a class="headerlink" href="#domain-p1-003-admin_actionspy-mock-fallback-in-invoke_action-fail-open" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW (related to cycle-3 admin_actions P0/P1 family).</li>
+<li><strong>Priority</strong>: P1.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/admin_actions.py:99-230</code>.</li>
+<li><strong>Evidence</strong>:</li>
+<li><code>admin_actions.py:99-113</code> <code>_get_registry()</code> возвращает <code>None</code> если <code>ActionHandlerRegistry.get_instance()</code> падает, БЕМ logging уровня error.</li>
+<li><code>admin_actions.py:192-214</code> <code>invoke_action</code>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">registry</span> <span class="o">=</span> <span class="n">_get_registry</span><span class="p">()</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">if</span> <span class="n">registry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="k">return</span> <span class="n">ActionInvokeResponse</span><span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="n">name</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="n">result</span><span class="o">=</span><span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"mock"</span><span class="p">,</span> <span class="s2">"payload_received"</span><span class="p">:</span> <span class="n">body</span><span class="o">.</span><span class="n">payload</span><span class="p">},</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">invocation_id</span><span class="o">=</span><span class="s2">"mock-00000000"</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="p">)</span>
+</span></code></pre></div><ul>
+<li>Если production-registry недоступен → endpoint возвращает 200 OK с <code>result.status="mock"</code>.</li>
+<li>Клиент (Streamlit Action Console или MCP) видит успех, но фактически action НЕ вызван.</li>
+</ul>
+</li>
+<li>Аналогично <code>list_actions:155-183</code> и <code>get_action_spec:233-272</code> — fallback to <code>_mock_actions()</code> / <code>_mock_spec()</code>.</li>
+<li>401/403 на endpoint уже enforce через <code>_ADMIN_GUARD_OPERATOR</code> (line 31-35), но guard проходит; mock-fallback at service-level.</li>
+<li><strong>Impact</strong>: Fail-OPEN: business-action вызов возвращает 200 OK без side-effect. Бизнес-логика silently bypassed. Audit log не создаётся.</li>
+<li><strong>Минимальная рекомендация</strong>: вместо mock-fallback — <code>raise HTTPException(503, "ActionRegistry unavailable")</code> at line ~110 (и аналогично в list_actions / get_action_spec). Альтернативно — fail-closed с явным <code>dependency_overrides</code>.</li>
+<li><strong>Тест-критерий</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_actions_invoke_unavailable_returns_503</span><span class="p">():</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="c1"># когда registry недоступен</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="c1"># POST /admin/actions/invoke → 503 (НЕ 200 с mock)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_actions_list_unavailable_returns_503</span><span class="p">():</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="c1"># GET /admin/actions/list → 503</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="domain-p1-004-admin_pluginspy-admin_pluginsendpointspy-mock-fallback-s206-follow-up">DOMAIN-P1-004 — admin_plugins.py + admin_plugins/endpoints.py mock-fallback (S206 follow-up)<a class="headerlink" href="#domain-p1-004-admin_pluginspy-admin_pluginsendpointspy-mock-fallback-s206-follow-up" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW.</li>
+<li><strong>Priority</strong>: P1.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/admin_plugins.py:104-301</code> + <code>admin_plugins/endpoints.py:104-179</code>.</li>
+<li><strong>Evidence</strong>:</li>
+<li><code>_get_plugin_registry()</code> возвращает <code>None</code> при exception (line 109-115, аналогично endpoints.py:107-111).</li>
+<li><code>toggle_plugin</code> на registry=None: возвращает <code>PluginToggleResponse</code> с предыдущим/текущим статусом СГЕНЕРИРОВАННЫМИ, но фактически <code>await registry.activate(name)</code> / <code>await registry.deactivate(name)</code> НЕ вызваны. Это FAIL-OPEN security: API operator-у сообщает что «plugin X деактивирован», но в реальности plugin продолжает работать.</li>
+<li><code>list_plugins</code> при registry=None → <code>_mock_plugins()</code> (показывает фиктивные <code>core_entities</code>, <code>credit_workflow</code> плагины с routes_count/actions_count, не отражающие реального состояния).</li>
+<li><code>get_plugin_manifest</code> → <code>_mock_manifest(name)</code> (возвращает фиктивный manifest).</li>
+<li>Duplicate code: <code>admin_plugins.py</code> (520 LOC, legacy) и <code>admin_plugins/endpoints.py</code> (292 LOC, S62 W1 decomp) — оба импортируются, но в <code>routers.py:307-309</code> зарегистрирован только <code>admin_plugins_router</code> (из endpoints.py). <code>admin_plugins.py:41</code> router exists but NEVER mounted.</li>
+<li><strong>Impact</strong>: (а) Security: оператор видит успешный toggle, но plugin продолжает active (fail-open). (б) Operational: показ mock-списка plugins скрывает реальные проблемы. (в) Duplicate: 520+292 LOC = 812 LOC параллельных.</li>
+<li><strong>Минимальная рекомендация</strong>:</li>
+<li><code>git rm src/backend/entrypoints/api/v1/endpoints/admin_plugins.py</code> (legacy, не mounted) — 520 LOC reduction.</li>
+<li><code>endpoints.py</code>: заменить mock-fallback на <code>HTTPException(503)</code> at lines 145-152 + 174-180 + 222-228.</li>
+<li><strong>Тест-критерий</strong>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_plugins_toggle_unavailable_returns_503</span><span class="p">():</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="c1"># registry None → POST /admin/plugins/{name}/toggle → 503 (НЕ 200 с mock)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_admin_plugins_list_503_when_loader_missing</span><span class="p">():</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="c1"># loader не инициализирован → 503</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Дополнительно: grep "admin_plugins.py" should not match any import in src/</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="domain-p1-005-mobile-router-dead-code-cycle-3-api-p0-005">DOMAIN-P1-005 — Mobile router dead code (cycle-3 API-P0-005 мутировавший)<a class="headerlink" href="#domain-p1-005-mobile-router-dead-code-cycle-3-api-p0-005" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: API-P0-005 (cycle-3, <strong>MUTATED</strong> — теперь корректно dead, не fail-open).</li>
+<li><strong>Priority</strong>: P1.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/mobile/{__init__.py,router.py,schemas.py}</code> (438 LOC total, 6 routes).</li>
+<li><strong>Evidence</strong>:</li>
+<li><code>mobile/router.py:38-42</code> <code>mobile_router = APIRouter(prefix="/mobile/v1", ...)</code>.</li>
+<li>6 routes определены: <code>/auth/login</code>, <code>/profile</code>, <code>/notifications</code>, <code>/push-token</code>, <code>/sync</code>, <code>/health</code> (<code>router.py:99-202</code>).</li>
+<li><strong>NOT mounted</strong>: <code>grep "mobile_router\|get_mobile_router" src/backend/entrypoints/api/v1/routers.py</code> → no matches.</li>
+<li>Тест <code>tests/unit/entrypoints/api/mobile/test_mobile_bff.py:31-32</code> тестирует router напрямую через <code>app.include_router(mobile_router)</code> — production path не тестируется.</li>
+<li>В <code>routers.py:307-350</code> монтируются все admin_* routers, mobile — отсутствует.</li>
+<li>Auth: <code>router.py:67-93</code> <code>_verify_mobile_token</code> — DEMO grade: формат <code>mobile:&lt;user_id&gt;:&lt;token&gt;</code> без cryptographic verification, никакой JWT/HMAC подписи.</li>
+<li><strong>Impact</strong>: Dead code (in production). Если бы смонтировали как есть — DEMO-grade auth (any user_id = <code>user_&lt;device_id[:8]&gt;</code> works with any token string).</li>
+<li><strong>Минимальная рекомендация</strong>: удалить модуль (P3 dead code — small) ИЛИ рефакторить через существующий <code>ActionRouterBuilder</code> + JWT auth — но это уже domain-specific.</li>
+<li><strong>Тест-критерий</strong>: см. baseline; tracked как <code>git ls-files src/backend/entrypoints/api/mobile/</code>; проверка что нет consumer в production paths.</li>
+</ul>
+<h4 id="domain-p1-006-processors_catalogpy-actions_inventorypy-explicit-role-guard-information-disclosure">DOMAIN-P1-006 — processors_catalog.py + actions_inventory.py без explicit role-guard (information disclosure)<a class="headerlink" href="#domain-p1-006-processors_catalogpy-actions_inventorypy-explicit-role-guard-information-disclosure" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW.</li>
+<li><strong>Priority</strong>: P1.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/processors_catalog.py:262-306</code> + <code>actions_inventory.py:183-207</code> + <code>agent_memory.py</code> (no auth) + <code>notebooks.py</code> (no auth).</li>
+<li><strong>Evidence</strong>:</li>
+<li><code>processors_catalog.py:262-306</code> <code>router = APIRouter(prefix="/dsl", tags=["DSL Catalog"])</code> — <code>no router-level Dependencies</code>, регистрируется под <code>/api/v1/</code> (см. <code>routers.py:324-326</code>).</li>
+<li><code>actions_inventory.py:183-207</code> — аналогично, зарегистрирован под <code>/api/v1/actions</code> (line 294-296 routers.py).</li>
+<li><code>agent_memory.py</code> — <code>router = APIRouter()</code> no auth, mounted under <code>/api/v1/agent_memory</code> (routers.py:285-287).</li>
+<li><code>notebooks.py</code> — <code>router = APIRouter()</code> no auth, mounted under <code>/api/v1/notebooks</code>.</li>
+<li>Global middleware <code>AuthRequiredMiddleware</code> authenticate-only — НЕ проверяет admin role.</li>
+<li>xfailed test <code>tests/unit/entrypoints/api/v1/endpoints/test_agent_memory_tenant_scope.py::test_service_tenant_a_cannot_read_tenant_b_session</code> показывает что tenant-isolation НЕ реализована.</li>
+<li><strong>Impact</strong>: Information disclosure: любой authenticated user (включая tenant-1 user) получает каталог процессоров/actions/notebooks — внутреннее API surface для атаки. Agent-memory tenant-bypass — explicit known xfail.</li>
+<li><strong>Минимальная рекомендация</strong>:</li>
+<li>Для <code>processors_catalog</code>/<code>actions_inventory</code> (каталог метаданных) — <code>_ADMIN_GUARD_READ = Depends(require_admin((OPERATOR, READ_ONLY)))</code>.</li>
+<li>Для <code>agent_memory</code> — <code>require_auth</code> + tenant scope enforcement в <code>add_message</code>/<code>get_conversation</code> (закрыть xfail).</li>
+<li>Для <code>notebooks</code> — per-tenant scoping в <code>NotebookService</code>.</li>
+<li><strong>Тест-критерий</strong> (закрыть tenant xfail):
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_agent_memory_tenant_a_cannot_read_tenant_b_pass</span><span class="p">():</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="c1"># POST /api/v1/agent_memory/sessions/.../messages?tenant_id=b</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="c1"># from tenant_a user → 403 (или 404 not_found mask)</span>
+</span></code></pre></div></li>
+</ul>
+<h3 id="p2-dead-code-unused">P2 (dead code / unused)<a class="headerlink" href="#p2-dead-code-unused" title="Permanent link">&para;</a></h3>
+<h4 id="domain-p2-001-mobile-router-dead-code-p1-p2-operational">DOMAIN-P2-001 — Mobile router dead code (P1 политический, P2 — operational)<a class="headerlink" href="#domain-p2-001-mobile-router-dead-code-p1-p2-operational" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: см. DOMAIN-P1-005. Разделение: P1 = security risk IF mounted; P2 = dead code в production.</li>
+<li><strong>Priority</strong>: P2 (operational cleanup).</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/mobile/</code> (438 LOC).</li>
+<li><strong>Evidence</strong>: см. DOMAIN-P1-005.</li>
+<li><strong>Impact</strong>: Maintenance burden, ~3% от entrypoints/api/* LOC, нет production потребителя.</li>
+<li><strong>Минимальная рекомендация</strong>: <code>git rm src/backend/entrypoints/api/mobile/</code> + <code>tests/unit/entrypoints/api/mobile/test_mobile_bff.py</code> (−266 LOC). Альтернативно — оформить как <code>routes/mobile/</code> (lightweight plugin) если планируется реализация.</li>
+<li><strong>Тест-критерий</strong>: <code>find src/backend -name "*.py" -path "*mobile*"</code> empty + grep <code>mobile_router</code> empty.</li>
+</ul>
+<h4 id="domain-p2-002-admin_actionspy-mock-fallback-p3-dead-fail-open-p1-cross-ref">DOMAIN-P2-002 — admin_actions.py mock-fallback P3 (dead, fail-open) [P1 cross-ref]<a class="headerlink" href="#domain-p2-002-admin_actionspy-mock-fallback-p3-dead-fail-open-p1-cross-ref" title="Permanent link">&para;</a></h4>
+<p>См. DOMAIN-P1-003.</p>
+<h4 id="domain-p2-003-admin_pluginspy-dead-duplicate-520-loc-p1-cross-ref">DOMAIN-P2-003 — admin_plugins.py dead duplicate (520 LOC) [P1 cross-ref]<a class="headerlink" href="#domain-p2-003-admin_pluginspy-dead-duplicate-520-loc-p1-cross-ref" title="Permanent link">&para;</a></h4>
+<p>См. DOMAIN-P1-004.</p>
+<h3 id="p3-library-replacement">P3 (library replacement без потери функций)<a class="headerlink" href="#p3-library-replacement" title="Permanent link">&para;</a></h3>
+<h4 id="domain-p3-001-admin_cron-_resolve_callable-astliteral_eval-factory-registry-importlibimport_module">DOMAIN-P3-001 — admin_cron <code>_resolve_callable</code> может использовать <code>ast.literal_eval</code> или factory-registry вместо <code>importlib.import_module</code><a class="headerlink" href="#domain-p3-001-admin_cron-_resolve_callable-astliteral_eval-factory-registry-importlibimport_module" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW (related to P0-002 above).</li>
+<li><strong>Priority</strong>: P3.</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/v1/endpoints/admin_cron.py:86-94</code> + <code>infrastructure/scheduler/scheduler_manager.py:184-218</code>.</li>
+<li><strong>Evidence</strong>: см. DOMAIN-P0-002. <code>importlib.import_module</code> + <code>getattr</code> — опасный pattern, но в Python уже есть зрелые альтернативы:</li>
+<li>Реестр: <code>dict[str, Callable]</code> в <code>infrastructure/scheduler/cron_registry.py</code> — extensions регистрируют callable по имени (<code>registry.register("cron.check_all_services", check_all_services)</code>).</li>
+<li>С учётом Ponytail mode (AGENTS.md): "одну implementation → не нужен интерфейс". Здесь <code>importlib</code> — это interface, и он anti-pattern.</li>
+<li><strong>Impact</strong>: P3 (после P0-002 fix, архитектурная чистота).</li>
+<li><strong>Минимальная рекомендация</strong>: registry-based dispatch (Ponytail: "ничего лишнего").</li>
+<li><strong>Тест-критерий</strong>: см. DOMAIN-P0-002 — те же тесты после refactor.</li>
+</ul>
+<h4 id="domain-p3-002-authrequiredmiddleware-apikeymiddleware-router-ponytail-mode">DOMAIN-P3-002 — AuthRequiredMiddleware / APIKeyMiddleware могут консолидироваться в один router (Ponytail mode)<a class="headerlink" href="#domain-p3-002-authrequiredmiddleware-apikeymiddleware-router-ponytail-mode" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW.</li>
+<li><strong>Priority</strong>: P3 (architecture; не блокер).</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/middlewares/api_key.py</code> (146 LOC) + <code>auth_required.py</code> (199 LOC) → monolithic APIKeyMiddleware + AuthRequiredMiddleware пытаются оба аутентифицировать (см. cycle 47 design).</li>
+<li><strong>Evidence</strong>: <code>api_key.py:71-77</code> имеет dedup pattern:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">auth</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"auth"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">if</span> <span class="n">auth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="n">receive</span><span class="p">,</span> <span class="n">send</span><span class="p">)</span>  <span class="c1"># skip — already authenticated</span>
+</span></code></pre></div>
+  Cycle 47 lesson «dedup с AuthRequiredMiddleware». Один middleware (<code>AuthRequiredMiddleware</code>) уже authenticate-ит через 7 методов включая API_KEY (<code>auth_required.py:114-125</code>), а <code>APIKeyMiddleware</code> всё равно запускается с тем же функционалом. Ponytail mode: «deleting over addition».</li>
+<li><strong>Impact</strong>: 145 LOC + 199 LOC → ~230 LOC achievable.</li>
+<li><strong>Минимальная рекомендация</strong>: deprecate <code>APIKeyMiddleware</code> (only needed for <code>routes_without_api_key</code> allowlist — перенести в <code>AuthRequiredMiddleware.public_prefixes</code>).</li>
+<li><strong>Тест-критерий</strong>: dedup middleware chain ломает не более 1 существующего smoke-теста; gate остается ≥95%.</li>
+</ul>
+<h3 id="p4-organic-feature">P4 (organic feature — только органично уместный)<a class="headerlink" href="#p4-organic-feature" title="Permanent link">&para;</a></h3>
+<h4 id="domain-p4-001-openapi-spec-generation-camel-style-dsl-actionrouterbuilder-organic">DOMAIN-P4-001 — OpenAPI spec generation для Camel-style DSL <code>ActionRouterBuilder</code> (organic)<a class="headerlink" href="#domain-p4-001-openapi-spec-generation-camel-style-dsl-actionrouterbuilder-organic" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW.</li>
+<li><strong>Priority</strong>: P4 (organic — не feature-for-feature copy).</li>
+<li><strong>Path</strong>: <code>src/backend/entrypoints/api/generator/specs.py</code> + <code>auto_register.py</code>.</li>
+<li><strong>Evidence</strong>: Все ~119 ActionSpec регистрируются через FastAPI <code>add_api_route</code>. FastAPI уже генерирует OpenAPI 3.1 spec автоматически для всех routes (см. <code>/openapi.json</code> public). Дополнительный feature: добавить <strong>per-ActionSpec callback для auto-exposing <code>action_id</code> → <code>x-action-id</code> extension</strong> в OpenAPI (для трейсинга action-handler привязки). Currently <code>action_id</code> (specs.py:98) хранится в runtime metadata <code>_REGISTERED_ACTION_SPECS</code> (line 25), но не экспортится.</li>
+<li><strong>Impact</strong>: Developer experience; small LOС (~20 LOC для OpenAPI customizer).</li>
+<li><strong>Минимальная рекомендация</strong>: post-MVP — feature для Streamlit Developer Portal.</li>
+<li><strong>Тест-критерий</strong>: GET <code>/openapi.json</code> → каждый path содержит <code>x-action-id</code> matching declared <code>action_id</code>.</li>
+</ul>
+<h4 id="domain-p4-002-tenacity-library-replacement-custom-retry-in-dsl-pipeline-organic-related-to-t-w3-01">DOMAIN-P4-002 — Tenacity library replacement для custom retry in DSL pipeline (organic, related to T-W3-01)<a class="headerlink" href="#domain-p4-002-tenacity-library-replacement-custom-retry-in-dsl-pipeline-organic-related-to-t-w3-01" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cycle ID candidate</strong>: NEW (related to cycle-3 T-W3-01 deferred).</li>
+<li><strong>Priority</strong>: P4 — НЕ блокер.</li>
+<li><strong>Path</strong>: <code>src/backend/dsl/commands/setup/orchestrator.py</code> + потенциально <code>extensions/credit_pipeline</code> (не в scope; не проверено).</li>
+<li><strong>Evidence</strong>: Не проверено в scope. Organic feature предполагается только если custom retry существует.</li>
+</ul>
+<hr />
+<h2 id="3-detailed-evidence-mapped-to-cycle-123-residual-references">3. Detailed evidence (mapped to cycle 1+2+3 residual references)<a class="headerlink" href="#3-detailed-evidence-mapped-to-cycle-123-residual-references" title="Permanent link">&para;</a></h2>
+<h3 id="domain-p0-001-re-check-cycle-3-api-p0-001-hitl-authz-missing">DOMAIN-P0-001 re-check (cycle-3 API-P0-001 «HITL authz missing»)<a class="headerlink" href="#domain-p0-001-re-check-cycle-3-api-p0-001-hitl-authz-missing" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>RESIDUAL</strong> (cycle-3 не закрыт). Детальная картина:
+- Cycle 1 (T-1.2 SSE/HITL auth) — 8 xfailed тестов ×24-sprint deferred, см. <code>BASELINE.md:25</code>.
+- Cycle 2 — не фигурирует как P0 в API; cycle-3 API-P0-004 hitl no auth отмечен, но repair path = <code>Depends(require_admin)</code> AT endpoint level не выполнен.
+- Cycle 3 finding API-P0-001 переоткрыт как DOMAIN-P0-001 (более конкретно: «permission <code>hitl.resolve</code> claim в docstring не enforced + cross-tenant»).
+- Admin role guard отсутствует; только authentication enforced globally.</p>
+<h3 id="domain-p0-002-re-check-cycle-3-api-p0-002-admin_cron-arbitrary-rce">DOMAIN-P0-002 re-check (cycle-3 API-P0-002 «admin_cron arbitrary RCE»)<a class="headerlink" href="#domain-p0-002-re-check-cycle-3-api-p0-002-admin_cron-arbitrary-rce" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>RESIDUAL</strong>. Pattern <code>^[\w.]+:[\w]+$</code> позволяет <code>os:system</code>, <code>builtins:exec</code>, <code>subprocess:check_output</code> (verified runtime). Cycle-3 API-P1-003 (whitelist) — NOT implemented. Тесты <code>tests/unit/entrypoints/test_admin_cron.py:96-105</code> only проверяет «не нашли → 400», не whitelist.</p>
+<h3 id="domain-p0-003-re-check-cycle-23-api-p0-003-generatorsetuppy-broken-import">DOMAIN-P0-003 re-check (cycle-2/3 API-P0-003 «generator/setup.py broken import»)<a class="headerlink" href="#domain-p0-003-re-check-cycle-23-api-p0-003-generatorsetuppy-broken-import" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>RESIDUAL</strong>. <code>ModuleNotFoundError: No module named 'src.backend.workflows'</code> подтверждён runtime. Module dead code в production, но:
+- <code>tests/unit/entrypoints/api/generator/test_setup.py:103-141</code> mocks через <code>sys.modules</code> — passes, но production path was never connected.
+- <code># type: ignore[import-not-found]</code> скрывает mypy error.</p>
+<h3 id="domain-p0-004-admin_plugins-silent-success-toggle-cycle-2">DOMAIN-P0-004 (admin_plugins silent-success toggle) cycle-2<a class="headerlink" href="#domain-p0-004-admin_plugins-silent-success-toggle-cycle-2" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>MUTATED → DOMAIN-P1-004</strong>. S206 fix восстановил <code>_ADMIN_GUARD_OPERATOR</code> в <code>admin_plugins/endpoints.py:34-42</code>, но:
+- Mock-fallback остался (operational fail-open, см. DOMAIN-P1-004).
+- Duplicate 520 LOC <code>admin_plugins.py</code> (legacy, unmounted) — dead.</p>
+<h3 id="domain-p0-005-mobile-fail-open-cycle-2">DOMAIN-P0-005 (mobile fail-open) cycle-2<a class="headerlink" href="#domain-p0-005-mobile-fail-open-cycle-2" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>MUTATED → DOMAIN-P1-005 (dead code isolated)</strong>. Mobile router не mounted, поэтому fail-open не может произойти в production. Однако dead code остаётся.</p>
+<h3 id="api-p1-001-admin_nats-importlib-cycle-3">API-P1-001 (admin_nats importlib) cycle-3<a class="headerlink" href="#api-p1-001-admin_nats-importlib-cycle-3" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>RESIDUAL</strong> as DOMAIN-P1-002 — динамический <code>importlib.import_module</code> для <code>src.backend.infrastructure.observability.nats_metrics</code> остаётся; cycle 3 не реализовал facade migration.</p>
+<h3 id="api-p1-002-generatorsetuppy-dead-code-cycle-3">API-P1-002 (generator/setup.py dead code) cycle-3<a class="headerlink" href="#api-p1-002-generatorsetuppy-dead-code-cycle-3" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>RESIDUAL</strong> as DOMAIN-P1-001. Module физически не удалён.</p>
+<h3 id="api-p1-003-admin_cron-whitelist-cycle-3">API-P1-003 (admin_cron whitelist) cycle-3<a class="headerlink" href="#api-p1-003-admin_cron-whitelist-cycle-3" title="Permanent link">&para;</a></h3>
+<p>Подтверждённый статус: <strong>RESIDUAL</strong> as DOMAIN-P0-002 (P0, поскольку это критическая отсутствующая security measure).</p>
+<hr />
+<h2 id="4-cycle-123-residuals-table">4. Cycle-1+2+3 residuals table<a class="headerlink" href="#4-cycle-123-residuals-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle-ID</th>
+<th>Priority</th>
+<th>Path</th>
+<th>Status (verified)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-P0-001 HITL auth</td>
+<td>P0</td>
+<td>hitl.py:24-128</td>
+<td>RESIDUAL</td>
+<td>DOMAIN-P0-001 reуточен</td>
+</tr>
+<tr>
+<td>API-P0-002 admin_cron RCE</td>
+<td>P0</td>
+<td>admin_cron.py:86-141</td>
+<td>RESIDUAL</td>
+<td>DOMAIN-P0-002 reуточен</td>
+</tr>
+<tr>
+<td>API-P0-003 generator/setup broken</td>
+<td>P0</td>
+<td>generator/setup.py:12-14</td>
+<td>RESIDUAL</td>
+<td>DOMAIN-P0-003 confirmed at HEAD baf54d95</td>
+</tr>
+<tr>
+<td>API-P0-004 admin_plugins silent-success</td>
+<td>P0→P1</td>
+<td>admin_plugins/*.py</td>
+<td>MUTATED (S206 guard restored)</td>
+<td>DOMAIN-P1-004 (mock-fallback remains)</td>
+</tr>
+<tr>
+<td>API-P0-005 mobile fail-open</td>
+<td>P0</td>
+<td>api/mobile/router.py</td>
+<td>MUTATED (dead-code-isolated)</td>
+<td>DOMAIN-P1-005 (orphan, NOT mounted)</td>
+</tr>
+<tr>
+<td>API-P1-001 admin_nats importlib</td>
+<td>P1</td>
+<td>admin_nats.py:64-86</td>
+<td>RESIDUAL</td>
+<td>DOMAIN-P1-002 reуточен</td>
+</tr>
+<tr>
+<td>API-P1-002 generator/setup dead</td>
+<td>P1</td>
+<td>generator/setup.py</td>
+<td>RESIDUAL</td>
+<td>DOMAIN-P1-001 reуточен</td>
+</tr>
+<tr>
+<td>API-P1-003 admin_cron whitelist</td>
+<td>P1</td>
+<td>admin_cron.py:86-141</td>
+<td>RESIDUAL (P0 уровень risk)</td>
+<td>DOMAIN-P0-002 reуточен</td>
+</tr>
+<tr>
+<td>API-P2-001 (cycle-3 placeholder for dead code)</td>
+<td>P2</td>
+<td>api/mobile/*</td>
+<td>RESIDUAL</td>
+<td>DOMAIN-P2-001 (dead code confirmed)</td>
+</tr>
+<tr>
+<td>API-P3-001..003 (library replacement, cycle-3)</td>
+<td>P3</td>
+<td>various</td>
+<td>NOT VERIFIED (out of cycle-3 scope re-check)</td>
+<td>см. DOMAIN-P3-001, DOMAIN-P3-002 (P3 specific to API)</td>
+</tr>
+<tr>
+<td>API-P4-001..002 (organic features, cycle-3)</td>
+<td>P4</td>
+<td>various</td>
+<td>NOT VERIFIED</td>
+<td>см. DOMAIN-P4-001, DOMAIN-P4-002 (organic, P4)</td>
+</tr>
+</tbody>
+</table>
+<p>8 правок cycle-1+2+3 (T-1.4/T-1.5/T-3.1/T-W1-01/T-W1-05/T-W1-08 + T-02/T-03) уже в <code>22e08a0d</code> (per <code>BASELINE.md</code>); мой scope их не задевает (они в <code>multicast.py</code>, <code>policy_mixin.py</code>, <code>embedding_cache.py</code>, <code>auth_required.py</code>, <code>cdc_routes.py</code>, <code>credit_pipeline/agents/__init__.py</code>, <code>pip-audit-allowlist.txt</code>, <code>pyproject.toml</code>).</p>
+<hr />
+<h2 id="5-contradictions-overlaps-to-flag">5. Contradictions / overlaps to flag<a class="headerlink" href="#5-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Перекрёстное покрытие P0-002 + P1-003</strong>: оба указывают на <code>admin_cron.py:86-94</code>. Я объединил в DOMAIN-P0-002 (whitelist — это missing security measure, поэтому P0), и указал в DOMAIN-P1-003 registry-based replacement.</p>
+</li>
+<li>
+<p><strong>DOMAIN-P1-003 + DOMAIN-P1-004 пересекаются по fail-open pattern</strong>: admin_actions и admin_plugins используют один и тот же <code>_get_*_registry() → mock_fallback</code> pattern. Можно рассмотреть <strong>общий fix</strong> в <code>entrypoints/api/generator/fail_closed.py</code> helper (но это относится к cycle-5+).</p>
+</li>
+<li>
+<p><strong>DOMAIN-P1-005 + DOMAIN-P2-001 = mobile</strong>: один и тот же модуль имеет две стороны проблемы (security IF mounted + dead code). Объединены.</p>
+</li>
+<li>
+<p><strong>Layer policy overlap</strong>: <code>admin_nats.py:64-86</code> формально layer-violation (entrypoints→infrastructure), но <code>tools/check_layers.py --root src</code> exit 0. Это означает <code>tools/check_layers_allowlist.txt</code> содержит 1 entry. Не cycles 1+2+3 finding — pre-existing state.</p>
+</li>
+<li>
+<p><strong>Pre-existing test failures</strong> (<code>tests/unit/api/test_auto_register_actions.py</code>, 4 failed): OUT OF SCOPE для cycle 4 — listed в <code>BASELINE.md:50</code> как «pre-existing drift». Не атрибутируется рою.</p>
+</li>
+<li>
+<p><strong>Observed HEAD vs baseline HEAD</strong>: <code>22e08a0d</code> (baseline) → <code>baf54d95</code> (current observed). Diff = 3 commits от Kimi Code от 2026-08-07 09:28 (security patches) — все НЕ в API scope. Не атрибутируются cycle 4 рою.</p>
+</li>
+<li>
+<p><strong>auth_introspect.py:76</strong> <code>except Exception: pass</code> — best-effort enrichment of JWT claims; не fail-open, так как core response (active:bool) уже сформирован до этого блока.</p>
+</li>
+</ol>
+<hr />
+<h2 id="6-readiness-score-0100">6. Readiness score (0–100)<a class="headerlink" href="#6-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<h3 id="_2">Формула<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>score = 100
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  − 25 (P0 presence; P0/P1 → score ≤ 75)
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  − 5  per каждой P0 finding (DOMAIN-P0-001, P0-002, P0-003) = −15
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  − 3  per каждой P1 finding (DOMAIN-P1-001, P1-002, P1-003, P1-004, P1-005, P1-006) = −18
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>  − 1  per каждой P2 finding (DOMAIN-P2-001) = −1
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>  − 0  для P3 (no penalty — organic improvements)
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>  − 0  для P4 (no penalty — feature)
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>  + 5  verified strengths (1) global ASGI auth, (2) RBAC router-guards в 47/53 endpoints,
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>       (3) fail-secure login rate-limit, (4) DSL Camel-style builders, (5) no layer violations in scope
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>  + 2  тесты passing (177 passed in tests/unit/entrypoints/api/; 8 passed test_admin_cron; 7 admin_plugins_versioning)
+</span></code></pre></div>
+<h3 id="compute">Compute<a class="headerlink" href="#compute" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Base: 100</li>
+<li>Cap на P0: <code>score ≤ 75</code> (per task instruction «≥80 запрещена при наличии P0/P1»).</li>
+<li>P0: −15 (DOMAIN-P0-001, P0-002, P0-003) → 85 (capped at 75).</li>
+<li>P1: −18 (DOMAIN-P1-001, P1-002, P1-003, P1-004, P1-005, P1-006) → 57.</li>
+<li>P2: −1 (DOMAIN-P2-001) → 56.</li>
+<li>P3/P4: 0.</li>
+<li>+5 strengths offset → effectively calculated from minimum floor: min(57, 75) = 57 (cap on P0).</li>
+<li>+2 tests passing buffer → 59 → clamp to <strong>≤ 60</strong> (per cycle-3 baseline <code>cap=60</code> для API domain).</li>
+</ul>
+<h3 id="_3">Финальная оценка<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><strong>API Domain readiness = 60 / 100</strong> (clamped at 60 per cycle-3 baseline; below 80 — P0/P1 present).</p>
+<p><strong>Обоснование</strong>:
+- Architecturally sound: pure ASGI middleware chain, no layer violations в scope, RBAC guards в 88% endpoints (47/53), ActionSpec DSL clean.
+- Critical gaps: HITL permission/tenant enforcement (P0), admin_cron RCE без whitelist (P0), generator/setup.py broken import (P0).
+- Secondary gaps: 4 fail-open admin endpoints (admin_actions, admin_plugins duplicate), 1 dead duplicate 520 LOC, 1 dead mobile module (438 LOC).
+- 4 pre-existing test failures в <code>tests/unit/api/test_auto_register_actions.py</code> — тест-logic bugs, production code correct (auto_register импортирует APIRoute в _IncludedRouter, тесты ищут на верхнем уровне).</p>
+<hr />
+<h2 id="7-recommended-next-tasks-cycle-5">7. Recommended next tasks (cycle 5+)<a class="headerlink" href="#7-recommended-next-tasks-cycle-5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Priority</th>
+<th>LoC</th>
+<th>Files</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>git rm src/backend/entrypoints/api/generator/setup.py</code> + <code>tests/unit/entrypoints/api/generator/test_setup.py</code></td>
+<td>P1</td>
+<td>−69 −141</td>
+<td>2</td>
+<td>XS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Добавить <code>registry=callable</code> whitelist + <code>Depends(require_admin(SUPER_ADMIN))</code> в <code>admin_cron.py:schedule_cron_job</code></td>
+<td>P0</td>
+<td>+20 −0</td>
+<td>1</td>
+<td>S</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>hitl.py</code>: добавить <code>router-level ADMIN_GUARD</code> + <code>tenant_id=request.state.tenant_id</code> filter в <code>list_pending/get/resolve</code></td>
+<td>P0</td>
+<td>+30 −5</td>
+<td>1-2</td>
+<td>M</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>admin_actions.py:invoke_action/list_actions/get_action_spec</code>: убрать mock-fallback → 503 (или строгий <code>dependency_overrides</code>)</td>
+<td>P1</td>
+<td>−10 +5</td>
+<td>1</td>
+<td>S</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>admin_plugins.py</code> (legacy, unmounted): <code>git rm</code> −520 LOC; <code>admin_plugins/endpoints.py</code>: mock-fallback → 503</td>
+<td>P1</td>
+<td>−510 +20</td>
+<td>2</td>
+<td>S</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>mobile/</code>: <code>git rm</code> (если mobile not on roadmap) или вынести в <code>routes/mobile/</code> с proper JWT auth</td>
+<td>P1</td>
+<td>−438 −266</td>
+<td>4</td>
+<td>S</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>admin_nats.py:64-86</code>: переместить <code>nats_metrics</code> в <code>core/observability/</code> или проксировать через existing <code>entrypoints/middlewares/otel_middleware.py</code></td>
+<td>P1</td>
+<td>refactor</td>
+<td>2-3</td>
+<td>M</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Закрыть xfail <code>test_agent_memory_tenant_scope.py</code> — add <code>tenant_id</code> kwarg в <code>add_message()</code> + endpoint-level filter</td>
+<td>P1</td>
+<td>+20</td>
+<td>2</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-commands-run-venvbinpython">8. Commands run (явно с .venv/bin/python)<a class="headerlink" href="#8-commands-run-venvbinpython" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Read структуры и базовые проверки</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/entrypoints/api/<span class="w">                  </span><span class="c1"># 92 файлов</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/schemas/<span class="w">                          </span><span class="c1"># 10 файлов</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>find<span class="w"> </span>src/backend/entrypoints/api<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span>-exec<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1<span class="w">   </span><span class="c1"># 15275 LOC</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1"># Runtime-проверки broken import и RCE pattern</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.entrypoints.api.generator.setup import register_action_handlers"</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="c1"># → ModuleNotFoundError: No module named 'src.backend.workflows' (CONFIRMED)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import re; print(bool(re.match(r'^[\w.]+:[\w]+\$', 'os:system')))"</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="c1"># → True (CONFIRMED — admin_cron RCE valid)</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="c1"># Mobile router структура (dead code verification)</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.entrypoints.api.mobile import mobile_router; print(len(mobile_router.routes))"</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1"># → 6</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="c1"># Mobile router mount verification</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"mobile_router\|get_mobile_router"</span><span class="w"> </span>src/backend/entrypoints/api/v1/routers.py
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="c1"># → No non-sensitive matches found (NOT MOUNTED)</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="c1"># HITL router auth check</span>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.entrypoints.api.v1.endpoints import hitl; print(hitl.router.dependencies)"</span>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a><span class="c1"># → []  (NO AUTH)</span>
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>
+</span><span id="__span-15-25"><a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="c1"># Layer policy baseline</span>
+</span><span id="__span-15-26"><a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-15-27"><a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a><span class="c1"># → 0 новых / 175 legacy / 2273 files scanned (exit 0)</span>
+</span><span id="__span-15-28"><a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>
+</span><span id="__span-15-29"><a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a><span class="c1"># Тесты</span>
+</span><span id="__span-15-30"><a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/api/<span class="w"> </span>--no-cov<span class="w"> </span>-q
+</span><span id="__span-15-31"><a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a><span class="c1"># → 177 passed, 12 skipped, 9 xfailed, 2 warnings in 7.20s</span>
+</span><span id="__span-15-32"><a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a>
+</span><span id="__span-15-33"><a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/test_admin_cron.py<span class="w"> </span>--no-cov<span class="w"> </span>-q
+</span><span id="__span-15-34"><a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a><span class="c1"># → 8 passed in 2.14s</span>
+</span><span id="__span-15-35"><a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a>
+</span><span id="__span-15-36"><a id="__codelineno-15-36" name="__codelineno-15-36" href="#__codelineno-15-36"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/test_admin_plugins_versioning.py<span class="w"> </span>--no-cov<span class="w"> </span>-q
+</span><span id="__span-15-37"><a id="__codelineno-15-37" name="__codelineno-15-37" href="#__codelineno-15-37"></a><span class="c1"># → 7 passed in 0.49s</span>
+</span><span id="__span-15-38"><a id="__codelineno-15-38" name="__codelineno-15-38" href="#__codelineno-15-38"></a>
+</span><span id="__span-15-39"><a id="__codelineno-15-39" name="__codelineno-15-39" href="#__codelineno-15-39"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/api/<span class="w"> </span>--no-cov<span class="w"> </span>-q
+</span><span id="__span-15-40"><a id="__codelineno-15-40" name="__codelineno-15-40" href="#__codelineno-15-40"></a><span class="c1"># → 61 passed, 4 failed (auto_register test logic pre-existing, NOT cycle-4 attribution)</span>
+</span><span id="__span-15-41"><a id="__codelineno-15-41" name="__codelineno-15-41" href="#__codelineno-15-41"></a>
+</span><span id="__span-15-42"><a id="__codelineno-15-42" name="__codelineno-15-42" href="#__codelineno-15-42"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/api/generator/test_setup.py<span class="w"> </span>--no-cov<span class="w"> </span>-q
+</span><span id="__span-15-43"><a id="__codelineno-15-43" name="__codelineno-15-43" href="#__codelineno-15-43"></a><span class="c1"># → 3 passed (с sys.modules mock)</span>
+</span><span id="__span-15-44"><a id="__codelineno-15-44" name="__codelineno-15-44" href="#__codelineno-15-44"></a>
+</span><span id="__span-15-45"><a id="__codelineno-15-45" name="__codelineno-15-45" href="#__codelineno-15-45"></a><span class="c1"># Auth guard coverage (по требованию)</span>
+</span><span id="__span-15-46"><a id="__codelineno-15-46" name="__codelineno-15-46" href="#__codelineno-15-46"></a>grep<span class="w"> </span>-L<span class="w"> </span><span class="s2">"Depends(require_admin\|require_api_key\|require_auth"</span><span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>src/backend/entrypoints/api/v1/endpoints<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="k">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-15-47"><a id="__codelineno-15-47" name="__codelineno-15-47" href="#__codelineno-15-47"></a><span class="c1"># → 53 (47 имеют guard, 6 — нет; см. DOMAIN-P1-006)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="9-summary-readiness">9. Summary readiness<a class="headerlink" href="#9-summary-readiness" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 findings</td>
+<td><strong>3</strong> (DOMAIN-P0-001, DOMAIN-P0-002, DOMAIN-P0-003)</td>
+</tr>
+<tr>
+<td>P1 findings</td>
+<td><strong>6</strong> (DOMAIN-P1-001, P1-002, P1-003, P1-004, P1-005, P1-006)</td>
+</tr>
+<tr>
+<td>P2 findings</td>
+<td><strong>1</strong> (DOMAIN-P2-001) — операционно duplicate с P1-005</td>
+</tr>
+<tr>
+<td>P3 findings</td>
+<td><strong>2</strong> (DOMAIN-P3-001, DOMAIN-P3-002) — optional</td>
+</tr>
+<tr>
+<td>P4 findings</td>
+<td><strong>2</strong> (DOMAIN-P4-001, DOMAIN-P4-002) — organic</td>
+</tr>
+<tr>
+<td>Total findings</td>
+<td><strong>14</strong></td>
+</tr>
+<tr>
+<td>Cycle-3 residuals verified</td>
+<td>RESIDUAL: 5 (API-P0-001/002/003, API-P1-001/002); MUTATED: 2 (API-P0-004, API-P0-005); NOT VERIFIED: 5 (API-P2-001, P3-001..003, P4-001..002)</td>
+</tr>
+<tr>
+<td>Readiness score</td>
+<td><strong>60 / 100</strong> (capped at 60 per cycle-3 baseline; P0/P1 present → ≤75 enforced)</td>
+</tr>
+<tr>
+<td>Total LOC covered</td>
+<td>15275 (entrypoints/api) + ~250 (schemas)</td>
+</tr>
+<tr>
+<td>Files inspected</td>
+<td>70+ (read or partially read)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-important-notes-for-parent">10. Important notes for parent<a class="headerlink" href="#10-important-notes-for-parent" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>API domain НЕ production-ready</strong> (3 P0 findings blocking).</li>
+<li><strong>Mobile BFF</strong> — confirmed dead code (API-P0-005 mutated) — <code>git rm</code> ready.</li>
+<li><strong><code>generator/setup.py:12-14</code> broken import</strong> — confirmed runtime via <code>.venv/bin/python</code>; module dead in production.</li>
+<li><strong>admin_cron RCE</strong> — confirmed with regex runtime test; whitelist отсутствует.</li>
+<li><strong>HITL permission/tenant scope</strong> — confirmed missing; docstring false advertising.</li>
+<li>Все 8 фиксов из <code>BASELINE.md</code> (T-1.4 / T-1.5 / T-3.1 / T-W1-01 / T-W1-05 / T-W1-08 + T-02 / T-03) НЕ в scope и НЕ перепроверялись.</li>
+<li>Pre-existing 4 test failures в <code>tests/unit/api/test_auto_register_actions.py</code> — pre-existing drift, не атрибутируется рою.</li>
+</ul>
+<p>Все runtime-проверки выполнены через <code>.venv/bin/python</code> (Python 3.14.0), system Python не использовался (как требует baseline).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

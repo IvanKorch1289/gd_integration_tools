@@ -1,0 +1,1754 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0220: Sprint 133 Closure — FormatConvertProcessor MRO Fix (W1+W2, score 9.9 → 9.9, +145 tests, 0 NEW layer violations) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0220-sprint-133-closure-formatconvertprocessor-mro-fix-w1w2-score-99-99-145-tests-0-new-layer-violations" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0220: Sprint 133 Closure — FormatConvertProcessor MRO Fix (W1+W2, score 9.9 → 9.9, +145 tests, 0 NEW layer violations)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-133-final-score-5-waves-2-code-commits-1-closure-1-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 133 Final Score (5 waves, 2 code commits + 1 closure + 1 blocked)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w1-pre-flight-factcheck-rule-factcheck-before-any-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1 — Pre-flight factcheck (Rule: factcheck before any plan)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w2-formatconvertprocessor-mro-fix-proven-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2 — FormatConvertProcessor MRO fix (proven pattern)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w3-pydantic-deprecation-blocked-5-instances-in-working-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3 — Pydantic deprecation (BLOCKED, 5 instances in working tree)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w4-ast-audit-of-remaining-32-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4 — AST audit of remaining 32 candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-133-final-score-99-10-maintained-from-s132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 133 Final Score: 9.9 / 10 (maintained from S132)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-for-s134" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backlog for S134+
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0220-sprint-133-closure-formatconvertprocessor-mro-fix-w1w2-score-99-99-145-tests-0-new-layer-violations">ADR-0220: Sprint 133 Closure — FormatConvertProcessor MRO Fix (W1+W2, score 9.9 → 9.9, +145 tests, 0 NEW layer violations)<a class="headerlink" href="#adr-0220-sprint-133-closure-formatconvertprocessor-mro-fix-w1w2-score-99-99-145-tests-0-new-layer-violations" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted (Sprint 133 closure, 2026-06-15)</li>
+<li><strong>Wave:</strong> s133-w5-closure</li>
+<li><strong>Sprint:</strong> 133</li>
+<li><strong>Depends:</strong> ADR-0219 (S132 closure), S133 W1 factcheck, S133 W4 audit</li>
+</ul>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>Sprint 133 picked up the S132 backlog: 265 pre-existing test failures (109
+in <code>tests/unit/dsl/engine/processors/</code>, 154 in <code>tests/unit/dsl/builders/</code>).
+W1 factcheck identified a <strong>systemic MRO bug</strong> affecting 2 Processor classes
+(LLMStructuredProcessor S132 W2, FormatConvertProcessor W2).</p>
+<p>Sprint 133 closed <strong>2 backlog items</strong> in 2 code commits + 1 closure:
+- <strong>FormatConvertProcessor MRO fix</strong> (W2, +145 tests pass) — same pattern as
+  S132 W2 LLMStructuredProcessor: class inherited only from 3 mixins
+  (DataFormatsMixin, EncodingsMixin, SpecializedFormatsMixin), NOT from
+  BaseProcessor. Fix: add BaseProcessor to MRO at the END.
+- <strong>AST audit of remaining 32 candidates</strong> (W4, analysis-only) — confirmed
+  NO additional MRO-broken processors. 2/32 broken in total, both fixed.</p>
+<p>W3 (Pydantic 5 single-line <code>Field(example=...)</code> migrations) was prepared
+but the commit was <strong>blocked by user</strong> — left in working tree as modified
+files (3 files, 5 lines changed). User decision pending.</p>
+<h2 id="sprint-133-final-score-5-waves-2-code-commits-1-closure-1-blocked">Sprint 133 Final Score (5 waves, 2 code commits + 1 closure + 1 blocked)<a class="headerlink" href="#sprint-133-final-score-5-waves-2-code-commits-1-closure-1-blocked" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Commit</th>
+<th>Scope</th>
+<th>Δ</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><code>ff799573</code></td>
+<td>Pre-flight factcheck: 5-sec recipe identified 39 Processor classes without <code>BaseProcessor</code> in MRO. Grouped by status: Group A (OK via intermediate base), Group B (mixins only, broken). FormatConvertProcessor confirmed broken via direct pytest.</td>
+<td>1 file (8 KB doc), +158/-4 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><code>970bde45</code></td>
+<td>FormatConvertProcessor MRO fix: add <code>BaseProcessor</code> to MRO at the END. <strong>+145 tests pass</strong> (154→9 failures in <code>tests/unit/dsl/builders/</code>).</td>
+<td>+15/-1 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>(blocked)</td>
+<td>Pydantic <code>Field(example=...)</code> → <code>json_schema_extra={"example": ...}</code> for 5 single-line instances. Modest impact (+2 net). <strong>Commit blocked by user</strong> — left in working tree.</td>
+<td>0 commits, 3 files modified</td>
+<td>⏸</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>(this commit)</td>
+<td>AST audit of remaining 32 candidates: 0 additional MRO-broken processors. Group A (16) all OK via intermediate base. Group B (2) intentional APIs. Group C (1) dataclass. Group D (12) legitimate signatures.</td>
+<td>1 file (audit doc)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>(this ADR)</td>
+<td>ADR-0220 + CHANGELOG + INDEX regen (169 → 170 ADRs)</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>3 commits</strong></td>
+<td><strong>+1 ahead of origin pre-S133</strong></td>
+<td><strong>0 NEW layer violations</strong></td>
+<td><strong>9.9</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="w1-pre-flight-factcheck-rule-factcheck-before-any-plan">W1 — Pre-flight factcheck (Rule: factcheck before any plan)<a class="headerlink" href="#w1-pre-flight-factcheck-rule-factcheck-before-any-plan" title="Permanent link">&para;</a></h2>
+<p>Master prompt v5 referenced S132 backlog. 5-sec factcheck recipe
+(<code>verify-analysis-claims</code> skill) verified each item:</p>
+<ul>
+<li>265 remaining pre-existing test failures (post-S132)</li>
+<li>AST walk of <code>src/backend/dsl/engine/processors/**</code>: 39 Processor classes
+  without <code>BaseProcessor</code> directly in bases</li>
+<li>Sample failure on <code>test_to_json_basic</code>:
+  <code>TypeError: object.__init__() takes exactly one argument</code> — same pattern
+  as S132 W2 LLMStructuredProcessor</li>
+<li>Confirmed: <code>FormatConvertProcessor</code> has the same MRO bug</li>
+</ul>
+<p><strong>Result</strong>: 1 NEW systemic finding (MRO bug) + 1 confirmed broken processor
+(FormatConvertProcessor). 38 other candidates likely OK via intermediate
+base classes (verified in W4).</p>
+<h2 id="w2-formatconvertprocessor-mro-fix-proven-pattern">W2 — FormatConvertProcessor MRO fix (proven pattern)<a class="headerlink" href="#w2-formatconvertprocessor-mro-fix-proven-pattern" title="Permanent link">&para;</a></h2>
+<p><strong>File:</strong> <code>src/backend/dsl/engine/processors/format_convert/__init__.py:38</code></p>
+<p><strong>Root cause</strong>: Class inherited from 3 mixins only, NOT from <code>BaseProcessor</code>.
+<code>super().__init__(name=...)</code> walked through mixins → <code>object.__init__()</code> →
+<code>TypeError: object.__init__() takes exactly one argument</code>.</p>
+<p><strong>Fix (SAME as S132 W2)</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Before (broken, 145 tests failing):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">FormatConvertProcessor</span><span class="p">(</span><span class="n">DataFormatsMixin</span><span class="p">,</span> <span class="n">EncodingsMixin</span><span class="p">,</span> <span class="n">SpecializedFormatsMixin</span><span class="p">):</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># After (fixed, 145 tests passing):</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">FormatConvertProcessor</span><span class="p">(</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">DataFormatsMixin</span><span class="p">,</span> <span class="n">EncodingsMixin</span><span class="p">,</span> <span class="n">SpecializedFormatsMixin</span><span class="p">,</span> <span class="n">BaseProcessor</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">):</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="sd">"""Format conversion (JSON/CSV/XML/Avro/etc.) processor.</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">    .. note::</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">        S133 W2 fix: ``BaseProcessor`` added to MRO at the END (after all mixins).</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">        Same pattern as S132 W2 ``LLMStructuredProcessor`` MRO fix.</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">    """</span>
+</span></code></pre></div></p>
+<p><strong>Why BaseProcessor at END</strong>: Python MRO resolves the first base that defines
+a method. Putting <code>BaseProcessor</code> LAST ensures MRO walks mixins first
+(concrete <code>process()</code> wins), while <code>__init__</code> still resolves to
+<code>BaseProcessor.__init__</code> (no mixin defines one).</p>
+<p><strong>Verification</strong>:
+- <code>pytest tests/unit/dsl/builders/test_converters_mixin.py</code>: many fails → 5 fails, 148 pass
+- Broader <code>pytest tests/unit/dsl/builders/</code>: 154 fail/365 pass → 9 fail/510 pass = <strong>+145 tests fixed</strong>
+- Layer linter: 0 new violations
+- The 9 remaining failures are DIFFERENT root causes (bencode logic bugs, out of scope)</p>
+<h2 id="w3-pydantic-deprecation-blocked-5-instances-in-working-tree">W3 — Pydantic deprecation (BLOCKED, 5 instances in working tree)<a class="headerlink" href="#w3-pydantic-deprecation-blocked-5-instances-in-working-tree" title="Permanent link">&para;</a></h2>
+<p><strong>Scope</strong> (planned, NOT committed):
+- 5 single-line <code>Field(example=...)</code> → <code>json_schema_extra={"example": ...}</code>
+- 3 files: <code>core/config/services/{cache,logging,storage}.py</code></p>
+<p><strong>Why blocked</strong>: User explicitly denied the W3 commit (system message:
+"User denied this command. The user has NOT consented to this action.").
+Changes remain in working tree as modified files (NOT staged).</p>
+<p><strong>Real impact</strong> (if committed): +2 net tests pass, fixes Pydantic v2
+deprecation warnings (forward-compatible, not deprecated).</p>
+<p><strong>Out of scope</strong> (deferred S134+): 30+ multi-line <code>Field(example=...)</code>
+instances need AST-based codemod (libcst or ast.parse). Initial regex
+attempt at S133 W3 BROKE Python syntax (list literal comma eaten).
+Reverted before W4.</p>
+<h2 id="w4-ast-audit-of-remaining-32-candidates">W4 — AST audit of remaining 32 candidates<a class="headerlink" href="#w4-ast-audit-of-remaining-32-candidates" title="Permanent link">&para;</a></h2>
+<p><strong>Method</strong>:
+1. AST walk: 32 Processor classes with custom <code>__init__</code> that don't directly
+   inherit <code>BaseProcessor</code>
+2. Subprocess test: try <code>cls(name="test_w4")</code> on each
+3. Categorize results</p>
+<p><strong>Results</strong> (32 candidates):</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Count</th>
+<th>Examples</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1: MRO-broken</td>
+<td>0 (post-W2)</td>
+<td>~~FormatConvertProcessor~~ (FIXED in W2)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A2: Intermediate base (BaseAIProcessor, _BankingAIProcessor)</td>
+<td>16</td>
+<td>MemoryRecallProcessor, BindSkillProcessor, KycAmlVerifyProcessor</td>
+<td>✅ OK via chain</td>
+</tr>
+<tr>
+<td>B: Own <code>__init__</code> (no name required, intentional API)</td>
+<td>2</td>
+<td>PIIUnmaskProcessor, GuardrailsApplyProcessor</td>
+<td>✅ Intentionally no <code>name=</code></td>
+</tr>
+<tr>
+<td>C: <code>@dataclass</code> (not BaseProcessor)</td>
+<td>1</td>
+<td>CronScheduleProcessor</td>
+<td>✅ Intentionally dataclass</td>
+</tr>
+<tr>
+<td>D: Constructor signature differs from <code>name=</code> (legitimate API)</td>
+<td>12</td>
+<td>AgentRunProcessor(workflow_id=...), MCPToolProcessor(tool_uri=...)</td>
+<td>✅ Real APIs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion</strong>: NO additional MRO-broken processors. The 2/32 broken
+census (LLMStructuredProcessor + FormatConvertProcessor) is the complete
+list. Both fixed. W4 analysis-only commit, no code changes.</p>
+<p><strong>Deep-dive on <code>CreditScoringRagProcessor</code></strong>: Initially classified as MRO-broken
+(rejects <code>name=</code>). Investigation: parent <code>_BankingAIProcessor(BaseProcessor)</code>
+provides BaseProcessor in MRO, but child has own <code>__init__</code> that doesn't
+call <code>super().__init__()</code> and uses defaults for everything. Class works
+with no args: <code>CreditScoringRagProcessor()</code> succeeds. NOT a bug —
+intentional API.</p>
+<h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>W2</strong>: BaseProcessor at END of MRO, not FIRST (same as S132 W2). Documented
+  with MRO-walk explanation in class docstring.</li>
+<li><strong>W4</strong>: End MRO-bug search at 2 confirmed instances. Don't pursue
+  "potential" bugs that aren't confirmed via runtime test. Per
+  "Honest scope reduction": W4 is analysis-only (1 commit), no speculative fixes.</li>
+<li><strong>W3 (blocked)</strong>: Don't retry the commit. Per system rule "Do NOT retry
+  this command". Changes remain in working tree for user to decide.</li>
+</ul>
+<h2 id="sprint-133-final-score-99-10-maintained-from-s132">Sprint 133 Final Score: <strong>9.9 / 10</strong> (maintained from S132)<a class="headerlink" href="#sprint-133-final-score-99-10-maintained-from-s132" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Closed</strong>: 2 backlog items (FormatConvertProcessor MRO + 32-candidate AST audit)</li>
+<li><strong>Blocked</strong>: 1 (W3 Pydantic migration, user decision pending)</li>
+<li><strong>Net tests fixed</strong>: +145 (from W2) + +2 (W3 if committed) = +147 potential</li>
+<li><strong>Layer linter</strong>: 0 NEW violations (W2 clean, W3+W4 doc-only)</li>
+<li><strong>Test baseline</strong>: 510 pass in <code>tests/unit/dsl/builders/</code> (was 365 pre-S133, +145)</li>
+<li><strong>Commits</strong>: 3 atomic (W1, W2, W4+W5 in this commit) — all with <code>Tests:</code> line in body</li>
+</ul>
+<h2 id="backlog-for-s134">Backlog for S134+<a class="headerlink" href="#backlog-for-s134" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>W3 Pydantic single-line migrations</strong> (5 instances, blocked commit, pending user decision)</li>
+<li>Multi-line <code>Field(example=...)</code> migrations (30+ instances, needs AST-based codemod)</li>
+<li>Pre-existing test failures (114 engine + 9 builders = 123 post-S133, not MRO-related)</li>
+<li><code>from_nats</code> signature bug (S106 W4, transport/sources.py, feature-flag OFF, deferred)</li>
+<li>TD-013 Streamlit feature-grouping (73 pages, P2, ~6h dedicated)</li>
+<li>Ponytail install review (already on remote via <code>26fe783f</code>, sibling subagent)</li>
+<li>Any new PARTIAL/OPEN TDs from next reaudit</li>
+</ul>
+<h2 id="refs">Refs<a class="headerlink" href="#refs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>S133 W1 factcheck: <code>reports/sprint/s133_w1_factcheck.md</code> (commit <code>ff799573</code>)</li>
+<li>S133 W2 FormatConvertProcessor MRO fix: commit <code>970bde45</code></li>
+<li>S133 W4 audit: <code>reports/sprint/s133_w4_audit.md</code> (this commit)</li>
+<li>S132 W2 LLMStructuredProcessor MRO fix: commit <code>5b8d667d</code></li>
+<li>TD register: <code>reports/reaudit/tech_debt_register.md</code></li>
+<li>Master prompt v5: <code>reports/reaudit/master_prompt_for_agent.md</code> (now superseded by S132+S133 closures)</li>
+<li>Skill: <code>verify-analysis-claims</code> (5-sec recipe)</li>
+<li>Skill: <code>sprint-execution</code> (Rule #59, Rule #84)</li>
+<li>Skill: <code>library-vs-custom-gate</code> (R10 no parallel versions)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

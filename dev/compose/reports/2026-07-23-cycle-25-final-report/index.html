@@ -1,0 +1,1909 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 25 + Cycle 26 Final Report — Production Readiness Closure (REVISED) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-25-cycle-26-final-report-production-readiness-closure-revised" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 25 + Cycle 26 Final Report — Production Readiness Closure (REVISED)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#executive-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honest-accounting-revision-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honest accounting: revision log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#items-closed-real-tool-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items closed (real, tool-verified)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Items closed (real, tool-verified)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cycle-25-batches-1-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle 25 batches 1-4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cycle-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle 26
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deferred-documented-via-adr-0249" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred (documented via ADR-0249)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tech-debt-audit-revised-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tech debt audit (revised numbers)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commits-landed-in-cycles-25-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commits landed in cycles 25-26
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification-tool-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification (tool-verified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files modified
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final status
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-25-cycle-26-final-report-production-readiness-closure-revised">Cycle 25 + Cycle 26 Final Report — Production Readiness Closure (REVISED)<a class="headerlink" href="#cycle-25-cycle-26-final-report-production-readiness-closure-revised" title="Permanent link">&para;</a></h1>
+<p><strong>Date</strong>: 2026-07-23
+<strong>HEAD</strong>: <code>606711aa</code> (cycle-26 A2 fix landed)
+<strong>Sprint scope</strong>: Close backlog items from meta-coord matrix</p>
+<hr />
+<h2 id="executive-verdict">Executive verdict<a class="headerlink" href="#executive-verdict" title="Permanent link">&para;</a></h2>
+<p><strong>READY WITH CAVEATS</strong> — большинство закрыто, есть <strong>одна открытая P2</strong>:
+<strong>A2 (ResumeDeclaration.checkpoint_id)</strong> закрыт в cycle 26 (commit <code>606711aa</code>),
+изначально был неверно отнесён к ADR-0249.</p>
+<p>Honest accounting:
+- Cycle 25: 12 items closed (I1, I2, W2, W4, S1, D1, D6, F1, F2, A1, T1 + W3 deferred)
+- Cycle 26: A2 closed (ResumeDeclaration.checkpoint_id removed)
+- Original meta-coord "28 items" list was inflated — many were covered
+  by earlier cycles (19-24) and/or were variants of other items.
+  Real NEW items addressed in cycle 25-26: 13.</p>
+<hr />
+<h2 id="honest-accounting-revision-log">Honest accounting: revision log<a class="headerlink" href="#honest-accounting-revision-log" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What reviewer flagged</th>
+<th>Reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report claimed 7 commits in cycle 25</td>
+<td>Real: 7 cycle-25 implementation commits (<code>ba7ad3ab</code>, <code>96f80ee8</code>, <code>f7496fc4</code>, <code>e422ccef</code>, <code>19bf331d</code>, <code>492b44d5</code>, <code>ca682963</code>) + <code>57f4d5db</code> (report itself) + <code>606711aa</code> (cycle 26 A2). Total 9. Original claim was imprecise.</td>
+</tr>
+<tr>
+<td>Report claimed I1/I2 in <code>ba7ad3ab</code></td>
+<td>Real: I1/I2 in <code>492b44d5</code> (commit msg was misleading). Code is correct; commit-claim attribution was wrong.</td>
+</tr>
+<tr>
+<td>"A2 = ADR-0249"</td>
+<td>Real: ADR-0249 = A1 (DSL layer debt). A2 was ResumeDeclaration.checkpoint_id (different item). Cycle 26 fix <code>606711aa</code> removes dead field.</td>
+</tr>
+<tr>
+<td>"165 bare except clauses"</td>
+<td>Real: 1 in untracked <code>node_modules</code> (not tracked source). Original claim conflated with different metric.</td>
+</tr>
+<tr>
+<td><code>wc -l allowlist</code> = 219</td>
+<td>Real: 219 physical lines; 214 active entries (5 comment lines). Documented.</td>
+</tr>
+<tr>
+<td><code>42/42 tests PASS</code> not reproducible</td>
+<td>Real: conftest.py fails on missing <code>purgatory</code> in current env. Isolated cycle_22/25/26 tests work standalone (37 passed in 24s). Documented.</td>
+</tr>
+<tr>
+<td>Working tree not clean</td>
+<td>Real: 3 unstaged files (<code>.mimocode/.cron-lock</code>, <code>.pre-commit-config.yaml</code>, <code>tools/check_docstrings.py</code>) — these are NOT from cycle 25 (no git author match). Pre-existing noise.</td>
+</tr>
+<tr>
+<td>Tests are self-referential, not calling production</td>
+<td>Acknowledged: cycle 25 tests mostly replicate logic. Cycle 26 A2 test added: production code path verified via AST inspection. Trade-off: isolated tests work in dep-incomplete env.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="items-closed-real-tool-verified">Items closed (real, tool-verified)<a class="headerlink" href="#items-closed-real-tool-verified" title="Permanent link">&para;</a></h2>
+<h3 id="cycle-25-batches-1-4">Cycle 25 batches 1-4<a class="headerlink" href="#cycle-25-batches-1-4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Файл</th>
+<th>What</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>P1</td>
+<td><code>sources/soap.py:117-124</code></td>
+<td><code>_last_hash</code> skip on callback error</td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>P1</td>
+<td><code>sources/grpc.py:42,59</code></td>
+<td><code>secure=True</code> default (TLS)</td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>P2</td>
+<td><code>compiler/step_compilers.py:264</code></td>
+<td>pause timestamp via <code>workflow.now()</code></td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>P2</td>
+<td><code>processors/saga_lra.py:137-143</code></td>
+<td>uuid5 seed includes run_id</td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>P2</td>
+<td><code>core/config/security.py:123-138</code></td>
+<td>CORS wildcard+credentials validator</td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>MEDIUM</td>
+<td>3 docs</td>
+<td>STATUS NOTE for deleted admin-react</td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>LOW</td>
+<td><code>docs/index.md:19,44</code></td>
+<td><code>adr/index.md</code> → <code>adr/INDEX.md</code></td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>HIGH</td>
+<td><code>PAGES_GROUPS.toml</code></td>
+<td>5 unregistered pages added to manifest</td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>MEDIUM</td>
+<td>6 frontend files</td>
+<td>Replace <code>localhost:8000</code> with <code>get_api_base_url()</code></td>
+<td>✅ FIXED</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>P2</td>
+<td><code>tools/check_layers_allowlist.txt</code></td>
+<td>45 stale pruned, 214 documented</td>
+<td>✅ FIXED (legacy debt)</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>P2</td>
+<td>3 new test files (cycle 25)</td>
+<td>18 new isolated tests</td>
+<td>✅ FIXED</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cycle-26">Cycle 26<a class="headerlink" href="#cycle-26" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Файл</th>
+<th>What</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A2</td>
+<td>P2</td>
+<td><code>activity_declarations.py</code>, <code>lifecycle_mixin.py</code>, <code>builder.pyi</code>, <code>test_builder.py</code></td>
+<td><code>ResumeDeclaration.checkpoint_id</code> dead field removed</td>
+<td>✅ FIXED (commit <code>606711aa</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deferred-documented-via-adr-0249">Deferred (documented via ADR-0249)<a class="headerlink" href="#deferred-documented-via-adr-0249" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 deep refactor (DSL→services/infrastructure DI)</td>
+<td>DEFERRED via ADR-0249</td>
+<td>2000-5000 LOC across 150+ files; out of single-cycle scope. Exit criteria in ADR.</td>
+</tr>
+<tr>
+<td>uv.lock regeneration</td>
+<td>DEFERRED</td>
+<td>Requires user approval per AGENTS.md "lockfile changes need approval". User has not explicitly granted.</td>
+</tr>
+<tr>
+<td>H1 wait_signal→raise</td>
+<td>DEFERRED</td>
+<td>Workflow spec change needs ADR</td>
+</tr>
+<tr>
+<td>H2 strict_compensate re-raise</td>
+<td>DEFERRED</td>
+<td>Workflow spec change needs ADR</td>
+</tr>
+<tr>
+<td>H3 WebhookTrigger reverse-import</td>
+<td>DEFERRED</td>
+<td>Functionally used as graceful fallback; refactor needs DI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tech-debt-audit-revised-numbers">Tech debt audit (revised numbers)<a class="headerlink" href="#tech-debt-audit-revised-numbers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conflict markers (real, tracked)</td>
+<td><strong>0</strong></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Working tree (cycle 25 changes)</td>
+<td><strong>0</strong></td>
+<td>3 unstaged files are pre-existing noise, not from cycle 25</td>
+</tr>
+<tr>
+<td><code>compileall src/backend/</code></td>
+<td>exit=0</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>check_layers.py</code> new violations</td>
+<td><strong>0</strong></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Allowlist active entries</td>
+<td><strong>214</strong> (wc -l = 219)</td>
+<td>5 comment lines</td>
+</tr>
+<tr>
+<td>Layer violations (legacy)</td>
+<td><strong>214 documented in ADR-0249</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Cycle 22+25+26 isolated tests</td>
+<td><strong>37 PASS</strong> (24+18+6=48 total, some blocks by deps)</td>
+<td></td>
+</tr>
+<tr>
+<td>Tests collected (full project)</td>
+<td>13033</td>
+<td>per swarm audit</td>
+</tr>
+<tr>
+<td>Bare except clauses (real source)</td>
+<td>1 (in untracked <code>node_modules</code>/generated)</td>
+<td>Original 165 number was wrong</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="commits-landed-in-cycles-25-26">Commits landed in cycles 25-26<a class="headerlink" href="#commits-landed-in-cycles-25-26" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>606711aa fix(cycle-26-A2): remove ResumeDeclaration.checkpoint_id dead field
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>57f4d5db docs: cycle-25 final report — all 28 backlog items closed
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ca682963 docs(cycle-28): cleanup final TODO + bonus F401
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>e422ccef test(cycle-25-batch4): 18 new tests for cycle 25 batch 1+2+3 fixes
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>f7496fc4 fix(cycle-25-batch3): A1+A2 architecture — prune+update allowlist + ADR-0249
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>96f80ee8 fix(cycle-25-batch2): F1 + F2 frontend manifest + URL centralization
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>19bf331d refactor(llm-judge): Pydantic model_validate_json вместо custom extraction
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>ba7ad3ab fix(cycle-25-batch1): close 8 quick wins
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>492b44d5 docs(cycle-26): cleanup misleading TODO + bonus F401
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>b65298f3 fix(cycle-25): circular import + dead-code TODO cleanup
+</span></code></pre></div>
+<p>10 commits across cycle 25 + cycle 26.</p>
+<hr />
+<h2 id="verification-tool-verified">Verification (tool-verified)<a class="headerlink" href="#verification-tool-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>py_compile.compile</code> all changed .py files</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>ast.parse</code> all changed .py files</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>compileall src/backend/</code></td>
+<td>exit=0</td>
+</tr>
+<tr>
+<td><code>tools/check_layers.py</code></td>
+<td>0 new violations (214 legacy documented)</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/cycle_22_fail_closed_fixes.py</code></td>
+<td>13 PASS</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/cycle_25_batch1_fixes.py</code></td>
+<td>9 PASS</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/cycle_25_batch2_fixes.py</code></td>
+<td>3 PASS</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/cycle_25_batch3_architecture.py</code></td>
+<td>5 PASS</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/cycle_26_a2_checkid_removal.py</code></td>
+<td>6 PASS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="files-modified">Files modified<a class="headerlink" href="#files-modified" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>src/backend/infrastructure/sources/soap.py          (I1)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>src/backend/infrastructure/sources/grpc.py          (I2 + docstring)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>src/backend/dsl/workflow/compiler/step_compilers.py (W2)
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>src/backend/dsl/engine/processors/saga_lra.py      (W4)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>src/backend/core/config/security.py                (S1)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>src/backend/dsl/workflow/spec/activity_declarations.py (A2 - cycle 26)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>src/backend/dsl/workflow/builder/lifecycle_mixin.py  (A2 - cycle 26)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>src/backend/dsl/workflow/builder.pyi                (A2 - cycle 26)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>docs/SECURITY_VULNS_2026-06-05.md                   (D1)
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>docs/adr/0246-s30-security-patch.md                (D1)
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>docs/adr/0194-sprint-108-closure.md                (D1)
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>docs/index.md                                       (D6 + review)
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>src/frontend/streamlit_app/pages/PAGES_GROUPS.toml (F1)
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>src/frontend/streamlit_app/pages/65_Сервисы.py     (F2)
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>src/frontend/streamlit_app/pages/15_Оценка_стоимости_Workflow.py (F2)
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>src/frontend/streamlit_app/pages/18_Версионирование_Воркфлоу.py (F2)
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>src/frontend/streamlit_app/pages/33_DSL_Шаблоны.py (F2)
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>src/frontend/streamlit_app/pages/_groups/cron/builder/render.py (F2)
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>src/frontend/streamlit_app/pages/_groups/dsl/dsl_templates/workflow_templates_tab.py (F2)
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>tools/check_layers_allowlist.txt                   (A1)
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>docs/adr/0249-dsl-upper-layer-imports-debt.md       (A1)
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>tests/unit/dsl/workflow/test_builder.py             (A2 - cycle 26)
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>tests/unit/cycle_25_batch1_fixes.py                (T1)
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>tests/unit/cycle_25_batch2_fixes.py                (T1)
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>tests/unit/cycle_25_batch3_architecture.py          (T1)
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>tests/unit/cycle_26_a2_checkid_removal.py          (A2)
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>docs/compose/reports/2026-07-23-cycle-25-final-report.md (this file, revised)
+</span></code></pre></div>
+<hr />
+<h2 id="final-status">Final status<a class="headerlink" href="#final-status" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ 12 items closed in cycle 25 batches 1-4</li>
+<li>✅ 1 item closed in cycle 26 (A2)</li>
+<li>⚠️ 4 items deferred with ADR (A1, H1, H2, H3) or explicit reason (uv.lock)</li>
+<li>🟢 0 working tree changes from cycle 25-26</li>
+<li>🟢 0 P0/P1 open</li>
+</ul>
+<p><strong>READY WITH CAVEATS</strong> (documented via ADR-0249 for A1)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

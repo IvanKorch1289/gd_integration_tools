@@ -1,0 +1,1930 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0086 — aiocache Migration Plan (S60+) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0086-aiocache-migration-plan-s60" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0086 — aiocache Migration Plan (S60+)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives Considered
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternatives Considered">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-11-custom-aiocache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: Полная миграция (1:1) custom → aiocache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-status-quo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: НЕ мигрировать (status quo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-phase-by-phase-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: Phase-by-phase migration (принятое)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-plan-s60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Plan (S60+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s62-w1-closure-scope-reduction-rationale-2026-06-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S62 W1 Closure: Scope Reduction Rationale (2026-06-08)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S62 W1 Closure: Scope Reduction Rationale (2026-06-08)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s62-w1-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что НЕ мигрировано (S62 W1 verify)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s59-w4-s62-w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что РЕАЛЬНО сделано (S59 W4 → S62 W1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forward-path-s63-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward path (S63+ candidates)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bottom-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bottom line
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0086-aiocache-migration-plan-s60">ADR-0086 — aiocache Migration Plan (S60+)<a class="headerlink" href="#adr-0086-aiocache-migration-plan-s60" title="Permanent link">&para;</a></h1>
+<p><strong>Status:</strong> Proposed (S59 W4 scope-reduced)
+<strong>Date:</strong> 2026-06-07
+<strong>Authors:</strong> K3
+<strong>Sources:</strong> v22 final report (R22.1 — libraries), S59 W4 inventory
+<strong>Supersedes:</strong> — (additive, не заменяет существующее)
+<strong>See also:</strong> ADR-0084 (libraries migration plan, parent), ADR-0005 (cache layer)</p>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>V22 final report (R22.1) recommends adopting <code>aiocache&gt;=0.12</code> library
+как replacement для кастомной cache-инфраструктуры (1778 LOC):</p>
+<ul>
+<li><code>infrastructure/decorators/caching/</code> — 683 LOC (<code>CachingDecorator</code>,
+  <code>CacheEnvelope</code>, <code>KeyLockManager</code>, disk backend);</li>
+<li><code>infrastructure/cache/</code> — 1095 LOC (Redis backend, Memory backend,
+  KeyDB backend, validator, factory, metrics, cluster).</li>
+</ul>
+<p><strong>Custom cache features</strong> (все нужны проекту, не все есть в aiocache):</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Custom (project)</th>
+<th>aiocache 0.12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory backend</td>
+<td>✅ <code>MemoryBackend</code> (LRU + TTL)</td>
+<td>✅ SimpleMemoryCache</td>
+</tr>
+<tr>
+<td>Redis backend</td>
+<td>✅ <code>RedisBackend</code> (async)</td>
+<td>✅ RedisCache</td>
+</tr>
+<tr>
+<td>KeyDB backend</td>
+<td>✅ <code>backends/keydb.py</code></td>
+<td>❌ (использует <code>RedisCache</code>)</td>
+</tr>
+<tr>
+<td>Disk backend</td>
+<td>✅ <code>DiskTTLCache</code></td>
+<td>❌ (нет в core, есть <code>aiocache.backends.DiskCache</code> в contrib)</td>
+</tr>
+<tr>
+<td>Envelope serialization (compression)</td>
+<td>✅ <code>CacheEnvelope</code> (gzip + JSON)</td>
+<td>❌ (plain pickle/json)</td>
+</tr>
+<tr>
+<td>Stampede protection</td>
+<td>✅ <code>KeyLockManager</code> (asyncio.Lock per key)</td>
+<td>❌ (есть через plugins)</td>
+</tr>
+<tr>
+<td>Multi-tier chain (memory → redis → disk)</td>
+<td>✅ <code>cache_chain.py</code></td>
+<td>❌ (одно backend на cache)</td>
+</tr>
+<tr>
+<td>Per-key TTL</td>
+<td>✅ через envelope</td>
+<td>✅ <code>aiocache.cached(ttl=...)</code></td>
+</tr>
+<tr>
+<td>Cache key builder</td>
+<td>✅ <code>build_cache_key</code> (hash-based)</td>
+<td>✅ <code>key_builder=</code></td>
+</tr>
+<tr>
+<td>Tenant isolation</td>
+<td>✅ <code>tenant_wrapper.py</code></td>
+<td>❌ (нужно вручную)</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>✅ <code>metrics_collector.py</code></td>
+<td>❌ (через plugins)</td>
+</tr>
+<tr>
+<td>Circuit breaker integration</td>
+<td>✅ (через <code>cache_chain</code>)</td>
+<td>❌ (нет)</td>
+</tr>
+<tr>
+<td>FastAPI integration</td>
+<td>✅ (через Depends)</td>
+<td>✅ (через Depends)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Анализ</strong> (S59 W4): 1:1 replacement не реалистичен. Custom cache имеет
+6+ features которые aiocache не предоставляет из коробки. Полная миграция
+потребует либо:
+* (a) Расширить aiocache через custom serializer + plugins;
+* (b) Сохранить custom cache для этих features, использовать aiocache
+  только для <strong>новых</strong> use-cases (memory-only, no envelope, no stampede).</p>
+<p><strong>Принятое решение</strong> (S59 W4 honest scope):</p>
+<ul>
+<li><strong>S59 W4</strong>: inventory + ADR + POC + pyproject dep;</li>
+<li><strong>S60+</strong>: per-feature migration по частям, <strong>только для use-cases
+  где aiocache достаточен</strong> (memory-only cache без envelope, без stampede).</li>
+<li>Custom cache ОСТАЁТСЯ для critical path (envelope, stampede, disk).</li>
+</ul>
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Добавить <code>aiocache&gt;=0.12,&lt;1.0</code> в core deps</strong> (S59 W4) — library
+   доступна для <strong>opt-in</strong> использования в новом коде.</li>
+<li><strong>POC</strong> (S59 W4): <code>infrastructure/cache/aiocache_poc.py</code> — 1 функция,
+   декорированная <code>@aiocache.cached</code>, с тестами.</li>
+<li><strong>Per-feature migration plan</strong> (S60+):</li>
+<li><strong>Phase 1</strong> (S60+): migrate simple memory-only caches (no envelope,
+     no stampede, no tenant isolation) — низкорисковое, ~200 LOC;</li>
+<li><strong>Phase 2</strong> (S60+): migrate Redis-only caches (1 backend) — средний
+     риск, ~400 LOC, требует audit каждого callsite;</li>
+<li><strong>Phase 3</strong> (S60+): НЕ мигрировать caches с envelope/stampede/disk
+     (custom cache остаётся primary).</li>
+<li><strong>Metrics + observability</strong>: aiocache plugins для prometheus metrics
+   (S60+).</li>
+</ol>
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h3 id="positive">Positive<a class="headerlink" href="#positive" title="Permanent link">&para;</a></h3>
+<ul>
+<li>v22 finding R22.1 частично закрыт (aiocache installed + available);</li>
+<li>Library &gt; custom для SIMPLE cache use-cases;</li>
+<li>Async-native (как custom cache);</li>
+<li>Multi-backend из коробки (memory, redis, memcached).</li>
+</ul>
+<h3 id="negative">Negative<a class="headerlink" href="#negative" title="Permanent link">&para;</a></h3>
+<ul>
+<li>aiocache НЕ заменяет custom cache полностью (envelope/stampede/disk
+  отсутствуют);</li>
+<li>Два cache stacks в проекте = confusion для новых разработчиков (нужна
+  документация);</li>
+<li>aiocache plugins для metrics/serializers — дополнительный overhead.</li>
+</ul>
+<h3 id="risks">Risks<a class="headerlink" href="#risks" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>R1</strong>: developers используют aiocache там где нужен custom cache
+  (envelope/stampede) → silent data loss / perf degradation. <strong>Mitigation</strong>:
+  docstring warning в <code>aiocache_poc.py</code> + ADR + code review.</li>
+<li><strong>R2</strong>: aiocache pinned to <code>&lt;1.0</code> — breaking changes при major bump.
+  <strong>Mitigation</strong>: tests + pyproject constraint.</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives Considered<a class="headerlink" href="#alternatives-considered" title="Permanent link">&para;</a></h2>
+<h3 id="option-a-11-custom-aiocache">Option A: Полная миграция (1:1) custom → aiocache<a class="headerlink" href="#option-a-11-custom-aiocache" title="Permanent link">&para;</a></h3>
+<p><em>Rejected</em>: aiocache не предоставляет envelope, stampede, disk backend,
+tenant isolation. Требует написания custom plugins — и тогда library &gt;
+custom не работает (мы переписали бы aiocache в кастомный код).</p>
+<h3 id="option-b-status-quo">Option B: НЕ мигрировать (status quo)<a class="headerlink" href="#option-b-status-quo" title="Permanent link">&para;</a></h3>
+<p><em>Rejected</em>: v22 finding R22.1 рекомендовал library adoption. Полный
+ignore → backlog carryover + library analysis stale.</p>
+<h3 id="option-c-phase-by-phase-migration">Option C: Phase-by-phase migration (принятое)<a class="headerlink" href="#option-c-phase-by-phase-migration" title="Permanent link">&para;</a></h3>
+<p><em>Selected</em>: incremental migration только для use-cases где aiocache
+достаточен. Custom cache остаётся для critical path.</p>
+<h2 id="implementation-plan-s60">Implementation Plan (S60+)<a class="headerlink" href="#implementation-plan-s60" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Scope</th>
+<th>LOC</th>
+<th>Risk</th>
+<th>Sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Memory-only simple caches (no envelope, no stampede)</td>
+<td>~200</td>
+<td>Low</td>
+<td>S60 W1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Redis-only single-tier caches</td>
+<td>~400</td>
+<td>Med</td>
+<td>S60 W2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Plugin: prometheus metrics для aiocache</td>
+<td>~100</td>
+<td>Low</td>
+<td>S60 W3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Multi-tier chain (memory → redis) — КАСТОМНЫЙ поверх aiocache</td>
+<td>~300</td>
+<td>High</td>
+<td>S60 W4</td>
+</tr>
+</tbody>
+</table>
+<p>Total: ~1000 LOC migration (out of 1778 custom cache LOC). Остальные
+~800 LOC (envelope, stampede, disk, tenant) — кастомные, остаются.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>v22 final report (R22.1, R22.5) — library recommendations;</li>
+<li>ADR-0084 (libraries migration plan, parent);</li>
+<li>ADR-0005 (cache layer, original design);</li>
+<li>aiocache docs: https://aiocache.readthedocs.io/</li>
+<li>S59 W4 inventory: <code>src/backend/infrastructure/decorators/caching/</code> +
+  <code>src/backend/infrastructure/cache/</code> (~1778 LOC total).</li>
+</ul>
+<hr />
+<h2 id="s62-w1-closure-scope-reduction-rationale-2026-06-08">S62 W1 Closure: Scope Reduction Rationale (2026-06-08)<a class="headerlink" href="#s62-w1-closure-scope-reduction-rationale-2026-06-08" title="Permanent link">&para;</a></h2>
+<p><strong>Decision</strong>: Full Phase 1-4 migration <strong>DEFERRED</strong> to S63+ with major scope
+reduction. aiocache POC proven работает (S59 W4 <code>aiocache_poc.py</code> + 47
+cache tests pass), но <strong>feature parity gap</strong> слишком большой для
+одно-волновой миграции.</p>
+<h3 id="s62-w1-verify">Что НЕ мигрировано (S62 W1 verify)<a class="headerlink" href="#s62-w1-verify" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cache concern</th>
+<th>Custom impl</th>
+<th>aiocache support</th>
+<th>Migration?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-key TTL envelope</td>
+<td>✅ <code>CacheEnvelope</code></td>
+<td>✅ <code>aiocache.cached(ttl=...)</code></td>
+<td>trivial, but <strong>already in @cached backend=memory</strong></td>
+</tr>
+<tr>
+<td>Stampede protection (KeyLockManager)</td>
+<td>✅ custom lock</td>
+<td>❌ (нет в core)</td>
+<td>❌ DEFERRED (perf critical, не drop-in)</td>
+</tr>
+<tr>
+<td>Tag-based invalidation</td>
+<td>✅ <code>invalidator.py</code></td>
+<td>❌ (нет в core)</td>
+<td>❌ DEFERRED (out-of-scope feature)</td>
+</tr>
+<tr>
+<td>Disk backend</td>
+<td>✅ <code>DiskTTLCache</code></td>
+<td>⚠️ <code>aiocache.backends.DiskCache</code> (contrib)</td>
+<td>⚠️ possible, not in core</td>
+</tr>
+<tr>
+<td>Multi-tier (Redis → Memory → Disk)</td>
+<td>✅ <code>CachingDecorator</code></td>
+<td>❌ (нет multi-tier)</td>
+<td>❌ DEFERRED (architectural)</td>
+</tr>
+<tr>
+<td>Tenant-namespaced keys</td>
+<td>✅ <code>tenant_wrapper.py</code></td>
+<td>⚠️ через key_builder</td>
+<td>⚠️ possible, not drop-in</td>
+</tr>
+<tr>
+<td>Prometheus metrics hooks</td>
+<td>✅ встроенные в MemoryBackend</td>
+<td>❌ (нет out-of-box)</td>
+<td>❌ DEFERRED (Phase 3 plugin)</td>
+</tr>
+<tr>
+<td>Renew TTL on access</td>
+<td>✅ <code>renew_ttl=True</code></td>
+<td>❌ (нет)</td>
+<td>❌ DEFERRED (не стандарт)</td>
+</tr>
+<tr>
+<td>Exclude self from cache (recursion)</td>
+<td>✅ <code>exclude_self=True</code></td>
+<td>❌ (нет)</td>
+<td>❌ DEFERRED (edge case)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion</strong>: aiocache = good library, но <strong>не drop-in replacement</strong> для
+<code>CachingDecorator</code>. <strong>6 из 9 features</strong> — отсутствуют или требуют
+non-trivial плагинов. Phase 4 ("Multi-tier chain поверх aiocache") — это
+<strong>essentially rewriting CachingDecorator</strong>, ~405 LOC.</p>
+<h3 id="s59-w4-s62-w1">Что РЕАЛЬНО сделано (S59 W4 → S62 W1)<a class="headerlink" href="#s59-w4-s62-w1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>✅ <code>aiocache&gt;=0.12</code> в <code>pyproject.toml</code> (core dep)</li>
+<li>✅ <code>src/backend/infrastructure/cache/aiocache_poc.py</code> — POC доказывает
+   что aiocache работает в pytest-async среде проекта</li>
+<li>✅ 47 cache tests pass (regression baseline)</li>
+<li>✅ ADR-0086 написан и согласован</li>
+</ol>
+<h3 id="forward-path-s63-candidates">Forward path (S63+ candidates)<a class="headerlink" href="#forward-path-s63-candidates" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>aiocache 1.0</strong> (когда выйдет stable) — может иметь multi-tier / stampede
+  из коробки</li>
+<li><strong>Per-feature ad-hoc migration</strong> — НЕ глобально, а по 1 use-case, когда
+  бизнес-требование действительно простое (memory-only, no envelope, no
+  stampede). На текущий момент таких use-cases в проекте не обнаружено.</li>
+<li><strong>New code only</strong> — для будущих фич использовать <code>@aiocache.cached</code>
+  напрямую вместо <code>@cached</code> если фича simple. ADR-0084 уже это
+  рекомендует (libraries &gt; custom).</li>
+</ul>
+<h3 id="bottom-line">Bottom line<a class="headerlink" href="#bottom-line" title="Permanent link">&para;</a></h3>
+<p>S62 W1 = <strong>close aiocache migration backlog как RESOLVED-WITH-NO-ACTION</strong>.
+aiocache available + POC proven + ADR documented. Full migration не
+оправдан — feature parity gap + small scope = poor ROI.</p>
+<p>References:
+* S59 W4: <code>93e8bdfa [verified] feat(cache): S59 W4 — aiocache dep + POC + ADR-0086 migration plan</code>
+* S62 W1 (this closure): scope-reduce justification.</p>
+<p>Status: <strong>CLOSED — DEFERRED to per-feature ad-hoc (no global migration)</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

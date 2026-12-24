@@ -1,0 +1,1954 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0363 — Драйверы БД: psycopg3 как sync-дефолт, fail-fast на необъявленный драйвер, гейт объявленных зависимостей - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0363-psycopg3-sync-fail-fast" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0363 — Драйверы БД: psycopg3 как sync-дефолт, fail-fast на необъявленный драйвер, гейт объявленных зависимостей
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sync-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дефолт sync-драйвера PostgreSQL не существует
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsn-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSN-конструкторы обещают необъявленные драйверы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «Висячая зависимость» — класс дефекта, а не разовый случай
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sync-postgresql-psycopg-psycopg3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (а) Sync-дефолт PostgreSQL — psycopg (psycopg3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coreconfigdb_driverspy-fail-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (б) core/config/db_drivers.py — реестр объявлений + fail-fast
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolscheck_dsn_driverspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (в) tools/check_dsn_drivers.py — декларативная проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clickhouse-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (г) Единая точка импорта clickhouse-драйвера
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (д) Гейт объявленных зависимостей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clickhouse_connect-pyodbc-extra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (е) Объявление clickhouse_connect и pyodbc в extra — ВЫПОЛНЕНО
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Альтернативы (отклонённые)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (а) Объявить зависимости сразу — отклонено на момент ADR, реализовано позже
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#psycopg2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (б) Оставить psycopg2 и требовать установки — отклонено
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clickhouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (в) Молчаливая деградация clickhouse — отклонено
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Последствия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Позитивные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Негативные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нейтрально
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка после реализации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Статус реализации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#followup-owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Followup (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0363-psycopg3-sync-fail-fast">ADR-0363 — Драйверы БД: psycopg3 как sync-дефолт, fail-fast на необъявленный драйвер, гейт объявленных зависимостей<a class="headerlink" href="#adr-0363-psycopg3-sync-fail-fast" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: ACCEPTED (2026-10-27, cycle 172, Wave 13 — решения Q8 + Q9)</li>
+<li>Cycle: 172</li>
+<li>Дата: 2026-10-27</li>
+<li><strong>Затрагивает</strong>: <code>src/backend/core/config/database.py</code>,
+  <code>src/backend/core/config/db_drivers.py</code>,
+  <code>src/backend/infrastructure/clients/storage/clickhouse_driver.py</code>,
+  <code>tools/check_dsn_drivers.py</code>, <code>tools/check_declared_dependencies.py</code></li>
+<li><strong>Связан с</strong>: ADR-0350 (удаление мёртвого кода), ADR-0335 (unsafe-defaults),
+  <code>docs/roadmap/PROD_READINESS_GAPS.md</code> § G11</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="sync-postgresql">Дефолт sync-драйвера PostgreSQL не существует<a class="headerlink" href="#sync-postgresql" title="Permanent link">&para;</a></h3>
+<p><code>DatabaseConnectionSettings.sync_driver</code> (<code>src/backend/core/config/database.py:74-82</code>)
+по умолчанию был <code>"psycopg2"</code>. Проверено в окружении: <code>psycopg2</code> <strong>не
+установлен</strong> (<code>importlib.util.find_spec("psycopg2")</code> → <code>None</code>), и <strong>не
+объявлен ни в одном extra</strong> — в <code>[project.optional-dependencies]</code> нет ни
+одной строки с <code>psycopg2</code>. Установлен psycopg3 (<code>psycopg</code> 3.3.5 +
+<code>psycopg-binary</code> 3.3.5), объявленный в extra <code>sources-cdc</code>
+(<code>pyproject.toml:498-500</code>, <code>psycopg[binary]&gt;=3.1,&lt;4.0.0</code>).</p>
+<p>Итог: дефолтный sync-движок неработоспособен «из коробки», а ошибка
+возникала поздно и невнятно.</p>
+<h3 id="dsn-">DSN-конструкторы обещают необъявленные драйверы<a class="headerlink" href="#dsn-" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/database.py:262-266</code> — для MSSQL sync-дривером
+подставляется <code>pyodbc</code>, async — <code>aioodbc</code>. <code>aioodbc</code> объявлен в extra
+<code>db_drivers</code> (<code>pyproject.toml:212-216</code>: <code>oracledb</code>, <code>aioodbc</code>, <code>aiomysql</code>),
+а <strong><code>pyodbc</code> не объявлен ни в одном extra</strong> — в текущем venv он приезжает
+только транзитивно, вместе с <code>aioodbc</code> 0.5.0 (<code>aioodbc -&gt; pyodbc &gt;=5.0.1</code>).
+Аналогично <code>ibm_db_sa</code> (DB2) не объявлен нигде.</p>
+<h3 id="_2">«Висячая зависимость» — класс дефекта, а не разовый случай<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>Пакет <code>clickhouse_connect</code> импортировался в <strong>6 местах</strong> <code>src/backend/</code>
+(проверено по <code>HEAD</code>; номера строк — в версии до этой волны):</p>
+<table>
+<thead>
+<tr>
+<th>Место импорта (HEAD)</th>
+<th>Поведение при отсутствии пакета</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services/audit/clickhouse_audit_service/service.py:119</code></td>
+<td><code>ModuleNotFoundError</code> (без fallback)</td>
+</tr>
+<tr>
+<td><code>services/workflows/saga_history.py:40</code></td>
+<td><code>ModuleNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>services/workflows/hitl_history.py:64</code></td>
+<td><code>ModuleNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>services/workflows/cost_estimator.py:77</code></td>
+<td><code>ModuleNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>services/scheduler/cron_dashboard_service.py:49</code></td>
+<td>тихая деградация (<code>except Exception: return None</code>)</td>
+</tr>
+<tr>
+<td><code>infrastructure/clients/storage/clickhouse_admin_client.py:45</code></td>
+<td>деградация + WARNING</td>
+</tr>
+</tbody>
+</table>
+<p>4 из 6 падали, 2 — молчаливая деградация. При этом <code>clickhouse_connect</code>
+<strong>не объявлен ни в <code>[project].dependencies</code>, ни в одном extra</strong> — только как
+mypy-override (<code>pyproject.toml:1044-1045</code>), то есть сам пакет в окружении
+отсутствует (<code>find_spec("clickhouse_connect")</code> → <code>None</code>).</p>
+<h2 id="_3">Решение<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="sync-postgresql-psycopg-psycopg3">(а) Sync-дефолт PostgreSQL — <code>psycopg</code> (psycopg3)<a class="headerlink" href="#sync-postgresql-psycopg-psycopg3" title="Permanent link">&para;</a></h3>
+<p><code>core/config/database.py:74-82</code>: дефолт <code>sync_driver</code> = <code>"psycopg"</code>.
+Псиcopg3 умеет и sync, и async, уже установлен и уже объявлен (extra
+<code>sources-cdc</code>). Прогнан тот же путь в <code>config_profiles/base.yml:171</code>
+(<code>sync_driver: "psycopg"</code>) и в <code>config_profiles/dev.yml:80</code>.</p>
+<h3 id="coreconfigdb_driverspy-fail-fast">(б) <code>core/config/db_drivers.py</code> — реестр объявлений + fail-fast<a class="headerlink" href="#coreconfigdb_driverspy-fail-fast" title="Permanent link">&para;</a></h3>
+<p>Новый модуль <code>src/backend/core/config/db_drivers.py</code> (125 LOC, зависит
+только от stdlib — его импортирует CI-гейт без поднятия конфигурации):</p>
+<ul>
+<li><code>DriverDeclaration</code> / <code>DB_DRIVER_DECLARATIONS</code> (<code>db_drivers.py:37-71</code>) —
+  источник истины «как проект объявляет драйвер» (extra + дистрибуция);</li>
+<li><code>DatabaseDriverError</code> (<code>db_drivers.py:74-79</code>) — доменная ошибка вместо
+  позднего <code>ModuleNotFoundError</code> из SQLAlchemy;</li>
+<li><code>is_driver_installed</code> (<code>db_drivers.py:82-95</code>) — проверка через
+  <code>importlib.util.find_spec</code> (без импорта: импорт драйвера тянет нативные
+  библиотеки);</li>
+<li><code>ensure_driver_available</code> (<code>db_drivers.py:97-125</code>) — fail-fast с двумя
+  разными сообщениями: «драйвер X <strong>не объявлен</strong> ни в одном extra» и
+  «драйвер X <strong>объявлен</strong> в extra Y, <strong>но не установлен</strong>».</li>
+</ul>
+<p>Вызовы: <code>core/config/database.py:233</code> (sqlite), <code>core/config/database.py:238</code>
+(общий путь), <code>core/config/external_databases/connection.py:160</code> (внешние
+БД) — до сборки DSN.</p>
+<p><strong>Async-first сохранён</strong>: sync-движок при такой ошибке <strong>не валит старт</strong> —
+<code>DatabaseInitializer</code> перехватывает <code>(ModuleNotFoundError, DatabaseDriverError)</code>
+(<code>src/backend/infrastructure/database/database/initializer.py:91-100</code>),
+пишет warning и оставляет <code>sync_engine = None</code> (контракт Wave F.3).</p>
+<h3 id="toolscheck_dsn_driverspy">(в) <code>tools/check_dsn_drivers.py</code> — декларативная проверка<a class="headerlink" href="#toolscheck_dsn_driverspy" title="Permanent link">&para;</a></h3>
+<p>Гейт расширен: он не только проверяет импортируемость драйвера в текущем
+venv (<code>check_all_drivers</code>, <code>tools/check_dsn_drivers.py:148</code>), но и сверяет
+DSN-конструкторы с объявленными дистрибуциями (<code>DSN_DRIVER_MAP</code>,
+<code>tools/check_dsn_drivers.py:64-71</code>; сбор ссылок из кода —
+<code>collect_driver_references</code>, <code>tools/check_dsn_drivers.py:276</code>;
+сверка — <code>check_driver_declarations</code>, <code>tools/check_dsn_drivers.py:326</code>).</p>
+<p>Baseline известного долга — <code>tools/check_dsn_drivers_allowlist.txt</code>:
+<strong>2 записи</strong> — <code>pyodbc</code> (MSSQL sync) и <code>ibm_db_sa</code> (DB2 sync).</p>
+<h3 id="clickhouse-">(г) Единая точка импорта clickhouse-драйвера<a class="headerlink" href="#clickhouse-" title="Permanent link">&para;</a></h3>
+<p>Новый модуль <code>src/backend/infrastructure/clients/storage/clickhouse_driver.py</code>
+(145 LOC) закрывает <strong>класс</strong> дефекта, а не симптом:</p>
+<ul>
+<li><code>import_clickhouse_driver(required=True)</code> (<code>clickhouse_driver.py:78-106</code>) —
+  доменная ошибка <code>ClickHouseDriverError</code> (<code>clickhouse_driver.py:52-75</code>) с
+  указанием пакета и extra (<code>db_drivers</code>);</li>
+<li><code>required=False</code> → <code>None</code> + WARNING (<code>clickhouse_driver.py:99-104</code>) —
+  деградация для путей чтения UI;</li>
+<li><code>create_clickhouse_async_client</code> (<code>clickhouse_driver.py:109-145</code>) — единая
+  точка чтения параметров подключения, чтобы 6 потребителей не разъезжались.</li>
+</ul>
+<p>Расклад по потребителям (fail-loud для путей записи, деградация для UI):
+<code>clickhouse_audit_service/service.py:127</code> (required=True),
+<code>workflows/saga_history.py:58</code>, <code>workflows/hitl_history.py:79</code>,
+<code>workflows/cost_estimator.py:92</code> — required=True;
+<code>infrastructure/clients/storage/clickhouse_admin_client.py:54</code> и
+<code>services/scheduler/cron_dashboard_service.py:64</code> — required=False.</p>
+<p>Молчаливая потеря audit-событий недопустима — это и есть причина
+fail-loud для write-путей.</p>
+<h3 id="_4">(д) Гейт объявленных зависимостей<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>Новый <code>tools/check_declared_dependencies.py</code> + baseline
+<code>tools/check_declared_dependencies_allowlist.txt</code> (<strong>78 записей</strong>).
+Гейт делает AST-скан статических импортов в <code>src/</code> и <code>tests/</code>
+(<code>scan_tree</code>, <code>tools/check_declared_dependencies.py:264</code>) и сверяет их с
+дистрибуциями из <code>pyproject.toml</code> (<code>declared_distributions</code>,
+<code>tools/check_declared_dependencies.py:183</code>); несовпадение имён вида
+«модуль → дистрибуция» задаётся вручную
+(<code>IMPORT_NAME_TO_DISTRIBUTION</code>, <code>tools/check_declared_dependencies.py:108</code>).</p>
+<p><code>clickhouse_connect</code> зафиксирован в baseline как известный долг с
+owner-задачей (<code>tools/check_declared_dependencies_allowlist.txt:20</code>).
+Прогон гейта: «Необъявленных зависимостей: 0 новых (всего в долге: 78)».
+CI-шаг — <code>.github/workflows/lint.yml:112-115</code>.</p>
+<h3 id="clickhouse_connect-pyodbc-extra">(е) Объявление <code>clickhouse_connect</code> и <code>pyodbc</code> в extra — ВЫПОЛНЕНО<a class="headerlink" href="#clickhouse_connect-pyodbc-extra" title="Permanent link">&para;</a></h3>
+<p><strong>Согласовано владельцем</strong> (гриллинг, раунд 2, Q2) — lock-чанж разрешён:</p>
+<ul>
+<li><code>clickhouse-connect&gt;=0.7.0,&lt;1.0.0</code> и <code>pyodbc&gt;=5.0.0,&lt;6.0.0</code> добавлены в
+  extra <code>db_drivers</code> (<code>pyproject.toml:216-217</code>), lock-файл обновлён
+  (<code>uv lock</code> → 681 пакет, <code>uv lock --check</code> — зелёный);</li>
+<li><code>clickhouse_connect</code> снят из baseline
+  <code>tools/check_declared_dependencies_allowlist.txt</code> (78 → 77 записей);
+  <code>pyodbc</code> снят из <code>tools/check_dsn_drivers_allowlist.txt</code> (в долге остался
+  только проприетарный <code>ibm_db_sa</code>);</li>
+<li><code>DB_DRIVER_DECLARATIONS</code> (<code>core/config/db_drivers.py</code>) дополнен записями
+  <code>pyodbc</code> и <code>clickhouse_connect</code> → рантайм-guard больше не отвергает их;</li>
+<li>DSN MSSQL sync теперь собирается: <code>mssql+pyodbc://sa:P%40ssw0rd@host:1433/db</code>
+  (пароль URL-кодируется, <code>quote_plus</code>).</li>
+</ul>
+<p>Не объявлено (и остаётся в долге): <code>ibm_db_sa</code> — проприетарный пакет
+(требует установки IBM DB2), в публичных extras недоступен.</p>
+<h2 id="_5">Альтернативы (отклонённые)<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="adr">(а) Объявить зависимости сразу — отклонено на момент ADR, реализовано позже<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h3>
+<p>Правка <code>pyproject.toml</code> + lock-файла — lock-чанж, запрещённый без
+согласования (Sprint 36). Отложено как owner-задача G11; <strong>согласовано
+владельцем в гриллинге раунда 2 (Q2) и выполнено</strong> — см. решение (е).</p>
+<h3 id="psycopg2">(б) Оставить <code>psycopg2</code> и требовать установки — отклонено<a class="headerlink" href="#psycopg2" title="Permanent link">&para;</a></h3>
+<p>В окружении драйвера нет, в extras он не объявлен — дефолтный sync-движок
+неработоспособен «из коробки», а требование «доставьте драйвер сами» не
+решается ничем, кроме как правкой extras (пункт (а)).</p>
+<h3 id="clickhouse">(в) Молчаливая деградация clickhouse — отклонено<a class="headerlink" href="#clickhouse" title="Permanent link">&para;</a></h3>
+<p>Молчаливая деградация допустима только для путей чтения UI (дашборд cron,
+админ-клиент). Для путей записи (audit-события, saga/HITL-история, оценка
+стоимости) потеря данных хуже явной ошибки — отсюда <code>required=True</code> и
+доменное исключение вместо <code>ModuleNotFoundError</code>.</p>
+<h2 id="_6">Последствия<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="_7">Позитивные<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Дефолтный PG sync-драйвер <strong>работоспособен</strong> без ручных действий.</li>
+<li>Необъявленный драйвер даёт <strong>понятную ошибку с именем extra</strong> вместо
+  <code>ModuleNotFoundError</code> внутри SQLAlchemy.</li>
+<li>Класс «висячих зависимостей» закрыт гейтом: 78 записей baseline, новые
+  падают в CI.</li>
+<li>ClickHouse-пути записи fail-loud, пути чтения UI — деградируют с WARNING.</li>
+</ul>
+<h3 id="_8">Негативные<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>psycopg</code> объявлен в extra <code>sources-cdc</code>, а не в <code>db_drivers</code></strong> —
+  сборка только <code>db_drivers</code> не даст sync-драйвера PG; это часть G11.</li>
+<li><strong>MSSQL/DB2 нельзя сконфигурировать без ручной установки драйвера</strong>:
+  <code>ensure_driver_available("pyodbc")</code> и <code>ensure_driver_available("ibm_db_sa")</code>
+  поднимают <code>DatabaseDriverError</code> (драйвер не объявлен ни в одном extra),
+  даже если пакет физически установлен в venv. Для compose-образа
+  (<code>--extra dev-light</code>) <code>oracledb</code>/<code>aioodbc</code>/<code>aiomysql</code> тоже отсутствуют.</li>
+<li>Sync-движок в такой конфигурации остаётся <code>None</code> (<code>initializer.py:91-100</code>) —
+  durable APScheduler jobstore заменяется на memory.</li>
+</ul>
+<h3 id="_9">Нейтрально<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Реестр <code>DB_DRIVER_DECLARATIONS</code> — источник истины для рантайм-guard'а и
+  для CI-гейта одновременно; при изменении extras его нужно править.</li>
+</ul>
+<h2 id="_10">Проверка после реализации<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. Fail-fast на необъявленный драйвер</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s2">from src.backend.core.config.db_drivers import ensure_driver_available, DatabaseDriverError</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="s2">try:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="s2">    ensure_driver_available('pyodbc')</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s2">except DatabaseDriverError as exc:</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s2">    print(exc)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s2">"</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># ожидаемо: «Драйвер 'pyodbc' не объявлен ни в одном extra проекта …»</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># 2. Sync-дефолт PG</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s2">from src.backend.core.config.database import db_connection_settings</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="s2">print(db_connection_settings.sync_driver)"</span><span class="w">   </span><span class="c1"># ожидаемо: psycopg</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># 3. Гейт DSN-драйверов: декларативная часть — без новых gap'ов</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/check_dsn_drivers.py
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># ожидаемо (секция «DSN driver declarations»):</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1">#   «All referenced drivers are declared in extras.»</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># ВНИМАНИЕ: exit code гейта зависит от состава venv — `--ci` падает и на</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="c1"># недоступных драйверах (в текущем окружении MSSQL/DB2/clickhouse не</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="c1"># установлены — это состояние окружения, не регрессия этого цикла).</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="c1"># 4. Гейт объявленных зависимостей</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/check_declared_dependencies.py
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="c1"># ожидаемо: 0 новых (всего в долге: 78)</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="c1"># 5. Юнит-тесты</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/config/test_dsn_driver_availability.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">                </span>tests/unit/core/config/test_no_orphan_config_keys.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">                </span>tests/unit/infrastructure/database/test_sync_driver_graceful_degradation.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">                </span>tests/unit/infrastructure/clients/storage/test_clickhouse_driver.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">                </span>tests/unit/tools/test_check_declared_dependencies.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">                </span>tests/unit/tools/test_check_dsn_drivers_declarations.py<span class="w"> </span>-q
+</span></code></pre></div>
+<h2 id="_11">Статус реализации<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p><strong>Cycle 172 (Wave 13).</strong> Реализовано: решения (а), (б), (в), (г), (д) —
+<code>core/config/db_drivers.py</code>, <code>core/config/database.py</code>,
+<code>core/config/external_databases/connection.py</code>, <code>clickhouse_driver.py</code>,
+<code>tools/check_dsn_drivers.py</code>, <code>tools/check_declared_dependencies.py</code> +
+allowlist'ы, CI-шаги в <code>.github/workflows/lint.yml:112-115</code>.
+Решение (е) — <strong>выполнено после согласования владельцем</strong> (гриллинг, раунд 2,
+Q2): <code>clickhouse-connect</code> и <code>pyodbc</code> объявлены в extra <code>db_drivers</code>, lock
+обновлён, allowlist'ы очищены.</p>
+<h2 id="followup-owner-">Followup (owner-задачи)<a class="headerlink" href="#followup-owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>G11 (частично закрыт).</strong> <code>clickhouse-connect</code> и <code>pyodbc</code> объявлены;
+   в долге остался проприетарный <code>ibm_db_sa</code> (DB2 sync) — требует установки
+   IBM DB2, в публичных extras недоступен.</li>
+<li><strong><code>psycopg[binary]</code> и <code>aiosqlite</code></strong> объявлены не в <code>db_drivers</code>, а в
+   <code>sources-cdc</code> / <code>dev-light</code> — sync-движок PostgreSQL в prod-образе,
+   собранном без этих extra, деградирует в <code>None</code> + warning. Перенос
+   <code>psycopg[binary]</code> в <code>db_drivers</code> — отдельное решение (увеличивает образ).</li>
+<li><strong>Свести <code>DB_DRIVER_DECLARATIONS</code> с фактическим <code>pyproject.toml</code></strong>
+   автоматически (сейчас реестр поддерживается вручную).</li>
+</ol>
+<h2 id="adr_1">Связи с другими ADR<a class="headerlink" href="#adr_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0350 — удаление мёртвого кода (тот же принцип: не оставлять
+  неисполняемые/необъявленные сущности; сюда — драйвер, которого нет).</li>
+<li>ADR-0335 — гейт unsafe-defaults (неработоспособный дефолт <code>sync_driver</code>
+  был ровно таким классом).</li>
+<li>ADR-0336 — env-example matrix (смежный класс: декларация без реальности).</li>
+<li><code>docs/roadmap/PROD_READINESS_GAPS.md</code> § G11 — owner-задача по
+  объявлению драйверов в extras.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

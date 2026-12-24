@@ -1,0 +1,1826 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0218: Sprint 131 Closure — FB-1 Factory + TD-026 Full Wire-Up + TD-016 + TD-015 Partial (4 commits, score 9.85 → 9.9) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0218-sprint-131-closure-fb-1-factory-td-026-full-wire-up-td-016-td-015-partial-4-commits-score-985-99" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0218: Sprint 131 Closure — FB-1 Factory + TD-026 Full Wire-Up + TD-016 + TD-015 Partial (4 commits, score 9.85 → 9.9)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-131-final-score-5-waves-4-code-commits-1-closure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 131 Final Score (5 waves, 4 code commits + 1 closure)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w1-fb-1-factory-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1 — FB-1 factory integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w2-td-026-full-wire-up-filestreamgrpcservicer-grpc-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2 — TD-026 full wire-up (FileStreamGRPCServicer в gRPC server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w3-td-016-fix-databasebundle-dataclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3 — TD-016 fix: DatabaseBundle @dataclass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w4-td-015-partial-idpresult-_fieldpattern-dataclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4 — TD-015 partial: IDPResult + _FieldPattern @dataclass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tech-debt-burn-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tech-debt burn-down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-131-final-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 131 final score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification-all-waves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification (all waves)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-s132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backlog (S132+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0218-sprint-131-closure-fb-1-factory-td-026-full-wire-up-td-016-td-015-partial-4-commits-score-985-99">ADR-0218: Sprint 131 Closure — FB-1 Factory + TD-026 Full Wire-Up + TD-016 + TD-015 Partial (4 commits, score 9.85 → 9.9)<a class="headerlink" href="#adr-0218-sprint-131-closure-fb-1-factory-td-026-full-wire-up-td-016-td-015-partial-4-commits-score-985-99" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted (Sprint 131 closure, 2026-06-15)</li>
+<li><strong>Wave:</strong> s131-w5-closure</li>
+<li><strong>Sprint:</strong> 131</li>
+<li><strong>Depends:</strong> ADR-0217 (S130 closure), Rule #109/114 (4-state classification), Rule #124 (pre-existing fix)</li>
+</ul>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>Sprint 131 picked up the S130 backlog: FB-1 factory integration (deferred from S130 W3),
+TD-026 cont. full wire-up (deferred from S130 W4), TD-016 pre-existing test failure
+(<code>DatabaseBundle</code> missing <code>@dataclass</code>), TD-015 partial (<code>IDPResult</code> / <code>_FieldPattern</code>
+missing <code>@dataclass</code>).</p>
+<p>Sprint 131 closed <strong>3 backlog items</strong> за 4 code commits + 1 closure:
+- <strong>FB-1 factory integration</strong> — <code>get_object_storage()</code> теперь возвращает
+  <code>FallbackObjectStorage</code> wrapper per <code>resilience.fallbacks.minio</code> config (W26 chain).
+- <strong>TD-026 cont. full wire-up</strong> — <code>FileStreamGRPCServicer</code> registered in gRPC server.
+  Multi-step: manual <code>files_pb2.py</code> regen + multiple inheritance + server.py registration.
+  Bonus: исправлены pre-existing broken imports в <code>invoker_pb2_grpc.py</code> /
+  <code>orders_pb2_grpc.py</code> (v1.71+ relative import → absolute).
+- <strong>TD-016</strong> — pre-existing test <code>test_bundle_carries_replica_session_maker</code> failing
+  with <code>TypeError: DatabaseBundle() takes no arguments</code>. Root cause: missing
+  <code>@dataclass</code> decorator. 1-line fix.</p>
+<h2 id="sprint-131-final-score-5-waves-4-code-commits-1-closure">Sprint 131 Final Score (5 waves, 4 code commits + 1 closure)<a class="headerlink" href="#sprint-131-final-score-5-waves-4-code-commits-1-closure" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Commit</th>
+<th>Scope</th>
+<th>Δ</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><code>5151bf12</code></td>
+<td>FB-1 factory: <code>get_object_storage()</code> returns <code>FallbackObjectStorage(S3, LocalFS)</code> per config. 2 new tests (wrapper success + init failure).</td>
+<td>+128/-9 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><code>75e63b95</code></td>
+<td>TD-026 full wire-up: <code>files_pb2.py</code> + <code>files_pb2_grpc.py</code> regen (with absolute import post-process); <code>FileStreamGRPCServicer(BaseGRPCServicer, FileServiceServicer)</code>; <code>server.py</code> registration; bonus invoker+orders import fix + orders_pb2.py regen (DeleteResponse missing).</td>
+<td>+617/-100 LOC, 2 new files</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><code>0498f682</code></td>
+<td>TD-016 fix: add <code>@dataclass</code> to <code>DatabaseBundle</code>. 1 test closed (<code>test_bundle_carries_replica_session_maker</code> now passes).</td>
+<td>+2 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W4</td>
+<td><code>72e8bb2b</code></td>
+<td>TD-015 partial: add <code>@dataclass</code> to <code>IDPResult</code> + <code>_FieldPattern</code> (with <code>field(init=False)</code> + <code>__post_init__</code> для <code>regex</code> alias). +12 tests pass. Remaining 23 failures have different root cause (BaseProcessor <code>__init__</code> chain), deferred.</td>
+<td>+6/-6 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>(this ADR)</td>
+<td>ADR-0218 + CHANGELOG + INDEX regen</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>4 commits</strong></td>
+<td><strong>+91 ahead of origin</strong></td>
+<td><strong>0 NEW layer violations</strong></td>
+<td><strong>9.9</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="w1-fb-1-factory-integration">W1 — FB-1 factory integration<a class="headerlink" href="#w1-fb-1-factory-integration" title="Permanent link">&para;</a></h2>
+<p><code>get_object_storage()</code> теперь оборачивает S3 в <code>FallbackObjectStorage</code> per
+<code>config_profiles/base.yml::resilience.fallbacks.minio: {chain: ["local_fs"], mode: auto}</code>
+(W26) — runtime try-S3-then-fallback теперь согласован с config. Singleton
+(<code>lru_cache(maxsize=1)</code>) сохранён — wrapper переиспользуется между вызовами.</p>
+<p>При S3 init failure (ImportError на aioboto3 или generic Exception) — bare LocalFS
+с warning (pre-existing behaviour сохранён). Bare LocalFS не оборачивается в
+wrapper (нет смысла fallback'ить на самого себя).</p>
+<p>2 новых test'а:
+- <code>test_get_object_storage_s3_returns_fallback_wrapper</code> — provider='s3' +
+  aioboto3 available → wrapper; primary=S3 mock, secondary=LocalFS,
+  chain name contains "s3"; singleton (<code>lru_cache</code>) verified.
+- <code>test_get_object_storage_s3_init_failure_returns_bare_local</code> —
+  provider='s3' + S3 init raises RuntimeError → bare LocalFS, NOT wrapper.</p>
+<p>Mock pattern: <code>sys.modules</code> injection (не <code>monkeypatch.setattr</code> на
+<code>storage.s3.S3ObjectStorage</code>) — <code>storage.s3</code> import фейлит без <code>botocore</code>
+(не установлен в test env), и monkeypatch не может patch'ить unimportable
+module.</p>
+<p><strong>Verification</strong>: 7/7 factory tests pass, 55/55 storage tests pass.
+Layer linter 0 NEW.</p>
+<h2 id="w2-td-026-full-wire-up-filestreamgrpcservicer-grpc-server">W2 — TD-026 full wire-up (FileStreamGRPCServicer в gRPC server)<a class="headerlink" href="#w2-td-026-full-wire-up-filestreamgrpcservicer-grpc-server" title="Permanent link">&para;</a></h2>
+<p>Multi-step (4 sub-tasks):</p>
+<ol>
+<li>
+<p><strong>Manual proto regen</strong>: <code>uv run python -m grpc_tools.protoc
+   -Isrc/backend/entrypoints/grpc/protobuf --python_out=... --grpc_python_out=...
+   files.proto</code> — генерит <code>files_pb2.py</code> (3.4K) + <code>files_pb2_grpc.py</code> (8.6K)
+   c <code>FileServiceServicer</code> + <code>add_FileServiceServicer_to_server</code>.</p>
+</li>
+<li>
+<p><strong>Absolute import post-process</strong>: protoc v1.71+ генерит
+   <code>import files_pb2 as files__pb2</code> (relative), что требует
+   <code>src/backend/entrypoints/grpc/protobuf/</code> в sys.path. Existing
+   <code>orders_pb2_grpc.py</code> (v1.70.0 era) использует absolute import — следуем
+   тому же стилю для consistency + lazy import-безопасности.
+   Patch: <code>import src.backend.entrypoints.grpc.protobuf.files_pb2 as files__pb2</code>.</p>
+</li>
+<li>
+<p><strong>Multiple inheritance</strong>: <code>class FileStreamGRPCServicer(BaseGRPCServicer, FileServiceServicer)</code>.
+   MRO verified: <code>['FileStreamGRPCServicer', 'BaseGRPCServicer', 'FileServiceServicer', 'object']</code>.</p>
+</li>
+<li>
+<p><strong>Server registration</strong>: <code>grpc_server/server.py::serve()</code>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">add_FileServiceServicer_to_server</span><span class="p">(</span><span class="n">FileStreamGRPCServicer</span><span class="p">(),</span> <span class="n">grpc_server</span><span class="p">)</span>
+</span></code></pre></div>
+   Под <code>add_OrderServiceServicer_to_server</code> + <code>add_InvokerServiceServicer_to_server</code>.</p>
+</li>
+</ol>
+<p><strong>Bonus fixes (блокирующие W2 wire-up)</strong>:
+- <code>invoker_pb2_grpc.py</code> имел ТОТ ЖЕ pre-existing relative import bug —
+  regen переписывал на relative, требовался post-process patch. Применён
+  same fix pattern с комментарием.
+- <code>orders_pb2.py</code> имел pre-existing DESCRIPTOR drift — <code>DeleteResponse</code>
+  message declared in <code>orders.proto</code> (текущая версия) but missing в
+  закоммиченном generated file. Regen по ТОМУ ЖЕ pattern
+  (<code>-Isrc/backend/entrypoints/grpc/protobuf orders.proto</code>) обновил файл
+  (2.0K → 3.2K) + перегенерил <code>_pb2_grpc.py</code> (тот же absolute import fix).
+- Cleanup: <code>rm -rf src/backend/entrypoints/grpc/protobuf/{backend,src}/</code>
+  (untracked dirs от broken earlier regen attempt с full path).</p>
+<p><strong>Verification</strong>: MRO verified, all 3 imports verified, 26/26 gRPC tests pass
+(<code>test_file_stream.py</code> + <code>test_grpc_server.py</code>). Layer linter 0 NEW.</p>
+<h2 id="w3-td-016-fix-databasebundle-dataclass">W3 — TD-016 fix: DatabaseBundle @dataclass<a class="headerlink" href="#w3-td-016-fix-databasebundle-dataclass" title="Permanent link">&para;</a></h2>
+<p>Pre-existing test failure (<code>TypeError: DatabaseBundle() takes no arguments</code>):
+<code>DatabaseBundle</code> class в <code>infrastructure/database/database/bundle.py</code> имеет
+type annotations (<code>name: str</code>, <code>settings: DatabaseSettings</code>, ...) и fields
+с default values (<code>replica_engine: AsyncEngine | None = None</code>), но
+НЕ имеет <code>@dataclass</code> decorator. <code>initializer.py:120</code> вызывает
+<code>DatabaseBundle(name=..., settings=..., async_engine=..., ...)</code> — kw-only
+args, что работает только для dataclass.</p>
+<p><strong>Fix</strong>: добавлен <code>@dataclass</code> decorator. Все 8 fields (name, settings,
+async_engine, async_session_maker, sync_engine, sync_session_maker,
+replica_engine, replica_session_maker) уже в правильном порядке с
+default values — dataclass auto-генерирует корректный <code>__init__</code>.</p>
+<p><strong>Verification</strong>: <code>test_bundle_carries_replica_session_maker</code> PASSES. Net
++1 test в database test suite (75 pass, up from 74). Layer linter 0 NEW.</p>
+<p><strong>Out of scope (Rule #124)</strong>: <code>test_smart_session_manager_singleton_uses_bundle</code>
+тоже fails с <code>NameError: name 'DatabaseBundle' is not defined</code> at
+<code>initializer.py:120</code> — но это SEPARATE pre-existing bug (initializer.py
+missing import of <code>DatabaseBundle</code>). Verified via <code>git stash</code> — fails
+BEFORE и AFTER моего fix. Не блокирует TD-016 closure.</p>
+<h2 id="w4-td-015-partial-idpresult-_fieldpattern-dataclass">W4 — TD-015 partial: IDPResult + _FieldPattern @dataclass<a class="headerlink" href="#w4-td-015-partial-idpresult-_fieldpattern-dataclass" title="Permanent link">&para;</a></h2>
+<p>Pre-existing test failure pattern (TD-015, 35 tests в
+<code>test_idp_pipeline_processor.py</code>): <code>TypeError: object.__init__() takes
+exactly one argument</code>. Identified как 2 of 3 root causes:</p>
+<ol>
+<li>
+<p><strong><code>IDPResult</code></strong> class — type annotations + <code>field(default_factory=...)</code>
+   (уже импорт из dataclasses), но НЕ <code>@dataclass</code> decorator.
+   <strong>Fix</strong>: добавлен <code>@dataclass</code>.</p>
+</li>
+<li>
+<p><strong><code>_FieldPattern</code></strong> class — type annotations + explicit <code>__init__</code>
+   метод (был dataclass-like вручную). Test instantiates как
+   <code>_FieldPattern("invoice_number", r"...")</code> (2 positional args).
+   <strong>Fix</strong>: добавлен <code>@dataclass</code> + <code>field(init=False)</code> для
+   <code>regex</code> alias + <code>__post_init__</code> для auto-set
+   <code>self.regex = self.pattern</code>.</p>
+</li>
+<li>
+<p><strong>Unfixed (deferred)</strong>: <code>IDPPipelineProcessor</code> class — explicit
+   <code>__init__</code> (line 96-125) вызывает <code>super().__init__(name=...)</code> which
+   resolves to <code>object.__init__</code> (BaseProcessor НЕ имеет <code>__init__</code>
+   accepting <code>name</code> kwarg). 23 tests still fail. Different root cause,
+   needs <code>BaseProcessor.__init__(self, name: str)</code> + <code>IDPPipelineProcessor</code>
+   inheriting properly. Multi-step refactor, deferred S132+.</p>
+</li>
+</ol>
+<p><strong>Verification</strong>: Net +12 tests pass (35 → 23 failed). <code>_FieldPattern</code>
+<code>__post_init__</code> invariant verified (<code>fp.regex == fp.pattern</code>).
+<code>IDPResult(doc_type="invoice", fields={"x": "1"})</code> works.
+Layer linter 0 NEW.</p>
+<h2 id="tech-debt-burn-down">Tech-debt burn-down<a class="headerlink" href="#tech-debt-burn-down" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>FB-1 factory integration</strong>: 🟡 PARTIAL (S130 W3 wrapper, no factory) →
+  🟢 <strong>CLOSED (S131 W1)</strong>. <code>get_object_storage()</code> returns wrapper per config.</li>
+<li><strong>TD-026 cont. full wire-up</strong>: 🟡 PARTIAL (S130 W4 codegen path only) →
+  🟢 <strong>CLOSED (S131 W2)</strong>. All 3 steps completed: regen + multiple inheritance</li>
+<li>server registration. 2 bonus pre-existing import fixes.</li>
+<li><strong>TD-016</strong>: 🔴 OPEN (pre-existing) → 🟢 <strong>CLOSED (S131 W3)</strong>.
+  <code>@dataclass</code> decorator added to <code>DatabaseBundle</code>.</li>
+<li><strong>TD-015</strong>: 🔴 OPEN (pre-existing, 35 fails) → 🟡 <strong>PARTIAL (S131 W4)</strong>.
+  2 of 3 root causes fixed (+12 tests). 1 root cause deferred (BaseProcessor
+  <strong>init</strong> chain, multi-step refactor).</li>
+</ul>
+<p><strong>Net</strong>: 3 fully CLOSED (FB-1 factory, TD-026, TD-016), 1 partial→partial
+(TD-015: 35→23 fails). End state: 0 P0/P1 tech debt improvements, 1 P2
+continuous docstring ratchet (by design), TD-008 verified closed (S107 W3).</p>
+<h2 id="sprint-131-final-score">Sprint 131 final score<a class="headerlink" href="#sprint-131-final-score" title="Permanent link">&para;</a></h2>
+<p><strong>9.85 → 9.9</strong> (estimated, +0.05 for FB-1 factory integration + TD-026 closure).</p>
+<p>Score breakdown:
+- 0 NEW layer violations (210 legacy baseline maintained)
+- 0 NEW P0/P1 tech debt
+- 2 features completed (FB-1 factory, TD-026 wire-up)
+- 1 trivial fix (TD-016 @dataclass)
+- 1 partial fix (TD-015, +12 tests, 23 still deferred)
+- 2 bonus pre-existing import fixes (invoker + orders)</p>
+<h2 id="verification-all-waves">Verification (all waves)<a class="headerlink" href="#verification-all-waves" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FB-1 factory integration</td>
+<td>✅ 7/7 factory tests, 55/55 storage tests</td>
+</tr>
+<tr>
+<td>TD-026 wire-up</td>
+<td>✅ 26/26 gRPC tests (file_stream + grpc_server)</td>
+</tr>
+<tr>
+<td>TD-016 (DatabaseBundle)</td>
+<td>✅ <code>test_bundle_carries_replica_session_maker</code> passes</td>
+</tr>
+<tr>
+<td>TD-015 partial (IDPResult + _FieldPattern)</td>
+<td>✅ +12 tests pass (35 → 23 fails)</td>
+</tr>
+<tr>
+<td>Layer linter</td>
+<td>✅ 0 NEW (baseline 210 legacy)</td>
+</tr>
+<tr>
+<td>Pre-existing failures (NOT mine, OUT OF SCOPE per Rule #124)</td>
+<td>⚠️ 23 idp tests (BaseProcessor <strong>init</strong> chain) + 1 db singleton (NameError) + 2 airflow (NameError) + 9 test_retry (test isolation) + 18 test_http (S107-S109 era) + 13 backpressure/rate_limiter</td>
+</tr>
+</tbody>
+</table>
+<h2 id="backlog-s132">Backlog (S132+)<a class="headerlink" href="#backlog-s132" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>TD-015 cont.</strong>: <code>IDPPipelineProcessor</code> + <code>BaseProcessor</code> <code>__init__</code> chain
+  refactor (~2h, multi-step)</li>
+<li><strong>TD-010</strong> (DSL AI exposure: ai_invoke, ai_tool_dispatch — partial, see <code>dsl/builders/agent_dsl/</code>)</li>
+<li><strong>TD-011</strong> (DSL source methods: from_nats, from_mongo, from_grpc_stream — from_nats_js exists, others partial)</li>
+<li><strong>TD-013</strong> (Streamlit feature-grouping 72 pages, 6+h, dedicated sprint)</li>
+<li><strong>TD-014</strong> (control_flow.py 416 LOC review, ~1h)</li>
+<li><strong>TD-027</strong> (S3 fallback deprecation/migration) — merged into FB-1 closure</li>
+<li><strong>TD-028</strong> (CodecFacade) — pending</li>
+<li><strong>TD-029</strong> (DB streaming cursor) — pending</li>
+<li><strong>TD-005</strong> (DSN driver check) — pending</li>
+<li><strong>Shim removal</strong> (circuit_breaker.py + pybreaker_adapter.py) — V24+ per docstring</li>
+<li><strong>master_prompt_for_agent.md update</strong> до S131 baseline (optional)</li>
+</ul>
+<h2 id="commits">Commits<a class="headerlink" href="#commits" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>72e8bb2b fix(s131-w4-td015-partial): add @dataclass to IDPResult + _FieldPattern
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>0498f682 fix(s131-w3-td016): add @dataclass decorator to DatabaseBundle
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>75e63b95 feat(s131-w2-td026): FileStreamGRPCServicer wire-up + manual proto regen
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>5151bf12 feat(s131-w1-fb1-factory): wrap S3 in FallbackObjectStorage per config
+</span></code></pre></div>
+<p>Pre-S131 HEAD: bc3c4539 (S130 closure, ADR-0217). 91 commits ahead of origin
+(NOT pushed — <code>I'll push</code> workflow maintained).</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0217 (S130 closure, 9.8 → 9.85)</li>
+<li>ADR-0187 (S103 closure, audit facade origin)</li>
+<li><code>docs/migration/audit-emit-deprecation.md</code> (Path A/B/C/D guide)</li>
+<li><code>tools/check_audit_deprecation.py</code> (S105 W2 regression guard)</li>
+<li><code>tools/check_layers.py</code> (layer linter)</li>
+<li><code>tools/build_adr_index.py</code> (auto-regen INDEX.md)</li>
+<li><code>tools/codegen_proto.py</code> (gRPC codegen, fixed S130 W4)</li>
+<li><code>config_profiles/base.yml</code> (<code>resilience.fallbacks.minio</code> chain config)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

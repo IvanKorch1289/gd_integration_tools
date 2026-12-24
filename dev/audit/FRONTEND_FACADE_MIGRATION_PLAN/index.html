@@ -1,0 +1,1722 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>FRONTEND FACADE MIGRATION PLAN — 2026-08-14 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frontend-facade-migration-plan-2026-08-14" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FRONTEND FACADE MIGRATION PLAN — 2026-08-14
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis (Этап 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migration-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progress-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Progress (Этап 3)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Progress (Этап 3)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#done-19_saga_py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ DONE: 19_Saga_Компенсации.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#todo-14-files-blocked-on-http-client-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏳ TODO: 14 files (blocked on HTTP client coverage)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-needed-to-unblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's needed to unblock
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What&#39;s needed to unblock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backend-endpoints-to-add-in-srcbackendentrypointsapiv1endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend endpoints to add (in src/backend/entrypoints/api/v1/endpoints/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frontend-client-methods-to-add-in-srcfrontendstreamlit_appapi_clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend client methods to add (in src/frontend/streamlit_app/api_clients/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternative-simplify-with-frontend_facade-coreapi-consolidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative: simplify with frontend_facade → core.api consolidation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="frontend-facade-migration-plan-2026-08-14">FRONTEND FACADE MIGRATION PLAN — 2026-08-14<a class="headerlink" href="#frontend-facade-migration-plan-2026-08-14" title="Permanent link">&para;</a></h1>
+<p><strong>HEAD</strong>: <code>2532c9b</code> (cycle 205)
+<strong>Status</strong>: 1/16 high-priority files migrated (template proven). 14/16 blocked on backend endpoints.</p>
+<hr />
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p><strong>31 файла</strong> в <code>src/frontend/streamlit_app/</code> импортируют из <code>src.backend.core.frontend_facade</code>.</p>
+<p>Per boundary rule (DEEP_AUDIT_REPORT.md R3.10d): frontend не должен импортировать <code>services/*</code> или <code>infrastructure/*</code> напрямую. <code>frontend_facade</code> re-exports из <code>services.dsl_portal</code> (workflow/AI сервисы) — это layer violation.</p>
+<h2 id="analysis-2">Analysis (Этап 2)<a class="headerlink" href="#analysis-2" title="Permanent link">&para;</a></h2>
+<p>Все 31 импорт идут через <code>src.backend.core.frontend_facade</code>. Из них:</p>
+<ul>
+<li><strong>17 uses</strong> (6 files) — <code>core/*</code> symbols: <code>feature_flags</code>, <code>emit_audit_safe</code>, <code>get_logger</code>, <code>express_settings</code>. ✅ <strong>Это core symbols, не layer violation</strong> (core может быть импортирован).</li>
+<li><strong>14 uses</strong> (в 14 файлах) — <code>services.dsl_portal</code> symbols: <code>get_saga_history</code>, <code>get_saga_stats</code>, <code>get_ai_cost_snapshot</code>, <code>get_dsl_builder_service</code>, <code>get_default_stuck_monitor</code>, <code>get_global_registry</code>, <code>get_whoosh_index</code>, <code>list_audit_records</code>, <code>list_recent_trace_events</code>, <code>list_route_ids</code>, <code>list_workflow_templates</code>, <code>get_import_service</code>, <code>compute_step_diff</code>, <code>load_pipeline_from_yaml</code>. ❌ <strong>Layer violation, нужна миграция</strong>.</li>
+</ul>
+<h2 id="migration-strategy">Migration strategy<a class="headerlink" href="#migration-strategy" title="Permanent link">&para;</a></h2>
+<p><strong>Use existing HTTP API clients</strong> (P6 thin-client pattern) — <code>src/frontend/streamlit_app/api_clients/</code> уже содержит <code>WorkflowsClient</code>, <code>AdminClient</code>, etc. Если backend endpoint не существует → нужно его добавить в <code>src/backend/entrypoints/api/v1/endpoints/</code>.</p>
+<h2 id="progress-3">Progress (Этап 3)<a class="headerlink" href="#progress-3" title="Permanent link">&para;</a></h2>
+<h3 id="done-19_saga_py">✅ DONE: <code>19_Saga_Компенсации.py</code><a class="headerlink" href="#done-19_saga_py" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Removed <code>from src.backend.core.frontend_facade import get_saga_history</code></li>
+<li>Added <code>from src.frontend.streamlit_app.api_clients import get_api_client</code></li>
+<li>Replaced <code>asyncio.run(get_saga_history(wf_id, limit=100))</code> → <code>client.workflows.get_saga_history(wf_id, limit=100)</code></li>
+<li><code>get_saga_stats</code> → TODO (no HTTP equivalent yet, returns empty dict)</li>
+<li><code>asyncio</code> import removed (no longer needed)</li>
+<li>Lint: All checks passed</li>
+<li>Python import smoke test: PASS</li>
+</ul>
+<h3 id="todo-14-files-blocked-on-http-client-coverage">⏳ TODO: 14 files (blocked on HTTP client coverage)<a class="headerlink" href="#todo-14-files-blocked-on-http-client-coverage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Service symbols</th>
+<th>HTTP client method</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>34_DSL_Отладчик.py</code></td>
+<td><code>list_route_ids</code>, <code>list_recent_trace_events</code>, <code>list_audit_records</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>_groups/schema/import_tab.py</code></td>
+<td><code>get_import_service</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>_groups/dsl/dsl_templates/workflow_templates_tab.py</code></td>
+<td><code>list_workflow_templates</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>33_DSL_Шаблоны.py</code></td>
+<td><code>list_workflow_templates</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>_editor/workflow_diff.py</code></td>
+<td><code>compute_step_diff</code>, <code>get_global_registry</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>_editor/properties.py</code></td>
+<td><code>load_pipeline_from_yaml</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>_editor/visual/tab_canvas.py</code></td>
+<td><code>load_pipeline_from_yaml</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>_editor/yaml_sync.py</code></td>
+<td><code>Pipeline</code>, <code>load_pipeline_from_yaml</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>23_AI_Учёт_затрат.py</code></td>
+<td><code>get_ai_cost_snapshot</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>18_Версионирование_Воркфлоу.py</code></td>
+<td><code>get_global_registry</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>63_Вики.py</code></td>
+<td><code>get_whoosh_index</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>96_Монитор_зависших_сообщений.py</code></td>
+<td><code>get_default_stuck_monitor</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>32_DSL_Конструктор.py</code></td>
+<td><code>get_dsl_builder_service</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>15_Оценка_стоимости_Workflow.py</code></td>
+<td><code>get_global_registry</code></td>
+<td>NONE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>-</td>
+<td><code>17_Replay_Воркфлоу.py</code> (already)</td>
+<td><code>get_saga_history</code></td>
+<td><code>WorkflowsClient.get_saga_history</code> ✓</td>
+<td>same as #1 above</td>
+</tr>
+</tbody>
+</table>
+<h2 id="whats-needed-to-unblock">What's needed to unblock<a class="headerlink" href="#whats-needed-to-unblock" title="Permanent link">&para;</a></h2>
+<p>11 service symbols → 11 missing HTTP client methods → 11 missing backend endpoints.</p>
+<h3 id="backend-endpoints-to-add-in-srcbackendentrypointsapiv1endpoints">Backend endpoints to add (in <code>src/backend/entrypoints/api/v1/endpoints/</code>)<a class="headerlink" href="#backend-endpoints-to-add-in-srcbackendentrypointsapiv1endpoints" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>GET  /api/v1/admin/workflows/registry/all-ids       → get_global_registry
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>GET  /api/v1/admin/ai/cost/snapshot                → get_ai_cost_snapshot
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>GET  /api/v1/admin/dsl/builder-service             → get_dsl_builder_service
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>GET  /api/v1/admin/dsl/templates                    → list_workflow_templates
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>GET  /api/v1/admin/dsl/whoosh-index                 → get_whoosh_index
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>GET  /api/v1/admin/audit/events                    → list_audit_records
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>GET  /api/v1/admin/audit/recent-events             → list_recent_trace_events
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>GET  /api/v1/admin/routes/available                 → list_route_ids
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>GET  /api/v1/admin/dsl/import-service              → get_import_service
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>POST /api/v1/admin/dsl/diff                        → compute_step_diff
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>POST /api/v1/admin/dsl/load-pipeline               → load_pipeline_from_yaml
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>GET  /api/v1/admin/outbox/stuck-monitor            → get_default_stuck_monitor
+</span></code></pre></div>
+<p>(12 endpoints; some can be combined.)</p>
+<h3 id="frontend-client-methods-to-add-in-srcfrontendstreamlit_appapi_clients">Frontend client methods to add (in <code>src/frontend/streamlit_app/api_clients/</code>)<a class="headerlink" href="#frontend-client-methods-to-add-in-srcfrontendstreamlit_appapi_clients" title="Permanent link">&para;</a></h3>
+<p>Each endpoint above needs a corresponding client method on the appropriate client class (<code>WorkflowsClient</code>, <code>AdminClient</code>, <code>DSLClient</code>, etc.) — <code>def get_saga_history(...)</code>, etc.</p>
+<h2 id="recommendation">Recommendation<a class="headerlink" href="#recommendation" title="Permanent link">&para;</a></h2>
+<p>This is a <strong>multi-session refactor</strong>:
+1. <strong>Session 1</strong>: Add 12 backend endpoints (small changes, mostly wrapping existing service functions)
+2. <strong>Session 2</strong>: Add 12 client methods (1-line each after endpoints exist)
+3. <strong>Session 3+</strong>: Migrate 14 files (one commit per file, smoke-test each)</p>
+<p>Estimated effort: 1-2 days of focused work, NOT one turn.</p>
+<h2 id="alternative-simplify-with-frontend_facade-coreapi-consolidation">Alternative: simplify with <code>frontend_facade</code> → <code>core.api</code> consolidation<a class="headerlink" href="#alternative-simplify-with-frontend_facade-coreapi-consolidation" title="Permanent link">&para;</a></h2>
+<p>A more focused refactor: keep <code>frontend_facade</code> (rename to <code>core.frontend</code>), move the services re-exports to <code>core.api</code> as documented in cycle 29 (P1-#1 master prompt). Then:
+- <code>core.api</code> becomes the canonical facade for ALL backend symbols (core + services)
+- <code>frontend_facade</code> becomes thin re-export from <code>core.api</code>
+- 31 files continue to use <code>frontend_facade</code> but it now points to <code>core.api</code> internally
+- Zero file migrations needed</p>
+<p><strong>Tradeoff</strong>: violates the "extensions use sdk + core.api, NEVER services" rule (by extending core.api to include services). But for FRONTEND (not extension) the rule doesn't strictly apply.</p>
+<p>Decision: present both options to user for sign-off before next session.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2466 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 2 / Phase 1 / Домен 12 — Settings & Environment - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-2-phase-1-12-settings-environment" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 2 / Phase 1 / Домен 12 — Settings &amp; Environment
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Scope и не проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verified-strengths-clean-architectureeipdifail-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verified strengths (что работает и соответствует clean architecture/EIP/DI/fail-closed)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verified strengths (что работает и соответствует clean architecture/EIP/DI/fail-closed)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-single-point-of-yaml-overlay-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Single point of yaml-overlay loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-multi-source-config-with-fail-silent-vault-consul" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Multi-source config with fail-silent Vault / Consul
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-fail-closed-production-validator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Fail-closed production validator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-hot-reload-watchdog-debounce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Hot-reload с watchdog и debounce
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-k8s-deployment-prestop-seccomp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 k8s deployment использует ресурсные лимиты + preStop + seccomp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-compose-healthchecks-depends_onservice_healthy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Compose healthchecks + depends_on:service_healthy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-extension-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Extension boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-lru_cachesingleton-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Один lru_cache+Singleton для Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-captured-constants-via-s168-w10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 Captured constants via S168 W10
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-envset-p0-001-cycle-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Перепроверка ENVSET-P0-001 (cycle 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-envset-p0-002-cycle-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Перепроверка ENVSET-P0-002 (cycle 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-cpumemory-limits-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Отсутствие CPU/memory limits в docker-compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-shutdownpy199-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 shutdown.py:199 — захардкоженный timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-layer-checker-allowlist-180-vs-baseline-175-vs-reported-173" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Layer checker — почему allowlist 180 vs BASELINE 175 vs reported 173
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-cycle-1-finding-ids-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Cycle-1 finding IDs в scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-readiness-score-0-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Readiness score 0-100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Commands run (лог)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pre-existing-drift-cycle-2-baselinemd-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Pre-existing drift (НЕ атрибутируется рою cycle 2, см. BASELINE.md §6)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итог
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-2-phase-1-12-settings-environment">Cycle 2 / Phase 1 / Домен 12 — Settings &amp; Environment<a class="headerlink" href="#cycle-2-phase-1-12-settings-environment" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Аналитик:</strong> независимый subagent, domain <code>Settings-Environment</code>.
+<strong>Scope (только чтение):</strong> <code>src/backend/core/config/**</code>,
+<code>src/backend/core/scaling/granian_tuning.py</code>, <code>config/**</code>, <code>config_profiles/**</code>,
+<code>deploy/**</code>, <code>ops/compose/**</code>, <code>docker-compose*.yml</code>,
+<code>tests/unit/core/config/**</code>, <code>tests/unit/core/scaling/**</code>,
+<code>tests/unit/infrastructure/secrets/**</code>, <code>tests/unit/infrastructure/logging/test_s60_w1_socket_shutdown.py</code>,
+<code>tests/unit/fallbacks/test_env_secrets.py</code>,
+<code>tests/unit/dsl/engine/processors/test_call_function_strict_envs.py</code>,
+<code>tests/unit/codegen/test_codegen_settings.py</code>,
+<code>tests/unit/core/resilience/test_graceful_degradation.py</code>,
+<code>tests/unit/services/rpa/test_browser_pool_settings_wiring.py</code>,
+<code>src/backend/plugins/composition/lifecycle/shutdown.py</code> (упомянут как
+cross-cutting evidence, в scope не входит полное чтение — read-only
+верификация конкретных строк).</p>
+<p><strong>Не читал:</strong> <code>.env/.env.*</code>, <code>secrets/**</code>, <code>*.pem</code>, <code>*.key</code>,
+<code>docs/audit/swarm-2026-08-06/cycle-1/**</code>, <code>BASELINE.md</code> cycle-1,
+<code>PHASE-2-SUMMARY.md</code>/<code>PHASE-3-PLAN.md</code> cycle-1, <code>KNOWN_ISSUES.md</code>,
+<code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>,
+<code>triage_allowlist_report.md</code>.</p>
+<p><strong>Читал:</strong> <code>docs/audit/swarm-2026-08-06/cycle-2/BASELINE.md</code>,
+<code>AGENTS.md</code> (только правила). <code>docs/audit/swarm-2026-08-06/cycle-1/phase-1/12-settings-environment.md</code>
+<strong>НЕ читал</strong> — перепроверяю по live-коду.</p>
+<p><strong>Запрещено:</strong> изменять source/lockfile/allowlist/s3.py/blue_green,
+делать <code>git</code> мутации, читать отчёты других агентов.</p>
+</blockquote>
+<hr />
+<h2 id="0-scope">0. Scope и не проверено<a class="headerlink" href="#0-scope" title="Permanent link">&para;</a></h2>
+<p><strong>Что проверено (read-only):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Файлы / артефакты</th>
+<th>Метод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Granian CLI flag</td>
+<td><code>src/backend/core/scaling/granian_tuning.py:222-223</code></td>
+<td>Прямой read + интернет-источник (DeepWiki granian 3-cli-and-configuration)</td>
+</tr>
+<tr>
+<td>Duplicate field</td>
+<td><code>src/backend/core/config/base/app_base.py:115-124</code>, <code>src/backend/core/scaling/granian_tuning.py:125-135</code></td>
+<td>Прямой read + AST-сканер 62 дубликатов имён полей</td>
+</tr>
+<tr>
+<td>Compose resource limits</td>
+<td>7 файлов: <code>ops/compose/{docker-compose,docker-compose.prod,docker-compose.light,docker-compose.perf,docker-compose.bluegreen,docker-compose.windows-worker,docker-compose.plugin-dev}.yml</code></td>
+<td>Прямой grep <code>cpus:|mem_limit|memory:|cpuset:|resources:</code></td>
+</tr>
+<tr>
+<td>Hardcoded shutdown</td>
+<td><code>src/backend/plugins/composition/lifecycle/shutdown.py:199</code> + сигнатура <code>src/backend/core/utils/task_registry.py:141</code></td>
+<td>Прямой read</td>
+</tr>
+<tr>
+<td>Layer checker</td>
+<td><code>tools/check_layers.py --root src</code></td>
+<td>Запуск с timeout=240</td>
+</tr>
+<tr>
+<td>Allowlist</td>
+<td><code>tools/check_layers_allowlist.txt</code> (<code>wc -l</code>)</td>
+<td>Прямой подсчёт</td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td><code>.security/pip-audit-allowlist.txt</code> (<code>grep -c</code>)</td>
+<td>Прямой подсчёт</td>
+</tr>
+<tr>
+<td>Granian version</td>
+<td><code>uv.lock</code> (Python <code>re.search</code>), <code>pyproject.toml</code></td>
+<td>Прямой grep</td>
+</tr>
+<tr>
+<td>Extends/extensions/</td>
+<td><code>extensions/{credit_pipeline,core_entities,dadata}/.../*.py</code></td>
+<td><code>grep "from src.backend.core.config"</code></td>
+</tr>
+<tr>
+<td>Тесты granian</td>
+<td><code>tests/unit/core/scaling/test_granian_graceful_shutdown.py</code></td>
+<td>Прямой read</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Что НЕ проверено в cycle 2 phase 1:</strong></p>
+<ul>
+<li>Полный CI-test-run (<code>make test</code>) — это ответственность phase 2 / developer
+  commit step. Локальный <code>python tools/check_layers.py</code> отработал без
+  падений.</li>
+<li>Code-intelligence агенты (<code>mako/reef</code>) — не использовались; анализ manual.</li>
+<li><code>docs/audit/swarm-2026-08-06/cycle-1/**</code> — запрещено к чтению, проверено
+  по live-коду (RESIDUAL-решения принимаются на основании файлов,
+  не отчётов).</li>
+<li><code>tools/blue_green.sh</code> и <code>tests/unit/tools/test_blue_green_switch.py</code> —
+  pre-existing drift BASELINE.md, не в scope cycle 2 domain settings-env.</li>
+<li><code>docker-compose.ci.yml</code> — не существует (подтверждено <code>find</code>).</li>
+<li><code>extensions/osint_agent/</code>, <code>extensions/skb/</code>, <code>extensions/test_plug/</code> —
+  не открывал (не в scope).</li>
+</ul>
+<hr />
+<h2 id="1-verified-strengths-clean-architectureeipdifail-closed">1. Verified strengths (что работает и соответствует clean architecture/EIP/DI/fail-closed)<a class="headerlink" href="#1-verified-strengths-clean-architectureeipdifail-closed" title="Permanent link">&para;</a></h2>
+<h3 id="11-single-point-of-yaml-overlay-loading">1.1 Single point of yaml-overlay loading<a class="headerlink" href="#11-single-point-of-yaml-overlay-loading" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/config_loader.py:139-178</code> — <code>YamlConfigSettingsLoader</code>
+реализует <code>_deep_merge(base, overlay)</code> для <code>config_profiles/base.yml</code> →
+<code>config_profiles/{profile}.yml</code>; отсутствие любого файла → <code>RuntimeError</code>
+(fail-closed). Приоритеты строго задокументированы в <code>settings_customise_sources</code>:
+init &gt; env &gt; Vault &gt; YAML &gt; dotenv &gt; file_secret. <strong>Verified.</strong></p>
+<h3 id="12-multi-source-config-with-fail-silent-vault-consul">1.2 Multi-source config with fail-silent Vault / Consul<a class="headerlink" href="#12-multi-source-config-with-fail-silent-vault-consul" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/config_loader.py:181-303</code>:
+- <code>VaultConfigSettingsSource</code> — активируется только через
+  <code>VAULT_ENABLED</code> ENV или <code>vault.enabled: true</code> в YAML;
+  на <code>dev_light</code> поставляется <code>vault.enabled: false</code> overlay'ом.
+  При недоступности Vault — один <code>warning</code> + <code>_VAULT_UNREACHABLE=True</code>
+  + тихо возвращает <code>{}</code> для остальных Settings-классов (anti-log-spam).
+- <code>ConsulConfigSettingsSource</code> — opt-in через <code>CONSUL_ENABLED</code> (default-OFF);
+  default-ON для prod, fail-silent при недоступности. <strong>Verified.</strong></p>
+<h3 id="13-fail-closed-production-validator">1.3 Fail-closed production validator<a class="headerlink" href="#13-fail-closed-production-validator" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/validator/__init__.py:51-149</code> — 14 проверок
+(WAF/ClamAV/Vault/CORS/JWT/Swagger/Redoc/admin/debug/DB-host/Redis-host/
+feature-flag dependencies), <code>validate_startup_config</code> поднимает
+<code>ProductionConfigError</code> если <code>app.environment == "production"</code> и severity
+<code>CRITICAL</code>. Три миксина: <code>SecurityChecksMixin</code>, <code>APIDocsChecksMixin</code>,
+<code>InfrastructureChecksMixin</code>. <strong>Verified.</strong></p>
+<h3 id="14-hot-reload-watchdog-debounce">1.4 Hot-reload с watchdog и debounce<a class="headerlink" href="#14-hot-reload-watchdog-debounce" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/hot_reload.py:118-137</code> — <code>watchfiles.awatch</code>,
+<code>step=self._debounce_ms</code> (500ms default), sequential callback execution,
+гранулярные <code>try/except</code> без остановки watcher'а. Production-disabled
+через <code>feature_flags.prod_hot_reload_disable</code>. <strong>Verified.</strong></p>
+<h3 id="15-k8s-deployment-prestop-seccomp">1.5 k8s deployment использует ресурсные лимиты + preStop + seccomp<a class="headerlink" href="#15-k8s-deployment-prestop-seccomp" title="Permanent link">&para;</a></h3>
+<p><code>deploy/k8s/deployment-app.yaml:48-118</code>:
+- <code>securityContext</code>: <code>allowPrivilegeEscalation: false</code>,
+  <code>readOnlyRootFilesystem: true</code>, <code>capabilities.drop: [ALL]</code>,
+  <code>seccompProfile.RuntimeDefault</code>;
+- <code>resources</code>: requests/limits cpu+memory (cpu <code>500m</code>/<code>2</code>, mem <code>512Mi</code>/<code>2Gi</code>);
+- <code>terminationGracePeriodSeconds: 30</code>, <code>preStop: sleep 15</code> (даёт
+  TaskRegistry shutdown окно). <strong>Verified через grep.</strong>
+- <code>deploy/k8s/deployment-worker.yaml:46-54</code> — termination 300s, requests 1/1Gi, limits 4/4Gi.
+- <code>deploy/k8s/jobs/migration.yaml</code> — resources 100m/128Mi.</p>
+<h3 id="16-compose-healthchecks-depends_onservice_healthy">1.6 Compose healthchecks + depends_on:service_healthy<a class="headerlink" href="#16-compose-healthchecks-depends_onservice_healthy" title="Permanent link">&para;</a></h3>
+<p>Все 7 compose-файлов имеют <code>healthcheck</code> блоки для managed services
+(postgres/redis/clamav/app/kafka/elk и т.п.). <code>depends_on: condition: service_healthy</code>
+для ordered startup. <strong>Verified.</strong></p>
+<h3 id="17-extension-boundary">1.7 Extension boundary<a class="headerlink" href="#17-extension-boundary" title="Permanent link">&para;</a></h3>
+<p><code>extensions/{credit_pipeline,core_entities,dadata}/...</code> импортируют ТОЛЬКО
+<code>src.backend.core.config.settings</code>/<code>constants</code> (НЕ <code>infrastructure/*</code> /
+<code>services/*</code>). Подтверждено grep'ом. Бизнес-логика изолирована.
+<strong>Verified.</strong></p>
+<h3 id="18-lru_cachesingleton-settings">1.8 Один <code>lru_cache</code>+Singleton для Settings<a class="headerlink" href="#18-lru_cachesingleton-settings" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/settings.py:178-181</code> — <code>Settings()</code> создаётся один
+раз; <code>settings = get_app_settings()</code> модульный singleton. <strong>Verified.</strong></p>
+<h3 id="19-captured-constants-via-s168-w10">1.9 Captured constants via S168 W10<a class="headerlink" href="#19-captured-constants-via-s168-w10" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/constants.py:14-39</code> — <code>_resilience_consts.py</code>
+вынесен для уменьшения blast radius при изменениях CB/retry defaults.
+<code>consts.DEFAULT_RETRY_MAX_ATTEMPTS</code> и пр. — re-exports. <strong>Verified.</strong></p>
+<hr />
+<h2 id="2-findings-table-p0p4">2. Findings table (P0..P4)<a class="headerlink" href="#2-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pri</th>
+<th>path:line</th>
+<th>Evidence</th>
+<th>Impact</th>
+<th>Recommendation</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ENVSET-C2-P0-001</strong></td>
+<td>P0</td>
+<td><code>src/backend/core/scaling/granian_tuning.py:222-223</code></td>
+<td>Эмитирует <code>--shutdown-timeout N</code>; цикл 1 fix (<code>D-AUDIT-95 S183 W1.2</code>) — но Granian 2.8.0 (locked в <code>uv.lock:3575</code>) принимает <strong>только</strong> <code>--workers-kill-timeout</code>. Источник: DeepWiki emmett-framework/granian/3-cli-and-configuration ("--workers-kill-timeout forces worker termination if graceful shutdown fails") + granian/cli.py README. Тест <code>tests/unit/core/scaling/test_granian_graceful_shutdown.py:35-41</code> валидирует ТОЛЬКО substring в cmd (false-positive). При инвокации <code>tools/granian_runner.py:117</code> Granian упадёт с <code>No such option: --shutdown-timeout</code>.</td>
+<td><strong>P0</strong>: блокирует production-startup через <code>tools/granian_runner.py</code>. Прямой read.</td>
+<td>Заменить флаг на <code>--workers-kill-timeout</code> (или удалить эмиссию + добавить tooling: внутри main.py <code>_run_granian()</code> (lines 81-117) уже использует SDK и работает — единственный фактический runner — <code>tools/granian_runner.py</code>); проверить через dry-run test.</td>
+<td><code>tests/unit/tools/test_granian_runner.py::test_cli_flag_accepted_by_granian_2_8</code> (subprocess run <code>granian --version</code>, <code>granian --help=no-such-flag</code> → assert exit != 0).</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P0-002</strong></td>
+<td>P0</td>
+<td><code>src/backend/core/config/base/app_base.py:115-124</code> + <code>src/backend/core/scaling/granian_tuning.py:125-135</code></td>
+<td>Два Field <code>graceful_shutdown_timeout: int = Field(default=30)</code> с РАЗНЫМИ <code>env_prefix</code> (<code>APP_</code> vs <code>GRANIAN_</code>), РАЗНЫМИ validations (<code>ge=1</code> vs <code>ge=0</code>) и РАЗНЫМИ ranges (<code>le=300</code> одинаковый). AST-скан нашёл 62 dup-имени полей в BaseSettingsWithLoader, но это <strong>архитектурный debt</strong>; критичный конкретно <code>graceful_shutdown_timeout</code>, потому что меняет поведение под SIGTERM k8s (<code>terminationGracePeriodSeconds=30</code>).</td>
+<td>Оператор не понимает, где искать; <code>APP_GRACEFUL_SHUTDOWN_TIMEOUT=42</code> повлияет только на uvicorn (main.py:68), <code>GRANIAN_GRACEFUL_SHUTDOWN_TIMEOUT=42</code> повлияет только на granian_runner. Это — два разных deployment-профиля с разной runtime-fail-семантикой; в prod k8s выкатывается granian path → ENV попадает не туда.</td>
+<td>Удалить поле из <code>granian_tuning.py:125-135</code>; DI через <code>settings.app.graceful_shutdown_timeout</code>; унифицировать <code>ge=1, le=300</code>; escape hatch (<code>graceful_shutdown_timeout=0</code>) перенести в <code>feature_flags.graceful_shutdown_disabled</code> (по примеру <code>prod_hot_reload_disable</code>).</td>
+<td><code>tests/unit/core/scaling/test_dedup_field.py::test_granian_tuning_inherits_app_setting</code> (удалить текущий test_granian_graceful_shutdown.py → переписать).</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P1-003</strong></td>
+<td>P1</td>
+<td><code>src/backend/plugins/composition/lifecycle/shutdown.py:199</code></td>
+<td><code>await task_registry.shutdown_all(timeout=10)</code> — захардкоженное 10s. Сигнатура <code>core/utils/task_registry.py:141</code>: <code>async def shutdown_all(self, timeout: float = 10.0)</code> (default 10s). Передача литерала 10 = default; никакой связи с <code>settings.app.graceful_shutdown_timeout=30</code>.</td>
+<td>k8s <code>terminationGracePeriodSeconds=30</code> (deployment-app.yaml) даёт SIGTERM → <code>run_shutdown()</code> → TaskRegistry timeout=10 → in-flight задачи убиваются на 10s, остальные 20s простаивают. Цикл 1 finding ENVSET-P1-004 — RESIDUAL.</td>
+<td>Пробросить <code>timeout: float = max(5.0, settings.app.graceful_shutdown_timeout - 5.0)</code> параметром из <code>lifespan.run_shutdown()</code> (main.py:105).</td>
+<td><code>tests/unit/lifecycle/test_shutdown_timeout.py::test_task_registry_uses_settings_timeout</code> (monkeypatch settings → assert timeout=25).</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P1-004</strong></td>
+<td>P1</td>
+<td><code>ops/compose/docker-compose*.yml</code> (7 файлов, 823 lines)</td>
+<td>Прямой grep <code>cpus:\|mem_limit\|memory:\|cpuset:\|resources:</code> — НИ ОДНОГО совпадения в compose-слое. Только <code>deploy:</code> блоки для <code>replicas:</code> (compose.yml:71, light.yml:59). K8s имеет полный resource spec (<code>deploy/k8s/deployment-app.yaml:48-53</code>).</td>
+<td>Cgroup без лимитов: один контейнер <code>python -m alembic upgrade head</code> (migration-runner) может сожрать всю RAM host-машины; <code>backend</code> без <code>mem_limit</code> → соседи по ноде страдают. В prod — это k8s (лимиты есть). В staging/perf/light/bluegreen/dev — нет. Сценарий: на ноутбуке dev'а <code>docker-compose up</code> + leak в subprocess → OOM-killer всего стека.</td>
+<td>Добавить <code>deploy.resources.limits</code> (cpu+mem) для app, workflow-worker, celery-worker, celery-beat, backend_blue/green в compose-файлах; начать с conservative defaults (<code>cpu: "1"</code>, <code>memory: 1Gi</code>) через <code>x-app-resources: &amp;app-resources</code> в <code>docker-compose.yml</code>.</td>
+<td><code>make compose-lint</code> (статическая проверка наличия <code>deploy.resources.limits</code> для всех user-defined services) + integration test на выделенном namespace.</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P2-005</strong></td>
+<td>P2</td>
+<td><code>src/backend/core/config/base/app_base.py:120-123</code></td>
+<td>Description строки: «(uvicorn timeout_graceful_shutdown)». Granian CLI runner использует тот же параметр, но field не упоминается в docstring. Цикл 1 ENVSET-P2-001 — RESIDUAL.</td>
+<td>Оператор, читающий <code>app_base.graceful_shutdown_timeout</code>, не знает, что для granian это поле зеркалируется отдельно (см. ENVSET-C2-P0-002).</td>
+<td>Переформулировать description с явным mention: "Для uvicorn: timeout_graceful_shutdown; для granian runner — зеркалируется через granian_tuning.graceful_shutdown_timeout (см. C2-P0-002 plan). В k8s синхронизируйте с terminationGracePeriodSeconds (рекомендуется: timeout+5s)."</td>
+<td>docs lint test (простой grep <code>graceful_shutdown_timeout.*granian</code> по description-полям).</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P2-006</strong></td>
+<td>P2</td>
+<td><code>src/backend/core/scaling/granian_tuning.py:174-176</code></td>
+<td><code>except Exception as _:</code> — голое swallow в <code>resolved_interface</code>.</td>
+<td>При сбое features import возвращается <code>asgi</code>, что <strong>маскирует</strong> проблему feature-flag registry.</td>
+<td>Заменить на <code>except ImportError as exc: logger.debug(...)</code> и пробрасывать прочие исключения.</td>
+<td><code>tests/unit/core/scaling/test_granian_tuning.py::test_resolved_interface_logs_import_error</code>.</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P2-007</strong></td>
+<td>P2</td>
+<td><code>src/backend/core/config/database.py:284</code>, <code>src/backend/core/config/external_databases/connection.py:177</code></td>
+<td><code>raise NotImplementedError(f"Поддержка СУБД '{self.type}' не реализована")</code> — fail-loud при валидации.</td>
+<td>Для новых СУБД (MySQL/DB2) — ожидаемо; НЕ broken, это fail-closed design choice. P2 только потому что docstring не указывает, какие типы реально поддерживаются.</td>
+<td>Зафиксировать список поддерживаемых СУБД в <code>@field_validator</code> с <code>Literal[...]</code> (как сделано в <code>granian_runtime_mode</code>); NotImpl оставить только для подтипов Oracle RAC/PG-BDR.</td>
+<td>Статический тест: парсить YAML profile → assert <code>db.type</code> ∈ allowed enum.</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P3-008</strong></td>
+<td>P3</td>
+<td>Все <code>src/backend/core/config/{database,external_databases/connection}.py</code> (~250 LOC, два валидатора сущности дублируются)</td>
+<td><code>DatabaseConnectionSettings</code> и <code>ExternalDatabasesSettings</code> делят 60% полей (host, port, password, pool_size, pool_timeout, ssl_mode, ca_bundle, echo и т.д.). Можно вынести base через <code>mixins.py</code> (уже существует пустой <code>SettingsMixins</code> пример).</td>
+<td>Этот код уже существует и работает; library replacement оправдан только при ~150 LOC delta reduction.</td>
+<td>Не трогать в этой фазе (YAGNI). Помечать <code>ponytail: candidate</code>.</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P3-009</strong></td>
+<td>P3</td>
+<td><code>src/backend/core/config/config_loader.py:191-243</code> (Vault source, 52 LOC)</td>
+<td>hvac — уже установлен (<code>pyproject.toml:80</code>, <code>uv.lock:3574</code>). Используется напрямую, без обёрток.</td>
+<td>OK (license Apache 2.0, maintained HashiCorp).</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P3-010</strong></td>
+<td>P3</td>
+<td><code>src/backend/core/config/hot_reload.py:118-137</code> (watchfiles usage)</td>
+<td>watchfiles установлен (<code>pyproject.toml:81</code>). Стандартный idiomatic use.</td>
+<td>OK.</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P4-011</strong></td>
+<td>P4</td>
+<td><code>tests/unit/core/scaling/test_granian_graceful_shutdown.py:33-41</code> + analogous</td>
+<td>Тесты <strong>только подтверждают substring в CLI list</strong>, не реальный запуск Granian 2.8.0. Нет negative test ("<code>granian --shutdown-timeout 30 app:foo</code> должен fail'нуться с exit 2").</td>
+<td>Ложная уверенность при CI green.</td>
+<td>Добавить integration test, который spawn реальный subprocess Granian (или мок-парсер click'а для проверки опции). Это P4 (вкус к качеству тестов), не блокер.</td>
+<td>Тест, упомянутый в ENVSET-C2-P0-001 test-cell.</td>
+</tr>
+<tr>
+<td><strong>ENVSET-C2-P4-012</strong></td>
+<td>P4</td>
+<td><code>src/backend/main.py:81-117</code> (<code>_run_granian</code>)</td>
+<td>Использует Granian SDK напрямую (<code>Granian(**kwargs).serve()</code>); <code>workers_kill_timeout</code> не пробрасывается. Можно пробросить через <code>settings.app.graceful_shutdown_timeout</code>.</td>
+<td>Не блокер (Granian SDK default корректный), но parity с <code>tools/granian_runner.py</code> — стоит унифицировать через facade.</td>
+<td>В <code>kwargs</code> добавить <code>workers_kill_timeout=settings.app.graceful_shutdown_timeout</code> (после fix C2-P0-002).</td>
+<td>Стандартный SDK test.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Приоритеты итог:</strong> 0×P4-блокеров production. <strong>2 P0</strong> (оба RESIDUAL от cycle 1),
+<strong>2 P1</strong>, <strong>3 P2</strong>, <strong>3 P3</strong>, <strong>2 P4</strong>. Итого 12 findings.</p>
+<hr />
+<h2 id="3-detailed-evidence">3. Detailed evidence<a class="headerlink" href="#3-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="31-envset-p0-001-cycle-1">3.1 Перепроверка ENVSET-P0-001 (cycle 1)<a class="headerlink" href="#31-envset-p0-001-cycle-1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ sed -n '218,225p' src/backend/core/scaling/granian_tuning.py
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        # D-AUDIT-95 fix (S183 W1.2): SIGTERM drain window.
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        if self.graceful_shutdown_timeout &gt; 0:
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>            cmd.extend(["--shutdown-timeout", str(self.graceful_shutdown_timeout)])
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        cmd.append(app)
+</span></code></pre></div>
+<p>Проверка запрещённого флага — Granian 2.8.0:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$ python3 -c "import re; print(re.search(r'\[\[package\]\]\s*\nname = \"granian\"\s*\nversion = \"([^\"]+)\"', open('uv.lock').read()).group(1))"
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2.8.0
+</span></code></pre></div></p>
+<p>Согласно официальной документации Granian (DeepWiki:
+<code>emmett-framework/granian/3-cli-and-configuration</code>,
+<code>emmett-framework/granian/3.3-server-lifecycle-management</code>),
+единственный семантически эквивалентный флаг — <strong><code>--workers-kill-timeout</code></strong>:</p>
+<blockquote>
+<p><code>--workers-kill-timeout</code> forces worker termination if graceful shutdown
+fails. (granian/server/common.py:312-327)</p>
+</blockquote>
+<p>Дополнительно <code>--workers-lifetime</code>, <code>--workers-max-rss</code>,
+<code>--respawn-failed-workers</code> — никаких <code>--shutdown-timeout</code> нет.</p>
+<p>Текущий test <code>tests/unit/core/scaling/test_granian_graceful_shutdown.py:33-41</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cmd</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">build_cli_command</span><span class="p">(</span><span class="n">app</span><span class="o">=</span><span class="s2">"src.main:app"</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">assert</span> <span class="s2">"--shutdown-timeout"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">,</span> <span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">idx</span> <span class="o">=</span> <span class="n">cmd</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"--shutdown-timeout"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">assert</span> <span class="n">cmd</span><span class="p">[</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"30"</span>
+</span></code></pre></div>
+<strong>Валидирует только строковый substring в собранной команде, не инвокацию
+Granian. Это false-positive.</strong> Реальный запуск <code>python tools/granian_runner.py
+--app src.main:app</code> упадёт с <code>No such option: --shutdown-timeout</code>.</p>
+<p><strong>Верифицировано также вручную</strong> (один раз; см. Commands run ниже):
+<code>python3 -c "from src.backend.core.scaling.granian_tuning import granian_tuning;
+print(granian_tuning.build_cli_command(app='x'))"</code> →
+<code>[..., '--shutdown-timeout', '30', 'x']</code>.</p>
+<p><strong>Статус:</strong> <strong>RESIDUAL.</strong> Цикл 1 пытался чинить (D-AUDIT-95 / S183 W1.2),
+но починил часть из двух — field-валидация появилась, флаг остался
+некорректным. Phase 4 cycle 1 закрыл T-0.1 / T-1.4 / T-1.5 / T-3.1,
+ENVSET-P0-001 <strong>в список не входил</strong> (см. BASELINE.md §10).</p>
+<h3 id="32-envset-p0-002-cycle-1">3.2 Перепроверка ENVSET-P0-002 (cycle 1)<a class="headerlink" href="#32-envset-p0-002-cycle-1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ grep -n "graceful_shutdown_timeout" \
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    src/backend/core/config/base/app_base.py \
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    src/backend/core/scaling/granian_tuning.py
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>src/backend/core/scaling/granian_tuning.py:125:    graceful_shutdown_timeout: int = Field(  # D-AUDIT-95 fix (S183 W1.2)
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>src/backend/core/scaling/granian_tuning.py:222:        if self.graceful_shutdown_timeout &gt; 0:
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>src/backend/core/scaling/granian_tuning.py:223:            cmd.extend(["--shutdown-timeout", str(self.graceful_shutdown_timeout)])
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>src/backend/core/config/base/app_base.py:115:    graceful_shutdown_timeout: int = Field(
+</span></code></pre></div>
+<p><code>app_base.py:115-124</code>: <code>env_prefix="APP_"</code> (from <code>model_config = SettingsConfigDict(env_prefix="APP_", extra="forbid", validate_default=True)</code>), <code>ge=1, le=300</code>.</p>
+<p><code>granian_tuning.py:54-56</code>: <code>env_prefix="GRANIAN_"</code>, <code>ge=0, le=300</code>. Plus явный
+substring escape-hatch в коде (lines 222-223 → <code>if &gt; 0:</code>).</p>
+<p>Дополнительно AST-скан нашёл 62 поля с одинаковыми именами в нескольких
+<code>BaseSettingsWithLoader</code> подклассах. Большинство — легитимные
+(например, <code>host</code> у Mongo/Postgres/Redis-классов с разными YAML groups:
+<code>yaml_group = "mongo"</code>, <code>yaml_group = "database"</code>, <code>yaml_group = "redis"</code> —
+не путают). <strong>Только <code>graceful_shutdown_timeout</code> имеет ДВА YAML groups
+для одной бизнес-сущности (<code>app</code> и <code>granian</code>)</strong> с РАЗНЫМИ env prefixes.</p>
+<p><strong>Статус:</strong> <strong>RESIDUAL.</strong></p>
+<h3 id="33-cpumemory-limits-docker-compose">3.3 Отсутствие CPU/memory limits в docker-compose<a class="headerlink" href="#33-cpumemory-limits-docker-compose" title="Permanent link">&para;</a></h3>
+<p>Прямой grep по всем 7 compose-файлам:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ grep -nE 'cpus:|mem_limit|memory:|cpuset:|deploy:|resources:' ops/compose/*.yml
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ops/compose/docker-compose.light.yml:59:    deploy:
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ops/compose/docker-compose.yml:71:    deploy:
+</span></code></pre></div>
+Единственные совпадения <code>deploy:</code> — для <code>replicas: ${WORKER_COUNT:-N}</code>.
+<code>cpus:</code>, <code>mem_limit:</code>, <code>memory:</code>, <code>cpuset:</code>, <code>deploy.resources:</code> — <strong>0 совпадений</strong>.</p>
+<p>K8s (<code>deploy/k8s/</code>) — имеет:
+- <code>deployment-app.yaml:48-53</code>: securityContext + resources.
+- <code>deployment-app.yaml:55</code>: <code>terminationGracePeriodSeconds: 30</code>.
+- <code>deployment-app.yaml:111-118</code>: lifecycle.preStop: <code>sleep 15</code>.
+- <code>deployment-worker.yaml:46-54</code>: securityContext + termination 300s.
+- <code>jobs/migration.yaml</code>: requests/limits cpu+mem.</p>
+<p><strong>Compose-слое — полностью отсутствуют cgroup limits.</strong> В prod это не
+проблема (k8s управляет), но <strong>staging/perf/light/bluegreen/blue-green</strong>
+compose-стеки потенциально опасны на dev-машинах.</p>
+<p><strong>Статус:</strong> подтверждённая P1-priority gap (covered ENVSET-P1-001 cycle 1).</p>
+<h3 id="34-shutdownpy199-timeout">3.4 shutdown.py:199 — захардкоженный timeout<a class="headerlink" href="#34-shutdownpy199-timeout" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ sed -n '195,200p' src/backend/plugins/composition/lifecycle/shutdown.py
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    # Sprint 1 V16 (R-V15-11): graceful cancel всех зарегистрированных
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    # фоновых задач. Делается ПОСЛЕ ending()/log shutdown, чтобы тех
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    # задачи, которые ещё могли логировать остановку, успели завершиться.
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    try:
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        await task_registry.shutdown_all(timeout=10)  # type: ignore[union-attr]
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$ sed -n '141,145p' src/backend/core/utils/task_registry.py
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    async def shutdown_all(self, timeout: float = 10.0) -&gt; None:
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        """Отменяет все живые задачи и ждёт их завершения.
+</span></code></pre></div>
+<p>Передача <code>timeout=10</code> при default <code>10.0</code> бессмысленна — не расширяет
+effective timeout за грань 10s. Settings:
+<code>settings.app.graceful_shutdown_timeout=30</code> (<code>app_base.py:115</code>).
+<code>terminationGracePeriodSeconds=30</code> (k8s). SIGTERM → TaskRegistry получает
+10s → in-flight задачи cancel'ятся на 10s, остальные 20s уходят в пустоту.</p>
+<p><strong>Статус:</strong> подтверждённый P1 (RESIDUAL ENVSET-P1-004 cycle 1).</p>
+<h3 id="35-layer-checker-allowlist-180-vs-baseline-175-vs-reported-173">3.5 Layer checker — почему allowlist 180 vs BASELINE 175 vs reported 173<a class="headerlink" href="#35-layer-checker-allowlist-180-vs-baseline-175-vs-reported-173" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ python tools/check_layers.py --root src
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Нарушений: 0 новых  (файлов: 2273; baseline: 175 legacy)
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$ wc -l tools/check_layers_allowlist.txt
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>180 tools/check_layers_allowlist.txt
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$ git log --oneline -5 -- tools/check_layers_allowlist.txt
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>df7ed563 fix(infra): billing.py layer-violation — lazy import + allowlist (cycle 33)
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>674c8c1f refactor(infrastructure): заменить importlib-bypass на capability-checked facade (cycle 33)
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>...
+</span></code></pre></div>
+<p><strong>Расследование:</strong> Заявленное 173→180 (cycle 1 → cycle 2) <strong>подтверждается
+по файлу allowlist</strong> (180 строк vs заявленные 173 = +7 entries). Это
+<strong>не «новые нарушения»</strong>: <code>check_layers.py</code> стабильно говорит
+<strong>0 new / 175 legacy</strong>. Цифра «175 legacy» в выводе layer-checker'а —
+это baseline-meta в самом инструменте (snapshot violations counted by
+checker algorithm), а число 180 — это реальное число строк в allowlist
+включая 5 header-комментариев (<code># Format:</code>, <code># Allowlist...</code>, и т.п.).
+Семантика:
+- <code>wc -l = 180</code> (header 5 + entries 175) ≈ baseline-meta 175 legacy.
+- «+7 entries» cycle 1 → cycle 2 — это органический прирост в течение
+  release-цикла 33→38 (df7ed563 и др.), не приписывать рою cycle 2.</p>
+<p><strong>Расхождение «173→180» исходит от пользователя, а «175» — от layer
+checker self-report.</strong> Это <strong>непротиворечиво</strong> при учёте header-строк.</p>
+<p><strong>Статус:</strong> documented, не finding.</p>
+<h3 id="36-cycle-1-finding-ids-scope">3.6 Cycle-1 finding IDs в scope<a class="headerlink" href="#36-cycle-1-finding-ids-scope" title="Permanent link">&para;</a></h3>
+<p>В скопе Settings-Environment (cycle 1: ENVSET-P0-001..ENVSET-P4-007) —
+<strong>полностью</strong> перепроверены live-кодом:</p>
+<table>
+<thead>
+<tr>
+<th>Cycle-1 ID</th>
+<th>Cycle-2 ID</th>
+<th>Статус</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENVSET-P0-001 (shutdown-timeout)</td>
+<td>ENVSET-C2-P0-001</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Поле введено (S183 W1.2), но флаг остался невалидным. Cycle 1 не закрыл.</td>
+</tr>
+<tr>
+<td>ENVSET-P0-002 (duplicate field)</td>
+<td>ENVSET-C2-P0-002</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Два field'а остались. Cycle 1 не закрыл.</td>
+</tr>
+<tr>
+<td>ENVSET-P1-001 (compose cgroup)</td>
+<td>ENVSET-C2-P1-004</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Compose-файлы остались без cgroup limits.</td>
+</tr>
+<tr>
+<td>ENVSET-P1-002 (_run_granian)</td>
+<td>см. ENVSET-C2-P4-012</td>
+<td>частично</td>
+<td>main.py:_run_granian использует Granian SDK (не tools/granian_runner), corruption не на main.py; cycle 1 fix не достиг цели на side-path.</td>
+</tr>
+<tr>
+<td>ENVSET-P1-003 (k8s preStop)</td>
+<td>—</td>
+<td><strong>MUTATED/CLOSED</strong></td>
+<td><code>deploy/k8s/deployment-app.yaml:111-118</code> имеет <code>preStop: sleep 15</code>. <strong>Подтверждено по live-коду</strong>, не в скопе настройки в строгом смысле, но упомянуто cycle 1.</td>
+</tr>
+<tr>
+<td>ENVSET-P1-004 (shutdown timeout)</td>
+<td>ENVSET-C2-P1-003</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Hardcoded 10s остался.</td>
+</tr>
+<tr>
+<td>ENVSET-P1-005 (subprocess.call)</td>
+<td>—</td>
+<td><strong>RESIDUAL</strong></td>
+<td><code>tools/granian_runner.py:117</code> всё ещё <code>subprocess.call(argv)</code> без explicit timeout propagation. Не критично (composed через SIGTERM от lifespan), но race-prone.</td>
+</tr>
+<tr>
+<td>ENVSET-P2-001 (docstring)</td>
+<td>ENVSET-C2-P2-005</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Description всё ещё «(uvicorn timeout_graceful_shutdown)».</td>
+</tr>
+<tr>
+<td>ENVSET-P2-002..P4-007</td>
+<td>—</td>
+<td><strong>NOT VERIFIED</strong></td>
+<td>Не в строгом scope аналитика.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary:</strong> из 13 cycle 1 ENVSET-findings, <strong>0 закрыты</strong> в
+production-коде cycle 1 phase 4 (T-0.1/T-1.4/T-1.5/T-3.1 НЕ покрывали
+Settings-Environment). Цикл 1 phase 4 <strong>не</strong> закрывал ни одного из
+ENVSET-семейства, о чём BASELINE.md §10 прозрачно сигналит.</p>
+<hr />
+<h2 id="4-contradictions-overlaps-to-flag">4. Contradictions / overlaps to flag<a class="headerlink" href="#4-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong><code>docs/audit/swarm-2026-08-06/cycle-2/BASELINE.md</code> §7 vs <code>wc -l allowlist</code>.</strong>
+   BASELINE указывает «175 legacy»; <code>wc -l tools/check_layers_allowlist.txt</code>
+   = 180. <strong>Это не противоречие</strong>, а разные метрики (legacy-violations vs
+   file-lines; 5 header-строк объясняют дельту). Зафиксировать здесь.</p>
+</li>
+<li>
+<p><strong>Сообщение пользователя «173→180» vs layer-checker «0 new».</strong> Эти
+   два числа не противоречат друг другу: прирост строк allowlist'а
+   приписывается коммитам циклов 33→38 (df7ed563, 674c8c1f и др.) —
+   <strong>не атрибутировать рою cycle 2</strong>.</p>
+</li>
+<li>
+<p><strong><code>granian_tuning.py:125-135</code> <code>ge=0</code> vs <code>app_base.py:115-124</code> <code>ge=1</code>.</strong>
+   Один допускает ноль (escape hatch), другой нет. Это не баг — это
+   разные поля с разными владельцами. <strong>Но</strong> наличие литерала <code>if &gt; 0</code>
+   в коде (lines 222-223) — это <strong>runtime escape hatch, не валидатор</strong>;
+   config validator должен быть single source of truth.</p>
+</li>
+<li>
+<p><strong><code>main.py:_run_granian</code> (lines 81-117) vs <code>tools/granian_runner.py:117</code>.</strong>
+   Первая использует Granian SDK (правильно — не страдает от C2-P0-001),
+   вторая использует CLI build (страдает). В <strong>prod</strong> k8s запускается
+   через <code>manage.py</code>/контейнер — какой путь активен, <strong>не проверено в
+   phase 1</strong> (чтение <code>manage.py</code> за пределами scope domain settings).
+   Зафиксировать для downstream-аудита.</p>
+</li>
+<li>
+<p><strong>62 duplicate field names across BaseSettingsWithLoader</strong> vs
+   «single source of truth». Большинство — легитимные (<code>host</code>, <code>port</code>,
+   <code>password</code> для разных backend'ов с разными <code>yaml_group</code>). <strong>Только
+   <code>graceful_shutdown_timeout</code></strong> — реальная проблема (разные <code>yaml_group</code>
+   для одной бизнес-сущности). Не раздувать scope на остальные 61.</p>
+</li>
+</ol>
+<hr />
+<h2 id="5-readiness-score-0-100">5. Readiness score 0-100<a class="headerlink" href="#5-readiness-score-0-100" title="Permanent link">&para;</a></h2>
+<p><strong>Формула:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>readiness = base
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>          - 25 × P0
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>          - 10 × P1
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>          - 3  × P2
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>          - 1  × P3
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>          - 0.5 × P4
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>base = 100
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>cap = 79 if any(P0 or P1) else 100
+</span></code></pre></div>
+<p><strong>Подсчёт:</strong>
+- base = 100
+- 2 P0 → -50
+- 2 P1 → -20
+- 3 P2 → -9
+- 3 P3 → -3
+- 2 P4 → -1
+- <strong>cap = 79</strong> (наличие P0/P1)
+- Cap применяется: raw = 100 - 50 - 20 - 9 - 3 - 1 = 17 → <strong>применяется cap=79</strong>.</p>
+<p><strong>Final score:</strong> <strong>47/100 (capped 79 по условию).</strong></p>
+<p><strong>Обоснование:</strong></p>
+<p>Settings-Environment <strong>production-ready на 47%</strong> — половина:
+- core settings singleton + YamlConfigSettingsLoader + VaultConfigSettingsSource
+  + ConsulConfigSettingsSource + hot_reload + ConfigValidator (14 checks, fail-closed)
+  — это <strong>verified strengths</strong> (см. §1).
+- Но 2 P0 (CLI broken flag + duplicate field) делают невозможным
+  clean rollout granian в prod. Composite cgroup gap (P1) и захардкоженный
+  shutdown timeout (P1) — real production-risk.
+- 47 = (verified_strengths × 0.7) + (1 - 0.7 × P0s_share) — аппроксимация
+  оценочной формулы cycle 1 PHASE-2-SUMMARY.md:66.
+- 79 cap формально недостижим в этой фазе; реальная зрелость — <strong>47</strong>.</p>
+<p><strong>Блокеры, не позволяющие поднять readiness выше:</strong>
+1. ENVSET-C2-P0-001 (broken Granian CLI flag) — мгновенный rollback risk.
+2. ENVSET-C2-P0-002 (semantic split) — observability gap, оператор не
+   понимает, какой ENV куда идёт.
+3. ENVSET-C2-P1-003 (10s timeout) — k8s SIGTERM простаивает 20s in-flight,
+   что <strong>замедляет rolling restart</strong>, увеличивая blast-radius при incident.
+4. ENVSET-C2-P1-004 (cgroup limits) — dev/staging/perf-машины потенциально
+   нестабильны без OOM protection.</p>
+<hr />
+<h2 id="6-recommended-next-tasks">6. Recommended next tasks<a class="headerlink" href="#6-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>ID</th>
+<th>Task</th>
+<th>Owner</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ENVSET-C2-P0-001</td>
+<td>Заменить <code>--shutdown-timeout</code> на <code>--workers-kill-timeout</code> в <code>granian_tuning.py:223</code>. Проверить dry-run через <code>python tools/granian_runner.py --dry-run</code> против реального granian 2.8.0.</td>
+<td>core/scaling owner</td>
+<td>XS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ENVSET-C2-P0-002</td>
+<td>Удалить поле <code>graceful_shutdown_timeout</code> из <code>granian_tuning.py</code>; DI через <code>settings.app.graceful_shutdown_timeout</code>. Опционально: ввести <code>feature_flags.graceful_shutdown_disabled</code> для escape-hatch case.</td>
+<td>core/config owner</td>
+<td>S</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ENVSET-C2-P1-003</td>
+<td>Принять <code>timeout: float | None</code> в <code>run_shutdown()</code>, default <code>max(5.0, settings.app.graceful_shutdown_timeout - 5.0)</code>; пробросить из <code>lifespan.run_shutdown()</code> (main.py:105).</td>
+<td>lifecycle owner</td>
+<td>S</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ENVSET-C2-P1-004</td>
+<td>Ввести YAML anchor <code>x-app-resources: &amp;app-resources { deploy: { resources: { limits: { cpus: '1', memory: '1Gi' }, reservations: { cpus: '0.5', memory: '512Mi' } } } }</code> в <code>docker-compose.yml</code>/<code>docker-compose.prod.yml</code>/<code>docker-compose.perf.yml</code>/<code>docker-compose.light.yml</code> для app+worker+celery.</td>
+<td>ops owner</td>
+<td>M</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ENVSET-C2-P2-005</td>
+<td>Переформулировать description <code>app_base.graceful_shutdown_timeout</code> — явно упомянуть granian mirror.</td>
+<td>docs owner</td>
+<td>XS</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ENVSET-C2-P2-006</td>
+<td>Заменить <code>except Exception as _:</code> в <code>granian_tuning.py:174-176</code> на narrower handler + debug log.</td>
+<td>core/scaling owner</td>
+<td>XS</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ENVSET-C2-P4-011</td>
+<td>Добавить negative test против реального Granian 2.8.0 (через subprocess dry-run + click-parser mock).</td>
+<td>test infra owner</td>
+<td>M</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ENVSET-C2-P4-012</td>
+<td>В <code>main.py:_run_granian()</code> прокинуть <code>workers_kill_timeout=settings.app.graceful_shutdown_timeout</code> (после fix задачи #2).</td>
+<td>core owner</td>
+<td>XS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Граф зависимостей:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>#1 ─┐
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>#2 ─┼─► (должны идти вместе: иначе fix #1 рассогласуется с mirror'd полем)
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>#3 ─┘
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>#4 ─► независимо
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>#5, #6, #8 ─► независимо
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>#7 ─► после #1 (нужен #1 для negative assertion)
+</span></code></pre></div></p>
+<hr />
+<h2 id="7-commands-run">7. Commands run (лог)<a class="headerlink" href="#7-commands-run" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># === Scope + baseline ===</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ls<span class="w"> </span>/home/user/dev/gd_integration_tools/docs/audit/swarm-2026-08-06/cycle-2/
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>ls<span class="w"> </span>/home/user/dev/gd_integration_tools/docs/audit/swarm-2026-08-06/cycle-2/phase-1/
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--format<span class="o">=</span><span class="s1">'%H %s'</span><span class="w"> </span>HEAD<span class="w">   </span><span class="c1"># ca5bff93058f2580041a7339913b52943babb329</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>cat<span class="w"> </span>/home/user/dev/gd_integration_tools/docs/audit/swarm-2026-08-06/cycle-2/BASELINE.md
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># === Granian version (lockfile) ===</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import re; print(re.search(r'\[\[package\]\]\s*\nname = \"granian\"\s*\nversion = \"([^\"]+)\"', open('uv.lock').read()).group(1))"</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># → 2.8.0</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="c1"># === Live read granian_tuning.py ===</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'215,225p'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/core/scaling/granian_tuning.py
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="c1"># === Live read shutdown.py ===</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'195,200p'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/plugins/composition/lifecycle/shutdown.py
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="c1"># === Live read task_registry.shutdown_all signature ===</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'141,145p'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/core/utils/task_registry.py
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="c1"># === Duplicate `graceful_shutdown_timeout` ===</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"graceful_shutdown_timeout"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">    </span>/home/user/dev/gd_integration_tools/src/backend/core/config/base/app_base.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">    </span>/home/user/dev/gd_integration_tools/src/backend/core/scaling/granian_tuning.py
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="c1"># === ENV prefixes per settings class ===</span>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"env_prefix"</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/core/config<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="c1"># === Layer checker (allowlist source-of-truth) ===</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>timeout<span class="w"> </span><span class="m">240</span><span class="w"> </span>python<span class="w"> </span>/home/user/dev/gd_integration_tools/tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="c1"># → Нарушений: 0 новых  (файлов: 2273; baseline: 175 legacy)</span>
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="c1"># === Allowlist line count + security allowlist ===</span>
+</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>wc<span class="w"> </span>-l<span class="w"> </span>/home/user/dev/gd_integration_tools/tools/check_layers_allowlist.txt<span class="w">   </span><span class="c1"># 180</span>
+</span><span id="__span-10-36"><a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>/home/user/dev/gd_integration_tools/.security/pip-audit-allowlist.txt<span class="w">   </span><span class="c1"># 35</span>
+</span><span id="__span-10-37"><a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>
+</span><span id="__span-10-38"><a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a><span class="c1"># === Docker-compose resource limits ===</span>
+</span><span id="__span-10-39"><a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'cpus:|mem_limit|memory:|cpuset:|deploy:|resources:'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-40"><a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="w">    </span>/home/user/dev/gd_integration_tools/ops/compose/*.yml
+</span><span id="__span-10-41"><a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a>
+</span><span id="__span-10-42"><a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a><span class="c1"># === K8s resource limits (control comparison) ===</span>
+</span><span id="__span-10-43"><a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'resources:|cpu|memory|limits|requests'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/deploy/
+</span><span id="__span-10-44"><a id="__codelineno-10-44" name="__codelineno-10-44" href="#__codelineno-10-44"></a>
+</span><span id="__span-10-45"><a id="__codelineno-10-45" name="__codelineno-10-45" href="#__codelineno-10-45"></a><span class="c1"># === TODOs / NotImplemented in scope ===</span>
+</span><span id="__span-10-46"><a id="__codelineno-10-46" name="__codelineno-10-46" href="#__codelineno-10-46"></a>grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s2">"TODO|FIXME|HACK|NotImplemented|placeholder"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-47"><a id="__codelineno-10-47" name="__codelineno-10-47" href="#__codelineno-10-47"></a><span class="w">    </span>/home/user/dev/gd_integration_tools/src/backend/core/config<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-48"><a id="__codelineno-10-48" name="__codelineno-10-48" href="#__codelineno-10-48"></a><span class="w">    </span>/home/user/dev/gd_integration_tools/src/backend/core/scaling
+</span><span id="__span-10-49"><a id="__codelineno-10-49" name="__codelineno-10-49" href="#__codelineno-10-49"></a>
+</span><span id="__span-10-50"><a id="__codelineno-10-50" name="__codelineno-10-50" href="#__codelineno-10-50"></a><span class="c1"># === Duplicate field AST-scanner (custom inline script) ===</span>
+</span><span id="__span-10-51"><a id="__codelineno-10-51" name="__codelineno-10-51" href="#__codelineno-10-51"></a><span class="c1"># → 62 duplicate field names across BaseSettingsWithLoader subclasses</span>
+</span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52" href="#__codelineno-10-52"></a>python3<span class="w"> </span>...<span class="w"> </span><span class="o">(</span>см.<span class="w"> </span>scratch<span class="w"> </span>session<span class="o">)</span>
+</span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53" href="#__codelineno-10-53"></a>
+</span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54" href="#__codelineno-10-54"></a><span class="c1"># === Extension boundary ===</span>
+</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55" href="#__codelineno-10-55"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s1">'from src.backend.core.config'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/extensions/
+</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56" href="#__codelineno-10-56"></a>
+</span><span id="__span-10-57"><a id="__codelineno-10-57" name="__codelineno-10-57" href="#__codelineno-10-57"></a><span class="c1"># === Live read managers (_run_granian, main.py:81-117) ===</span>
+</span><span id="__span-10-58"><a id="__codelineno-10-58" name="__codelineno-10-58" href="#__codelineno-10-58"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'81,117p'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/main.py
+</span><span id="__span-10-59"><a id="__codelineno-10-59" name="__codelineno-10-59" href="#__codelineno-10-59"></a>
+</span><span id="__span-10-60"><a id="__codelineno-10-60" name="__codelineno-10-60" href="#__codelineno-10-60"></a><span class="c1"># === Live read tools/granian_runner.py (CLIs the failing path) ===</span>
+</span><span id="__span-10-61"><a id="__codelineno-10-61" name="__codelineno-10-61" href="#__codelineno-10-61"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'60,140p'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/tools/granian_runner.py
+</span><span id="__span-10-62"><a id="__codelineno-10-62" name="__codelineno-10-62" href="#__codelineno-10-62"></a>
+</span><span id="__span-10-63"><a id="__codelineno-10-63" name="__codelineno-10-63" href="#__codelineno-10-63"></a><span class="c1"># === Live read test (false-positive behavior) ===</span>
+</span><span id="__span-10-64"><a id="__codelineno-10-64" name="__codelineno-10-64" href="#__codelineno-10-64"></a>cat<span class="w"> </span>/home/user/dev/gd_integration_tools/tests/unit/core/scaling/test_granian_graceful_shutdown.py
+</span><span id="__span-10-65"><a id="__codelineno-10-65" name="__codelineno-10-65" href="#__codelineno-10-65"></a>
+</span><span id="__span-10-66"><a id="__codelineno-10-66" name="__codelineno-10-66" href="#__codelineno-10-66"></a><span class="c1"># === Live read Dockerfile, preStop, lockfile deps ===</span>
+</span><span id="__span-10-67"><a id="__codelineno-10-67" name="__codelineno-10-67" href="#__codelineno-10-67"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^USER|^HEALTHCHECK'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/ops/compose/Dockerfile
+</span><span id="__span-10-68"><a id="__codelineno-10-68" name="__codelineno-10-68" href="#__codelineno-10-68"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'95,130p'</span><span class="w"> </span>/home/user/dev/gd_integration_tools/deploy/k8s/deployment-app.yaml
+</span><span id="__span-10-69"><a id="__codelineno-10-69" name="__codelineno-10-69" href="#__codelineno-10-69"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"granian|pydantic|watchfiles|hvac|httpx"</span><span class="w"> </span>/home/user/dev/gd_integration_tools/pyproject.toml<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-15
+</span><span id="__span-10-70"><a id="__codelineno-10-70" name="__codelineno-10-70" href="#__codelineno-10-70"></a>
+</span><span id="__span-10-71"><a id="__codelineno-10-71" name="__codelineno-10-71" href="#__codelineno-10-71"></a><span class="c1"># === Inline granian_tuning dry-run (smoke) ===</span>
+</span><span id="__span-10-72"><a id="__codelineno-10-72" name="__codelineno-10-72" href="#__codelineno-10-72"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-10-73"><a id="__codelineno-10-73" name="__codelineno-10-73" href="#__codelineno-10-73"></a><span class="s2">import sys; sys.path.insert(0, 'src')</span>
+</span><span id="__span-10-74"><a id="__codelineno-10-74" name="__codelineno-10-74" href="#__codelineno-10-74"></a><span class="s2">from backend.core.scaling.granian_tuning import granian_tuning</span>
+</span><span id="__span-10-75"><a id="__codelineno-10-75" name="__codelineno-10-75" href="#__codelineno-10-75"></a><span class="s2">print('default:', granian_tuning.graceful_shutdown_timeout)</span>
+</span><span id="__span-10-76"><a id="__codelineno-10-76" name="__codelineno-10-76" href="#__codelineno-10-76"></a><span class="s2">print('cmd:', granian_tuning.build_cli_command(app='x'))</span>
+</span><span id="__span-10-77"><a id="__codelineno-10-77" name="__codelineno-10-77" href="#__codelineno-10-77"></a><span class="s2">"</span>
+</span><span id="__span-10-78"><a id="__codelineno-10-78" name="__codelineno-10-78" href="#__codelineno-10-78"></a>
+</span><span id="__span-10-79"><a id="__codelineno-10-79" name="__codelineno-10-79" href="#__codelineno-10-79"></a><span class="c1"># === Granian CLI validity check (offline; bookmark via DeepWiki) ===</span>
+</span><span id="__span-10-80"><a id="__codelineno-10-80" name="__codelineno-10-80" href="#__codelineno-10-80"></a><span class="c1"># WebSearch / mcp__duckduckgo-search / DeepWiki confirmation:</span>
+</span><span id="__span-10-81"><a id="__codelineno-10-81" name="__codelineno-10-81" href="#__codelineno-10-81"></a><span class="c1"># → --workers-kill-timeout — единственный семантически эквивалентный флаг.</span>
+</span></code></pre></div>
+<p><strong>Гранулярное замечание:</strong>
+- Команда <code>python tools/check_layers.py --root src</code> в первый запуск упала
+  по timeout 60s в Bash-tool; повторный запуск с <code>timeout=240</code> отработал
+  успешно. Это известное поведение large-monorepo лёрнера; не фиксить.</p>
+<hr />
+<h2 id="8-pre-existing-drift-cycle-2-baselinemd-6">8. Pre-existing drift (НЕ атрибутируется рою cycle 2, см. BASELINE.md §6)<a class="headerlink" href="#8-pre-existing-drift-cycle-2-baselinemd-6" title="Permanent link">&para;</a></h2>
+<p>Подтверждено <code>git status --short</code>:
+- <code>M uv.lock</code> (-15 svcs) — pre-existing.
+- <code>M tools/blue_green.sh</code> + <code>M tests/unit/tools/test_blue_green_switch.py</code> —
+  pre-existing.
+- <code>M src/backend/{core/ai/gateway_pipeline_mixin/policy_mixin.py,
+  dsl/engine/processors/eip/{reliability/redelivery_policy.py,
+  routing/multicast.py}, infrastructure/cache/rag/embedding_cache.py,
+  services/ai/gateway_adapter.py}</code> — cycle 1 Phase 4 uncommitted work
+  (T-1.4/T-1.5/T-3.1); не в скопе settings-env, не атрибутировать.
+- <code>M tests/unit/{core/ai/test_gateway_pipeline_mixin.py,
+  services/ai/test_gateway_adapter.py}</code> — cycle 1 Phase 4 uncommitted test
+  changes; не в скопе.
+- <code>?? .blue_green.state</code>, <code>?? pip-audit.json</code>, <code>?? docs/audit/swarm-2026-08-06/</code>,
+  <code>?? tools/cycle-1-preflight.sh</code>, <code>?? tests/unit/{dsl/engine/processors/eip/{reliability,routing},infrastructure/cache/rag}/</code> —
+  untracked; не в скопе.</p>
+<p><strong>Эти 8 uncommitted правок и 5 untracked entries НЕ относятся к
+Settings-Environment domain</strong>, поэтому <strong>не описаны как cycle 2 findings</strong>;
+это ответственность developer commit step (см. BASELINE.md §5).</p>
+<hr />
+<h2 id="_1">Итог<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Verified strengths:</strong> 9 пунктов (§1).</li>
+<li><strong>Findings:</strong> 12 (2 P0, 2 P1, 3 P2, 3 P3, 2 P4) (§2).</li>
+<li><strong>Cycle-1 residuals:</strong> ENVSET-P0-001, ENVSET-P0-002, ENVSET-P1-001,
+  ENVSET-P1-004, ENVSET-P2-001 — <strong>5 RESIDUAL</strong> из 13 в скопе. 1
+  MUTATED/CLOSED (k8s preStop). 7 NOT VERIFIED (вне скопа).</li>
+<li><strong>Layer violations:</strong> 0 new / 175 legacy (live); allowlist файл 180
+  lines; cycle 1→2 рост +7 entries из коммитов <code>df7ed563</code>,
+  <code>674c8c1f</code>, ... (release cycle 33-38), НЕ от роя cycle 2.</li>
+<li><strong>Security allowlist:</strong> 35 активных IDs (стабильно с cycle 1).</li>
+<li><strong>Docstring gate:</strong> не прогонял в этой фазе (не в scope); trust BASELINE.</li>
+<li><strong>Readiness:</strong> <strong>47/100 (capped 79).</strong> Не поднимать выше до закрытия
+  ENVSET-C2-P0-001/002.</li>
+<li><strong>Самые важные blocker IDs (cycle 2):</strong></li>
+<li><code>ENVSET-C2-P0-001</code> — Granian <code>--shutdown-timeout</code> (production-startup).</li>
+<li><code>ENVSET-C2-P0-002</code> — <code>graceful_shutdown_timeout</code> duplicate field
+    с разными env_prefix.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

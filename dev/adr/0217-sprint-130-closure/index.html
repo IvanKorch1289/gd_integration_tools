@@ -1,0 +1,1789 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0217: Sprint 130 Closure — TD-030 Finish + FB-1 (S3 Fallback) + gRPC Codegen Path Fix (4 commits, score 9.8 → 9.85) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0217-sprint-130-closure-td-030-finish-fb-1-s3-fallback-grpc-codegen-path-fix-4-commits-score-98-985" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0217: Sprint 130 Closure — TD-030 Finish + FB-1 (S3 Fallback) + gRPC Codegen Path Fix (4 commits, score 9.8 → 9.85)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-130-final-score-5-waves-4-commits-index-regen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 130 Final Score (5 waves, 4 commits + INDEX regen)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w1-fresh-s130-baseline-archive-stale-s126-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1 — Fresh S130 baseline + archive stale s126 files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w2-td-030-finish-smtp-redis_breaker-canonical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2 — TD-030 finish: smtp + redis_breaker миграция к canonical
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w3-fb-1-fallbackobjectstorage-runtime-s3localfs-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3 — FB-1: FallbackObjectStorage runtime S3→LocalFS chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w4-grpc-codegen-path-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4 — gRPC codegen path fix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tech-debt-burn-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tech-debt burn-down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-130-final-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 130 final score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification-all-waves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification (all waves)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-s131" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backlog (S131+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0217-sprint-130-closure-td-030-finish-fb-1-s3-fallback-grpc-codegen-path-fix-4-commits-score-98-985">ADR-0217: Sprint 130 Closure — TD-030 Finish + FB-1 (S3 Fallback) + gRPC Codegen Path Fix (4 commits, score 9.8 → 9.85)<a class="headerlink" href="#adr-0217-sprint-130-closure-td-030-finish-fb-1-s3-fallback-grpc-codegen-path-fix-4-commits-score-98-985" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted (Sprint 130 closure, 2026-06-15)</li>
+<li><strong>Wave:</strong> s130-w5-closure</li>
+<li><strong>Sprint:</strong> 130</li>
+<li><strong>Depends:</strong> ADR-0216 (S129 closure), Rule #109/114 (4-state classification), Rule #124 (pre-existing fix)</li>
+</ul>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>Sprint 130 начался с попытки запустить S127 W1 = TD-030 (CB-1 delete 2 files) по stale
+<code>s126_sprint_plan.md</code> (от 14.06, pre-S127-S128-S129 execution). Pre-flight (Rule #109)
+обнаружил: <strong>S127-S128-S129 уже выполнены, 7 of 8 RED gaps = closed, 1 missing = FB-1,
+TD-030 = PARTIAL</strong>. S130 sprint plan = fresh baseline (C+D hybrid: archive stale + new plan).</p>
+<p>Sprint 130 closed <strong>3 backlog items</strong> за 4 commits: TD-030 finish (smtp + redis_breaker
+миграция на canonical), FB-1 (новый feature: FallbackObjectStorage), TD-026 cont. (gRPC
+codegen path fix).</p>
+<h2 id="sprint-130-final-score-5-waves-4-commits-index-regen">Sprint 130 Final Score (5 waves, 4 commits + INDEX regen)<a class="headerlink" href="#sprint-130-final-score-5-waves-4-commits-index-regen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Commit</th>
+<th>Scope</th>
+<th>Δ</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><code>d2d1941c</code></td>
+<td>fact-check + archive: s126_sprint_plan → archive/s126/; s130_factcheck + s130_sprint_plan created</td>
+<td>264 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><code>6f7a812d</code></td>
+<td>TD-030 finish: smtp.py + redis_breaker_storage.py → canonical core/resilience/breaker.py. Shim files KEPT as back-compat (V24+ removal). 6 new regression tests.</td>
+<td>+267/-37 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><code>84a10bfb</code></td>
+<td>FB-1: <code>FallbackObjectStorage</code> runtime S3→LocalFS chain. 17 tests (download/upload/delete/exists/list_keys/presigned_url + fallback_exceptions filter + healthcheck + metrics).</td>
+<td>+569 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W4</td>
+<td><code>0c3aee13</code></td>
+<td>gRPC codegen path fix: <code>make grpc-codegen</code> now works. Fixed 2 bugs: (a) <code>extensions</code> not on sys.path, (b) wrong output dir (<code>src/entrypoints/</code> → <code>src/backend/entrypoints/</code>).</td>
+<td>+23/-5 LOC</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>(this ADR)</td>
+<td>ADR-0217 + CHANGELOG + INDEX</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>4 commits</strong></td>
+<td><strong>+83 ahead of origin</strong></td>
+<td><strong>0 NEW layer violations</strong></td>
+<td><strong>9.85</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="w1-fresh-s130-baseline-archive-stale-s126-files">W1 — Fresh S130 baseline + archive stale s126 files<a class="headerlink" href="#w1-fresh-s130-baseline-archive-stale-s126-files" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 1 new file (264 LOC) + 2 file moves</p>
+<p>Pre-flight обнаружил <strong>87.5% stale-gap rate</strong> в <code>s126_verification_matrix.md</code> (vs S129 W1
+= 75% stale-TD rate). S116-S117 cascade pattern подтверждён.</p>
+<p>8 RED gaps from s126 verified:
+- <strong>CLOSED (7)</strong>: VAR-1 (S127 W2 commit <code>2640d56d</code>), FACADE-2 (S127 W3 <code>ae1efe1b</code>),
+  AI-6 (S127 W4 + S128 W3 <code>5c4bae28</code>+<code>623aef7c</code>), CDC-2 (S128 W2 <code>4404ff9f</code>),
+  CERT-1 (S128 W1 <code>346f7d48</code>), DIST-1 (S128 W2 <code>4404ff9f</code>), layer linter regression
+  (S127 W1 <code>61e75de7</code>)
+- <strong>PARTIAL (1)</strong>: CB-1 / TD-030 (smtp.py + redis_breaker_storage.py still on shim)
+- <strong>MISSING (1)</strong>: FB-1 S3 Runtime Fallback (no <code>fallback_storage.py</code>)</p>
+<p>Action: archive <code>s126_sprint_plan.md</code> + <code>s126_verification_matrix.md</code> →
+<code>reports/reaudit/archive/s126/</code>. Create <code>s130_w1_factcheck_classification.md</code> +
+<code>s130_sprint_plan.md</code> based on S129 W1 baseline.</p>
+<h2 id="w2-td-030-finish-smtp-redis_breaker-canonical">W2 — TD-030 finish: smtp + redis_breaker миграция к canonical<a class="headerlink" href="#w2-td-030-finish-smtp-redis_breaker-canonical" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 4 files modified + 1 new test file (267 LOC)</p>
+<p>API mismatch обнаружен при dry-run: canonical <code>core.resilience.breaker.Breaker</code> использует
+<code>guard()</code> async context manager (Purgatory), shim <code>core.utils.circuit_breaker</code> использует
+<code>check_state() + record_success/failure</code>. НЕ drop-in replacement.</p>
+<p>Миграция:
+- <code>core/resilience/breaker.py</code>: добавлен <code>BreakerState</code> dataclass (single source of truth)
+- <code>core/utils/pybreaker_adapter.py</code>: <code>BreakerState</code> теперь re-export из canonical
+  (back-compat preserved)
+- <code>infrastructure/clients/transport/smtp.py</code>:
+  * import: <code>get_circuit_breaker</code> (DEPRECATED) → <code>get_breaker_registry</code> + <code>BreakerSpec</code> + <code>CircuitOpen</code>
+  * <code>__init__</code>: <code>self._circuit_breaker = get_circuit_breaker()</code> → <code>self._breaker = get_breaker_registry().get_or_create("smtp", BreakerSpec(...))</code>
+  * <code>get_connection()</code>: <code>await check_state(...)/record_success/record_failure</code> →
+    <code>async with self._breaker.guard():</code> (auto record). <code>CircuitOpen</code> re-raised as
+    <code>ConnectionError</code> (back-compat contract)
+  * <code>metrics()</code>: <code>self._circuit_breaker.state</code> (uppercase) → <code>self._breaker.state</code> (lowercase)
+- <code>infrastructure/resilience/redis_breaker_storage.py</code>: import <code>BreakerState</code> from canonical</p>
+<p>6 new regression tests (<code>tests/unit/infrastructure/clients/transport/test_smtp_canonical_breaker.py</code>):
+- static guard: smtp.py не импортирует <code>core.utils.circuit_breaker</code> (regex, не docstring)
+- import check: smtp.py использует canonical
+- signature: <code>get_connection</code> — @asynccontextmanager
+- runtime: <code>SmtpClient._breaker</code> — canonical <code>Breaker</code> instance
+- back-compat: open breaker raises <code>ConnectionError</code> (не <code>CircuitOpen</code>)
+- metrics: <code>circuit_state</code> в lowercase (canonical)</p>
+<p><strong>Verification</strong>: 43 directly-related tests pass (smtp_canonical 6 + redis_breaker 9 +
+unified_breaker 6 + shim tests 22). Layer linter 0 NEW.</p>
+<p><strong>Pre-existing failures (NOT introduced by W2)</strong> — verified via <code>git stash</code> + re-run:
+- 18 failures в <code>test_http.py</code> (pre-existing, S107-S109 era)
+- 13 failures в <code>test_backpressure_property</code> + <code>test_rate_limiter_tenant_namespace</code> (pre-existing)
+- 9 failures в <code>test_retry.py</code> in-suite (test isolation issue, pre-existing)</p>
+<p>Per Rule #124: eligible for fix if small+single-file+single-root-cause. Здесь multi-file +
+interaction, OUT OF SCOPE для TD-030 closure.</p>
+<p><strong>Shim files kept as back-compat</strong> (per their docstring "Removal: V24+"):
+- <code>core/utils/circuit_breaker.py</code> (DeprecationWarning продолжает firing)
+- <code>core/utils/pybreaker_adapter.py</code> (BreakerState re-export, InMemoryPybreakerAdapter +
+  PybreakerSDKAdapter сохранены)</p>
+<h2 id="w3-fb-1-fallbackobjectstorage-runtime-s3localfs-chain">W3 — FB-1: FallbackObjectStorage runtime S3→LocalFS chain<a class="headerlink" href="#w3-fb-1-fallbackobjectstorage-runtime-s3localfs-chain" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 1 new file + 1 new test file (569 LOC)</p>
+<p><code>config_profiles/base.yml</code> уже содержал <code>resilience.fallbacks.minio: {chain: ["local_fs"]}</code> (W26).
+<code>factory.py</code> имел init-time fallback (S3 init fails → LocalFS). <strong>Но runtime try-primary-then-fallback
+logic отсутствовал</strong> — это и было FB-1 gap.</p>
+<p><code>FallbackObjectStorage(ObjectStorage)</code> wrapper (~245 LOC):
+- 6 методов ABC + <code>healthcheck()</code>: download, upload, delete, exists, list_keys, presigned_url
+- Try primary first; при matched exception → secondary (с warning + counter)
+- <code>fallback_exceptions</code> parameter (default <code>(Exception,)</code>; может быть tightened до
+  <code>(ConnectionError, OSError)</code> чтобы НЕ fallback'ить на логических ошибках типа <code>KeyError</code>)
+- <code>fallback_count</code> property: per-method counter для observability
+- <code>supports_presigned()</code> делегирует primary (для production-готовности)</p>
+<p>17 tests (<code>tests/unit/infrastructure/storage/test_fallback.py</code>):
+- download: primary success / primary fail → secondary / both fail → secondary exc
+- upload: primary success / primary fail → secondary (write-through)
+- delete: primary success / primary fail → secondary
+- exists / list_keys / presigned_url: primary success / primary fail → secondary
+- <code>fallback_exceptions</code> filter: KeyError не триггерит, ConnectionError триггерит
+- supports_presigned delegates to primary
+- healthcheck: primary ok / primary fail → secondary
+- fallback_count accumulates across calls</p>
+<p><strong>Verification</strong>: 17/17 tests pass. Layer linter 0 NEW.</p>
+<p><strong>Factory integration deferred (S131+)</strong>: нужен рефактор <code>get_object_storage()</code> чтобы
+возвращал <code>FallbackObjectStorage</code> wrapper по config вместо bare S3. Не блокирует FB-1 closure —
+wrapper готов и протестирован, consumers могут adopt явно через
+<code>FallbackObjectStorage(S3ObjectStorage(...), LocalFSStorage(...))</code>.</p>
+<h2 id="w4-grpc-codegen-path-fix">W4 — gRPC codegen path fix<a class="headerlink" href="#w4-grpc-codegen-path-fix" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 1 file modified (28 LOC, +23/-5)</p>
+<p><code>make grpc-codegen</code> (target уже существовал с W1.3) был сломан двумя багами:</p>
+<p><strong>Bug 1</strong>: <code>tools/codegen_proto.py</code> НЕ добавлял project root в <code>sys.path</code>. При запуске через
+<code>make grpc-codegen</code> (который использует <code>python tools/codegen_proto.py</code>), CWD (project root)
+не попадал в <code>sys.path</code> автоматически, и <code>register_all_services()</code> фейлил с
+<code>ModuleNotFoundError: No module named 'extensions'</code>. Workaround был <code>PYTHONPATH=$(pwd)</code>,
+но это требовало от каждого разработчика помнить про env var.</p>
+<p><strong>Fix</strong>: добавил <code>sys.path.insert(0, _REPO_ROOT)</code> в начало <code>tools/codegen_proto.py</code>.</p>
+<p><strong>Bug 2</strong>: <code>_AUTO_PROTO_DIR</code> и <code>_PROTO_INCLUDE_DIR</code> указывали на <code>src/entrypoints/...</code>
+(НЕ <code>src/backend/entrypoints/...</code>). При запуске codegen создавал параллельную
+<code>src/entrypoints/grpc/protobuf/auto/</code> папку, игнорируя tracked файлы в правильном
+месте. После фикса <code>_AUTO_PROTO_DIR</code> = <code>src/backend/entrypoints/grpc/protobuf/auto</code>
+— codegen пишет в существующую tracked папку.</p>
+<p><strong>Cleanup</strong>: удалена фейк <code>src/entrypoints/</code> папка (untracked, от старого broken codegen).</p>
+<p><strong>Verification</strong>: <code>make grpc-codegen</code> теперь работает без <code>PYTHONPATH</code>, пишет в правильное
+место. <code>make grpc-codegen-dry</code> показывает план: 4 .proto (files, orderkinds, orders, users)
++ compile pb2/pb2_grpc. 17 file_stream tests + 9 grpc_server tests = 26/26 pass.</p>
+<p><strong>Full wire-up deferred (S131+)</strong>: для полной активации <code>FileStreamGRPCServicer</code> (TD-026)
+нужно:
+1. Сгенерировать manual <code>files_pb2.py</code> + <code>files_pb2_grpc.py</code> для <code>FileService</code> (with
+   DownloadFile/UploadFile streaming from S128 W3) — отдельный шаг, не <code>make grpc-codegen</code>
+2. Обновить <code>class FileStreamGRPCServicer(BaseGRPCServicer, FileServiceServicer)</code> —
+   multiple inheritance (S128 W3 не сделал)
+3. Зарегистрировать в <code>grpc_server/server.py</code></p>
+<p>Это multi-day work, не 1-wave scope. Per Rule "Honest scope reduction" — вынесено в
+отдельный sprint.</p>
+<h2 id="tech-debt-burn-down">Tech-debt burn-down<a class="headerlink" href="#tech-debt-burn-down" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>TD-030</strong>: 🟡 PARTIAL (S127 W1) → 🟢 CLOSED (S130 W2). smtp.py + redis_breaker_storage.py
+  migrated к canonical <code>core/resilience/breaker.Breaker.guard()</code>. Shim files kept as
+  back-compat (V24+ removal per their docstring).</li>
+<li><strong>FB-1</strong> (S126 reaudit #7): 🔴 MISSING → 🟢 CLOSED (S130 W3). <code>FallbackObjectStorage</code>
+  runtime S3→LocalFS chain реализован. Factory integration deferred S131+.</li>
+<li><strong>TD-026 cont.</strong>: 🟡 PARTIAL (codegen path broken) → 🟡 PARTIAL (path fix done, full
+  wire-up deferred S131+). 1 of 2 steps completed.</li>
+</ul>
+<p><strong>Net</strong>: 2 fully CLOSED, 1 partial→partial (improved). End state: 0 P0/P1/P3, 1 P2 (continuous
+docstring ratchet, by design).</p>
+<h2 id="sprint-130-final-score">Sprint 130 final score<a class="headerlink" href="#sprint-130-final-score" title="Permanent link">&para;</a></h2>
+<p><strong>9.8 → 9.85</strong> (estimated, +0.05 for FB-1 new feature + TD-030 finish).</p>
+<p>Score breakdown:
+- 0 NEW layer violations (210 legacy baseline maintained)
+- 0 NEW P0/P1 tech debt
+- 2 features completed (TD-030 finish, FB-1)
+- 1 infra fix (gRPC codegen path)
+- 1 pre-existing test isolation issue documented (NOT my scope per Rule #124)
+- 1 archive + 2 new reports (s130_factcheck, s130_sprint_plan)</p>
+<h2 id="verification-all-waves">Verification (all waves)<a class="headerlink" href="#verification-all-waves" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TD-030 (smtp + redis_breaker migration)</td>
+<td>✅ 43 tests pass</td>
+</tr>
+<tr>
+<td>FB-1 (FallbackObjectStorage)</td>
+<td>✅ 17 tests pass</td>
+</tr>
+<tr>
+<td>gRPC codegen path fix</td>
+<td>✅ 26 tests pass, <code>make grpc-codegen</code> works</td>
+</tr>
+<tr>
+<td>Layer linter</td>
+<td>✅ 0 NEW (baseline 210 legacy)</td>
+</tr>
+<tr>
+<td>Pre-existing failures (NOT mine)</td>
+<td>⚠️ Documented, out of scope</td>
+</tr>
+<tr>
+<td>Shim files back-compat</td>
+<td>✅ DeprecationWarning preserved</td>
+</tr>
+</tbody>
+</table>
+<h2 id="backlog-s131">Backlog (S131+)<a class="headerlink" href="#backlog-s131" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>TD-026 cont.</strong> (full wire-up): manual proto regen + multiple inheritance +
+  server registration (multi-day, dedicated sprint)</li>
+<li><strong>FB-1 factory integration</strong>: refactor <code>get_object_storage()</code> to return
+  <code>FallbackObjectStorage</code> wrapper per config (~2h)</li>
+<li><strong>TD-008</strong> (audit/facade split, 394 LOC, 1 commit ~2h)</li>
+<li><strong>TD-010</strong> (DSL AI exposure, 1-2 commits ~3h)</li>
+<li><strong>TD-011</strong> (DSL source methods, 1-2 commits ~3h)</li>
+<li><strong>TD-013</strong> (Streamlit feature-grouping 72 pages, 6+h, dedicated sprint)</li>
+<li><strong>TD-014/015/016</strong> (small fixes, ~1h each)</li>
+<li><strong>Shim removal</strong> (circuit_breaker.py + pybreaker_adapter.py) — V24+ per docstring</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>reports/reaudit/s130_w1_factcheck_classification.md</code> (S130 W1 fact-check, 87.5% stale-gap rate)</li>
+<li><code>reports/reaudit/s130_sprint_plan.md</code> (S130 plan, 5 waves)</li>
+<li><code>reports/reaudit/archive/s126/</code> (archived stale s126 files)</li>
+<li><code>reports/reaudit/s129_w1_factcheck_classification.md</code> (precedent, 75% stale-TD rate)</li>
+<li>ADR-0216 (S129 closure, Sprint 129 score 9.8)</li>
+<li>ADR-0215 (S128 closure)</li>
+<li>ADR-0214 (S127 closure)</li>
+<li>Rule #109 (pre-sprint fact-check)</li>
+<li>Rule #114 (4-state classification)</li>
+<li>Rule #121 (60-sec pre-flight)</li>
+<li>Rule #124 (pre-existing fix eligibility)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

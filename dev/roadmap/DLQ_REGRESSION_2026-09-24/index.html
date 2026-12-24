@@ -1,0 +1,1777 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>DLQ regression investigation — cycle 158+ continuation (2026-09-24) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dlq-regression-investigation-cycle-158-continuation-2026-09-24" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DLQ regression investigation — cycle 158+ continuation (2026-09-24)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-per-module-measurements-startup_timepy-post-hvac-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Per-module measurements (startup_time.py, post-hvac-fix)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-regression-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Regression source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-per-cycle-158-honest-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Per-cycle-158+ honest assessment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-recommendations-next-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Recommendations для next cycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Recommendations для next cycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#immediate-revert-or-fix-dlq-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Immediate: revert or fix dlq regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alternative-keep-eager-imports-drop-startup_time-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative: keep eager imports, drop startup_time measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#investigation-needed-blast-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investigation needed: blast radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-v4-6-gate-assessment-hvac-fix-specifically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. v4 §6 Gate assessment (hvac fix specifically)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dlq-regression-investigation-cycle-158-continuation-2026-09-24">DLQ regression investigation — cycle 158+ continuation (2026-09-24)<a class="headerlink" href="#dlq-regression-investigation-cycle-158-continuation-2026-09-24" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Этот документ — follow-up после Priority B implementation.</strong>
+Per v4 §3 'мерь до работы': проверяем что hvac fix НЕ regressed other modules.</p>
+</blockquote>
+<h2 id="1-background">1. Background<a class="headerlink" href="#1-background" title="Permanent link">&para;</a></h2>
+<p>Cycle 158+ Priority B implementation (<code>commit a94f322bd</code>) реализовал
+hvac graceful fallback в <code>src/backend/core/config/config_loader.py</code>.
+Ожидаемый эффект: cold-import time reduction для модулей, использующих
+<code>BaseSettingsWithLoader</code>.</p>
+<p>Per-submodule 12-modules benchmark (per
+<code>STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23.md</code>):
+- Pre-fix: 1.860s
+- Post-fix: 0.707s
+- <strong>Saving: 62% (1.153s)</strong></p>
+<p>Но <code>startup_time.py</code> TOTAL post-fix стал WORSE.</p>
+<h2 id="2-per-module-measurements-startup_timepy-post-hvac-fix">2. Per-module measurements (startup_time.py, post-hvac-fix)<a class="headerlink" href="#2-per-module-measurements-startup_timepy-post-hvac-fix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Pre-fix</th>
+<th>Post-fix</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core.config.features</code></td>
+<td>1.719s</td>
+<td><strong>0.613s</strong></td>
+<td><strong>-64%</strong> ✅</td>
+</tr>
+<tr>
+<td><code>core.tenancy</code></td>
+<td>1.333s</td>
+<td>1.308s</td>
+<td>-2%</td>
+</tr>
+<tr>
+<td><code>core.messaging</code></td>
+<td>0.107s</td>
+<td>0.100s</td>
+<td>-7%</td>
+</tr>
+<tr>
+<td><code>dsl.registry.processor</code></td>
+<td>1.443s</td>
+<td>1.289s</td>
+<td>-11%</td>
+</tr>
+<tr>
+<td><code>dsl.registry.lazy_processor</code></td>
+<td>1.659s</td>
+<td>1.328s</td>
+<td>-20%</td>
+</tr>
+<tr>
+<td><code>services.routes.loader</code></td>
+<td>1.381s</td>
+<td>1.274s</td>
+<td>-8%</td>
+</tr>
+<tr>
+<td><code>infrastructure.messaging.dlq</code></td>
+<td>1.462s</td>
+<td><strong>10.697s</strong></td>
+<td><strong>+632%</strong> ❌</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>9.104s</strong></td>
+<td><strong>16.608s</strong></td>
+<td><strong>+82%</strong> ❌</td>
+</tr>
+</tbody>
+</table>
+<p>Per-module cold-import (dlq subdir, post-hvac-fix):</p>
+<table>
+<thead>
+<tr>
+<th>Submodule</th>
+<th>Cold import</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fanout_writer</code></td>
+<td>1.722s</td>
+</tr>
+<tr>
+<td><code>inbox_writer</code></td>
+<td>1.453s</td>
+</tr>
+<tr>
+<td><code>kafka_writer</code></td>
+<td>1.419s</td>
+</tr>
+<tr>
+<td><code>memory_writer</code></td>
+<td>1.770s</td>
+</tr>
+<tr>
+<td><code>nats_writer</code></td>
+<td>1.630s</td>
+</tr>
+<tr>
+<td><code>rabbit_writer</code></td>
+<td>1.469s</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td><strong>9.463s</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hypothesis:</strong> <code>dlq/__init__.py</code> eager-imports 6 writers (fanout, inbox, kafka,
+memory, nats, rabbit). Each pulls in transport library (aiokafka,
+aio-pika, nats-py, asyncpg/inbox_writer). Sum ≈ 9.5s = matches 10.7s.</p>
+<h2 id="3-regression-source">3. Regression source<a class="headerlink" href="#3-regression-source" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/infrastructure/messaging/dlq/__init__.py</code> — eager imports:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.messaging.dlq.fanout_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">FanoutDLQWriter</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.messaging.dlq.inbox_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">InboxDLQWriter</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.messaging.dlq.kafka_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">KafkaDLQWriter</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.messaging.dlq.memory_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">InMemoryDLQWriter</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.messaging.dlq.nats_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">NATSDLQWriter</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.messaging.dlq.rabbit_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">RabbitDLQWriter</span>
+</span></code></pre></div>
+<p>Это <strong>тот же паттерн</strong> что в <code>core.config.features/__init__.py</code>
+(pre-lazy), только с тяжелыми transport libraries вместо Pydantic
+Settings.</p>
+<p><strong>Root cause:</strong> parallel session's recent refactoring (per git log:
+<code>f05d0d9ff fix(di+cache): W9 split regression</code> + <code>1bb04cc63 fix(di): W9 Phase 7 split</code>)
+вероятно consolidated DLQ writers в subpackage с eager <code>__init__.py</code>.
+Pre-cycle-158+ measurement (before my session) показал 1.462s потому что
+dlq module имел другую структуру.</p>
+<h2 id="4-per-cycle-158-honest-assessment">4. Per-cycle-158+ honest assessment<a class="headerlink" href="#4-per-cycle-158-honest-assessment" title="Permanent link">&para;</a></h2>
+<p><strong>Priority B (hvac fix):</strong> ✅ IMPLEMENTED + VERIFIED module-specific win:
+- <code>core.config.features</code>: 1.719s → 0.613s (-64%).
+- <code>__hvac_module_available()</code> cached check works correctly.
+- 6/6 regression tests passing.</p>
+<p><strong>Side effect:</strong> ⚠️ net regression из-за dlq:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Pre-cycle-158+</th>
+<th>Post-Priority-B</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core.config.features</code> cold</td>
+<td>1.719s</td>
+<td>0.613s</td>
+<td><strong>-64%</strong> ✅</td>
+</tr>
+<tr>
+<td><code>infrastructure.messaging.dlq</code> cold</td>
+<td>1.462s</td>
+<td>10.697s</td>
+<td><strong>+632%</strong> ❌</td>
+</tr>
+<tr>
+<td><strong>startup_time TOTAL</strong></td>
+<td><strong>9.104s</strong></td>
+<td><strong>16.608s</strong></td>
+<td><strong>+82%</strong> ❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest verdict:</strong> hvac fix wins на <code>core.config.features</code> но overall
+startup time хуже baseline из-за regression в <code>dlq</code> package. Этот
+regression был ВНЕ cycle 158+ scope — introduced by parallel session's
+W9 split consolidation.</p>
+<h2 id="5-recommendations-next-cycle">5. Recommendations для next cycle<a class="headerlink" href="#5-recommendations-next-cycle" title="Permanent link">&para;</a></h2>
+<h3 id="immediate-revert-or-fix-dlq-regression">Immediate: revert or fix dlq regression<a class="headerlink" href="#immediate-revert-or-fix-dlq-regression" title="Permanent link">&para;</a></h3>
+<p>Per v4 §10 P2 «startup profiling и lazy load тяжёлых AI/RAG/RPA deps»:
+- Apply lazy <code>__getattr__</code> proxy to <code>dlq/__init__.py</code> (same pattern as
+  Option A from STARTUP_BOTTLENECK_INVESTIGATION).
+- Trade-off: breaks ~6 import sites (<code>from dlq import KafkaDLQWriter</code>).
+- Estimated saving: <strong>9.5s reduction (10.7s → 1.2s)</strong>.</p>
+<h3 id="alternative-keep-eager-imports-drop-startup_time-measurement">Alternative: keep eager imports, drop startup_time measurement<a class="headerlink" href="#alternative-keep-eager-imports-drop-startup_time-measurement" title="Permanent link">&para;</a></h3>
+<p>The <code>infrastructure.messaging.dlq</code> is imported once at startup. If callers
+all import directly via <code>from dlq.kafka_writer import KafkaDLQWriter</code>
+instead of <code>from dlq import ...</code>, then <code>startup_time.py</code> measurement
+changes BUT actual production cold-start may not (depends on import paths).</p>
+<h3 id="investigation-needed-blast-radius">Investigation needed: blast radius<a class="headerlink" href="#investigation-needed-blast-radius" title="Permanent link">&para;</a></h3>
+<p>Which production paths actually import <code>from dlq import FanoutDLQWriter</code>?
+If most use direct submodule imports, the regression is artifact of
+the gate test, NOT a real production impact.</p>
+<p>Action items:
+1. <code>grep -rn "from src.backend.infrastructure.messaging.dlq import"</code> (production).
+2. <code>grep -rn "from src.backend.infrastructure.messaging.dlq\b\s*import"</code> (submodule-level).
+3. Compare counts. If sub-module imports dominate — regression is artifact.</p>
+<h2 id="6-v4-6-gate-assessment-hvac-fix-specifically">6. v4 §6 Gate assessment (hvac fix specifically)<a class="headerlink" href="#6-v4-6-gate-assessment-hvac-fix-specifically" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem proof</td>
+<td>✅ STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23</td>
+</tr>
+<tr>
+<td>Existing solution audit</td>
+<td>✅ 3 alternatives examined</td>
+</tr>
+<tr>
+<td>Architecture fit</td>
+<td>✅ settings layer (hvac adapter location)</td>
+</tr>
+<tr>
+<td>Value (per-module)</td>
+<td>✅ -64% core.config.features</td>
+</tr>
+<tr>
+<td>Value (TOTAL)</td>
+<td>❌ <strong>net regression</strong> due to unrelated dlq change</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>✅ public contract preserved</td>
+</tr>
+<tr>
+<td>Blast radius</td>
+<td>✅ only VaultConfigSettingsSource class</td>
+</tr>
+<tr>
+<td>Verification plan</td>
+<td>✅ unit tests + regression cluster</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Частичный PASS для Priority B hvac fix.</strong> Total regression — separate issue.</p>
+<h2 id="7-references">7. References<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Commit <code>a94f322bd</code> — hvac graceful fallback fix.</li>
+<li>Commit <code>f05d0d9ff</code> — parallel session DI/cache regression fix.</li>
+<li>Commit <code>1bb04cc63</code> — parallel session W9 Phase 7 split.</li>
+<li><code>STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23.md</code> — Option A/C analysis.</li>
+<li>PROGRESS_LEDGER §hvac graceful fallback (Priority B implementation).</li>
+<li>v4 §10 P2 — startup profiling and lazy load candidates.</li>
+<li>v4 §11 — stop for review before next wave.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

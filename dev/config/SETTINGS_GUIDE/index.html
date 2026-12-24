@@ -1,0 +1,2583 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Settings Guide (Sprint 171 — M6.1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#settings-guide-sprint-171-m61" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Settings Guide (Sprint 171 — M6.1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-classes-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings classes (30+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants-ponytail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants (Ponytail)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr-0372" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет источников (ADR-0372)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hot-reload-d-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hot-reload (D-rule)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphql-adr-0400" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GraphQL-интроспекция (ADR-0400)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consul-integration-d-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consul integration (D-rule)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yaml-config-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YAML config profiles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="YAML config profiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-adr-0375" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Покрытие yaml-групп (ADR-0375)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merged-adr-0375" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merged-валидация профиля (ADR-0375)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feature-db_call_procedure_enabled-adr-0389" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature-флаг db_call_procedure_enabled (ADR-0389)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#env-adr-0377" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Профили без env-плейсхолдеров (ADR-0377)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#waf-allowlist-adr-0377" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WAF allowlist и внешние интеграции (ADR-0377)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-adr-0407" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прод-значения: контракты (ADR-0407)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jwt-adr-0411" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JWT: алгоритм, ключи и режим (ADR-0411)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sidecar-dns-endpoint-adr-0412" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sidecar-DNS и endpoint-контракты (ADR-0412)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constants-adr-0377" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Секция constants (ADR-0377)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#granian-adr-0377" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Секция granian (ADR-0377)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr-0375" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Константы как конфигурация (ADR-0375)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr-0373-adr-0375" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Секреты (ADR-0373 / ADR-0375)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Секреты (ADR-0373 / ADR-0375)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#env-adr-0385" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        env-ключи с наследованием (ADR-0385)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsn-adr-0385" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Внешние БД: DSN и креды (ADR-0385)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#waf-policy-adr-0385" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WAF-policy по умолчанию (ADR-0385)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-rules-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-rules (Configuration)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="settings-guide-sprint-171-m61">Settings Guide (Sprint 171 — M6.1)<a class="headerlink" href="#settings-guide-sprint-171-m61" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Конфигурация, hot-reload, secrets, constants.</strong>
+30+ pydantic-settings модулей + Consul integration + file fallback.</p>
+</blockquote>
+<h2 id="_1">Архитектура<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Источники (по приоритету):
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  init → env → Vault → Consul → YAML → .env → file-secrets
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                    ↓
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>            ConfigLoader (pydantic-settings)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                    ↓
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>              @lru_cache singleton
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>                    ↓
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        Hot-reload (watchfiles → on_reload → Settings.reload())
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                    ↓
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>              Services consume
+</span></code></pre></div>
+<p><strong>Слои:</strong>
+1. <strong>YAML profiles</strong> — <code>config_profiles/{base,dev,dev_light,prod,staging}.yml</code> (2025 lines, 152 top-level keys)
+2. <strong>ConfigLoader</strong> — loads + merges base + env-specific
+3. <strong>pydantic-settings</strong> — 30+ typed <code>*Settings</code> classes (<code>BaseSettings</code>)
+4. <strong>Singleton</strong> — <code>@lru_cache</code> for each settings class
+5. <strong>Hot-reload</strong> — <code>src/backend/core/config/hot_reload.py</code> (watchfiles)
+6. <strong>Consul</strong> — opt-in runtime-config source (fail-silent fallback)</p>
+<h2 id="settings-classes-30">Settings classes (30+)<a class="headerlink" href="#settings-classes-30" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Class</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/config/settings.py</code></td>
+<td><code>Settings</code></td>
+<td>Top-level aggregator</td>
+</tr>
+<tr>
+<td><code>core/config/base.py</code></td>
+<td><code>AppBaseSettings</code></td>
+<td>App defaults</td>
+</tr>
+<tr>
+<td><code>core/config/ai.py</code></td>
+<td><code>AIProvidersSettings</code></td>
+<td>OpenAI/MiniMax/etc.</td>
+</tr>
+<tr>
+<td><code>core/config/database.py</code></td>
+<td><code>DatabaseConnectionSettings</code></td>
+<td>SQLAlchemy</td>
+</tr>
+<tr>
+<td><code>core/config/clickhouse.py</code></td>
+<td><code>ClickHouseSettings</code></td>
+<td>Analytics</td>
+</tr>
+<tr>
+<td><code>core/config/elasticsearch.py</code></td>
+<td><code>ElasticsearchSettings</code></td>
+<td>Search</td>
+</tr>
+<tr>
+<td><code>core/config/influxdb.py</code></td>
+<td><code>InfluxDBSettings</code></td>
+<td>Time-series</td>
+</tr>
+<tr>
+<td><code>core/config/mongo.py</code></td>
+<td><code>MongoConnectionSettings</code></td>
+<td>NoSQL</td>
+</tr>
+<tr>
+<td><code>core/config/rag.py</code></td>
+<td><code>RAGSettings</code></td>
+<td>RAG pipeline</td>
+</tr>
+<tr>
+<td><code>core/config/security.py</code></td>
+<td><code>SecureSettings</code></td>
+<td>Auth/AuthZ</td>
+</tr>
+<tr>
+<td><code>core/config/services.py</code></td>
+<td><code>CacheSettings</code>, <code>FileStorageSettings</code></td>
+<td>Caching + storage</td>
+</tr>
+<tr>
+<td><code>core/config/plugin_loader.py</code></td>
+<td><code>PluginLoaderSettings</code></td>
+<td>Plugin discovery</td>
+</tr>
+<tr>
+<td><code>core/config/express.py</code></td>
+<td><code>ExpressSettings</code></td>
+<td>API express</td>
+</tr>
+<tr>
+<td><code>core/config/lineage.py</code></td>
+<td><code>LineageSettings</code></td>
+<td>Data lineage</td>
+</tr>
+<tr>
+<td><code>core/config/dsl.py</code></td>
+<td><code>DSLSettings</code></td>
+<td>DSL routing</td>
+</tr>
+<tr>
+<td><code>core/config/cert_store.py</code></td>
+<td><code>CertStoreSettings</code></td>
+<td>TLS certs</td>
+</tr>
+<tr>
+<td><code>core/config/external_apis/*.py</code></td>
+<td><code>*APISettings</code></td>
+<td>External API configs</td>
+</tr>
+<tr>
+<td><code>core/config/consul_config.py</code></td>
+<td><code>ConsulConfig</code></td>
+<td>Consul source</td>
+</tr>
+<tr>
+<td><code>core/config/workflow.py</code></td>
+<td><code>WorkflowSettings</code></td>
+<td>Temporal/LiteTemporal</td>
+</tr>
+<tr>
+<td><code>core/config/http_base.py</code></td>
+<td><code>HttpBaseSettings</code></td>
+<td>HTTP defaults</td>
+</tr>
+<tr>
+<td><code>core/config/constants.py</code></td>
+<td><code>Constants</code></td>
+<td>Static constants</td>
+</tr>
+</tbody>
+</table>
+<h2 id="constants-ponytail">Constants (Ponytail)<a class="headerlink" href="#constants-ponytail" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/core/config/constants.py</code> — <code>Constants</code> dataclass:
+- <code>ROOT_DIR</code>, <code>MOSCOW_TZ</code>, <code>RETRY_EXCEPTIONS</code>, <code>CHECK_SERVICES_JOB</code>, <code>INITIAL_DELAY</code>
+- Re-exports from <code>_resilience_consts.py</code>:
+  - <code>DEFAULT_CB_FAILURE_THRESHOLD</code>, <code>DEFAULT_CB_FAST_FAILURE_THRESHOLD</code>
+  - <code>DEFAULT_CB_RECOVERY_SECONDS</code>, <code>DEFAULT_CB_FAST_RECOVERY_SECONDS</code>
+  - <code>DEFAULT_RETRY_MAX_ATTEMPTS</code>, <code>DEFAULT_RETRY_INITIAL_BACKOFF</code>
+  - <code>DEFAULT_RETRY_BACKOFF_MULTIPLIER</code>, <code>DEFAULT_RETRY_JITTER</code></p>
+<p><strong>Ponytail rule</strong>: параметры processors (timeout, max_iterations) имеют sensible defaults в kwarg, не магические числа из constants.</p>
+<p>Значения, которые действительно требуют настройки (retry/CB-пороги,
+интервалы), вынесены в YAML — см. «Константы как конфигурация (ADR-0375)».</p>
+<h2 id="adr-0372">Приоритет источников (ADR-0372)<a class="headerlink" href="#adr-0372" title="Permanent link">&para;</a></h2>
+<p><code>BaseSettingsWithLoader.settings_customise_sources</code> — единственное место,
+где задан порядок. <strong>Выше = приоритетнее</strong> (побеждает остальных):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Источник</th>
+<th>Что задаёт</th>
+<th>Как включается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>init-параметры</td>
+<td><code>Settings(...)</code> / <code>SomeSettings(value=...)</code></td>
+<td>всегда</td>
+</tr>
+<tr>
+<td>2</td>
+<td>env процесса</td>
+<td>реальные переменные окружения</td>
+<td>всегда</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Vault (KV v2)</td>
+<td>секреты (<code>vault.enabled: true</code>)</td>
+<td><code>vault.enabled</code> / <code>VAULT_ENABLED</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Consul KV</td>
+<td>runtime-конфиг, префикс <code>runtime/{yaml_group}/</code></td>
+<td><code>CONSUL_ENABLED=true</code> + <code>CONSUL_ADDR</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>YAML</td>
+<td>несекретная конфигурация</td>
+<td><code>config_profiles/base.yml</code> + overlay профиля</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>.env</code></td>
+<td><strong>только секреты</strong> (см. <code>.env.example</code>)</td>
+<td>файл <code>&lt;repo_root&gt;/.env</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>file-based secrets</td>
+<td>docker/secrets-файлы</td>
+<td>всегда</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Что перекрывает что:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Перекрывается</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>env процесса</td>
+<td>всё</td>
+<td>в т.ч. переменные из <code>.env</code>, если значение отличается от файла</td>
+</tr>
+<tr>
+<td>Vault</td>
+<td>YAML, <code>.env</code>, file-secrets</td>
+<td>секреты Vault важнее локального файла</td>
+</tr>
+<tr>
+<td>Consul</td>
+<td>YAML, <code>.env</code>, file-secrets</td>
+<td>runtime-конфиг важнее статичного YAML</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td><code>.env</code>, file-secrets</td>
+<td>несекретные значения живут только здесь</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>file-secrets</td>
+<td>заполняет лишь то, чего нет в YAML/Consul/Vault</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Важно про <code>.env</code>:</strong></p>
+<ul>
+<li><code>.env</code> — <strong>отдельный источник с приоритетом №6</strong>, а не подмена
+  окружения: значения из файла не перебивают YAML/Vault/Consul.
+  Значение из <code>.env</code>, совпадающее с реальной переменной окружения,
+  считается реальной переменной (окружение приоритетнее файла).</li>
+<li><code>.env</code> читается явно: <code>load_env_file()</code> /
+  <code>ensure_env_file_loaded()</code> в <code>config_loader.py</code>; точка загрузки — <strong>вход
+  в цепочку источников</strong> (<code>settings_customise_sources</code>), а не импорт
+  модуля. CLI может вызвать <code>load_env_file()</code> раньше — вызов идемпотентный.</li>
+<li>Секреты в YAML быть не должно — гейт <code>tools/config_audit.py</code> и
+  <code>tools/check_env_example.py --secrets-only</code>.</li>
+</ul>
+<p><strong>Порядок загрузки в runtime:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>init → env → Vault → Consul → YAML → .env → file-secrets
+</span></code></pre></div>
+<p><strong>Fail-closed / fail-soft:</strong></p>
+<ul>
+<li>YAML — <strong>fail-closed</strong>: нет <code>config_profiles/{profile}.yml</code> → <code>RuntimeError</code>
+  на старте (тихий откат на дефолты запрещён);</li>
+<li>Vault / Consul — <strong>fail-soft</strong>: недоступны → источник отдаёт <code>{}</code>,
+  конфигурация собирается из остальных.</li>
+</ul>
+<h2 id="hot-reload-d-rule">Hot-reload (D-rule)<a class="headerlink" href="#hot-reload-d-rule" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/core/config/hot_reload.py</code>:
+- <code>watchfiles.awatch</code> background task on <code>config_profiles/</code> (абсолютные
+  пути от корня репозитория — не зависят от CWD)
+- Debounce window 0.5s
+- Валидация падает → старая версия остаётся
+- Audit emit для всех reload events
+- Feature-flag: <code>feature_flags.route_loader_hot_reload</code> (default OFF до staging)</p>
+<p><strong><code>Settings.reload()</code> (ADR-0372):</strong> перечитывает все источники, сбрасывает
+YAML-кэш и кэш секретов Vault, пересоздаёт вложенные <code>Settings</code> и
+модульные синглтоны и обновляет их <strong>in-place</strong> (ссылки потребителей
+не ломаются). Отчёт: <code>{"reloaded": [...], "failed": [...]}</code>.</p>
+<p><strong>Честный отчёт:</strong> <code>POST /api/v1/admin/config/reload</code> возвращает
+<code>succeeded</code>/<code>failed</code>/<code>callbacks</code>/<code>ok</code>; отсутствие <code>settings.reload()</code> или
+ошибка callback'а — это <strong>ошибка</strong> (<code>failed</code> непустой), а не «успех».</p>
+<p><strong>Предел hot-reload: пулы БД не пересоздаются (ADR-0385, ADR-0400).</strong>
+SQLAlchemy
+<code>engine</code>/<code>pool</code> печётся при создании (<code>DatabaseInitializer</code>,
+<code>ExternalDatabaseRegistry</code>), поэтому изменение <code>database.*</code> /
+<code>external_databases.*</code> в YAML <strong>не применяется к живому пулу</strong> — нужен
+<strong>рестарт процесса</strong>. Hot-reload перечитывает настройки, но уже
+созданный engine продолжает использовать старые <code>pool_size</code>,
+<code>pool_timeout</code>, DSN и т.д. Операторам это фиксировано явно (ADR-0385),
+чтобы правка YAML не выглядела применённой.</p>
+<p>С ADR-0400 отчёт reload'а содержит поле <code>restart_required</code> со списком
+секций (<code>database.*</code>, <code>external_databases.*</code>) и сопровождается
+WARNING-логом — «молчаливый» reload без такого предупреждения больше не
+возможен. Подробнее — <a href="../HOT_RELOAD/">HOT_RELOAD.md</a>.</p>
+<h2 id="graphql-adr-0400">GraphQL-интроспекция (ADR-0400)<a class="headerlink" href="#graphql-adr-0400" title="Permanent link">&para;</a></h2>
+<p>Ключ <code>graphql.enable_introspection</code> (секция <code>graphql</code> в
+<code>config_profiles/*.yml</code>) теперь <strong>подключён</strong> к рантайму: раньше правило
+срабатывало только по окружению, и конфиг был «не подключён» — значение
+из профиля ни на что не влияло.</p>
+<p>Интроспекция (<code>__schema</code> / <code>__type</code>) разрешена <strong>только</strong> при
+одновременном выполнении <strong>обоих</strong> условий:</p>
+<ol>
+<li><code>graphql.enable_introspection == true</code>;</li>
+<li><code>app.environment == "development"</code>.</li>
+</ol>
+<p>В staging/prod интроспекция запрещена независимо от флага
+(<code>NoIntrospectionRule</code> в <code>src/backend/entrypoints/graphql/graphql_guards.py</code>).
+Если конфиг недоступен — fail-closed (запрет).</p>
+<p>Профильный гейт (<code>core/config/validator/profile_merge.py</code>) в
+prod/staging поднимает <strong>CRITICAL</strong>, если
+<code>graphql.enable_introspection: true</code> (<code>graphql.introspection_enabled_in_prod</code>).
+В <code>config_profiles/prod.yml</code> ключ выключен явно.</p>
+<blockquote>
+<p>Ограничение: корневой <code>Settings</code> (<code>core/config/settings.py</code>) не отдаёт
+секцию <code>graphql</code> — <code>settings.graphql.enable_introspection</code> требует
+одной строки в корневом агрегаторе (вне зоны волны 20); сейчас
+используется модельный синглтон
+<code>core.config.services.graphql.graphql_settings</code>.</p>
+</blockquote>
+<h2 id="consul-integration-d-rule">Consul integration (D-rule)<a class="headerlink" href="#consul-integration-d-rule" title="Permanent link">&para;</a></h2>
+<p><strong>2 integration points:</strong>
+1. <code>ConsulCertBackend</code> (<code>src/backend/infrastructure/security/cert_store/backend_consul.py</code>)
+   - Cert store: Consul KV v2 с <code>pem</code>, <code>fingerprint</code>, <code>expires_at</code>
+   - History: single-element (Consul KV v2 не имеет native history)
+   - Lazy import + fail-silent (если Consul недоступен)</p>
+<ol>
+<li><code>ConsulConfigSettingsSource</code> (<code>src/backend/core/config/config_loader.py</code>)</li>
+<li>Hot-reload runtime-config из Consul KV</li>
+<li>Opt-in через <code>CONSUL_ENABLED=true</code> + <code>CONSUL_ADDR</code></li>
+<li>Fail-silent: <code>load_data()</code> returns <code>{}</code> if unreachable</li>
+<li>Prefix: <code>runtime/{yaml_group}/</code></li>
+<li><strong>Приоритет выше YAML</strong> (ADR-0372) — иначе Consul-перекрывался YAML</li>
+</ol>
+<p><strong>File fallback</strong>: если Consul disabled/unavailable → YAML profiles + pydantic-settings defaults.</p>
+<h2 id="yaml-config-profiles">YAML config profiles<a class="headerlink" href="#yaml-config-profiles" title="Permanent link">&para;</a></h2>
+<p><code>config_profiles/</code>:
+- <code>base.yml</code> (994 lines, 69 top-level keys) — defaults для всех
+- <code>dev.yml</code> (198 lines, 15 keys) — dev environment overrides
+- <code>dev_light.yml</code> (226 lines, 23 keys) — sqlite/aiosqlite dev mode
+- <code>staging.yml</code> (277 lines, 22 keys) — staging-specific
+- <code>prod.yml</code> (330 lines, 23 keys) — production overrides</p>
+<p><strong>Inheritance</strong>: env-specific profile накладывается поверх <code>base.yml</code>. Документировано в начале каждого профиля.</p>
+<h3 id="yaml-adr-0375">Покрытие yaml-групп (ADR-0375)<a class="headerlink" href="#yaml-adr-0375" title="Permanent link">&para;</a></h3>
+<p>Каждая из 70 yaml-групп (<code>yaml_group: ClassVar[str]</code>) обязана иметь
+секцию в <code>base.yml</code> <strong>или</strong> быть перечислена в
+<code>tests/unit/core/config/yaml_group_allowlist.txt</code> с явной причиной:</p>
+<table>
+<thead>
+<tr>
+<th>Исключение</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>features</code></td>
+<td><code>profile-overlay-only</code> — 262 feature-флага задаются per-профиль</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>runtime-only</code> — модель без полей (extension point)</td>
+</tr>
+</tbody>
+</table>
+<p>Секции в <code>base.yml</code> содержат <strong>только несекретные поля</strong>; значения равны
+дефолтам моделей (поведение не меняется — параметр становится
+конфигурируемым). Гейт: <code>tests/unit/core/config/test_yaml_group_coverage.py</code>
+(плюс <code>tools/config_audit.py --scope orphans</code> → 0).</p>
+<h3 id="merged-adr-0375">Merged-валидация профиля (ADR-0375)<a class="headerlink" href="#merged-adr-0375" title="Permanent link">&para;</a></h3>
+<p><code>python manage.py validate-profile &lt;env&gt;</code> валидирует <strong>слиянный</strong> конфиг
+(<code>base.yml</code> + overlay), а не только overlay:</p>
+<ol>
+<li>синтаксис overlay-файла;</li>
+<li>merge base + overlay (<code>core/config/validator/profile_merge.py</code>);</li>
+<li>prod-инварианты по merged-значениям;</li>
+<li><code>ConfigValidator</code> по merged-конфигу → CRITICAL = exit 1,
+   WARNING = exit 1 при <code>--strict</code>;</li>
+<li>секция <code>constants</code> — ограничения полей (<code>ge=0</code> / <code>gt=0</code>) → CRITICAL
+   = exit 1 (ADR-0377);</li>
+<li>секции БД — <code>database</code> (<code>DatabaseConnectionSettings</code>) и
+   <code>external_databases</code> (<code>ExternalDatabasesSettings</code>) валидируются
+   <strong>моделями</strong> (ADR-0385): <code>pool_size: 0</code>, <code>port: 99999</code>, опечатка в
+   подключении (<code>sslmode</code> вместо <code>ssl_mode</code>) → CRITICAL = exit 1.</li>
+</ol>
+<p>CLI не требует секретов: секции собираются через <code>model_construct</code>.</p>
+<h3 id="feature-db_call_procedure_enabled-adr-0389">Feature-флаг <code>db_call_procedure_enabled</code> (ADR-0389)<a class="headerlink" href="#feature-db_call_procedure_enabled-adr-0389" title="Permanent link">&para;</a></h3>
+<p>Флаг <strong>выключен по умолчанию</strong> (<code>default=False</code>, ADR-0380): вызов stored
+procedure — исполняемый код в БД, поэтому включается только явным решением.</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Как</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Включить в профиле</td>
+<td><code>features: { db_call_procedure_enabled: true }</code> в overlay'е (<code>config_profiles/&lt;env&gt;.yml</code>)</td>
+</tr>
+<tr>
+<td>Включить через env</td>
+<td><code>FEATURE_DB_CALL_PROCEDURE_ENABLED=true</code> (env приоритетнее YAML, ADR-0372)</td>
+</tr>
+<tr>
+<td>Где живёт модель флага</td>
+<td><code>core/config/features/sprint5_dsl.py::Sprint5DSLFlags.db_call_procedure_enabled</code></td>
+</tr>
+</tbody>
+</table>
+<p>Поведение шага <code>db_call_procedure</code> (<code>dsl/engine/processors/db_call_procedure.py</code>):</p>
+<ul>
+<li>флаг <strong>выключен</strong> → шаг пропускается (<code>skipped</code>), маршрут не падает;
+  причина — в <code>exchange.properties["db_call_procedure_skip_reason"]</code> и в
+  WARNING-логе <code>dsl.processors.db_call_procedure</code>;</li>
+<li>флаг <strong>недоступен</strong> (ошибка чтения) → <code>exchange.fail(...)</code> (fail-closed,
+  ADR-0380);</li>
+<li>тексты обоих сообщений называют флаг и способ его включения.</li>
+</ul>
+<p><strong>Требования к профилю внешней БД</strong> (иначе шаг не дойдёт до БД):</p>
+<ul>
+<li>в секции <code>external_databases</code> профиля объявлено подключение
+  (<code>connections[]</code>) с <code>profile_name</code>, <code>type</code>, <code>host</code>, <code>port</code> и <strong>схемой</strong>
+  (<code>schema:</code> → <code>db_schema</code>); именно из неё берётся схема вызова по
+  умолчанию (<code>schema</code> шага имеет приоритет);</li>
+<li>креды — через env <code>EXT_DB_&lt;PROFILE&gt;_USERNAME</code> / <code>EXT_DB_&lt;PROFILE&gt;_PASSWORD</code>
+  или Vault (ADR-0385);</li>
+<li>процедура должна существовать в этой схеме; вызов уходит через
+  <code>CALL</code>/<code>EXEC</code>/<code>BEGIN..END</code> по типу СУБД.</li>
+</ul>
+<p><strong>Инвариант профиля:</strong> если в профиле объявлены внешние БД, а флаг выключен —
+<code>manage.py validate-profile &lt;env&gt;</code> даёт <strong>WARNING</strong>
+(<code>feature_flag.db_call_procedure_disabled</code>), а не CRITICAL: внешняя БД может
+быть и без вызовов процедур. WARNING виден до деплоя (exit 1 — только при
+<code>--strict</code>).</p>
+<h3 id="env-adr-0377">Профили без env-плейсхолдеров (ADR-0377)<a class="headerlink" href="#env-adr-0377" title="Permanent link">&para;</a></h3>
+<p><strong>YAML-профили не поддерживают подстановку <code>${VAR:-default}</code>.</strong> Загрузчик
+(<code>core/config/config_loader.py</code>) читает YAML как есть, а Helm эти файлы не
+шаблонизирует — плейсхолдер попадал в рантайм как есть:</p>
+<ul>
+<li><code>policy.opa_url = "${OPA_URL:-http://opa:8181}"</code> → OPA-клиент получал
+  невалидный URL, все решения становились <code>deny</code> (<code>opa_unavailable</code>);</li>
+<li><code>policy.casbin_model_path = "${CASBIN_MODEL_PATH:-...}"</code> →
+  <code>FileNotFoundError: '${CASBIN_MODEL_PATH:-/etc/casbin/model.conf}'</code>.</li>
+</ul>
+<p>Правило: <strong>в YAML — только литералы</strong>, переопределение — через env
+(приоритет env выше YAML, ADR-0372). Для policy-движков префикс —
+<code>POLICY_</code> (<code>core/config/services/policy.py::PolicySettings</code>):</p>
+<table>
+<thead>
+<tr>
+<th>YAML-ключ</th>
+<th>env-переменная</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy.opa_url</code></td>
+<td><code>POLICY_OPA_URL</code></td>
+</tr>
+<tr>
+<td><code>policy.opa_policy_name</code></td>
+<td><code>POLICY_OPA_POLICY_NAME</code></td>
+</tr>
+<tr>
+<td><code>policy.casbin_model_path</code></td>
+<td><code>POLICY_CASBIN_MODEL_PATH</code></td>
+</tr>
+<tr>
+<td><code>policy.casbin_policy_path</code></td>
+<td><code>POLICY_CASBIN_POLICY_PATH</code></td>
+</tr>
+<tr>
+<td><code>policy.engine_enabled</code></td>
+<td><code>POLICY_ENGINE_ENABLED</code></td>
+</tr>
+</tbody>
+</table>
+<p>Гейт: <code>tests/unit/core/config/test_profile_invariants.py</code> — в строковых
+значениях всех YAML-профилей нет <code>${...}</code>.</p>
+<h3 id="waf-allowlist-adr-0377">WAF allowlist и внешние интеграции (ADR-0377)<a class="headerlink" href="#waf-allowlist-adr-0377" title="Permanent link">&para;</a></h3>
+<p>При <code>waf.strict=true</code> исходящий запрос к хосту вне <code>waf.allow_hosts</code>
+блокируется (<code>core/net/waf.py</code> → <code>WafBypassError</code>). Поэтому в prod/staging
+allowlist обязан содержать хосты внешних интеграций
+(<code>src/backend/services/integrations/**</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Интеграция</th>
+<th>YAML-ключ</th>
+<th>Хост в allowlist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>СКБ-Техно</td>
+<td><code>skb.prod_url</code></td>
+<td><code>api.skb-techno.ru</code></td>
+</tr>
+<tr>
+<td>DaData</td>
+<td><code>dadata.base_url</code></td>
+<td><code>suggestions.dadata.ru</code></td>
+</tr>
+</tbody>
+</table>
+<p>Запросы этих интеграций идут <strong>напрямую</strong> (минуя WAF-шлюз
+<code>http.waf_url</code>) — без allowlist'а они полностью не работали.
+Webhook-relay (<code>services/integrations/webhook_relay.py</code>) в allowlist не
+входит: цели задаются динамически, per-webhook.</p>
+<p>Гейт: <code>test_profile_invariants.py</code> — allowlist prod/staging покрывает
+хосты интеграций, и проба <code>WafPolicy.evaluate(url)</code> даёт <code>allowed</code>.</p>
+<h3 id="-adr-0407">Прод-значения: контракты (ADR-0407)<a class="headerlink" href="#-adr-0407" title="Permanent link">&para;</a></h3>
+<p>Четыре «прод-значения, оставленные осознанно»
+(<code>docs/roadmap/OWNER_TASKS.md</code> § 3) переведены из комментариев в
+<strong>исполняемые проверки</strong> <code>core/config/validator/profile_merge.py</code>: они
+работают по merged-конфигу (<code>base.yml</code> + overlay) и видны в
+<code>manage.py validate-profile &lt;env&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Контракт</th>
+<th>Правило</th>
+<th>Код нарушения (CRITICAL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HS256 в prod</strong></td>
+<td>Симметричный алгоритм (<code>HS*</code>) — только при гарантированном источнике JWT-секрета: <code>security.secret_key</code> (YAML) / env <code>SEC_SECRET_KEY</code> / Vault (<code>vault.enabled</code> + <code>addr</code> + <code>secret_path</code>)</td>
+<td><code>security.jwt_symmetric_algorithm_without_secret</code></td>
+</tr>
+<tr>
+<td><strong>WAF allowlist</strong></td>
+<td>В prod/staging при <code>waf.strict=true</code> allowlist обязан содержать хост каждой внешней интеграции (<code>skb.prod_url</code>, <code>dadata.base_url</code>)</td>
+<td><code>waf.allow_hosts_missing_integration_hosts</code></td>
+</tr>
+<tr>
+<td><strong>WAF loopback</strong></td>
+<td>Loopback-хост в allowlist допустим только при включённой локальной зависимости. ADR-0412: в prod/staging sidecar'ы доступны по service-DNS (<code>clamd</code>, <code>otel-collector</code>), поэтому loopback-зависимости в проде нет и любая loopback-запись — CRITICAL</td>
+<td><code>waf.allow_hosts_loopback_without_local_dependency</code></td>
+</tr>
+<tr>
+<td><strong>AI-fallback</strong></td>
+<td>В prod <code>ai_providers.fallback_chain</code> без провайдера с loopback-<code>base_url</code> (ADR-0412: дефолтный endpoint <code>open_webui</code> — service-DNS <code>http://open-webui:3000</code>; сам провайдер вне цепочки, пока сервис не развёрнут)</td>
+<td><code>ai_providers.fallback_chain_localhost</code></td>
+</tr>
+<tr>
+<td><strong><code>replica_dsn</code></strong></td>
+<td><code>null</code> = «реплика не развёрнута» — <strong>допустимо</strong>, CRITICAL-не считается. Непустое значение — только реальный (не loopback) хост реплики</td>
+<td><code>database.replica_dsn_invalid</code></td>
+</tr>
+<tr>
+<td><strong>Sidecar-DNS</strong></td>
+<td>ADR-0412: в prod/staging хост включённого sidecar'а (<code>waf.clamav_host</code>, <code>app.opentelemetry_endpoint</code>) — не loopback</td>
+<td><code>waf.clamav_host_loopback_in_prod</code>, <code>app.opentelemetry_endpoint_loopback_in_prod</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Про JWT-секрет.</strong> Env-имя канона — <code>SEC_SECRET_KEY</code> (env-префикс <code>SEC_</code>
+модели <code>SecureSettings</code>), а не <code>JWT_SECRET_KEY</code>. В prod источник по
+умолчанию — Vault (<code>vault.enabled</code> + <code>addr</code> + <code>secret_path</code>); если Vault
+недоступен или не задан <code>VAULT_TOKEN</code>, секрет не приедет, и обязательное
+поле <code>SecureSettings.secret_key</code> роняет старт процесса (<code>ValidationError</code>) —
+fail-closed, а не старт без ключа подписи. Сам алгоритм остаётся HS256:
+переход на RS256 — owner-задача (нужна RSA-keypair + JWKS/IdP, критерии —
+в <code>docs/roadmap/OWNER_TASKS.md</code> § 3.1 и ADR-0407).</p>
+<p><strong>Про <code>replica_dsn</code>.</strong> Значение <code>null</code> — штатное состояние «реплики нет»:
+read-роутинг выключен, весь трафик идёт на primary
+(<code>SmartSessionManager</code>). Непустое значение — DSN реплики (например
+<code>postgresql+asyncpg://user:pwd@pg-replica:5432/main_db</code>), и оно является
+секретом: поле типизировано <code>SecretStr</code>, пароль в userinfo маскируется на
+<code>***</code> в <code>model_dump()</code> / <code>model_dump_json()</code> (ADR-0378 / ADR-0381), рабочее
+значение доступно только через <code>get_secret_value()</code>. YAML-профили не
+поддерживают <code>${VAR:-default}</code> (ADR-0377) — значение задаётся литералом или
+через env <code>DB_REPLICA_DSN</code>.</p>
+<p>Гейт: <code>tests/unit/core/config/test_prod_values_contracts.py</code> — контракты
+проверяются по merged-конфигу и по результату валидатора (не по наличию
+строк в YAML); <code>manage.py validate-profile prod|staging</code> → 0 CRITICAL.</p>
+<h3 id="jwt-adr-0411">JWT: алгоритм, ключи и режим (ADR-0411)<a class="headerlink" href="#jwt-adr-0411" title="Permanent link">&para;</a></h3>
+<p><code>security.algorithm</code> определяет <strong>режим</strong> подписи и проверки JWT. Режимы
+взаимоисключающие — смешивать нельзя (иначе публичный ключ можно
+использовать как HMAC-секрет, algorithm confusion).</p>
+<table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Алгоритмы</th>
+<th>Ключ подписи (выпуск)</th>
+<th>Ключ проверки</th>
+<th>Настройки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Симметричный</strong></td>
+<td><code>HS256</code>/<code>HS384</code>/<code>HS512</code></td>
+<td><code>security.secret_key</code></td>
+<td>то же</td>
+<td><code>SEC_ALGORITHM</code>, <code>SEC_SECRET_KEY</code></td>
+</tr>
+<tr>
+<td><strong>Асимметричный</strong></td>
+<td><code>RS256</code>/<code>ES256</code></td>
+<td><code>security.jwt_private_key_path</code> (PKCS#8 PEM)</td>
+<td><code>security.jwt_public_key_path</code> (SPKI PEM) <strong>или</strong> JWKS-endpoint</td>
+<td><code>SEC_ALGORITHM</code>, <code>SEC_JWT_PRIVATE_KEY_PATH</code>, <code>SEC_JWT_PUBLIC_KEY_PATH</code>, <code>SEC_JWKS_URL</code>, <code>SEC_JWT_KID</code></td>
+</tr>
+</tbody>
+</table>
+<p>Правила рантайма (<code>core/di/providers/auth.py</code> → <code>core/auth/jwt_backend_class.py</code>):</p>
+<ul>
+<li><code>HS*</code> — принимаются <strong>только</strong> HS-токены; JWKS и публичный ключ не
+  подключаются, даже если <code>security.jwks_url</code> задан (раньше он молча
+  добавлял <code>RS256</code> к allowlist — это и был путь к algorithm confusion);</li>
+<li><code>RS*</code>/<code>ES*</code> — принимаются <strong>только</strong> асимметричные токены; shared secret
+  не используется; HS-токен в RS-режиме отвергается с явной ошибкой
+  («алгоритм не разрешён»), а не downgrade'ом;</li>
+<li>асимметричный режим без источника ключа (<code>jwks_url</code> <strong>или</strong>
+  <code>jwt_public_key_path</code>) → backend не собирается (fail-closed);</li>
+<li>тип ключа сверяется с алгоритмом: RSA-ключ под <code>ES256</code> (и наоборот)
+  отвергается до проверки подписи.</li>
+</ul>
+<p><strong>Что должен задать владелец в prod (переход с HS256).</strong> Два рабочих
+варианта:</p>
+<ul>
+<li><strong>A. Внешний IdP (рекомендуется).</strong> <code>security.algorithm=RS256</code>,
+  <code>security.jwks_url=https://idp/.well-known/jwks.json</code> — сервис проверяет
+  токены IdP по JWKS (кеш <code>security.jwks_cache_ttl</code>, таймаут
+  <code>security.jwks_fetch_timeout</code>, stale-fallback при недоступности IdP).
+  Собственные токены <code>POST /auth/login</code> подписываются приватным ключом
+  (<code>security.jwt_private_key_path</code>) — он обязателен, иначе выпуск падает.</li>
+<li><strong>B. Собственный JWKS.</strong> <code>security.algorithm=RS256</code>,
+  <code>security.jwt_private_key_path</code> + <code>security.jwt_public_key_path</code>,
+  <code>security.jwt_kid=&lt;kid&gt;</code>; JWKS публикуется наружу (файл <code>jwks.json</code> из
+  утилиты ниже) — внешние потребители проверяют токены по нему.</li>
+</ul>
+<p><strong>Что означает <code>security.algorithm</code> при смене.</strong> Алгоритм — это <strong>режим</strong>, а
+не только подпись: смена <code>HS256 → RS256</code> переводит и выпуск, и проверку.
+Токены, выпущенные в старом режиме, в новом не проверяются (алгоритм не
+в allowlist) — это осознанный отказ, а не поломка. Планировать переход
+вместе с окном пересечения: держать старый режим, пока не истекут ранее
+выданные токены (TTL = <code>security.token_lifetime</code>).</p>
+<p><strong>Генерация ключевой пары</strong> (без сети, идемпотентно по пути):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>src.backend.core.security.jwt_keys<span class="w"> </span>generate<span class="w"> </span>--out<span class="w"> </span>/etc/gd/keys
+</span></code></pre></div>
+<p>Файлы: <code>jwt_private.pem</code> (PKCS#8, права <code>0600</code>), <code>jwt_public.pem</code> (SPKI,
+<code>0644</code>), <code>jwks.json</code> (JWKS-документ для публикации). Повторный запуск с
+тем же <code>--out</code> <strong>не перетирает</strong> ключ (иначе все ранее выпущенные токены
+перестают проверяться) — перевыпуск только с <code>--force</code>. <code>kid</code> —
+детерминированный отпечаток публичного ключа (<code>sha256</code> от DER SPKI,
+16 hex-символов), его можно задать явно через <code>--kid</code> или
+<code>security.jwt_kid</code>.</p>
+<p><strong>Ротация ключей и отзыв старого <code>kid</code>.</strong></p>
+<ol>
+<li>Выпустить новую пару: <code>generate --out /etc/gd/keys/&lt;new&gt;</code> (старый каталог
+   не трогаем).</li>
+<li>Развернуть новую пару + обновить <code>security.jwt_private_key_path</code> /
+   <code>security.jwt_public_key_path</code> (или <code>security.jwks_url</code>) — <strong>новый
+   <code>kid</code></strong> подставляется в заголовок выпускаемых токенов.</li>
+<li>Опубликовать JWKS с <strong>обоими</strong> ключами (старый + новый) на время
+   пересечения: иначе токены, выпущенные до ротации, перестанут
+   проверяться.</li>
+<li>Дождаться истечения TTL старых токенов (<code>security.token_lifetime</code>) плюс
+   максимальный допуск часовых поясов.</li>
+<li>Удалить старый ключ из JWKS (отзыв <code>kid</code>) — после этого токен со старым
+   <code>kid</code> отвергается: «Ключ <code>&lt;kid&gt;</code> не найден в JWKS».</li>
+</ol>
+<p>Гейт: <code>tests/unit/core/auth/test_jwt_asymmetric_mode.py</code>,
+<code>tests/unit/core/auth/test_jwt_provider_modes.py</code>,
+<code>tests/unit/core/security/test_jwt_keys.py</code>,
+<code>tests/unit/entrypoints/api/v1/test_auth_login_rs256.py</code>.</p>
+<h3 id="sidecar-dns-endpoint-adr-0412">Sidecar-DNS и endpoint-контракты (ADR-0412)<a class="headerlink" href="#sidecar-dns-endpoint-adr-0412" title="Permanent link">&para;</a></h3>
+<p>В k8s <code>127.0.0.1</code> — это <strong>сам pod</strong>, а не соседний контейнер: sidecar
+(ClamAV, OTel-collector), вынесенный в отдельный Deployment, по loopback
+недоступен. Конфигурация с loopback-хостом при этом не падает — она молча
+указывает на несуществующий сервис (AV-сканирование пропускается при
+<code>fail_open=true</code>, телеметрия не уходит). Поэтому в prod/staging sidecar'ы и
+внутренние endpoint'ы адресуются <strong>по service-DNS</strong> — именам их k8s-Service
+(<code>deploy/k8s/service.yaml</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>YAML-ключ</th>
+<th>env-переопределение</th>
+<th>service-DNS (ADR-0412)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClamAV</td>
+<td><code>waf.clamav_host</code></td>
+<td><code>WAF_CLAMAV_HOST</code></td>
+<td><code>clamd</code> (порт 3310)</td>
+</tr>
+<tr>
+<td>OpenTelemetry</td>
+<td><code>app.opentelemetry_endpoint</code></td>
+<td><code>APP_OPENTELEMETRY_ENDPOINT</code></td>
+<td><code>otel-collector</code> (4317/4318)</td>
+</tr>
+<tr>
+<td>OpenWebUI</td>
+<td><code>open_webui.base_url</code></td>
+<td><code>OPEN_WEBUI_BASE_URL</code></td>
+<td><code>open-webui</code> (порт 3000)</td>
+</tr>
+</tbody>
+</table>
+<p>Значения по умолчанию заданы в <code>config_profiles/base.yml</code> и явно
+продублированы в <code>prod.yml</code>/<code>staging.yml</code>; те же значения — в
+<code>deploy/k8s/configmap.yaml</code>.</p>
+<p><strong>Контракт валидатора.</strong> В prod/staging (и только при включённой
+зависимости) хост sidecar'а не должен быть loopback — иначе CRITICAL:</p>
+<table>
+<thead>
+<tr>
+<th>Код нарушения (CRITICAL)</th>
+<th>Когда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>waf.clamav_host_loopback_in_prod</code></td>
+<td><code>waf.clamav_enabled=true</code> и <code>waf.clamav_host</code> — loopback-хост</td>
+</tr>
+<tr>
+<td><code>app.opentelemetry_endpoint_loopback_in_prod</code></td>
+<td><code>app.opentelemetry_endpoint</code> задан и указывает на loopback</td>
+</tr>
+</tbody>
+</table>
+<p>Выключенный clamd (<code>waf.clamav_enabled=false</code>) и пустой OTel-эндпоинт
+(телеметрия выключена) проверку не проходят: это не endpoint'ы.</p>
+<p><strong>Локальный dev без sidecar'ов.</strong> <code>config_profiles/base.yml</code> — общий дефолт
+для всех профилей, поэтому локальный запуск без Kubernetes требует явного
+переопределения: <code>waf.clamav_enabled: false</code> (или <code>WAF_CLAMAV_HOST=127.0.0.1</code>)
+и <code>app.opentelemetry_endpoint: ""</code>.</p>
+<p><strong>OpenWebUI: процедура включения.</strong> Провайдер намеренно <strong>не</strong> входит в
+<code>ai_providers.fallback_chain</code> prod/staging-профиля, пока сервис не
+развёрнут: откат на несуществующий endpoint выглядит как «LLM отвечает»
+(ADR-0407, CRITICAL <code>ai_providers.fallback_chain_localhost</code>). Чтобы
+включить:</p>
+<ol>
+<li>Развернуть OpenWebUI (Deployment) + Service <code>open-webui</code>
+   (<code>deploy/k8s/service.yaml</code> — Service уже объявлен, нужен сам Deployment).</li>
+<li>Проверить, что endpoint отвечает: <code>curl http://open-webui:3000/api/v1/config</code>
+   из pod'а приложения.</li>
+<li>Вернуть провайдера в цепочку: в <code>config_profiles/prod.yml</code> (и <code>staging.yml</code>)
+   добавить <code>"open_webui"</code> в <code>ai_providers.fallback_chain</code>.</li>
+<li><code>python manage.py validate-profile prod</code> → 0 CRITICAL; гейт
+   <code>tests/unit/core/config/test_adr0412_sidecar_dns.py</code> → зелёный.</li>
+</ol>
+<p><strong>DSN read-реплики.</strong> Значение остаётся <code>null</code> — это инфраструктурный факт
+(«реплика не развёрнута»), а не незаполненное поле; валидатор трактует
+<code>null</code> как допустимое значение (ADR-0407). Шаблон DSN задокументирован
+в комментариях <code>config_profiles/{base,prod,staging}.yml</code> и в
+<code>deploy/k8s/configmap.yaml</code> (закомментированным — DSN содержит пароль и
+хранится в Secret/Vault):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>postgresql+asyncpg://&lt;user&gt;:&lt;pass&gt;@&lt;replica-host&gt;:5432/&lt;db&gt;
+</span></code></pre></div>
+<p>YAML-профили не поддерживают <code>${VAR:-default}</code> (ADR-0377): значение
+задаётся литералом в overlay'е профиля или через env <code>DB_REPLICA_DSN</code>.
+Непустое значение — только реальный (не loopback) хост реплики, иначе
+CRITICAL <code>database.replica_dsn_invalid</code>.</p>
+<p>Гейт: <code>tests/unit/core/config/test_adr0412_sidecar_dns.py</code> (валидатор +
+ключи «модель ↔ YAML») и
+<code>tests/unit/core/config/test_adr0412_deploy_manifests.py</code> (Service для
+sidecar'ов и значения в ConfigMap).</p>
+<h3 id="constants-adr-0377">Секция <code>constants</code> (ADR-0377)<a class="headerlink" href="#constants-adr-0377" title="Permanent link">&para;</a></h3>
+<p>Значения секции <code>constants</code> применяются к глобальному синглтону <code>consts</code>
+при создании <code>ConstantsSettings</code> — невалидное значение роняет <strong>старт</strong>
+процесса (<code>ValidationError</code>). Поэтому <code>validate-profile</code> проверяет секцию
+явно (CRITICAL при нарушении ограничения), а валидация не трогает
+рантайм-состояние: значения применяются к <code>consts</code> только при реальной
+загрузке настроек, не в CLI-отчёте.</p>
+<h3 id="granian-adr-0377">Секция <code>granian</code> (ADR-0377)<a class="headerlink" href="#granian-adr-0377" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/scaling/granian_tuning.py</code> (<code>yaml_group="granian"</code>) живёт
+вне каталога <code>core/config</code> — секция <code>granian:</code> в <code>base.yml</code> (ADR-0377)
+возвращает эти 10 полей в зону yaml-конфигурации. Значения равны дефолтам
+модели; env-префикс — <code>GRANIAN_</code>.</p>
+<h2 id="adr-0375">Константы как конфигурация (ADR-0375)<a class="headerlink" href="#adr-0375" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/core/config/constants_settings.py</code> — <code>ConstantsSettings</code>
+(<code>yaml_group="constants"</code>): те же значения, что у <code>consts</code>
+(<code>INITIAL_DELAY</code>, <code>RETRY_DELAY</code>, <code>MAX_RESULT_ATTEMPTS</code>, <code>DEFAULT_CB_*</code>,
+<code>DEFAULT_RETRY_*</code>), но в секции <code>constants:</code> файла <code>base.yml</code>.</p>
+<ul>
+<li>значения YAML применяются к <strong>инстансу</strong> <code>consts</code> (мутация) — потребители
+  <code>consts.X</code> видят новое значение без правки вызовов;</li>
+<li>hot-reload: <code>Settings.reload()</code> пересоздаёт модульный синглтон →
+  <code>model_post_init</code> переприменяет значения → правка YAML меняет константы
+  в рантайме;</li>
+<li>Consul для констант <strong>не используется</strong> (его роль — DSL-переменные и
+  cert_store), секретов в группе нет.</li>
+</ul>
+<p>Предел: значения, схваченные как default поля dataclass'а на импорте
+(<code>BreakerConfig.failure_threshold = consts.DEFAULT_CB_FAILURE_THRESHOLD</code>),
+обновляются только после перезапуска процесса.</p>
+<h2 id="adr-0373-adr-0375">Секреты (ADR-0373 / ADR-0375)<a class="headerlink" href="#adr-0373-adr-0375" title="Permanent link">&para;</a></h2>
+<p>Секретные поля конфигурации типизированы как <code>SecretStr</code>: значение
+маскируется в <code>repr()</code> и в логах. Читателям, которым нужна строка,
+помогает <code>core/config/secret.py::secret_value</code> (терпим к <code>SecretStr</code>,
+<code>str</code>, <code>None</code>). Публичные контракты не сломаны: <code>AuthConfig.api_key</code>,
+<code>redis_url</code>, HTTP-заголовки и параметры SDK остаются строками.</p>
+<h3 id="env-adr-0385">env-ключи с наследованием (ADR-0385)<a class="headerlink" href="#env-adr-0385" title="Permanent link">&para;</a></h3>
+<p><code>tools/check_env_example.py</code> разрешает <strong>наследование</strong> полей (резолвер
+<code>tools/config_audit.py::_resolve_fields</code>): креды, объявленные в mixin'ах
+(<code>ConnectionMixin</code>) и базах (<code>BaseBotChannelSettings</code>), видны гейту под
+env-префиксом класса-наследника:</p>
+<table>
+<thead>
+<tr>
+<th>env-ключ</th>
+<th>Источник поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI_USERNAME</code> / <code>AI_PASSWORD</code> / <code>AI_API_KEY</code></td>
+<td><code>ConnectionMixin</code> → <code>AIProvidersSettings</code></td>
+</tr>
+<tr>
+<td><code>MINIMAX_USERNAME</code> / <code>MINIMAX_PASSWORD</code></td>
+<td><code>ConnectionMixin</code> → <code>MiniMaxSettings</code></td>
+</tr>
+<tr>
+<td><code>EXPRESS_SECRET_KEY</code> / <code>EXPRESS_SIGNATURE_SECRET</code></td>
+<td><code>BaseBotChannelSettings</code> → <code>ExpressSettings</code></td>
+</tr>
+<tr>
+<td><code>TELEGRAM_SECRET_KEY</code> / <code>TELEGRAM_SIGNATURE_SECRET</code></td>
+<td><code>BaseBotChannelSettings</code> → <code>TelegramBotSettings</code></td>
+</tr>
+</tbody>
+</table>
+<p>Все девять ключей описаны в <code>.env.example</code> пустыми значениями (ADR-0373:
+в <code>.env</code> — только секреты).</p>
+<h3 id="dsn-adr-0385">Внешние БД: DSN и креды (ADR-0385)<a class="headerlink" href="#dsn-adr-0385" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>external_databases.connections[]</code> — модель с <code>extra="forbid"</code>:
+  опечатка в ключе подключения отвергается валидацией, а не теряется
+  молча;</li>
+<li>computed-поля <code>async_connection_url</code> / <code>sync_connection_url</code> маскируют
+  пароль в <code>model_dump()</code> (<code>mask_url_password</code>) — <code>GET /api/v1/admin/config</code>
+  больше не отдаёт пароль; сами атрибуты DSN остаются рабочими для
+  SQLAlchemy;</li>
+<li>отсутствие кредов/драйвера <strong>не роняет</strong> <code>settings.model_dump()</code>
+  (admin-эндпоинт отдавал 500): профиль деградирует с warning'ом, а
+  <code>ExternalDatabasesSettings.get_profile()</code> по-прежнему падает с понятной
+  ошибкой в точке использования.</li>
+</ul>
+<h3 id="waf-policy-adr-0385">WAF-policy по умолчанию (ADR-0385)<a class="headerlink" href="#waf-policy-adr-0385" title="Permanent link">&para;</a></h3>
+<p><code>OutboundHttpClient</code> без явно переданной policy берёт её из
+<code>waf_settings</code> (<code>allow_hosts</code> / <code>deny_hosts</code> / <code>strict</code> /
+<code>max_payload_bytes</code>) — раньше подставлялась пустая permissive-policy, и
+вызывающие вроде <code>make_http_client</code> обходили настройку WAF. Явная policy
+всегда имеет приоритет.</p>
+<h2 id="d-rules-configuration">D-rules (Configuration)<a class="headerlink" href="#d-rules-configuration" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>D155</strong>: <code>BaseSettings</code> pattern (pydantic-settings + @lru_cache)</li>
+<li><strong>D156</strong>: Hot-reload via watchfiles (debounced, locked, audited)</li>
+<li><strong>D157</strong>: Consul opt-in (CONSUL_ENABLED), file fallback, fail-silent</li>
+<li><strong>D158</strong>: Constants dataclass — single source for static values</li>
+</ul>
+<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>src/backend/core/config/</code> — all settings classes</li>
+<li><code>src/backend/core/config/constants.py</code> — Constants + re-exports</li>
+<li><code>src/backend/core/config/constants_settings.py</code> — константы из YAML (ADR-0375)</li>
+<li><code>src/backend/core/config/secret.py</code> — извлечение значения секрета (ADR-0375)</li>
+<li><code>src/backend/core/config/validator/profile_merge.py</code> — merged-валидация профиля (ADR-0375)</li>
+<li><code>src/backend/core/config/hot_reload.py</code> — hot-reload mechanism</li>
+<li><code>src/backend/core/config/config_loader.py</code> — multi-source loader</li>
+<li><code>src/backend/core/scaling/granian_tuning.py</code> — Granian RSGI tuning (ADR-0059)</li>
+<li><code>src/backend/infrastructure/security/cert_store/backend_consul.py</code> — Consul cert backend</li>
+<li><code>docs/adr/0375-settings-coverage-merged-validation-constants-and-secret-typing.md</code></li>
+<li><code>docs/adr/0377-profile-placeholders-waf-allowlist-and-validation.md</code></li>
+<li><code>docs/adr/0389-db-call-procedure-flag-semantics.md</code> — семантика флага <code>db_call_procedure_enabled</code></li>
+<li><code>docs/adr/0407-production-values-contracts.md</code> — контракты прод-значений
+  (HS256, WAF allow_hosts, AI-fallback, <code>replica_dsn</code>)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

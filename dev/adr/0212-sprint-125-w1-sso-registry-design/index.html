@@ -1,0 +1,1900 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0212: Sprint 125 W1 — SSO Registry Design (Re-affirm ADR-0054 + Fill Research Gap) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0212-sprint-125-w1-sso-registry-design-re-affirm-adr-0054-fill-research-gap" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0212: Sprint 125 W1 — SSO Registry Design (Re-affirm ADR-0054 + Fill Research Gap)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Текущее состояние (research findings)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Текущее состояние (research findings)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализовано ✅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отсутствует ❌
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w1-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение (W1 defaults)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение (W1 defaults)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope-variant-a-sso-scope-refresh-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope: Variant A (полный SSO scope за исключением refresh token)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-open-questions-resolved-with-defaults-from-adr-0054" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 Open Questions (resolved with defaults from ADR-0054)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architectural-patterns-re-affirm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architectural patterns (re-affirm)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы рассмотрены и отклонены
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-to-touch-w2-w5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files to Touch (W2-W5)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#self-imposed-constraints-honored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-imposed Constraints Honored
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remaining-technical-debt-post-s125" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining Technical Debt (post-S125)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#co-authored-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Co-Authored-By
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0212-sprint-125-w1-sso-registry-design-re-affirm-adr-0054-fill-research-gap">ADR-0212: Sprint 125 W1 — SSO Registry Design (Re-affirm ADR-0054 + Fill Research Gap)<a class="headerlink" href="#adr-0212-sprint-125-w1-sso-registry-design-re-affirm-adr-0054-fill-research-gap" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted (Sprint 125 W1, 2026-06-14)</li>
+<li><strong>Wave:</strong> s125-w1-design</li>
+<li><strong>Sprint:</strong> 125</li>
+<li><strong>Depends:</strong> ADR-0054 (SAML primary, OIDC deferred), ADR-0211 (S124 closure)</li>
+</ul>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>ADR-0054 (Sprint 3, К1 W3, 2026-05-13) зафиксировал дизайн SSO Federation:
+- SAML 2.0 + JWT bridge (TTL 15 мин)
+- Per-tenant IdP Registry в Vault (<code>secret/data/sso/&lt;tenant&gt;/idp</code>)
+- Groups → Capabilities mapping через <code>groups_to_capabilities</code>
+- Refresh-cron (ежесуточно, <code>0 3 * * *</code>)
+- Fallback chain <code>["saml", "mtls", "api_key"]</code>
+- Библиотека <code>python3-saml&gt;=1.16.0</code>
+- OIDC отложен на Sprint 7+</p>
+<p>С тех пор Sprint 19 (K5 W5b) положил 5 <code>NotImplementedError</code> в
+<code>services/admin/sso.py</code> (стаб для S20+). В Sprint 25+ появился
+<strong>реальный <code>SamlBackend</code></strong> в <code>core/auth/saml_backend.py</code> (полностью
+функциональный, ~215 LOC) + <code>sp_handler.py</code> + <code>saml_resolver.py</code>. Это
+значит SAML инфраструктура УЖЕ на месте — но <strong>НЕ интегрирована</strong> в
+admin endpoint'ы (нет <code>require_sso_auth</code> decorator).</p>
+<p><strong>S125 W1 (research):</strong> проверил, что реально существует, что отсутствует,
+и какой scope реалистичен.</p>
+<h2 id="research-findings">Текущее состояние (research findings)<a class="headerlink" href="#research-findings" title="Permanent link">&para;</a></h2>
+<h3 id="_1">Реализовано ✅<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>LOC</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/auth/saml_backend.py</code></td>
+<td>215</td>
+<td><code>SamlBackend</code> + <code>SamlConfig</code> + <code>SamlAuthResult</code> + <code>SamlError</code> + <code>IdpMetadata</code></td>
+</tr>
+<tr>
+<td><code>core/auth/saml/sp_handler.py</code></td>
+<td>~120</td>
+<td>SP-initiated flow HTTP-handler</td>
+</tr>
+<tr>
+<td><code>core/auth/saml/__init__.py</code></td>
+<td>facade</td>
+<td>re-exports</td>
+</tr>
+<tr>
+<td><code>core/auth/__init__.py</code></td>
+<td>facade</td>
+<td>top-level</td>
+</tr>
+<tr>
+<td><code>core/tenancy/saml_resolver.py</code></td>
+<td>~80</td>
+<td><code>SamlAuthResult</code> → <code>TenantContext</code></td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>dep</td>
+<td><code>auth-saml</code> extra: <code>python3-saml&gt;=1.16.0,&lt;2.0.0</code></td>
+</tr>
+<tr>
+<td><code>tests/unit/core/auth/test_saml_backend.py</code></td>
+<td>tests</td>
+<td>полные coverage</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/auth/test_saml_sp_handler.py</code></td>
+<td>tests</td>
+<td>полные coverage</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">Отсутствует ❌<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>SsoRegistry</code></strong> (per-tenant Vault) — ADR-0054 §2</li>
+<li>Path: <code>secret/data/sso/&lt;tenant&gt;/idp</code></li>
+<li>Fields: <code>entity_id</code>, <code>sso_url</code>, <code>x509_cert</code>, <code>allow_create_user</code>, <code>groups_to_capabilities</code></li>
+<li>Read-through cache TTL 300s</li>
+<li>
+<p>Vault audit-log invalidation (<code>secret_modified</code> event)</p>
+</li>
+<li>
+<p><strong><code>require_sso_auth</code></strong> decorator — TODO S20</p>
+</li>
+<li>Validate session/JWT from SSO provider</li>
+<li>Call AuthorizationGateway с <code>principal = SSOUserInfo.sub</code></li>
+<li>
+<p>Map SSO groups → RBAC roles через <code>groups_to_capabilities</code></p>
+</li>
+<li>
+<p><strong><code>services/admin/sso.py</code></strong> — старый stub (S19 K5 W5b)</p>
+</li>
+<li><code>SamlSSOClient.get_login_url</code> → NotImplementedError</li>
+<li><code>SamlSSOClient.get_logout_url</code> → NotImplementedError</li>
+<li><code>SamlSSOClient.handle_acs_response</code> → NotImplementedError</li>
+<li><code>OidcSSOClient.get_authorization_url</code> → NotImplementedError</li>
+<li><code>OidcSSOClient.exchange_code</code> → NotImplementedError</li>
+<li><code>require_sso_auth</code> (line 146) — TODO S20, реализован как no-op</li>
+</ol>
+<h3 id="tests-coverage">Tests coverage<a class="headerlink" href="#tests-coverage" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>test_saml_backend.py</code> — 100% coverage на <code>SamlBackend</code></li>
+<li><code>test_saml_sp_handler.py</code> — 100% coverage на <code>sp_handler</code></li>
+<li><code>test_sso.py</code> (services/admin) — <strong>НЕ СУЩЕСТВУЕТ</strong> (старая stub не покрыта)</li>
+<li><code>test_sso_registry.py</code> — <strong>НЕ СУЩЕСТВУЕТ</strong> (SsoRegistry отсутствует)</li>
+<li><code>test_require_sso_auth.py</code> — <strong>НЕ СУЩЕСТВУЕТ</strong> (decorator отсутствует)</li>
+</ul>
+<h2 id="w1-defaults">Решение (W1 defaults)<a class="headerlink" href="#w1-defaults" title="Permanent link">&para;</a></h2>
+<h3 id="scope-variant-a-sso-scope-refresh-token">Scope: Variant A (полный SSO scope за исключением refresh token)<a class="headerlink" href="#scope-variant-a-sso-scope-refresh-token" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Commit</th>
+<th>Scope</th>
+<th>LOC est</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W1</strong></td>
+<td>(this ADR)</td>
+<td>Design re-affirm + research gap fill</td>
+<td>0 LOC (docs only)</td>
+</tr>
+<tr>
+<td><strong>W2</strong></td>
+<td>s125-w2-sso-registry</td>
+<td><code>SsoRegistry</code> + tests</td>
+<td>~200 LOC</td>
+</tr>
+<tr>
+<td><strong>W3</strong></td>
+<td>s125-w3-require-sso-auth</td>
+<td><code>require_sso_auth</code> decorator + tests</td>
+<td>~150 LOC</td>
+</tr>
+<tr>
+<td><strong>W4</strong></td>
+<td>s125-w4-stub-replace</td>
+<td><code>services/admin/sso.py</code> → re-exports (backward-compat shim)</td>
+<td>~50 LOC</td>
+</tr>
+<tr>
+<td><strong>W5</strong></td>
+<td>s125-w5-closure</td>
+<td>CHANGELOG + this ADR-0212 final</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>5 commits</strong></td>
+<td></td>
+<td><strong>~400 LOC</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest scope reduction:</strong> OIDC отложен (per ADR-0054), refresh-token
+flow отложен (S126+, per ADR-0054 R2).</p>
+<h3 id="5-open-questions-resolved-with-defaults-from-adr-0054">5 Open Questions (resolved with defaults from ADR-0054)<a class="headerlink" href="#5-open-questions-resolved-with-defaults-from-adr-0054" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Old stub disposition:</strong> <strong>BACKWARD-COMPAT SHIM</strong> (re-export из
+   <code>core.auth.*</code>, deprecated docstring). Trade-off: clean code vs
+   breaking change. Shim safe для callers.</p>
+</li>
+<li>
+<p><strong><code>SSOUserInfo</code> location:</strong> <strong>NEW <code>core/auth/sso_types.py</code></strong> —
+   отдельный файл, чтобы избежать конфликта с <code>SamlAuthResult</code> (это
+   dataclass для internal use, а <code>SSOUserInfo</code> — public API).</p>
+</li>
+<li>
+<p><strong>JWT TTL:</strong> <strong>15 минут</strong> (per ADR-0054 §1).</p>
+</li>
+<li>
+<p><strong>Refresh token scope:</strong> <strong>S126+</strong> (per ADR-0054 R2, "cookie-based
+   refresh в R2 (Sprint 5)"). S125 = short-lived JWT без auto-refresh.</p>
+</li>
+<li>
+<p><strong><code>SsoRegistry</code> storage:</strong> <strong>VAULT ONLY</strong> (per ADR-0054 §2). Trade-off:
+   secure, ~50ms per read (acceptable for SAML flow which is already</p>
+<blockquote>
+<p>500ms due to IdP redirect). DB schema avoided.</p>
+</blockquote>
+</li>
+</ol>
+<h3 id="architectural-patterns-re-affirm">Architectural patterns (re-affirm)<a class="headerlink" href="#architectural-patterns-re-affirm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Capability-checked facades</strong> для cross-layer (W2/W3 в <code>core/</code>, не
+  <code>services/</code>)</li>
+<li><strong>Vault-first secrets</strong> через <code>core/secrets/*</code> (per V22 §security)</li>
+<li><strong>Read-through cache</strong> с TTL 300s (стандартный паттерн в проекте)</li>
+<li><strong>Pydantic models</strong> для DTO (per AGENTS.md)</li>
+<li><strong>Async-first</strong> (FastAPI)</li>
+<li><strong>TDD: red → green → refactor</strong> для новых компонентов</li>
+</ul>
+<h2 id="_3">Последствия<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><strong>Плюсы:</strong>
+- ✅ SAML primary, OIDC deferred (per ADR-0054, bank requirement)
+- ✅ Per-tenant Vault isolation + audit-trail
+- ✅ Re-use существующего <code>SamlBackend</code> (no duplication)
+- ✅ Capability mapping переиспользует <code>CapabilityGate</code>
+- ✅ Refresh-cron исключает stale-cert issues
+- ✅ Fallback chain: saml → mtls → api_key
+- ✅ Backward-compat shim для admin stub (no breaking change)</p>
+<p><strong>Минусы:</strong>
+- ❌ ~400 LOC нового кода (SsoRegistry + require_sso_auth + shim)
+- ❌ +18 новых тестов (SsoRegistry 10, require_sso_auth 8)
+- ❌ Vault read latency (~50ms) на каждый admin login
+- ❌ OIDC требует S126+ (Sprint 7+ per ADR-0054)
+- ❌ Refresh token требует S126+ (cookie-based, S5 per ADR-0054)</p>
+<h2 id="_4">Альтернативы рассмотрены и отклонены<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Variant B — только SsoRegistry (S126 делает require_sso_auth):</strong></li>
+<li>Trade-off: 2 sprint'а на SSO, vs 1 цельный</li>
+<li>
+<p>Отклонено: scope W2+W3 — один логический unit (registry+consumer)</p>
+</li>
+<li>
+<p><strong>Variant C — полный SSO + OIDC stub:</strong></p>
+</li>
+<li>Trade-off: больше scope, но OIDC всё равно отложен</li>
+<li>
+<p>Отклонено: OIDC stub без impl — академический overhead</p>
+</li>
+<li>
+<p><strong>DB + Vault для SsoRegistry:</strong></p>
+</li>
+<li>Trade-off: faster, но +DB schema work</li>
+<li>
+<p>Отклонено: ADR-0054 §2 явно указывает Vault-only</p>
+</li>
+<li>
+<p><strong>Hard delete старого <code>services/admin/sso.py</code>:</strong></p>
+</li>
+<li>Trade-off: clean code, breaking change</li>
+<li>
+<p>Отклонено: shim safe для any external caller (defensive)</p>
+</li>
+<li>
+<p><strong>Custom SAML XML parser:</strong></p>
+</li>
+<li>Trade-off: full control</li>
+<li>Отклонено: high-risk (XML signature wrapping, XXE); audited lib лучше</li>
+</ol>
+<h2 id="files-to-touch-w2-w5">Files to Touch (W2-W5)<a class="headerlink" href="#files-to-touch-w2-w5" title="Permanent link">&para;</a></h2>
+<p><strong>Production code (NEW):</strong>
+- <code>src/backend/core/auth/sso_registry.py</code> (~200 LOC, W2)
+- <code>src/backend/core/auth/sso_registry/__init__.py</code> (W2)
+- <code>src/backend/core/auth/require_sso_auth.py</code> (~150 LOC, W3)
+- <code>src/backend/core/auth/require_sso_auth/__init__.py</code> (W3)
+- <code>src/backend/core/auth/sso_types.py</code> (~50 LOC, NEW type module)</p>
+<p><strong>Production code (MODIFIED):</strong>
+- <code>src/backend/services/admin/sso.py</code> (W4: replace stub → re-exports shim)</p>
+<p><strong>Tests (NEW):</strong>
+- <code>tests/unit/core/auth/test_sso_registry.py</code> (~10 tests, W2)
+- <code>tests/unit/core/auth/test_require_sso_auth.py</code> (~8 tests, W3)
+- <code>tests/unit/services/admin/test_sso.py</code> (~5 tests, W4: verify re-exports)</p>
+<p><strong>Docs:</strong>
+- <code>CHANGELOG.md</code> (W5)
+- This ADR-0212 (W1 + W5 closure)</p>
+<h2 id="self-imposed-constraints-honored">Self-imposed Constraints Honored<a class="headerlink" href="#self-imposed-constraints-honored" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ 1 commit / 1 logical change (W2-W5)</li>
+<li>✅ Atomic commits, conventional prefix</li>
+<li>✅ Russian first, без emoji</li>
+<li>✅ Push — user-controlled (deny-list)</li>
+<li>✅ Capability-checked facades (W2/W3 в <code>core/auth/</code>, не <code>services/</code>)</li>
+<li>✅ Honest scope reduction: OIDC + refresh token отложены (S126+)</li>
+<li>✅ TDD: red → green → refactor (tests before code, per S25 W1)</li>
+<li>✅ Vault-only storage (per ADR-0054)</li>
+<li>✅ Backward-compat shim (no breaking change)</li>
+</ul>
+<h2 id="remaining-technical-debt-post-s125">Remaining Technical Debt (post-S125)<a class="headerlink" href="#remaining-technical-debt-post-s125" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TD-0242</td>
+<td>OIDC stub (design-only) → S126+ impl</td>
+<td>S126+</td>
+</tr>
+<tr>
+<td>TD-0242.1</td>
+<td>Refresh token (cookie-based) → S126+</td>
+<td>S126+</td>
+</tr>
+<tr>
+<td>TD-0247</td>
+<td>9 xfailed composition tests</td>
+<td>S125+ (parallel)</td>
+</tr>
+<tr>
+<td>TD-0241</td>
+<td>20 TODO/FIXME</td>
+<td>Continuous P3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="co-authored-by">Co-Authored-By<a class="headerlink" href="#co-authored-by" title="Permanent link">&para;</a></h2>
+<p>Co-Authored-By: Claude &lt;[REDACTED]&gt;</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

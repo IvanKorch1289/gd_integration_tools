@@ -1,0 +1,1810 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0358 — Allowlist файловых путей в конфиг-системе и единый path-барьер DSL (cycle 172) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0358-allowlist-path-dsl-cycle-172" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0358 — Allowlist файловых путей в конфиг-системе и единый path-барьер DSL (cycle 172)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Источник истины — конфигурация приложения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Приоритет источников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-path-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Единый path-барьер
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-glob-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Glob-паттерны
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-capability-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Capability и allowlist — независимые барьеры
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Известные границы покрытия
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Альтернативы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-env-dsl_allowed_paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант A: оставить только env DSL_ALLOWED_PATHS (отклонён)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант B: добавить конфиг, но не расширять покрытие процессоров (отклонён)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-capability-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант C: оставить только capability-проверку (отклонён)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Последствия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Позитивные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Негативные и ограничения
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка после реализации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0358-allowlist-path-dsl-cycle-172">ADR-0358 — Allowlist файловых путей в конфиг-системе и единый path-барьер DSL (cycle 172)<a class="headerlink" href="#adr-0358-allowlist-path-dsl-cycle-172" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-27, cycle 172)</li>
+<li>Cycle: 172</li>
+<li>Связан с: <a href="../0112-security-audit-status/">ADR-0112</a> — allowlist-регекс для SQL-идентификаторов</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/core/config/dsl.py</code></li>
+<li><code>src/backend/dsl/engine/processors/_path_safety.py</code></li>
+<li><code>src/backend/dsl/engine/processors/file_watch.py</code></li>
+<li><code>src/backend/dsl/engine/processors/fs_directory_scan.py</code></li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/</code></li>
+<li><code>config_profiles/base.yml</code></li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>До Wave 13 allowlist файловых путей существовал только как env-переменная
+<code>DSL_ALLOWED_PATHS</code>. Это делало конфигурацию зависимостью от окружения
+процесса, а не от профиля приложения. При этом path-guard вызывался
+только в трёх файловых процессорах — FileRead, FileWrite и FileDelete
+(это ограничение зафиксировано в
+<code>tests/unit/dsl/engine/processors/test_core_fs_path_allowlist.py:1-10</code>).</p>
+<p>Активные сканеры и файловые операции обходили allowlist:</p>
+<table>
+<thead>
+<tr>
+<th>Процессор</th>
+<th>Недоверенный ввод</th>
+<th>Проверка в текущем коде</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core <code>FileWatchProcessor</code></td>
+<td>каталог из конфигурации/property</td>
+<td><code>src/backend/dsl/engine/processors/file_watch.py:184-195</code></td>
+</tr>
+<tr>
+<td>Core <code>DirectoryScanProcessor</code></td>
+<td><code>path</code> из тела запроса</td>
+<td><code>src/backend/dsl/engine/processors/fs_directory_scan.py:140-176</code></td>
+</tr>
+<tr>
+<td>RPA <code>FileListProcessor</code></td>
+<td>glob из конфигурации/тела запроса</td>
+<td><code>src/backend/dsl/engine/processors/rpa/operations/filelistprocessor.py:88-113</code></td>
+</tr>
+<tr>
+<td>RPA <code>FilteredDirectoryScanProcessor</code></td>
+<td>каталог</td>
+<td><code>src/backend/dsl/engine/processors/rpa/operations/filtereddirectoryscanprocessor.py:70-86</code></td>
+</tr>
+<tr>
+<td>RPA <code>FileWatchProcessor</code></td>
+<td>каталог</td>
+<td><code>src/backend/dsl/engine/processors/rpa/operations/filewatchprocessor.py:77-92</code></td>
+</tr>
+<tr>
+<td>RPA <code>FtpUploadProcessor</code></td>
+<td>локальный путь читаемого файла</td>
+<td><code>src/backend/dsl/engine/processors/rpa/operations/ftpuploadprocessor.py:78-100</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ранее <code>FileListProcessor</code> и <code>DirectoryScanProcessor</code> брали путь/паттерн
+из тела запроса без allowlist-проверки. Сейчас оба значения проходят
+общий барьер до обращения к файловой системе
+(<code>src/backend/dsl/engine/processors/rpa/operations/filelistprocessor.py:90-113</code>,
+<code>src/backend/dsl/engine/processors/fs_directory_scan.py:159-176</code>).</p>
+<p>Отдельно зафиксирован <code>FileSearchProcessor</code>
+(<code>src/backend/dsl/engine/processors/rpa/file_search.py:20-66</code>): это
+standalone-helper, а не зарегистрированный <code>BaseProcessor</code>; активных
+callers в <code>src/backend</code> нет. Guard (<code>validate_path</code>) добавлен follow-up'ом
+Wave 13, чтобы при подключении к DSL защита уже была на месте.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Источник истины — конфигурация приложения<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>В <code>DSLSettings</code> добавлено поле <code>allowed_paths</code>
+(<code>src/backend/core/config/dsl.py:26-48</code>,
+<code>src/backend/core/config/dsl.py:76-88</code>). Настройка загружается из секции
+<code>dsl:</code> корневого <code>Settings</code>
+(<code>src/backend/core/config/settings.py:155-156</code>) и объявлена в профиле
+<code>config_profiles/base.yml:659-669</code>.</p>
+<h3 id="2">2. Приоритет источников<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p><code>validate_path()</code> получает разрешённые каталоги в следующем порядке:</p>
+<ol>
+<li>env <code>DSL_ALLOWED_PATHS</code> — операционный override;</li>
+<li><code>settings.dsl.allowed_paths</code> — профильный источник истины;</li>
+<li>встроенные defaults — fallback, если конфиг недоступен.</li>
+</ol>
+<p>Порядок реализован в
+<code>src/backend/dsl/engine/processors/_path_safety.py:37-71</code>; встроенный
+fallback — в <code>src/backend/dsl/engine/processors/_path_safety.py:27-34</code>.
+Таким образом, env может явно переопределить профильный список (в том
+числе расширить его), но не расширяет allowlist неявно.</p>
+<h3 id="3-path-">3. Единый path-барьер<a class="headerlink" href="#3-path-" title="Permanent link">&para;</a></h3>
+<p>Целевой контракт решения — единый <code>validate_path()</code> для локальных
+path-процессоров DSL. Helper нормализует путь, отклоняет
+traversal-компоненты и проверяет принадлежность одному из разрешённых
+префиксов (<code>src/backend/dsl/engine/processors/_path_safety.py:74-111</code>).</p>
+<p>В текущем рабочем дереве guard применён к следующим локальным
+path-процессорам:</p>
+<ul>
+<li>чтение/запись: <code>components/filereadprocessor.py:36-60</code>,
+  <code>components/filewriteprocessor.py:38-72</code>;</li>
+<li>удаление: <code>rpa/operations/filedeleteprocessor.py:49-68</code>;</li>
+<li>core-сканеры: <code>file_watch.py:184-195</code>,
+  <code>fs_directory_scan.py:159-176</code>;</li>
+<li>RPA-сканеры/загрузка: <code>rpa/operations/filelistprocessor.py:88-113</code>,
+  <code>rpa/operations/filtereddirectoryscanprocessor.py:70-86</code>,
+  <code>rpa/operations/filewatchprocessor.py:77-92</code>,
+  <code>rpa/operations/ftpuploadprocessor.py:78-100</code>.</li>
+</ul>
+<h3 id="4-glob-">4. Glob-паттерны<a class="headerlink" href="#4-glob-" title="Permanent link">&para;</a></h3>
+<p>Сам glob нельзя резолвить как путь (<code>**/*.py</code> не является обычным
+<code>Path</code>). Поэтому для <code>FileListProcessor</code> валидируется статический
+<strong>каталоговый</strong> префикс до первого magic-символа
+(<code>src/backend/dsl/engine/processors/rpa/operations/filelistprocessor.py:27-59</code>).
+Проверка каталога, а не произвольного начала строки, не позволяет
+<code>/data/uploads*/*.txt</code> пройти через <code>/data/uploads</code> и затем матчить
+<code>/data/uploads_backup/*</code>.</p>
+<h3 id="5-capability-allowlist">5. Capability и allowlist — независимые барьеры<a class="headerlink" href="#5-capability-allowlist" title="Permanent link">&para;</a></h3>
+<p>Capability ограничивает <strong>факт вызова</strong> процессора, allowlist —
+<strong>путь</strong>, к которому процессор обращается. Например,
+<code>FileListProcessor</code> сначала проверяет <code>rpa.file.list</code>
+(<code>src/backend/dsl/engine/processors/rpa/operations/filelistprocessor.py:62-90</code>),
+затем отдельно проверяет путь
+(<code>src/backend/dsl/engine/processors/rpa/operations/filelistprocessor.py:98-113</code>).
+Наличие одной capability не отменяет path-guard и наоборот.</p>
+<h3 id="6">6. Известные границы покрытия<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>Follow-up к этому ADR закрыл три оставшихся случая (Wave 13, Q7c):</p>
+<ul>
+<li>RPA <code>FileMoveProcessor</code> — валидируются оба пути (<code>src</code> и <code>dst</code>) до
+  обращения к ФС; в операции передаются уже resolved-пути
+  (<code>src/backend/dsl/engine/processors/rpa/operations/filemoveprocessor.py:54-84</code>).</li>
+<li><code>RenderTemplateFileProcessor</code> — <code>validate_path</code> добавлен ДО чтения
+  шаблона, существующий <code>_safe_template_path()</code> сохранён как второй барьер
+  (<code>src/backend/dsl/engine/processors/template_engine.py:151-164</code>).</li>
+<li><code>FileSearchProcessor</code> — standalone-helper: <code>validate_path(str(root))</code>
+  в начале <code>search()</code>, fail-fast <code>PathTraversalError</code>; активных callers
+  в <code>src/backend</code> нет, но guard присутствует до подключения к DSL
+  (<code>src/backend/dsl/engine/processors/rpa/file_search.py:52-66</code>).</li>
+</ul>
+<p>Остаётся осознанное ограничение: для glob-паттернов проверяется
+статический префикс каталога, а не каждый найденный результат (см.
+«Негативные и ограничения»).</p>
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="a-env-dsl_allowed_paths">Вариант A: оставить только env <code>DSL_ALLOWED_PATHS</code> (отклонён)<a class="headerlink" href="#a-env-dsl_allowed_paths" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён:</strong> allowlist нельзя единообразно описать в
+версионируемом YAML-профиле, проверять конфигурационным аудитом и
+каталогизировать вместе с остальными настройками DSL. Env остаётся
+удобным override, но не единственным источником истины.</p>
+<h3 id="b">Вариант B: добавить конфиг, но не расширять покрытие процессоров (отклонён)<a class="headerlink" href="#b" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён:</strong> конфигурационный allowlist не защищает процессоры,
+которые его не вызывают. Сканеры и RPA-операции продолжили бы читать
+произвольные пути, а <code>FileListProcessor</code>/<code>DirectoryScanProcessor</code> —
+принимать путь из тела запроса.</p>
+<h3 id="c-capability-">Вариант C: оставить только capability-проверку (отклонён)<a class="headerlink" href="#c-capability-" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён:</strong> capability отвечает на вопрос «кому разрешено
+вызвать операцию», но не ограничивает путь внутри разрешённой операции.
+Владелец <code>rpa.file.list</code> смог бы запросить каталог вне разрешённой ФС.</p>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Позитивные<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Allowlist версионируется вместе с профилем приложения.</li>
+<li>Env-override сохранён для нестандартного размещения каталогов.</li>
+<li>Покрытые core- и RPA-path-процессоры используют один <code>validate_path</code>.</li>
+<li>Пути из тела запроса проверяются до чтения/сканирования/выгрузки в
+  покрытых процессарах.</li>
+<li>Capability и allowlist остаются независимыми слоями защиты.</li>
+</ul>
+<h3 id="_6">Негативные и ограничения<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Появляется ещё один источник конфигурации, который нужно валидировать
+  профилем и deployment-конфигурацией.</li>
+<li>Для <code>FileListProcessor</code> проверяется статический префикс glob, а не
+  каждый найденный результат; симлинк внутри разрешённого каталога
+  может вести наружу. Документированный предел и апгрейд находятся в
+  <code>src/backend/dsl/engine/processors/rpa/operations/filelistprocessor.py:98-103</code>.</li>
+<li><code>FileMoveProcessor</code>, <code>RenderTemplateFileProcessor</code> и
+  <code>FileSearchProcessor</code> закрыты follow-up'ом Wave 13 (Q7c); на момент
+  исходной редакции ADR они были явными implementation gaps — см.
+  «Известные границы покрытия».</li>
+</ul>
+<h2 id="_7">Проверка после реализации<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_path_safety.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_core_fs_path_allowlist.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>tests/unit/dsl/engine/processors/rpa/operations/test_rpa_path_allowlist.py<span class="w"> </span>-q
+</span></code></pre></div>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../0112-security-audit-status/">ADR-0112</a> — тот же принцип
+  allowlist + defence-in-depth для недоверенных SQL-идентификаторов.</li>
+<li>Capability-модель ADR-044: capability и filesystem allowlist —
+  независимые барьеры.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

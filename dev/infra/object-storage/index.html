@@ -1,0 +1,1836 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Object Storage (S3 / MinIO / LocalFS) — configuration and failure behaviour - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#object-storage-s3-minio-localfs-configuration-and-failure-behaviour" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Object Storage (S3 / MinIO / LocalFS) — configuration and failure behaviour
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-settings-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Settings reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Settings reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#profile-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profile defaults
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Composition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-failure-behaviour-this-is-the-part-that-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Failure behaviour (this is the part that matters)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Failure behaviour (this is the part that matters)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-s3-outage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On S3 outage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-errors-trigger-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which errors trigger fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-misconfiguration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On misconfiguration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tenant-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tenant isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-dsl-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. DSL surface
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="object-storage-s3-minio-localfs-configuration-and-failure-behaviour">Object Storage (S3 / MinIO / LocalFS) — configuration and failure behaviour<a class="headerlink" href="#object-storage-s3-minio-localfs-configuration-and-failure-behaviour" title="Permanent link">&para;</a></h1>
+<p><strong>Cycle</strong>: 171 (audit 2026-10-21)
+<strong>Code</strong>: <code>src/backend/infrastructure/storage/</code>, <code>src/backend/core/config/services/storage.py</code></p>
+<p>This document exists because <code>FS_*</code> settings were previously documented
+<strong>nowhere</strong> — <code>grep -rn "FS_PROVIDER\|FS_BUCKET\|FS_ENDPOINT" docs/ *.md</code>
+returned no matches, while object storage is a Tier-1 subsystem with real
+data-loss failure modes.</p>
+<hr />
+<h2 id="1-settings-reference">1. Settings reference<a class="headerlink" href="#1-settings-reference" title="Permanent link">&para;</a></h2>
+<p>Model: <code>FileStorageSettings</code> (<code>core/config/services/storage.py</code>),
+<code>env_prefix="FS_"</code>, <code>extra="forbid"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td><code>FS_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Master switch</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td><code>FS_PROVIDER</code></td>
+<td><strong>required</strong></td>
+<td><code>minio</code> | <code>aws</code> | <code>other</code> | <code>local</code>. <code>local</code> → <code>LocalFSStorage</code> alone; anything else → S3 chain</td>
+</tr>
+<tr>
+<td><code>bucket</code></td>
+<td><code>FS_BUCKET</code></td>
+<td><code>my-bucket</code></td>
+<td>Object bucket</td>
+</tr>
+<tr>
+<td><code>endpoint</code></td>
+<td><code>FS_ENDPOINT</code></td>
+<td><strong>required</strong></td>
+<td>S3/MinIO endpoint</td>
+</tr>
+<tr>
+<td><code>interface_endpoint</code></td>
+<td><code>FS_INTERFACE_ENDPOINT</code></td>
+<td><strong>required</strong></td>
+<td>Console/UI URL</td>
+</tr>
+<tr>
+<td><code>use_ssl</code></td>
+<td><code>FS_USE_SSL</code></td>
+<td><strong>required</strong></td>
+<td>Must be <code>true</code> in production</td>
+</tr>
+<tr>
+<td><code>verify</code></td>
+<td><code>FS_VERIFY</code></td>
+<td><strong>required</strong></td>
+<td>TLS certificate verification. Never set <code>false</code> in production</td>
+</tr>
+<tr>
+<td><code>ca_bundle</code></td>
+<td><code>FS_CA_BUNDLE</code></td>
+<td><code>None</code></td>
+<td>Path to CA bundle for private CAs</td>
+</tr>
+<tr>
+<td><code>access_key</code></td>
+<td><code>FS_ACCESS_KEY</code></td>
+<td><code>""</code></td>
+<td><strong>Empty means anonymous</strong> — see §4</td>
+</tr>
+<tr>
+<td><code>secret_key</code></td>
+<td><code>FS_SECRET_KEY</code></td>
+<td><code>""</code></td>
+<td><strong>Empty means anonymous</strong> — see §4</td>
+</tr>
+<tr>
+<td><code>key_prefix</code></td>
+<td><code>FS_KEY_PREFIX</code></td>
+<td><code>uploads</code> (base.yml)</td>
+<td>Prefix inside the bucket. <strong>Not</strong> the tenant segment — see §5</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>FS_TIMEOUT</code></td>
+<td><code>30</code> (base.yml)</td>
+<td>Connect timeout, seconds</td>
+</tr>
+<tr>
+<td><code>read_timeout</code></td>
+<td><code>FS_READ_TIMEOUT</code></td>
+<td><code>30</code> (base.yml)</td>
+<td>Read timeout, seconds</td>
+</tr>
+<tr>
+<td><code>retries</code></td>
+<td><code>FS_RETRIES</code></td>
+<td><code>5</code> (base.yml)</td>
+<td>Adaptive retry attempts</td>
+</tr>
+<tr>
+<td><code>max_pool_connections</code></td>
+<td><code>FS_MAX_POOL_CONNECTIONS</code></td>
+<td><code>20</code> (base.yml)</td>
+<td>See the caveat in §6</td>
+</tr>
+<tr>
+<td><code>local_storage_path</code></td>
+<td><code>FS_LOCAL_STORAGE_PATH</code></td>
+<td><code>dev_storage</code></td>
+<td>Only used when <code>provider=local</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="profile-defaults">Profile defaults<a class="headerlink" href="#profile-defaults" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>provider</th>
+<th>endpoint</th>
+<th>use_ssl</th>
+<th>verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prod</code></td>
+<td><code>aws</code></td>
+<td><code>https://s3.prod.local</code></td>
+<td><code>true</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>staging</code></td>
+<td><code>minio</code></td>
+<td><code>https://minio-staging:9000</code></td>
+<td><code>true</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>dev</code></td>
+<td><code>minio</code></td>
+<td><code>http://127.0.0.1:9090</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>dev_light</code></td>
+<td><code>local</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No profile defines <code>access_key</code>/<code>secret_key</code>.</strong> Credentials are supplied
+through environment variables at deploy time — that is correct practice, but
+it means nothing validates that they arrived (see §4).</p>
+<hr />
+<h2 id="2-composition">2. Composition<a class="headerlink" href="#2-composition" title="Permanent link">&para;</a></h2>
+<p><code>storage/factory.py::get_object_storage()</code> (singleton, <code>lru_cache</code>):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>provider == "local"  →  LocalFSStorage
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>otherwise            →  TenantObjectStorage(
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                            FallbackObjectStorage(
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                primary   = S3ObjectStorage(fs_settings),
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                                secondary = LocalFSStorage(...)))
+</span></code></pre></div>
+<p>Tenant key scoping is applied by the <strong>outermost</strong> layer, so both the S3
+primary and the LocalFS fallback receive identical scoping.</p>
+<hr />
+<h2 id="3-failure-behaviour-this-is-the-part-that-matters">3. Failure behaviour (this is the part that matters)<a class="headerlink" href="#3-failure-behaviour-this-is-the-part-that-matters" title="Permanent link">&para;</a></h2>
+<h3 id="on-s3-outage">On S3 outage<a class="headerlink" href="#on-s3-outage" title="Permanent link">&para;</a></h3>
+<p>Writes <strong>fail open</strong> — the call succeeds and the object lands on pod-local
+disk. This is deliberate (availability), but it is now loud:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log level</td>
+<td><code>ERROR</code> for writes (data at risk), <code>WARNING</code> for reads</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Explicitly names that data is on a temporary carrier</td>
+</tr>
+<tr>
+<td>Metric</td>
+<td><code>storage_fallback_total{chain,operation,severity}</code></td>
+</tr>
+<tr>
+<td>Quarantine</td>
+<td><code>FallbackObjectStorage.quarantined</code> — objects needing re-upload</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pod eviction destroys quarantined data.</strong> Drain the quarantine
+(<code>drain_quarantine()</code>) once S3 recovers, and re-upload it.</p>
+<h3 id="which-errors-trigger-fallback">Which errors trigger fallback<a class="headerlink" href="#which-errors-trigger-fallback" title="Permanent link">&para;</a></h3>
+<p><code>DEFAULT_FALLBACK_EXCEPTIONS = (ServiceError, OSError)</code> — infrastructure
+failures only. A <code>ValueError</code>, <code>TypeError</code> or <code>KeyError</code> in caller code now
+<strong>propagates</strong> instead of being persisted as a fake success. It was
+<code>(Exception,)</code> before cycle 171.</p>
+<p>Widen it explicitly if you need to:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">FallbackObjectStorage</span><span class="p">(</span><span class="n">primary</span><span class="p">,</span> <span class="n">secondary</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                      <span class="n">fallback_exceptions</span><span class="o">=</span><span class="n">DEFAULT_FALLBACK_EXCEPTIONS</span> <span class="o">+</span> <span class="p">(</span><span class="n">MyErr</span><span class="p">,))</span>
+</span></code></pre></div>
+<h3 id="on-misconfiguration">On misconfiguration<a class="headerlink" href="#on-misconfiguration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>production</code></td>
+<td><code>ProductionConfigError</code> at composition root — the deploy fails to start</td>
+</tr>
+<tr>
+<td><code>staging</code> / <code>dev</code></td>
+<td>Silent degradation to bare <code>LocalFSStorage</code> with a <code>WARNING</code></td>
+</tr>
+</tbody>
+</table>
+<p>Staging degrading silently is the main residual risk: it looks healthy while
+providing no object storage. Watch for the warning, or run staging with
+<code>APP_ENVIRONMENT=production</code> for storage checks.</p>
+<hr />
+<h2 id="4-credentials">4. Credentials<a class="headerlink" href="#4-credentials" title="Permanent link">&para;</a></h2>
+<p>Empty <code>FS_ACCESS_KEY</code>/<code>FS_SECRET_KEY</code> means an <strong>anonymous</strong> client. Nothing
+validates that they were provided, so a typo produces a silently anonymous
+client rather than a startup failure.</p>
+<p>Cycle 171 added <code>FileStorageSettings.has_credentials()</code> and a factory check
+that logs at <code>ERROR</code> in production, <code>WARNING</code> elsewhere. It is deliberately
+<strong>non-fatal</strong> so environments relying on a public/anonymous bucket keep
+working. Making it fatal is a separate policy decision.</p>
+<hr />
+<h2 id="5-tenant-isolation">5. Tenant isolation<a class="headerlink" href="#5-tenant-isolation" title="Permanent link">&para;</a></h2>
+<p><code>TenantObjectStorage</code> prefixes every key with <code>tenants/{tenant_id}/</code>, reading
+the tenant from the request <code>ContextVar</code>. Objects written outside a tenant
+context go to <code>tenants/_unscoped_/</code>.</p>
+<p><code>list_keys</code> applies the prefix to the pattern and strips it from results, so
+callers see the same tenant-free keys they passed in.</p>
+<p><code>FS_KEY_PREFIX</code> is <strong>not</strong> the tenant segment. It is a static prefix applied by
+<code>S3ObjectStorage</code> underneath the tenant layer.</p>
+<hr />
+<h2 id="6-known-limitations">6. Known limitations<a class="headerlink" href="#6-known-limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>aioboto3</code> is not declared</strong> in <code>pyproject.toml</code>/<code>uv.lock</code>. <code>aiobotocore</code>
+  pins <code>boto3</code> to ranges incompatible with the <code>1.43.75</code> in <code>uv.lock</code>, and the
+  index offers only <code>aioboto3 &lt;= 13.0.1</code>. Production fails fast (see §3);
+  staging degrades silently.</li>
+<li><strong><code>max_pool_connections</code> is effectively dead.</strong> A client is constructed and
+  torn down per operation (<code>s3.py:_S3Session.__aenter__</code>), so the pool does not
+  survive the call. Fixing this requires <code>aioboto3</code> to be importable.</li>
+<li><strong>No server-side encryption, ACL, versioning or lifecycle settings exist.</strong></li>
+<li><strong><code>presigned_url</code> has no maximum TTL</strong> and <code>StorageFacade</code> checks only the
+  <code>storage.read</code> capability, not authorisation for that specific key.</li>
+<li><code>config_profiles/base.yml::resilience.fallbacks.minio</code> is read by nothing —
+  the chain is hardcoded in <code>factory.py</code>.</li>
+</ul>
+<hr />
+<h2 id="7-dsl-surface">7. DSL surface<a class="headerlink" href="#7-dsl-surface" title="Permanent link">&para;</a></h2>
+<p>Five steps are available from YAML and from the Python builder:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to_s3</span><span class="p">:</span><span class="w">      </span><span class="p p-Indicator">{</span><span class="nt"> key_from</span><span class="p">:</span><span class="w"> </span><span class="s">"doc_key"</span><span class="p p-Indicator">,</span><span class="nt"> data_property</span><span class="p">:</span><span class="w"> </span><span class="s">"body"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">s3_list</span><span class="p">:</span><span class="w">    </span><span class="p p-Indicator">{</span><span class="nt"> prefix_from</span><span class="p">:</span><span class="w"> </span><span class="s">"uploads/"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">s3_get</span><span class="p">:</span><span class="w">     </span><span class="p p-Indicator">{</span><span class="nt"> key_from</span><span class="p">:</span><span class="w"> </span><span class="s">"s3_key"</span><span class="p p-Indicator">,</span><span class="nt"> result_property</span><span class="p">:</span><span class="w"> </span><span class="s">"file_body"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">s3_presign</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> key_from</span><span class="p">:</span><span class="w"> </span><span class="s">"s3_key"</span><span class="p p-Indicator">,</span><span class="nt"> expires_in</span><span class="p">:</span><span class="w"> </span><span class="nv">900</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">s3_delete</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">{</span><span class="nt"> key_from</span><span class="p">:</span><span class="w"> </span><span class="s">"s3_key"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<blockquote>
+<p>The read step is <code>s3_get</code>, <strong>not</strong> <code>from_s3</code>. <code>from_s3</code> is the S3 <em>poll
+sensor</em> (<code>SourcesEIPsMixin</code>) and means something else entirely; both are
+pinned by tests so the semantics cannot drift.</p>
+</blockquote>
+<p>Per-tenant quota is enforced at the <code>StorageFacade</code> gate. It runs
+<strong>alert-only</strong> by default (<code>storage.enforce_quota=false</code>): breaches log at
+<code>ERROR</code> and increment <code>storage_quota_violation_total</code> but do not block. Review
+the distribution before enabling enforcement.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

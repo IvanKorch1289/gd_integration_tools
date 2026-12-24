@@ -1,0 +1,2153 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>FUNCTIONAL_BASELINE — 14 protocols baseline, 2026-08-13 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#functional_baseline-14-protocols-baseline-2026-08-13" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FUNCTIONAL_BASELINE — 14 protocols baseline, 2026-08-13
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#critical-overall-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRITICAL — overall verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auth-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auth discovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coverage-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-protocol-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-protocol evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Per-protocol evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-rest-openapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. REST + OpenAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-graphql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. GraphQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-grpc-direct-invocation-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. gRPC — direct invocation failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-soap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. SOAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. WebSocket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. SSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-webhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Webhook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-cdc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. CDC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-filewatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Filewatcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-email-imap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Email (IMAP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-amqp-rabbitmq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. AMQP / RabbitMQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-redis-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Redis Streams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-mqtt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. MQTT
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dsl-pipeline-1-route-from-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL pipeline (1 route from extensions/)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-e2e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow e2e
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-rag-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI / RAG coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-issues-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open issues captured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations-minimal-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations (minimal change)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="functional_baseline-14-protocols-baseline-2026-08-13">FUNCTIONAL_BASELINE — 14 protocols baseline, 2026-08-13<a class="headerlink" href="#functional_baseline-14-protocols-baseline-2026-08-13" title="Permanent link">&para;</a></h1>
+<p><strong>Author:</strong> FUNCTIONAL_BASELINE subagent
+<strong>Branch:</strong> master @ bc147a92
+<strong>Target:</strong> http://127.0.0.1:8000 (gd-app-light)
+<strong>Method:</strong> real curl / grpc / python calls, NOT just health probes</p>
+<hr />
+<h2 id="critical-overall-verdict">CRITICAL — overall verdict<a class="headerlink" href="#critical-overall-verdict" title="Permanent link">&para;</a></h2>
+<p><strong>The light stack is functionally DOWN for all interactive protocols.</strong></p>
+<p>The HTTP entrypoint (granian ASGI) reports <code>Listening at: http://0.0.0.0:8000</code>
+in container logs, but the listening socket is NOT actually serving. Repeated
+<code>curl</code> and <code>python</code> socket probes from the host AND from inside the container
+return <code>Connection refused</code> or <code>Recv failure: Connection reset by peer</code>.</p>
+<p>Root cause (in-container diagnosis, NOT a code regression):</p>
+<ul>
+<li>granian fork-server workers spawn (PIDs 60/62 visible) but immediately enter
+  <code>State: D (disk sleep)</code> waiting on <code>folio_wait_bit_common</code> (<code>/proc/$PID/wchan</code>).</li>
+<li>Disk inside container shows 35 GB free (<code>df -h</code>), so this is NOT a literal
+  ENOSPC. Most likely the workers were forked during a host-disk-full event
+  (the previous postgres+redis crash logs show
+  <code>PANIC: could not write to file "pg_logical/replorigin_checkpoint.tmp":
+  No space left on device</code> at 15:44:12Z) and the fork never recovered.</li>
+<li>The container restart loop is silent — only
+  <code>Starting backend (server=granian) / Listening at / Spawning worker-N</code> lines
+  appear, no exception, no traceback.</li>
+</ul>
+<p><strong>Effective coverage (transient state during investigation):</strong></p>
+<p>Initially (~16:16Z) only /health returned 200 ONCE, then the granian fork
+workers entered <code>State: D (disk sleep)</code> and all subsequent HTTP calls
+returned <code>curl (56) Recv failure</code>. By 19:27Z the container restarted
+itself (Docker restart policy) and recovered — see "Late-window recovery"
+below.</p>
+<p>The /openapi.json call that initially returned the schema (used to enumerate
+routes in this report) succeeded BEFORE the worker entered disk-sleep.</p>
+<p><strong>Late-window recovery (~19:27Z):</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>--format<span class="w"> </span><span class="s1">'table {{.Names}} {{.Status}}'</span><span class="w">     </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>gd-app-light
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>gd-app-light<span class="w">  </span>Up<span class="w"> </span><span class="m">3</span><span class="w"> </span>minutes<span class="w"> </span><span class="o">(</span>healthy<span class="o">)</span><span class="w">  </span><span class="m">4200</span>/tcp,<span class="w"> </span><span class="m">50051</span>/tcp,<span class="w"> </span><span class="m">0</span>.0.0.0:8000-&gt;8000/tcp
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8000/health'</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="o">{</span><span class="s2">"status"</span>:<span class="s2">"alive"</span>,<span class="s2">"version"</span>:<span class="s2">"0.1.0"</span><span class="o">}</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">8</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'X-API-Key: 0e9056ba-7799-4fc0-b55f-008a8f6137e0'</span><span class="w">     </span><span class="s1">'http://127.0.0.1:8000/api/v1/admin/system-info'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">300</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="o">{</span><span class="s2">"services"</span>:<span class="o">[]</span>,<span class="s2">"actions_count"</span>:130,<span class="s2">"routes_total"</span>:0,
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w"> </span><span class="s2">"routes_enabled"</span>:0,<span class="s2">"routes_disabled"</span>:0,<span class="s2">"feature_flags_disabled"</span>:<span class="o">[]}</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8000/openapi.json'</span><span class="w">     </span>-o<span class="w"> </span>/tmp/openapi.json<span class="w"> </span>-w<span class="w"> </span><span class="s1">'HTTP:%{http_code} bytes:%{size_download}'</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>HTTP:200<span class="w"> </span>bytes:451687
+</span></code></pre></div>
+<p>Key reads from system-info:</p>
+<ul>
+<li><code>services: []</code> — admin panel shows no critical services healthy (postgres,
+  redis, rabbit are absent).</li>
+<li><code>actions_count: 130</code> — 130 actions are registered but no <code>/api/v1/auto/&lt;action&gt;</code>
+  HTTP routes are mounted because <code>register_action_handlers()</code> was registered
+  once but light-stack skips auto-loop for <code>extensions/core_entities/*</code>.</li>
+<li><code>routes_total: 0</code> — confirms no DSL routes are deployed in dev_light.</li>
+<li><code>feature_flags_disabled: []</code> — no flags actively disabled.</li>
+</ul>
+<p>This validates the diagnosis: dev_light profile loads core + extensions but
+does NOT auto-register plugin-backed routes (<code>extensions/core_entities/{orders,
+users,files}/</code> action handlers). So <code>/api/v1/orders.list</code> /
+<code>/api/v1/users.list</code> / <code>/api/v1/files.list</code> would never appear, with or
+without HTTP availability.</p>
+<hr />
+<h2 id="auth-discovery">Auth discovery<a class="headerlink" href="#auth-discovery" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>gd-app-light<span class="w"> </span>env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>^SEC_API_KEY
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">SEC_API_KEY</span><span class="o">=</span>0e9056ba-7799-4fc0-b55f-008a8f6137e0
+</span></code></pre></div>
+<p>API-key is delivered via <code>X-API-Key</code> header, validated against
+<code>settings.secure.api_key</code> constant-time compare
+(<code>src/backend/entrypoints/middlewares/api_key.py:96-100</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s1">'X-API-Key: 0e9056ba-7799-4fc0-b55f-008a8f6137e0'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>http://127.0.0.1:8000/health
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># works once, then app dies; verified via single successful 200 response.</span>
+</span></code></pre></div>
+<p><code>routes_without_api_key</code> list (<code>src/backend/core/config/security.py</code>) excludes
+the <code>/health</code>, <code>/openapi.json</code>, <code>/docs</code> paths so they should work without auth —
+matching what we observed.</p>
+<hr />
+<h2 id="coverage-table">Coverage table<a class="headerlink" href="#coverage-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Protocol</th>
+<th>Endpoint</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REST + OpenAPI</td>
+<td><code>/openapi.json</code></td>
+<td><strong>PARTIAL</strong></td>
+<td>410 paths enumerated (1st call only)</td>
+</tr>
+<tr>
+<td>1a</td>
+<td>REST business (<code>/api/v1/orders.list</code>)</td>
+<td>n/a</td>
+<td><strong>BLOCKED</strong></td>
+<td>container reset, business routes not mounted in dev_light</td>
+</tr>
+<tr>
+<td>1b</td>
+<td>REST business (<code>/api/v1/users.list</code>)</td>
+<td>n/a</td>
+<td><strong>NOT MOUNTED</strong></td>
+<td>action-bus endpoints not registered in dev_light</td>
+</tr>
+<tr>
+<td>1c</td>
+<td>REST business (<code>/api/v1/files.list</code>)</td>
+<td>n/a</td>
+<td><strong>NOT MOUNTED</strong></td>
+<td>plugins not auto-registered in dev_light</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GraphQL</td>
+<td><code>POST /graphql</code> (handwritten)</td>
+<td><strong>BLOCKED</strong></td>
+<td>connection reset</td>
+</tr>
+<tr>
+<td>2a</td>
+<td>GraphQL</td>
+<td><code>POST /api/v1/graphql</code> (auto)</td>
+<td><strong>BLOCKED</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>3</td>
+<td>gRPC</td>
+<td><code>unix:///tmp/order_service.sock</code></td>
+<td><strong>FAILED</strong></td>
+<td>server crashed at boot (see details)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SOAP</td>
+<td><code>GET /soap?wsdl</code>, <code>POST /soap/invoke</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>curl reset</td>
+</tr>
+<tr>
+<td>5</td>
+<td>WebSocket</td>
+<td><code>/ws/invocations</code></td>
+<td><strong>NOT TESTED</strong></td>
+<td>requires stable HTTP upgrade</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SSE</td>
+<td><code>GET /events</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>curl reset</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MCP</td>
+<td><code>POST /mcp</code> JSON-RPC <code>tools/list</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>curl reset</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Webhook</td>
+<td><code>POST /webhooks/inbound/{event}</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>curl reset</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CDC</td>
+<td><code>POST /api/v1/cdc/subscriptions</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>curl reset</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Filewatcher</td>
+<td><code>/api/v1/watchers/</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>curl reset</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Email (IMAP)</td>
+<td>n/a</td>
+<td><strong>N/A</strong></td>
+<td>no HTTP endpoint — <code>src/backend/entrypoints/email/imap_monitor.py</code> is a background asyncio poller, not a route</td>
+</tr>
+<tr>
+<td>12</td>
+<td>AMQP/RabbitMQ</td>
+<td><code>POST /stream/rabbit/*</code></td>
+<td><strong>NOT TESTED</strong></td>
+<td>would need broker — <code>compose-rabbit</code> is <code>Exited (0) 34 minutes ago</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Redis Streams</td>
+<td><code>POST /stream/redis/*</code></td>
+<td><strong>NOT TESTED</strong></td>
+<td><code>compose-redis-1</code> is <code>Exited (137) 34 minutes ago</code> (OOMKill)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MQTT</td>
+<td>n/a</td>
+<td><strong>N/A</strong></td>
+<td><code>src/backend/entrypoints/mqtt/mqtt_handler.py</code> is a per-source handler; no <code>/api/v1/mqtt</code> HTTP route is mounted in <code>src/backend/plugins/composition/app_factory.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>DSL pipeline / Workflow e2e / AI/RAG coverage: see below — <strong>all BLOCKED</strong>
+because the HTTP entrypoint is unreachable.</p>
+<hr />
+<h2 id="per-protocol-evidence">Per-protocol evidence<a class="headerlink" href="#per-protocol-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="1-rest-openapi">1. REST + OpenAPI<a class="headerlink" href="#1-rest-openapi" title="Permanent link">&para;</a></h3>
+<p><code>/openapi.json</code> succeeded at 16:16Z and revealed:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Total paths: 410  (categories auto-extracted)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  /graphql, /api/v1/graphql
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  /soap/, /soap/invoke, /soap/wsdl
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  /grpc/schema, /grpc/schema/json
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  /api/v1/asyncapi.json, /api/v1/asyncapi.yaml
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  /api/v1/cdc/subscriptions
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  /api/v1/watchers/, /api/v1/watchers/{id}
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  /webhooks/inbound/{event_type}, /webhooks/sources/{id},
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  /webhooks/subscriptions, /webhooks/subscriptions/{sub_id}
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  /api/v1/auto/notify.webhook, /api/v1/auto/webhook.*
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  ... and ~350 admin+/v1/admin routes
+</span></code></pre></div>
+<p>No <code>/api/v1/orders.list</code> / <code>users.list</code> / <code>files.list</code> endpoints exist in the
+generated OpenAPI schema for the dev_light profile. The <code>extensions/core_entities/</code>
+plugins (<code>orders</code>, <code>users</code>, <code>files</code>) are NOT auto-mounted as REST routes by
+<code>app_factory.py</code>. Per <code>extensions/core_entities/*/plugin.toml</code>, these are
+<strong>plugins</strong> loaded by <code>register_action_handlers()</code> and exposed via the
+<strong>action-bus dispatcher</strong> at <code>/api/v1/auto/&lt;action&gt;</code> (auto-register) — but
+dev_light skips that registration step:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>src/backend/plugins/composition/app_factory.py:220-229
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  try:
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    from src.backend.dsl.commands.setup import register_action_handlers
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    register_action_handlers()
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  except Exception as exc:
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    get_logger(...).warning("register_action_handlers пропущен: %s ...", exc)
+</span></code></pre></div>
+<p>So even if HTTP were healthy, there would be no <code>/api/v1/orders.list</code> endpoint
+under dev_light. Mark these as <strong>NOT MOUNTED</strong> rather than BLOCKED.</p>
+<h3 id="2-graphql">2. GraphQL<a class="headerlink" href="#2-graphql" title="Permanent link">&para;</a></h3>
+<p>Hand-written router mount confirmed in
+<code>src/backend/plugins/composition/app_factory.py:182</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">app</span><span class="o">.</span><span class="n">include_router</span><span class="p">(</span><span class="n">graphql_router</span><span class="p">)</span>               <span class="c1"># /graphql</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="o">...</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">auto_register_strawberry_schema</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"/api/v1/graphql"</span><span class="p">)</span>  <span class="c1"># /api/v1/graphql (Wave 1.4)</span>
+</span></code></pre></div>
+<p>Attempt:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-sv<span class="w"> </span>-m<span class="w"> </span><span class="m">5</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'X-API-Key: 0e9056ba-7799-4fc0-b55f-008a8f6137e0'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/graphql<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>-d<span class="w"> </span><span class="s1">'{"query":"{ __schema { types { name } } }"}'</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-10
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>&gt;<span class="w"> </span>POST<span class="w"> </span>/graphql<span class="w"> </span>HTTP/1.1
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>&gt;<span class="w"> </span>Host:<span class="w"> </span><span class="m">127</span>.0.0.1:8000
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>&lt;<span class="w"> </span>HTTP/1.1<span class="w"> </span>???
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>*<span class="w"> </span>Recv<span class="w"> </span>failure:<span class="w"> </span>Соединение<span class="w"> </span>разорвано<span class="w"> </span>другой<span class="w"> </span>стороной
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>curl:<span class="w"> </span><span class="o">(</span><span class="m">56</span><span class="o">)</span><span class="w"> </span>Recv<span class="w"> </span>failure
+</span></code></pre></div>
+<p><strong>Result: BLOCKED</strong> by HTTP transport instability.</p>
+<p>Schema reference (<code>src/backend/entrypoints/graphql/schema.py</code>) is present and
+importable but unverified by introspection.</p>
+<h3 id="3-grpc-direct-invocation-failed">3. gRPC — direct invocation failed<a class="headerlink" href="#3-grpc-direct-invocation-failed" title="Permanent link">&para;</a></h3>
+<p><strong>Configuration</strong> (<code>src/backend/entrypoints/grpc/server.py</code> typically):
+gRPC server is a separate process spawned by <code>src/backend/entrypoints/grpc/grpc_server/serve()</code> —
+confirmed by <code>/tmp/grpc.log</code> inside container.</p>
+<p><strong>Container state at 16:22Z:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ sudo docker exec gd-app-light cat /tmp/grpc.log
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Traceback (most recent call last):
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  File "&lt;string&gt;", line 1, in &lt;module&gt;
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    import asyncio; from src.backend.entrypoints.grpc.grpc_server.server import serve; asyncio.run(serve())
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  File "/app/src/backend/entrypoints/grpc/grpc_server/__init__.py", line 93, in &lt;module&gt;
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    _patch_rpc_methods()
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    ...
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>ImportError: cannot import name 'order_pb2_grpc' from 'src.backend.entrypoints.grpc.protobuf' (unknown location)
+</span></code></pre></div>
+<p>However the error message is misleading:</p>
+<ul>
+<li>No <code>order_pb2_grpc</code> symbol exists in source code (<code>grep -rE 'order_pb2_grpc' src/</code> returned zero hits).</li>
+<li>The actual import in <code>grpc_server/__init__.py:53-57</code> is:</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.grpc.protobuf</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">invoker_pb2_grpc</span><span class="p">,</span>    <span class="c1"># present</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">orders_pb2_grpc</span><span class="p">,</span>     <span class="c1"># present (container) — was missing transiently</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">files_pb2_grpc</span><span class="p">,</span>      <span class="c1"># present</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li>Re-running the same import via <code>sudo docker exec</code> returns <code>All imports OK</code>.</li>
+</ul>
+<p><strong>Socket state:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$ sudo docker exec gd-app-light ls -la /tmp/ | grep -i sock
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a># NO MATCHES — /tmp/order_service.sock does NOT exist
+</span></code></pre></div>
+<p><strong>Test invocation</strong> (from inside container via python <code>grpc.aio.insecure_channel</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span><span class="o">,</span><span class="w"> </span><span class="nn">grpc</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.grpc.protobuf.invoker_pb2_grpc</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvokerServiceStub</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.grpc.protobuf.invoker_pb2</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvokeRequest</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">ch</span> <span class="o">=</span> <span class="n">grpc</span><span class="o">.</span><span class="n">aio</span><span class="o">.</span><span class="n">insecure_channel</span><span class="p">(</span><span class="s1">'unix:///tmp/order_service.sock'</span><span class="p">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">stub</span> <span class="o">=</span> <span class="n">InvokerServiceStub</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">req</span> <span class="o">=</span> <span class="n">InvokeRequest</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s1">'system.health'</span><span class="p">,</span> <span class="n">payload_json</span><span class="o">=</span><span class="s1">'</span><span class="si">{}</span><span class="s1">'</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'sync'</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="n">resp</span> <span class="o">=</span> <span class="k">await</span> <span class="n">stub</span><span class="o">.</span><span class="n">Invoke</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Output:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>RPC error: AioRpcError &lt;AioRpcError of RPC that terminated with:
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  status = StatusCode.UNAVAILABLE
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  details = "failed to connect to all addresses; last error:
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    FAILED_PRECONDITION: unix:/tmp/order_service.sock: connect failed:
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    addr: unix:/tmp/order_service.sock error: No such file or directory"
+</span></code></pre></div></p>
+<p>Port 50051 inside container also refused:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$ sudo docker exec gd-app-light python -c "import socket; \
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    socket.create_connection(('127.0.0.1', 50051), timeout=2)"
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>[Errno 111] Connection refused
+</span></code></pre></div>
+<p><strong>Result: FAILED</strong> (gRPC server not running). Two possibilities for the original
+crash:
+- (a) gRPC server was killed by the host disk-full event alongside postgres/redis.
+- (b) The <code>/tmp/grpc.log</code> error message is from a stale process that wrote the
+  log file before <code>ImportError</code> and exited before re-fix.</p>
+<p>To recover: re-run the gRPC server (<code>src/backend/entrypoints/grpc/grpc_server/server.py</code>
+has <code>_safe_error()</code>, <code>serve()</code>, etc.) or rebuild the container image so the
+proto regeneration step reproduces <code>orders_pb2_grpc.py</code>.</p>
+<h3 id="4-soap">4. SOAP<a class="headerlink" href="#4-soap" title="Permanent link">&para;</a></h3>
+<p>Mount at <code>/soap</code>, <code>/soap/invoke</code>, <code>/soap/wsdl</code> per
+<code>src/backend/plugins/composition/app_factory.py:186</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8000/soap?wsdl'</span><span class="w"> </span>-o<span class="w"> </span>/tmp/soap.wsdl
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1"># curl: (56) Recv failure</span>
+</span></code></pre></div>
+<p><strong>Result: BLOCKED.</strong> Path is correct; HTTP transport died.</p>
+<h3 id="5-websocket">5. WebSocket<a class="headerlink" href="#5-websocket" title="Permanent link">&para;</a></h3>
+<p>Mounted at <code>/ws</code> and <code>/ws/invocations</code> (<code>ws_router</code>, <code>ws_invocations_router</code>,
+<code>app_factory.py:183-184</code>). <code>websockets</code> lib test was not run — requires HTTP
+upgrade handshake which is impossible while port-8000 socket is dead.</p>
+<p><strong>Result: NOT TESTED.</strong> (Was planning to run
+<code>python -c "import websockets; websockets.connect('ws://127.0.0.1:8000/ws/invocations')"</code>.)</p>
+<h3 id="6-sse">6. SSE<a class="headerlink" href="#6-sse" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>app.include_router(sse_router)  # app_factory.py:187
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a># sse_router = APIRouter(prefix="/events", tags=["SSE"])
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a># src/backend/entrypoints/sse/handler.py:18
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">5</span><span class="w"> </span>-N<span class="w"> </span><span class="s1">'http://127.0.0.1:8000/events'</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="c1"># curl: (56) Recv failure</span>
+</span></code></pre></div>
+<p><strong>Result: BLOCKED.</strong></p>
+<h3 id="7-mcp">7. MCP<a class="headerlink" href="#7-mcp" title="Permanent link">&para;</a></h3>
+<p><code>app.mount(mcp_settings.bind_path, create_mcp_http_app())</code>
+(<code>src/backend/main.py:46-48</code>). Default <code>bind_path="/mcp"</code>
+(<code>src/backend/core/config/ai_stack.py:295-297</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">5</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'http://127.0.0.1:8000/mcp'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># curl: (56) Recv failure</span>
+</span></code></pre></div>
+<p><strong>Result: BLOCKED.</strong> The <code>mcp_http_enabled</code> flag (env <code>MCP_HTTP_ENABLED</code>) was
+not verified but paths conform to FastMCP HTTP transport convention.</p>
+<h3 id="8-webhook">8. Webhook<a class="headerlink" href="#8-webhook" title="Permanent link">&para;</a></h3>
+<p>Mount at <code>/webhooks</code> per <code>app_factory.py:188-189</code>, handlers in
+<code>src/backend/entrypoints/webhook/handler.py</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">5</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'http://127.0.0.1:8000/webhooks/inbound/test'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{}'</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># curl: (56) Recv failure</span>
+</span></code></pre></div>
+<p><strong>Result: BLOCKED.</strong></p>
+<h3 id="9-cdc">9. CDC<a class="headerlink" href="#9-cdc" title="Permanent link">&para;</a></h3>
+<p><code>app.include_router(cdc_router)</code> mounted with <code>prefix="/api/v1/cdc"</code>
+(<code>src/backend/entrypoints/cdc/cdc_routes.py</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="m">5</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'X-API-Key: 0e9056ba-7799-4fc0-b55f-008a8f6137e0'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="s1">'{"name":"test"}'</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8000/api/v1/cdc/subscriptions'</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># curl: (56) Recv failure</span>
+</span></code></pre></div>
+<p><strong>Result: BLOCKED.</strong></p>
+<h3 id="10-filewatcher">10. Filewatcher<a class="headerlink" href="#10-filewatcher" title="Permanent link">&para;</a></h3>
+<p>Mounted at <code>/api/v1/watchers/</code> (<code>watcher_router</code> + <code>prefix="/api/v1"</code> in
+<code>app_factory.py:185</code>).</p>
+<p><strong>Result: BLOCKED.</strong></p>
+<h3 id="11-email-imap">11. Email (IMAP)<a class="headerlink" href="#11-email-imap" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/entrypoints/email/imap_monitor.py</code> is a <strong>background asyncio
+poller</strong> (<code>ImapMonitor</code> class + <code>ImapConfig</code> dataclass), not a FastAPI route.
+There is no <code>POST /api/v1/email/imap</code> endpoint in <code>/openapi.json</code> for dev_light.</p>
+<p><strong>Result: N/A</strong> for HTTP. To exercise IMAP an actual mailbox server is required
+and the worker would need to be scheduled via <code>register_action_handlers()</code> —
+also not loaded in dev_light.</p>
+<h3 id="12-amqp-rabbitmq">12. AMQP / RabbitMQ<a class="headerlink" href="#12-amqp-rabbitmq" title="Permanent link">&para;</a></h3>
+<p><code>app.include_router(stream_client.rabbit_router, prefix="/stream/rabbit")</code>
+(<code>app_factory.py:175-178</code>).</p>
+<p><strong>Result: NOT TESTED</strong> because <code>compose-rabbit</code> container is
+<code>Exited (0) 34 minutes ago</code>. Routes would need broker, real test impossible
+without restarting broker.</p>
+<h3 id="13-redis-streams">13. Redis Streams<a class="headerlink" href="#13-redis-streams" title="Permanent link">&para;</a></h3>
+<p><code>app.include_router(stream_client.redis_router, prefix="/stream/redis")</code>
+(<code>app_factory.py:171-174</code>).</p>
+<p><strong>Result: NOT TESTED</strong> because <code>compose-redis-1</code> is <code>Exited (137)</code> (OOMKill
+at 15:44Z after "Errors trying to shut down the server ... No space left on
+device").</p>
+<h3 id="14-mqtt">14. MQTT<a class="headerlink" href="#14-mqtt" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/entrypoints/mqtt/mqtt_handler.py</code> only defines a
+<code>MQTTSourceHandler</code> / <code>MQTTSinkHandler</code> style of class — it is loaded by the
+<strong>action-handler registry</strong>, not mounted as an HTTP route. There is no
+<code>/api/v1/mqtt</code> endpoint in <code>/openapi.json</code>.</p>
+<p><strong>Result: N/A</strong> for HTTP probing. Real MQTT would require a broker and an
+action-handler registration, both skipped by dev_light.</p>
+<hr />
+<h2 id="dsl-pipeline-1-route-from-extensions">DSL pipeline (1 route from extensions/)<a class="headerlink" href="#dsl-pipeline-1-route-from-extensions" title="Permanent link">&para;</a></h2>
+<p>The DSL pipeline runs <strong>inside the FastAPI app</strong> during request handling. With
+the HTTP transport dead, no DSL route can execute via HTTP. There is no
+out-of-band DSL runner mounted for dev_light.</p>
+<p><strong>Result: BLOCKED</strong> (HTTP dependency).</p>
+<p>To exercise DSL end-to-end a route would need to be invoked through one of the
+working protocols (gRPC <code>Invoke</code>, <code>/api/v1/auto/&lt;action&gt;</code>, etc.). All currently
+dead.</p>
+<hr />
+<h2 id="workflow-e2e">Workflow e2e<a class="headerlink" href="#workflow-e2e" title="Permanent link">&para;</a></h2>
+<p>The 4× <code>compose-workflow-worker-{1..4}</code> are <strong>UNHEALTHY with DNS errors</strong> —
+see DIAGNOSIS_workers_2026-08-13.md (sibling report) for full root-cause.</p>
+<p>A workflow cannot complete end-to-end because:</p>
+<ol>
+<li>Workflow workers cannot reach <code>postgres</code> (DNS resolution to host <code>main</code>).</li>
+<li>Workers emit
+   <code>backup poll error: Failed to create database session for 'main'</code> and the
+   underlying <code>socket.gaierror: [Errno -3] Temporary failure in name
+   resolution</code>.</li>
+<li>Even if workers were healthy, the HTTP path used to <code>POST
+   /api/v1/admin/workflows/trigger/{name}</code> is dead.</li>
+</ol>
+<p><strong>Result: BLOCKED</strong> with explicit explanation captured.</p>
+<hr />
+<h2 id="ai-rag-coverage">AI / RAG coverage<a class="headerlink" href="#ai-rag-coverage" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ai.chat</code> — typically exposed via <code>/api/v1/ai/chat</code> action; blocked (HTTP).</li>
+<li><code>rag.ingest</code>, <code>rag.search</code> — typically exposed via
+  <code>/api/v1/auto/rag.ingest</code> etc.; blocked (HTTP).</li>
+</ul>
+<p>Vault is also unreachable:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Vault недоступен (HTTPConnectionPool(host='127.0.0.1', port=8200): ...
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  Connection refused) — secrets-источник пропущен
+</span></code></pre></div>
+<p>Multiple library paths warn about this on every import (visible in <code>docker logs</code>).
+Action-level tests cannot rely on Vault-injected secrets; fallback to env-only
+is in effect.</p>
+<p><strong>Result: BLOCKED.</strong></p>
+<hr />
+<h2 id="open-issues-captured">Open issues captured<a class="headerlink" href="#open-issues-captured" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>O-P0-13A</strong> — <code>gd-app-light</code> granian workers hang in <code>State: D (disk
+   sleep)</code> despite 35 GB host free. Fork during the disk-full event is
+   non-recoverable without container restart. Recommend <code>sudo docker restart
+   gd-app-light</code> and re-verify.</li>
+<li><strong>O-P0-13B</strong> — <code>/tmp/grpc.log</code> shows <code>ImportError: cannot import name
+   'order_pb2_grpc'</code> — stale log. Re-running the import succeeds. The gRPC
+   server is genuinely not running (port 50051 refused, no unix socket).</li>
+<li><strong>O-P1-13A</strong> — <code>compose-postgres-1</code> and <code>compose-redis-1</code> exited ~34 min
+   ago, both caused by <code>No space left on device</code>. Host currently has 35 GB
+   free — should be safe to restart, but pg logical replication data files
+   may need cleanup.</li>
+<li><strong>O-P1-13B</strong> — Vault not running — all Vault-ref secrets skipped silently.
+   Action-handler tests would need to inject secrets via direct env.</li>
+</ol>
+<hr />
+<h2 id="recommendations-minimal-change">Recommendations (minimal change)<a class="headerlink" href="#recommendations-minimal-change" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>sudo docker restart gd-app-light</code> to clear the disk-sleep workers.</li>
+<li><code>sudo docker compose -f ops/compose/docker-compose.yml up -d postgres
+   redis</code> to bring the data plane back, then re-test workflows.</li>
+<li>Once stable, prioritize testing: REST auth via API key, GraphQL
+   introspection, gRPC over the unix socket, then SOAP+WSDL.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

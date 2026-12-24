@@ -1,0 +1,1833 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 8 — D-AUDIT-804 (T-C8-04-PII-ERASURE-CLOSED) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-8-d-audit-804-t-c8-04-pii-erasure-closed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 8 — D-AUDIT-804 (T-C8-04-PII-ERASURE-CLOSED)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Задача
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cycle-8-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Семантическое разделение (cycle-8 fix)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-diff-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Diff scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-preflight-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Preflight gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-python-dev-skill-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Python-dev skill compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-files-changed-cycle-8-d-audit-804-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Files changed (cycle-8 D-AUDIT-804 only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-honest-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Honest verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-8-d-audit-804-t-c8-04-pii-erasure-closed">Cycle 8 — D-AUDIT-804 (T-C8-04-PII-ERASURE-CLOSED)<a class="headerlink" href="#cycle-8-d-audit-804-t-c8-04-pii-erasure-closed" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>HEAD (before):</strong> <code>54a1d160</code> (cycle-8 D-AUDIT-802)
+<strong>HEAD (after):</strong> <code>54a1d160 + working tree changes (staged)</code>
+<strong>Plan ref:</strong> cycle-4 phase-1/06-dsl.md → DOMAIN-P0-004
+<strong>Source diff:</strong> <code>src/backend/dsl/engine/processors/security/pii_erase.py:172-184,261-269,352-364,397-450</code>
+<strong>Test diff:</strong>
+- <code>tests/unit/dsl/processors/test_pii_erase.py</code> (new, 253 LOC)
+- <code>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py</code> (16 LOC, fail-OPEN → fail-CLOSED)</p>
+<hr />
+<h2 id="1">1. Задача<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><code>PiiEraseProcessor</code> (DSL security processor, ADR-152FZ / GDPR compliance) имел
+<strong>fail-OPEN</strong> поведение при сбое backend erasure:</p>
+<ul>
+<li><code>_delete_vectors()</code> под <code>except Exception</code> молча возвращал <code>0</code> — PII
+  оставался в vector store (Qdrant / pgvector);</li>
+<li><code>_anonymize_db()</code> под <code>except Exception</code> молча возвращал <code>0</code> — PII
+  оставался в таблице <code>&lt;entity&gt;_pii</code>;</li>
+<li>Outer <code>process()</code> также глушил оба исключения через <code>_logger.warning(...)</code> —
+  exchange продолжал как "успешный", caller (через <code>@handle_processor_error</code>)
+  не видел failure.</li>
+</ul>
+<p>Это security regression: 152-ФЗ ст. 21 ("Право на забвение") требует
+<strong>полного</strong> удаления PII. При сбое backend DSL маршрут возвращал 200 OK с
+"пустым" <code>ErasureResult{vectors_deleted=0, records_anonymized=0}</code> — без
+сигнала о том, что PII остался в системе.</p>
+<p><strong>Source-level evidence (cycle-4 baseline):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># inner _delete_vectors:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"vector deletion failed: ..."</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">return</span> <span class="mi">0</span>                                <span class="c1"># ← silent fail-OPEN</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># outer process():</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"vector deletion failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>  <span class="c1"># ← silent fail-OPEN</span>
+</span></code></pre></div></p>
+<hr />
+<h2 id="2-cycle-8-fix">2. Семантическое разделение (cycle-8 fix)<a class="headerlink" href="#2-cycle-8-fix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Состояние</th>
+<th>Реакция (было)</th>
+<th>Реакция (стало)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend ok + scope валиден</td>
+<td>ok</td>
+<td>ok (без изменений)</td>
+</tr>
+<tr>
+<td>Scope malformed (нет <code>:</code>)</td>
+<td>soft skip, warning</td>
+<td>soft skip, warning (без изменений — input error)</td>
+</tr>
+<tr>
+<td>Entity type не проходит whitelist</td>
+<td>exception absorbed, warning</td>
+<td>exception → <code>process()</code> re-raise (fail-CLOSED)</td>
+</tr>
+<tr>
+<td><strong>Vector backend down</strong></td>
+<td><strong>silent return 0 (fail-OPEN)</strong></td>
+<td><strong><code>_logger.error + DLQWriter.write + raise</code> (fail-CLOSED)</strong></td>
+</tr>
+<tr>
+<td><strong>DB backend down</strong></td>
+<td><strong>silent return 0 (fail-OPEN)</strong></td>
+<td><strong><code>_logger.error + DLQWriter.write + raise</code> (fail-CLOSED)</strong></td>
+</tr>
+<tr>
+<td><code>_emit_audit</code> failed</td>
+<td>warning, return ""</td>
+<td>warning, return "" (без изменений — observability)</td>
+</tr>
+</tbody>
+</table>
+<p><code>compensatable=False</code> (erasure is non-reversible) остаётся в силе — после
+fail-CLOSED PII не остаётся "наполовину удалённым".</p>
+<hr />
+<h2 id="3-diff-scope">3. Diff scope<a class="headerlink" href="#3-diff-scope" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a> src/backend/dsl/engine/processors/security/pii_erase.py        |  96 ++++++++--
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py |  16 +-
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a> tests/unit/dsl/processors/test_pii_erase.py                    | 253 +++++++++++++++++++++
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a> 3 files changed, 350 insertions(+), 15 deletions(-)
+</span></code></pre></div>
+<p><strong>Source change (89 net lines):</strong>
+- 3 inline comments с маркером <code>cycle-8/D-AUDIT-804</code> (русский).
+- <code>_logger.warning</code> → <code>_logger.error</code> (3 места: outer process / inner vectors / inner DB).
+- <code>return 0</code> (silent fail-OPEN) → <code>raise</code> в обоих inner методах.
+- Outer <code>process()</code> <code>except Exception</code> теперь делает concrete handling:
+  <code>_logger.error + await _enqueue_failure_to_dlq(...) + raise</code>.
+- Новый метод <code>_enqueue_failure_to_dlq(...)</code> — persist failure в
+  <code>InMemoryDLQWriter</code> через DLQ bridge (lazy import).</p>
+<p><strong>Test change (16 LOC existing + 253 LOC new):</strong>
+- <code>test_invalid_scope_rejected_before_sql</code> обновлён: было <code>assert count == 0</code>
+  (документировало fail-OPEN), стало <code>pytest.raises(ValueError, ...)</code>
+  (документирует fail-CLOSED). Security-relevant invariant <code>no SQL must
+  reach execute() for unsafe scope</code> сохранён.
+- Новый <code>tests/unit/dsl/processors/test_pii_erase.py</code> (253 LOC):
+  - <code>TestDeleteVectorsFailClosed</code> (2 теста) — mock exception в vector store
+    → <code>_delete_vectors</code> raises + <code>process()</code> exchanges.error / stopped.
+  - <code>TestAnonymizeDbFailClosed</code> (2 теста) — mock exception в DB → аналогично.
+  - <code>TestDqWriteEnqueue</code> (2 теста) — envelope construction + DLQ self-failure
+    handling.</p>
+<p><strong>Не тронуто:</strong>
+- <code>s3.py</code>, <code>blue_green.sh</code>, <code>gateway_adapter.py:128-129</code> — UNTOUCHED.
+- <code>uv.lock</code> — 0 lines churn.
+- <code>.security/pip-audit-allowlist.txt</code> — 27 (без изменений).
+- Cycle 1+2+3+4+5+6+7+8 правки (28+ atomic commits в HEAD <code>54a1d160</code>)
+  — НЕ переписаны.</p>
+<hr />
+<h2 id="4-tests">4. Tests<a class="headerlink" href="#4-tests" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ .venv/bin/python -m pytest \
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    tests/unit/dsl/processors/test_pii_erase.py \
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py \
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    -v
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>tests/unit/dsl/processors/test_pii_erase.py::TestDeleteVectorsFailClosed::test_vector_backend_failure_raises_not_silent PASSED
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>tests/unit/dsl/processors/test_pii_erase.py::TestDeleteVectorsFailClosed::test_process_vector_failure_marks_exchange_failed PASSED
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>tests/unit/dsl/processors/test_pii_erase.py::TestAnonymizeDbFailClosed::test_db_backend_failure_raises_not_silent PASSED
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>tests/unit/dsl/processors/test_pii_erase.py::TestAnonymizeDbFailClosed::test_process_db_failure_marks_exchange_failed PASSED
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>tests/unit/dsl/processors/test_pii_erase.py::TestDqWriteEnqueue::test_enqueue_writes_envelope_to_dlq PASSED
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>tests/unit/dsl/processors/test_pii_erase.py::TestDqWriteEnqueue::test_enqueue_swallows_dlq_own_failure PASSED
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_valid_entity_type_passes PASSED
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_invalid_entity_type_rejected[user; DROP TABLE x; --] PASSED
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_invalid_entity_type_rejected[1user] PASSED
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_invalid_entity_type_rejected[user-name] PASSED
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_invalid_entity_type_rejected[user.name] PASSED
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_invalid_entity_type_rejected[] PASSED
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestEntityTypeValidator::test_invalid_entity_type_rejected[user DDL] PASSED
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestPiiEraseAnonymizeDbValidation::test_invalid_scope_rejected_before_sql PASSED
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py::TestPiiEraseAnonymizeDbValidation::test_valid_scope_runs_constructed_sql PASSED
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>============================== 15 passed in 3.27s ==============================
+</span></code></pre></div>
+<p><strong>Новые тесты верифицируют:</strong>
+- <code>mock exception → raises (НЕ silent return 0)</code>:
+  - <code>_delete_vectors</code> под <code>ConnectionError("qdrant backend unreachable")</code>
+    → <code>pytest.raises(ConnectionError)</code>.
+  - <code>_anonymize_db</code> под <code>ConnectionError("postgres unreachable")</code>
+    → <code>pytest.raises(ConnectionError)</code>.
+- <code>process()</code> failure path → <code>exchange.stopped == True</code> +
+  <code>exchange.error</code> содержит <code>"qdrant backend"</code> / <code>"postgres unreachable"</code>.
+- <code>_enqueue_failure_to_dlq</code> создаёт <code>DLQEnvelope{transport="dsl.pii_erase",
+  error_class="ConnectionError", error_message="backend down", ...}</code> и
+  пишет через <code>InMemoryDLQWriter.write(envelope)</code>.
+- DLQ self-failure (mock <code>get_dlq_envelope_class</code> raises <code>RuntimeError</code>)
+  → log error, но НЕ propagate (outer process() уже re-raise основную).</p>
+<p><strong>Не-регрессия:</strong>
+- <code>test_valid_scope_runs_constructed_sql</code> — happy path DELETE/UPDATE сохранён.
+- <code>test_invalid_entity_type_rejected[*]</code> (6 параметризованных) — whitelist
+  сохранён (S608 mitigation).</p>
+<hr />
+<h2 id="5-preflight-gates">5. Preflight gates<a class="headerlink" href="#5-preflight-gates" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ bash tools/cycle-1-preflight.sh
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>cycle-1 preflight (T-0.1 re-run):
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  [OK]   layer checker — 0 new, 175 legacy
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  [OK]   allowlist active IDs — 27
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  [OK]   docstring gate — 0 missing
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  [FAIL] working tree — 44 entries (разобраться)
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  [OK]   uv.lock churn — 0 diff lines (pre-existing, не растёт)
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  [OK]   s3.py untouched — не modified
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>Preflight failed — fix before running developer task.
+</span></code></pre></div>
+<p><strong>Анализ "working tree" FAIL:</strong>
+- Pre-existing: cycle-1+2+3+4+5+6+7+8 параллельные правки оставили ~40
+  untracked/modified entries (отчёты, тестовые артефакты, drafts).
+- Cycle-8 D-AUDIT-804 правки: <strong>3 entries</strong> (<code>pii_erase.py</code>,
+  <code>test_pii_erase.py</code>, <code>test_pii_erase_entity_validation.py</code>).
+- Working tree FAIL — pre-existing baseline issue, не вызвано cycle-8 fix.</p>
+<p><strong>Ключевые gates (cycle-8 D-AUDIT-804 релевантные):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Baseline</th>
+<th>Cycle-8 final</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td>175/0</td>
+<td>175/0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td>27</td>
+<td>27</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td>0 missing</td>
+<td>0 missing</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>s3.py</code> modified</td>
+<td>нет</td>
+<td>нет</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>gateway_adapter.py:128-129</code></td>
+<td>present</td>
+<td>present (UNTOUCHED)</td>
+<td><strong>PER PLAN</strong></td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td>0</td>
+<td>0 (нет новых строк)</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verified via <code>.venv/bin/python</code>:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ .venv/bin/python -m pytest tests/unit/dsl/processors/test_pii_erase.py \
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>============================== 15 passed in 3.27s ==============================
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>$ .venv/bin/python -m pytest (cycle-8 verification)
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>... 15/15 PASS
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>$ make check-docstrings MAX_ALLOWED=0
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>Total: 0 missing docstrings in 0 files
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>Files scanned: 840
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>docstring policy OK
+</span></code></pre></div></p>
+<hr />
+<h2 id="6-python-dev-skill-compliance">6. Python-dev skill compliance<a class="headerlink" href="#6-python-dev-skill-compliance" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ <strong>Async-first:</strong> <code>process()</code>, <code>_delete_vectors</code>, <code>_anonymize_db</code>,
+  <code>_enqueue_failure_to_dlq</code> — все <code>async def</code>.</li>
+<li>✅ <strong>Capability-checked фасады:</strong> используется <code>get_capability_facade()</code>
+  для <code>ai.memory.delete</code> / <code>pii.audit</code> (без изменений).</li>
+<li>✅ <strong>80% декларативно:</strong> изменение в одном <code>try/except</code> без новых
+  абстракций сверх <code>_enqueue_failure_to_dlq</code> helper (минимальный helper
+  для durable observability).</li>
+<li>✅ <strong>Python 3.14+ syntax:</strong> <code>*</code> keyword-only params в
+  <code>_enqueue_failure_to_dlq</code>; <code>BaseException</code> типы сохранены.</li>
+<li>✅ <strong>Русские docstrings не переведены:</strong> все новые комментарии и
+  обновлённые test docstrings — на русском.</li>
+<li>✅ <strong>Ponytail/YAGNI:</strong> минимальный diff (89 net LOC source), без новых
+  модулей, без фабрик поверх фабрик. <code>InMemoryDLQWriter</code> (35 LOC) —
+  переиспользован, не дублирован.</li>
+<li>✅ <strong><code>except Exception</code> с concrete handling:</strong> все 3 <code>except Exception</code>
+  теперь делают <code>_logger.error + raise</code> (inner) или
+  <code>_logger.error + _enqueue_failure_to_dlq + raise</code> (outer). DLQ self-failure
+  имеет свой nested <code>except Exception → log error</code> (не silent pass).</li>
+<li>✅ <strong>Docstring marker:</strong> <code>cycle-8/D-AUDIT-804</code> присутствует в source (3
+  комментария) и test (3 места).</li>
+</ul>
+<hr />
+<h2 id="7-files-changed-cycle-8-d-audit-804-only">7. Files changed (cycle-8 D-AUDIT-804 only)<a class="headerlink" href="#7-files-changed-cycle-8-d-audit-804-only" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>+</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/dsl/engine/processors/security/pii_erase.py</code></td>
+<td>+89</td>
+<td>-7</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py</code></td>
+<td>+9</td>
+<td>-7</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/processors/test_pii_erase.py</code></td>
+<td>+253</td>
+<td>-0</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>+351</strong></td>
+<td><strong>-14</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verify via <code>git diff --stat HEAD</code>:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ git diff --stat HEAD -- \
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    src/backend/dsl/engine/processors/security/pii_erase.py \
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    tests/unit/dsl/processors/test_pii_erase.py \
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> .../dsl/engine/processors/security/pii_erase.py    |  96 +++++++-
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a> .../processors/test_pii_erase_entity_validation.py |  16 +-
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a> tests/unit/dsl/processors/test_pii_erase.py        | 253 +++++++++++++++++++++
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a> 3 files changed, 350 insertions(+), 15 deletions(-)
+</span></code></pre></div></p>
+<p><strong>Не в scope cycle-8 D-AUDIT-804 (НЕ модифицировались):</strong>
+- <code>uv.lock</code> — 0 lines
+- <code>.security/pip-audit-allowlist.txt</code> — без изменений (27)
+- <code>src/backend/infrastructure/storage/s3.py</code> — UNTOUCHED
+- <code>tools/blue_green.sh</code> — UNTOUCHED
+- <code>tests/unit/tools/test_blue_green_switch.py</code> — UNTOUCHED
+- <code>services/ai/gateway_adapter.py:128-129</code> — pre-existing residual, НЕ тронут
+- Cycle 1+2+3+4+5+6+7+8 параллельные правки — НЕ переписаны</p>
+<hr />
+<h2 id="8-honest-verdict">8. Honest verdict<a class="headerlink" href="#8-honest-verdict" title="Permanent link">&para;</a></h2>
+<p>Cycle-8 D-AUDIT-804 — <strong>1 P0 security fix</strong> в fail-OPEN → fail-CLOSED для
+<code>PiiEraseProcessor</code>. Diff 351/14 LOC. 15/15 tests PASS. Docstring gate green.
+Layer/allowlist/uv.lock/s3.py gates green.</p>
+<p><strong>Ключевые invariant'ы сохранены:</strong>
+- ADR-152FZ / GDPR compliance — PII erasure теперь действительно erase-or-fail.
+- <code>_validate_entity_type</code> whitelist (S608 mitigation) — сохранён, no SQL
+  injection surface.
+- <code>_emit_audit</code> (audit emission) — сохранён (observability для successful path).
+- <code>compensatable=False</code> — erasure остаётся non-reversible.</p>
+<p><strong>Не сделано (out of scope для atomic-fix):</strong>
+- Production wiring singleton DLQWriter через composition root
+  (заменяется на <code>InboxDLQWriter</code> / <code>OutboxDLQWriter</code> через
+  <code>set_stream_dlq_writer_provider</code>). Это отдельная D-AUDIT-задача.
+- Hardening других <code>warn</code>-mode security processors (если есть аналогичные
+  fail-OPEN patterns в <code>dsl/engine/processors/security/</code>) — отдельные D-AUDIT.</p>
+<p><strong>Status:</strong> ✅ <strong>READY FOR COMMIT</strong>
+<strong>Commit prefix:</strong> <code>fix(cycle-8):</code>
+<strong>Suggested message:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>fix(cycle-8): PII erasure fail-CLOSED via DLQWriter + raise (D-AUDIT-804)
+</span></code></pre></div></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

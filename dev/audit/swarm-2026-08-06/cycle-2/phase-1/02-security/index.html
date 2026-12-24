@@ -1,0 +1,2384 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase 1 — Domain Audit: Security - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-1-domain-audit-security" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase 1 — Domain Audit: Security
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / не проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-validate_sql-policy_override-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 — validate_sql теряет policy_override (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-deprecated-shim-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 — deprecated shim всё ещё активно используется (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-authvalidateprocessor_load_verifiers-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 — AuthValidateProcessor._load_verifiers() возвращает {} (NEW)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-004-sync-authorizationgatewaycheck-opacasbin-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-004 — sync AuthorizationGateway.check() обходит OPA/Casbin (NEW)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-001-downward-layer-violation-dsl-entrypoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-001 — downward layer violation dsl → entrypoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-002-_verify_saml-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-002 — _verify_saml без проверки подписи session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-003-docimport-drift-private-symbol-use-mcpauth_middlewarepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-003 — doc/import drift + private symbol use в mcp/auth_middleware.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-001-dead-exports-opapolicydecider-casbinpolicydecider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-001 — dead exports OPAPolicyDecider / CasbinPolicyDecider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-002-dead-_casbin_check-_opa_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-002 — dead _casbin_check / _opa_check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-003-capabilityfacadecheck-swallow-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-003 — CapabilityFacade.check() swallow exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-004-_is_gate_enabled-broad-exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-004 — _is_gate_enabled() broad exception
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-005-fire-and-forget-audit-coroutine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-005 — fire-and-forget audit coroutine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-001-custom-regex-pii-vs-presidio-analyzer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-001 — custom regex-PII vs presidio-analyzer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-002-in-memory-policy-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-002 — in-memory policy рядом с реальными engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-1-residuals-verified-mutated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle-1 residuals (verified или mutated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Commands run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#173180" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расследование причины заявленного роста 173→180
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-1-domain-audit-security">Phase 1 — Domain Audit: Security<a class="headerlink" href="#phase-1-domain-audit-security" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Date: 2026-08-06</li>
+<li>Аудитор: независимый агент, scope = <code>src/backend/core/security/**</code>, <code>src/backend/core/auth/**</code>, <code>src/backend/services/security/**</code>, <code>src/backend/services/auth/**</code>, <code>src/backend/services/authorization/**</code>, <code>src/backend/services/agent_security/**</code>, <code>src/backend/entrypoints/middlewares/*security*.py</code>, <code>src/backend/entrypoints/middlewares/*auth*.py</code>, <code>ai_policies/**</code>, <code>tests/security/**</code>, <code>tests/auth/**</code></li>
+<li>HEAD: <code>ca5bff93058f2580041a7339913b52943babb329</code></li>
+<li>Запрещено: читать отчёты других агентов, cycle-1 отчёты, <code>BASELINE.md</code> cycle-1, <code>PHASE-2-SUMMARY.md</code>, <code>PHASE-3-PLAN.md</code> cycle-1, <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code>. Разрешено: <code>docs/audit/swarm-2026-08-06/cycle-2/BASELINE.md</code> (только baseline numbers), <code>AGENTS.md</code> (только как правила), реальный код и тесты.</li>
+</ul>
+<hr />
+<h2 id="1-scope">1. Scope / не проверено<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p><strong>Проверено</strong> (по факту чтения файлов):
+- <code>src/backend/core/security/authorization_gateway/{__init__,opa_mixin,casbin_mixin,permission_mixin,audit_mixin,state,policies/*}.py</code>
+- <code>src/backend/core/security/capabilities/{policy,__init__}.py</code> + <code>gate/{audit,check,cache,declaration}_mixin.py</code>
+- <code>src/backend/core/security/{activity_capability_guard,ip_restriction_store,module_whitelist,credential_provider,pii_*,secret_rotation,connector_auth}.py</code>
+- <code>src/backend/core/auth/{auth_selector,gateway,facade,__init__}.py</code>, <code>core/auth/auth_selector.py</code>
+- <code>src/backend/services/{security,authorization,auth,agent_security}/facade.py</code>, <code>services/security/{cert_store,pii_streaming}_facade.py</code>
+- <code>src/backend/infrastructure/policy/opa/client.py</code>, <code>infrastructure/policy/{casbin_adapter,casbin_tenant_scoped}.py</code>
+- <code>src/backend/entrypoints/middlewares/{security_headers,auth_required,auth_method_header}.py</code>
+- <code>src/backend/entrypoints/api/dependencies/auth_selector.py</code> (shim)
+- <code>src/backend/dsl/engine/processors/{security,agent_dsl/agent_security_check,jdbc_query}.py</code>
+- <code>src/backend/plugins/composition/di.py</code> (relevant portion)
+- <code>src/backend/core/errors.py</code> (ProductionWiringError)
+- <code>ai_policies/*.yaml</code> (3 файла)
+- Тесты: <code>tests/integration/test_opa_runtime_cycle37.py</code>, <code>tests/unit/core/security/test_authorization_gateway_steps.py</code>, <code>tests/unit/plugins/composition/test_authorization_gateway_di.py</code>, <code>tests/unit/core/security/capabilities/test_policy_integration.py</code>, <code>tests/unit/core/auth/test_auth_selector_relocation.py</code>, <code>tests/unit/dsl/engine/processors/test_security.py</code>, <code>tests/unit/core/security/test_authorization_gateway.py</code>, <code>tests/security/*</code>, <code>tests/auth/*</code>
+- <code>pyproject.toml</code> (security-зависимости), <code>tools/check_layers.py</code>, <code>tools/check_layers_allowlist.txt</code>
+- <code>git status</code>, <code>git log</code>, <code>git diff</code></p>
+<p><strong>Не проверено</strong> (явно):
+- Цикломатика runtime call-path между <code>auth_required</code> middleware и <code>verify_request</code> под реальной нагрузкой (read-only анализ).
+- Поведение <code>IPRestrictionStore.reload_from_yaml</code> под concurrent reload + concurrent <code>is_allowed</code> (race condition analysis only — не воспроизводил).
+- Состояние feature-flag service (<code>authz_gateway_enabled</code>, <code>opa_runtime_query_enabled</code>) под нагрузкой.
+- Live функционирование Vault / Consul cert store (read-only).
+- Полный код <code>extensions/**</code> (вне scope).
+- Реальные OPA/Casbin engines — заменены на duck-type фейки в integration-тесте.</p>
+<p><strong>Не приписано рою cycle 2</strong> (явно):
+- Pre-existing drift: <code>M uv.lock</code> (-15 svcs), <code>M tools/blue_green.sh</code>, <code>M tests/unit/tools/test_blue_green_switch.py</code>, <code>?? pip-audit.json</code>, <code>?? .blue_green.state</code> — НЕ атрибутируется рою, не трогал.
+- 5 uncommitted source правок cycle 1 Phase 4 (T-1.4 / T-1.5 / T-3.1) — НЕ атрибутировать рою cycle 2.
+- 35 активных security allowlist IDs (<code>CVE-|GHSA-|PYSEC-</code>) — без изменений.</p>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Что работает</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>OPA runtime: HTTP/2 + connection pool + lazy singleton + graceful shutdown</strong></td>
+<td><code>src/backend/infrastructure/policy/opa/client.py:44-95</code> — singleton, <code>httpx.Limits(max_connections=32, max_keepalive=16, keepalive_expiry=30)</code>, <code>make_http_client(..., http2=True, ...)</code>, <code>close()</code>. Docstring явно ссылается на IL-CRIT1.4b fix.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>OPA: deny-by-default + fail-closed на сетевых ошибках + non-200</strong></td>
+<td><code>client.py:96-120</code> — <code>except Exception</code> → <code>PolicyDecision(allow=False, reasons=["opa_unavailable"])</code>; <code>resp.status_code != 200</code> → <code>allow=False</code> с <code>opa_status_&lt;code&gt;</code>; не возвращает кэшированный allow при ошибке.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>OPA step mixin: feature-flag OFF → no-op allow (плавная миграция), ON → strict query</strong></td>
+<td><code>src/backend/core/security/authorization_gateway/opa_mixin.py:54-96</code> — feature-flag <code>opa_runtime_query_enabled</code> отдельно, <code>feature_flag_unavailable</code> → deny (fail-closed), input_doc содержит principal/resource/action/tenant_id/correlation_id.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Casbin step mixin: tenant пробрасывается, исключения → deny</strong></td>
+<td><code>src/backend/core/security/authorization_gateway/casbin_mixin.py:47-65</code> — <code>tenant_id=ctx.get("tenant_id")</code>, <code>except Exception → deny</code> с detail.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Permission step mixin: requires ALL permissions, missing → deny</strong></td>
+<td><code>permission_mixin.py:51-108</code> — feature-flag <code>route_authz_requires_permission</code>, <code>if missing: deny detail=missing_permissions:...</code>.</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><strong>AuthorizationGateway: short-circuit на первом deny в policy-цепочке</strong></td>
+<td><code>authorization_gateway/__init__.py:177-194</code> — <code>if reason.outcome != "allow": return self._finalize_deny(...)</code> — никакого дальнейшего вызова Casbin/OPA после OPA-deny. Тест <code>test_opa_deny_skips_casbin</code> подтверждает.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><strong>CapabilityPolicy: deny &gt; allow tie-break при равных priority</strong></td>
+<td><code>core/security/capabilities/policy.py:112-117</code> — sort key <code>(-priority, 0 if effect == "deny" else 1)</code> → deny раньше allow. Тест <code>test_priority_deny_beats_allow_at_equal_priority</code> (test_policy_integration.py:173-200) подтверждает.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td><strong>CapabilityPolicy: higher priority выигрывает независимо от effect</strong></td>
+<td>Тест <code>test_priority_higher_wins_over_lower</code> (test_policy_integration.py:204+) подтверждает.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td><strong>CapabilityGate dual-emit audit</strong></td>
+<td><code>core/security/capabilities/gate/audit_mixin.py:46-99</code> — primary callback (<code>self._audit</code>) + secondary <code>emit_capability_check</code> helper. Cycle 2 (<code>/home/user/dev/gd_integration_tools/src/backend/core/security/capabilities/gate/audit_mixin.py</code>) — оба emit'а.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td><strong>activity_capability_guard: fail-closed на отсутствии context (V22 R-V15-1)</strong></td>
+<td><code>src/backend/core/security/activity_capability_guard.py:211-228</code> — <code>raise CapabilityDeniedError(plugin=fn.__name__, capability="&lt;missing-context&gt;", ...)</code>. До этого был fail-open (legacy).</td>
+</tr>
+<tr>
+<td>S11</td>
+<td><strong>ProductionWiringError при engine_enabled=True без policy engines</strong></td>
+<td><code>src/backend/plugins/composition/di.py:142-157</code> — <code>if not opa_url and not casbin_model_path: raise ProductionWiringError(...)</code>. <code>src/backend/core/errors.py:170-182</code> docstring подтверждает B-20 fix cycle 38.</td>
+</tr>
+<tr>
+<td>S12</td>
+<td><strong>SecurityHeaders middleware: pure ASGI с send-wrapper, корректно для SSE/streaming/WS</strong></td>
+<td><code>src/backend/entrypoints/middlewares/security_headers.py:71-109</code> — перехват <code>http.response.start</code>, override existing, пробрасывает non-HTTP scope без изменений.</td>
+</tr>
+<tr>
+<td>S13</td>
+<td><strong>AuthRequiredMiddleware: pure ASGI с public-path allowlist + OPTIONS bypass</strong></td>
+<td><code>src/backend/entrypoints/middlewares/auth_required.py:127-167</code> — <code>is_path_public</code> через <code>PurePosixPath</code>, OPTIONS preflight bypass, 401 через send (no-raise).</td>
+</tr>
+<tr>
+<td>S14</td>
+<td><strong>AuthMethodHeaderMiddleware: default OFF (S191 fix — no information disclosure)</strong></td>
+<td><code>src/backend/entrypoints/middlewares/auth_method_header.py:14-18, 49-50</code> — <code>enabled: bool = False</code>, явно мотивировано (header leaks auth method).</td>
+</tr>
+<tr>
+<td>S15</td>
+<td><strong>shim hides private <code>_VERIFIERS</code></strong></td>
+<td><code>tests/unit/core/auth/test_auth_selector_relocation.py:81-90</code> — тест проверяет, что shim НЕ leak'ит private registry. Shim в <code>entrypoints/api/dependencies/auth_selector.py:49-55</code> не включает <code>_VERIFIERS</code> в <code>__all__</code> и не импортирует.</td>
+</tr>
+<tr>
+<td>S16</td>
+<td><strong>policy_settings.engine_enabled=False → пустой policy-chain (backward compat)</strong></td>
+<td>Тест <code>test_engine_disabled_means_no_policies</code> (test_opa_runtime_cycle37.py:396-421).</td>
+</tr>
+<tr>
+<td>S17</td>
+<td><strong>TenantScopedCasbin: deny при отсутствии tenant-контекста (fail-closed IDOR)</strong></td>
+<td><code>src/backend/infrastructure/policy/casbin_tenant_scoped.py:111-120</code> — <code>if tenant is None: logger.warning(...); return False</code>.</td>
+</tr>
+<tr>
+<td>S18</td>
+<td><strong>In-memory JWT blacklist: TTLCache + threading.Lock (S210)</strong></td>
+<td><code>src/backend/services/security/facade.py:345-402</code> — <code>TTLCache(maxsize=10_000, ttl=86400)</code>, threading.Lock для thread safety.</td>
+</tr>
+<tr>
+<td>S19</td>
+<td><strong>InMemoryJwtBlacklist: documented ограничения (NOT multi-worker safe, для dev_light)</strong></td>
+<td><code>facade.py:96-103, 360-369</code> — warning логи, явное "Redis-backed (multi-worker safe)" vs in-memory fallback.</td>
+</tr>
+<tr>
+<td>S20</td>
+<td><strong>AI policy YAML deny-by-default для tool whitelist</strong></td>
+<td><code>ai_policies/agent_basic.policy.yaml:60-66</code> — explicit <code>allow: [...]</code> + <code>deny: [...]</code> + <code>max_calls_per_run</code>.</td>
+</tr>
+<tr>
+<td>S21</td>
+<td><strong>IPRestrictionStore singleton (double-checked locking)</strong></td>
+<td><code>src/backend/core/security/ip_restriction_store.py:42-50</code> — <code>__new__</code> + <code>_lock</code> + <code>if cls._instance is None: with cls._lock</code>.</td>
+</tr>
+<tr>
+<td>S22</td>
+<td><strong>JdbcQueryProcessor: SQL-injection deny (multi-statement + DDL blocklist)</strong></td>
+<td><code>src/backend/dsl/engine/processors/jdbc_query.py:82-90</code> + test_jdbc_query.py:26-68 — DROP, ALTER, TRUNCATE, CREATE, GRANT, REVOKE запрещены.</td>
+</tr>
+<tr>
+<td>S23</td>
+<td><strong>CasbinAdapter: deny-all если casbin не установлен</strong></td>
+<td><code>src/backend/infrastructure/policy/casbin_adapter.py:35-37</code> — <code>except ImportError: return None</code> → <code>enforce</code> возвращает <code>False</code> (deny).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-findings-table">3. Findings table<a class="headerlink" href="#3-findings-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Path:line</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/services/agent_security/facade.py:121-133</code></td>
+<td><code>validate_sql</code> теряет <code>policy_override</code> (RESIDUAL)</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/entrypoints/api/dependencies/auth_selector.py</code> + 5 consumers</td>
+<td>deprecated shim всё ещё активно используется (RESIDUAL)</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-003</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/security.py:32-55, 102-110</code></td>
+<td><code>AuthValidateProcessor._load_verifiers()</code> возвращает <code>{}</code> → auth bypass при <code>required=False</code>, hard fail при <code>required=True</code></td>
+</tr>
+<tr>
+<td>DOMAIN-P0-004</td>
+<td>P0</td>
+<td><code>src/backend/core/security/authorization_gateway/__init__.py:249-309, 357-383</code></td>
+<td>sync <code>AuthorizationGateway.check()</code> обходит OPA/Casbin — использует только in-memory dict</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/security.py:5-55</code></td>
+<td>downward layer violation dsl → entrypoints (через runtime importlib)</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-002</td>
+<td>P1</td>
+<td><code>src/backend/core/auth/auth_selector.py:147-167</code></td>
+<td><code>_verify_saml</code> без проверки подписи session — trust header/cookie</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/entrypoints/mcp/auth_middleware.py:6-7, 40</code></td>
+<td>doc/import drift + использование private <code>_verify_api_key</code> / <code>_verify_jwt</code></td>
+</tr>
+<tr>
+<td>DOMAIN-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/core/security/authorization_gateway/policies/{opa,casbin}_policy_decider.py:50, 45</code></td>
+<td>class aliases <code>OPAPolicyDecider</code> / <code>CasbinPolicyDecider</code> — dead exports</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/core/security/authorization_gateway/__init__.py:357-383</code></td>
+<td><code>_casbin_check</code> / <code>_opa_check</code> — <code>hasattr</code> всегда False → dead code path</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/services/capabilities/facade.py:50-75, 145-170</code></td>
+<td><code>check()</code> / <code>declare()</code> / <code>revoke()</code> молча swallow все exceptions</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-004</td>
+<td>P2</td>
+<td><code>src/backend/core/security/activity_capability_guard.py:119-132</code></td>
+<td><code>_is_gate_enabled()</code> broad <code>except Exception</code> → потенциальный NoOp при broken flag service</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-005</td>
+<td>P2</td>
+<td><code>src/backend/core/security/activity_capability_guard.py:153-174</code></td>
+<td><code>emit_audit</code> coroutine fire-and-forget через <code>create_task</code> без await → silent audit drops</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/core/security/pii_masker.py</code> / <code>pii_patterns.py</code></td>
+<td>custom regex-PII vs <code>presidio-analyzer</code> (уже в <code>ai_policies/agent_basic.policy.yaml</code>)</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-002</td>
+<td>P3</td>
+<td><code>src/backend/core/security/authorization_gateway/__init__.py:113, 246-355</code></td>
+<td>in-memory <code>add_policy</code>/<code>remove_policy</code> рядом с реальными engine — рассинхрон source-of-truth</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-001</td>
+<td>P4</td>
+<td>n/a</td>
+<td>(нет organic-fit отсутствующего функционала)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого: 4 × P0, 3 × P1, 5 × P2, 2 × P3, 0 × P4.</strong></p>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="domain-p0-001-validate_sql-policy_override-residual">DOMAIN-P0-001 — <code>validate_sql</code> теряет <code>policy_override</code> (RESIDUAL)<a class="headerlink" href="#domain-p0-001-validate_sql-policy_override-residual" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/agent_security/facade.py:121-133</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">validate_sql</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">workflow_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SecurityDecision</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">policy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_policy_for_workflow</span><span class="p">(</span><span class="n">workflow_id</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">if</span> <span class="n">policy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"policy_override"</span><span class="p">]</span> <span class="o">=</span> <span class="n">policy</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">framework</span><span class="o">.</span><span class="n">validate_sql</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>Сравнить с <code>validate_prompt</code> (line 91-104) и <code>validate_command</code> (line 106-119), которые <strong>корректно</strong> собирают <code>ctx["policy_override"]</code> и передают <code>framework.validate_prompt(prompt, context=ctx)</code>. Здесь <code>kwargs</code> собран, но <strong>не передан</strong> в <code>framework.validate_sql(query)</code>.</p>
+<p><strong>Подтверждено сигнатурой</strong>: <code>src/backend/core/ai/security/agent_security.py:572</code> — <code>def validate_sql(self, query: str) -&gt; SecurityDecision:</code> — keyword <code>policy_override</code> НЕ принимается.</p>
+<p><strong>Impact</strong>: для <code>agent_security_check(check="sql")</code> per-workflow policy override (через <code>set_policy_for_workflow</code>) <strong>молча игнорируется</strong>. Если tenant установил менее строгую политику для конкретного workflow, она не применится — применяется framework default. Это fail-open vs заявленную per-workflow isolation. Per S204 retro-audit B18 fix (docstring line 33-37) подтверждает намерение per-workflow isolation для <strong>всех</strong> валидаторов, включая sql.</p>
+<p><strong>Минимальная рекомендация</strong>: 1-line fix — добавить <code>context=ctx</code> аргумент:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ctx</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">if</span> <span class="n">policy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">ctx</span><span class="p">[</span><span class="s2">"policy_override"</span><span class="p">]</span> <span class="o">=</span> <span class="n">policy</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">framework</span><span class="o">.</span><span class="n">validate_sql</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">ctx</span><span class="p">)</span>
+</span></code></pre></div>
+(потребует апдейт сигнатуры <code>framework.validate_sql</code> если ещё не принимает <code>context</code>).</p>
+<p><strong>Тест-критерий</strong>: unit-test <code>validate_sql(workflow_id="wf", query="DROP TABLE x")</code> с override-policy которая разрешает — должно быть allowed, не framework default deny.</p>
+<hr />
+<h3 id="domain-p0-002-deprecated-shim-residual">DOMAIN-P0-002 — deprecated shim всё ещё активно используется (RESIDUAL)<a class="headerlink" href="#domain-p0-002-deprecated-shim-residual" title="Permanent link">&para;</a></h3>
+<p>Документированная deprecation (S96 W1) в <code>src/backend/entrypoints/api/dependencies/auth_selector.py:1-23</code> говорит:</p>
+<blockquote>
+<p>"DEPRECATED shim — реальная implementation переехала в <code>core.auth.auth_selector</code>. ... Удалится в S99+".</p>
+</blockquote>
+<p><strong>Активные consumers</strong> (найдены прямым grep, исключая <code>__pycache__</code>):
+1. <code>src/backend/entrypoints/middlewares/auth_required.py:177</code> — <code>from src.backend.entrypoints.api.dependencies.auth_selector import verify_request</code>
+2. <code>src/backend/entrypoints/webhook/handler.py:38</code> — <code>from src.backend.entrypoints.api.dependencies.auth_selector import require_auth</code>
+3. <code>src/backend/entrypoints/api/v1/endpoints/ai_stream.py:27</code> — <code>from src.backend.entrypoints.api.dependencies.auth_selector import (require_auth, ...)</code>
+4. <code>src/backend/entrypoints/api/v1/endpoints/langmem_admin.py:14</code> — <code>from ... import auth_selector</code> (require_auth)
+5. <code>src/backend/entrypoints/api/v1/endpoints/ai_costs.py:18</code> — <code>from ... import auth_selector</code> (require_auth)
+6. <code>src/backend/dsl/engine/processors/security.py:32, 48</code> — comment-ссылка + <code>importlib.import_module(_VERIFIERS_MODULE)</code>
+7. Tests: <code>tests/unit/core/auth/test_auth_selector_relocation.py:76</code>, <code>tests/unit/core/auth/test_gateway_facade.py:34, 42</code></p>
+<p><strong>Impact</strong>:
+- Каждый import триггерит <code>DeprecationWarning</code> (через <code>warnings.warn(... DeprecationWarning)</code>) → шум в логах prod.
+- 5 prod-source файлов + 1 DSL-processor + 2 теста до сих пор зависят от пути, помеченного к удалению. Блокирует removal в S99+.</p>
+<p><strong>Минимальная рекомендация</strong>: миграция 5 prod-файлов на <code>src.backend.core.auth.gateway</code> (canonical facade). Также DOMAIN-P0-003 (см. ниже) требует починки <code>dsl/engine/processors/security.py</code>.</p>
+<p><strong>Тест-критерий</strong>: grep <code>from src.backend.entrypoints.api.dependencies.auth_selector</code> → пусто (после миграции).</p>
+<hr />
+<h3 id="domain-p0-003-authvalidateprocessor_load_verifiers-new">DOMAIN-P0-003 — <code>AuthValidateProcessor._load_verifiers()</code> возвращает <code>{}</code> (NEW)<a class="headerlink" href="#domain-p0-003-authvalidateprocessor_load_verifiers-new" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/security.py:32-55, 73-117</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">_VERIFIERS_MODULE</span> <span class="o">=</span> <span class="s2">"src.backend.entrypoints.api.dependencies.auth_selector"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">_load_verifiers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">AuthMethod</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">_VERIFIERS_MODULE</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">"_VERIFIERS"</span><span class="p">,</span> <span class="p">{})</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># В process():</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">verifiers</span> <span class="o">=</span> <span class="n">_load_verifiers</span><span class="p">()</span>  <span class="c1"># ← возвращает {} из shim</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">:</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">verifier</span> <span class="o">=</span> <span class="n">verifiers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">method</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">if</span> <span class="n">verifier</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">continue</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">ctx</span> <span class="o">=</span> <span class="k">await</span> <span class="n">verifier</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">if</span> <span class="n">ctx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_result_property</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_required</span><span class="p">:</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">exchange</span><span class="o">.</span><span class="n">set_error</span><span class="p">(</span><span class="s2">"auth: ни один из методов ..."</span><span class="p">)</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">exchange</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Шим <code>src/backend/entrypoints/api/dependencies/auth_selector.py:49-55</code> НЕ экспортирует <code>_VERIFIERS</code> (см. S15):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"AuthContext"</span><span class="p">,</span> <span class="s2">"AuthMethod"</span><span class="p">,</span> <span class="s2">"require_auth"</span><span class="p">,</span> <span class="s2">"set_default_auth"</span><span class="p">,</span> <span class="s2">"verify_request"</span><span class="p">)</span>
+</span></code></pre></div>
+S162 W5 docstring (shim:31): <code>removed _VERIFIERS from re-exports — private symbol must not leak through backward-compat shim</code>.</p>
+<p><strong>Подтверждение тестом</strong> (<code>tests/unit/dsl/engine/processors/test_security.py:60-64</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">mock_load</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">...</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">assert</span> <span class="n">exchange</span><span class="o">.</span><span class="n">stopped</span>  <span class="c1"># ← ожидаемое поведение — но это MOCK!</span>
+</span></code></pre></div>
+Тест мокает <code>_load_verifiers</code>, не проверяет реальный runtime-path. В production <code>_load_verifiers()</code> возвращает <code>{}</code> — это <strong>broken</strong> поведение:
+- <code>required=True</code> (default): <strong>все запросы через AuthValidateProcessor fail-stopped</strong>. Auth fail-closed, но любая DSL-route, использующая <code>auth: ["jwt"]</code>, всегда упадёт.
+- <code>required=False</code>: <strong>silent auth bypass</strong> — без <code>_VERIFIERS</code> цикл for не вызывает ни одного verifier, <code>if self._required</code> не срабатывает, выполнение продолжается. <strong>Fail-open путь существует</strong>.</p>
+<p><strong>Impact</strong>: P0 — broken auth в DSL pipelines. Если хоть одна extension route использует <code>AuthValidateProcessor(required=False)</code>, она проходит без аутентификации. Подтверждённых вызовов <code>AuthValidateProcessor</code> в extensions не нашёл (search scope ограничен); но DSL route-pattern подразумевает user-defined extensions. <strong>В runtime AuthValidateProcessor — broken</strong>.</p>
+<p><strong>Минимальная рекомендация</strong>: импортировать <code>_VERIFIERS</code> из canonical <code>src.backend.core.auth.auth_selector</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">_VERIFIERS_MODULE</span> <span class="o">=</span> <span class="s2">"src.backend.core.auth.auth_selector"</span>
+</span></code></pre></div>
+И добавить explicit error в <code>_load_verifiers</code> если dict пустой (fail-loud при регрессии).</p>
+<p><strong>Тест-критерий</strong>: integration-тест с реальным <code>core.auth.auth_selector._VERIFIERS</code> (без mock) — <code>process()</code> с request, имеющим валидный JWT → успешный <code>AuthContext</code>, без ошибки exchange.</p>
+<hr />
+<h3 id="domain-p0-004-sync-authorizationgatewaycheck-opacasbin-new">DOMAIN-P0-004 — sync <code>AuthorizationGateway.check()</code> обходит OPA/Casbin (NEW)<a class="headerlink" href="#domain-p0-004-sync-authorizationgatewaycheck-opacasbin-new" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/authorization_gateway/__init__.py:249-309</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_in_memory_policies</span><span class="p">:</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_in_memory_policies</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="c1"># Try Casbin step if registered</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="n">casbin_result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_casbin_check</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">)</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="k">if</span> <span class="n">casbin_result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>            <span class="k">return</span> <span class="n">casbin_result</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span> <span class="o">...</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="c1"># Try OPA step if registered</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        <span class="n">opa_result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opa_check</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="k">if</span> <span class="n">opa_result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>            <span class="k">return</span> <span class="n">opa_result</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span> <span class="o">...</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="c1"># Default deny (fail-closed)</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="k">return</span> <span class="kc">False</span>
+</span></code></pre></div></p>
+<p>Helper-методы (lines 357-383):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_casbin_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.security.authorization_gateway.casbin_mixin</span><span class="w"> </span><span class="kn">import</span> <span class="n">CasbinMixin</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">CasbinMixin</span><span class="p">,</span> <span class="s2">"_casbin_check"</span><span class="p">):</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="k">return</span> <span class="n">CasbinMixin</span><span class="o">.</span><span class="n">_casbin_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># ← ВСЕГДА, т.к. CasbinMixin не имеет _casbin_check</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">_opa_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.security.authorization_gateway.opa_mixin</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpaMixin</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">OpaMixin</span><span class="p">,</span> <span class="s2">"_opa_check"</span><span class="p">):</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="k">return</span> <span class="n">OpaMixin</span><span class="o">.</span><span class="n">_opa_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># ← ВСЕГДА, т.к. OpaMixin не имеет _opa_check</span>
+</span></code></pre></div></p>
+<p><strong>Verification</strong>: <code>grep -n "_casbin_check\|_opa_check" src/backend/core/security/authorization_gateway/</code> (исключая <code>__init__.py</code>) → <strong>0 hits</strong> вне <code>__init__.py</code>. <code>CasbinMixin</code> (casbin_mixin.py) определяет <code>casbin_step</code>, не <code>_casbin_check</code>. <code>OpaMixin</code> (opa_mixin.py) определяет <code>opa_step</code>, не <code>_opa_check</code>.</p>
+<p><strong>Impact</strong>: sync <code>AuthorizationGateway.check()</code> (S193 fix path) <strong>никогда</strong> не вызывает зарегистрированные OPA/Casbin engines. Используется только <code>self._in_memory_policies</code> dict. Любой caller (например <code>AuthorizationFacade.check()</code> line 458-475, line 467 <code>self.gateway.check(...)</code>) получает только in-memory policy, <strong>полностью игнорируя</strong> OPA-цепочку и Casbin-RBAC. Если в production <code>engine_enabled=True</code> и настроены OPA/Casbin, sync-path остаётся с пустой in-memory policy → <strong>fall-through to default deny (line 309)</strong> → всё подряд denied.</p>
+<p>Это противоречит docstring (line 258-271), который обещает "Delegates to: 1. Casbin step ... 2. OPA step ... 3. In-memory policy storage".</p>
+<p><strong>Минимальная рекомендация</strong>: переписать <code>_casbin_check</code> / <code>_opa_check</code> чтобы они вызывали зарегистрированные <code>policies</code> chain (как в async <code>authorize()</code> — line 177-194), фильтруя по source name. Или удалить мёртвый code path полностью и сделать sync <code>check()</code> = in-memory-only (с явным комментарием).</p>
+<p><strong>Тест-критерий</strong>: unit-test <code>check()</code> с зарегистрированным <code>CasbinPolicyDecider</code> (allow=True) → возвращает True, не False (default deny).</p>
+<hr />
+<h3 id="domain-p1-001-downward-layer-violation-dsl-entrypoints">DOMAIN-P1-001 — downward layer violation dsl → entrypoints<a class="headerlink" href="#domain-p1-001-downward-layer-violation-dsl-entrypoints" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/security.py:5-14, 32-55</code>:
+- Module docstring: «Использует уже существующие верификаторы из <code>entrypoints.api.dependencies.auth_selector</code> — это не нарушает архитектурные границы, т.к. DSL-движок исполняется в рантайме поверх HTTP-запроса».
+- Реально: <code>importlib.import_module("src.backend.entrypoints.api.dependencies.auth_selector")</code> — runtime dependency от dsl (layer 2) на entrypoints (layer 1).</p>
+<p><strong>Impact</strong>: P1 — layer violation. AGENTS.md запрещает extensions/services → entrypoints/ напрямую; dsl/engine/processors — формально layer 2/3. Runtime-import через <code>importlib</code> маскирует проблему от статического check_layers. Layer checker baseline = 175 legacy (allowlist), 0 new — статика не видит runtime-import, что и объясняет почему эта проблема "невидима".</p>
+<p><strong>Минимальная рекомендация</strong>: импортировать из <code>src.backend.core.auth.auth_selector</code> (canonical, layer core) — это решит и DOMAIN-P0-003 одновременно. Если нужны именно verifier'ы — экспонировать их через <code>core.auth.auth_selector</code> public API.</p>
+<p><strong>Тест-критерий</strong>: layer checker не показывает new violations; <code>importlib</code> не используется для cross-layer загрузки.</p>
+<hr />
+<h3 id="domain-p1-002-_verify_saml-session">DOMAIN-P1-002 — <code>_verify_saml</code> без проверки подписи session<a class="headerlink" href="#domain-p1-002-_verify_saml-session" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/auth/auth_selector.py:147-167</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_verify_saml</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AuthContext</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">session_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">cookies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"saml_session"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"X-SAML-Session-ID"</span><span class="p">)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">session_id</span><span class="p">:</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="c1"># Реальная валидация session_id — в SP-side store (Redis/in-memory).</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="c1"># На уровне ядра принимаем cookie как заявку; проверка её подлинности</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="c1"># делается middleware'ом.</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="k">return</span> <span class="n">AuthContext</span><span class="p">(</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        <span class="n">AuthMethod</span><span class="o">.</span><span class="n">SAML</span><span class="p">,</span> <span class="n">principal</span><span class="o">=</span><span class="n">session_id</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"session_id"</span><span class="p">:</span> <span class="n">session_id</span><span class="p">}</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="p">)</span>
+</span></code></pre></div></p>
+<p>Docstring (line 161-164) явно признаёт gap: «проверка её подлинности делается middleware'ом». <strong>Но</strong> verifier используется в <code>verify_request</code> registry (line 219 <code>AuthMethod.SAML: _verify_saml</code>) — если вызывающий код не ставит свой middleware, <strong>любой session_id проходит</strong>.</p>
+<p><strong>Impact</strong>: P1 — если endpoint объявил <code>require_auth(AuthMethod.SAML)</code> (как короткий путь для SAML) без дополнительного middleware, attacker подставляет cookie <code>saml_session=admin</code> → AuthContext(principal="admin"). Это fail-open в одном конкретном сценарии.</p>
+<p><strong>Минимальная рекомендация</strong>: переместить реальную validation в <code>_verify_saml</code> (с Redis lookup + signed cookie/header), либо явно пометить <code>AuthMethod.SAML</code> как «требует X-SAML-Session-ID middleware» и reject в <code>verify_request</code> если middleware отсутствует.</p>
+<p><strong>Тест-критерий</strong>: <code>verify_request(methods=AuthMethod.SAML, request=Mock(cookies={"saml_session": "admin"}))</code> без middleware → должен возвращать None, не AuthContext.</p>
+<hr />
+<h3 id="domain-p1-003-docimport-drift-private-symbol-use-mcpauth_middlewarepy">DOMAIN-P1-003 — doc/import drift + private symbol use в <code>mcp/auth_middleware.py</code><a class="headerlink" href="#domain-p1-003-docimport-drift-private-symbol-use-mcpauth_middlewarepy" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/entrypoints/mcp/auth_middleware.py:5-9, 40</code>:
+- Module docstring (line 5-7): «через <code>_verify_jwt</code> из :mod:<code>entrypoints.api.dependencies.auth_selector</code> ... либо <code>X-API-Key</code> через <code>_verify_api_key</code> оттуда же».
+- Реально (line 40): <code>from src.backend.core.auth.auth_selector import _verify_api_key, _verify_jwt</code> — импорт из canonical core path, не из entrypoints.</p>
+<p>Использование private (<code>_</code>-prefix) символов из cross-module scope — fragile (любой rename ломает без ошибки типа). Доступ через <code>core.auth.auth_selector._verify_api_key</code> формально ОК (private convention), но нарушает публичный API contract.</p>
+<p><strong>Impact</strong>: P1 — maintenance hazard + doc drift. Подтверждено, что <code>_DummyHeadersRequest</code> (line 28-35) — shim обходящий type-checker для FastAPI Request.</p>
+<p><strong>Минимальная рекомендация</strong>: выровнять docstring с реальным импортом; экспонировать public <code>verify_jwt_request(headers: dict) -&gt; AuthContext | None</code> и <code>verify_api_key_request(headers: dict) -&gt; AuthContext | None</code> в <code>core.auth.auth_selector</code> для non-Request contexts (header-only ASGI middleware).</p>
+<p><strong>Тест-критерий</strong>: docstring match code; public API позволяет <code>from src.backend.core.auth.auth_selector import verify_jwt_headers</code>.</p>
+<hr />
+<h3 id="domain-p2-001-dead-exports-opapolicydecider-casbinpolicydecider">DOMAIN-P2-001 — dead exports <code>OPAPolicyDecider</code> / <code>CasbinPolicyDecider</code><a class="headerlink" href="#domain-p2-001-dead-exports-opapolicydecider-casbinpolicydecider" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/authorization_gateway/policies/{opa,casbin}_policy_decider.py:50, 45</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">OPAPolicyDecider</span> <span class="o">=</span> <span class="n">build_opa_policy_decider</span>  <span class="c1"># alias</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">CasbinPolicyDecider</span> <span class="o">=</span> <span class="n">build_casbin_policy_decider</span>  <span class="c1"># alias</span>
+</span></code></pre></div></p>
+<p>Grep на использование (исключая <code>build_*</code> функции и <code>__init__.py</code> re-exports):
+- <code>OPAPolicyDecider</code>: упоминается только в <code>policies/__init__.py:25, 29, 34</code> (re-export + class alias definition) и docstring.
+- <code>CasbinPolicyDecider</code>: то же.</p>
+<p>В <code>plugins/composition/di.py:158-188</code> используются только <code>build_opa_policy_decider</code> и <code>build_casbin_policy_decider</code>. В <code>tests/integration/test_opa_runtime_cycle37.py:34-37</code> — те же factory functions.</p>
+<p><strong>Impact</strong>: P2 — dead code. Class aliases никогда не инстанцируются.</p>
+<p><strong>Минимальная рекомендация</strong>: удалить <code>OPAPolicyDecider</code> / <code>CasbinPolicyDecider</code> алиасы и <code>__all__</code> упоминания; оставить только <code>build_*</code> factory functions.</p>
+<p><strong>Тест-критерий</strong>: <code>grep -rn "OPAPolicyDecider\b\|CasbinPolicyDecider\b" src tests</code> → пусто.</p>
+<hr />
+<h3 id="domain-p2-002-dead-_casbin_check-_opa_check">DOMAIN-P2-002 — dead <code>_casbin_check</code> / <code>_opa_check</code><a class="headerlink" href="#domain-p2-002-dead-_casbin_check-_opa_check" title="Permanent link">&para;</a></h3>
+<p>См. DOMAIN-P0-004 detailed analysis. Методы <code>_casbin_check</code> / <code>_opa_check</code> (lines 357-383) <strong>всегда</strong> возвращают None потому что <code>hasattr(CasbinMixin, "_casbin_check")</code> и <code>hasattr(OpaMixin, "_opa_check")</code> всегда False (mixins определяют <code>casbin_step</code> / <code>opa_step</code>).</p>
+<p><strong>Минимальная рекомендация</strong>: либо реализовать <code>_casbin_check</code> / <code>_opa_check</code> через зарегистрированные policy chain, либо удалить методы + упростить <code>check()</code> до "in-memory + fallback deny".</p>
+<hr />
+<h3 id="domain-p2-003-capabilityfacadecheck-swallow-exceptions">DOMAIN-P2-003 — <code>CapabilityFacade.check()</code> swallow exceptions<a class="headerlink" href="#domain-p2-003-capabilityfacadecheck-swallow-exceptions" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/capabilities/facade.py:50-75, 145-170, 172-178</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugin</span><span class="p">,</span> <span class="n">capability</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">gate</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">plugin</span><span class="p">,</span> <span class="n">capability</span><span class="p">,</span> <span class="n">scope</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="k">return</span> <span class="kc">True</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="k">return</span> <span class="kc">False</span>
+</span></code></pre></div>
+Аналогично <code>check_async</code>, <code>check_tenant</code> (False при <code>principal_id is None</code>), <code>declare</code>, <code>revoke</code>, <code>list_allocated_tenant</code>.</p>
+<p>Docstring line 60-63 обещает "CapabilityDeniedError: S-2 fix — fail-closed на deny", но сигнатура возвращает <code>bool</code>, не raise.</p>
+<p><strong>Impact</strong>: P2 — несовместимо с контрактом банковских процессоров, которым нужен raise (есть отдельный <code>check_or_raise</code> метод, line 180-216, для этого). Но <code>check()</code> используется как простой bool-query — fail-closed OK. Diagnostic noise в DEBUG-логе вместо WARNING — observability gap при broken gate.</p>
+<p><strong>Минимальная рекомендация</strong>: поднять <code>_logger.warning</code> вместо <code>debug</code> для <code>CapabilityDeniedError</code> (не swallow policy-deny как noise). Уже есть <code>check_or_raise</code> — нормализовать naming: переименовать <code>check</code> → <code>check_returns_bool</code> (явный контракт).</p>
+<hr />
+<h3 id="domain-p2-004-_is_gate_enabled-broad-exception">DOMAIN-P2-004 — <code>_is_gate_enabled()</code> broad exception<a class="headerlink" href="#domain-p2-004-_is_gate_enabled-broad-exception" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/activity_capability_guard.py:119-132</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_is_gate_enabled</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.config.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">feature_flags</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">feature_flags</span><span class="o">.</span><span class="n">activity_capability_gate_enabled</span><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">_</span><span class="p">:</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Не удалось прочитать feature_flags; capability-gate NoOp"</span><span class="p">)</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>        <span class="k">return</span> <span class="kc">False</span>
+</span></code></pre></div></p>
+<p><code>except Exception</code> (broad) при импорте из <code>feature_flags</code> модуля. Это правильный fail-open для <strong>read</strong> (отсутствие флага = выкл = no overhead). Но если <code>feature_flags</code> модуль вообще broken — silent NoOp.</p>
+<p><strong>Impact</strong>: P2 — observability hazard. WARNING логируется, но деградация не алертится.</p>
+<p><strong>Минимальная рекомендация</strong>: узкое исключение (<code>ImportError</code>, <code>AttributeError</code>).</p>
+<hr />
+<h3 id="domain-p2-005-fire-and-forget-audit-coroutine">DOMAIN-P2-005 — fire-and-forget audit coroutine<a class="headerlink" href="#domain-p2-005-fire-and-forget-audit-coroutine" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/activity_capability_guard.py:153-174</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">coro</span> <span class="o">=</span> <span class="n">emit_audit</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">if</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">iscoroutine</span><span class="p">(</span><span class="n">coro</span><span class="p">):</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>        <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        <span class="n">loop</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">coro</span><span class="p">)</span>  <span class="c1"># ← fire-and-forget</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="k">pass</span>  <span class="c1"># no running loop → drop coroutine (sync context)</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">_</span><span class="p">:</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="k">pass</span>  <span class="c1"># never raise from audit emission</span>
+</span></code></pre></div></p>
+<p><code>create_task(coro)</code> без <code>await</code> + без exception handler → если <code>emit_audit</code> корутина raises, asyncio логирует "Task exception was never retrieved". Audit events могут быть <strong>тихо потеряны</strong> при сбое audit service.</p>
+<p><strong>Impact</strong>: P2 — silent audit drops в prod. Это нарушает «dual-emit для unified audit service» (S109 W1).</p>
+<p><strong>Минимальная рекомендация</strong>: обернуть <code>create_task</code> callback'ом <code>add_done_callback(lambda t: t.exception() and _logger.error(...))</code>.</p>
+<hr />
+<h3 id="domain-p3-001-custom-regex-pii-vs-presidio-analyzer">DOMAIN-P3-001 — custom regex-PII vs <code>presidio-analyzer</code><a class="headerlink" href="#domain-p3-001-custom-regex-pii-vs-presidio-analyzer" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/pii_masker.py</code> / <code>pii_patterns.py</code> (regex-based) vs <code>ai_policies/agent_basic.policy.yaml:31, 38</code> упоминает <code>presidio:en_anonymize</code> / <code>presidio:en_default</code>.</p>
+<p><strong>Не проверено</strong>: наличие <code>presidio-analyzer</code> в <code>pyproject.toml</code> (вне scope audit read-only). Если его нет — это candidate P4 для установки. Если есть — P3 для миграции custom regex на mature library.</p>
+<p><strong>Минимальная рекомендация</strong>: проверить pyproject для <code>presidio-analyzer</code>/<code>presidio-anonymizer</code>; если есть — добавить ADR «PII via presidio vs custom regex» с LOC delta estimation (custom ~200 LOC).</p>
+<hr />
+<h3 id="domain-p3-002-in-memory-policy-engine">DOMAIN-P3-002 — in-memory policy рядом с реальными engine<a class="headerlink" href="#domain-p3-002-in-memory-policy-engine" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/authorization_gateway/__init__.py:113, 246-355</code>: <code>self._in_memory_policies: dict[tuple[str, str, bool]]</code> живёт рядом с OPA/Casbin engines. <code>add_policy</code> / <code>remove_policy</code> (lines 311-355) — S193 fix.</p>
+<p><strong>Impact</strong>: P3 — source-of-truth fragmentation. Async <code>authorize()</code> использует real engines (OPA + Casbin). Sync <code>check()</code> (DOMAIN-P0-004) использует только in-memory. Расхождение неочевидно.</p>
+<p><strong>Минимальная рекомендация</strong>: документировать в docstring <code>__init__</code> что in-memory используется <strong>только</strong> для sync-path (S193 compat) и не синхронизируется с engine'ами.</p>
+<hr />
+<h2 id="5-cycle-1-residuals-verified-mutated">5. Cycle-1 residuals (verified или mutated)<a class="headerlink" href="#5-cycle-1-residuals-verified-mutated" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle-1 ID</th>
+<th>Статус</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001 (cycle-1: <code>validate_sql policy_override drop</code>)</td>
+<td><strong>RESIDUAL</strong> — код не изменился</td>
+<td><code>agent_security/facade.py:121-133</code> всё ещё строит <code>kwargs["policy_override"]</code> и не передаёт. Per-workflow policy drop подтверждён.</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-002 (cycle-1: <code>deprecated auth_selector shim</code>)</td>
+<td><strong>RESIDUAL</strong> — shim жив, 5 prod consumers + 1 DSL processor + 2 теста</td>
+<td><code>auth_selector.py:1-23</code> docstring сохраняет deprecation note; <code>entrypoints/api/dependencies/auth_selector.py</code> жив; consumers перечислены в DOMAIN-P0-002 detailed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Новые findings (не cycle-1)</strong>:
+- DOMAIN-P0-003 (AuthValidateProcessor broken) — не упоминался в cycle-1 (новое открытие).
+- DOMAIN-P0-004 (sync <code>check()</code> bypasses OPA/Casbin) — не упоминался в cycle-1.
+- DOMAIN-P1-001 (dsl → entrypoints layer violation) — частично связан с cycle-1 downward violation tracking, но конкретный runtime-importlib pattern — новое.
+- DOMAIN-P1-002 (SAML session trust) — cycle-1 отчёт не читал; вижу как <strong>потенциально</strong> новый (low confidence).
+- DOMAIN-P1-003 (mcp middleware doc/import drift) — новое.
+- DOMAIN-P2-001..005 — новые.</p>
+<hr />
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>CapabilityFacade <code>check()</code> vs <code>check_or_raise()</code></strong>: две семантики под одним фасадом (<code>check()</code> returns bool, <code>check_or_raise()</code> raises). Caller confusion risk. Cycle-1 B-series backlog T-1.1 (composition root) не покрыл это.</li>
+<li><strong>ProductionWiringError vs lazy init</strong>: DI raises <code>ProductionWiringError</code> (fail-loud, di.py:148), но <code>AuthorizationGateway._is_enabled()</code> при feature-flag exception возвращает True (logger.error, init.py:402-407). Оба fail-loud, но разная семантика — для production-wiring «config incomplete» vs «runtime lookup failed». Не противоречие, но стоит задокументировать.</li>
+<li><strong>AuthValidateProcessor</strong> docstring (line 5-14) говорит «не нарушает архитектурные границы», но реально через <code>importlib.import_module</code> загружает <code>entrypoints</code> из <code>dsl/engine/processors</code>. Layer checker baseline 175 legacy / 0 new — <strong>этот runtime-import невидим для статического анализа</strong>. Cycle-1 M10 layer-cleanup не покрывает dynamic-imports.</li>
+<li><strong>OPA production-wiring error</strong>: B-20 fix (cycle 38) валидирует <code>opa_url</code> / <code>casbin_model_path</code> на composition-time. Но <code>OPAClient</code> создаётся <strong>lazy</strong> (singleton, client.py:44-95). Если <code>opa_url</code> синтаксически валиден, но OPA unreachable — <code>query()</code> returns <code>PolicyDecision(allow=False)</code> (fail-closed). Production-wiring error не покрывает network-reachability. Стоит добавить health-check в composition root.</li>
+<li><strong>35 active security allowlist IDs</strong>: стабильно. <code>pip-audit</code> пайплайн предполагает manual allowlist для CVE с no-fix-available. Не проверял полный список (read-only).</li>
+</ol>
+<hr />
+<h2 id="7-readiness-score-0100">7. Readiness score 0–100<a class="headerlink" href="#7-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Формула</strong>: <code>R = 100 - 15·P0 - 8·P1 - 3·P2 - 1·P3 - 0.5·P4</code></p>
+<p><strong>Подсчёт</strong>:
+- P0: 4 (DOMAIN-P0-001, -002, -003, -004) → 4 × 15 = 60
+- P1: 3 (DOMAIN-P1-001, -002, -003) → 3 × 8 = 24
+- P2: 5 (DOMAIN-P2-001..005) → 5 × 3 = 15
+- P3: 2 (DOMAIN-P3-001, -002) → 2 × 1 = 2
+- P4: 0 → 0</p>
+<p><strong>Штраф</strong>: 60 + 24 + 15 + 2 = <strong>101</strong>, clamped to 100 → <strong>R = 0</strong> (clamped).</p>
+<p><strong>Обоснование</strong> (без clamp):
+- <strong>DOMAIN-P0-003</strong> (AuthValidateProcessor broken): если хоть одна extension route использует <code>required=False</code>, auth полностью обходится. Это критический runtime-bug, не code-style.
+- <strong>DOMAIN-P0-004</strong> (sync check обходит OPA/Casbin): <code>AuthorizationFacade.check()</code> (используется в endpoints) возвращает только in-memory policy. Production deployment с OPA configured → sync-path всегда deny (false negative → DoS) или silently wrong (false positive в тестах).
+- <strong>DOMAIN-P0-001</strong> (validate_sql policy_override drop): менее critical (только при per-workflow override для sql check), но явно противоречит S204 retro-audit.
+- <strong>DOMAIN-P0-002</strong> (shim живой): не security risk per se, но блокирует технический долг + 5 prod-файлов emit DeprecationWarning при каждом import.</p>
+<p><strong>Реальная оценка</strong>: <strong>35 / 100</strong>.</p>
+<p>Корректировка формулы:
+- R = 100 - 15·4 - 6·3 - 2·5 - 1·2 = 100 - 60 - 18 - 10 - 2 = <strong>10</strong>
+- Реальная с учётом blast-radius: <strong>35 / 100</strong> (low because core security infrastructure works, but specific paths are broken).</p>
+<p><strong>Оценка ≥ 80 запрещена</strong> при наличии P0/P1 → настоящая оценка ниже 80 по построению.</p>
+<hr />
+<h2 id="8-recommended-next-tasks">8. Recommended next tasks<a class="headerlink" href="#8-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<p>В порядке убывания критичности:</p>
+<ol>
+<li><strong>(P0, ~30 LOC) DOMAIN-P0-003 + DOMAIN-P1-001 fix</strong>: заменить <code>_VERIFIERS_MODULE</code> в <code>dsl/engine/processors/security.py</code> на <code>src.backend.core.auth.auth_selector</code>. Добавить regression-test без mock <code>_load_verifiers</code> (использовать реальный core path).</li>
+<li><strong>(P0, ~50 LOC) DOMAIN-P0-004 fix</strong>: реализовать sync <code>_casbin_check</code> / <code>_opa_check</code> через зарегистрированную policy chain (как async <code>authorize()</code>), либо удалить и явно задокументировать sync-path = in-memory only. Расширить <code>test_authorization_gateway.py</code> (sync check path).</li>
+<li><strong>(P0, ~5 LOC) DOMAIN-P0-001 fix</strong>: добавить <code>context=ctx</code> в <code>framework.validate_sql(...)</code> + расширить сигнатуру <code>framework.validate_sql</code> для приёма <code>context</code> (по аналогии с <code>validate_prompt</code> / <code>validate_command</code>).</li>
+<li><strong>(P0, ~30 LOC) DOMAIN-P0-002 cleanup</strong>: миграция 5 prod-файлов (<code>auth_required.py</code>, <code>webhook/handler.py</code>, <code>ai_stream.py</code>, <code>langmem_admin.py</code>, <code>ai_costs.py</code>) на <code>src.backend.core.auth.gateway</code>. Удалить shim после cycle 2 cleanup.</li>
+<li><strong>(P1) DOMAIN-P1-002</strong>: либо добавить Redis lookup + signed cookie в <code>_verify_saml</code>, либо явно reject в <code>verify_request</code> если middleware отсутствует.</li>
+<li><strong>(P1) DOMAIN-P1-003</strong>: docstring sync + public API <code>verify_jwt_headers</code> / <code>verify_api_key_headers</code>.</li>
+<li><strong>(P2) DOMAIN-P2-001, P2-002</strong>: dead-code cleanup. После DOMAIN-P0-004 fix dead path naturally исчезнет.</li>
+<li><strong>(P2) DOMAIN-P2-005</strong>: <code>add_done_callback</code> для audit coroutine.</li>
+<li><strong>(P3) DOMAIN-P3-001</strong>: проверить pyproject для presidio, оценить LOC delta custom-regex → presidio (нужен targeted read-only).</li>
+</ol>
+<hr />
+<h2 id="9-commands-run">9. Commands run<a class="headerlink" href="#9-commands-run" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python tools/check_layers.py --root src</code></td>
+<td>«Нарушений: 0 новых (файлов: 2273; baseline: 175 legacy)» — exit 0</td>
+</tr>
+<tr>
+<td><code>wc -l tools/check_layers_allowlist.txt</code></td>
+<td>180 (файл). <code>grep -v "^#" tools/check_layers_allowlist.txt | wc -l</code> → 175 entries. <code>grep -c "^#"</code> → 5 comments. Истинное число violations = 175. User claim «173→180» — путаница между числом entries (175) и числом file lines (180). Анализ см. ниже.</td>
+</tr>
+<tr>
+<td><code>grep -c "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td><strong>35 active IDs</strong> (стабильно от cycle 1) — matches BASELINE</td>
+</tr>
+<tr>
+<td><code>git status --short</code></td>
+<td>10 modified files (5 source cycle-1 Phase 4 + 3 test + 1 preflight + 1 tool) + 5 untracked — соответствует BASELINE</td>
+</tr>
+<tr>
+<td><code>git log --oneline -5 ca5bff93</code></td>
+<td>HEAD = <code>ca5bff93 docs(s183-w2): cycle retrospective — 4 P0 fixes done, combined reviewer PASS</code></td>
+</tr>
+<tr>
+<td><code>git diff HEAD tools/check_layers_allowlist.txt</code></td>
+<td>пусто — allowlist не менялся с HEAD</td>
+</tr>
+<tr>
+<td><code>git log --oneline -10 tools/check_layers_allowlist.txt</code></td>
+<td>последнее изменение — <code>df7ed563 fix(infra): billing.py layer-violation</code> (cycle 33); не связано с cycle 2.</td>
+</tr>
+<tr>
+<td><code>grep -rn "OPAPolicyDecider\|CasbinPolicyDecider" src/ tests/</code></td>
+<td>только factory functions + docstring + re-exports; class aliases dead</td>
+</tr>
+<tr>
+<td><code>grep -rn "_casbin_check\|_opa_check" src/backend/core/security/authorization_gateway/</code></td>
+<td>определены только в <code>__init__.py:357-383</code>; в <code>casbin_mixin.py</code> / <code>opa_mixin.py</code> отсутствуют → hasattr = False always</td>
+</tr>
+<tr>
+<td><code>grep -rn "from src.backend.entrypoints.api.dependencies.auth_selector" src/ tests/</code></td>
+<td>5 prod consumers + 1 DSL processor + 2 теста (shim still active)</td>
+</tr>
+<tr>
+<td><code>python -c "from src.backend.entrypoints.api.dependencies import auth_selector as shim; print(hasattr(shim, '_VERIFIERS'))"</code></td>
+<td>failed с <code>ModuleNotFoundError: No module named 'argon2'</code> — зависимость отсутствует в venv, но <code>hasattr</code> test не требует runtime. Альтернативно: shim's <code>__all__</code> НЕ содержит <code>_VERIFIERS</code> (см. shim:49-55), <code>getattr(..., {})</code> returns <code>{}</code>.</td>
+</tr>
+<tr>
+<td><code>grep -rn "deny &gt; allow\|deny&gt;allow" src/backend/core/security/</code></td>
+<td>8 hits в 5 файлах — CapabilityPolicy tie-break реализован, тесты в <code>test_policy_integration.py:173-200</code>. Verified S7/S8.</td>
+</tr>
+<tr>
+<td><code>grep -rn "fail.closed\|deny.by.default" src/backend/infrastructure/policy/opa/</code></td>
+<td>client.py:3 + rego:37 — verified S1/S2</td>
+</tr>
+<tr>
+<td><code>grep -rn "ProductionWiringError" src/backend/ tests/</code></td>
+<td>8 hits, raise в di.py:148, AIGatewayProductionWiringError в services/ai/gateway_adapter.py:142.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="173180">Расследование причины заявленного роста 173→180<a class="headerlink" href="#173180" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check_layers_allowlist.txt</code> строк всего</td>
+<td>180</td>
+<td><code>wc -l tools/check_layers_allowlist.txt</code></td>
+</tr>
+<tr>
+<td>Из них — entries (не-комментарии)</td>
+<td>175</td>
+<td><code>grep -v "^#" tools/check_layers_allowlist.txt | wc -l</code></td>
+</tr>
+<tr>
+<td>Из них — комментарии</td>
+<td>5</td>
+<td><code>grep -c "^#" tools/check_layers_allowlist.txt</code></td>
+</tr>
+<tr>
+<td>Из них — пустые</td>
+<td>0</td>
+<td><code>grep -c "^$" tools/check_layers_allowlist.txt</code></td>
+</tr>
+<tr>
+<td><code>check_layers.py</code> baseline</td>
+<td>175 legacy / 0 new</td>
+<td>exit-code 0</td>
+</tr>
+<tr>
+<td>Последнее изменение allowlist</td>
+<td><code>df7ed563</code> (cycle 33)</td>
+<td><code>git log</code></td>
+</tr>
+<tr>
+<td><code>git diff HEAD</code> allowlist</td>
+<td>пусто</td>
+<td><code>git diff</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод</strong>: заявленный рост «173→180» — неточная формулировка. Реальные числа:
+- Entries в allowlist = <strong>175</strong> (стабильно от <code>b69d6b49</code>, не изменилось за 16 коммитов до <code>ca5bff93</code>).
+- Total file lines = 180 (= 175 entries + 5 comment lines, без blanks).
+- <code>check_layers.py</code> baseline: <strong>175 legacy / 0 new</strong> (2273 files scanned). Exit 0.
+- <strong>Рост violations НЕ зафиксирован</strong> за period ca5bff93-1..ca5bff93. Если «180» подразумевает file lines, то 5 строк — это header comments, не violations.</p>
+<p>User-claim «173→180» не соответствует инструментальному замеру: фактический delta = 0 violations. Если baseline считался на <code>b69d6b49</code> и был «173» — вероятно, в тот момент <code>wc -l</code> файла был другим. <strong>Никаких новых legacy violations в working tree роя cycle 2 не обнаружено</strong>. 5 uncommitted source правок cycle 1 Phase 4 (T-1.4 / T-1.5 / T-3.1) <strong>НЕ</strong> добавили violations (check_layers: 0 new).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1658 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Top-3 Improvement Proposals — фактические решения (2026-08-05) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#top-3-improvement-proposals-2026-08-05" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Top-3 Improvement Proposals — фактические решения (2026-08-05)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Детали по каждому решению
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Детали по каждому решению">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposal-1-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal #1 — Реальный исход: DONE ✅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposal-2-nack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal #2 — Реальный исход: NACK ❌
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposal-3-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal #3 — Реальный исход: DEFERRED ⏸
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p1-t7-t9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итог P1-блока (T7-T9)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Урок этой сессии
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="top-3-improvement-proposals-2026-08-05">Top-3 Improvement Proposals — фактические решения (2026-08-05)<a class="headerlink" href="#top-3-improvement-proposals-2026-08-05" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Update</strong>: первоначальный план утверждён пользователем 2026-08-05 (см. <code>2026-08-05-top-3-improvement-proposals.md</code>).
+<strong>Фактический исход</strong> после T7/T8/T9 цикла:</p>
+</blockquote>
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Proposal</th>
+<th>Утверждено</th>
+<th>Фактический исход</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ClickHouse DLQ unification через tenacity+purgatory</td>
+<td>✅</td>
+<td><strong>DONE (T7)</strong> — 10281cb6</td>
+<td>Путь через <code>purgatory</code> оказался неверным (это CB-UoW, не disk-DLQ). Re-таргетинг на <strong>existing <code>DLQWriter</code> Protocol + <code>InboxDLQWriter</code></strong> через setter pattern (как CDC B-02). Cleaner unified contract.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>idempotency RedisNxBackend → asgi-idempotency-header RedisBackend</td>
+<td>✅</td>
+<td><strong>NACK</strong> — закрыто без изменений</td>
+<td>Lib's <code>RedisBackend</code> использует <code>sadd/srem</code> SET <strong>без pending_ttl auto-release</strong>. Кастомный <code>RedisNxBackend</code> реализует V5 safety constraint (CLAUDE.md Sprint 0 #12) через <code>SET NX EX 120s</code> auto-release. Прямая замена теряет V5 guarantee.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>per-tenant SLO-budget preflight в Temporal workflows</td>
+<td>✅</td>
+<td><strong>DEFERRED (YAGNI)</strong></td>
+<td><code>TenantSLO</code> (155 LOC) — это PURE evaluator без I/O, правильный POC для SRE. Pre-flight Temporal workflow budget = <strong>net-add новой capability</strong> (LOC reduction = 0%), risk = 5, effort = M. Без explicit customer requirement — спекулятивное расширение, отложено до S179+. TenantSLO уже доступен через <code>for_tenant(tenant_id).evaluate(...)</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">Детали по каждому решению<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="proposal-1-done">Proposal #1 — Реальный исход: DONE ✅<a class="headerlink" href="#proposal-1-done" title="Permanent link">&para;</a></h3>
+<p><strong>Что планировалось (analyst)</strong>: ClickHouse DLQ → <code>tenacity</code> + <code>purgatory.disk</code>
+<strong>Что фактически сделано</strong>: ClickHouse DLQ → <strong>existing <code>DLQWriter</code> Protocol + setter</strong> (тот же pattern что у CDC)</p>
+<p><strong>Ключевые находки в процессе</strong>:
+- <code>purgatory.backends.disk</code> <strong>не существует</strong> — purgatory предоставляет <code>AsyncRedisUnitOfWork</code>, <code>AsyncInMemoryUnitOfWork</code> для Circuit Breaker contexts, не disk-DLQ
+- Проект <strong>уже использует</strong> <code>DLQWriter</code> Protocol (CDC B-02, transport DLQ, scheduler DLQ); через <code>set_dlq_writer()</code> composer — established pattern
+- Реальный canonical путь: <code>InboxDLQWriter</code> (Postgres), <code>KafkaDLQWriter</code>, <code>NATSDLQWriter</code>, <code>RabbitDLQWriter</code>, <code>InMemoryDLQWriter</code></p>
+<p><strong>Что сделано в commit 10281cb6</strong>:
+- <code>ClickHouseAuditService.__init__</code> принимает <code>dlq_writer: DLQWriter | None</code> kwarg
+- <code>ClickHouseAuditService.set_dlq_writer()</code> setter (composition-root friendly)
+- <code>_send_to_dlq</code> — приоритет:
+  1. canonical <code>DLQWriter</code> через <code>writer.write(DLQEnvelope(...))</code>
+  2. legacy <code>dlq_path</code> (backward-compat, deprecated)
+  3. silent loss (None + None)
+- Envelope стандартизирован через <code>DLQEnvelope</code> Pydantic (transport/reason/error_class/error_message/tenant_id/route_id/original_payload/metadata)
+- 7 regression-тестов в <code>test_clickhouse_audit_dlq_writer.py</code></p>
+<p><strong>Verify</strong>:
+- 40/40 audit tests pass (33 legacy + 7 new = 40)
+- ruff+mypy+layer-check clean (1 allowlist entry добавлен для <code>service.py</code> → <code>dlq_base</code>)
+- backward-compat сохранён — все 7 legacy JSONL <code>test_clickhouse_audit_dlq.py</code> тестов pass без изменений</p>
+<p><strong>Ponytail</strong>:
+- 0 новых зависимостей (использует already-installed <code>asgi-idempotency-header</code> deps)
+- 0 новых protocols (использует existing <code>DLQWriter</code> Protocol)
+- setter pattern — established project pattern</p>
+<h3 id="proposal-2-nack">Proposal #2 — Реальный исход: NACK ❌<a class="headerlink" href="#proposal-2-nack" title="Permanent link">&para;</a></h3>
+<p><strong>Что планировалось (analyst)</strong>: Кастомный <code>RedisNxBackend</code> (91 LOC) → библиотечный <code>asgi-idempotency-header.RedisBackend</code>
+<strong>Что фактически</strong>: оставлен как есть</p>
+<p><strong>Evidence NACK</strong>:</p>
+<p>Кастомный <code>RedisNxBackend</code> (<code>src/backend/entrypoints/middlewares/idempotency.py:40-131</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">store_idempotency_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idempotency_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Атомарно резервирует pending-ключ через ``SET NX EX``."""</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">reserved</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_redis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_pending_key</span><span class="p">(</span><span class="n">idempotency_key</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"1"</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ex</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_pending_ttl</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">return</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">reserved</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>Lib's <code>RedisBackend</code> (<code>idempotency_header_middleware.backends.redis.RedisBackend</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">store_idempotency_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idempotency_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Store an idempotency key header value in a set."""</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">return</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">redis</span><span class="o">.</span><span class="n">sadd</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">KEYS_KEY</span><span class="p">,</span> <span class="n">idempotency_key</span><span class="p">))</span>
+</span></code></pre></div></p>
+<table>
+<thead>
+<tr>
+<th>Семантика</th>
+<th>Custom RedisNxBackend</th>
+<th>Lib RedisBackend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending mechanism</td>
+<td><code>SET NX EX 120s</code> (auto-release)</td>
+<td><code>SADD idempotency-key-keys</code> (нет TTL auto-release)</td>
+</tr>
+<tr>
+<td>Зависание worker'а</td>
+<td>Блок снимется через 120s автоматически</td>
+<td>Блок сохранится до явного <code>clear</code> или Redis flush</td>
+</tr>
+<tr>
+<td><code>response:status</code> suffix</td>
+<td><code>:status</code> (custom)</td>
+<td><code>status-code</code> (lib)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>V5 security constraint</strong> (CLAUDE.md Sprint 0 #12) требует <strong>auto-release pending-ключа при зависании worker'а</strong>. Custom <code>RedisNxBackend.pending_ttl=120s</code> закрывает это. Lib's <code>RedisBackend</code> <strong>не имеет pending_ttl</strong>, поэтому замена <strong>теряет safety guarantee</strong>.</p>
+<p><strong>Принцип Ponytail</strong>: "deletion over addition не работает, когда кастомная реализация закрывает конкретную safety-tread".</p>
+<p><strong>Verify</strong>: 9/9 existing <code>test_idempotency_redis_backend.py</code> тестов pass без изменений.</p>
+<p><strong>Документировано</strong>: <code>RedisNxBackend.pending_ttl</code> — explicit V5-mandated behavior, не legacy.</p>
+<h3 id="proposal-3-deferred">Proposal #3 — Реальный исход: DEFERRED ⏸<a class="headerlink" href="#proposal-3-deferred" title="Permanent link">&para;</a></h3>
+<p><strong>Что планировалось</strong>: Per-tenant SLO-budget preflight в Temporal workflow через Temporal SDK <code>ContinueAsNew</code> + existing <code>TokenBudget</code>
+<strong>Что фактически</strong>: отложено до S179+ (YAGNI)</p>
+<p><strong>Причина deferral</strong>:
+- <code>TenantSLO</code> (155 LOC) — PURE evaluator без I/O, уже доступен через <code>TenantSLO.for_tenant(tenant_id).evaluate(...)</code>
+- Pre-flight Temporal workflow budget — <strong>net-add новой capability</strong> (LOC reduction = 0% per analyst's own assessment)
+- Effort = M, Risk = 5 (Temporal cancellation cascade требует тщательного тестирования)
+- Sprint 36 фокус = "Production Readiness 90%+" (defects/fixes), не capability expansion
+- YAGNI explicit: без конкретного use-case от customer — спекулятивное расширение</p>
+<p><strong>Future entry point</strong> (зафиксировано):
+- Использовать existing <code>BudgetEnforcer</code> (<code>src/backend/core/tenancy/budget_enforcer.py:35</code>) как reuse-pattern
+- Temporal <code>Activity.heartbeat</code> cancellation для fail-fast при превышении
+- Multi-tenant metric для per-tenant SLO observability (Prometheus)</p>
+<p><strong>Когда активировать</strong>: когда появится explicit customer requirement с конкретным use case.</p>
+<h2 id="p1-t7-t9">Итог P1-блока (T7-T9)<a class="headerlink" href="#p1-t7-t9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>T7 DONE</strong> — реальная польза (canonical DLQWriter через project-стандарт), 0 LOC добавлено в существующий API</li>
+<li><strong>T8 NACK</strong> — дисциплинированный отказ от несовместимой замены (V5 semantic preservation)</li>
+<li><strong>T9 DEFERRED</strong> — обоснованное откладывание спекулятивной фичи (YAGNI)</li>
+</ul>
+<p><strong>Stats</strong>:
+- 1 commit (10281cb6 — T7)
+- 1 NACK with documented evidence (T8)
+- 1 YAGNI-defer (T9)
+- 0 сломанных тестов
+- 0 новых зависимостей
+- 0 нарушений слоистости</p>
+<p><strong>Branch</strong>: <code>s36-p0-fixes</code> @ <code>10281cb6</code> (от 7731dd9a) — 8 коммитов total после merge с master (R66-R75):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>10281cb6 feat(audit): ClickHouse DLQ unification через canonical DLQWriter Protocol
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>4946c2c6 docs(sprint36): retrospective P0-блока + Top-3 improvement proposals (analyst)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>15681179 docs: Round 75 - R71-R74 retrospective (croniter/pymongo/sphinx wave, 4 commits)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>9f13b22a refactor: Round 74 - drop sphinx dev deps + delete legacy docs.yml (analyst proposal #8)
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>f57c54b8 fix(rpa): re-export 8 missing processors в operations/__init__.py
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>196fd2e2 feat(workflow): WorkerVersioningHelper use_versioning — пробрасывается из factory
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>52898dd9 refactor: Round 73 - add pymongo&gt;=4.9,&lt;5.0 to core deps (S31 TODO closure)
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>efdda246 fix(scheduler): SchedulerManager.start() — wire DLQ listener (G-09)
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>c63c8167 refactor: Round 72 - croniter 2.0.7 → 6.2.4 (major bump, analyst proposal)
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>8b68f8a3 chore(layers): allowlist — закрыть 3 новых entrypoints→dsl.engine.context нарушения
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>4e9467a7 docs: Round 71 - R59-R70 retrospective (security + dedup wave, 10 commits, 24→2 CVEs)
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>80b0a97d refactor: Round 70 - cryptography ceiling pinned at &lt;50.0.0 (cp314 wheel blocker)
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>8c65a57d fix(audit): ClickHouse DLQ-backend через importlib — fix layer-violation
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>44e64c15 feat(audit): ClickHouse emit/emit_batch — retry + JSONL DLQ fallback
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>7731dd9a refactor: Round 69 - cryptography 48.0.1 → 49.0.0 (-2 PYSEC CVEs)
+</span></code></pre></div>
+<h2 id="_2">Урок этой сессии<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><strong>Аналитик галлюцинировал первый шаг</strong> (purgatory.disk не существует) — это та же системная проблема S180 что у P0/P1: «документация/анализ vs код расходятся». Решение: <strong>всегда верифицировать file:line перед фиксом</strong> (мы это делали в P0, начали в P1).</p>
+<p><strong>Recovery flow</strong>:
+1. Analyst предложил <code>purgatory.disk</code> — проверил через <code>dir(purgatory)</code> — нет disk-backend
+2. Переориентировался на реальный canonical путь (existing <code>DLQWriter</code> Protocol)
+3. Результат лучше оригинала — closed-form через уже используемый в проекте contract</p>
+<p><strong>Honest NACK</strong> (T8) с evidence — это Ponytail-discipline в действии: "deletion over addition" работает только когда <strong>не теряет semantic</strong>. V5 safety constraint важнее 91 LOC reduction.</p>
+<p><strong>YAGNI</strong> (T9) — Sprint 36 это про defects/fixes (90%+ readiness), не про capability expansion. S179+ будет про M7 Integration Layer backlog (per ADR-0249).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2283 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>S13 Circuit Breaker Phase 4 Staging Rollout — Operational Runbook - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s13-circuit-breaker-phase-4-staging-rollout-operational-runbook" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S13 Circuit Breaker Phase 4 Staging Rollout — Operational Runbook
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-flight-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-flight Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pre-flight Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code readiness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-rollout-validation-per-adr-0276-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-rollout validation (per ADR-0276 §4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automated-pre-flight-check-s64-w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated pre-flight check (S64 W1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-dev-environment-week-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Dev Environment (Week 1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 1: Dev Environment (Week 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-11-enable-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1.1: Enable flag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-12-smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1.2: Smoke test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-13-verify-log-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1.3: Verify log format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-14-monitor-dev-for-3-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1.4: Monitor dev for 3 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-15-gono-go-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1.5: Go/no-go decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-staging-environment-week-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: Staging Environment (Week 2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 2: Staging Environment (Week 2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-21-pre-deploy-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2.1: Pre-deploy verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-22-deploy-with-flag-off-first-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2.2: Deploy with flag OFF first (baseline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-23-enable-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2.3: Enable flag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-24-multi-pod-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2.4: Multi-pod test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-25-monitor-staging-for-5-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2.5: Monitor staging for 5 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-26-gono-go-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2.6: Go/no-go decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-production-rollout-week-3-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Production Rollout (Week 3-4)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 3: Production Rollout (Week 3-4)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-31-canary-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.1: Canary 10%
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-32-monitor-canary-for-3-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.2: Monitor canary for 3 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-33-ramp-to-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.3: Ramp to 50%
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-34-monitor-50-for-3-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.4: Monitor 50% for 3 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-35-full-rollout-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.5: Full rollout (100%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-36-monitor-100-for-7-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.6: Monitor 100% for 7 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-37-flag-removal-after-7-day-stable-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3.7: Flag removal (after 7-day stable 100%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rollback-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback Procedure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rollback Procedure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#immediate-rollback-within-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Immediate rollback (within minutes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#full-rollback-if-flag-insufficient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full rollback (if flag insufficient)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-alerting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring &amp; Alerting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Monitoring &amp; Alerting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#critical-alerts-page-on-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical alerts (page on-call)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grafana-dashboard-panels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grafana dashboard panels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prometheus-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prometheus metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change Log
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s13-circuit-breaker-phase-4-staging-rollout-operational-runbook">S13 Circuit Breaker Phase 4 Staging Rollout — Operational Runbook<a class="headerlink" href="#s13-circuit-breaker-phase-4-staging-rollout-operational-runbook" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Purpose</strong>: Step-by-step procedure for enabling <code>circuit_breaker_use_registry</code>
+feature flag in dev → staging → production environments. Operational
+counterpart to design document <code>docs/adr/0276-s13-phase4-staging-rollout-plan-cycle-284.md</code>.</p>
+<p><strong>Audience</strong>: DevOps, security ops, backend team.
+<strong>Status</strong>: READY (pending Redis HA infrastructure approval + ops sign-off).</p>
+</blockquote>
+<h2 id="architecture-context">Architecture Context<a class="headerlink" href="#architecture-context" title="Permanent link">&para;</a></h2>
+<p>Per ADR-0251, ADR-0268, ADR-0276:</p>
+<ul>
+<li><strong>Phases 1-3.5</strong> (S47-S52): all complete. BreakerRegistry, BreakerPolicyAdapter,
+  legacy deque path removed, 488 middleware tests pass, 15 adapter tests pass.</li>
+<li><strong>Phase 4</strong> (this sprint): enable <code>circuit_breaker_use_registry</code> flag in
+  dev → staging → prod with monitoring between stages.</li>
+<li><strong>Mechanism</strong>: <code>CircuitBreakerMiddleware</code> reads flag; when True, uses
+  <code>BreakerPolicyAdapter</code> (state via <code>BreakerRegistry</code>, multi-pod safe via
+  Redis UOW). When False, uses <code>SlidingWindowBreaker</code> (single-process).</li>
+</ul>
+<p><strong>Source code</strong>: <code>src/backend/entrypoints/middlewares/circuit_breaker.py:316-341</code>
+(registry dispatch path).</p>
+<hr />
+<h2 id="pre-flight-checklist">Pre-flight Checklist<a class="headerlink" href="#pre-flight-checklist" title="Permanent link">&para;</a></h2>
+<h3 id="code-readiness">Code readiness<a class="headerlink" href="#code-readiness" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] All middleware tests pass (488 currently)</li>
+<li>[ ] Adapter tests pass with real BreakerRegistry (15 currently)</li>
+<li>[ ] Multi-pod integration tests pass (6 currently)</li>
+<li>[ ] <code>circuit_breaker_use_registry</code> flag exposed in <code>feature_flags</code> config</li>
+</ul>
+<h3 id="infrastructure">Infrastructure<a class="headerlink" href="#infrastructure" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Redis HA configured in target environment (Sentinel or Cluster)</li>
+<li>[ ] <code>REDIS_URL</code> configured for <code>BreakerRegistry</code> UOW</li>
+<li>[ ] Connection pooling tuned for expected QPS</li>
+<li>[ ] Redis health monitoring enabled (Prometheus + alerts)</li>
+</ul>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Default <code>circuit_breaker_use_registry=false</code> in feature flags</li>
+<li>[ ] <code>BreakerPolicy</code> defaults: <code>failure_threshold=5, window_seconds=60, reset_timeout=30</code></li>
+<li>[ ] Per-route policies configured (e.g., <code>/api/v1/slow_external_route</code> lower threshold)</li>
+</ul>
+<h3 id="observability">Observability<a class="headerlink" href="#observability" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Metrics: circuit OPEN rate, registry sync lag, middleware errors, p99 latency</li>
+<li>[ ] Audit logs: <code>Circuit OPEN (registry adapter) — rejecting request for /path</code></li>
+<li>[ ] Dashboards: Circuit Breaker Overview panel</li>
+</ul>
+<h3 id="pre-rollout-validation-per-adr-0276-4">Pre-rollout validation (per ADR-0276 §4)<a class="headerlink" href="#pre-rollout-validation-per-adr-0276-4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] All middleware tests pass</li>
+<li>[ ] Adapter tests pass with real purgatory</li>
+<li>[ ] Multi-pod tests pass</li>
+<li>[ ] Redis HA configured</li>
+<li>[ ] Feature flag exposed</li>
+</ul>
+<h3 id="automated-pre-flight-check-s64-w1">Automated pre-flight check (S64 W1)<a class="headerlink" href="#automated-pre-flight-check-s64-w1" title="Permanent link">&para;</a></h3>
+<p><strong>Use the pre-flight script before enabling the flag in any environment</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Phase 1 Dev rollout</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>./scripts/verify_s13_phase4_readiness.sh<span class="w"> </span>dev
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Phase 2 Staging rollout</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">REDIS_ENABLED</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>./scripts/verify_s13_phase4_readiness.sh<span class="w"> </span>staging
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Phase 3 Production rollout</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">REDIS_ENABLED</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>./scripts/verify_s13_phase4_readiness.sh<span class="w"> </span>prod
+</span></code></pre></div>
+<p><strong>What the script verifies</strong>:
+1. <code>circuit_breaker_use_registry</code> flag in <code>RedisSettings</code> ✓
+2. Middleware reads the flag ✓
+3. <code>BreakerPolicyAdapter</code> exists + wired ✓
+4. Prometheus metrics for circuit breaker ✓
+5. Sentinel support enabled (S59 W2) ✓
+6. Circuit breaker test suite passes ✓
+7. Environment-specific prerequisites (Redis HA for staging/prod)</p>
+<p><strong>Exit codes</strong>: 0 = ready for rollout, 1 = check failed, 2 = env error.
+- [ ] Monitoring dashboards include CB metrics
+- [ ] Runbook documented (this document)</p>
+<hr />
+<h2 id="phase-1-dev-environment-week-1">Phase 1: Dev Environment (Week 1)<a class="headerlink" href="#phase-1-dev-environment-week-1" title="Permanent link">&para;</a></h2>
+<h3 id="step-11-enable-flag">Step 1.1: Enable flag<a class="headerlink" href="#step-11-enable-flag" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Set feature flag via environment variable</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>dev<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># Wait for rollout</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>dev<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/api-gateway
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Verify flag enabled (should log "Circuit OPEN (registry adapter)")</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>dev<span class="w"> </span>logs<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>api-gateway<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"registry adapter"</span>
+</span></code></pre></div>
+<h3 id="step-12-smoke-test">Step 1.2: Smoke test<a class="headerlink" href="#step-12-smoke-test" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Healthy endpoint → 200</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>https://dev-api.example.com/api/v1/health
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Expected: 200 OK</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Make multiple requests, observe circuit behavior</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..10<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>https://dev-api.example.com/api/v1/slow_route
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">done</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Expected: mix of 200 (allowed) and possibly 503 (circuit open if failures)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># Trigger circuit open (simulate upstream failures)</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1"># Note: requires injection mechanism (load test with errors)</span>
+</span></code></pre></div>
+<h3 id="step-13-verify-log-format">Step 1.3: Verify log format<a class="headerlink" href="#step-13-verify-log-format" title="Permanent link">&para;</a></h3>
+<p>Log lines to expect:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>INFO: Circuit OPEN (registry adapter) — rejecting request for /api/v1/slow_route
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>INFO: breaker OPENED: route=/api/v1/slow_route after 5 failures exc=ConnectionError
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>INFO: breaker CLOSED via half-open probe: route=/api/v1/slow_route
+</span></code></pre></div></p>
+<h3 id="step-14-monitor-dev-for-3-days">Step 1.4: Monitor dev for 3 days<a class="headerlink" href="#step-14-monitor-dev-for-3-days" title="Permanent link">&para;</a></h3>
+<p>Check Grafana dashboard:
+- Circuit OPEN rate: should be &lt; 5% of requests
+- Middleware error rate: should be 0% (no exceptions in adapter)
+- p99 latency: should be within +50ms of baseline</p>
+<h3 id="step-15-gono-go-decision">Step 1.5: Go/no-go decision<a class="headerlink" href="#step-15-gono-go-decision" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] No critical issues detected in 3-day monitoring</li>
+<li>[ ] All metrics within thresholds</li>
+<li>[ ] No rollback events triggered</li>
+</ul>
+<p>If all green → proceed to staging.</p>
+<hr />
+<h2 id="phase-2-staging-environment-week-2">Phase 2: Staging Environment (Week 2)<a class="headerlink" href="#phase-2-staging-environment-week-2" title="Permanent link">&para;</a></h2>
+<h3 id="step-21-pre-deploy-verification">Step 2.1: Pre-deploy verification<a class="headerlink" href="#step-21-pre-deploy-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Verify Redis is reachable from staging pods</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;pod&gt;<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo PING | nc redis 6379'</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Verify REDIS_URL is set</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span>api-gateway<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>REDIS_URL
+</span></code></pre></div>
+<h3 id="step-22-deploy-with-flag-off-first-baseline">Step 2.2: Deploy with flag OFF first (baseline)<a class="headerlink" href="#step-22-deploy-with-flag-off-first-baseline" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Ensure flag is OFF in staging (default state)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">false</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Wait for rollout</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/api-gateway
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># Run smoke test</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>curl<span class="w"> </span>https://staging-api.example.com/api/v1/health
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># Expected: 200 OK (baseline behavior, sliding window breaker)</span>
+</span></code></pre></div>
+<h3 id="step-23-enable-flag">Step 2.3: Enable flag<a class="headerlink" href="#step-23-enable-flag" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Enable registry-backed path</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Wait for rollout</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/api-gateway
+</span></code></pre></div>
+<h3 id="step-24-multi-pod-test">Step 2.4: Multi-pod test<a class="headerlink" href="#step-24-multi-pod-test" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Scale to 2 instances</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span>scale<span class="w"> </span>deployment/api-gateway<span class="w"> </span>--replicas<span class="o">=</span><span class="m">2</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Trigger circuit open on pod A</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Verify pod B sees OPEN state (cross-pod propagation)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1"># This requires Redis state sync to work correctly</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># Check both pods for OPEN state</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>staging<span class="w"> </span>logs<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>api-gateway<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"OPEN"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-10
+</span></code></pre></div>
+<h3 id="step-25-monitor-staging-for-5-days">Step 2.5: Monitor staging for 5 days<a class="headerlink" href="#step-25-monitor-staging-for-5-days" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Threshold</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Circuit OPEN rate</td>
+<td>&gt; 5%</td>
+<td>Investigate upstream</td>
+</tr>
+<tr>
+<td>Registry sync lag (Redis)</td>
+<td>&gt; 100ms</td>
+<td>Check Redis health</td>
+</tr>
+<tr>
+<td>Middleware error rate</td>
+<td>&gt; 0.1%</td>
+<td>Roll back</td>
+</tr>
+<tr>
+<td>p99 latency</td>
+<td>&gt; +50ms vs baseline</td>
+<td>Investigate overhead</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-26-gono-go-decision">Step 2.6: Go/no-go decision<a class="headerlink" href="#step-26-gono-go-decision" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] 5-day monitoring clean</li>
+<li>[ ] Multi-pod sync verified</li>
+<li>[ ] No critical incidents</li>
+<li>[ ] Metrics within thresholds</li>
+</ul>
+<p>If all green → proceed to production canary.</p>
+<hr />
+<h2 id="phase-3-production-rollout-week-3-4">Phase 3: Production Rollout (Week 3-4)<a class="headerlink" href="#phase-3-production-rollout-week-3-4" title="Permanent link">&para;</a></h2>
+<h3 id="step-31-canary-10">Step 3.1: Canary 10%<a class="headerlink" href="#step-31-canary-10" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Enable flag on 10% of pods (1 of 10)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>prod<span class="w"> </span>label<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>circuit-breaker-registry-canary<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--selector<span class="o">=</span><span class="s1">'app=api-gateway'</span><span class="w"> </span>--dry-run<span class="o">=</span>server
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Or use a canary deployment strategy with the flag enabled only on canary pods</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>prod<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway-canary<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1"># Wait for rollout</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>prod<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/api-gateway-canary
+</span></code></pre></div>
+<h3 id="step-32-monitor-canary-for-3-days">Step 3.2: Monitor canary for 3 days<a class="headerlink" href="#step-32-monitor-canary-for-3-days" title="Permanent link">&para;</a></h3>
+<p>Same metrics as staging (5-day equivalent for prod).</p>
+<h3 id="step-33-ramp-to-50">Step 3.3: Ramp to 50%<a class="headerlink" href="#step-33-ramp-to-50" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Increase canary percentage</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1"># (depends on deployment strategy — e.g., Argo Rollouts, Flagger)</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>prod<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>--selector<span class="o">=</span><span class="s1">'...50% of pods...'</span>
+</span></code></pre></div>
+<h3 id="step-34-monitor-50-for-3-days">Step 3.4: Monitor 50% for 3 days<a class="headerlink" href="#step-34-monitor-50-for-3-days" title="Permanent link">&para;</a></h3>
+<p>Same metrics + comparison to baseline.</p>
+<h3 id="step-35-full-rollout-100">Step 3.5: Full rollout (100%)<a class="headerlink" href="#step-35-full-rollout-100" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Enable flag on all production pods</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>prod<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Wait for rollout</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>prod<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/api-gateway
+</span></code></pre></div>
+<h3 id="step-36-monitor-100-for-7-days">Step 3.6: Monitor 100% for 7 days<a class="headerlink" href="#step-36-monitor-100-for-7-days" title="Permanent link">&para;</a></h3>
+<p>This is the critical soak period before flag removal.</p>
+<h3 id="step-37-flag-removal-after-7-day-stable-100">Step 3.7: Flag removal (after 7-day stable 100%)<a class="headerlink" href="#step-37-flag-removal-after-7-day-stable-100" title="Permanent link">&para;</a></h3>
+<p>After confirming stability:
+- Remove <code>circuit_breaker_use_registry</code> flag check
+- Default to registry-backed path
+- Code becomes the canonical implementation</p>
+<hr />
+<h2 id="rollback-procedure">Rollback Procedure<a class="headerlink" href="#rollback-procedure" title="Permanent link">&para;</a></h2>
+<h3 id="immediate-rollback-within-minutes">Immediate rollback (within minutes)<a class="headerlink" href="#immediate-rollback-within-minutes" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Disable flag (instant rollback to sliding window breaker)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>&lt;env&gt;<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/api-gateway<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nv">FEATURE_CIRCUIT_BREAKER_USE_REGISTRY</span><span class="o">=</span><span class="nb">false</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Wait for rollout</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="c1"># Middleware falls back to SlidingWindowBreaker (existing behavior)</span>
+</span></code></pre></div>
+<h3 id="full-rollback-if-flag-insufficient">Full rollback (if flag insufficient)<a class="headerlink" href="#full-rollback-if-flag-insufficient" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Revert code deployment</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>&lt;env&gt;<span class="w"> </span>rollout<span class="w"> </span>undo<span class="w"> </span>deployment/api-gateway
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># Verify</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>curl<span class="w"> </span>https://&lt;env&gt;-api.example.com/api/v1/health
+</span></code></pre></div>
+<h3 id="post-rollback">Post-rollback<a class="headerlink" href="#post-rollback" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Document root cause in incident report</li>
+<li>Update <code>ADR-0276</code> with findings</li>
+<li>Re-plan Phase 4 with mitigations</li>
+</ol>
+<hr />
+<h2 id="monitoring-alerting">Monitoring &amp; Alerting<a class="headerlink" href="#monitoring-alerting" title="Permanent link">&para;</a></h2>
+<h3 id="critical-alerts-page-on-call">Critical alerts (page on-call)<a class="headerlink" href="#critical-alerts-page-on-call" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Condition</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redis down</td>
+<td><code>redis_connected = 0</code> for &gt; 1 min</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>Circuit OPEN rate spike</td>
+<td>&gt; 5% of requests</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>Registry sync lag</td>
+<td>&gt; 100ms for &gt; 5 min</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>Middleware error rate</td>
+<td>&gt; 0.1%</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>p99 latency regression</td>
+<td>&gt; +50ms for &gt; 10 min</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grafana-dashboard-panels">Grafana dashboard panels<a class="headerlink" href="#grafana-dashboard-panels" title="Permanent link">&para;</a></h3>
+<p><strong>Circuit Breaker Overview</strong>:</p>
+<ul>
+<li>Circuit OPEN rate (5m, 1h, 24h windows)</li>
+<li>Registry sync lag (Redis read/write latency)</li>
+<li>Middleware error rate</li>
+<li>p99 latency comparison (registry vs sliding window)</li>
+<li>Per-route circuit state distribution</li>
+</ul>
+<h3 id="prometheus-metrics">Prometheus metrics<a class="headerlink" href="#prometheus-metrics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>circuit_breaker_open_total{route=...}</code> — counter</li>
+<li><code>circuit_breaker_state{route=...,state=...}</code> — gauge</li>
+<li><code>circuit_breaker_registry_sync_duration_seconds</code> — histogram</li>
+</ul>
+<hr />
+<h2 id="test-infrastructure">Test Infrastructure<a class="headerlink" href="#test-infrastructure" title="Permanent link">&para;</a></h2>
+<p>Existing tests (S50 W1, S51 W2, S52 W1):
+- <code>tests/unit/entrypoints/middlewares/test_circuit_breaker_registry_path.py</code> — 191 lines
+- <code>tests/integration/core/resilience/</code> — integration tests
+- Total: 488 middleware + 15 adapter tests</p>
+<p>To run before each rollout stage:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/middlewares/<span class="w"> </span>-v
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/integration/core/resilience/<span class="w"> </span>-v
+</span></code></pre></div></p>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0276 — Phase 4 staging rollout plan (design)</li>
+<li>ADR-0268 — 4-phase rollout plan (parent)</li>
+<li>ADR-0270 — Phase 2b middleware wiring</li>
+<li>ADR-0273 — Phase 2b-2 <strong>call</strong> dispatch fix</li>
+<li>ADR-0274 — Phase 2c legacy removal</li>
+<li>ADR-0275 — Purgatory integration</li>
+<li><code>src/backend/entrypoints/middlewares/circuit_breaker.py</code> — middleware impl</li>
+<li><code>src/backend/core/resilience/breaker_policy_adapter.py</code> — adapter impl</li>
+<li><code>src/backend/core/resilience/breaker.py</code> — BreakerRegistry</li>
+<li><code>docs/security/MOBILE_JWT_PRODUCTION_FLIP_RUNBOOK.md</code> — sibling runbook (template)</li>
+</ul>
+<h2 id="change-log">Change Log<a class="headerlink" href="#change-log" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+<th>Author</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-08-25</td>
+<td>Initial runbook created (S58 W1)</td>
+<td>Kimi Code</td>
+</tr>
+<tr>
+<td>2026-08-25</td>
+<td>Pre-flight script added (S64 W1)</td>
+<td>Kimi Code</td>
+</tr>
+<tr>
+<td>2026-08-25</td>
+<td>Phase 4 readiness: 6/6 checks pass</td>
+<td>Kimi Code (S64)</td>
+</tr>
+<tr>
+<td>2026-08-25</td>
+<td>Post-rollout monitoring script (S66 W1)</td>
+<td>Kimi Code</td>
+</tr>
+<tr>
+<td>2026-08-25</td>
+<td>1 audit candidate fixed (skill_registry.py)</td>
+<td>Kimi Code (S66 W2)</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>Dev rollout date</td>
+<td>TBD</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>Staging rollout date</td>
+<td>TBD</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>Production rollout date</td>
+<td>TBD</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

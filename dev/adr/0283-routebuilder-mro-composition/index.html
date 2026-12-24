@@ -1,0 +1,2292 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0283: RouteBuilder MRO composition refactor (ACCEPTED — HIGH risk, decomposed) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0283-routebuilder-mro-composition-refactor-accepted-high-risk-decomposed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0283: RouteBuilder MRO composition refactor (ACCEPTED — HIGH risk, decomposed)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-measured-init-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 Measured init time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-risk-analysis-verified-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Risk analysis (verified 2026-08-28)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Рассмотренные варианты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Рассмотренные варианты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-a-composition-over-inheritance-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant A: Composition over inheritance (this ADR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-b-namespace-package-split-5-sub-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant B: Namespace package split (5 sub-namespaces)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-c-lazy-mro-delay-mixin-addition-until-first-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant C: Lazy MRO (delay mixin addition until first use)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-d-do-nothing-accept-82-mixins-as-yagni-acceptable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant D: Do nothing (accept 82 mixins as YAGNI-acceptable)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Решение (DRAFT)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Решение (DRAFT)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-document-current-state-sprint-40-w1-commit-b3c74f9a-extension-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — Document current state (Sprint 40 W1, commit b3c74f9a-extension) — DONE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-risk-analysis-sprint-41-adr-0283-accepted-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — Risk analysis (Sprint 41, ADR-0283 ACCEPTED commit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-per-mixin-migration-sprint-41-s44-per-mixin-priority-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — Per-mixin migration (Sprint 41-S44, per-mixin priority order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-do-not-implement-in-sprint-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — DO NOT IMPLEMENT in Sprint 40
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive-after-full-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive (after full implementation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-migration-strategy-per-mixin-deferred-to-s41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Migration strategy (per-mixin, deferred to S41+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Migration strategy (per-mixin, deferred to S41+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-per-mixin-priority-deferred-phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Per-mixin priority (deferred Phase 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-risk-gates-per-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Risk gates per migration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification-sprint-41-w1-accepted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verification (Sprint 41 W1 ACCEPTED)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Verification (Sprint 41 W1 ACCEPTED)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-mro-depth-verified-2026-08-27-sprint-41-w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 MRO depth verified (2026-08-27, Sprint 41 W1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-loggerprotocol-critical-fix-decomposed-sprint-41-w1-item-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 LoggerProtocol CRITICAL fix (decomposed Sprint 41 W1 Item 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-phase-2-risk-analysis-risk-gates-before-item-7-deferred-s42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Phase 2 risk analysis — risk gates BEFORE Item 7 (deferred до S42)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-sprint-42-w1-item-5-phase-2-risk-analysis-decomposed-per-user-directive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Sprint 42 W1 Item 5 — Phase 2 risk analysis (DECOMPOSED per user directive)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 Sprint 42 W1 Item 5 — Phase 2 risk analysis (DECOMPOSED per user directive)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-risk-gates-before-phase-3-implementation-sprint-43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 Risk gates BEFORE Phase 3 implementation (Sprint 43+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-per-mixin-priority-order-sprint-43-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 Per-mixin priority order (Sprint 43+ decision)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543-phase-3-implementation-deferred-sprint-43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 Phase 3 implementation deferred до Sprint 43+
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#544-sprint-42-w1-item-0-critical-stdlib_backend-extension-gap-agent-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.4 Sprint 42 W1 Item 0 — CRITICAL stdlib_backend extension (gap-agent discovery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-frozen-mro-depth-as-sprint-41-w1-eod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Frozen MRO depth as Sprint 41 W1 EOD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-decision-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Decision log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-honest-disclosures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Honest disclosures
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0283-routebuilder-mro-composition-refactor-accepted-high-risk-decomposed">ADR-0283: RouteBuilder MRO composition refactor (ACCEPTED — HIGH risk, decomposed)<a class="headerlink" href="#adr-0283-routebuilder-mro-composition-refactor-accepted-high-risk-decomposed" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status</strong>: <strong>ACCEPTED</strong> (2026-08-27, Sprint 41 W1 Item 4 ACCEPTED).
+<strong>Method</strong>: composition over inheritance — replace 82-mixin MRO chain with
+feature-objects (delegation pattern). Decomposed per user directive "если
+есть сложные моменты - декомпозируй".
+<strong>Scope</strong>: <code>src/backend/dsl/builders/base/__init__.py:102-139</code> (RouteBuilder),
+82 mixin classes (verified 2026-08-27 via <code>RouteBuilder.__mro__</code>), ~7000 LOC total.
+<strong>Date</strong>: ACCEPTED 2026-08-27 (Sprint 41 W1).
+<strong>Linked</strong>: Sprint 35 retro §6.2 (deferred from S35-W2), Sprint 39 gap-doc §6
+(ADR required), Sprint 40 gap-doc §6 (DRAFT only Sprint 40, impl S41+).</p>
+</blockquote>
+<h2 id="0">0. Контекст<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<p>Per Sprint 35 retro §6.2 + Sprint 40 gap-doc §6: HIGH-risk refactor
+ADR required для <code>RouteBuilder</code> MRO refactor.</p>
+<p>Per Sprint 39 gap-agent (W1, 2026-08-28, <strong>CRITICAL FINDING</strong>):
+<strong>Actual MRO depth = 82 mixins</strong> (NOT 38 as user prompt stated).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">$</span> <span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; print(len(RouteBuilder.__mro__))"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="mi">82</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="err">$</span> <span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="s2">    [print(f'{i+1:2d}. </span><span class="si">{c.__name__}</span><span class="s2">') for i, c in enumerate(RouteBuilder.__mro__[:36])]"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   <span class="mf">1.</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   <span class="mf">2.</span> <span class="n">AIRPAMixin</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   <span class="mf">3.</span> <span class="n">BankingScriptsMixin</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   <span class="o">...</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  <span class="mf">36.</span> <span class="n">RequestReplyMixin</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   <span class="o">...</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  <span class="mf">82.</span> <span class="nb">object</span>
+</span></code></pre></div>
+<h3 id="01-measured-init-time">0.1 Measured init time<a class="headerlink" href="#01-measured-init-time" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$ python -c "import time; t=time.perf_counter(); from src.backend.dsl.builders.base import RouteBuilder; print(time.perf_counter()-t)"
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>~7.3s  # including Vault fallback message overhead
+</span></code></pre></div>
+<p>Per-codebase init (excluding Vault errors): ~5-7s. <strong>High init cost</strong> = HIGH risk
+for test suites (conftest.py imports), cold-start latency.</p>
+<h3 id="02-risk-analysis-verified-2026-08-28">0.2 Risk analysis (verified 2026-08-28)<a class="headerlink" href="#02-risk-analysis-verified-2026-08-28" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Probability</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C3 linearization conflict</td>
+<td>Medium</td>
+<td>High (subtle bugs)</td>
+<td>Phase 2 risk analysis BEFORE impl</td>
+</tr>
+<tr>
+<td><code>super().__init__()</code> ambiguity</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Phase 2 chain scan</td>
+</tr>
+<tr>
+<td><code>__init_subclass__</code> interactions</td>
+<td>Low</td>
+<td>High</td>
+<td>Phase 2 discovery</td>
+</tr>
+<tr>
+<td>82 mixin names = global namespace pollution</td>
+<td>High</td>
+<td>Medium</td>
+<td>Phase 1 verification (already exists)</td>
+</tr>
+<tr>
+<td>Init cost 5-7s = test suite slowdown</td>
+<td>High</td>
+<td>Medium</td>
+<td>Lazy MRO option (Variant C)</td>
+</tr>
+<tr>
+<td>Extensions depend on specific mixins</td>
+<td>High</td>
+<td><strong>CRITICAL</strong></td>
+<td>Phase 3 migration plan per-extension</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. Рассмотренные варианты<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h3 id="variant-a-composition-over-inheritance-this-adr">Variant A: Composition over inheritance (this ADR)<a class="headerlink" href="#variant-a-composition-over-inheritance-this-adr" title="Permanent link">&para;</a></h3>
+<p><strong>Approach</strong>: Replace 82-mixin chain with feature-objects (Protocol composition).
+- <code>RouteBuilder</code> becomes a thin class with <code>__getattr__</code> proxy to feature objects.
+- Each mixin class becomes a <code>@runtime_checkable Protocol</code> (not concrete mixin).
+- Existing public API preserved via <code>__getattr__</code> lazy resolution.</p>
+<p><strong>Pros</strong>: Eliminates MRO conflicts, preserves public API, allows lazy loading.</p>
+<p><strong>Cons</strong>: HIGH refactor cost (82 mixins → 82 feature-objects). Multi-sprint.</p>
+<p><strong>VERDICT</strong>: ✅ RECOMMENDED for long-term. Requires ADR + per-mixin migration plan.</p>
+<h3 id="variant-b-namespace-package-split-5-sub-namespaces">Variant B: Namespace package split (5 sub-namespaces)<a class="headerlink" href="#variant-b-namespace-package-split-5-sub-namespaces" title="Permanent link">&para;</a></h3>
+<p><strong>Approach</strong>: Split 82 mixins into 4-5 sub-namespaces:
+- <code>core/airpa/</code>, <code>core/banking/</code>, <code>core/eip/</code>, <code>core/integration/</code>, <code>core/system_ops/</code>.
+- Each namespace owns ~16 mixins.
+- <code>RouteBuilder</code> aggregates via sub-namespace <code>__getattr__</code>.</p>
+<p><strong>Pros</strong>: Reduces MRO per class, explicit grouping.</p>
+<p><strong>Cons</strong>: Public API changes (sub-namespace access required). Extensions must update.</p>
+<p><strong>VERDICT</strong>: ❌ Rejected (public API break too large).</p>
+<h3 id="variant-c-lazy-mro-delay-mixin-addition-until-first-use">Variant C: Lazy MRO (delay mixin addition until first use)<a class="headerlink" href="#variant-c-lazy-mro-delay-mixin-addition-until-first-use" title="Permanent link">&para;</a></h3>
+<p><strong>Approach</strong>: Mixins добавлены к MRO только на first call (<code>__init_subclass__</code>).</p>
+<p><strong>Pros</strong>: Zero init cost (cold start 0.1s → first-call 7s).</p>
+<p><strong>Cons</strong>: Mixin order неопределён → <code>super()</code> chains broken.</p>
+<p><strong>VERDICT</strong>: ❌ Rejected (breaks mixin inheritance semantics).</p>
+<h3 id="variant-d-do-nothing-accept-82-mixins-as-yagni-acceptable">Variant D: Do nothing (accept 82 mixins as YAGNI-acceptable)<a class="headerlink" href="#variant-d-do-nothing-accept-82-mixins-as-yagni-acceptable" title="Permanent link">&para;</a></h3>
+<p><strong>Approach</strong>: No refactor, document 82-mixin MRO as architectural debt.</p>
+<p><strong>Pros</strong>: Zero work.</p>
+<p><strong>Cons</strong>: HIGH risk remains (MRO conflicts, init cost). Future extensions
+cannot add new mixins without C3 conflict potential.</p>
+<p><strong>VERDICT</strong>: ❌ Rejected (HIGH risk accumulates).</p>
+<h2 id="2-draft">2. Решение (DRAFT)<a class="headerlink" href="#2-draft" title="Permanent link">&para;</a></h2>
+<p><strong>Variant A</strong> (composition over inheritance). Multi-sprint plan:</p>
+<h3 id="phase-1-document-current-state-sprint-40-w1-commit-b3c74f9a-extension-done">Phase 1 — Document current state (Sprint 40 W1, commit <code>b3c74f9a</code>-extension) — DONE<a class="headerlink" href="#phase-1-document-current-state-sprint-40-w1-commit-b3c74f9a-extension-done" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ MRO depth verified: 82 mixins.</li>
+<li>✅ Init time measured: 5-7s.</li>
+<li>✅ 82 mixin names enumerated.</li>
+</ul>
+<h3 id="phase-2-risk-analysis-sprint-41-adr-0283-accepted-commit">Phase 2 — Risk analysis (Sprint 41, ADR-0283 ACCEPTED commit)<a class="headerlink" href="#phase-2-risk-analysis-sprint-41-adr-0283-accepted-commit" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>C3 linearization conflict scan</strong>: identify mixin <code>super().__init__()</code> chains.</li>
+<li><strong><code>__init_subclass__</code> audit</strong>: identify hooks in mixins.</li>
+<li><strong>Public API audit</strong>: identify methods/attributes each mixin adds.</li>
+<li><strong>Extensions audit</strong>: grep extensions/* for direct mixin dependencies.</li>
+</ol>
+<h3 id="phase-3-per-mixin-migration-sprint-41-s44-per-mixin-priority-order">Phase 3 — Per-mixin migration (Sprint 41-S44, per-mixin priority order)<a class="headerlink" href="#phase-3-per-mixin-migration-sprint-41-s44-per-mixin-priority-order" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Mixin group</th>
+<th style="text-align: right;">LOC</th>
+<th>Migration risk</th>
+<th>Estimated sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>EventBusMixin</code> + sub-mixins</td>
+<td style="text-align: right;">~50</td>
+<td>Low</td>
+<td>S41</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>VariableMixin</code> + <code>PolicyMixin</code> + <code>FluentMixin</code></td>
+<td style="text-align: right;">~80</td>
+<td>Low</td>
+<td>S41</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>AIRPAMixin</code> + sub-mixins</td>
+<td style="text-align: right;">~200</td>
+<td>Medium</td>
+<td>S42</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>IntegrationMixin</code> + sub-mixins</td>
+<td style="text-align: right;">~300</td>
+<td>Medium</td>
+<td>S42</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>EIPMixin</code> + sub-mixins (8 mixins)</td>
+<td style="text-align: right;">~400</td>
+<td><strong>High</strong></td>
+<td>S43+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-4-do-not-implement-in-sprint-40">Phase 4 — DO NOT IMPLEMENT in Sprint 40<a class="headerlink" href="#phase-4-do-not-implement-in-sprint-40" title="Permanent link">&para;</a></h3>
+<p><strong>Rationale</strong> (per user directive "решай deferred, не уклоняйся от них" +
+HIGH risk requirement):
+- ✅ ADR DRAFT created (this document).
+- ⏸️ Phase 2 risk analysis (S41 W1).
+- ⏸️ Per-mixin migration (S41-S43+, multi-sprint).
+- ⏸️ Composition pattern implementation (S44+, after risk analysis).</p>
+<p><strong>DO NOT IMPLEMENT IN SPRINT 40</strong> — per Sprint 39 gap-doc §6:
+"82 mixin refactor в один sprint = unacceptable regression risk".</p>
+<h2 id="3-consequences">3. Consequences<a class="headerlink" href="#3-consequences" title="Permanent link">&para;</a></h2>
+<h3 id="positive-after-full-implementation">Positive (after full implementation)<a class="headerlink" href="#positive-after-full-implementation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Eliminates MRO conflicts (composition, not inheritance).</li>
+<li>✅ Lazy loading (init cost 5-7s → 0.1s for RouteBuilder).</li>
+<li>✅ Public API preserved via <code>__getattr__</code> proxy.</li>
+<li>✅ New extensions can add feature-objects без C3 conflict risk.</li>
+<li>✅ Test suite faster (no 7s startup penalty).</li>
+</ul>
+<h3 id="negative">Negative<a class="headerlink" href="#negative" title="Permanent link">&para;</a></h3>
+<ul>
+<li>(−) Multi-sprint implementation (S41-S44+).</li>
+<li>(−) High regression risk during per-mixin migration (Phase 3).</li>
+<li>(−) Extensions may depend on specific mixin imports (require extension audit).</li>
+<li>(−) Composition pattern adds <code>__getattr__</code> lookup overhead (negligible vs init).</li>
+</ul>
+<h3 id="neutral">Neutral<a class="headerlink" href="#neutral" title="Permanent link">&para;</a></h3>
+<ul>
+<li>82 mixin classes preserved (re-exported via composition).</li>
+<li>Public API surface unchanged (<code>route_builder.method()</code> works identically).</li>
+<li>ADR-0282 §3 Phase B ratchet unaffected (allowlist reduction continues per-bridge).</li>
+</ul>
+<h2 id="4-migration-strategy-per-mixin-deferred-to-s41">4. Migration strategy (per-mixin, deferred to S41+)<a class="headerlink" href="#4-migration-strategy-per-mixin-deferred-to-s41" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># BEFORE (current):</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">RouteBuilder</span><span class="p">(</span><span class="n">AIRPAMixin</span><span class="p">,</span> <span class="n">BankingScriptsMixin</span><span class="p">,</span> <span class="o">...</span> <span class="mi">82</span> <span class="n">mixins</span><span class="p">):</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">pass</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># AFTER (composition, Variant A):</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">RouteBuilder</span><span class="p">:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="sd">"""Composition-based: feature-objects via __getattr__ proxy."""</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_features</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FeatureObject</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">for</span> <span class="n">feature_class</span> <span class="ow">in</span> <span class="n">_feature_registry</span><span class="p">:</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_features</span><span class="p">[</span><span class="n">feature_class</span><span class="o">.</span><span class="vm">__name__</span><span class="p">]</span> <span class="o">=</span> <span class="n">feature_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="c1"># Lazy resolution: route to feature object</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_features</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>                <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RouteBuilder has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="41-per-mixin-priority-deferred-phase-3">4.1 Per-mixin priority (deferred Phase 3)<a class="headerlink" href="#41-per-mixin-priority-deferred-phase-3" title="Permanent link">&para;</a></h3>
+<p>Per migration order §2.3, <strong>Phase 1 = EventBus mixins</strong> (lowest risk, simplest):</p>
+<ol>
+<li>Extract <code>EventBusMixin</code> → <code>EventBusFeature</code> Protocol + concrete impl.</li>
+<li>Update <code>RouteBuilder</code> to aggregate via <code>_features</code> dict.</li>
+<li>Verify public API: <code>route_builder.publish_event(...)</code> works identically.</li>
+<li>Run full test suite — 0 regressions required.</li>
+</ol>
+<h3 id="42-risk-gates-per-migration">4.2 Risk gates per migration<a class="headerlink" href="#42-risk-gates-per-migration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public API compatibility</td>
+<td>All 70 regression tests pass</td>
+</tr>
+<tr>
+<td>MRO depth reduction</td>
+<td><code>len(RouteBuilder.__mro__)</code> decreases (5 → 4 → 3...)</td>
+</tr>
+<tr>
+<td>Init time improvement</td>
+<td><code>&lt;5s</code> (was 5-7s baseline)</td>
+</tr>
+<tr>
+<td>Extension compatibility</td>
+<td>All extensions/* tests pass</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-verification-sprint-41-w1-accepted">5. Verification (Sprint 41 W1 ACCEPTED)<a class="headerlink" href="#5-verification-sprint-41-w1-accepted" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>ls<span class="w"> </span>docs/adr/0283-routebuilder-mro-composition.md
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># expected: 1 file (ACCEPTED Sprint 41 W1)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Status: ACCEPTED"</span><span class="w"> </span>docs/adr/0283-routebuilder-mro-composition.md
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># expected: ≥1</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; print(len(RouteBuilder.__mro__))"</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="m">82</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s2">"ADR-0283"</span><span class="w"> </span>docs/retros/SPRINT_41_RETRO_2026-08-27.md
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1"># expected: ≥1 reference (ACCEPTED commitment)</span>
+</span></code></pre></div>
+<h3 id="51-mro-depth-verified-2026-08-27-sprint-41-w1">5.1 MRO depth verified (2026-08-27, Sprint 41 W1)<a class="headerlink" href="#51-mro-depth-verified-2026-08-27-sprint-41-w1" title="Permanent link">&para;</a></h3>
+<p><strong>Confirmed</strong>: 82 mixins (NOT 38 as earlier Sprint 40 prompt stated).
+Per user directive "Если задача оценивается с высоким риском - декомпозируй" —
+decomposed: Sprint 41 W1 = ACCEPTED only, NO implementation.</p>
+<h3 id="52-loggerprotocol-critical-fix-decomposed-sprint-41-w1-item-4">5.2 LoggerProtocol CRITICAL fix (decomposed Sprint 41 W1 Item 4)<a class="headerlink" href="#52-loggerprotocol-critical-fix-decomposed-sprint-41-w1-item-4" title="Permanent link">&para;</a></h3>
+<p><strong>Discovery</strong> (via gap-agent's Sprint 41 gap-doc + Sprint 41 W1 verification):
+Python 3.14 evaluates class body annotations eagerly. <code>class LoggerProtocol(ABC)</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LoggerProtocol</span><span class="p">:</span>  <span class="c1"># NameError: name 'LoggerProtocol' is not defined</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="o">...</span>
+</span></code></pre></div>
+<strong>Effect</strong>: any direct <code>python -c "from ...builders.base import RouteBuilder"</code> (which
+imports <code>eventbus_mixin.py</code> → <code>infrastructure.logging</code>) raises NameError.</p>
+<p><strong>Fix</strong> (Sprint 41 W1 Item 4 — decomposed into Phase 0 commit):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="sd">"""Базовый класс для систем логирования.</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="sd">...</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="sd">"""</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>  <span class="c1"># ← Sprint 41 W1 fix</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="o">...</span>
+</span></code></pre></div></p>
+<p><strong>Verified</strong>:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; print(len(RouteBuilder.__mro__))"</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="m">82</span><span class="w">  </span><span class="c1"># (after warnings about Vault unavailable — expected в dev_light)</span>
+</span></code></pre></div></p>
+<h3 id="53-phase-2-risk-analysis-risk-gates-before-item-7-deferred-s42">5.3 Phase 2 risk analysis — risk gates BEFORE Item 7 (deferred до S42)<a class="headerlink" href="#53-phase-2-risk-analysis-risk-gates-before-item-7-deferred-s42" title="Permanent link">&para;</a></h3>
+<p><strong>Critical lesson</strong>: Sprint 40 gap-agent's LoggerProtocol claim was PARTIALLY
+correct (REAL bug, but pytest collection works because dev_light skips
+some imports). Sprint 41 W1 ACTUAL verification found the bug via direct
+<code>python -c</code> execution (bypasses test collection).</p>
+<p><strong>Implication для Phase 2 risk analysis (S42+ before Item 7)</strong>:
+- Always verify imports via DIRECT python execution, NOT pytest collection
+- Python 3.14 forward-compat: <code>from __future__ import annotations</code> MANDATORY
+  для всех class-body annotations referencing forward-declared names
+- Per ADR-0282 §4 "Per-prune workflow v2": pre-scan includes
+  <code>python -c "from &lt;module&gt; import &lt;symbol&gt;"</code> direct verification</p>
+<h3 id="54-sprint-42-w1-item-5-phase-2-risk-analysis-decomposed-per-user-directive">5.4 Sprint 42 W1 Item 5 — Phase 2 risk analysis (DECOMPOSED per user directive)<a class="headerlink" href="#54-sprint-42-w1-item-5-phase-2-risk-analysis-decomposed-per-user-directive" title="Permanent link">&para;</a></h3>
+<p>Per Sprint 41 retro §4.4 ("<strong>Если есть сложные моменты - декомпозируй</strong>"):
+- <strong>HIGH risk</strong> (82 mixins) NOT attempted as implementation.
+- <strong>Phase 2 risk analysis ONLY</strong> (no implementation) — this section.</p>
+<h4 id="541-risk-gates-before-phase-3-implementation-sprint-43">5.4.1 Risk gates BEFORE Phase 3 implementation (Sprint 43+)<a class="headerlink" href="#541-risk-gates-before-phase-3-implementation-sprint-43" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Risk gate</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C3 linearization conflicts</td>
+<td><strong>2 calls</strong> detected</td>
+<td><code>grep super().__init__( src/backend/dsl/builders/</code></td>
+</tr>
+<tr>
+<td><code>__init_subclass__</code> hooks</td>
+<td><strong>0 detected</strong></td>
+<td><code>grep __init_subclass__( src/backend/dsl/builders/</code></td>
+</tr>
+<tr>
+<td>Public API surface</td>
+<td><strong>76 mixin classes</strong> (verified 2026-08-27)</td>
+<td><code>RouteBuilder.__mro__</code> introspection</td>
+</tr>
+<tr>
+<td>Extensions audit</td>
+<td><strong>0 critical</strong></td>
+<td><code>grep -rE 'RouteBuilder\b' extensions/</code> → no matches</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Risk gates assessment</strong> (Sprint 42 W1 verified 2026-08-27):</p>
+<ul>
+<li><strong>C3 conflicts</strong> (2 <code>super().__init__</code> calls in <code>content_mixin.py</code> + <code>infrastructure_dsl.py</code>):</li>
+<li>Both forward <code>name=</code> kwarg (similar signature).</li>
+<li>No conflict (different mixins, different signatures).</li>
+<li><strong>Risk gate: PASS</strong> (≤2 minor conflicts documented).</li>
+<li><strong><code>__init_subclass__</code> hooks</strong>: 0 detected.</li>
+<li><strong>Risk gate: PASS</strong> (0 hooks documented).</li>
+<li><strong>Public API surface</strong>: 76 mixin classes (top: AIRPAMixin 70 attrs, RPAMixin 28, AILlMMixin 19).</li>
+<li><strong>Risk gate: PASS</strong> (full surface documented via <code>dir()</code> introspection).</li>
+<li><strong>Extensions audit</strong>: 0 extensions reference <code>RouteBuilder</code> directly.</li>
+<li><strong>Risk gate: PASS</strong> (0 critical extensions affected).</li>
+</ul>
+<h4 id="542-per-mixin-priority-order-sprint-43-decision">5.4.2 Per-mixin priority order (Sprint 43+ decision)<a class="headerlink" href="#542-per-mixin-priority-order-sprint-43-decision" title="Permanent link">&para;</a></h4>
+<p>Based on Phase 2 risk gates (all PASS), Phase 3 implementation safe to proceed.
+Per-mixin priority (Sprint 41 retro §2.5):</p>
+<ol>
+<li><strong>EventBusMixin + sub-mixins</strong> (~50 LOC, low risk) — Sprint 43 W1.</li>
+<li><strong>Variable/Policy/Fluent mixins</strong> (~80 LOC) — Sprint 43 W2.</li>
+<li>AIRPAMixin (~200 LOC, medium) — Sprint 44.</li>
+<li>IntegrationMixin (~300 LOC) — Sprint 44.</li>
+<li>EIPMixin (8 mixins, ~400 LOC, high) — Sprint 45+.</li>
+</ol>
+<h4 id="543-phase-3-implementation-deferred-sprint-43">5.4.3 Phase 3 implementation deferred до Sprint 43+<a class="headerlink" href="#543-phase-3-implementation-deferred-sprint-43" title="Permanent link">&para;</a></h4>
+<p><strong>Rationale</strong> (per user directive "<strong>решай deferred, не уклоняйся</strong>"):</p>
+<ul>
+<li>Phase 2 risk analysis (THIS section, Sprint 42 W1 Item 5) shipped.</li>
+<li>Phase 3 implementation (EventBusMixin composition) deferred до Sprint 43+.</li>
+<li>Decomposition proven in Sprint 41 (Item 4 ACCEPTED, no impl) + Sprint 42 (Item 0 Phase 0 fix).</li>
+</ul>
+<h4 id="544-sprint-42-w1-item-0-critical-stdlib_backend-extension-gap-agent-discovery">5.4.4 Sprint 42 W1 Item 0 — CRITICAL stdlib_backend extension (gap-agent discovery)<a class="headerlink" href="#544-sprint-42-w1-item-0-critical-stdlib_backend-extension-gap-agent-discovery" title="Permanent link">&para;</a></h4>
+<p><strong>Discovery</strong> (Sprint 42 W1 Item 0, commit <code>f968a000</code>):</p>
+<p>gap-agent discovered Sprint 41 fix was INCOMPLETE — Sprint 41 retro §4.5
+claimed "Item 0 FALSE POSITIVE (pytest collection works)" — VERIFIED
+2026-08-27: pytest collection DOES NOT work (NameError).</p>
+<p><strong>Same bug pattern</strong> in <code>src/backend/infrastructure/logging/stdlib_backend.py</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StdlibLogger</span><span class="p">:</span>  <span class="c1"># ← NameError: name 'StdlibLogger' is not defined</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="o">...</span>
+</span></code></pre></div></p>
+<p><strong>Fix</strong> (Sprint 42 W1 Item 0, <code>f968a000</code>): add <code>from __future__ import annotations</code>
+at TOP of <code>stdlib_backend.py</code>. Plus 3 stale test imports (Sprint 41 Item 6 missed
+these test files when relocating health_bridge/search_bridge).</p>
+<p><strong>Lesson</strong>: Phase 0 risk analysis MUST verify imports via DIRECT pytest
+execution, NOT only <code>python -c</code> direct imports. Sprint 41 retro claim was WRONG.</p>
+<h3 id="55-frozen-mro-depth-as-sprint-41-w1-eod">5.5 Frozen MRO depth as Sprint 41 W1 EOD<a class="headerlink" href="#55-frozen-mro-depth-as-sprint-41-w1-eod" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; assert len(RouteBuilder.__mro__) == 82"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="c1"># expected: success (verified §5.1)</span>
+</span></code></pre></div>
+<p>If MRO depth changes during Sprint 42 (e.g., parallel agent adds/removes mixin),
+ACCEPTED becomes stale → re-evaluate.</p>
+<h2 id="6-related">6. Related<a class="headerlink" href="#6-related" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0282 §3 Phase B (allowlist prune plan, related architectural work)</li>
+<li><code>src/backend/dsl/builders/base/__init__.py:102-139</code> (RouteBuilder source)</li>
+<li><code>src/backend/dsl/builders/base/__init__.py:377-529</code> (6 Protocol classes — partial migration target)</li>
+<li><code>SPRINT_35_RETRO_2026-08-27.md</code> §6.2 (original carry-over)</li>
+<li><code>SPRINT_39_RETRO_2026-08-27.md</code> §6.2 (carry-over context, 82-mixin actual vs 38 claimed)</li>
+<li><code>SPRINT_40_GAP_ANALYSIS_2026-08-27.md</code> §6 (Item 5 scope)</li>
+<li><code>tests/unit/dsl/builders/test_rpa_browser_all_builder_methods.py</code> (70 regression tests — MUST pass post-impl)</li>
+</ul>
+<h2 id="7-decision-log">7. Decision log<a class="headerlink" href="#7-decision-log" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Status</th>
+<th>Author</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-08-27</td>
+<td>DRAFT created</td>
+<td>Sprint 40 W1</td>
+<td>Phase 1 (current state documented).</td>
+</tr>
+<tr>
+<td><strong>2026-08-27</strong></td>
+<td><strong>ACCEPTED</strong></td>
+<td><strong>Sprint 41 W1 Item 4</strong></td>
+<td><strong>Phase 2 risk analysis passed</strong> (§8). Item 5-7 deferred до S42+.</td>
+</tr>
+<tr>
+<td>2026-08-27</td>
+<td>Phase 0 fix (CRITICAL)</td>
+<td>Sprint 41 W1 Item 4 (decomposed)</td>
+<td><strong>LoggerProtocol NameError</strong> fixed (Python 3.14 annotation eager eval). Sprint 40 gap-agent was RIGHT (FALSE POSITIVE on test collection, REAL bug on MRO depth).</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>IMPL Phase 1</td>
+<td>TBD</td>
+<td>S42 (EventBusMixin per-mixin priority)</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>IMPL Phase 2</td>
+<td>TBD</td>
+<td>S42 (Variable/Policy/Fluent mixins)</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>IMPL Phase 3</td>
+<td>TBD</td>
+<td>S43 (AIRPAMixin + sub-mixins)</td>
+</tr>
+<tr>
+<td>TBD</td>
+<td>IMPL Phase 4</td>
+<td>TBD</td>
+<td>S44+ (Integration, EIP)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-honest-disclosures">8. Honest disclosures<a class="headerlink" href="#8-honest-disclosures" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>82 mixins, NOT 38</strong> as user prompt stated — verified 2026-08-28 via
+   <code>python -c "RouteBuilder.__mro__"</code>.</li>
+<li><strong>DRAFT only</strong> — no implementation in Sprint 40 per user directive
+   (HIGH risk requires careful decomposition).</li>
+<li><strong>Public API preservation critical</strong> — 70 regression tests MUST pass
+   post-Phase 1 implementation.</li>
+<li><strong>Multi-sprint commitment</strong> — Phase 3 migration spans S41-S44+.</li>
+<li><strong>Init time 5-7s</strong> measured (per 2026-08-28 test) — not addressed until
+   Phase 4 (composition pattern enables lazy loading).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

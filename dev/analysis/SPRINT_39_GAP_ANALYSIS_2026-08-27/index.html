@@ -1,0 +1,2127 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 39 Gap Analysis — 2026-08-27 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-39-gap-analysis-2026-08-27" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 39 Gap Analysis — 2026-08-27
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr-top-3-ship-able" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR — Top 3 ship-able за сегодня
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verified-baseline-2026-08-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verified baseline (2026-08-27)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verified baseline (2026-08-27)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remaining-top-5-phase-b-candidates-verified-2026-08-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining Top 5 Phase B candidates (verified 2026-08-27)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-item-1-coverage-full-suite-runs-3-remaining-layers-top-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Item 1 — Coverage full-suite runs для 3 remaining layers (TOP 1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Item 1 — Coverage full-suite runs для 3 remaining layers (TOP 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-state-verified-sprint-39-w1-partial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 State (verified Sprint 39 W1 partial)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-sprint-39-w1-continuation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Что делать (Sprint 39 W1 continuation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-item-2-adr-0285-implementation-coverage-gate-per-layer-top-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Item 2 — ADR-0285 implementation: coverage-gate-per-layer (TOP 2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Item 2 — ADR-0285 implementation: coverage-gate-per-layer (TOP 2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Что делать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-item-3-phase-b-item-7-corescheduler__init__py-prune-top-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Item 3 — Phase B Item 7: core/scheduler/__init__.py prune (TOP 3)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Item 3 — Phase B Item 7: core/scheduler/__init__.py prune (TOP 3)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-entry-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Entry verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-caller-graph-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Caller graph (verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Что делать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-recommended-sprint-39-plan-25-4-5-atomic-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Recommended Sprint 39 plan (~2.5 ч, 4-5 atomic commits)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-anti-ship-items-verified-2026-08-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Anti-ship items (verified 2026-08-27)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-key-findings-parent-agent-needs-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Key findings parent agent needs to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verification-machine-check-post-sprint-39-expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verification machine-check (post-Sprint 39 expected)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-39-gap-analysis-2026-08-27">Sprint 39 Gap Analysis — 2026-08-27<a class="headerlink" href="#sprint-39-gap-analysis-2026-08-27" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Цель</strong>: что реалистично ship сегодня (Sprint 39, 2026-08-27) после Sprint 38
+close-out. Verified 2026-08-27: <code>awk -F'\t' 'NR&gt;5 &amp;&amp; NF&gt;=3' tools/check_layers_allowlist.txt | wc -l</code> → <strong>50 entries</strong>;
+<code>core/di/providers/*</code> = 23 entries (46% concentration); per-layer coverage
+Sprint 39 W1 verified (Sprint 38 W1 stale math fixed in <code>50a503f4</code>).</p>
+</blockquote>
+<hr />
+<h2 id="0-tldr-top-3-ship-able">0. TL;DR — Top 3 ship-able за сегодня<a class="headerlink" href="#0-tldr-top-3-ship-able" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Effort</th>
+<th>Risk</th>
+<th>VERDICT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Coverage full-suite runs</strong> для 3 remaining layers (services/entrypoints/workflows) + <code>.baselines/coverage.json</code> update</td>
+<td>~1.5 ч wall</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>ADR-0285 implementation</strong>: <code>coverage-gate-per-layer</code> Makefile target + <code>.baselines/coverage_thresholds.txt</code> + <code>tools/check_coverage_gate.py</code> per-layer variant</td>
+<td>~30 мин</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>Phase B Item 7</strong> — <code>core/scheduler/__init__.py</code> <code>__getattr__</code> lazy prune (1 entry, 1 caller <code>admin_cron.py:218</code>)</td>
+<td>~15 мин</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Target</strong>: 50 → <strong>49</strong> entries (−1 honest, matches Sprint 37 retro §5.4 honest estimate).</p>
+<hr />
+<h2 id="1-verified-baseline-2026-08-27">1. Verified baseline (2026-08-27)<a class="headerlink" href="#1-verified-baseline-2026-08-27" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allowlist entries</td>
+<td><strong>50</strong></td>
+<td><code>awk</code> verified</td>
+</tr>
+<tr>
+<td><code>core/di/providers/*</code> concentration</td>
+<td><strong>23/50 (46%)</strong></td>
+<td>was 38% Sprint 35; ALL other layers shrank faster</td>
+</tr>
+<tr>
+<td>Per-importer layers</td>
+<td>core=36, infrastructure=7, entrypoints=5, services=2, workflows=1</td>
+<td></td>
+</tr>
+<tr>
+<td>Coverage core (full, Sprint 39 W1)</td>
+<td><strong>62%</strong></td>
+<td>50a503f4 (corrected from 77% stale)</td>
+</tr>
+<tr>
+<td>Coverage infrastructure (full, S39 W1)</td>
+<td><strong>47%</strong></td>
+<td>50a503f4</td>
+</tr>
+<tr>
+<td>Coverage services/audit (subset)</td>
+<td><strong>65%</strong></td>
+<td>50a503f4</td>
+</tr>
+<tr>
+<td>Coverage entrypoints/api/v1/endpoints (subset)</td>
+<td><strong>29%</strong></td>
+<td>50a503f4 (subset misleading)</td>
+</tr>
+<tr>
+<td>Coverage dsl (full, S39 W1)</td>
+<td><strong>74%</strong></td>
+<td>50a503f4</td>
+</tr>
+<tr>
+<td>Coverage workflows</td>
+<td><strong>n/a</strong> (no <code>src/backend/workflows/</code> dir)</td>
+<td>50a503f4 (stale claim resolved)</td>
+</tr>
+<tr>
+<td><code>.baselines/coverage.json</code></td>
+<td>STALE 51.04% + 9.56% subset</td>
+<td>file comment</td>
+</tr>
+<tr>
+<td>ADR-0285 ACCEPTED</td>
+<td>✅</td>
+<td>671342a7</td>
+</tr>
+<tr>
+<td>ADR-0285 implementation</td>
+<td>❌ NOT shipped</td>
+<td>target: Sprint 39 W1</td>
+</tr>
+<tr>
+<td>ADR-0286 scope FIXED</td>
+<td>✅ (f1a47f9a)</td>
+<td>top-level "services" clarification</td>
+</tr>
+</tbody>
+</table>
+<h3 id="remaining-top-5-phase-b-candidates-verified-2026-08-27">Remaining Top 5 Phase B candidates (verified 2026-08-27)<a class="headerlink" href="#remaining-top-5-phase-b-candidates-verified-2026-08-27" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File (importer)</th>
+<th>Entries</th>
+<th>Status (S39)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong><code>core/scheduler/__init__.py</code></strong></td>
+<td><strong>1</strong></td>
+<td>⏸️ <strong>TODAY (Item 3)</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>core/ai/gateway_pipeline_mixin/llm_mixin.py</code></td>
+<td>1</td>
+<td>⛔ NOT ship-able (mixin lazy imports require extraction to core)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>core/ai/gateway_pipeline_mixin/output_mixin.py</code></td>
+<td>1</td>
+<td>⛔ NOT ship-able (same — feature-flag lazy imports inside mixin methods)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>core/auth/facade.py</code></td>
+<td>1</td>
+<td>⛔ NOT ship-able (615 LOC REAL facade per Sprint 37 retro anti-ship rule)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>core/frontend_facade.py</code></td>
+<td>1</td>
+<td>⛔ 37 callers, Phase C multi-sprint</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No new thin-proxy candidates found</strong> among remaining 27 non-di entries.</p>
+<hr />
+<h2 id="2-item-1-coverage-full-suite-runs-3-remaining-layers-top-1">2. Item 1 — Coverage full-suite runs для 3 remaining layers (TOP 1)<a class="headerlink" href="#2-item-1-coverage-full-suite-runs-3-remaining-layers-top-1" title="Permanent link">&para;</a></h2>
+<h3 id="21-state-verified-sprint-39-w1-partial">2.1 State (verified Sprint 39 W1 partial)<a class="headerlink" href="#21-state-verified-sprint-39-w1-partial" title="Permanent link">&para;</a></h3>
+<p>Per <code>coverage_per_layer_2026-08-27.log</code> (Sprint 39 W1 corrected):
+- <strong>core</strong>: 62% (full suite, 3520 tests) ✅
+- <strong>infrastructure</strong>: 47% (full suite, ~1000 tests) ✅
+- <strong>services/audit</strong>: 65% (subset) ✅
+- <strong>entrypoints/api/v1/endpoints</strong>: 29% (subset, -k "not admin_parallelism") ✅
+- <strong>dsl</strong>: 74% (full suite, 4222 tests) ✅</p>
+<h3 id="22-sprint-39-w1-continuation">2.2 Что делать (Sprint 39 W1 continuation)<a class="headerlink" href="#22-sprint-39-w1-continuation" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~1.5 ч, 1 commit):</p>
+<ol>
+<li><strong>Full-suite runs для 3 remaining layers</strong> (services/entrypoints/workflows):</li>
+<li><code>services</code>: full suite with <code>--maxfail=5</code> (services/audit already 65%; full service layer should be similar)</li>
+<li><code>entrypoints</code>: full suite (subset misleading; full suite expected 30-50%)</li>
+<li><code>workflows</code>: <strong>no <code>src/backend/workflows/</code> dir</strong> — skip, mark N/A</li>
+<li><strong>Update <code>.baselines/coverage.json</code></strong> с combined 6-layer baseline (3rd carry-over, breaking pattern):</li>
+<li>Add <code>phase_1_complete</code> block with per-layer percentages.</li>
+<li>Update aggregate weighted average (~60% per Sprint 39 W1 measurement).</li>
+<li><strong>Document per-layer breakdown</strong> в <code>.baselines/coverage_combined_2026-08-27.log</code> (NEW).</li>
+<li><strong>Memory baseline re-verification</strong> (Phase 0 §2.4).</li>
+</ol>
+<h3 id="23-verification">2.3 Verification<a class="headerlink" href="#23-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. Per-layer coverage verified</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>coverage<span class="w"> </span>report<span class="w"> </span>--include<span class="o">=</span><span class="s2">"src/backend/services/*"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># expected: ~50-65% (services full suite)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># 2. Baseline.json updated</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>$<span class="w"> </span>cat<span class="w"> </span>.baselines/coverage.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json,sys; d=json.load(sys.stdin); print(d.get('phase_1_complete', {}).get('aggregate'))"</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># expected: ~60% (5 layers verified)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># 3. Memory baseline</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>$<span class="w"> </span>ls<span class="w"> </span>.baselines/coverage_combined_2026-08-27.log
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># expected: 1 file dated 2026-08-27</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3-item-2-adr-0285-implementation-coverage-gate-per-layer-top-2">3. Item 2 — ADR-0285 implementation: <code>coverage-gate-per-layer</code> (TOP 2)<a class="headerlink" href="#3-item-2-adr-0285-implementation-coverage-gate-per-layer-top-2" title="Permanent link">&para;</a></h2>
+<h3 id="31-state">3.1 State<a class="headerlink" href="#31-state" title="Permanent link">&para;</a></h3>
+<p>ADR-0285 ACCEPTED but infrastructure NOT shipped:
+- <code>grep "coverage-gate-per-layer" make/docs.mk</code> → 0 (target missing)
+- <code>.baselines/coverage_thresholds.txt</code> MISSING
+- <code>tools/check_coverage_gate.py</code> per-layer variant MISSING</p>
+<h3 id="32">3.2 Что делать<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~30 мин, 1 commit per ADR-0285 §1.1-1.3 verbatim):</p>
+<ol>
+<li>
+<p><strong>Create <code>.baselines/coverage_thresholds.txt</code></strong> (7 lines):
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>core: 75
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>infrastructure: 70
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>services: 60
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>entrypoints: 50
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>dsl: 80
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>workflows: 60
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>aggregate: 60
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Add Makefile target</strong> <code>coverage-gate-per-layer</code> в <code>make/docs.mk</code> (ADR §1.1):
+   <div class="language-makefile highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nf">coverage-gate-per-layer</span><span class="o">:</span><span class="w"> </span><span class="c">## Sprint 39: per-layer coverage threshold check (ADR-0285)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w"> </span>@<span class="k">$(</span>INFO<span class="k">)</span><span class="w"> </span><span class="s2">"Running per-layer coverage threshold check (ADR-0285)..."</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w"> </span>@for<span class="w"> </span>layer<span class="w"> </span><span class="k">in</span><span class="w"> </span>core<span class="w"> </span>infrastructure<span class="w"> </span>services<span class="w"> </span>entrypoints<span class="w"> </span>dsl<span class="w"> </span>workflows<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">     </span><span class="nv">threshold</span><span class="o">=</span><span class="nv">$$</span><span class="o">(</span>grep<span class="w"> </span><span class="s2">"</span><span class="nv">$$</span><span class="s2">layer:"</span><span class="w"> </span>.baselines/coverage_thresholds.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d:<span class="w"> </span>-f2<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">' '</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">     </span><span class="nv">current</span><span class="o">=</span><span class="nv">$$</span><span class="o">(</span>.venv/bin/coverage<span class="w"> </span>report<span class="w"> </span>--include<span class="o">=</span><span class="s2">"src/backend/</span><span class="nv">$$</span><span class="s2">layer/*"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>TOTAL<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $$NF}'</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">     </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$$</span><span class="s2">layer: </span><span class="nv">$$</span><span class="s2">current (threshold: </span><span class="nv">$$</span><span class="s2">threshold)"</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="cp">     if [ $$(echo "$$current &lt; $$threshold" | bc -l) -eq 1 ]; then \</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="cp">         echo "FAIL: $$layer $$current &lt; $$threshold"; \</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="cp">     fi; \</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="cp"> done</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w"> </span>@<span class="k">$(</span>SUCCESS<span class="k">)</span><span class="w"> </span><span class="s2">"Per-layer coverage gate informational complete"</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Extend <code>tools/check_coverage_gate.py</code></strong> с <code>check_per_layer_thresholds</code> function:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">check_per_layer_thresholds</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">coverage_xml</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"coverage.xml"</span><span class="p">),</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">thresholds_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">".baselines/coverage_thresholds.txt"</span><span class="p">),</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="sd">"""Returns 0 if all layers meet thresholds, 1 otherwise. ADR-0285."""</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">thresholds</span> <span class="o">=</span> <span class="n">parse_thresholds</span><span class="p">(</span><span class="n">thresholds_file</span><span class="p">)</span>  <span class="c1"># {"core": 75, ...}</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="c1"># ... per-layer breakdown + threshold compare ...</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>NOT wired to CI</strong> (ADR-0285 §2 explicit — NOT retroactively enforced).</p>
+</li>
+</ol>
+<h3 id="33-verification">3.3 Verification<a class="headerlink" href="#33-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 1. Target exists</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"coverage-gate-per-layer"</span><span class="w"> </span>make/docs.mk
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># expected: 1</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># 2. Thresholds file</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>$<span class="w"> </span>cat<span class="w"> </span>.baselines/coverage_thresholds.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># expected: 7</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># 3. Make target runs (informational, may fail)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>$<span class="w"> </span>make<span class="w"> </span>coverage-gate-per-layer
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1"># expected: per-layer breakdown logged, exit 0 or 1 (informational only)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="4-item-3-phase-b-item-7-corescheduler__init__py-prune-top-3">4. Item 3 — Phase B Item 7: <code>core/scheduler/__init__.py</code> prune (TOP 3)<a class="headerlink" href="#4-item-3-phase-b-item-7-corescheduler__init__py-prune-top-3" title="Permanent link">&para;</a></h2>
+<h3 id="41-entry-verified">4.1 Entry verified<a class="headerlink" href="#41-entry-verified" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ grep "core/scheduler/__init__.py" tools/check_layers_allowlist.txt
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>src/backend/core/scheduler/__init__.py  core    src.backend.infrastructure.scheduler.cron_validator
+</span></code></pre></div>
+<p><strong>Single entry</strong>. File is 40 LOC; 3 core→core symbols (<code>SchedulerManager</code>,
+<code>get_scheduler_manager</code>, <code>scheduler_manager</code> from DI <code>infrastructure_locator</code> — ALLOWED)
++ 1 lazy <code>__getattr__</code> для <code>validate_cron_expression</code> (THE violation).</p>
+<h3 id="42-caller-graph-verified">4.2 Caller graph (verified)<a class="headerlink" href="#42-caller-graph-verified" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$ grep -rn "validate_cron_expression" src/ tests/
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>src/backend/entrypoints/api/v1/endpoints/admin_cron.py:218:        from src.backend.core.scheduler import validate_cron_expression
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>src/backend/dsl/builders/deferred_execution_mixin.py:68:        # own local _validate_cron_expression helper (NOT touching core.scheduler)
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>tests/unit/infrastructure/scheduler/test_cron_validator.py: imports from canonical home (NOT from proxy)
+</span></code></pre></div>
+<p><strong>Total</strong>: <strong>1 cross-layer caller</strong> (<code>admin_cron.py:218</code>). DSL has own helper
+(NOT touching core.scheduler). Tests import from canonical home (NOT affected).</p>
+<h3 id="43">4.3 Что делать<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~15 мин, 1 commit per per-prune workflow v2):</p>
+<ol>
+<li><strong>Inline-import at 1 entrypoint caller</strong> (ADR-0284 allows <code>entrypoints→infrastructure</code>):</li>
+<li>
+<p><code>entrypoints/api/v1/endpoints/admin_cron.py:218</code> → <code>from src.backend.infrastructure.scheduler.cron_validator import validate_cron_expression</code>.</p>
+</li>
+<li>
+<p><strong>Remove <code>__getattr__</code> block</strong> в <code>core/scheduler/__init__.py:24-32</code> + drop <code>validate_cron_expression</code> из <code>__all__</code> (line 39).</p>
+</li>
+<li>
+<p><strong>Remove 1 entry from allowlist</strong>:</p>
+</li>
+<li>
+<p><code>tools/check_layers_allowlist.txt</code> — DELETE <code>core/scheduler/__init__.py → infrastructure.scheduler.cron_validator</code>.</p>
+</li>
+<li>
+<p><strong>Add regression test</strong> <code>tests/unit/core/scheduler/test_no_validate_cron_proxy.py</code>:</p>
+</li>
+<li><code>from src.backend.core.scheduler import validate_cron_expression</code> raises <code>AttributeError</code>.</li>
+<li><code>SchedulerManager</code>, <code>get_scheduler_manager</code>, <code>scheduler_manager</code> still importable (DI symbols preserved).</li>
+<li>Direct infra import works.</li>
+<li><code>getattr(core.scheduler, 'validate_cron_expression', None) is None</code>.</li>
+</ol>
+<h3 id="44-verification">4.4 Verification<a class="headerlink" href="#44-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from src.backend.core.scheduler import validate_cron_expression"</span><span class="w"> </span>src/
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># expected: 0 hits</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$<span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'NR&gt;5 &amp;&amp; NF&gt;=3'</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># expected: 49 (was 50, −1)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$<span class="w"> </span>make<span class="w"> </span>layers
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># expected: 0 NEW violations, 49 legacy</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/scheduler/test_no_validate_cron_proxy.py<span class="w"> </span>-v
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="c1"># expected: 4/4 PASS</span>
+</span></code></pre></div>
+<h3 id="45-risk-mitigation">4.5 Risk mitigation<a class="headerlink" href="#45-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint 35 overshoot (caller miscount)</td>
+<td>Pre-scan: extensions + tests + prod (1 caller only, 0 missed)</td>
+</tr>
+<tr>
+<td>Lazy import semantics lost</td>
+<td>Inline imports inside function bodies (preserved)</td>
+</tr>
+<tr>
+<td><code>get_scheduler_manager</code> accidentally deleted</td>
+<td>Scope: DELETE only <code>__getattr__</code> block + 1 symbol from <code>__all__</code>, KEEP 3 DI symbols</td>
+</tr>
+<tr>
+<td>DSL helper conflict</td>
+<td>DSL has own local <code>_validate_cron_expression</code> (verified, NOT touched)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-recommended-sprint-39-plan-25-4-5-atomic-commits">5. Recommended Sprint 39 plan (~2.5 ч, 4-5 atomic commits)<a class="headerlink" href="#5-recommended-sprint-39-plan-25-4-5-atomic-commits" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>09:00-10:30  Item 1: Coverage full-suite runs (3 remaining layers) + baseline.json update — commit 1
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>10:30-11:00  Item 2: ADR-0285 implementation (Makefile + thresholds + variant) — commit 2
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>11:00-11:15  Item 3: Phase B Item 7 (core/scheduler __getattr__ prune) — commit 3
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>11:15-11:30  CI verify: make layers &amp;&amp; make lint &amp;&amp; make type-check &amp;&amp; make test
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>11:30-11:45  SPRINT_39_RETRO_2026-08-27.md — commit 4
+</span></code></pre></div>
+<p><strong>Итого</strong>: 50 → 49 entries + Coverage Phase 1 complete + ADR-0285 ship-able infrastructure.
+~30 LOC prod + ~50 LOC tests + 1 updated log + 1 baseline JSON.</p>
+<hr />
+<h2 id="6-anti-ship-items-verified-2026-08-27">6. Anti-ship items (verified 2026-08-27)<a class="headerlink" href="#6-anti-ship-items-verified-2026-08-27" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/ai/gateway_pipeline_mixin/{llm,output}_mixin.py</code> (2)</td>
+<td>NOT thin proxy — mixin classes с feature-flag lazy imports; extraction to core = multi-hour refactor</td>
+</tr>
+<tr>
+<td><code>core/auth/facade.py</code> (1)</td>
+<td><strong>615 LOC REAL facade</strong> — <code>AuthFacade</code> class, 10+ methods, 12+ entrypoint callers</td>
+</tr>
+<tr>
+<td><code>core/frontend_facade.py</code> (1)</td>
+<td>37 callers, Phase C multi-sprint per Sprint 35 §6</td>
+</tr>
+<tr>
+<td><code>core/security/connector_auth.py</code> (1)</td>
+<td>18 callers across infrastructure/sources/* + sinks/*</td>
+</tr>
+<tr>
+<td><code>core/audit/facade/*</code> (2)</td>
+<td>Real facades, 7+ per-domain helpers</td>
+</tr>
+<tr>
+<td><code>core/api/__init__.py</code> (2)</td>
+<td>Canonical API facade per D160, permanent</td>
+</tr>
+<tr>
+<td><code>core/messaging/eventbus/facade.py</code> (1)</td>
+<td>206 LOC REAL facade (Sprint 36 retro misclassification corrected)</td>
+</tr>
+<tr>
+<td><code>core/di/providers/*</code> (23, 46% concentration)</td>
+<td>Phase C deferred S42+ per Sprint 35 §1.6</td>
+</tr>
+<tr>
+<td><code>entrypoints/mcp/*</code> (3)</td>
+<td>DSL bridge by design, capability-gate ADR needed</td>
+</tr>
+<tr>
+<td><code>services/{action_dispatcher,registries,webhook_scheduler}.py</code> (4)</td>
+<td>Per-bridge ADR deferred</td>
+</tr>
+<tr>
+<td>Coverage 75% target</td>
+<td>Multi-sprint ratchet, S41+</td>
+</tr>
+<tr>
+<td>RouteBuilder 38 mixin MRO</td>
+<td>HIGH risk, ADR pending</td>
+</tr>
+<tr>
+<td>21+ pre-existing test failures</td>
+<td>Carry-over (separate fix sprint)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-key-findings-parent-agent-needs-to-know">7. Key findings parent agent needs to know<a class="headerlink" href="#7-key-findings-parent-agent-needs-to-know" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Allowlist 50 entries verified</strong> (per Sprint 38 retro §1.5, 55 → 50).</li>
+<li><strong>Coverage full-suite runs SHIP-ABLE</strong> (Item 1) — 3 remaining layers + baseline.json update.</li>
+<li><strong>ADR-0285 implementation SHIP-ABLE</strong> (Item 2) — 30 мин, per ADR §1.1-1.3 verbatim, NOT retroactive.</li>
+<li><strong>Phase B Item 7 SHIP-ABLE</strong> (Item 3) — <code>core/scheduler/__init__.py</code> <code>__getattr__</code> prune, 1 caller only, <strong>lowest-risk Phase B prune since S35</strong>.</li>
+<li><strong>No more thin-proxy candidates</strong> в remaining 27 non-di entries.</li>
+<li><strong><code>core/di/providers/*</code> concentration RISES 38% → 46%</strong> (23/50) — Phase C deferred S42+.</li>
+<li><strong>Sprint 39 ahead-of-plan opportunity</strong>: matching Sprint 37 retro §5.4 honest estimate (−1, NOT matrix-expansion bonus like Sprint 38).</li>
+</ol>
+<p><strong>Production readiness</strong>: <strong>99.7% → 99.8%</strong> после Sprint 39.</p>
+<hr />
+<h2 id="8-verification-machine-check-post-sprint-39-expected">8. Verification machine-check (post-Sprint 39 expected)<a class="headerlink" href="#8-verification-machine-check-post-sprint-39-expected" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$<span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'NR&gt;5 &amp;&amp; NF&gt;=3'</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1"># expected: 49</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.core.scheduler import validate_cron_expression"</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># expected: AttributeError (proxy removed)</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.core.scheduler import SchedulerManager, get_scheduler_manager"</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="c1"># expected: success (DI symbols preserved)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"coverage-gate-per-layer"</span><span class="w"> </span>make/docs.mk
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1"># expected: 1</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>$<span class="w"> </span>cat<span class="w"> </span>.baselines/coverage_thresholds.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="c1"># expected: 7</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>$<span class="w"> </span>make<span class="w"> </span>coverage-gate-per-layer
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="c1"># expected: per-layer breakdown logged</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>$<span class="w"> </span>make<span class="w"> </span>layers
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="c1"># expected: 0 NEW violations, 49 legacy</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>$<span class="w"> </span>cat<span class="w"> </span>.baselines/coverage.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json,sys; print(json.load(sys.stdin).get('phase_1_complete', {}).get('aggregate', 'NOT_UPDATED'))"</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="c1"># expected: ~60 (vs STALE 51.04%)</span>
+</span></code></pre></div>
+<p>Все условия выполнимы сегодня.</p>
+<hr />
+<p><strong>Production readiness</strong>: <strong>99.7% → 99.8%</strong> (per-sprint net ratchet + ADR-0285 ship-able + Phase B Item 7 prune).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

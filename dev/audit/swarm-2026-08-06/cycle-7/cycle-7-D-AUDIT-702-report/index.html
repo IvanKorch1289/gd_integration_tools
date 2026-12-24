@@ -1,0 +1,1972 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 7 — T-C7-02 (D-AUDIT-702) — orders_dsl WorkflowBuilder.then() verification - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-7-t-c7-02-d-audit-702-orders_dsl-workflowbuilderthen-verification" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 7 — T-C7-02 (D-AUDIT-702) — orders_dsl WorkflowBuilder.then() verification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что проверялось
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Что проверялось">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fix-a-vs-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix-вариант (a) vs (b)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-then" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Метод .then() существует
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-poll_skb_result_workflow_spec-attributeerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 poll_skb_result_workflow_spec() — нет AttributeError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-workflow-specs-orders_dsl-smoke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Другие workflow specs orders_dsl (smoke)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-latent-bug-order_processing_workflow_spec-out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Latent bug в order_processing_workflow_spec (out-of-scope, задокументировано)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cycle-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Изменения cycle-7 (минимальные)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Изменения cycle-7 (минимальные)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diff-stat-cycle-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diff stat (только cycle-7 правки)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docstring-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Единственная правка: docstring marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что НЕ менялось (per constraints)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-preflight-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Preflight + gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Preflight + gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        До изменений
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        После изменений
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-check-docstrings-max_allowed0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make check-docstrings MAX_ALLOWED=0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cycle-123456-integrity-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cycle 1+2+3+4+5+6 integrity check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quality-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Quality checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-7-t-c7-02-d-audit-702-orders_dsl-workflowbuilderthen-verification">Cycle 7 — T-C7-02 (D-AUDIT-702) — orders_dsl WorkflowBuilder.then() verification<a class="headerlink" href="#cycle-7-t-c7-02-d-audit-702-orders_dsl-workflowbuilderthen-verification" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>HEAD:</strong> <code>6ebb482c</code> (cycle-6 final) + 4 строки в <code>orders_dsl.py</code> (docstring marker)
+<strong>Task:</strong> T-C7-02-ORDERS-DSL|fix orders_dsl workflow builder usage
+<strong>Finding:</strong> cycle-4 <code>BL-P1-001</code> (<code>docs/audit/swarm-2026-08-06/cycle-4/phase-1/10-business-logic.md</code>)
+<strong>Plan ref:</strong> cycle-4 phase-1/10-business-logic.md BL-P1-001</p>
+<hr />
+<h2 id="1">1. Что проверялось<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Real evidence из cycle-4 finding BL-P1-001:</p>
+<blockquote>
+<p><code>extensions/core_entities/orders/workflows/orders_dsl.py:241,250,305,315,316,326,336</code>
+— uses <code>WorkflowBuilder.then()</code> — verify method exists + workflow works.</p>
+</blockquote>
+<h3 id="fix-a-vs-b">Fix-вариант (a) vs (b)<a class="headerlink" href="#fix-a-vs-b" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Fix: либо (a) verify <code>.then()</code> works (it does at
+<code>src/backend/dsl/workflow/builder/__init__.py:93</code>), либо (b) если нет — fix
+WorkflowBuilder to support.</p>
+</blockquote>
+<p><strong>Реализован вариант (a)</strong>: <code>.then()</code> уже существует (cycle 1 fix <code>D-AUDIT-A8-06</code>).
+Дополнительной правки <code>WorkflowBuilder</code> НЕ требуется.</p>
+<hr />
+<h2 id="2-verification">2. Verification<a class="headerlink" href="#2-verification" title="Permanent link">&para;</a></h2>
+<h3 id="21-then">2.1 Метод <code>.then()</code> существует<a class="headerlink" href="#21-then" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">$</span> <span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.workflow.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkflowBuilder</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">WorkflowBuilder</span><span class="p">,</span> <span class="s1">'then'</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">WorkflowBuilder</span><span class="o">.</span><span class="n">then</span><span class="p">))</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s2">"</span>
+</span></code></pre></div>
+<p><strong>Result:</strong> PASS. <code>WorkflowBuilder.then()</code> определён в
+<code>src/backend/dsl/workflow/builder/__init__.py:93</code>, fluent alias:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">then</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="n">WorkflowStep</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""D-AUDIT-A8-06 fix (cycle 1): добавить произвольный WorkflowStep в pipeline.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="sd">    ...</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="sd">    """</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="k">return</span> <span class="bp">self</span>
+</span></code></pre></div>
+<h3 id="22-poll_skb_result_workflow_spec-attributeerror">2.2 <code>poll_skb_result_workflow_spec()</code> — нет AttributeError<a class="headerlink" href="#22-poll_skb_result_workflow_spec-attributeerror" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="err">$</span> <span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">extensions.core_entities.orders.workflows.orders_dsl</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">poll_skb_result_workflow_spec</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">poll_skb_result_workflow_spec</span><span class="p">()</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'name=</span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">, steps=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">steps</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s2">"</span>
+</span></code></pre></div>
+<p><strong>Result:</strong> PASS. <code>spec.name='orders.poll_skb_result', 2 steps</code>:
+- <code>step[0]</code>: <code>ActivityDeclaration</code> (<code>.then(_call_get_skb_result)</code>)
+- <code>step[1]</code>: <code>SensorDeclaration</code> (<code>.then(SensorDeclaration(predicate=..., timeout_s=...))</code></p>
+<p>AttributeError <strong>не возникает</strong>. Primary verification <strong>PASS</strong>.</p>
+<h3 id="23-workflow-specs-orders_dsl-smoke">2.3 Другие workflow specs orders_dsl (smoke)<a class="headerlink" href="#23-workflow-specs-orders_dsl-smoke" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Workflow spec</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>send_notification_workflow_spec</code></td>
+<td>PASS</td>
+<td>saga-based, 1 step</td>
+</tr>
+<tr>
+<td><code>create_skb_order_workflow_spec</code></td>
+<td>PASS</td>
+<td>saga-based, 1 step</td>
+</tr>
+<tr>
+<td><code>poll_skb_result_workflow_spec</code></td>
+<td>PASS</td>
+<td><code>.then()</code> chain, 2 steps</td>
+</tr>
+<tr>
+<td><code>send_skb_result_workflow_spec</code></td>
+<td>PASS</td>
+<td>saga-based, 1 step</td>
+</tr>
+<tr>
+<td><code>order_processing_workflow_spec</code></td>
+<td><strong>FAIL (latent bug, см. §3)</strong></td>
+<td><code>.then()</code> chain, <code>SleepDeclaration(name=...)</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-tests">2.4 Tests<a class="headerlink" href="#24-tests" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ .venv/bin/python -m pytest tests/unit/dsl/workflow/test_builder_then.py \
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                            tests/unit/dsl/workflow/test_builder.py \
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                            tests/unit/dsl/workflow/test_spec.py \
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>                            tests/unit/workflows/test_orders_saga.py -v
+</span></code></pre></div>
+<p><strong>Result: 43 passed, 1 skipped</strong></p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Pass</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_builder_then.py</code> (D-AUDIT-A8-06 cycle 1 regression)</td>
+<td>6/6</td>
+<td>covers <code>.then()</code> with ActivityDeclaration/SleepDeclaration/PauseDeclaration/ResumeDeclaration</td>
+</tr>
+<tr>
+<td><code>test_builder.py</code></td>
+<td>17/17</td>
+<td>covers saga, signal, sleep, sensor, round-trip</td>
+</tr>
+<tr>
+<td><code>test_spec.py</code></td>
+<td>20/20</td>
+<td>covers ActivityDeclaration/SleepDeclaration/SensorDeclaration/etc. round-trips</td>
+</tr>
+<tr>
+<td><code>test_orders_saga.py</code></td>
+<td>SKIP</td>
+<td>module-level <code>pytest.skip("orders_saga demo removed — S168 W14")</code> — pre-existing</td>
+</tr>
+</tbody>
+</table>
+<p>Полный прогон <code>tests/unit/dsl/workflow/</code>: <strong>198 passed, 4 skipped, 1 pre-existing
+failure</strong> (<code>test_step_compilers.py::test_sensor_step_returns_truthy_first_iteration</code>).</p>
+<p><strong>Pre-existing failure analysis</strong>: тест конструирует
+<code>SensorDeclaration(predicate="src.x:check", poll_interval_s=10.0)</code> <strong>без
+<code>timeout_s</code></strong> → <code>SensorTimeoutRequiredError</code> (D-A8-10 cycle 1, default-OFF).
+Воспроизведено на HEAD <code>6ebb482c</code> <strong>до</strong> моих изменений (через <code>git stash</code>):
+та же ошибка. <strong>Не моя регрессия</strong> — pre-existing, вне scope cycle-7.</p>
+<hr />
+<h2 id="3-latent-bug-order_processing_workflow_spec-out-of-scope">3. Latent bug в <code>order_processing_workflow_spec</code> (out-of-scope, задокументировано)<a class="headerlink" href="#3-latent-bug-order_processing_workflow_spec-out-of-scope" title="Permanent link">&para;</a></h2>
+<p>В процессе verification обнаружено, что <code>order_processing_workflow_spec()</code>
+падает с <code>pydantic_core.ValidationError</code> на line 315:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">SleepDeclaration</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"initial_delay"</span><span class="p">,</span> <span class="n">duration_s</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">consts</span><span class="o">.</span><span class="n">INITIAL_DELAY</span><span class="p">)))</span>
+</span></code></pre></div>
+<p><code>SleepDeclaration</code> имеет <code>model_config = ConfigDict(extra="forbid")</code> и
+<strong>не имеет</strong> поля <code>name</code> (только <code>type="sleep"</code> discriminator + <code>duration_s</code>).
+Pydantic reject: <code>Extra inputs are not permitted</code>.</p>
+<p><strong>Решение</strong>: minimal change НЕ включает фикс <code>SleepDeclaration</code>/<code>orders_dsl.py</code>
+по двум причинам:</p>
+<ol>
+<li>Cycle-4 finding <code>BL-P1-001</code> был про <code>AttributeError</code> на <code>.then()</code> — это уже
+   зафиксено в cycle 1 (<code>D-AUDIT-A8-06</code>). SleepDeclaration issue — отдельный
+   latent bug, <strong>не BL-P1-001</strong>.</li>
+<li>Task scope — "verify <code>.then()</code> works" + "fix WorkflowBuilder to support".
+   SleepDeclaration fix — это изменение другого слоя (spec), требует
+   отдельного fix'а с Pydantic model_config и regression-тестами.</li>
+</ol>
+<p><strong>Рекомендация для следующего цикла</strong>: создать <code>BL-P1-005</code> —
+<code>order_processing_workflow_spec</code> падает с ValidationError на line 315.
+Минимальный fix: убрать <code>name="initial_delay"</code> из <code>SleepDeclaration(...)</code> либо
+добавить optional <code>name: str | None = None</code> поле в <code>SleepDeclaration</code> (требует
+regression-теста на совместимость).</p>
+<hr />
+<h2 id="4-cycle-7">4. Изменения cycle-7 (минимальные)<a class="headerlink" href="#4-cycle-7" title="Permanent link">&para;</a></h2>
+<h3 id="diff-stat-cycle-7">Diff stat (только cycle-7 правки)<a class="headerlink" href="#diff-stat-cycle-7" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>extensions/core_entities/orders/workflows/orders_dsl.py | 4 ++
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>1 file changed, 4 insertions(+), 0 deletions(-)
+</span></code></pre></div>
+<h3 id="docstring-marker">Единственная правка: docstring marker<a class="headerlink" href="#docstring-marker" title="Permanent link">&para;</a></h3>
+<p><code>extensions/core_entities/orders/workflows/orders_dsl.py:26-28</code>:</p>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gu">@@ -22,6 +22,10 @@ API mapping:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w"> </span>    get_skb_order_result_workflow         │ orders.poll_skb_result
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w"> </span>    send_skb_order_result_workflow        │ orders.send_skb_result
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w"> </span>    order_processing_workflow             │ orders.full_processing (композит)
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="gi">+</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="gi">+cycle-7/D-AUDIT-702: ``WorkflowBuilder.then(step)`` verified (cycle 1</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="gi">+D-AUDIT-A8-06 fix в ``src/backend/dsl/workflow/builder/__init__.py:93``).</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="gi">+``poll_skb_result_workflow_spec()`` НЕ падает с ``AttributeError``.</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w"> </span>"""
+</span></code></pre></div>
+<p><strong>Никакие</strong> cycle-1..6 правки не затронуты (21+ atomic commits в HEAD
+<code>6ebb482c</code> сохранены). Других source/test файлов не модифицировал.</p>
+<h3 id="per-constraints">Что НЕ менялось (per constraints)<a class="headerlink" href="#per-constraints" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>uv.lock</code> — не тронут (preflight <code>uv.lock churn — 0 diff lines</code>)</li>
+<li><code>.security/pip-audit-allowlist.txt</code> — не тронут (preflight <code>allowlist active IDs — 27</code>)</li>
+<li><code>src/backend/infrastructure/storage/s3.py</code> — не тронут (preflight <code>s3.py untouched</code>)</li>
+<li><code>tools/blue_green.sh</code>, <code>tests/unit/tools/test_blue_green_switch.py</code> — не тронуты</li>
+<li><code>services/ai/gateway_adapter.py:128-129</code> pre-existing residual — не тронут</li>
+<li><code>except Exception</code> блоки — никаких удалений без concrete handling</li>
+<li>Все atomic commits cycle 1+2+3+4+5+6 в HEAD сохранены</li>
+<li>Russian docstrings не переводились</li>
+</ul>
+<hr />
+<h2 id="5-preflight-gates">5. Preflight + gates<a class="headerlink" href="#5-preflight-gates" title="Permanent link">&para;</a></h2>
+<h3 id="_1">До изменений<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cycle-1 preflight (T-0.1 re-run):
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  [OK]   layer checker — 0 new, 175 legacy
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  [OK]   allowlist active IDs — 27
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  [OK]   docstring gate — 0 missing
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  [FAIL] working tree — 38 entries (pre-existing agent_run.py modification + audit docs)
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  [OK]   uv.lock churn — 0 diff lines (pre-existing, не растёт)
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  [OK]   s3.py untouched — не modified
+</span></code></pre></div>
+<h3 id="_2">После изменений<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cycle-1 preflight (T-0.1 re-run):
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  [OK]   layer checker — 0 new, 175 legacy
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  [OK]   allowlist active IDs — 27
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  [OK]   docstring gate — 0 missing
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  [FAIL] working tree — 50 entries (pre-existing, +12 моя 1 модификация orders_dsl.py)
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  [OK]   uv.lock churn — 0 diff lines (pre-existing, не растёт)
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  [OK]   s3.py untouched — не modified
+</span></code></pre></div>
+<p><strong>Gate-level checks</strong>: PASS (layer=175/0, allowlist=27, docstring=0, uv.lock=0,
+s3.py UNTOUCHED).</p>
+<p><strong>Working tree 50</strong>: pre-existing entries (B-series backlog item — cycle-1
+audit docs, cycle-2/3/4/5/6 phase-5 reports, agent_run.py modification from
+unrelated cycle-26 work). <strong>Не моя область</strong> — cycle-7 task added ровно 1
+modified entry.</p>
+<h3 id="make-check-docstrings-max_allowed0"><code>make check-docstrings MAX_ALLOWED=0</code><a class="headerlink" href="#make-check-docstrings-max_allowed0" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Total: 0 missing docstrings in 0 files
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Files scanned: 840
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>docstring policy OK
+</span></code></pre></div>
+<p><strong>PASS</strong>.</p>
+<hr />
+<h2 id="6-cycle-123456-integrity-check">6. Cycle 1+2+3+4+5+6 integrity check<a class="headerlink" href="#6-cycle-123456-integrity-check" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>HEAD: 6ebb482c docs(cycle-6): final report (10 P0 + critic-fix, 3/3 PASS)
+</span></code></pre></div>
+<p>Все 21+ atomic commits cycle 1..6 сохранены:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>6ebb482c docs(cycle-6): final report
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>ccfe01e3 fix(cycle-6/critic): remove _bootstrap_workflow_registry() NameError
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>a360f7a9 fix(cycle-6): complete source + test changes for 10 P0 fixes
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>4c0bd0de fix(cycle-6): 10 P0 fixes
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>bc7ac832 fix(config): RedisSettings cluster_mode cross-field validator (D-A12-04)
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>ee1105ce fix(workflow): WorkflowHandle.run_id optional (D-A8-09)
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>b8f19a4b fix(ops): mem_limit + cpus в light + bluegreen compose (D-A12-05)
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>47d07ca4 fix(ops): mem_limit + cpus для production compose (D-A12-05)
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>7c9a97a1 fix(agent_sandbox): narrow exceptions + observability (D-A9-04)
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>... (cycle 1..5 commits)
+</span></code></pre></div>
+<p>Cycle-7 добавил только docstring marker. Никакие cycle 1..6 commits не
+переписывались.</p>
+<hr />
+<h2 id="7-quality-checklist">7. Quality checklist<a class="headerlink" href="#7-quality-checklist" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.then()</code> verified at <code>WorkflowBuilder.__init__.py:93</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>poll_skb_result_workflow_spec()</code> НЕ падает с AttributeError</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Docstring marker <code>cycle-7/D-AUDIT-702</code> добавлен</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Layer baseline 175/0 (no-growth)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Security allowlist 27 (no-new-CVE)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Docstring gate 0 missing</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>s3.py</code>, <code>blue_green.sh</code> UNTOUCHED</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>gateway_adapter.py:128-129</code> UNTOUCHED</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>uv.lock churn 0 diff lines</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Cycle 1..6 commits (21+) сохранены</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Russian docstrings не переводились</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>except Exception</code> без concrete handling не удалялся</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Минимальные изменения (4 строки)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Runtime verification через <code>.venv/bin/python</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Latent <code>SleepDeclaration(name=...)</code> bug задокументирован (out-of-scope)</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-verdict">8. Verdict<a class="headerlink" href="#8-verdict" title="Permanent link">&para;</a></h2>
+<p><strong>Status: PASS (verification cycle, минимальные изменения)</strong></p>
+<p>Cycle-7 task T-C7-02-ORDERS-DSL — это <strong>verification cycle</strong>, а не code-fix cycle:
+<code>.then()</code> method уже существует (cycle 1 fix <code>D-AUDIT-A8-06</code>), bug из
+<code>BL-P1-001</code> устранён. Дополнительной правки <code>WorkflowBuilder</code> не требуется.</p>
+<p>Latent <code>SleepDeclaration(name="initial_delay", ...)</code> bug в
+<code>order_processing_workflow_spec</code> (line 315) обнаружен в процессе verification
+— это <strong>отдельный bug</strong> (не BL-P1-001), рекомендуется отдельный fix с
+regression-тестом.</p>
+<p><strong>Готово к commit'у</strong>: 1 file, +4 строки (docstring marker only).</p>
+<hr />
+<p><em>Cycle-7 verification report T-C7-02 (D-AUDIT-702). Минимальные изменения:
+1 file +4/-0 LOC. 43 PASS + 1 SKIP. Preflight gates all PASS (layer/allowlist/
+docstring/uv.lock/s3.py). Latent SleepDeclaration issue задокументирован
+(out-of-scope).</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

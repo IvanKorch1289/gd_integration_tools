@@ -1,0 +1,1657 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0369 — RPA: достижимость шагов из YAML и канон именования - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0369-rpa-yaml" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0369 — RPA: достижимость шагов из YAML и канон именования
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0369-rpa-yaml">ADR-0369 — RPA: достижимость шагов из YAML и канон именования<a class="headerlink" href="#adr-0369-rpa-yaml" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-28, cycle 172)</li>
+<li><strong>Cycle</strong>: 172 (Wave 14, RPA-ревью, кластер C4)</li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0058 (экспорт JSON-Schema процессоров)</li>
+<li>ADR-003 / A2 (YAML whitelist: только публичные методы <code>RouteBuilder</code>)</li>
+<li>ADR-0305 (deadline budget)</li>
+<li>ADR-0354 (слои DSL ↔ services)</li>
+<li>ADR-0364 (удаление мёртвого кода — волна 13)</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/{httprequestprocessor,imageocrprocessor,filtereddirectoryscanprocessor}.py</code></li>
+<li><code>src/backend/dsl/builders/ai_rpa/rpa.py</code></li>
+<li><code>src/backend/dsl/engine/processors/rpa_banking.py</code></li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/__init__.py</code></li>
+<li><code>src/backend/dsl/engine/processors/rpa/utils.py</code> (удалён)</li>
+<li><code>tools/dsl_export_schemas.py</code></li>
+<li><code>tools/dsl_lsp/schema_completion.py</code></li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Wave 14 (ревью RPA роем из 8 агентов, решения владельца —
+<code>artifacts/current_audit/RPA_REVIEW_DECISIONS_2026-10-28.md</code>) зафиксировала
+четыре класса дефектов RPA-подсистемы.</p>
+<ol>
+<li>
+<p><strong>Недостижимые из YAML шаги (решение D6).</strong> Восемь процессоров
+   (<code>csv_read</code>, <code>csv_write</code>, <code>file_delete</code>, <code>file_list</code>, <code>ftp_upload</code>,
+   <code>http_request</code>, <code>email_read</code>, <code>terminal_exec</code>) существовали как классы, но
+   не имели публичных методов <code>RouteBuilder</code>. YAML-загрузчик
+   (<code>dsl/yaml_loader/build.py::_apply_processor</code>) принимает только публичные
+   методы builder'а (A2 whitelist) → такой шаг падал с
+   <code>ValueError: Unknown or forbidden processor 'csv_read'</code>.
+   Дополнительно <code>browser_launch()</code> передавал <code>headless=</code>, а
+   <code>wait_for_selector()</code> — <code>timeout_s=</code>, чего нет в сигнатурах
+   <code>BrowserLaunchProcessor</code> / <code>WaitForProcessor</code> → <strong>всегда</strong> <code>TypeError</code>.</p>
+</li>
+<li>
+<p><strong>Функциональные баги (C4).</strong> <code>HttpRequestProcessor</code> при <code>to="body"</code>
+   писал payload через <code>BaseProcessor.set_result</code>, который трактует
+   <code>"body"</code> как имя property (<code>set_property("body", ...)</code>) → тело exchange
+   оставалось пустым, ответ терялся для маршрута.
+   <code>ImageOcrProcessor</code> не перехватывал <code>pytesseract.TesseractNotFoundError</code>
+   (нет бинарника tesseract) → исключение роняло весь маршрут вместо
+   <code>exchange.fail(...)</code>. <code>FilteredDirectoryScanProcessor</code> в deadline-ветке
+   писал <code>set_property("body.files", {...})</code> вместо <code>body.files = []</code> —
+   формат ответа зависел от ветки.</p>
+</li>
+<li>
+<p><strong>Мёртвый код.</strong> <code>rpa/utils.py::write_to_target</code> — 0 использований
+   (решение D4 — удалить).</p>
+</li>
+<li>
+<p><strong>Инструменты не отражали реальность.</strong> <code>tools/dsl_export_schemas.py</code>
+   экспортировал <strong>0</strong> схем: реестр <code>@processor</code> наполняется на этапе импорта
+   модулей, а CLI ничего не импортировал. <code>tools/dsl_lsp/schema_completion.py</code>
+   предлагал несуществующие шаги (<code>validate_request</code>, <code>try_catch</code>,
+   <code>sink_publish</code>) и неверные параметры существующих (<code>transform.set</code>,
+   <code>audit.event</code>, <code>publish_event.topic</code>, <code>choice.condition</code>/<code>steps</code>,
+   <code>parallel.branches[].steps</code>, <code>saga.compensate</code>).</p>
+</li>
+</ol>
+<p>Дополнительно <code>rpa_banking.py</code> содержит 5 процессоров-заглушек без
+бэкендов (citrix / 3270 / appium / IMAP-драйвер / pyautogui): <code>process()</code>
+фиксирует намерение в <code>exchange.properties</code> и <strong>не выполняет</strong> внешнего
+действия. Молчание об этом делало YAML-шаг похожим на рабочий.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Канон именования.</strong> Имя YAML-шага = имя публичного метода
+   <code>RouteBuilder</code>. Реестр <code>@processor</code> — метаданные (JSON-Schema, capability,
+   теги), а не способ обращения к шагу. Каждая реализация RPA-шага в YAML
+   обязана иметь публичный метод builder'а с тем же именем.</p>
+</li>
+<li>
+<p><strong>Реализованы 8 builder-методов D6</strong> в <code>dsl/builders/ai_rpa/rpa.py</code>
+   (паттерн <code>_add_lazy</code>): <code>csv_read</code>, <code>csv_write</code>, <code>file_delete</code>,
+   <code>file_list</code>, <code>ftp_upload</code>, <code>http_request</code>, <code>email_read</code>, <code>terminal_exec</code>.</p>
+</li>
+<li>
+<p><strong>Парольные параметры — только dev.</strong> <code>ftp_upload</code> / <code>email_read</code>
+   принимают <code>password</code>, но в prod (<code>APP_ENV=prod|production</code>) plaintext-пароль
+   отклоняется с <code>ValueError</code>; источник секрета в prod — Vault
+   (<code>vault_read(...)</code>). Docstring каждого метода фиксирует «prod — Vault».</p>
+</li>
+<li>
+<p><strong>Приведённые в соответствие kwargs.</strong> <code>browser_launch(url=...)</code>,
+   <code>wait_for_selector(selector=..., state=..., timeout=...)</code>,
+   <code>print_pdf(format=..., path=..., landscape=...)</code> — сигнатуры совпадают с
+   процессорами.</p>
+</li>
+<li>
+<p><strong>Функциональные баги исправлены</strong>:</p>
+</li>
+<li><code>HttpRequestProcessor</code>: <code>target == "body"</code> → payload пишется в
+     <code>exchange.in_message.body</code>; остальные target'ы — через <code>set_result</code>.</li>
+<li><code>ImageOcrProcessor</code>: <code>pytesseract.TesseractNotFoundError</code> →
+     <code>exchange.fail(...)</code> (fail-closed, маршрут не падает); docstring
+     приведён к реальным ключам результата (<code>text</code>, <code>lang</code>).</li>
+<li>
+<p><code>FilteredDirectoryScanProcessor</code>: deadline-ветка →
+     <code>set_result(exchange, self.target, [])</code> + отдельный property
+     <code>directory_scan.deadline_exhausted</code>; bare-строка-докстринг внутри
+     <code>process()</code> удалён.</p>
+</li>
+<li>
+<p><strong>Мёртвый код удалён</strong>: <code>rpa/utils.py</code> (0 использований). <code>rpa/operations/__init__.py</code>
+   его не реэкспортировал — правок не потребовал.</p>
+</li>
+<li>
+<p><strong>Заглушки не удалены, а названы заглушками</strong>: docstring каждого из 5
+   классов <code>rpa_banking.py</code> и module docstring явно фиксируют, что
+   бэкенда нет и <code>process()</code> — no-op (пишет properties).</p>
+</li>
+<li>
+<p><strong>Инструменты приведены в соответствие</strong>:</p>
+</li>
+<li><code>tools/dsl_export_schemas.py</code>: helper <code>_ensure_processors_imported()</code>
+     импортирует <code>src.backend.dsl.engine.processors</code> перед экспортом →
+     реестр наполняется, CLI экспортирует схемы. <code>ImportError</code> (optional-зависимость)
+     → понятное сообщение и код возврата 1, без traceback.</li>
+<li><code>tools/dsl_lsp/schema_completion.py</code>: фиктивные шаги удалены, параметры
+     приведены к реальным kwarg'ам <code>RouteBuilder</code>, добавлены RPA-шаги
+     (в т.ч. 8 шагов D6 и browser-триада).</li>
+</ol>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Регистрация RPA-шагов в реестре <code>@processor</code> как способ обращения из
+  YAML</strong> — отклонено: реестр — метаданные; введение второго пути именования
+  («имя в реестре» ≠ «имя метода») вернёт расхождение между DSL и
+  автодополнением. A2 whitelist уже требует «имя = публичный метод».</li>
+<li><strong>Манифест <code>yaml_steps.json</code> (отдельный список допустимых YAML-шагов)</strong> —
+  отклонено: третий источник правды рядом с <code>RouteBuilder</code> и реестром;
+  рассинхронизация гарантирована (ровно тот дефект, который чинится).</li>
+<li><strong>Удалить 8 «недостижимых» процессоров</strong> — отклонено решением владельца
+  (D6): цель цикла — богатство функционала RPA, а не её усечение.</li>
+<li><strong>Удалить 5 banking-заглушек</strong> — отклонено решением владельца: заглушки
+  держат контракт capability + audit-event для будущей интеграции; удаление
+  ломает публичные шаги без выигрыша.</li>
+<li><strong>Вернуть <code>headless</code> / <code>timeout_s</code> через <code>**kwargs</code>-маппинг в builder</strong> —
+  отклонено: процессоры не имеют таких параметров; маппинг скрывал бы
+  расхождение, а не устранял его.</li>
+<li><strong>Хранить plaintext-пароли в YAML и в prod</strong> — отклонено: секреты в
+  конфигурации маршрута — прямая утечка; prod — Vault.</li>
+<li><strong>Ловить <code>TesseractNotFoundError</code> на уровне engine (error-handler)</strong> —
+  отклонено: процессор знает о своей optional-зависимости; локальный
+  <code>exchange.fail</code> даёт точное сообщение и не роняет маршрут.</li>
+</ul>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> 8 RPA-шагов + browser-триада стали достижимы из YAML;
+  LSP перестал предлагать несуществующие шаги; экспорт схем работает
+  (<code>make schemas</code> больше не выгружает 0 файлов); дефекты <code>body</code>/OCR/deadline
+  закрыты; 1 мёртвый модуль удалён.</li>
+<li><strong>Поведенческие:</strong> <code>HttpRequestProcessor</code> при <code>to="body"</code> теперь пишет в
+  тело exchange (а не в property) — маршруты, полагавшиеся на property
+  <code>"body"</code>, должны читать <code>in_message.body</code>; это и есть заявленный контракт.</li>
+<li><strong>Ограничения:</strong> 5 banking-заглушек остаются no-op до подключения
+  бэкендов (citrix / 3270 / appium / IMAP / pyautogui) через DI-провайдер —
+  это follow-up, а не решение этого цикла.</li>
+<li><strong>Wiring <code>browser_pool</code> / <code>desktop_rpa_client</code> в <code>ExecutionContext</code></strong> —
+  вне зоны: RPA browser/desktop по-прежнему дают <code>RuntimeError</code> (G12.6).</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/test_c4_rpa_functional_fixes.py tests/unit/dsl/builders/test_rpa_step_reachability.py tests/unit/tools/test_lsp_schema_completion.py tests/unit/tools/test_dsl_export_schemas.py -q -p no:randomly</code> — green.</li>
+<li><code>.venv/bin/python -m ruff check &lt;файлы кластера&gt;</code> — green.</li>
+<li><code>.venv/bin/python tools/check_layers.py --strict</code> — 41 (baseline, новых нет).</li>
+<li><code>.venv/bin/python tools/check_docstrings.py src --max-allowed 0</code> — 0 missing.</li>
+<li><code>.venv/bin/python tools/config_audit.py --scope orphans</code> — 0.</li>
+<li>Регенерация stub'ов: <code>python tools/gen_dsl_stubs.py</code> → <code>dsl/builders/base.pyi</code>.</li>
+</ul>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-003 / A2 — YAML whitelist: только публичные методы <code>RouteBuilder</code>.</li>
+<li>ADR-0058 — экспорт JSON-Schema процессоров (CLI, требующий наполнения реестра).</li>
+<li>ADR-0305 — deadline budget (ветка «бюджет исчерпан» в directory scan).</li>
+<li>ADR-0354 — границы слоёв DSL ↔ services (банковские заглушки vs DI-провайдер).</li>
+<li>ADR-0364 — волна удаления мёртвого кода (предшественник <code>rpa/utils.py</code>).</li>
+<li>ADR-0366 / ADR-0368 — соседние решения cycle 172 (capability-гейт, fail-closed shell).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

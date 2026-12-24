@@ -1,0 +1,2646 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+        <link rel="prev" href="../../migration/">
+      
+      
+        <link rel="next" href="../../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADRs - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-index" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADRs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-index">ADR Index<a class="headerlink" href="#adr-index" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Автоматически сгенерирован из <code>docs/adr/*.md</code>.
+Последнее обновление: see git log.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>ADR</th>
+<th>Title</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../0050-net-waf-strict-single-entry/">ADR-0050</a></td>
+<td>WAF strict + Single Entry для исходящего HTTP</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0051-cache-decorators-facade/">ADR-0051</a></td>
+<td>Cache-декораторы как фасад поверх CachingDecorator</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0052-policy-decorator-order/">ADR-0052</a></td>
+<td>Каноничный порядок композиции в <code>@policy</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0053-waf-phase2-migration/">ADR-0053</a></td>
+<td>WAF Phase-2: flip <code>outbound_via_facade=True</code> по умолчанию</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0054-sso-federation/">ADR-0054</a></td>
+<td>SSO Federation (SAML 2.0 + per-tenant IdP)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0055-chaos-engineering/">ADR-0055</a></td>
+<td>Chaos Engineering + Performance Gate</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0056-routes-v11/">ADR-0056</a></td>
+<td>Routes V11.1a (DSL-routes как лёгкие плагины)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0057-asgi-pure-chain/">ADR-0057</a></td>
+<td>Pure ASGI Middleware Chain</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0058-jsonschema-export/">ADR-0058</a></td>
+<td>JSON-Schema Export для DSL Processors</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0059-granian-rsgi-production/">ADR-0059</a></td>
+<td>Granian RSGI production tuning</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0060-blue-green-deploy/">ADR-0060</a></td>
+<td>Blue/Green deployment topology</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0061-waf-allowlist-tightening/">ADR-0061</a></td>
+<td>WAF allowlist tightening для Sprint 9</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0062-middleware-layers-distinction/">ADR-0062</a></td>
+<td>Distinction между ASGI и Action-dispatch middleware</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0063-presidio-ru-ner-pii/">ADR-0063</a></td>
+<td>Presidio + ru NER как обязательный AI Safety layer (PII)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0064-nemo-guardrails-llama-guard/">ADR-0064</a></td>
+<td>NeMo Guardrails + Llama Guard 3 defense-in-depth</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0065-langgraph-checkpointer-mem0/">ADR-0065</a></td>
+<td>LangGraph PostgresCheckpointer + Mem0 как единый long-term memory layer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0066-ai-gateway-facade/">ADR-0066</a></td>
+<td>AIGateway — единая точка входа в AI</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0067-ai-policy-spec-dsl/">ADR-0067</a></td>
+<td>AIPolicySpec — декларативная политика AI per-workflow</td>
+<td><strong>Draft</strong></td>
+</tr>
+<tr>
+<td><a href="../0068-pii-tokenizer-reversible/">ADR-0068</a></td>
+<td>PIITokenizer — reversible PII tokenization layer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0069-skill-registry-v11-2-toml/">ADR-0069</a></td>
+<td>SkillRegistry V11.2 — TOML-манифест для AI-tools</td>
+<td><strong>Draft</strong></td>
+</tr>
+<tr>
+<td><a href="../0070-mcp-gateway-namespaces/">ADR-0070</a></td>
+<td>MCP Gateway — domain namespaces + trusted external registry</td>
+<td><strong>Draft</strong></td>
+</tr>
+<tr>
+<td><a href="../0071-ai-audit-unified-schema/">ADR-0071</a></td>
+<td>AI Audit Unified Schema — <code>ai.invocation.*</code> события</td>
+<td><strong>Draft</strong></td>
+</tr>
+<tr>
+<td><a href="../0072-pii-production-enforcement/">ADR-0072</a></td>
+<td>PII production enforcement (Presidio + Langfuse + RAG ingest + MCP authz + Policy gate)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0073-ragas-evaluation-gate/">ADR-0073</a></td>
+<td>RAGAS evaluation gate</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0074-rag-hybrid-retrieval-and-eval-gate/">ADR-0074</a></td>
+<td>RAG hybrid retrieval, embedding provenance, source attribution &amp; eval gate</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0075-unified-agent-memory-gateway/">ADR-0075</a></td>
+<td>UnifiedAgentMemoryGateway (Protocol + dispatch)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0078-plugin-toml-capability-syntax/">ADR-0078</a></td>
+<td>plugin.toml Capability Syntax: Array Format (<code>[[capabilities]]</code>)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0079-slo-format-route-toml-slo/">ADR-0079</a></td>
+<td>SLO Format: Inline <code>route.toml::slo</code> (not separate sloth YAML)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0080-single-entry-policy-naming/">ADR-0080</a></td>
+<td>Single Entry Policy Naming Convention</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0081-eventbus-production-backend-faststream-redis/">ADR-0081</a></td>
+<td>Event Bus Production Backend: FastStream + Redis</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0082-markitdown-network-isolation/">ADR-0082</a></td>
+<td>Network isolation для markitdown через monkey-patch urllib.request</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0083-versioning-dsl-continuum-wrapper/">ADR-0083</a></td>
+<td>Row-Level Versioning: thin DSL wrapper над <code>sqlalchemy-continuum</code></td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0084-library-adoption-migration-plan/">ADR-0084</a></td>
+<td>Library Adoption Migration Plan (structlog, typer, rich, aiocache)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0085-user-auth-ldap-integration/">ADR-0085</a></td>
+<td>User Auth: LDAP as Primary, Password Deprecated</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0086-aiocache-migration-plan/">ADR-0086</a></td>
+<td>aiocache Migration Plan (S60+)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0087-claimcheck-dedup/">ADR-0087</a></td>
+<td>ClaimCheckProcessor Dedup (S63 W2.1)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0088-eip-10of10-coverage/">ADR-0088</a></td>
+<td>EIP 10/10 Coverage: TransactionalClient + ProcessManager (S63 W3.0)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0108-di-dsl-for-routes/">ADR-0108</a></td>
+<td>DI DSL для RouteBuilder / call_function / process_fn</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0109-feature-flag-dependency-check-fix/">ADR-0109</a></td>
+<td>Feature Flag Dependency Check: package-aware + Sprint 41 audit</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0110-waf-coverage-100pct-formalize/">ADR-0110</a></td>
+<td>WAF Coverage 100% (formalize Sprint 41 #4 met)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0111-chaos-multitenant-formalize/">ADR-0111</a></td>
+<td>Chaos Tests + Multi-Tenant Isolation status (Sprint 41 #1, #6)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0112-security-audit-status/">ADR-0112</a></td>
+<td>Security Audit status (Sprint 41 #3)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0113-perf-bg-dr-formalize/">ADR-0113</a></td>
+<td>Perf + Blue/Green + Disaster Recovery status (S41 #2, #7, #10)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0114-dsl-lsp-server-formalize/">ADR-0114</a></td>
+<td>DSL LSP server status + Makefile integration (Sprint 42 #1)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0115-sprint-42-dx-closure/">ADR-0115</a></td>
+<td>Sprint 42 closure: Developer Experience Polish (5/5 DoD)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0116-sprint-43-closure/">ADR-0116</a></td>
+<td>Sprint 43 closure: Streamlit Filters + Vite Cleanup (2/5 DoD)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0117-sprint-44-closure/">ADR-0117</a></td>
+<td>Sprint 44 closure: Backend Wiring + Admin Build Fix (4/5 DoD)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0118-sprint-45-closure/">ADR-0118</a></td>
+<td>Sprint 45 closure: TD-006 + TD-018 + filter migration + docstrings (5/5 DoD)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0119-sprint-46-closure/">ADR-0119</a></td>
+<td>Sprint 46 closure: TraceStorage abstraction + docstring tool + toxiproxy runbook (5/5 DoD)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0120-sprint-47-closure/">ADR-0120</a></td>
+<td>Sprint 47 closure: ExecutionTracer storage wiring (1/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0121-sprint-48-partial-closure/">ADR-0121</a></td>
+<td>Sprint 48 partial closure: TD-015 ruff F401 + mypy clean + stub regen verified</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0122-sprint-48-closure/">ADR-0122</a></td>
+<td>Sprint 48 closure: audit + re-scope + 5/5 waves (W1-W4 substantive, W5 closure)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0123-sprint-49-closure/">ADR-0123</a></td>
+<td>Sprint 49 closure: TD-009 + actions.py decomp + trunk hygiene (4 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0124-sprint-50-closure/">ADR-0124</a></td>
+<td>Sprint 50 closure: TD backlog + transport.py B3-B5 + ai_banking/rpa god-file decomp (5 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0125-sprint-51-closure/">ADR-0125</a></td>
+<td>Sprint 51 closure: ai_rpa.py (2-wave) + agent_dsl.py + TD-003 (5 working + 1 fixup commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0126-sprint-52-closure/">ADR-0126</a></td>
+<td>Sprint 52 closure: ai_rpa.py W3 + validator.py + loader_v11.py god-file decomp + TD-010 closure (5+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0127-sprint-53-closure/">ADR-0127</a></td>
+<td>Sprint 53 closure: format_convert + streaming + setup god-file decomp + TD-002 closure (5 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0128-sprint-54-closure/">ADR-0128</a></td>
+<td>Sprint 54 closure: 4 god-file decomps (mcp_server, ai_agent, invoker, capability_gate) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0129-sprint-55-closure/">ADR-0129</a></td>
+<td>Sprint 55 closure: 4 god-file decomp (cert_store, control_flow, pg_runner_internals, data_quality) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0130-sprint-56-closure/">ADR-0130</a></td>
+<td>Sprint 56 closure: 4 god-file decomp (spec, gateway_pipeline_mixin, s3_pool, admin_workflows) (5+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0131-sprint-57-closure/">ADR-0131</a></td>
+<td>Sprint 57 closure: 4 god-file decomp (base RouteBuilder, sources_mixin, collection EIP, sink_publish) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0132-sprint-58-closure/">ADR-0132</a></td>
+<td>Sprint 58 closure: 4 god-file decomp (crud, saga_lra_processor, format_converters, workflow_builder) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0133-sprint-59-closure/">ADR-0133</a></td>
+<td>Sprint 59 closure: 4 god-file decomp (banking_processors, lifecycle [sibling W82], redis, 31_DSL_Visual_Editor) (3+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0134-sprint-60-closure/">ADR-0134</a></td>
+<td>Sprint 60 closure: 4 god-file decomp (jupyter, cdc, setup_infra, authorization_gateway) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0135-sprint-61-closure/">ADR-0135</a></td>
+<td>Sprint 61 closure: 4 god-file decomp (base_service, enrichment, executor, http) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0136-sprint-62-closure/">ADR-0136</a></td>
+<td>Sprint 62 closure: 4 god-file decomp (admin_plugins, vocabulary, integration_core, yaml_loader) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0137-sprint-63-closure/">ADR-0137</a></td>
+<td>Sprint 63 closure: 4 god-file decomp (loading, routing, marshal, external_database) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0138-sprint-64-closure/">ADR-0138</a></td>
+<td>Sprint 64 closure: 4 god-file decomp (graphql, repositories, database, rag_service) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0139-sprint-65-closure/">ADR-0139</a></td>
+<td>Sprint 65 closure: 4 god-file decomp (components, rpa_operations, grpc_server, idp_pipeline) + 2 W3 sibling WIP fixups (4+1+2 commits, 7/7 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0140-sprint-66-closure/">ADR-0140</a></td>
+<td>Sprint 66 closure: 3 god-file decomp (event_store, setup, lifecycle) + 1 sibling WIP fixup (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0141-sprint-67-closure/">ADR-0141</a></td>
+<td>Sprint 67 closure: 4 god-file decomp (backpressure, ai_enforcer, semantic_cache, ad_directory_client) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0142-sprint-68-closure/">ADR-0142</a></td>
+<td>Sprint 68 closure: 4 god-file decomp (macros, clickhouse_audit, invoker, ai_providers) (4+1 commits, 5/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0143-sprint-83-w3-closure/">ADR-0143</a></td>
+<td>Sprint 83 W3: Vault DSL wrapper + PIL leak fix</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0144-multi-instance-safety/">ADR-0144</a></td>
+<td>Multi-instance safety: outbox claim_pending + scheduler leader election + RedisDedupeStore (4 commits, 3/5 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0145-sprint-65-p0-cleanup-closure/">ADR-0145</a></td>
+<td>Sprint 65 closure: P0 cleanup (lazy imports, dead enforcement, dsl/workflows LAYERS) (3 commits, 3/3 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0146-sprint-66-quick-wins-closure/">ADR-0146</a></td>
+<td>Sprint 66 closure: fact-checked quick wins (4 commits, 4/4 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0147-sprint-67-torch-namespace-jwt-fix-closure/">ADR-0147</a></td>
+<td>Sprint 67 closure: torch CVE, namespace markers, JWT consolidation, pre-existing fix (4 commits, 4/4 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0148-sprint-68-swarm-closure/">ADR-0148</a></td>
+<td>Sprint 68 closure: 3 parallel teams (swarm), 4 violations closed, 2 ADR docs (3 commits, 3/3 substantive)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0149-core-violations-audit/">ADR-0149</a></td>
+<td>TD-S65-W2 audit: 34 core→other violations classified + 1 sample refactor (RetryPolicy)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0150-dsl-violations-audit/">ADR-0150</a></td>
+<td>TD-S65-W4 audit: 124 dsl/workflows violations classified + 1 sample refactor (audit JSON codec)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0151-sprint-69-swarm-2nd-closure/">ADR-0151</a></td>
+<td>Sprint 69 closure: 2nd SWARM (3 teams) — 1 violation closed + 2 style cleanups (3 commits, 3/3 substantive, scope discipline)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0152-sprint-70-swarm-3rd-closure/">ADR-0152</a></td>
+<td>Sprint 70 closure: 3rd SWARM (3 teams) — 3 style cleanups (3 commits, 3/3 substantive, 2/3 subagent clean)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0153-sprint-71-pre-existing-bugs-and-multi-instance-safety-closure/">ADR-0153</a></td>
+<td>Sprint 71 closure: 4 pre-existing import bugs + 3 file+dir merges + 2 P1 multi-instance safety fixes (4 commits, 7+3 NEW tests)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0154-sprint-72-outbox-per-row-claim-closure/">ADR-0154</a></td>
+<td>Sprint 72 closure: TD-S64-W1 per-row outbox claim (3 files, 5+1 NEW tests, per-row lease + sweeper)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0155-sprint-73-p0-a-except-bug-batch-fix-closure/">ADR-0155</a></td>
+<td>Sprint 73 closure: P0-A batch fix (106 files, 136 except-A-B fixes, 2 NEW regression tests, pre-push CI gate) (5 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0156-sprint-74-jupyter-execution-ecosystem-closure/">ADR-0156</a></td>
+<td>Sprint 74 closure: Jupiter Hub + Notebook Execution ecosystem (Papermill + Factory + WebSocket heartbeat, 13 NEW tests) (5 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0157-sprint-75-jupyter-execution-final-closure/">ADR-0157</a></td>
+<td>Sprint 75 closure: направление #1 final closure (e2b ExecutionBackend + KernelSpecDiscovery, 15 NEW tests) (5 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0158-sprint-76-tools-whitelist-closure/">ADR-0158</a></td>
+<td>Sprint 76 closure: P0-B tools whitelist в AIPolicySpec (ToolsSpec + enforcement + 21 NEW tests) (5 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0159-sprint-77-ai-policy-dsl-closure/">ADR-0159</a></td>
+<td>Sprint 77 closure: P0-C AI Policy Spec DSL (hot-reload + JSON-Schema + specificity, 20 NEW tests) (5 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0160-sprint-78-streamlit-cors-xsrf-closure/">ADR-0160</a></td>
+<td>Sprint 78 closure: P0-D CORS/XSRF в Streamlit (config security + nginx + validator + 17 NEW tests) (5 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0161-sprint-79-capability-gate-tools-integration-closure/">ADR-0161</a></td>
+<td>Sprint 79 closure: CapabilityGate ↔ AIPolicySpec.tools two-layer integration (FINAL_REPORT_V2 направление #4 closure, 16 NEW tests) (6 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0162-sprint-80-litellm-pool-registration-closure/">ADR-0162</a></td>
+<td>Sprint 80 closure: P1 #6 LiteLLM Gateway pool registration (PoolHealthMonitor integration, 8 NEW tests) (6 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0163-sprint-81-circuit-breaker-middleware-closure/">ADR-0163</a></td>
+<td>Sprint 81 closure: P1 #8 CircuitBreakerMiddleware restoration (per-route state, sliding window, 13 NEW tests) (4 commits)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0248-s43-deep-audit-quick-wins/">ADR-0248</a></td>
+<td>Sprint 43: Deep-Audit Quick Wins (Layer linter P0 + P7 logger + schemas shims)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0249a-s44-audit-followup-facades/">ADR-0249</a></td>
+<td>Sprint 44: Audit Follow-up — Facades + Migrations</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0250-s45-audit-backlog-closure/">ADR-0250</a></td>
+<td>Sprint 45: Audit Backlog QW10 + S1 Closure</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0251-s13-circuit-breaker-shared-state/">ADR-0251</a></td>
+<td>S13: Circuit Breaker Middleware → Shared State</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0306-w0-py2-except-syntax-migration/">ADR-0306</a></td>
+<td>W0 P0-BLOCKER: миграция <code>except A, B:</code> → <code>except (A, B):</code></td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0307-w3-p0-4-shim-inventory-classification/">ADR-0307</a></td>
+<td>W3 P0-4: shim inventory + classification (MINIMAX Phase 1)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0308-w2-prereq-saga-lra-deadline-reapply/">ADR-0308</a></td>
+<td>W2 prerequisite: SagaLRA deadline integration re-apply (current branch)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0309-w3-p0-4-phase2a-reliability-rename/">ADR-0309</a></td>
+<td>W3 P0-4 Phase 2A: rename <code>_legacy.py</code> → <code>common.py</code> (reliability)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0310-w3-p0-5-pyi-drift-regeneration/">ADR-0310</a></td>
+<td>W3 P0-5: RouteBuilder/WorkflowBuilder <code>.pyi</code> drift fix + CI enforcement</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0311-w4-p1-6-aiocache-evaluation-hybrid/">ADR-0311</a></td>
+<td>W4 P1-6: aiocache evaluation + HYBRID decision (sync=cachetools, simple async=aiocache opt-in, advanced=custom)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0312-w5-p1-7-structlog-default-circular-fix/">ADR-0312</a></td>
+<td>W5 P1-7: structlog как default backend (factory auto-detect + circular import fix)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0313-w2-p0-3-batch-processor-migration-pilot/">ADR-0313</a></td>
+<td>W2 P0-3 Phase 1A: BatchProcessor migration pilot (single-file processor consolidation)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0314-w2-p0-3-phase1b-remaining-processors/">ADR-0314</a></td>
+<td>W2 P0-3 Phase 1B: 5 single-file processors migration (strangler_fig, data_lineage, plan_execute, reflection_loop, router_specialist)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0315-w2-p0-3-phase1c-event-store-idp-pipeline-subpackages/">ADR-0315</a></td>
+<td>W2 P0-3 Phase 1C: event_store + idp_pipeline_processor subpackages migration</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0316-w2-p0-3-phase2-saga-lra-decision/">ADR-0316</a></td>
+<td>W2 P0-3 Phase 2: SagaLRA — Variant A (migrate legacy mixin-based subpackage) + ADR</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0317-w7-p1-9-di-evaluation-dishka-vs-custom/">ADR-0317</a></td>
+<td>W7 P1-9: DI evaluation — dishka vs самописный module_registry</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0318-w6-p1-8-pilot-argparse-to-typer/">ADR-0318</a></td>
+<td>W6 P1-8: argparse → typer CLI migration pilot (tools/import_wsdl.py)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0319-w6-p1-8-phase2-import-postman-typer/">ADR-0319</a></td>
+<td>W6 P1-8 Phase 2: argparse → typer migration (<code>tools/import_postman.py</code>)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0320-w9-p2-13-routebuilder-protocols-god-module-split/">ADR-0320</a></td>
+<td>W9 P2-13: <code>dsl/builders/base/_protocols.py</code> → package split (god-module decomposition)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0321-w9-p2-13-phase2-cache-providers-decomposition/">ADR-0321</a></td>
+<td>W9 P2-13 Phase 2: <code>core/di/providers/cache.py</code> god-module → domain split + duplicate audit</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0322-w6-p1-8-phase3-check-env-example-typer/">ADR-0322</a></td>
+<td>W6 P1-8 Phase 3: <code>tools/check_env_example.py</code> argparse → typer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0323-w6-p1-8-phase4-check-dsn-drivers-typer/">ADR-0323</a></td>
+<td>W6 P1-8 Phase 4: <code>tools/check_dsn_drivers.py</code> argparse → typer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0324-w6-p1-8-phase5-s86-workflow-sandbox-guard-typer/">ADR-0324</a></td>
+<td>W6 P1-8 Phase 5: <code>tools/s86_workflow_sandbox_guard.py</code> argparse → typer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0325-w6-p1-8-phase6-migrate-to-structlog-typer/">ADR-0325</a></td>
+<td>W6 P1-8 Phase 6: <code>tools/migrate_to_structlog.py</code> argparse → typer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0326-w6-p1-8-phase7-generate-adr-index-typer/">ADR-0326</a></td>
+<td>W6 P1-8 Phase 7: <code>tools/generate_adr_index.py</code> argparse → typer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0327-w6-p1-8-phase8-check-docstrings-typer/">ADR-0327</a></td>
+<td>W6 P1-8 Phase 8: <code>tools/check_docstrings.py</code> argparse → typer</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0328-w9-p2-13-phase3-privacy-delete-data-subject-split/">ADR-0328</a></td>
+<td>W9 P2-13 Phase 3: <code>core/privacy/delete_data_subject.py</code> → package split (god-module decomposition)</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0329-w9-p2-13-phase4-services-ops-health-split/">ADR-0329</a></td>
+<td>W9 P2-13 Phase 4: <code>services/ops/health.py</code> (609 LOC) → package split</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0330-w9-p2-13-phase5-services-ai-agent-sandbox-split/">ADR-0330</a></td>
+<td>W9 P2-13 Phase 5: <code>services/ai/agent_sandbox.py</code> (601 LOC) → package split</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0331-w9-p2-13-phase7-core-di-workflow-providers-split/">ADR-0331</a></td>
+<td>W9 P2-13 Phase 7: <code>core/di/providers/workflow.py</code> (602 LOC) → package split</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0333-w6-p1-8-phase10-scaffold-typer/">ADR-0333</a></td>
+<td>W6 P1-8 Phase 10: <code>tools/scaffold.py</code> argparse → typer (subcommands) + structlog Py2 syntax fix</td>
+<td><strong>Accepted</strong></td>
+</tr>
+<tr>
+<td><a href="../0334-factcheck-master-state-vs-claim/">ADR-0334</a></td>
+<td>Фактчек заявления о массовой синтаксической регрессии в master</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0335-w11-p0-2-config-unsafe-defaults-gate/">ADR-0335</a></td>
+<td>Configuration matrix gate: unsafe secret defaults detector</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0336-w11-p0-3-env-example-matrix-gate/">ADR-0336</a></td>
+<td>W11 P0-3: Configuration matrix — required secrets &amp; unknown vars</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0337-w11-p0-4-canonical-error-contract/">ADR-0337</a></td>
+<td>Canonical error contract (DomainProblem)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0338-w11-p1-1-outbox-crash-matrix/">ADR-0338</a></td>
+<td>Outbox state-machine crash matrix (model-based tests)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0339-w11-p1-2-dlq-replay-governance/">ADR-0339</a></td>
+<td>DLQ replay governance (7-step flow + capability + rate limit + audit)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0340-w11-p2-1-audit-hash-chain/">ADR-0340</a></td>
+<td>Audit log integrity (hash chain ledger)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0341-w2-p1-2-legacy-processors-inventory/">ADR-0341</a></td>
+<td>Legacy DSL processors inventory tool</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0342-ai-policy-spec-s76-tool-policy-migration/">ADR-0342</a></td>
+<td>AIPolicySpec S76 tool_policy → tools migration</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0343-pluginmanifest-schema-evolution-core-admin-dadata-skb/">ADR-0343</a></td>
+<td>PluginManifest schema migration: core_admin / dadata / skb</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0344-sagalra-convergence-plan/">ADR-0344</a></td>
+<td>SagaLRA convergence plan (per v4 §9)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0345-p0-object-ownership-policy-options/">ADR-0345</a></td>
+<td>Object-Level Authorization: ownership policy (P0 audit response)</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td><a href="../0348-services-to-dsl-dependency/">ADR-0348</a></td>
+<td>Разрешение зависимости <code>services → dsl</code></td>
+<td>Draft</td>
+</tr>
+<tr>
+<td><a href="../0349-dsl-response-binding-to/">ADR-0349</a></td>
+<td>Response-binding (<code>to:</code>) в DSL-роутах</td>
+<td>Draft</td>
+</tr>
+<tr>
+<td><a href="../0350-remove-dead-code-rate-limiter-cache-keys/">ADR-0350</a></td>
+<td>Удаление мёртвого кода: <code>core/rate_limiter/</code> и <code>core/utils/cache_keys.py</code></td>
+<td>Draft</td>
+</tr>
+<tr>
+<td><a href="../0357-storage-presign-capability/">ADR-0357</a></td>
+<td>Отдельная capability <code>storage.presign</code> для presigned-URL (cycle 172)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0358-dsl-path-allowlist-config/">ADR-0358</a></td>
+<td>Allowlist файловых путей в конфиг-системе и единый path-барьер DSL (cycle 172)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0359-dsl-sql-guard-and-infra-db-flag/">ADR-0359</a></td>
+<td>Канонический SQL-guard для DSL и fail-closed flag для <code>infra_db_query</code> (cycle 172)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0360-cdc-identifier-validation/">ADR-0360</a></td>
+<td>Allowlist-валидация идентификаторов в CDC (cycle 172)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0361-capability-enforcement-required-capability-semantics/">ADR-0361</a></td>
+<td>Семантика <code>required_capability</code> у DSL-процессоров: фактический deny-all и план починки</td>
+<td>ACCEPTED</td>
+</tr>
+<tr>
+<td><a href="../0362-config-audit-orphan-vs-missing/">ADR-0362</a></td>
+<td>Двусторонний аудит конфигурации: разделение orphan- и missing-классов, подключение гейта</td>
+<td>ACCEPTED</td>
+</tr>
+<tr>
+<td><a href="../0363-db-driver-declarations-and-dependency-gate/">ADR-0363</a></td>
+<td>Драйверы БД: psycopg3 как sync-дефолт, fail-fast на необъявленный драйвер, гейт объявленных зависимостей</td>
+<td>ACCEPTED</td>
+</tr>
+<tr>
+<td><a href="../0364-remove-dead-code-wave13/">ADR-0364</a></td>
+<td>Удаление мёртвого кода, найденного в Wave 13</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0365-canonical-sql-identifier-validation/">ADR-0365</a></td>
+<td>Единый канон валидации SQL-идентификаторов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0366-dsl-capability-gate-runtime-enforcement/">ADR-0366</a></td>
+<td>Runtime-enforcement capability-гейта DSL-процессоров</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0367-rpa-file-access-and-injection-hardening/">ADR-0367</a></td>
+<td>Файловый доступ и защита от инъекций в RPA-процессорах</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0368-rpa-fault-tolerance/">ADR-0368</a></td>
+<td>Отказоустойчивость RPA: cleanup-финализаторы, живой circuit breaker, таймауты внешних вызовов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0369-rpa-step-reachability-and-yaml-naming/">ADR-0369</a></td>
+<td>RPA: достижимость шагов из YAML и канон именования</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0370-rpa-config-consolidation/">ADR-0370</a></td>
+<td>Консолидация RPA-конфига, честная документация и тестовая гигиена</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0371-profile-hardening-and-invariants/">ADR-0371</a></td>
+<td>Харденинг prod/staging-профилей и инварианты профилей</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0372-settings-sources-priority-and-hot-reload/">ADR-0372</a></td>
+<td>Приоритет источников конфигурации и рабочий hot-reload</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0373-env-secrets-only-rule-and-gates/">ADR-0373</a></td>
+<td>Правило «в <code>.env</code> только секреты» и гейты конфигурации</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0375-settings-coverage-merged-validation-constants-and-secret-typing/">ADR-0375</a></td>
+<td>Полнота покрытия настроек, merged-валидация профиля, константы из YAML, типизация секретов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0376-vault-consul-payload-and-endpoint-resolution/">ADR-0376</a></td>
+<td>Формат payload Vault/Consul и единое разрешение endpoint Vault</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0377-profile-placeholders-waf-allowlist-and-validation/">ADR-0377</a></td>
+<td>Профили без env-плейсхолдеров, WAF-allowlist интеграций и валидация секции constants</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0378-secret-masking-and-undeclared-env-secrets/">ADR-0378</a></td>
+<td>Маскирование секретов в дампах/логах и необъявленные env-секреты</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0379-hot-reload-honesty-profile-validation-and-env-priority/">ADR-0379</a></td>
+<td>Честный hot-reload, валидация профиля и приоритет env над .env</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0380-db-call-procedure-injection-and-fail-closed/">ADR-0380</a></td>
+<td>SQL-инъекция и fail-open в <code>db_call_procedure</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0381-db-driver-dsn-compatibility/">ADR-0381</a></td>
+<td>Драйверы и DSN: совместимость пар (тип СУБД, драйвер), driver-specific connect_args, fail-fast для недостижимых типов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0382-dsl-db-data-loss-and-dialect-correctness/">ADR-0382</a></td>
+<td>Потеря данных и диалекты в DSL-БД</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0383-tenant-isolation-raw-sql-and-error-sanitization/">ADR-0383</a></td>
+<td>Tenant-изоляция raw SQL, санитизация PII в ошибках БД и breaker</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0384-cdc-batch-boundary-dialects-and-dsl-path/">ADR-0384</a></td>
+<td>CDC: граница батча, диалекты и рабочий DSL-путь</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0385-open-tasks-env-vault-waf-and-db-settings/">ADR-0385</a></td>
+<td>Открытые задачи A1–A11: env-гейт, Vault-refresher, WAF, внешние БД и валидация профиля</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0386-tenant-guard-for-connection-and-rls-coverage/">ADR-0386</a></td>
+<td>Tenant-guard для <code>Connection.execute</code> и RLS на всех tenant-таблицах</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0387-db-pool-degradation-and-dead-cache-removal/">ADR-0387</a></td>
+<td>Деградация пула при старте и удаление мёртвого <code>QueryResultCache</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0388-pillow-12-risk-mitigation/">ADR-0388</a></td>
+<td>Pillow 12.x: снижение риска без обновления (Pillow &lt;13 из-за streamlit)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0389-db-call-procedure-flag-semantics/">ADR-0389</a></td>
+<td>Семантика флага <code>db_call_procedure_enabled</code>: отключение должно быть явным</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0390-storage-production-guard-and-file-limits/">ADR-0390</a></td>
+<td>Production-guard хранилища, пути/файлы и лимиты (волна 18, G1)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0391-cache-primary-tier-and-tenant-keys/">ADR-0391</a></td>
+<td>Primary cache-тир, tenant-ключи и деградация кэша (волна 18, кластер G2)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0392-logging-redos-sync-audit-and-request-logging/">ADR-0392</a></td>
+<td>Логирование: ReDoS в PII-регексе, доставка audit-событий, structlog-стек, дефолты конфигурации</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0393-db-capability-gate-and-rpa-authorization/">ADR-0393</a></td>
+<td>DB-capability-гейт, tenant-изоляция DSL-SQL и авторизация RPA</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0394-pg-runner-state-transitions-and-lease/">ADR-0394</a></td>
+<td>PG-runner: транзиции состояний, payload-контракт, lease и отмена</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0395-workflow-declaration-model-and-worker-registration/">ADR-0395</a></td>
+<td>Модель workflow-деклараций, регистрация Temporal Worker'а и детерминизм</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0396-workflow-compensation-and-time-budget/">ADR-0396</a></td>
+<td>Компенсации Saga в pg-runner-пути и бюджет времени workflow</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0397-dsl-authoring-ergonomics/">ADR-0397</a></td>
+<td>Эргономика авторства DSL: скаффолд, линтер, capability-гейт, вложенный YAML</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0398-workflow-event-log-pagination-and-subflow-semantics/">ADR-0398</a></td>
+<td>Пагинация event-log, семантика sub_flow, retry-бюджет и build-time резолв activity</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0399-dsl-schemas-lsp-catalog-and-workflow-metrics/">ADR-0399</a></td>
+<td>JSON-Schema процессоров в репозитории, каталог LSP-шагов и метрики workflow</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0400-snapshot-rls-graphql-hot-reload-and-bls-gate/">ADR-0400</a></td>
+<td>Snapshot под RLS, интроспекция GraphQL, честный hot-reload и гейт профилей</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0401-rpa-runtime-wiring-cache-invalidation-and-quotas/">ADR-0401</a></td>
+<td>RPA-runtime wiring, инвалидация всех уровней кэша, квоты и PII fast-path (волна 20, кластер W4)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0402-dependency-placement-and-dead-duplicate-removal/">ADR-0402</a></td>
+<td>Размещение зависимостей по extras и удаление мёртвого дубля OCR (волна 21, кластер A1)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0403-workflow-sla-dlq-and-prod-validator/">ADR-0403</a></td>
+<td>Workflow-SLA/DLQ: удаление мёртвого трекера, честная фиксация DLQ, прод-валидатор JWT/AI-fallback (волна 21, кластер A2)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0404-order-dependent-test-pollution/">ADR-0404</a></td>
+<td>Order-dependent тесты: диагностика, устранение загрязнения и гейт</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0405-route-capabilities-namespace-migration/">ADR-0405</a></td>
+<td>Миграция <code>route.toml</code> под namespace capability: структурированная форма <code>[[route.capabilities]]</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0406-pillow-13-blocker-and-criteria/">ADR-0406</a></td>
+<td>Pillow 13: разблокировка пина, streamlit 1.66.1 и критерии приёмки</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0407-production-values-contracts/">ADR-0407</a></td>
+<td>Прод-значения: контракты HS256, WAF allow_hosts, AI-fallback и replica_dsn (волна 22, кластер B3)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0408-workflow-dlq-contract-and-sla-alerting/">ADR-0408</a></td>
+<td>Workflow-DLQ: контракт для исчерпавших попыток шагов + SLA-алертинг (волна 22, кластер B4)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0409-multi-tenant-snapshot-and-credit-pipeline-agents/">ADR-0409</a></td>
+<td>Multi-tenant снапшот (fail-closed tenant-скоуп) и честные агенты credit_pipeline (волна 22, кластер B5)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0410-order-dependent-pollution-final/">ADR-0410</a></td>
+<td>Финальное закрытие order-dependent падений (волна 22, кластер B6)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0411-jwt-rs256-jwks-support/">ADR-0411</a></td>
+<td>RS256/JWKS: поддержка асимметричного режима JWT, генерация ключевой пары и контракт ротации (волна 23, кластер C1)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0412-sidecar-dns-and-endpoint-contracts/">ADR-0412</a></td>
+<td>Service-DNS для sidecar'ов и endpoint-контракты (волна 23, кластер C2)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0413-multi-tenant-snapshot-modes/">ADR-0413</a></td>
+<td>Режимы межtenant-снапшота (single-tenant / per-tenant / service-role)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0414-workflow-step-audit-model/">ADR-0414</a></td>
+<td>Модель аудита шагов workflow (волна 23, кластер C4)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0415-jupyter-hub-provider-and-capability-generators/">ADR-0415</a></td>
+<td>Провайдер capability <code>jupyter.hub</code> и миграция генераторов capability</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0416-capability-skill-checks-and-wildcard-scope/">ADR-0416</a></td>
+<td>Capability-проверка скиллов, честный core-baseline и отказ от wildcard-scope</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0417-tenant-guard-scope-and-external-sessions/">ADR-0417</a></td>
+<td>Границы tenant-guard'а: main-контур, внешние БД и fail-closed</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0418-db-limits-retries-savepoints-and-batch-guards/">ADR-0418</a></td>
+<td>Лимиты выборки, retry на сериализацию, savepoint'ы и гварды batch-шагов (волна 24, кластер F3)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0419-jwks-hardening-sandbox-and-masking/">ADR-0419</a></td>
+<td>JWKS-hardening, Jinja2 sandbox, безопасный pickle и маскирование DSN (волна 24, кластер F4)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0420-db-credential-rotation-and-dead-pool-registrar/">ADR-0420</a></td>
+<td>Ротация кредов БД без рестарта и подключение регистратора пулов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0421-action-permission-enforcement/">ADR-0421</a></td>
+<td>Авторизация на action-поверхности (permissions + admin-префикс)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0422-api-contract-and-cors-csrf-ordering/">ADR-0422</a></td>
+<td>Контракт клиент↔сервер и порядок CORS/CSRF/auth</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0423-openapi-completeness-and-upload-limits/">ADR-0423</a></td>
+<td>Полнота OpenAPI-схемы и лимиты загрузки файлов (кластер F6b-2)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0424-workflow-template-catalog/">ADR-0424</a></td>
+<td>Каталог шаблонов workflow для быстрой разработки (волна 25, кластер P5)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0425-streamlit-portal-api-path-contract/">ADR-0425</a></td>
+<td>Контракт API-путей портала: гейт по <code>pages/</code> + честные панели</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0426-test-isolation-module-object-patching/">ADR-0426</a></td>
+<td>Тестовая изоляция: патч по объекту модуля, без <code>sys.modules.pop</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0427-auth-propagation-ws-graphql/">ADR-0427</a></td>
+<td>Проброс principal/permissions на WS- и GraphQL-поверхности</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0428-tenant-filter-compound-statements/">ADR-0428</a></td>
+<td>Tenant-фильтр для составных запросов: UNION/CTE (D-4, G13)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0429-fail-loud-semantics/">ADR-0429</a></td>
+<td>«Громкая» семантика провала: ошибка не должна выглядеть как успех</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0430-caller-aware-capability-namespace/">ADR-0430</a></td>
+<td>Caller-aware namespace для capability-проверок + гейт деклараций</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0431-workflow-idempotency-and-compensation/">ADR-0431</a></td>
+<td>Идемпотентность внешних вызовов и единая семантика компенсации</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0432-guardrails-metrics-and-webhook-scheduler-endpoints/">ADR-0432</a></td>
+<td>HTTP-поверхности для метрик guardrails и планировщика webhook'ов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0433-workflow-spec-linter-and-internal-activities/">ADR-0433</a></td>
+<td>Линтер workflow-спецификаций и внутренние activity <code>reflect</code>/<code>checkpoint</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0434-dsl-linter-consolidation-and-docs/">ADR-0434</a></td>
+<td>Единый линтер DSL-YAML, error-лог загрузки workflow, экспорт примитивов устойчивости</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0435-strict-capability-gate-and-checkpoint-persistence/">ADR-0435</a></td>
+<td>Строгая проверка ресурсных capability и персистентность checkpoint'ов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0436-dsl-circuit-breaker-and-bulkhead/">ADR-0436</a></td>
+<td>Circuit breaker + bulkhead для внешних вызовов DSL-процессоров</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0437-prompt-versions-endpoints/">ADR-0437</a></td>
+<td>Версии промптов: реестр + HTTP-поверхность + Prompt Lab</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0438-storage-operations-by-key/">ADR-0438</a></td>
+<td>Storage-операции по ключу (list/get/download)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0439-runtime-metrics-endpoints/">ADR-0439</a></td>
+<td>Runtime-метрики: пулы соединений и процессы workflow</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0440-prometheus-sla-rules/">ADR-0440</a></td>
+<td>Prometheus-правила SLA/DLQ для workflow</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0441-infra-release-checklist/">ADR-0441</a></td>
+<td>Инфраструктурный чек-лист релиза и явный <code>audit_clickhouse_enabled</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0442-docker-image-extras-arg/">ADR-0442</a></td>
+<td>Набор extras образа задаётся build-ARG'ом (<code>UV_EXTRAS</code>)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0443-ci-gates-baseline-single-source/">ADR-0443</a></td>
+<td>Пороги блокирующих гейтов берутся из baseline (single source of truth)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0444-helm-secret-placeholder-guard/">ADR-0444</a></td>
+<td>Helm Secret не пропускает плейсхолдеры в прод</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0446-runtime-container-contract/">ADR-0446</a></td>
+<td>Рантайм-контур контейнера: расширения, пулы, healthz-алиас, Vault-refresher</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0447-helm-chart-renderable/">ADR-0447</a></td>
+<td>Helm-chart обязан рендериться; CI-шаг <code>helm lint</code>/<code>helm template</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0448-orm-tenant-context-fail-closed/">ADR-0448</a></td>
+<td>ORM-ветка tenant-изоляции: fail-closed без tenant (вариант А)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0449-processor-declaration-capabilities-enforced/">ADR-0449</a></td>
+<td>Capability из декларации процессора проверяется в рантайме</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0450-layer-violations-paydown/">ADR-0450</a></td>
+<td>План погашения межслойных нарушений (40 → 0) с рэтчетом</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0451-capability-vocabulary-migration/">ADR-0451</a></td>
+<td>Миграция capability-деклараций в vocabulary (план + рэтчет)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0452-mutation-gate-unblocked/">ADR-0452</a></td>
+<td>Mutation-гейт разблокирован и переведён на рэтчет</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0453-grouped-coverage-run/">ADR-0453</a></td>
+<td>Coverage по группам + <code>coverage combine</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0454-audit-write-capability-enforcement/">ADR-0454</a></td>
+<td>Capability <code>audit.write</code>: enforcement процессора + декларации роутов</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0455-infra-automation-for-owner-actions/">ADR-0455</a></td>
+<td>Автоматизация инфраструктурных действий (keypair JWKS, роль BYPASSRLS)</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0456-engine-wide-capability-enforcement/">ADR-0456</a></td>
+<td>Engine-wide enforcement capability в DSL-движке</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0457-extension-resource-registry/">ADR-0457</a></td>
+<td>Реестр ресурсов расширений: инверсия зависимостей <code>src/ → extensions</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0458-asgi-server-owns-shutdown-signals/">ADR-0458</a></td>
+<td>Сигналы остановки принадлежат ASGI-серверу: хук приложения удалён</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../ADR-0305-circuit-breaker-consolidation-purgatory/">ADR-0305</a></td>
+<td>Circuit Breaker consolidation поверх purgatory</td>
+<td><strong>Draft</strong></td>
+</tr>
+<tr>
+<td><a href="../ADR-0346-run-history-store-backfill-catchup/">ADR-0346</a></td>
+<td>Run-history store для backfill/catchup scheduler-триггеров</td>
+<td>ACCEPTED</td>
+</tr>
+<tr>
+<td><a href="../ADR-0347-tenant-isolation-boundary-auto-surface/">ADR-0347</a></td>
+<td>Граница tenant-изоляции для авто-регистрируемой поверхности</td>
+<td>PROPOSED</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong> 242 ADRs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

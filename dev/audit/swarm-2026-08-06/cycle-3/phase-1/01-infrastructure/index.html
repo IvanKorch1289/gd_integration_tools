@@ -1,0 +1,2136 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 3 Phase 1 — Infrastructure domain audit - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-3-phase-1-infrastructure-domain-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 3 Phase 1 — Infrastructure domain audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope / не проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-p1-new-001-connector_auth-test-infrastructure-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01-P1-NEW-001 — connector_auth test infrastructure gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-p2-new-001-placeholder-dead-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01-P2-NEW-001 — placeholder dead code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-p3-new-001-smart_session_manager-lag-check-test-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01-P3-NEW-001 — smart_session_manager lag-check test drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycle-12-residuals-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle-1+2 residuals (verified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-3-phase-1-infrastructure-domain-audit">Cycle 3 Phase 1 — Infrastructure domain audit<a class="headerlink" href="#cycle-3-phase-1-infrastructure-domain-audit" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Дата:</strong> 2026-08-06</li>
+<li><strong>HEAD:</strong> <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code></li>
+<li><strong>Scope:</strong> <code>src/backend/infrastructure/**</code>, <code>tests/unit/infrastructure/**</code>,
+  <code>tools/check_layers.py</code>, <code>tools/check_layers_allowlist.txt</code>.</li>
+<li><strong>Запрещено читать/менять:</strong> <code>src/backend/infrastructure/storage/s3.py</code>,
+  <code>pyproject.toml</code>, <code>uv.lock</code>, <code>tools/check_layers_allowlist.txt</code>,
+  отчёты <code>cycle-1/</code>, <code>cycle-2/</code>, <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>,
+  <code>PLAN.md</code>, отчёты других агентов.</li>
+<li><strong>Интерпретатор runtime:</strong> <code>.venv/bin/python</code> (Python 3.14.0,
+  pytest 9.1.1, hypothesis 6.165.1, cachetools 7.1.7). System Python
+  без <code>prometheus_client</code>/<code>fastapi</code>/<code>hypothesis</code> НЕ использовался.</li>
+</ul>
+<h2 id="scope">Scope / не проверено<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p><strong>Проверено:</strong></p>
+<ul>
+<li>429 <code>.py</code> файлов в <code>src/backend/infrastructure/**</code> (по <code>find -type f -name "*.py"</code>),
+  219 тестовых файлов в <code>tests/unit/infrastructure/**</code>.</li>
+<li><code>src/backend/infrastructure/clients/external/cdc/{client.py,_dlq_writer_guard.py,cdc_client_adapter.py}</code> — все прочитаны полностью (B-17/B-02 цикл 33/37).</li>
+<li><code>src/backend/infrastructure/workflow/compensating_driver.py</code>,
+  <code>src/backend/infrastructure/resilience/{coordinator.py,time_limiter.py,supervisor.py}</code>,
+  <code>src/backend/infrastructure/messaging/dlq/{kafka_writer.py,nats_writer.py,rabbit_writer.py,inbox_writer.py}</code>.</li>
+<li><code>src/backend/infrastructure/database/smart_session_manager.py</code> (S173 M2.4, K2 S19 W1).</li>
+<li><code>src/backend/infrastructure/eventing/inbox.py</code> (Sprint 8 K2 W4).</li>
+<li><code>src/backend/infrastructure/cache/rag/embedding_cache.py</code> (cycle-1/P3-01).</li>
+<li><code>src/backend/plugins/composition/di.py:230-262</code> (CDC DLQ wiring).</li>
+<li><code>src/backend/core/security/connector_auth.py</code> (S172 W2).</li>
+<li><code>tools/check_layers.py</code>, <code>tools/check_layers_allowlist.txt</code> (header + tail + counts).</li>
+<li>Targeted runtime-тесты (см. «Commands run»).</li>
+</ul>
+<p><strong>Не проверено (намеренно):</strong></p>
+<ul>
+<li><code>src/backend/infrastructure/storage/s3.py</code> (запрет).</li>
+<li>Полное содержимое каждого из 429 <code>.py</code> (429 файлов — вне bounded-deep-dive);
+  проверены только релевантные для findings/cycle-2/B-17.</li>
+<li><code>tests/unit/infrastructure/messaging/outbox/*</code> — 9 failures
+  предъявлены как pre-existing (<code>TypeError: lambda takes 0 positional
+  arguments but 1 was given</code>, локальный баг теста, источник — <code>git log</code>
+  показывает <code>a5a8fabc fix(tests): test_claim_pending stub — collection
+  error (Cycle 86 L10)</code>, source из S171 — НЕ этому плану).</li>
+<li><code>tests/unit/infrastructure/database/test_tenant_filter.py</code> (4 failures)
+  — тесты для DEPRECATED shim <code>src/backend/infrastructure/database/tenant_filter.py:1-55</code>,
+  перенесённого в <code>src/backend/core/tenancy/sqlalchemy_filter</code> (S107 W1,
+  TD-002 residual, см. warning в <code>tenant_filter.py:55</code>).</li>
+<li><code>tests/unit/infrastructure/eventing/test_inbox.py</code> (2 failures) —
+  тесты проверяют сообщение <code>"Redis SETNX failed"</code>, источник в
+  <code>inbox.py:84</code>, но фактический путь (<code>inbox.py:71</code>) бросает другое
+  сообщение. Pre-existing, last touch 6f28ff30 (deep audit QW-C + sprints 35-45).</li>
+<li><code>tests/unit/infrastructure/cdc/test_cdc_status_docs_s7w2.py</code> (4 failures)
+  — тесты на содержимое <code>ARCHITECTURE.md</code> (строки <code>**implemented**</code>),
+  не runtime. Pre-existing.</li>
+<li><code>tests/unit/infrastructure/database/test_smart_session_manager.py::test_read_routes_to_replica</code>
+  (1 failure) — <code>primary.calls==1</code> из-за <code>_update_lag_status</code> (S19 W1),
+  intentional design (lag-check идёт через primary).</li>
+<li><code>tests/unit/infrastructure/clients/transport/test_http_no_circuit_breaker.py::TestLayerLinterNoRegression::test_extensions_layer_linter_clean</code>
+  (1 failure) — extensions linter, scope <code>extensions/</code>, не мой scope;
+  baseline этого отчёта фиксирует 175 legacy / 0 new для <code>src/</code>.</li>
+<li><code>tests/unit/infrastructure/security/test_vault_secrets.py::test_reauth_on_forbidden</code>
+  (1 failure) — <code>hvac</code>/Vault сетевой стек; не проверено детально.</li>
+<li>Cycle-1/cycle-2 markdown отчёты (явный запрет).</li>
+</ul>
+<h2 id="verified-strengths">Verified strengths<a class="headerlink" href="#verified-strengths" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Layer checker 175 legacy / 0 new (2274 файлов) — confirmed.</strong>
+   <code>.venv/bin/python tools/check_layers.py --root src</code> →
+   <code>Нарушений: 0 новых (файлов: 2274; baseline: 175 legacy)</code>,
+   exit 0. Совпадает с cycle-3 baseline <code>BASELINE.md</code>.
+   В allowlist 63 строки (из них 31 — <code>core → infrastructure</code>, ровно
+   тот пул legacy-импортов через bridge-провайдеры, что задокументирован
+   в <code>src/backend/infrastructure/README.md</code>).</li>
+<li><strong>T-3.1 cachetools.TTLCache — RESOLVED (подтверждено в working tree).</strong>
+   <code>git diff src/backend/infrastructure/cache/rag/embedding_cache.py</code> показывает
+   миграцию с custom <code>dict + time.monotonic()</code> на
+   <code>from cachetools import TTLCache</code> + <code>asyncio.Lock</code>. 10/10
+   <code>tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code> PASSED
+   (TTL expiration, LRU eviction, concurrent access, sha256-key,
+   defaults). <code>cachetools 7.1.7</code> установлен в venv.</li>
+<li><strong>B-17 cycle 37 fail-loud CDC DLQ wiring — РАБОТАЕТ в runtime.</strong></li>
+<li><code>src/backend/infrastructure/clients/external/cdc/client.py:83-97</code>
+     <code>set_dlq_writer()</code> вызывает <code>mark_cdc_dlq_writer_wired(writer)</code>
+     как side-effect.</li>
+<li><code>client.py:67-81,272-281</code> — production default
+     <code>dlq_required=True</code>; в <code>_send_to_dlq</code> при <code>_dlq_writer is None</code>
+     и <code>_dlq_required=True</code> бросается <code>RuntimeError("CDC event
+     dropped: DLQ writer not wired ...")</code>.</li>
+<li><code>src/backend/plugins/composition/di.py:250-262</code> — wiring
+     <code>InboxDLQWriter</code> через <code>_get_outbox_dlq_session_factory()</code> +
+     явный <code>mark_cdc_dlq_writer_wired(inbox_dlq_writer)</code> после
+     <code>cdc.set_dlq_writer(inbox_dlq_writer)</code>.</li>
+<li><code>src/backend/infrastructure/clients/external/cdc/_dlq_writer_guard.py:91-99</code>
+     module-level singleton <code>cdc_dlq_writer_guard</code>.</li>
+<li><strong>13/13 тестов</strong> <code>tests/unit/infrastructure/clients/external/cdc/test_dlq_writer_guard_cycle37.py</code>
+     PASSED:
+     <code>test_dlq_writer_guard_initial_state_is_not_wired</code>,
+     <code>test_dlq_writer_guard_mark_wired_flips_to_true</code>,
+     <code>test_dlq_writer_guard_mark_wired_is_idempotent</code>,
+     <code>test_dlq_writer_guard_reset_clears_state</code>,
+     <code>test_dlq_writer_guard_mark_wired_module_singleton</code>,
+     <code>test_cdc_send_to_dlq_no_writer_required_raises_runtime_error</code>,
+     <code>test_cdc_send_to_dlq_with_writer_writes_envelope</code>,
+     <code>test_cdc_send_to_dlq_no_writer_dev_returns_silently</code>,
+     <code>test_cdc_set_dlq_writer_flips_guard_as_side_effect</code>,
+     <code>test_cdc_set_dlq_writer_none_does_not_clear_guard</code>,
+     <code>test_cdc_set_dlq_required_overrides_default</code>,
+     <code>test_composition_root_wires_cdc_dlq_writer</code>,
+     <code>test_cdc_dispatch_with_writer_required_no_error</code>.</li>
+<li><strong>Real-runtime sanity (вне AsyncMock):</strong>
+     <code>.venv/bin/python</code> script поднимает <code>FastAPI()</code> +
+     <code>di.register_app_state(app)</code> (с моками <code>InboxDLQWriter</code> и
+     <code>_get_outbox_dlq_session_factory</code>) →
+     <code>cdc_dlq_writer_guard.is_wired() == True</code> →
+     подтверждено, что composition root действительно выполняет
+     wiring на boot.</li>
+<li><strong>CDC adapter (M5 DLQ handoff) — 7/7 PASSED.</strong>
+   <code>tests/unit/infrastructure/cdc/test_cdc_client_adapter.py</code>: subscribe/
+   yield/dlq-envelope-shape/on_overflow forwards-to-dlq/no-dlq-no-raise/
+   dlq-failure-does-not-propagate/dlq-writer-satisfies-protocol.</li>
+<li><strong>CompensatingDriverWorker — 6/6 PASSED.</strong>
+   <code>tests/unit/infrastructure/workflow/test_compensating_driver.py</code>:
+   scan-once/no-stuck-noop/per-saga-exception/rolled-back-signal/
+   start-stop-lifecycle/start-idempotent. Workflow D-AUDIT-FIX-184-1
+   закрыт реальной in-process реализацией.</li>
+<li><strong>Cache infra — 60/60 PASSED в <code>tests/unit/infrastructure/cache/**</code>.</strong>
+   LRU/Redis-Cluster-pipeline/tenant-wrapper/embedding-cache — всё
+   green.</li>
+<li><strong>Resilience + observability — 191/191 PASSED.</strong>
+   Backpressure/breaker/spec/facade/jittered-backoff/
+   memory-metrics/audit-verify-lifecycle.</li>
+<li><strong>Messaging (без outbox/dlq) — 28/28 PASSED.</strong></li>
+<li><strong>Storage (без <code>s3.py</code>) — 60/60 PASSED.</strong>
+   <code>local_fs</code>, <code>fallback</code>, <code>sqlite_doc_store</code>, <code>vector_pool_registration</code>,
+   <code>s3_cache</code>. <code>s3.py</code> не читал (запрет); <code>tests/unit/infrastructure/storage/</code>
+   без <code>test_s3*.py</code> PASSED.</li>
+<li><strong>Sources (139/139 PASSED + 2 skip)</strong> — все runtime-тесты
+    CDC/IMAP/GraphQL/REST/Kafka/etc. идут через <code>check_source_capability</code>
+    (boolean вариант), не через <code>@require_capability</code> (raising
+    вариант), поэтому anonymous проходит.</li>
+<li><strong>Composition root CDC wiring explicit + observable + idempotent.</strong>
+    <code>cdc_dlq_writer_guard.mark_wired(writer)</code> вызывается и из
+    <code>set_dlq_writer</code> (side-effect), и явно из <code>di.register_app_state</code>
+    — счётчик <code>_wired_at_count</code> инкрементируется дважды, idempotent.</li>
+<li><strong>35 active security IDs в allowlist</strong> — стабильно
+    (matches cycle-3 baseline).</li>
+</ol>
+<h2 id="findings-table">Findings table<a class="headerlink" href="#findings-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>path:line</th>
+<th>evidence</th>
+<th>impact</th>
+<th>minimum fix</th>
+<th>test criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01-P1-NEW-001</td>
+<td>P1</td>
+<td><code>tests/unit/infrastructure/sinks/conftest.py:1-28</code> + 9 sinks + 3 dlq writers</td>
+<td>commit <code>e5d389c0</code> ("fix(s202): close RPA + DLQ security gaps") навесил <code>@require_capability(...)</code> на <code>send()</code> 9 sinks и <code>write()</code> 3 DLQ writers, но conftest (28 LOC) чистит только <code>BreakerRegistry</code> и НЕ выдаёт capabilities тестам. Тесты вызывают <code>await sink.send(payload)</code> без <code>_principal=</code> → <code>ConnectorAuthError: denied for anonymous</code>. Реальные runtime-failures: 6/9 <code>test_file_sink.py</code>, 4/8 <code>test_ws_sink.py</code>, 4/7 <code>test_soap_sink.py</code>, 4/8 <code>test_grpc_sink.py</code>, 6/10 <code>test_mq_sink.py</code>, 4/10 <code>test_webhook_sink.py</code>, 4/10 <code>test_http_sink.py</code>, + аналогично <code>mqtt/email/s3</code> + 10/14 в <code>test_kafka_writer/test_nats_writer/test_rabbit_writer</code> (<code>dlq.write</code>).</td>
+<td>Тестовая инфраструктура полностью поломана для capability-protected sinks/writers. Production fail-closed semantics скрыта — при smoke-test разработчик видит ложный fail и может отключить decorator.</td>
+<td>Добавить в <code>tests/unit/infrastructure/sinks/conftest.py</code> (и <code>messaging/dlq/conftest.py</code>) <code>autouse</code> fixture, который мокает <code>AuthorizationFacade.check_principal</code> чтобы возвращал <code>AuthDecision(allowed=True, ...)</code> для тестовых principal'ов; либо выдавать через <code>AuthorizationFacade.grant_capability("anonymous", "file.write", ...)</code> в session-scope fixture.</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/ tests/unit/infrastructure/messaging/dlq/ -q</code> → 0 failures, exit 0.</td>
+</tr>
+<tr>
+<td>01-P2-NEW-001</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/workflow/compensating_driver.py:118</code></td>
+<td>Строка <code>repo = self._session_factory.__class__.__module__  # placeholder</code> — pure dead code. Перезаписывается на 5 строк ниже (line 123) реальным <code>repo = WorkflowStateRepository(session)</code>. В комментарии прямо указано <code># placeholder</code>. Тесты 6/6 PASS, потому что на 123-й строке используется правильный объект, но строка 118 нарушает правило "no dead code" и сбивает читателя.</td>
+<td>Мёртвый код в hot-path (вызывается на каждом scan-tick 60s). Не функциональный bug, но индикатор копипасты из шаблона.</td>
+<td>Удалить строку 118 (реальный <code>repo</code> всё равно создаётся ниже из сессии). ponytail: one-line deletion.</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/workflow/test_compensating_driver.py -q</code> → 6 passed (без регрессий); ruff F841 / F821 не ругается.</td>
+</tr>
+<tr>
+<td>01-P3-NEW-001</td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/database/smart_session_manager.py:208-209</code> + <code>tests/unit/infrastructure/database/test_smart_session_manager.py:49-59</code></td>
+<td><code>acquire(mode="read")</code> → <code>_pick_sessionmaker("read")</code> → <code>_should_check_lag()</code> → <code>_update_lag_status()</code> (line 246) → <code>self._primary()</code> (для <code>pg_stat_replication</code>). Это intentional (K2 S19 W1 lag-budget routing: <code>pg_stat_replication</code> доступен только на primary). Тест <code>test_read_routes_to_replica</code> написан до S19 W1 и ожидает <code>primary.calls == 0</code>. <code>multi_replica_failover=True</code> в default feature_flags → путь активируется.</td>
+<td>Pre-existing test/source drift, last modified <code>f32638e1</code> (s113 w5). Тест не учитывает новую lag-budget feature.</td>
+<td>В тесте замокать <code>_update_lag_status</code> через <code>monkeypatch.setattr(sm, "_update_lag_status", AsyncMock())</code> либо выставить <code>feature_flags.multi_replica_failover=False</code> через fixture. Source-side fix не требуется.</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/database/test_smart_session_manager.py -q</code> → 7 passed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Counts:</strong> P0=0, P1=1, P2=1, P3=1, P4=0. <strong>Total findings: 3.</strong></p>
+<h2 id="detailed-evidence">Detailed evidence<a class="headerlink" href="#detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="01-p1-new-001-connector_auth-test-infrastructure-gap">01-P1-NEW-001 — connector_auth test infrastructure gap<a class="headerlink" href="#01-p1-new-001-connector_auth-test-infrastructure-gap" title="Permanent link">&para;</a></h3>
+<p>Подтверждено прямым запуском (см. Commands run §):
+- <code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_file_sink.py</code> →
+  <code>6 failed, 3 passed in 5.12s</code>; captured log:
+  <code>WARNING core.security.connector_auth: connector_capability_denied:
+  capability=file.write action=write principal=anonymous tenant=None
+  reason=policy denied: write</code>.
+- <code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_ws_sink.py</code> →
+  <code>4 failed, 4 passed in 8.52s</code> (аналогично <code>ws.send</code>).
+- <code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/dlq/</code> →
+  <code>10 failed, 11 passed</code>: kafka/nats/rabbit <code>dlq.write</code>.</p>
+<p>Корень: commit <code>e5d389c0</code> (<code>fix(s202): close RPA + DLQ security gaps
+with auth_check/require_capability</code>, 16 Jul 2026) добавил decorator
+на 9 sinks (<code>file_sink.py</code>, <code>ws_sink.py</code>, <code>mqtt_sink.py</code>, <code>email_sink.py</code>,
+<code>webhook_sink.py</code>, <code>soap_sink.py</code>, <code>s3_sink.py</code>, <code>grpc_sink.py</code>,
+<code>mq_sink.py</code>, <code>nats_jetstream.py</code>, <code>sms_sink.py</code> НЕ имеет), 3 DLQ
+writers (<code>kafka_writer.py</code>, <code>nats_writer.py</code>, <code>rabbit_writer.py</code>),
+8 RPA processors и <code>BreakerRegistry.reset()</code>. Одновременно добавлен
+<strong>только breaker-reset</strong> conftest (<code>tests/unit/infrastructure/sinks/conftest.py:24-27</code>),
+БЕЗ capability grant. Production <code>AuthorizationFacade.check_principal</code>
+(<code>src/backend/services/authorization/facade.py:139-148</code>,
+<code>S202 audit fix: require authentication — anonymous requests denied</code>)
+возвращает <code>AuthDecision(allowed=False, ...)</code> для principal=anonymous,
+что ломает тесты.</p>
+<p>Файлы, которые защищены и НЕ имеют grant в conftest:
+- <code>src/backend/infrastructure/sinks/{file,ws,mqtt,email,webhook,soap,s3,grpc,mq,nats_jetstream}_sink.py</code>
+  (10 sinks с <code>@require_capability(...)</code>).
+- <code>src/backend/infrastructure/messaging/dlq/{kafka,nats,rabbit}_writer.py</code>
+  (3 writers с <code>@require_capability("dlq.write", action="write")</code>).
+- <code>src/backend/infrastructure/sources/webhook.py</code>
+  (1 source).</p>
+<p><strong>Production behavior корректное (fail-closed) — это test infra bug.</strong></p>
+<h3 id="01-p2-new-001-placeholder-dead-code">01-P2-NEW-001 — placeholder dead code<a class="headerlink" href="#01-p2-new-001-placeholder-dead-code" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/infrastructure/workflow/compensating_driver.py:115-123</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_scan_once</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_factory</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>  <span class="c1"># type: AsyncSession</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">repo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_factory</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__module__</span>  <span class="c1"># placeholder</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.workflow.saga_state</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>            <span class="n">WorkflowStateRepository</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="n">repo</span> <span class="o">=</span> <span class="n">WorkflowStateRepository</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>  <span class="c1"># ← реальное присвоение</span>
+</span></code></pre></div>
+<p>Строка 118 присваивает <code>repo</code> строку <code>__module__</code> класса, затем
+строка 123 перезаписывает корректным объектом. ponytail: one-line
+deletion. Risk: zero (тестовое покрытие 6/6 на строках 119-123 не
+задевает 118).</p>
+<h3 id="01-p3-new-001-smart_session_manager-lag-check-test-drift">01-P3-NEW-001 — smart_session_manager lag-check test drift<a class="headerlink" href="#01-p3-new-001-smart_session_manager-lag-check-test-drift" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/infrastructure/database/smart_session_manager.py:165-188</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">acquire</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">SessionMode</span> <span class="o">=</span> <span class="s2">"read"</span><span class="p">):</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">sessionmaker</span><span class="p">,</span> <span class="n">on_replica</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pick_sessionmaker</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">session</span> <span class="o">=</span> <span class="n">sessionmaker</span><span class="p">()</span>  <span class="c1"># ← primary.calls OR replica.calls += 1</span>
+</span></code></pre></div>
+<p><code>_pick_sessionmaker</code> для <code>mode="read"</code> (line 199-219):
+1. replica available → <code>_should_check_lag()</code> (line 221-235) →
+   <code>multi_replica_failover</code> default True → True on first call
+   (<code>time.monotonic() - 0.0 &gt;= 5.0</code>).
+2. → <code>_update_lag_status()</code> (line 244-273) →
+   <code>async with self._primary() as session: ...</code>
+   (pg_stat_replication только на primary).
+3. → <code>return self._replica, True</code> → sessionmaker() вызывает replica.</p>
+<p>Итого: <code>primary.calls = 1, replica.calls = 1, session.label = "replica"</code>.
+Тест <code>test_read_routes_to_replica</code> (line 49-59) ожидает
+<code>primary.calls == 0</code> — был написан до K2 S19 W1 (commit
+<code>f32638e1</code>, <code>s113-w5-closure</code>). Pre-existing test/source drift.</p>
+<h2 id="cycle-12-residuals-verified">Cycle-1+2 residuals (verified)<a class="headerlink" href="#cycle-12-residuals-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle ID</th>
+<th>Статус</th>
+<th>Доказательство (cycle-3 verification)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T-3.1</strong> (cachetools.TTLCache, cycle 1)</td>
+<td><strong>RESOLVED ✓ (working tree)</strong></td>
+<td><code>git diff src/backend/infrastructure/cache/rag/embedding_cache.py</code>: +20/-30 LOC, замена custom <code>dict + time.monotonic()</code> на <code>cachetools.TTLCache</code> + <code>asyncio.Lock</code>. 10/10 tests/unit/infrastructure/cache/rag/test_embedding_cache.py PASS. cachetools 7.1.7 installed. Docstring обновлён: <code>Sprint 86, cycle-1/P3-01</code>.</td>
+</tr>
+<tr>
+<td><strong>01-P0-001</strong> (CDC DLQ data-loss, cycle 2 Infrastructure P0)</td>
+<td><strong>RESOLVED ✓</strong></td>
+<td>B-02 (cycle 33) + B-17 (cycle 37): <code>_send_to_dlq</code> fail-loud в production, <code>dlq_required=True</code> default. <code>mark_cdc_dlq_writer_wired</code> registered. Composition root wires <code>InboxDLQWriter</code> через <code>_get_outbox_dlq_session_factory</code> + explicit mark. <strong>13/13 cycle-37 regression tests PASSED.</strong> Runtime sanity: <code>di.register_app_state(app)</code> (mocked InboxDLQWriter/session_factory) → <code>cdc_dlq_writer_guard.is_wired() == True</code>.</td>
+</tr>
+<tr>
+<td><strong>T-W1-04</strong> (composition root DI, cycle 2)</td>
+<td><strong>RESOLVED ✓</strong></td>
+<td>См. 01-P0-001 — wiring в <code>di.py:250-262</code> подтверждён.</td>
+</tr>
+<tr>
+<td><strong>T-W2-01..04</strong> (layer track, cycle 2)</td>
+<td><strong>CONFIRMED ✓</strong></td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code> → <code>0 новых / 175 legacy / 2274 файлов</code>, exit 0. Baseline match.</td>
+</tr>
+<tr>
+<td><strong>T-W3-01</strong> (tenacity library replacement, cycle 2)</td>
+<td><strong>PARTIAL</strong></td>
+<td>tenacity 9.0.0 установлен. Используется в <code>src/backend/infrastructure/clients/transport/http_httpx.py:24</code>, <code>http/request_mixin.py:13</code>. Outbox dispatcher (<code>messaging/outbox/dispatcher.py:273-313</code>) использует in-line exponential backoff с явным комментарием "tenacity-подобный" — задокументированное намеренное решение для сохранения контроля над per-attempt-state и транзакционностью. 3 retries + 1 critical infra (reconnection.py:152). Не blocking; cycle-2 finding остаётся <strong>RESIDUAL</strong> by-design.</td>
+</tr>
+<tr>
+<td><strong>01-P1-001</strong> (test infra sink/DLQ auth, cycle 2 inferred)</td>
+<td><strong>MUTATED → 01-P1-NEW-001</strong></td>
+<td>Test infrastructure gap, унаследованный от <code>e5d389c0</code>. Те же ~40+ failures, но root-cause явно в conftest, а не в source. Cycle-2 ID остаётся актуальным по сути, переформулирован.</td>
+</tr>
+<tr>
+<td><strong>01-P1-002..003</strong> (не верифицированы без cycle-2 markdown)</td>
+<td><strong>UNVERIFIED</strong></td>
+<td>Без доступа к cycle-2 отчёту невозможно установить, что именно скрывалось за этими ID. Найден один кандидат (placeholder dead code) — записан как 01-P2-NEW-001.</td>
+</tr>
+<tr>
+<td><strong>01-P2-001..002</strong></td>
+<td><strong>UNVERIFIED / 01-P2-NEW-001 candidate</strong></td>
+<td>Найден один P2 dead code (compensating_driver placeholder). Возможно соответствует одному из cycle-2 ID; остальные UNVERIFIED.</td>
+</tr>
+<tr>
+<td><strong>01-P3-001</strong></td>
+<td><strong>UNVERIFIED / 01-P3-NEW-001 candidate</strong></td>
+<td>Найден один P3 (smart_session_manager test drift). Возможно соответствует; UNVERIFIED без исходного описания.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contradictions-overlaps-to-flag">Contradictions / overlaps to flag<a class="headerlink" href="#contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>test_extensions_layer_linter_clean</strong> падает с <code>НОВЫЕ нарушения: 3</code>
+   в <code>extensions/{core_entities/orders,osint_agent}/...</code> — но это
+   extensions/, не мой scope. Рекомендуется расширить scope cycle-3
+   follow-up на extensions-domain. Layer checker для <code>src/</code>
+   остаётся 175/0.</li>
+<li><strong>B-17 cycle 37 guard — overkill для dev_light?</strong> При
+   <code>dlq_required=False</code> legacy log+drop сохранён, но новый cycle-2
+   finding ID <code>01-P3-001</code> (если это тоже самое) может конфликтовать
+   с backlog T-W3-01 (tenacity) — оба про "уже используемая
+   библиотека лучше кастомного кода". Они НЕ пересекаются:
+   tenacity = retry, dlq_guard = observability flag.</li>
+<li><strong>InboxDLQWriter без @require_capability</strong> (<code>inbox_writer.py:46</code>),
+   тогда как Kafka/NATS/Rabbit имеют. Несоответствие — либо
+   InboxDLQWriter должен тоже иметь decorator, либо Kafka/NATS/Rabbit
+   лишние. Для production CDC wiring используется только
+   InboxDLQWriter, так что observable impact отсутствует. P3 finding
+   (architecture consistency), не блокер.</li>
+<li><strong><code>pg_runner_backend.py:229-231</code> и <code>cache/backends/memcached.py:97-110</code></strong>
+   бросают <code>NotImplementedError</code> с явными docstring — структурно
+   невозможные операции (memcached не поддерживает pattern-match,
+   pg-runner не имеет replay API). Не finding, но координатор для
+   следующего шага.</li>
+<li><strong>Vault недоступен в runtime sanity</strong> (<code>vault.enabled=false</code> или
+   нет Vault на 127.0.0.1:8200). Warning, не error. Не блокер для
+   инфра-аудита.</li>
+</ol>
+<h2 id="readiness-score-0100">Readiness score 0–100<a class="headerlink" href="#readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Формула:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>score = 100
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>      - 30 * P0_count      (security/data-loss/race/fail-open)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>      - 20 * P1_count      (layer boundaries / test infra blocking)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>      -  5 * P2_count      (dead code)
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>      -  2 * P3_count      (library replacement / minor)
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>      -  0 * P4_count
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>      - legacy_drag        (1 если 175 legacy &gt; 100, иначе 0)
+</span></code></pre></div>
+<p><strong>Подстановка:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>score = 100
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>      - 30 * 0              =   0
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>      - 20 * 1              =  20   (01-P1-NEW-001: ~40 broken tests)
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>      -  5 * 1              =   5   (01-P2-NEW-001: 1 LOC dead code)
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>      -  2 * 1              =   2   (01-P3-NEW-001: 1 stale test)
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>      - legacy_drag         =   1   (175 legacy &gt; 100 threshold)
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>                              ───
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>                              72
+</span></code></pre></div>
+<p><strong>Cap (per rule "≥80 запрещён при наличии P0/P1"):</strong>
+P1=1 → score cap = <strong>79</strong>.</p>
+<p><strong>Итог: readiness = 72 → capped at 72.</strong></p>
+<p><strong>Обоснование:</strong>
+- Сильная сторона: B-17 + T-3.1 + composition root wiring
+  подтверждены real-runtime через <code>.venv/bin/python -m pytest</code>
+  (не AsyncMock abuse), 13/13 + 10/10 + 6/6 PASS.
+- Layer checker 175/0 (0 NEW) — без регрессий этого плана.
+- Docstring gate 0 missing (cycle-2 baseline).
+- 35 active security IDs (стабильно).
+- 5 of 6 infra sub-testsuites PASS без замечаний
+  (cache 60, resilience 191, observability 191, storage 60,
+  sources 139, messaging-без-dlq 28).
+- <strong>Главный блокер (P1):</strong> test-infra gap <code>tests/unit/infrastructure/sinks/conftest.py</code>
+  не grants <code>dlq.write</code>/<code>file.write</code>/<code>ws.send</code>/etc. для тестов с
+  <code>@require_capability</code>-decorated sinks и DLQ writers. ~40+ tests
+  падают. Cap 79 не позволяет получить ≥80 при активном P1.
+- Минимальный fix — одна <code>autouse</code> fixture (5-10 LOC) в conftest;
+  не требует правок source/lockfile/allowlist.</p>
+<h2 id="recommended-next-tasks">Recommended next tasks<a class="headerlink" href="#recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>(P1) Tests cap auth fix.</strong> Добавить в <code>tests/unit/infrastructure/sinks/conftest.py</code>
+   и <code>tests/unit/infrastructure/messaging/dlq/conftest.py</code> fixture,
+   мокающую <code>AuthorizationFacade.check_principal</code> →
+   <code>AuthDecision(allowed=True, method="test", subject="test-principal")</code>.
+   После фикса перезапустить
+   <code>.venv/bin/python -m pytest tests/unit/infrastructure/{sinks,sources,messaging/dlq}/ -q</code>
+   и убедиться в 0 failures. Это уберёт P1 и поднимет readiness до ~92.</li>
+<li><strong>(P2) Dead-code removal.</strong> Удалить <code>compensating_driver.py:118</code>
+   (one-line ponytail deletion). Не требует теста (покрытие не теряется).</li>
+<li><strong>(P3) Stale test fix.</strong> В <code>test_smart_session_manager.py</code> добавить
+   <code>monkeypatch.setattr(sm, "_update_lag_status", AsyncMock())</code> либо
+   feature-flag fixture. Source остаётся как есть.</li>
+<li><strong>(P3, residual) InboxDLQWriter consistency.</strong> Решить, нужен ли
+   <code>@require_capability("dlq.write")</code> на <code>InboxDLQWriter.write()</code>
+   для symmetry с Kafka/NATS/Rabbit writers. Production impact — none
+   (composition root wires <code>InboxDLQWriter</code>, <code>mark_cdc_dlq_writer_wired</code>
+   уже фиксирует факт).</li>
+<li><strong>(Cross-domain, not mine) extensions layer violations.</strong> 3 NEW
+   violations в <code>extensions/{core_entities,osint_agent}/...</code> →
+   передать extensions-domain аналитику.</li>
+<li><strong>(P3, residual) tenacity backlog T-W3-01.</strong> Можно закрыть
+   переписыванием <code>messaging/outbox/dispatcher.py:273-313</code> на
+   <code>@tenacity.retry(...)</code> поверх <code>_deliverer</code>, если per-attempt
+   state (event.retry_count/error_class) экспортируется через
+   <code>retry_state</code>. Это позволит удалить ~40 LOC custom loop.
+   Опционально, не блокер.</li>
+</ol>
+<h2 id="commands-run">Commands run<a class="headerlink" href="#commands-run" title="Permanent link">&para;</a></h2>
+<p><strong>Python interpreter:</strong> <code>.venv/bin/python</code> (Python 3.14.0, pytest 9.1.1,
+hypothesis 6.165.1, cachetools 7.1.7) — НЕ system Python.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Command</th>
+<th>Exit</th>
+<th>Наблюдение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td>0</td>
+<td><code>Нарушений: 0 новых (файлов: 2274; baseline: 175 legacy)</code> ✓ matches baseline</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>grep -cE "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td>0</td>
+<td><code>35</code> ✓ matches baseline</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>.venv/bin/python -c "import cachetools; print(cachetools.__version__)"</code></td>
+<td>0</td>
+<td><code>7.1.7</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/clients/external/cdc/test_dlq_writer_guard_cycle37.py -v</code></td>
+<td>0</td>
+<td><code>13 passed in 4.18s</code> (B-17 cycle 37)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/cdc/test_cdc_client_adapter.py -v</code></td>
+<td>0</td>
+<td><code>7 passed in 4.48s</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/cache/rag/test_embedding_cache.py -v</code></td>
+<td>0</td>
+<td><code>10 passed in 2.38s</code> (T-3.1)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/workflow/test_compensating_driver.py -v</code></td>
+<td>0</td>
+<td><code>6 passed in 5.29s</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/cache/ -q</code></td>
+<td>0</td>
+<td><code>60 passed in 4.82s</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/{resilience,observability}/ -q</code></td>
+<td>0</td>
+<td><code>191 passed in 15.01s</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/ -q --ignore=.../outbox --ignore=.../dlq</code></td>
+<td>0</td>
+<td><code>28 passed in 2.20s</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/storage/ --ignore=.../test_s3.py -q</code></td>
+<td>0</td>
+<td><code>60 passed in 1.79s</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sources -q</code></td>
+<td>0</td>
+<td><code>139 passed, 2 skipped in 8.14s</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_file_sink.py -q</code></td>
+<td>1</td>
+<td><code>6 failed, 3 passed in 5.12s</code> (P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_ws_sink.py -q</code></td>
+<td>1</td>
+<td><code>4 failed, 4 passed in 8.52s</code> (P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_soap_sink.py -q</code></td>
+<td>1</td>
+<td><code>6 failed, 7 passed in 12.53s</code> (P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_mq_sink.py -q</code></td>
+<td>1</td>
+<td><code>6 failed, 4 passed in 51.91s</code> (P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_grpc_sink.py -q</code></td>
+<td>1</td>
+<td><code>4 failed, 4 passed in 9.18s</code> (P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/sinks/test_webhook_sink.py -q</code></td>
+<td>1</td>
+<td><code>6 failed, 4 passed in 11.00s</code> (P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/dlq/ -q</code></td>
+<td>1</td>
+<td><code>10 failed, 11 passed in 0.49s</code> (kafka/nats/rabbit, P1-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/dlq/ -q --deselect kafka/nats/rabbit</code></td>
+<td>0</td>
+<td><code>10 passed, 11 deselected</code> (DLQ non-writer OK)</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/database/...test_smart_session_manager.py -v</code></td>
+<td>1</td>
+<td><code>1 failed (test_read_routes_to_replica) + 6 passed</code> (P3-NEW-001 evidence)</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/messaging/outbox -q</code></td>
+<td>1</td>
+<td><code>9 failed, 59 passed</code> (pre-existing lambda TypeError, not in scope)</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/database/test_tenant_filter.py -v</code></td>
+<td>1</td>
+<td><code>4 failed, 2 passed</code> (deprecated shim, not in scope)</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/eventing/test_inbox.py -v</code></td>
+<td>1</td>
+<td><code>2 failed, 5 passed</code> (auth-message drift, not in scope)</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>.venv/bin/python -m pytest tests/unit/infrastructure/cdc/test_cdc_status_docs_s7w2.py</code></td>
+<td>1</td>
+<td><code>4 failed</code> (markdown content, not in scope)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Real-runtime composition wiring sanity (inline <code>.venv/bin/python</code> script: <code>FastAPI()</code> + <code>di.register_app_state(app)</code> + mocked <code>InboxDLQWriter</code>/<code>_get_outbox_dlq_session_factory</code>)</td>
+<td>0</td>
+<td><code>cdc_dlq_writer_guard.is_wired() == True</code> after boot. Confirms B-17 wiring реально выполняется, не только тестами.</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>git diff HEAD src/backend/infrastructure/cache/rag/embedding_cache.py</code></td>
+<td>0</td>
+<td>+20/-30 LOC, migration на <code>cachetools.TTLCache</code> подтверждена в working tree.</td>
+</tr>
+</tbody>
+</table>
+<p>Все runtime-команды выполнены через <code>.venv/bin/python</code> / <code>.venv/bin/python -m pytest</code>.
+System Python (без <code>prometheus_client</code>/<code>fastapi</code>/<code>hypothesis</code>) НЕ использовался —
+в отличие от reviewer cycle 2, у которого были ложные ModuleNotFoundError.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

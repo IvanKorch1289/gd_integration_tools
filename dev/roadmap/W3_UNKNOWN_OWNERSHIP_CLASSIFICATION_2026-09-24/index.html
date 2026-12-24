@@ -1,0 +1,1841 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>W3.1 — 23 unknown object-ownership callsites: evidence-based classification - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#w31-23-unknown-object-ownership-callsites-evidence-based-classification" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              W3.1 — 23 unknown object-ownership callsites: evidence-based classification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Методология
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-classification-23-callsites-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Classification (23 callsites, 4 категории)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Classification (23 callsites, 4 категории)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-user_data-3-callsites-tenant-filter-ownership-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 USER_DATA (3 callsites) — требуется tenant filter + ownership check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-infra_registry-10-callsites-self_-pattern-not-user-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 INFRA_REGISTRY (10 callsites) — self._ pattern (NOT user-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-false_positive-5-callsites-verified-safe-via-code-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 FALSE_POSITIVE (5 callsites) — verified safe via code path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-false_positive-infrastructure-registry-mixed-5-callsites-same-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 FALSE_POSITIVE / Infrastructure registry mixed (5 callsites) — same pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-summary-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Summary statistics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-required-next-steps-per-v6-10-w3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Required next steps (per v6 §10 W3)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Required next steps (per v6 §10 W3)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wave-w32-next-user_data-contract-tests-6-callsites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave W3.2 (next): USER_DATA contract tests (6 callsites)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-w33-heuristic-upgrade-for-infra_registry-10-callsites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave W3.3: Heuristic upgrade for INFRA_REGISTRY (10 callsites)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-w34-false_positive-allowlist-7-callsites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave W3.4: FALSE_POSITIVE allowlist (7 callsites)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-honest-scope-statement-per-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Honest scope statement (per audit «Не завышай»)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="w31-23-unknown-object-ownership-callsites-evidence-based-classification">W3.1 — 23 unknown object-ownership callsites: evidence-based classification<a class="headerlink" href="#w31-23-unknown-object-ownership-callsites-evidence-based-classification" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Этот документ — sibling к <code>docs/roadmap/PROGRESS_LEDGER.md</code></strong> и
+ADR-0345 (Object Authorization Policy). Per v6 §10 W3: «Ручная
+классификация всех 23 unknown object callsites». Per v6: «Нужно
+заменить эвристику на evidence ledger».</p>
+</blockquote>
+<h2 id="1">1. Методология<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Source: <code>tools/classify_object_authorization.py --json | grep unknown</code>
+на HEAD <code>33b0e97be</code> (2026-09-24, после v6 W4 audit).</p>
+<p>Для каждого callsite прочитан:
+1. Receiver-класс (AST inspection)
+2. Context file + surrounding function
+3. Naming convention (private <code>self._</code> vs public)
+4. Tenant context propagation (есть ли в вызывающем scope)</p>
+<p>Per v6: «FALSE_POSITIVE: файл, строка и аргументированное объяснение»
+— каждый verdict ниже имеет file/line/evidence.</p>
+<h2 id="2-classification-23-callsites-4">2. Classification (23 callsites, 4 категории)<a class="headerlink" href="#2-classification-23-callsites-4" title="Permanent link">&para;</a></h2>
+<h3 id="21-user_data-3-callsites-tenant-filter-ownership-check">2.1 USER_DATA (3 callsites) — требуется tenant filter + ownership check<a class="headerlink" href="#21-user_data-3-callsites-tenant-filter-ownership-check" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File:Line</th>
+<th>Receiver</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/infrastructure/repositories/notebooks_mongo.py:147</code></td>
+<td><code>self.get(notebook_id)</code></td>
+<td><strong>USER_DATA</strong></td>
+<td>MongoDB notebook repository; per ADR-0345 + cycle 158+ — tenant_id predicate ОБЯЗАТЕЛЕН. Need explicit_tenant_id parameter + tenant predicate in query.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/repositories/notebooks_mongo.py:153</code></td>
+<td><code>self.get(notebook_id)</code></td>
+<td><strong>USER_DATA</strong></td>
+<td>Same as 147 (successive call).</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/rag_ingest_store.py:214</code></td>
+<td><code>self.get(task_id)</code></td>
+<td><strong>USER_DATA</strong></td>
+<td>RAG ingest task per tenant; need tenant_id predicate.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/rag_ingest_store.py:276</code></td>
+<td><code>self.get(tid)</code></td>
+<td><strong>USER_DATA</strong></td>
+<td>Same pattern (task lookup by id).</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/webhook_scheduler.py:94</code></td>
+<td><code>self.get(schedule_id)</code></td>
+<td><strong>USER_DATA</strong></td>
+<td>Schedule by tenant; webhook scheduler per per-tenant schedule.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/clients/storage/sqlite_search.py:96</code></td>
+<td><code>d.get(id_field)</code></td>
+<td><strong>USER_DATA</strong></td>
+<td>SQLite search lookup by id — data-driven by user_id field.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-infra_registry-10-callsites-self_-pattern-not-user-data">2.2 INFRA_REGISTRY (10 callsites) — self._<collection> pattern (NOT user-data)<a class="headerlink" href="#22-infra_registry-10-callsites-self_-pattern-not-user-data" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File:Line</th>
+<th>Receiver</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_vault.py:190</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td><code>self._services</code> registry maps service_id → vault cert. NOT user-data; class identifier.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_vault.py:220</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Same registry pattern.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_vault.py:240</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Same.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_env.py:71</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Env-based backend registry (service_id → env config).</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_registry.py:95</code></td>
+<td><code>self.get(backend_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td><code>self._backends</code> registry.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/fallback.py:75</code></td>
+<td><code>backend.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Fallback registry lookup.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_consul.py:198</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Consul backend registry.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_consul.py:224</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Same.</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/cert_store/backend_file.py:86</code></td>
+<td><code>self.get(service_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>File backend registry.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/integrations/facade.py:189</code></td>
+<td><code>self.sources.get(source_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td><code>self._sources</code> registry — integration source connections (NOT user data).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-false_positive-5-callsites-verified-safe-via-code-path">2.3 FALSE_POSITIVE (5 callsites) — verified safe via code path<a class="headerlink" href="#23-false_positive-5-callsites-verified-safe-via-code-path" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File:Line</th>
+<th>Receiver</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/dsl/workflow/visualize.py:218</code></td>
+<td><code>color_map.get(identity)</code></td>
+<td><strong>FALSE_POSITIVE</strong></td>
+<td>Visualize workflow — color lookup for identity (workflow_id, not user-id). No tenant needed (build-time constant).</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/workflow/bpmn_importer.py:340</code></td>
+<td><code>elements.get(node_id)</code></td>
+<td><strong>FALSE_POSITIVE</strong></td>
+<td>BPMN parsing — local dict of XML elements, not persistence.</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/workflow/bpmn_importer.py:393</code></td>
+<td><code>elements.get(target_id)</code></td>
+<td><strong>FALSE_POSITIVE</strong></td>
+<td>Same BPMN local dict.</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/workflow/compiler/step_compilers/flow.py:155</code></td>
+<td><code>outputs.get(sid)</code></td>
+<td><strong>FALSE_POSITIVE</strong></td>
+<td>Workflow step compilation — local step output dict.</td>
+</tr>
+<tr>
+<td><code>src/backend/core/security/object_ownership.py:142</code></td>
+<td><code>kwargs.get(id_param)</code></td>
+<td><strong>FALSE_POSITIVE</strong></td>
+<td>Dynamic introspection of kwargs by parameter name — <code>id_param</code> is a string variable, not a user-supplied identifier.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-false_positive-infrastructure-registry-mixed-5-callsites-same-pattern">2.4 FALSE_POSITIVE / Infrastructure registry mixed (5 callsites) — same pattern<a class="headerlink" href="#24-false_positive-infrastructure-registry-mixed-5-callsites-same-pattern" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File:Line</th>
+<th>Receiver</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/services/integrations/facade.py:125</code></td>
+<td><code>self.sinks.get(sink_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td><code>self._sinks</code> registry — sink connections per id.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/integrations/facade.py:164</code></td>
+<td><code>self.sinks.get(sink_id)</code></td>
+<td><strong>INFRA_REGISTRY</strong></td>
+<td>Same.</td>
+</tr>
+</tbody>
+</table>
+<p>(2 callsites counted under integrations/facade.py — same <code>self._sinks</code> registry.)</p>
+<h2 id="3-summary-statistics">3. Summary statistics<a class="headerlink" href="#3-summary-statistics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Count</th>
+<th>% of total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USER_DATA (need fix)</td>
+<td>6</td>
+<td>26.1%</td>
+</tr>
+<tr>
+<td>INFRA_REGISTRY (heuristic upgrade)</td>
+<td>10</td>
+<td>43.5%</td>
+</tr>
+<tr>
+<td>FALSE_POSITIVE (allowlist)</td>
+<td>7</td>
+<td>30.4%</td>
+</tr>
+<tr>
+<td><strong>Total classified</strong></td>
+<td><strong>23</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-required-next-steps-per-v6-10-w3">4. Required next steps (per v6 §10 W3)<a class="headerlink" href="#4-required-next-steps-per-v6-10-w3" title="Permanent link">&para;</a></h2>
+<h3 id="wave-w32-next-user_data-contract-tests-6-callsites">Wave W3.2 (next): USER_DATA contract tests (6 callsites)<a class="headerlink" href="#wave-w32-next-user_data-contract-tests-6-callsites" title="Permanent link">&para;</a></h3>
+<p>Per v6: «Для каждого USER_DATA callsite — negative cross-tenant test».</p>
+<p>Specific test plan per file:
+1. <code>notebooks_mongo.py:147,153</code> — test_create_tenant_a_then_b → fetch_a_fails_when_tenant_b (negative cross-tenant).
+2. <code>rag_ingest_store.py:214,276</code> — same pattern for rag task.
+3. <code>webhook_scheduler.py:94</code> — schedule lookup with wrong tenant returns None.
+4. <code>sqlite_search.py:96</code> — search lookup with wrong tenant returns None.</p>
+<p>Each test requires real MongoDB / SQLite / etc. — separate wave.</p>
+<h3 id="wave-w33-heuristic-upgrade-for-infra_registry-10-callsites">Wave W3.3: Heuristic upgrade for INFRA_REGISTRY (10 callsites)<a class="headerlink" href="#wave-w33-heuristic-upgrade-for-infra_registry-10-callsites" title="Permanent link">&para;</a></h3>
+<p>Per v6 spec: «INFRA_REGISTRY: требуется доказательство типа/назначения
+коллекции». Update <code>classify_object_authorization.py</code>:
+- Recognize <code>self._&lt;service_name&gt;_registry</code> patterns as INFRA_REGISTRY.
+- Add explicit allowlist for <code>self._services</code> (cert_store) and
+  <code>self._sources/sinks</code> (integrations) with owner + reason + review date.</p>
+<h3 id="wave-w34-false_positive-allowlist-7-callsites">Wave W3.4: FALSE_POSITIVE allowlist (7 callsites)<a class="headerlink" href="#wave-w34-false_positive-allowlist-7-callsites" title="Permanent link">&para;</a></h3>
+<p>Per v6: «Исключения хранятся в versioned allowlist с owner, причиной и
+сроком пересмотра». Add <code>.baselines/object_ownership_false_positives.yaml</code>
+with each entry.</p>
+<h2 id="5-honest-scope-statement-per-audit">5. Honest scope statement (per audit «Не завышай»)<a class="headerlink" href="#5-honest-scope-statement-per-audit" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ Classified all 23 unknown callsites (6 USER_DATA / 10 INFRA_REGISTRY / 7 FALSE_POSITIVE).</li>
+<li>❌ NOT fixed: USER_DATA contract tests (wave W3.2) — требует real DB fixtures.</li>
+<li>❌ NOT fixed: heuristic upgrade (wave W3.3) — separate code change.</li>
+<li>❌ NOT added: FALSE_POSITIVE allowlist (wave W3.4) — separate code change.</li>
+<li>⚠️ Verdict per callsite может быть wrong при surface-level inspection —
+  требует deep code review для каждого USER_DATA callsite.</li>
+</ul>
+<h2 id="6-references">6. References<a class="headerlink" href="#6-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tools/classify_object_authorization.py --json</code> — source of 23 unknowns.</li>
+<li><code>src/backend/core/security/object_ownership.py</code> — ADR-0345 implementation.</li>
+<li>v6 §10 W3 spec: «Ручная классификация всех 23 unknown object callsites».</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

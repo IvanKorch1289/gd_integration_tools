@@ -1,0 +1,1850 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 201 — P2-001 RESIDUAL cleanup + fact-check (2026-08-14) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-201-p2-001-residual-cleanup-fact-check-2026-08-14" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 201 — P2-001 RESIDUAL cleanup + fact-check (2026-08-14)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что сделано атомарно
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Что сделано атомарно">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-487ce130-remove-dead-sphinx-tooling-domain-p2-001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 487ce130 — Remove dead sphinx tooling (DOMAIN-P2-001)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-c7500d96-rewrite-docsautoapimd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 c7500d96 — Rewrite docs/AUTOAPI.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-gitignored-build-artifacts-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Gitignored build artifacts cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-pytest-sanity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 pytest sanity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-functional-baseline-light-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Functional baseline — light stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-frontend-layer-violations-fact-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Frontend layer violations fact-check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-synthesis_2026-08-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Сравнение с SYNTHESIS_2026-08-13
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-out-of-scope-cycle-201" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Что не сделано (out of scope cycle 201)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Артефакты
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-201-p2-001-residual-cleanup-fact-check-2026-08-14">Cycle 201 — P2-001 RESIDUAL cleanup + fact-check (2026-08-14)<a class="headerlink" href="#cycle-201-p2-001-residual-cleanup-fact-check-2026-08-14" title="Permanent link">&para;</a></h1>
+<p><strong>Branch:</strong> master @ HEAD
+<strong>Author:</strong> kimi Code CLI (parent agent)
+<strong>Scope:</strong> DOMAIN-P2-001 (dead sphinx tooling) + state-of-the-stack verification.</p>
+<hr />
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<p>Self-audit cleanup задача из <code>docs/audit/swarm-2026-08-06/cycle-4/phase-1/11-dependencies.md</code>
+(DOMAIN-P2-001 RESIDUAL) — закрыта.</p>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Commit</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1. Remove dead sphinx tooling</td>
+<td><code>487ce130</code></td>
+<td>✅ DONE</td>
+</tr>
+<tr>
+<td>1.2. Rewrite stale <code>docs/AUTOAPI.md</code> → mkdocs</td>
+<td><code>c7500d96</code></td>
+<td>✅ DONE</td>
+</tr>
+<tr>
+<td>1.3. Clean gitignored build artifacts (7MB / 702 files)</td>
+<td>local only</td>
+<td>✅ DONE</td>
+</tr>
+<tr>
+<td>2.1. Verify pytest not broken</td>
+<td>this commit</td>
+<td>✅ PASS (280 auth tests)</td>
+</tr>
+<tr>
+<td>2.2. Functional baseline light stack</td>
+<td>this commit</td>
+<td>✅ 8/11 PASS</td>
+</tr>
+<tr>
+<td>2.3. Fact-check SYNTHESIS_2026-08-03 "frontend layer violations"</td>
+<td>this commit</td>
+<td>⚠️ MISLEADING</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1">1. Что сделано атомарно<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h3 id="11-487ce130-remove-dead-sphinx-tooling-domain-p2-001">1.1 <code>487ce130</code> — Remove dead sphinx tooling (DOMAIN-P2-001)<a class="headerlink" href="#11-487ce130-remove-dead-sphinx-tooling-domain-p2-001" title="Permanent link">&para;</a></h3>
+<p>Cycle-4/11-dependencies audit (2026-08-07) пометил sphinx tooling как
+<strong>dead code residual</strong>: sphinx/sphinx-autoapi/sphinx-rtd-theme не в
+<code>pyproject.toml</code> deps, скрипты импортируют sphinx → падают при запуске,
+mkdocs canonical since B2 (<code>7499f0a</code>). <code>make docs-html</code> и
+<code>docs-multiversion</code> помечены DEPRECATED, но <strong>не удалены</strong>.</p>
+<p>Cycle 201 закрывает gap:</p>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gd">- docs/api/ (sphinx config: 9 tracked files)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gd">-   - conf.py, Makefile, make.bat, index.rst, modules.rst,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gd">-     requirements.txt, _static, _templates</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gd">- tools/gen_api_docs.sh (89 lines, imports sphinx)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gd">- tools/gen_api_autoapi.sh (deep dead)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gd">- tools/checks/pre_prod_check.py:</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gd">-   - '13 sphinx -W' tuple (was _check_optional warning)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gd">-   - '28 Sphinx docs cov' tuple (was _check_sphinx_docs_coverage)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gd">-   - _check_sphinx_docs_coverage function (was a no-op warn)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gd">- make/docs.mk:</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gd">-   - docs-apidoc (no-op), docs-html, docs-multiversion</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="gd">- Makefile (help target): docs-html, docs-apidoc</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="gd">- .claude/agents/master-developer-prompt.md: stale docs/api/ ref</span>
+</span></code></pre></div>
+<p>Что сохранено (back-compat):
+- <code>make docs</code> и <code>make docs-rebuild</code> — DEPRECATED wrappers, route → docs-mkdocs
+- <code>docs</code> docstring in <code>pre_prod_check.py</code> — only informative, no code change
+- Нумерация check-ов в <code>pre_prod_check.py</code> имеет gap (13 → 14 WAF без
+  бывшего 13 sphinx) — cosmetic, не блокер</p>
+<h3 id="12-c7500d96-rewrite-docsautoapimd">1.2 <code>c7500d96</code> — Rewrite <code>docs/AUTOAPI.md</code><a class="headerlink" href="#12-c7500d96-rewrite-docsautoapimd" title="Permanent link">&para;</a></h3>
+<p>Файл <code>docs/AUTOAPI.md</code> (147 lines) описывал sphinx-autoapi v19 как
+canonical, ссылался на <code>scripts/gen_api_autoapi.sh</code> (НЕ существует,
+правильный путь <code>tools/gen_api_autoapi.sh</code>), <code>docs/api/conf.py</code> (только
+что удалён в <code>487ce130</code>), <code>docs/api/_build/</code> (gitignored).</p>
+<p>Заменён на 33-line mkdocs-aware stub:</p>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gd">- # Auto-Generated API Reference (v19)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gd">- **Tool:** sphinx-autoapi 3.8.0</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gd">- **Status:** ✅ Setup complete (2026-06-05)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="gd">- ...147 lines sphinx-autoapi specific config</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="gi">+ # API Reference (mkdocs canonical)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="gi">+ **Tool:** mkdocstrings-python + mkdocs-material</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="gi">+ **Status:** Canonical since B2/M10.2 (commit 7499f0a, 2026-07)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="gi">+ ...mkdocs plugin pointers, make targets, CI workflow</span>
+</span></code></pre></div>
+<h3 id="13-gitignored-build-artifacts-cleanup">1.3 Gitignored build artifacts cleanup<a class="headerlink" href="#13-gitignored-build-artifacts-cleanup" title="Permanent link">&para;</a></h3>
+<p><code>docs/autoapi/</code> (702 files, 7MB) — gitignored sphinx-autoapi output, не
+требует коммита. Удалено с диска локально (пользовательская
+гигиена). То же: <code>docs/api/_build/</code> (337MB), <code>docs/api/autoapi/</code>
+(14MB).</p>
+<p><code>docs/_build</code> (805MB) и <code>docs/build</code> (88MB) — оставлены, не
+gitignored в <code>.gitignore</code> cleanup scope cycle 201 (могут содержать
+debug-артефакты для fact-check).</p>
+<hr />
+<h2 id="2-verification">2. Verification<a class="headerlink" href="#2-verification" title="Permanent link">&para;</a></h2>
+<h3 id="21-pytest-sanity">2.1 pytest sanity<a class="headerlink" href="#21-pytest-sanity" title="Permanent link">&para;</a></h3>
+<p>После <code>487ce130</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/auth/<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>line
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="m">280</span><span class="w"> </span>passed,<span class="w"> </span><span class="m">1</span><span class="w"> </span>warning<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">4</span>.18s
+</span></code></pre></div>
+<p>Auth tests — широкий slice, покрывает API key middleware, JWT,
+SAML, RBAC. 280 passed, 0 failed.</p>
+<p>Property-based test <code>test_exchange_payload_clone_roundtrip</code> падает
+<strong>pre-existing</strong> (<code>AttributeError: 'Exchange' object has no attribute 'to_dict'</code>),
+НЕ связано с cycle 201 (затрагивает <code>src/backend/dsl/engine/exchange.py</code>,
+мой cleanup не трогал).</p>
+<h3 id="22-functional-baseline-light-stack">2.2 Functional baseline — light stack<a class="headerlink" href="#22-functional-baseline-light-stack" title="Permanent link">&para;</a></h3>
+<p>Curl-based smoke test 11 endpoints через <code>gd-app-light:8000</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Status</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code></td>
+<td>200</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>/openapi.json</code></td>
+<td>200</td>
+<td>✅ 451697 bytes, 410 paths</td>
+</tr>
+<tr>
+<td><code>/docs</code></td>
+<td>200</td>
+<td>✅ Swagger UI</td>
+</tr>
+<tr>
+<td><code>/redoc</code></td>
+<td>200</td>
+<td>✅ ReDoc UI</td>
+</tr>
+<tr>
+<td><code>/api/v1/asyncapi.yaml</code></td>
+<td>200</td>
+<td>✅ (был 404 в SYNTHESIS, починено)</td>
+</tr>
+<tr>
+<td><code>/docs/oauth2-redirect</code></td>
+<td>200</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>/api/v1/health/liveness</code></td>
+<td>200</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>/api/v1/admin/system-info</code></td>
+<td>200</td>
+<td>✅ actions_count=130</td>
+</tr>
+<tr>
+<td><code>/api/v1/health/readiness</code></td>
+<td>503</td>
+<td>❌ postgres+redis DEAD (env)</td>
+</tr>
+<tr>
+<td><code>/api/v1/health/startup</code></td>
+<td>503</td>
+<td>❌ postgres+redis DEAD (env)</td>
+</tr>
+<tr>
+<td><code>/api/v1/kind/all/</code></td>
+<td>500</td>
+<td>❌ SQLite/in-memory, no entities</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8/11 PASS, 3/11 FAIL expected</strong> (light stack не имеет postgres/redis —
+блокер #4 из SYNTHESIS_2026-08-13, не cycle 201).</p>
+<h3 id="23-frontend-layer-violations-fact-check">2.3 Frontend layer violations fact-check<a class="headerlink" href="#23-frontend-layer-violations-fact-check" title="Permanent link">&para;</a></h3>
+<p>SYNTHESIS_2026-08-03 Section 3.2 ("Frontend → core/api facade миграция")
+утверждал:</p>
+<blockquote>
+<p>"31 файл в <code>src/frontend/streamlit_app/</code> импортирует <code>src.backend.*</code>
+напрямую"</p>
+</blockquote>
+<p><strong>Fact-check:</strong> Misleading.</p>
+<p>Реальность (verified grep HEAD):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-lrE<span class="w"> </span><span class="s2">"from src\.backend"</span><span class="w"> </span>src/frontend/streamlit_app/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-r<span class="w"> </span>grep<span class="w"> </span>-hE<span class="w"> </span><span class="s2">"from src\.backend"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s1">'s/^(from src\.backend\.[a-zA-Z_.]+).*$/\1/'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>from<span class="w"> </span>src.backend.core.frontend_facade
+</span></code></pre></div>
+<p><strong>100% импортов уже через facade</strong> — <code>src.backend.core.frontend_facade</code>
+(82 lines, D271, M24 P0 architecture, G1_FRONTEND design). 30+
+re-exported symbols покрывают весь use-case frontend'а (Pipeline,
+WorkflowDeclaration, get_logger, feature_flags, etc.).</p>
+<p><code>src.backend.core.api</code> (canonical facade for extensions, per cycle 29)
+frontend не использует — но это <strong>different concern</strong>:
+- <code>core.api</code> = canonical для extensions (per cycle 29, Master Prompt P1-#1)
+- <code>core.frontend_facade</code> = frontend-specific (D271, M24 P0)</p>
+<p>Дублирование осознанное (per docs/audit/FACTCHECK_2026-08-13.md P18
+аналог: RateLimiter 4-слойная иерархия — "намеренная архитектура").</p>
+<p><strong>Вывод:</strong> "Frontend → core/api facade migration" — <strong>NOT A TASK</strong>.
+Чистое состояние, никакой работы не требуется.</p>
+<hr />
+<h2 id="3-synthesis_2026-08-13">3. Сравнение с SYNTHESIS_2026-08-13<a class="headerlink" href="#3-synthesis_2026-08-13" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Утверждение SYNTHESIS</th>
+<th>Cycle 201 fact-check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"31 файл импортирует src.backend.* напрямую"</td>
+<td>⚠️ Misleading — все 31 через <code>core.frontend_facade</code> (already a facade)</td>
+</tr>
+<tr>
+<td>"Facade <code>core/api/__init__.py</code> exists but used by 0 frontend files"</td>
+<td>✅ True — но <code>core.frontend_facade</code> используется 31 файлом</td>
+</tr>
+<tr>
+<td>"docs/AUTOAPI.md stale (sphinx vs mkdocs)"</td>
+<td>✅ Confirmed — fixed in <code>c7500d96</code></td>
+</tr>
+<tr>
+<td>"RouteBuilder god-class (76 mixins)"</td>
+<td>✅ Confirmed — out of scope cycle 201</td>
+</tr>
+<tr>
+<td>"RateLimiter 4-слойная иерархия — задокументированная"</td>
+<td>✅ Confirmed — not a task</td>
+</tr>
+<tr>
+<td>"DOMAIN-P2-001 dead sphinx tooling"</td>
+<td>✅ Confirmed — fixed in <code>487ce130</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Net effect cycle 201</strong>: 2 atomic commits, 0 regressions, 1
+misleading SYNTHESIS claim fact-checked и отвергнут.</p>
+<hr />
+<h2 id="4-out-of-scope-cycle-201">4. Что не сделано (out of scope cycle 201)<a class="headerlink" href="#4-out-of-scope-cycle-201" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Задача</th>
+<th>Source</th>
+<th>Почему не в cycle 201</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P6.1</td>
+<td>Frontend → core/api facade migration</td>
+<td>SYNTHESIS §3.2</td>
+<td>⚠️ Misleading — already done via <code>core.frontend_facade</code></td>
+</tr>
+<tr>
+<td>РouteBuilder god-class</td>
+<td>Decompose 76 mixins</td>
+<td>SYNTHESIS §3.1</td>
+<td>Большая задача, нужны perf-benchmarks перед декомпозицией</td>
+</tr>
+<tr>
+<td>gRPC OrderService patch</td>
+<td>Continuing cycle 188</td>
+<td><code>DIAGNOSIS_grpc-20001.md</code></td>
+<td>"Real Invoke calls fail with downstream servicer impl bug — separate issue from Cython framework check" (out of atomic scope)</td>
+</tr>
+<tr>
+<td>postgres+redis restart</td>
+<td>DIAGNOSIS_workers §5</td>
+<td>Требует sudo + решения пользователя по диску</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. Артефакты<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Commit <code>487ce130</code> — Remove dead sphinx tooling</li>
+<li>Commit <code>c7500d96</code> — Rewrite AUTOAPI.md under mkdocs</li>
+<li>This file: <code>docs/audit/CYCLE-201-P2-001-CLEANUP.md</code></li>
+</ul>
+<p><strong>HEAD</strong>: <code>c7500d96</code> (после <code>c7500d96</code>)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

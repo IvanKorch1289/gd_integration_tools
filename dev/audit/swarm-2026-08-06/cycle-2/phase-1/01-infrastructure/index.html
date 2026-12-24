@@ -1,0 +1,1727 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Infrastructure domain audit — Cycle 2 / Phase 1 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#infrastructure-domain-audit-cycle-2-phase-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Infrastructure domain audit — Cycle 2 / Phase 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope / не проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-violation-growth-173-180" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer-violation growth: 173 → 180
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cdc-b-17-b-02-conformance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CDC B-17 / B-02 conformance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s3-d-audit-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 D-AUDIT-#14
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-code-mature-library-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom code / mature library assessment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#organic-missing-functionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organic missing functionality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycle-1-residuals-verified-mutated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle-1 residuals (verified или mutated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictionsoverlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions/overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final status
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="infrastructure-domain-audit-cycle-2-phase-1">Infrastructure domain audit — Cycle 2 / Phase 1<a class="headerlink" href="#infrastructure-domain-audit-cycle-2-phase-1" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>HEAD:</strong> <code>ca5bff93</code> (baseline supplied by cycle-2 instructions)</li>
+<li><strong>Output:</strong> <code>docs/audit/swarm-2026-08-06/cycle-2/phase-1/01-infrastructure.md</code></li>
+<li><strong>Audit posture:</strong> bounded, read-only audit. No source/config/lockfile/allowlist/<code>s3.py</code> changes were made.</li>
+</ul>
+<h2 id="scope">Scope / не проверено<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>Проверены исходники <code>src/backend/infrastructure/**</code>, доступные unit-тесты <code>tests/unit/infrastructure/**</code>, <code>tools/check_layers.py</code> и числовая содержательная часть <code>tools/check_layers_allowlist.txt</code>; отдельно проверены CDC implementation/guard и история S3. <code>src/backend/infrastructure/storage/s3.py</code> был прочитан только для требуемой проверки D-AUDIT-#14 и не изменялся. Запрещённые отчёты, cycle-1 reports/BASELINE, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>KNOWN_ISSUES.md</code>, lockfiles и иные домены не читались.</p>
+<p>Не проверено: полный runtime wiring composition root вне scope, внешние сервисы/Temporal cluster/S3/Qdrant/Kafka, production profile фактического запуска, лицензии и maintenance всех кандидатов библиотек, полный прогон тестов проекта. Из-за отсутствующего в окружении <code>prometheus_client</code> targeted pytest collection не завершила тесты CDC/storage (см. Commands run); это не интерпретируется как дефект audited code.</p>
+<h2 id="verified-strengths">Verified strengths<a class="headerlink" href="#verified-strengths" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Layer checker завершился exit 0: <strong>0 new violations</strong>, 175 legacy, 2273 files scanned. Это соответствует cycle-2 baseline, а не заявлению о 180 violations.</li>
+<li>CDC production default <code>dlq_required=True</code>; отсутствующий writer вызывает <code>RuntimeError</code> на <code>_send_to_dlq</code> (client.py:267–281), то есть misconfiguration не маскируется silent return.</li>
+<li>CDC callback и action dispatch ошибки превращаются в <code>DLQEnvelope</code> с <code>DLQReason.UNEXPECTED</code>, stage/subscription/profile/table metadata и передаются через <code>await self._dlq_writer.write(envelope)</code> (client.py:210–249, 292–329).</li>
+<li><code>set_dlq_writer()</code> автоматически вызывает <code>mark_cdc_dlq_writer_wired()</code> (client.py:83–97); guard защищён lock и имеет явный <code>is_wired()</code> (guard.py:35–82).</li>
+<li>Webhook ограничивает scheme и private/loopback/link-local IPs до запроса и применяет HMAC SHA-256 при наличии secret provider (webhook.py:46–83, 105–143).</li>
+<li>S3 multipart fix подтверждён историей: commit <code>2f620910</code> (<code>fix(infra): S3 multipart abort on CancelledError + MemoryError (D-AUDIT-#14, S183 W2 #1)</code>), а код abort-ит перед повторным выбросом CancelledError/MemoryError (s3.py:337–367).</li>
+</ol>
+<h2 id="findings-table-p0p4">Findings table (P0..P4)<a class="headerlink" href="#findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>Path:line</th>
+<th>Evidence / impact</th>
+<th>Minimal recommendation</th>
+<th>Test criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/clients/external/cdc/client.py:323-334</code></td>
+<td>Если <code>DLQWriter.write()</code> сам падает, код логирует <code>EVENT WILL BE LOST</code> и возвращает без retry/secondary durable fallback. Это прямой подтверждённый data-loss path при одновременном отказе обработчика и DLQ.</td>
+<td>Добавить bounded retry + durable fallback/операционный fail-stop; не считать log достаточным подтверждением доставки.</td>
+<td>Тест writer failure: retry/fallback выполняются, исходное событие не теряется или consumer останавливается с явным alarm.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/clients/messaging/event_bus.py:151-169</code></td>
+<td>Infrastructure импортирует <code>src.backend.services.schema_registry.registry</code> напрямую внутри <code>_validate_event</code>; это reverse layer boundary, хотя checker сообщает 0 new/175 legacy.</td>
+<td>Убрать прямой services import через core protocol/facade/DI adapter; обновить checker после миграции.</td>
+<td>Layer test не содержит соответствующего legacy edge; registry validation сохраняет поведение.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-002</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/cache/rag/semantic.py:55-67</code></td>
+<td>Infrastructure lazy-imports <code>src.backend.services.ai.embedding_providers</code>; при init failure выставляет <code>False</code>, затем <code>_embed()</code> возвращает пустой vector и cache miss. Это fail-open деградация для cache path и reverse dependency.</td>
+<td>Инжектировать embedder через core contract; distinguish unavailable from valid miss and expose health/metric; policy should be explicit.</td>
+<td>Unit test asserts unavailable dependency is observable and no false-success cache result is returned.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/scheduler/scheduled_tasks.py:55-61</code></td>
+<td>Infrastructure scheduler imports services AI memory implementation directly (confirmed by grep). Runtime coupling bypasses DI and layer boundary.</td>
+<td>Move orchestration contract to core and inject service callable.</td>
+<td>Static checker and import test reject infrastructure→services edge.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/clients/messaging/memory_broker.py:58-62</code></td>
+<td><code>QueueFull</code> is handled by <code>pass</code> after comment “Drop on full — для dev-сценария это приемлемо.” This is intentional dev-only drop, but dead/low-observability branch if used outside dev.</td>
+<td>Keep only behind explicit dev backend guard and increment drop metric/log counter.</td>
+<td>Test queue-full increments metric and production configuration rejects memory broker.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/repositories/base/base.py:17-70</code></td>
+<td>Abstract methods contain <code>raise NotImplementedError</code>; this is abstract contract scaffolding, not a reachable concrete stub. No finding against production behavior; record for completeness.</td>
+<td>No change unless abstract contract is instantiated; retain abstract methods.</td>
+<td>Instantiation of abstract class fails; concrete repository tests pass.</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/clients/external/search_providers.py:327-343</code></td>
+<td>Optional Tavily/SearXNG registration catches ImportError/AttributeError and <code>pass</code>es. Feature absence is intentional optional integration; no library replacement finding established.</td>
+<td>Replace silent pass with debug/structured capability status if operators need visibility.</td>
+<td>Test optional dependency absent confirms provider omitted and diagnostic status emitted.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding count:</strong> P0=1, P1=3, P2=2, P3=1, P4=0. P2-001/P3-001 are lower-confidence operational cleanup, not security assertions.</p>
+<h2 id="detailed-evidence">Detailed evidence<a class="headerlink" href="#detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="layer-violation-growth-173-180">Layer-violation growth: 173 → 180<a class="headerlink" href="#layer-violation-growth-173-180" title="Permanent link">&para;</a></h3>
+<p>The requested command was run directly:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python tools/check_layers.py --root src
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Нарушений: 0 новых  (файлов: 2273; baseline: 175 legacy)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>$ wc -l tools/check_layers_allowlist.txt
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>180
+</span></code></pre></div>
+<p>Therefore current checker baseline is <strong>175 legacy / 0 new</strong>, while allowlist file has <strong>180 physical lines</strong>. The numbers are different populations: checker reports legacy violations; <code>wc -l</code> includes header/comments plus entries. Direct grep evidence shows entries at <code>tools/check_layers_allowlist.txt:12-13,18-24,38-39,41-57</code> including infrastructure edges such as <code>core → infrastructure</code>/providers and compatibility exceptions. The supplied cycle-2 baseline says 175 legacy / 0 new and 35 active security IDs; the user’s “173→180” wording is not reproducible as a single metric. No new infrastructure violation was reported. Do not attribute pre-existing working-tree files or cycle-1 Phase-4 changes to this audit.</p>
+<h3 id="cdc-b-17-b-02-conformance">CDC B-17 / B-02 conformance<a class="headerlink" href="#cdc-b-17-b-02-conformance" title="Permanent link">&para;</a></h3>
+<p>The real code matches the essential B-17 reference formulation: production default is fail-loud, missing writer raises <code>RuntimeError</code>, and <code>set_dlq_writer</code> marks the guard wired. It also matches the B-02 DLQ pattern for callback/dispatch exceptions: envelope construction and writer handoff are explicit. It does <strong>not</strong> fully satisfy a strict “no-loss DLQ” interpretation because writer failure is caught and logged as <code>EVENT WILL BE LOST</code> (client.py:330–334), with no retry/fallback. Thus B-17 is RESOLVED for missing-wiring detection, but residual P0-001 remains for DLQ handoff failure.</p>
+<h3 id="s3-d-audit-14">S3 D-AUDIT-#14<a class="headerlink" href="#s3-d-audit-14" title="Permanent link">&para;</a></h3>
+<p><code>git log --oneline -- src/backend/infrastructure/storage/s3.py</code> showed:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2f620910 fix(infra): S3 multipart abort on CancelledError + MemoryError (D-AUDIT-#14, S183 W2 #1)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>35082522 fix(storage): S3 multipart cancel при CancelledError/MemoryError (B-19, cycle 38, D-AUDIT-#14)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>...
+</span></code></pre></div>
+<p><code>git show</code> confirms commit <code>2f620910</code> added a dedicated <code>except (asyncio.CancelledError, MemoryError)</code> before the narrow ordinary exception branch and awaits <code>abort_multipart_upload</code> before re-raising. Abort-failure handling itself catches only <code>(OSError, RuntimeError, KeyError)</code>; a different abort exception would escape and could mask the original exception. This exact edge was not promoted to P0 without a failing test/evidence from the scoped suite; targeted suite collection was blocked by missing <code>prometheus_client</code>.</p>
+<h3 id="custom-code-mature-library-assessment">Custom code / mature library assessment<a class="headerlink" href="#custom-code-mature-library-assessment" title="Permanent link">&para;</a></h3>
+<p>No safe library replacement finding was asserted. Existing code already declares/uses <code>faststream</code>, <code>httpx</code>, <code>qdrant-client</code>, <code>temporalio</code>, <code>jsonschema</code>, and <code>orjson</code> in <code>pyproject.toml</code> (lines 67, 90, 97, 374, and corresponding optional usage). LOC delta, license, and maintenance risk were <strong>не проверено</strong>; no feature-for-feature copying recommendation is warranted. The repository abstract class and adapters are domain-specific seams, so replacing them wholesale would risk DI/layer contracts.</p>
+<h3 id="organic-missing-functionality">Organic missing functionality<a class="headerlink" href="#organic-missing-functionality" title="Permanent link">&para;</a></h3>
+<p>No P4 feature was raised. The bounded evidence supports hardening existing CDC DLQ durability and layer boundaries, not adding Camel/Airflow/Temporal/LangGraph/DSPy feature copies.</p>
+<h2 id="cycle-1-residuals-verified-mutated">Cycle-1 residuals (verified или mutated)<a class="headerlink" href="#cycle-1-residuals-verified-mutated" title="Permanent link">&para;</a></h2>
+<p>The requested cycle-1 identifiers <code>DOMAIN-P0-001..007</code>, <code>P1..P5</code>, and <code>P3-001</code> are not present in scoped source/tests/git history queried by literal grep. The cycle-1 reports were explicitly forbidden, so their original descriptions cannot be reconstructed safely. Status: <strong>не проверено / не может быть сопоставлено по ID</strong>; no claim of closure or mutation is made. The scoped current evidence does independently establish the findings listed above. B-17 and D-AUDIT-#14 were verified by current code/history, not by reading forbidden reports.</p>
+<h2 id="contradictionsoverlaps-to-flag">Contradictions/overlaps to flag<a class="headerlink" href="#contradictionsoverlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ul>
+<li>“173→180 layer violations” conflicts with reproducible current checker output <strong>175 legacy / 0 new</strong> and <code>wc -l</code> <strong>180</strong>. These must not be combined into one baseline.</li>
+<li><code>tools/check_layers_allowlist.txt</code> is explicitly forbidden to modify; its physical line count cannot be treated as active violation count.</li>
+<li>CDC docstring says missing writer fallback is log-only at lines 216–218, but current <code>_send_to_dlq</code> is fail-loud when <code>dlq_required=True</code>; implementation is authoritative and the docstring is stale/contradictory.</li>
+<li>The CDC fail-loud guard prevents miswiring but does not guarantee delivery when the writer itself fails; DOMAIN-P0-001 is distinct from B-17.</li>
+</ul>
+<h2 id="readiness-score-0100">Readiness score 0–100<a class="headerlink" href="#readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Score: 45/100.</strong> Formula: <code>100 - 35*P0 - 7*P1 - 3*P2 - 1*P3 = 100 - 35 - 21 - 6 - 1 = 37</code>, then +8 bounded-evidence credit for checker exit 0, S3 abort fix, and CDC missing-wiring guard = <strong>45</strong>. Score is below 80 as required because P0/P1 findings exist. The score is domain-bounded, not a release approval.</p>
+<h2 id="recommended-next-tasks">Recommended next tasks<a class="headerlink" href="#recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>P0 / DOMAIN-P0-001:</strong> make CDC DLQ handoff durable: bounded retry, secondary durable store or explicit fail-stop/backpressure; add tests for writer failure and cancellation.</li>
+<li><strong>P1 / DOMAIN-P1-001..003:</strong> introduce core protocols/facades and DI wiring for schema registry, embeddings, and LangMem scheduler callback; remove direct infrastructure→services imports.</li>
+<li>Add a test environment dependency check/fixture for <code>prometheus_client</code> so scoped CDC tests can collect and run.</li>
+<li>Correct stale CDC <code>_dispatch_change</code> documentation to describe B-17 default and dev-only exception.</li>
+<li>Keep layer metrics separate: publish checker legacy/new counts and allowlist active-entry count, not raw <code>wc -l</code>.</li>
+</ol>
+<h2 id="commands-run">Commands run<a class="headerlink" href="#commands-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>python tools/check_layers.py --root src</code> → exit 0; 0 new; 175 legacy; 2273 files.</li>
+<li><code>wc -l tools/check_layers_allowlist.txt</code> → 180.</li>
+<li><code>grep -nE 'infrastructure|storage|source|service|entrypoint|allow' tools/check_layers_allowlist.txt | head -80</code> → direct allowlist evidence.</li>
+<li><code>git log --oneline -- src/backend/infrastructure/storage/s3.py | head -20</code> → <code>2f620910</code>, <code>35082522</code>, etc.</li>
+<li><code>git show --stat --oneline 2f620910</code>; <code>git show ... 2f620910 -- .../s3.py</code> → fix details.</li>
+<li><code>grep</code> scoped reverse-import search → confirmed event_bus.py:153, semantic.py:59, scheduled_tasks.py:57, presidio_sanitizer.py:32/45.</li>
+<li><code>grep</code> scoped TODO/FIXME/NotImplemented/pass search → evidence listed above.</li>
+<li><code>pytest -q tests/unit/infrastructure/clients/external/cdc tests/unit/infrastructure/storage --disable-warnings --maxfail=1</code> → collection failed before tests: <code>ModuleNotFoundError: prometheus_client</code>.</li>
+<li>Literal scoped search for requested cycle-1 IDs → no matches; original cycle-1 reports were not read by instruction.</li>
+</ul>
+<h2 id="final-status">Final status<a class="headerlink" href="#final-status" title="Permanent link">&para;</a></h2>
+<p>Bounded infrastructure audit complete. Source/config/allowlist/lockfile/S3 were not modified; only this report was created.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

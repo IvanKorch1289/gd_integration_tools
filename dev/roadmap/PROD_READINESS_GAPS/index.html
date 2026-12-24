@@ -1,0 +1,2016 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#prod_readiness_gaps-2026-09-14-2026-12-11" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#g1-coverage-sweep-dev-box-70" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G1. Coverage sweep на dev-box не достигает ≥70% объединённо
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g2-push-load-slo-p99300ms-300-vu-prod-like-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G2. Push load SLO p99&lt;300ms @300 VU — не измерен на prod-like host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g3-r2deps-3-34-outdated-major-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G3. R2.DEPS-3: 34 outdated, из них MAJOR-цепочки с родительскими пинами
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g4-soap-business-invoke-2026-09-11-49d929b05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G4. SOAP business invoke — ✅ ЗАКРЫТО (2026-09-11, 49d929b05)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g5-grpc-business-dispatch-2026-09-11-proto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G5. gRPC business dispatch: мост готов (2026-09-11), остались контракты proto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g6-mq-kafkarabbitredis-streams-blockedinfra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G6. MQ-протоколы (Kafka/Rabbit/Redis Streams) — BLOCKED(infra)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g7-mcp-http-mount-default-off-mcp-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G7. MCP HTTP mount default-OFF; MCP серверная часть не верифицирована live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g8-documentation-accuracy-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G8. Documentation accuracy: мета-доки с битыми ссылками и противоречиями
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g9-8-s20-scaffold-pre-prod-gates-warn-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G9. 8 S20-scaffold pre-prod gates в WARN (требуют прод-трафика)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g10-navigation-debt-consolidatedeprecatedelete-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G10. Navigation debt (CONSOLIDATE/DEPRECATE/DELETE-кандидаты)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g11-dsn-extras-pyodbc-mssql-sync-ibm_db_sa-db2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G11. DSN-драйверы вне extras: pyodbc (MSSQL sync), ibm_db_sa (DB2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g12-capability-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G12. Capability-декларации процессоров не проверяются в рантайме
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gap-wf-45-sla-workflow-slatracker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GAP-WF-4.5. SLA-алертинг workflow не реализован (SlaTracker мёртв)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-14-69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обновление 2026-09-14 (волны 6–9)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g13-d-4-unioncte-orm-tenant-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G13. D-4: UNION/CTE обходят ORM tenant-фильтр (кросс-tenant чтение)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-11-20-re-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обновление 2026-11-20 (re-verification)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="prod_readiness_gaps-2026-09-14-2026-12-11">PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11)<a class="headerlink" href="#prod_readiness_gaps-2026-09-14-2026-12-11" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Реестр позиций, не позволяющих заявить «ГОТОВ К ПРОДУ» без оговорок, либо
+требующих внешних условий. Каждая: owner, тип, причина, минимальный шаг,
+done-criterion, риск, срок. Метод/evidence: <code>CURRENT_BASELINE.md</code>,
+<code>FUNCTIONAL_TEST_REPORT.md</code> (2026-09-11), <code>repository-navigation-audit.md</code>.</p>
+</blockquote>
+<h2 id="g1-coverage-sweep-dev-box-70">G1. Coverage sweep на    dev-box не достигает ≥70% объединённо<a class="headerlink" href="#g1-coverage-sweep-dev-box-70" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: test-infra. <strong>Owner</strong>: platform-team (QA-инфра).</li>
+<li><strong>Причина</strong>: полный unit-набор (17.5k тестов) под coverage требует &gt;2 ч
+  последовательного прогона на dev-box; чанки &gt;25 мин нестабильны (timeout-kill
+  терял данные appends); часть suite'ов (perf, chaos, e2e) по определению
+  исключена. Замер этой сессии — см. CURRENT_BASELINE (комбинированный
+  coverage.xml + gate).</li>
+<li><strong>Шаг</strong>: CI-runner с <code>pytest -n auto --cov</code> (parallel=true уже в pyproject) +
+  единый <code>coverage combine</code> на CI; локальные чанки — только для диагностики.</li>
+<li><strong>Done</strong>: coverage.xml с CI ≥70%, gate strict PASS в pipeline.
+  <strong>Частично выполнено (2026-11-10, ADR-0443):</strong> baseline пересчитан по
+  последнему валидному замеру — 74 % (было 52.25 %, замер на прогоне с 206
+  упавшими тестами), порог гейта берётся из baseline; красный гейт
+  (<code>--threshold 75</code> при фактических 74 %) устранён.
+  <strong>Перемерено (2026-11-18, ADR-0453, волна 34):</strong> grouped-прогон переведён в
+  канонический CI-режим (<code>-n 2 --dist loadfile</code>) — прежние 74 % были
+  branch-числом, гейт же сравнивает line-rate из <code>coverage.xml</code>. Перемер дал
+  <strong>77.68 %</strong> line-rate (branch 75 %); baseline <code>.baselines/coverage.json</code>
+  приведён к метрике гейта, порог <code>target_threshold</code> = 75 % (S19 K2 W4)
+  достигнут. <strong>Остаток:</strong> воспроизвести перемер на CI-раннере (набор тестов
+  раннера может отличаться) и поднять порог гейта с 70 % до 75 %.</li>
+<li><strong>Риск</strong>: локальные числа невоспроизводимы → возможен дрейф вниз без сигнала.</li>
+<li><strong>Срок</strong>: следующий спринт.</li>
+</ul>
+<h2 id="g2-push-load-slo-p99300ms-300-vu-prod-like-host">G2. Push load SLO p99&lt;300ms @300 VU — не измерен на prod-like host<a class="headerlink" href="#g2-push-load-slo-p99300ms-300-vu-prod-like-host" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: infra. <strong>Owner</strong>: perf-team + infra.</li>
+<li><strong>Причина</strong>: dev-box не воспроизводит prod-контенцию; reference 444 RPS /
+  p99 150ms есть (LOAD_TEST_RESULTS_2026-09-05), push-профиль требует выделенного
+  хоста с prod-yaml.</li>
+<li><strong>Шаг</strong>: прогон locust-профиля 300 VU на pre-prod стенде.</li>
+<li><strong>Done</strong>: отчёт с p99 &lt;300ms либо формальный SLO-exception с владельцем.</li>
+<li><strong>Риск</strong>: неизвестный p99 под пиками → SLA-риск на приёме.</li>
+<li><strong>Срок</strong>: до приёма в prod.</li>
+</ul>
+<h2 id="g3-r2deps-3-34-outdated-major-">G3. R2.DEPS-3: 34 outdated, из них MAJOR-цепочки с родительскими пинами<a class="headerlink" href="#g3-r2deps-3-34-outdated-major-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: dependency. <strong>Owner</strong>: platform-team.</li>
+<li><strong>Причина</strong>: цепочки aio-pika→aiormq→pamqp, elasticsearch→elastic-transport,
+  protobuf/thinc/deepeval, rich→textual, redis 5→8, mypy 1→2 требуют
+  скоординированных миграций; patch-хвост (googleapis-common-protos,
+  presidio-anonymizer, python-semantic-release) заблокирован родительскими пинами.</li>
+<li><strong>Шаг</strong>: волнами по одной цепочке: <code>uv lock --upgrade-package</code> + прогон
+  доменных suite'ов + коммит. Начать с redis 5→8 (наибольший security-хвост).</li>
+<li><strong>Done</strong>: outdated ≤30 либо каждая позиция с ADR-планом (текущий документ —
+  временная ADR-замена).</li>
+<li><strong>Риск</strong>: накопление security-debt; redis 5.x EOL-окно.</li>
+<li><strong>Срок</strong>: 2 спринта.</li>
+</ul>
+<h2 id="g4-soap-business-invoke-2026-09-11-49d929b05">G4. SOAP business invoke — ✅ ЗАКРЫТО (2026-09-11, <code>49d929b05</code>)<a class="headerlink" href="#g4-soap-business-invoke-2026-09-11-49d929b05" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: code (P2). <strong>Owner</strong>: entrypoints-team. <strong>Статус</strong>: закрыт.</li>
+<li><strong>Корень</strong>: <code>create_app()</code> никогда не вызывал <code>register_app_state()</code> —
+  <code>app.state.invoker</code> (и reply_registry/vault_refresher) не заполнялись;
+  SOAP-роут объявляет <code>Depends(get_invoker_dep)</code> → AttributeError в
+  dependency-solve → 500 (маскировался CancelledError-шумом очистки
+  aiosqlite-сессии, что уводило три раунда диагностики в сторону).</li>
+<li><strong>Фикс</strong>: вызов <code>register_app_state(app)</code> в <code>_configure_application_components</code>
+  (guarded, как остальные шаги композиции).</li>
+<li><strong>Live-верификация</strong>: <code>POST /soap/invoke</code> с конвертом InvokeRequest
+  (action=users.list) + JWT → <strong>200</strong>, <code>status=ok</code>, result присутствует;
+  незарегистрированная операция → <strong>404 SOAP Fault</strong> (протокольно-корректный
+  ответ); forged token → 401.</li>
+<li><strong>Косметика в backlog</strong>: результат list-экшнов сериализуется через str()
+  ORM-объектов — применить _jsonable-нормализацию из auto_register в
+  Invoker-сериализации.</li>
+<li><strong>Шаг</strong>: (1) локализовать cancel-scope (трассировка <code>anyio.CancelScope.cancel</code>);
+  (2) решить семантику: honest 504/SOAP-Fault при отмене + запрет кидать отмену
+  поверх незавершённой DB-транзакции.</li>
+<li><strong>Done</strong>: <code>/soap/invoke</code> с валидной операцией → 200 SOAP-response (или корректный
+  SOAP Fault без потери JSON-обёртки).</li>
+<li><strong>Риск</strong>: SOAP-потребители получают opaque 500; отмена поверх транзакции.</li>
+<li><strong>Срок</strong>: следующий спринт.</li>
+</ul>
+<h2 id="g5-grpc-business-dispatch-2026-09-11-proto">G5. gRPC business dispatch: мост готов (2026-09-11), остались контракты proto<a class="headerlink" href="#g5-grpc-business-dispatch-2026-09-11-proto" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: code/feature. <strong>Owner</strong>: entrypoints-team. <strong>Статус</strong>: частично закрыт <code>c348cee87</code>.</li>
+<li><strong>Сделано</strong>: RPC auto-доменов более не падают UNIMPLEMENTED NotImplementedError —
+  мост <code>auto_servicer._make_dispatch_behavior</code> диспетчеризует в
+  <code>dispatch_action("&lt;domain&gt;.&lt;rpc&gt;", source="grpc")</code> (алиас create→add,
+  data-wrap для CRUD, dict→ParseDict). Live-verified: transport → AuthInterceptor
+  → регистрация экшнов (добавлена в standalone serve) → dispatch → сервис → БД.</li>
+<li><strong>Остаток</strong>: (а) proto-стабы lossy — <code>Get(EmptyRequest)</code> без id, списки не
+  маппятся в single-message, <code>UserSchemaIn</code> не несёт обязательные поля
+  (SecretStr→Any) — нужна <strong>регенерация proto v2</strong> из JSON-schema экшенов;
+  (б) standalone <code>InvokerGRPCServicer.Invoke</code> — <code>get_invoker</code> DI требует
+  app_state, которого в standalone нет (нужен composition-бридж).</li>
+<li><strong>Done</strong>: (а) proto v2 сгенерированы, Get/List/Create с полным фиделити;
+  (б) Invoke в standalone отвечает данными.</li>
+<li><strong>Риск</strong>: gRPC-потребители имеют транспорт+auth, но бизнес-вызовы через
+  авто-домены ограничены; полный обходной путь сегодня — REST/auto.</li>
+<li><strong>Срок</strong>: следующий спринт.</li>
+</ul>
+<h2 id="g6-mq-kafkarabbitredis-streams-blockedinfra">G6. MQ-протоколы (Kafka/Rabbit/Redis Streams) — BLOCKED(infra)<a class="headerlink" href="#g6-mq-kafkarabbitredis-streams-blockedinfra" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: infra. <strong>Owner</strong>: infra + QA.</li>
+<li><strong>Причина</strong>: брокеры недоступны на dev-box (docker-socket permission,
+  M6-#3); подписчики/паблишеры код-верифицированы unit-тестами, live
+  producer-consumer не прогонялся в этой сессии.</li>
+<li><strong>Шаг</strong>: поднятие compose-профиля на CI-runner с docker; прогон
+  smoke-сценариев из <code>tests/integration</code>.</li>
+<li><strong>Done</strong>: FUNCTIONAL_TEST_REPORT-строки Kafka/Rabbit/Redis Streams = PASS.</li>
+<li><strong>Риск</strong>: контрактные regression между версиями брокеров не ловятся.</li>
+<li><strong>Срок</strong>: вместе с G2 (один стенд).</li>
+</ul>
+<h2 id="g7-mcp-http-mount-default-off-mcp-live">G7. MCP HTTP mount default-OFF; MCP серверная часть не верифицирована live<a class="headerlink" href="#g7-mcp-http-mount-default-off-mcp-live" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: config/test. <strong>Owner</strong>: ai-team.</li>
+<li><strong>Причина</strong>: <code>mcp.http_enabled=false</code> (default, D-AUDIT-20810) — по дизайну;
+  live-проверка MCP tool-call требует подъёма с флагом + auth-конфигурации.</li>
+<li><strong>Шаг</strong>: dev-профиль с http_enabled=true; smoke: tools/list + restricted call.</li>
+<li><strong>Done</strong>: матрица MCP = PASS (или явное решение «только stdio-транспорт»).</li>
+<li><strong>Риск</strong>: низкий (фича off by default).</li>
+<li><strong>Срок</strong>: по плану ai-team.</li>
+</ul>
+<h2 id="g8-documentation-accuracy-">G8. Documentation accuracy: мета-доки с битыми ссылками и противоречиями<a class="headerlink" href="#g8-documentation-accuracy-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: docs (P1, частично исправлено). <strong>Owner</strong>: docs-owner.</li>
+<li><strong>Исправлено 2026-09-11</strong>: README-пути <code>/events</code> и <code>/webhooks</code>; navigation
+  audit зафиксировал расхождения.</li>
+<li><strong>Исправлено 2026-11-18 (волна 34, сверка документации с кодом)</strong>:</li>
+<li>README — блок «Текущие метрики» перегенерирован (<code>tools/generate_current_metrics.py --write</code>):
+    actions 124 → <strong>132</strong>, OpenAPI 414/142 → <strong>447/146</strong>, тестов 22 389 → <strong>25 639</strong>,
+    layer baseline «debt: 37 legacy; contract: 4» → <strong>debt 0; contract 3</strong>;</li>
+<li><code>docs/index.md</code> — «190+ ADR» → <strong>400</strong>, устаревшая таблица «Status (S164)»
+    заменена ссылками на актуальные источники правды, диаграмма слоёв
+    приведена к канонической;</li>
+<li>CLAUDE.md — путь гейта слоёв (<code>tools/checks/check_layers.py</code> → <code>tools/check_layers.py</code>),
+    несуществующие цели <code>make service-schema</code> / <code>make perf</code> → <code>make check-service-docs</code> /
+    <code>make perf-gate</code>, <code>make docs</code> → <code>make docs-mkdocs</code>, статус docstring-гейта
+    («1 отсутствующий docstring» → <strong>0 missing</strong>), путь <code>ResponseValidatorProcessor</code>,
+    корень импорта расширений (<code>gd_integration_tools.core.*</code> → <code>src.backend.core.*</code>);</li>
+<li><code>docs/reference/capabilities.md</code> — пересобран (<code>make capability-catalog</code>):
+    <code>function.call</code> помечена публичной (ADR-0456);</li>
+<li>ADR-0450/0452/0453 — добавлены пометки о последующих изменениях волны 34
+    (долг слоёв 0, fail-closed мутационный гейт, coverage 77.68 %);</li>
+<li><code>docs/analysis/index.md</code>, ADR-0087/0088 — исправлены битые/неверно-глубинные
+    ссылки;</li>
+<li><code>docs/ARCHITECTURE.md</code> — «190+ ADR» → 400, несуществующий якорь
+    <code>#stability-matrix</code> в README, <code>core.storage.facade</code> → <code>services.storage.facade</code>,
+    несуществующие <code>route.use_auth()</code> / <code>route.use_secret()</code>, таблица слоёв
+    приведена к фактической;</li>
+<li><code>docs/adr/WIKI.md</code> — пересобран (<code>tools/build_adr_wiki.py</code>): 288 → <strong>397</strong> ADR
+    (был сгенерирован 2026-09-30, новые ADR 0346–0457 отсутствовали);</li>
+<li><code>docs/STATUS.md</code> — помечен как срез от 2026-10-15 (значения 414 paths и др.
+    устарели) со ссылками на актуальные источники;</li>
+<li>якоря с кириллицей в <code>docs/ai/AGENT_GUIDE.md</code> и <code>docs/workflows/index.md</code> —
+    проставлены явные <code>{#…}</code> (mkdocs генерировал пустые <code>_N</code>, ссылки работали
+    только в GitHub-рендере).</li>
+<li><strong>Осталось (на 2026-11-20 закрыто)</strong>: mkdocs nav (<code>mkdocs.yml</code> — вне зоны правки
+  документации): 20 разделов объявлены как «каталог», а mkdocs 1.6 резолвит
+  только файлы → в <code>--strict</code> это 20 предупреждений; нужен либо явный перечень
+  файлов в nav, либо плагин section-index. Плюс 7 ссылок из <code>docs/**</code> на файлы
+  вне <code>docs/</code> (<code>README.md</code>, <code>CHANGELOG.md</code>, <code>.security/*.policy.md</code>,
+  <code>.shared/context/*</code>, <code>src/**</code>) — они корректны для чтения в репозитории, но
+  не резолвятся в собранном сайте.</li>
+<li><strong>Исправлено 2026-11-20 (хвост G8 закрыт, строгая сборка зелёная)</strong>:</li>
+<li>Воспроизведён реальный дефект: <code>mkdocs build --strict</code> падал с
+    <strong>27 warnings</strong> → <code>Aborted with 27 warnings in strict mode!</code>. Тем самым
+    CI-джоб <code>docs-publish.yml</code> (<code>uv run mkdocs build --clean --strict</code>) был
+    красным — это не «документационный хвост», а сломанный гейт;</li>
+<li><strong>nav (20 записей)</strong>: mkdocs 1.6 резолвит только файлы, а разделы были
+    объявлены каталогами (<code>dsl/</code>, <code>adr/</code>, …) → 20 × «A reference to '…' is
+    included in the 'nav' configuration, which is not found». Исправлено на
+    реальные файлы: 17 разделов → <code>&lt;dir&gt;/index.md</code>, <code>cookbooks/</code> →
+    <code>cookbooks/README.md</code> (в разделе нет <code>index.md</code>), <code>adr/</code> → <code>adr/INDEX.md</code>
+    (канонический slot-индекс со ссылками на все 400 ADR; <code>adr/WIKI.md</code> —
+    хронологическая сводка, остаётся доступен);</li>
+<li><strong>7 ссылок на файлы вне <code>docs/</code></strong> заменены на inline-код путей: в
+    собранном сайте такие ссылки всё равно не резолвятся, а читаемость в
+    репозитории сохранена. Для генерируемого <code>docs/adr/WIKI.md</code> правка
+    внесена в <strong>генератор</strong> (<code>tools/build_adr_wiki.py</code>), WIKI пересобран;</li>
+<li><strong>новый <code>docs/runbooks/index.md</code></strong> — у раздела Runbooks не было точки входа
+    (25 плоских файлов); добавлена посадочная страница с группировкой по
+    сценариям;</li>
+<li>пересобраны оба ADR-индекса (<code>tools/build_adr_index.py</code>,
+    <code>tools/build_adr_wiki.py</code>) — они отстали от фактических 421 ADR-файлов;</li>
+<li><strong>попутно</strong>: <code>tools/checks/check_tenant_isolation.py</code> — в обработчике
+    ошибки загрузки allowlist'а использовался <code>sys.stderr</code> без <code>import sys</code>
+    (латентный NameError в пути ошибки гейта) → добавлен импорт;</li>
+<li><strong>Итог</strong>: <code>uv run mkdocs build --strict</code> → <strong>exit 0, 0 warnings</strong>
+    (было: abort на 27 warnings).</li>
+<li><strong>Остаток</strong>: 18 «дополнительных» ADR-документов вида <code>0109a-…</code>,
+  <code>0352.1-…</code> не попадают в <code>adr/INDEX.md</code> — генератор выделяет слоты только
+  по шаблону <code>^(\d{3,4})-</code> (первичные ADR). Файлы собираются и доступны в
+  сайте, но не связаны с индексом. Требует решения владельца: расширять
+  слот-семантику генератора или завести отдельный индекс addenda.</li>
+<li><strong>Шаг</strong>: волна doc-fix по §8 navigation audit (каждая правка — атомарный
+  commit; числа — только из <code>manage.py</code> inventory).</li>
+<li><strong>Done</strong>: 0 битых путей в CLAUDE.md/mkdocs nav; согласованные числа actions.
+  <strong>Выполнено 2026-11-20</strong>: <code>uv run mkdocs build --strict</code> → 0 warnings, exit 0;
+  nav-ссылки резолвятся; 7 внешних ссылок заменены на inline-код путей.</li>
+<li><strong>Риск</strong>: AI-агенты/новые разработчики ориентируются на «источник правды»,
+  которого не существует.</li>
+<li><strong>Срок</strong>: закрыто 2026-11-20 (хвост: индекс addenda ADR — на решение владельца).</li>
+</ul>
+<h2 id="g9-8-s20-scaffold-pre-prod-gates-warn-">G9. 8 S20-scaffold pre-prod gates в WARN (требуют прод-трафика)<a class="headerlink" href="#g9-8-s20-scaffold-pre-prod-gates-warn-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: test-infra. <strong>Owner</strong>: SRE.</li>
+<li><strong>Причина</strong>: semantic-cache hit-rate, RCA и др. — warn-only до появления
+  прод-трафика; не кодо-дефекты.</li>
+<li><strong>Шаг</strong>: переключение gate в enforcing после 2 недель трафика.</li>
+<li><strong>Done</strong>: 33/36 PASSED enforcing.</li>
+<li><strong>Риск</strong>: отсутствует (осознанный scaffold).</li>
+<li><strong>Срок</strong>: post-production.</li>
+</ul>
+<h2 id="g10-navigation-debt-consolidatedeprecatedelete-">G10. Navigation debt (CONSOLIDATE/DEPRECATE/DELETE-кандидаты)<a class="headerlink" href="#g10-navigation-debt-consolidatedeprecatedelete-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: architecture. <strong>Owner</strong>: architecture-team.</li>
+<li><strong>Причина</strong>: полный список — navigation audit §8: байт-в-байт дубль
+  <code>core/services/base_external_api.py</code> (0 импортёров), тройная терминология
+  plugin, тройной дубль AI-процессоров, runtime-dead <code>entrypoints/email|scheduler</code>,
+  <code>dsl/setup.py</code>, <code>audit_versioning.py</code>.</li>
+<li><strong>Шаг</strong>: волнами per navigation-audit verdicts; удаление — только после
+  полного static+dynamic proof и в новом release cycle.</li>
+<li><strong>Done</strong>: 0 CONSOLIDATE-пар с живыми потребителями по обе стороны.</li>
+<li><strong>Риск</strong>: дубли расходятся поведением → скрытые баги (прецедент —
+  create_task-контракт в этой сессии).</li>
+<li><strong>Срок</strong>: 2-3 спринта.</li>
+</ul>
+<h2 id="g11-dsn-extras-pyodbc-mssql-sync-ibm_db_sa-db2">G11. DSN-драйверы вне extras: <code>pyodbc</code> (MSSQL sync), <code>ibm_db_sa</code> (DB2)<a class="headerlink" href="#g11-dsn-extras-pyodbc-mssql-sync-ibm_db_sa-db2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: dependency. <strong>Owner</strong>: platform-team.</li>
+<li><strong>Статус</strong>: 🟡 ЧАСТИЧНО ЗАКРЫТ (2026-10-28, гриллинг раунд 2, Q2 —
+  согласовано владельцем, lock-чанж выполнен).</li>
+<li><strong>Причина</strong>: DSN-конструкторы (<code>core/config/database.py</code>) упоминали
+  <code>pyodbc</code> и <code>ibm_db_sa</code>, но они не были объявлены ни в <code>[project.dependencies]</code>,
+  ни в одном extra — сборка DSN падала бы в рантайме как
+  <code>ModuleNotFoundError</code> внутри SQLAlchemy. Дополнительно: <code>psycopg</code>
+  (новый дефолт sync-драйвера PostgreSQL) объявлен в extra <code>sources-cdc</code>,
+  а не в <code>db_drivers</code>; <code>aiosqlite</code> — в <code>dev-light</code>/test-extra'ах, не в core.</li>
+<li><strong>Закрыто</strong>: <code>clickhouse-connect&gt;=0.7.0,&lt;1.0.0</code> и <code>pyodbc&gt;=5.0.0,&lt;6.0.0</code>
+  объявлены в extra <code>db_drivers</code> (<code>pyproject.toml:216-217</code>), lock обновлён
+  (<code>uv lock</code> → 681 пакет, <code>uv lock --check</code> — зелёный); allowlist'ы очищены
+  (<code>check_declared_dependencies</code> 78 → 77 записей, <code>check_dsn_drivers</code> — только
+  <code>ibm_db_sa</code>); <code>DB_DRIVER_DECLARATIONS</code> дополнен <code>pyodbc</code>/<code>clickhouse_connect</code>;
+  DSN MSSQL sync теперь собирается: <code>mssql+pyodbc://sa:P%40ssw0rd@host:1433/db</code>.
+  Гейт <code>tools/check_dsn_drivers.py</code> получил разделение scope: в CI блокирует
+  только класс «драйвер не объявлен» (<code>--scope declarations</code>), availability
+  требует установленных extras и не блокирует.</li>
+<li><strong>Осталось</strong>: <code>ibm_db_sa</code> — проприетарный пакет (требует установки IBM DB2),
+  в публичных extras недоступен → остаётся в allowlist. <code>psycopg[binary]</code>
+  объявлен в <code>sources-cdc</code>, а не в <code>db_drivers</code>: prod-образ без этого extra
+  деградирует sync-движок в <code>None</code> + warning; перенос — отдельное решение
+  (увеличивает образ).</li>
+<li><strong>Риск</strong>: MSSQL/DB2 нельзя сконфигурировать без ручной установки драйвера;
+  в compose-образе (<code>--extra dev-light</code>) <code>oracledb</code>/<code>aioodbc</code>/<code>aiomysql</code>
+  тоже отсутствуют.</li>
+<li><strong>Срок</strong>: закрыто для <code>pyodbc</code>/<code>clickhouse-connect</code>; <code>ibm_db_sa</code> — Sprint 36+.</li>
+</ul>
+<hr />
+<h2 id="g12-capability-">G12. Capability-декларации процессоров не проверяются в рантайме<a class="headerlink" href="#g12-capability-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: security-архитектура. <strong>Owner</strong>: platform-team + владелец
+  авторизации.</li>
+<li><strong>Статус</strong>: 🟢 ЗАКРЫТО (2026-11-18, ADR-0456, волна 34) — enforcement перенесён
+  в движок; ранее (ADR-0361) статус был «зафиксирован, починка отложена».</li>
+<li><strong>Причина (было)</strong>: <code>BaseProcessor.auth_check</code> ведёт в синхронный
+  <code>AuthorizationGateway.check</code>, где единственный allow-источник — exact
+  in-memory policy (в проде пусто), sync-хуки Casbin/OPA отсутствуют (есть
+  только async <code>casbin_step</code>/<code>opa_step</code>), а <code>CapabilityGate.check</code> в этом пути
+  не вызывается → <strong>deny для любого</strong> <code>required_capability</code> (41+ процессоров).
+  Runtime-проверка: <code>allowed=False, reason='policy denied: read'</code>; контрольный
+  эксперимент — после <code>add_policy("anonymous","read","rpa.file.list","allow")</code>
+  → allow.</li>
+<li><strong>Что сделано в Wave 13</strong>: capability-охват НЕ расширялся (добавление
+  <code>required_capability</code> сломало бы процессор); риски закрыты доменными
+  guard'ами (ADR-0359) и path-allowlist (ADR-0358); декларативность
+  зафиксирована гейтом <code>tools/check_decorative_capabilities.py</code> (baseline 45).</li>
+<li><strong>Что сделано в волне 34 (ADR-0456)</strong>: проверка capability шага вынесена из
+  процессоров (opt-in, 7 из 64) <strong>в движок</strong> — <code>dsl/engine/capability_guard.py</code>
+  вызывается до <code>processor.process()</code> в основном, параллельном и вложенном
+  путях. Шаг без декларации → поведение не меняется; шаг с декларацией →
+  канонический гейт (runtime-resolver, ADR-0366), отказ = <code>failed</code> + <code>stopped</code>,
+  шаг не выполняется, в trace — <code>denied</code>. Идемпотентность: <code>capability_verified</code>
+  не даёт второй проверки и второго audit-события <code>capability.check</code>.
+  Гейт декоративных деклараций: <code>tools/check_decorative_capabilities.py</code> → 0.</li>
+<li><strong>Осталось</strong>: единый app-level gateway с OPA/Casbin в processor-пути (ADR-0361
+  вариант «отдельный ADR + владелец») — не входит в волну 34. Маппинг
+  principal→plugin НЕ рекомендуется (открывает 71 core-capability для
+  <code>principal=anonymous</code>).</li>
+</ul>
+<hr />
+<h2 id="gap-wf-45-sla-workflow-slatracker">GAP-WF-4.5. SLA-алертинг workflow не реализован (<code>SlaTracker</code> мёртв)<a class="headerlink" href="#gap-wf-45-sla-workflow-slatracker" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: code (P1). <strong>Owner</strong>: K3 DSL+Workflow.</li>
+<li><strong>Статус</strong>: 🟢 ЗАКРЫТО (2026-10-30, <code>d06526789</code> — ADR-0403;
+  2026-11-02, <code>2b6ceb149</code> — ADR-0408).</li>
+<li><strong>Решение</strong>: мёртвый класс <code>SlaTracker</code> удалён вместе с
+  эскалационной логикой; контракт заменён измеримым — pg-runner
+  (<code>infrastructure/workflow/runner.py</code>, <code>_record_sla_compliance</code>) при
+  наличии бюджета времени (маркеры инстанса <code>__sla_hard_limit_s</code> /
+  <code>__execution_timeout_s</code> → <code>run_timeout_s</code> спеки) эмитит
+  <code>workflow_sla_compliance_total</code> на завершениях succeeded и failed; при
+  cancel, без бюджета и при падении runner'а с неожиданным исключением
+  (инстанс помечается failed без оценки SLA) метрика не эмитится. См.
+  <code>core/observability/workflow_sla.py</code> и <code>docs/ops/workflow-sla-alerts.md</code>.
+  Email/Slack-эскалации по-прежнему нет. Остаток за владельцем: включить
+  поставляемые с helm-чартом Prometheus-правила
+  (<code>deploy/helm/gd-integration-tools/templates/prometheusrule.yaml</code>,
+  ADR-0440) — <code>prometheusRule.enabled</code> по умолчанию <code>false</code>.</li>
+<li><strong>Сводка</strong>: <a href="../OWNER_TASKS/">OWNER_TASKS.md</a> § 8.</li>
+</ul>
+<hr />
+<h2 id="2026-09-14-69">Обновление 2026-09-14 (волны 6–9)<a class="headerlink" href="#2026-09-14-69" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Изменение</th>
+<th>Коммит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G4 SOAP invoke → ✅ ЗАКРЫТ (underscore→dot + type coercion)</td>
+<td><code>1d93316aa</code></td>
+</tr>
+<tr>
+<td>G5(b) standalone Invoke → ✅ (state bootstrap + get_invoker fix)</td>
+<td><code>a6730dced</code></td>
+</tr>
+<tr>
+<td>P0 bootstrap-admin (reference-only seed) → ✅</td>
+<td><code>e7ab9aeba</code></td>
+</tr>
+<tr>
+<td>OP-3/OP-6 гейты → blocking CI jobs</td>
+<td><code>d201251ba</code></td>
+</tr>
+<tr>
+<td>CVE-diff в SBOM gate</td>
+<td><code>619040c6c</code></td>
+</tr>
+<tr>
+<td>Contract matrix (action × REST/gRPC/SOAP)</td>
+<td><code>35f06b299</code></td>
+</tr>
+<tr>
+<td>Write-CRUD восстановлен (ServiceHelper)</td>
+<td><code>a6730dced</code></td>
+</tr>
+<tr>
+<td>auth_login admin_roles claim</td>
+<td><code>817eff4c1</code></td>
+</tr>
+<tr>
+<td>Temporal runtime app fix</td>
+<td><code>5ee45d8db</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="g13-d-4-unioncte-orm-tenant-tenant">G13. D-4: UNION/CTE обходят ORM tenant-фильтр (кросс-tenant чтение)<a class="headerlink" href="#g13-d-4-unioncte-orm-tenant-tenant" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Тип</strong>: security / multi-tenancy. <strong>Owner</strong>: platform-team.</li>
+<li><strong>Статус</strong>: 🟢 ЗАКРЫТ (ADR-0428, волна 26) — patch-слой <code>_filter_statement</code>
+  фильтрует ветви <code>CompoundSelect</code> и определения CTE; 4 кейса
+  <code>tests/unit/core/tenancy/test_tenant_filter_union_cte_d4.py</code> переведены из
+  strict-xfail в обычные тесты (проходят на реальном SQLAlchemy 2.0.55 + SQLite).</li>
+<li><strong>Суть (было)</strong>: фильтр добавлял tenant-предикат только к верхнему уровню
+  statement; в <code>CompoundSelect</code>/CTE сущности живут в ветвях → под tenant-a
+  <code>union_all</code> возвращал строки tenant-b.</li>
+<li><strong>Почему прежние попытки не сработали</strong>: <code>replacement_traverse</code> требует
+  <strong>callback</strong> (функцию замены), а не словарь; пересборка <code>CompoundSelect</code>
+  через приватный API нестабильна.</li>
+<li><strong>Что сделано в волнах 24–25</strong>: raw-SQL guard стал fail-closed без tenant-контекста
+  и ограничен main-движком (ADR-0417); добавлен единый канон tenant-таблиц
+  (<code>core/tenancy/tenant_tables.py</code>), из него же импортируется RLS-политика миграции.
+  Остаточная дыра — только ORM-ветвление.</li>
+<li><strong>Критерии приёмки — выполнены</strong>: (1) кейсы перешли из strict-xfail в обычные
+  тесты; (2) проверка на реальном SQLAlchemy 2.0.55 (не на моках), SQLite
+  in-memory; (3) решение на публичном API
+  (<code>sqlalchemy.sql.visitors.replacement_traverse</code>), приватные атрибуты не
+  используются; (4) версия SQLAlchemy и режим SQLite зафиксированы в ADR-0428.</li>
+</ul>
+<p>Оставшиеся инфраструктурные: G1/G2/G6 — требуют CI-runner, prod-стенд, брокеры.
+Оставшиеся кодовые: G5(a) proto v2 (backlog), G8 docs хвост (backlog), G10 nav debt (backlog).</p>
+<hr />
+<h2 id="2026-11-20-re-verification">Обновление 2026-11-20 (re-verification)<a class="headerlink" href="#2026-11-20-re-verification" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Изменение</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G8 docs хвост → закрыт: <code>mkdocs build --strict</code> 27 warnings → <strong>0</strong>, exit 0 (CI-джоб <code>docs-publish.yml</code> был красным)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Tenant-allowlist инвариант «100 % classified» → восстановлен (40 unclassified → 0): дрейф allowlist после Wave 4.3 (<code>8712f3640</code>, разбиение <code>SQLAlchemyRepository</code> на миксины) и волны 33 (LAYERS-инверсия AI-gateway)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>tools/checks/check_tenant_isolation.py</code>: латентный <code>NameError</code> (<code>sys</code> без импорта) в пути ошибки гейта</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>tools/checks/check_tenant_isolation.py</code>: JSON-отчёт дополнен счётчиками <code>total_direct_get_allowlisted/unclassified</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Регрессионный тест инварианта классификации (<code>test_all_findings_classified</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>G10 nav debt — доказательство мёртвости кандидатов (<code>core/tool_sandbox</code>, <code>dsl/audit_versioning</code>, <code>dsl/setup</code>, <code>entrypoints/email</code>, <code>entrypoints/scheduler</code>): production-импортёров нет, только собственный тест</td>
+<td>📋 в работу</td>
+</tr>
+<tr>
+<td>G13 / G12 — статус без изменений</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Актуальный статус: <strong>G8 закрыт</strong>, GAP-WF-4.5 закрыт (см. выше); остальные
+кодовые позиции — G5(a) proto v2, G10 nav debt, G12 (app-level
+OPA/Casbin gateway).
+Инфраструктурные G1/G2/G6/G9 — вне репозитория (CI-runner, prod-стенд,
+брокеры, прод-трафик).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

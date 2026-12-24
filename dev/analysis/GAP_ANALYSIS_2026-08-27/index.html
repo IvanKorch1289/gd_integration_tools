@@ -1,0 +1,2074 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Gap Analysis — оставшиеся OPEN items (2026-08-27) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gap-analysis-open-items-2026-08-27" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Gap Analysis — оставшиеся OPEN items (2026-08-27)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Сводка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-p315-coverage-coveragexml-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. P3.15 — .coverage / coverage.xml integrity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. P3.15 — .coverage / coverage.xml integrity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Факты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что нужно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сложность / риски / зависимости
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-p316-coverage-ratchet-75" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. P3.16 — Coverage ratchet до 75%
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. P3.16 — Coverage ratchet до 75%">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Факты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что нужно (порядок)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сложность / риски / зависимости
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-p317-mutation-testing-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. P3.17 — Mutation testing scope
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. P3.17 — Mutation testing scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Факты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gap_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что нужно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сложность / риски / зависимости
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-p17-frontend-facade-migration-corefrontend_facade-coreapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. P1.7 — Frontend facade migration (core.frontend_facade → core.api)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. P1.7 — Frontend facade migration (core.frontend_facade → core.api)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Факты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Критичное уточнение: миграция НЕ на 30 файлов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что нужно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сложность / риски / зависимости
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-p419-aggregator-timeout-fixed-cycle-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. P4.19 — Aggregator timeout (✅ FIXED cycle 22)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. P4.19 — Aggregator timeout (✅ FIXED cycle 22)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Факты до фикса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cycle-22-2026-08-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что было сделано (cycle 22, 2026-08-27)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сложность / риски / зависимости (deferred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-next-step-ship-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Три конкретных next-step (ship за 1-2 дня)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Три конкретных next-step (ship за 1-2 дня)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ns-1-no-regret-quick-win-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NS-1 (no-regret quick win, ~2 ч)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ns-2-docstest-improvement-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NS-2 (docs/test improvement, ~4 ч)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ns-3-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NS-3 (опционально, если есть время, ~6 ч)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Что НЕ надо делать сейчас
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gap-analysis-open-items-2026-08-27">Gap Analysis — оставшиеся OPEN items (2026-08-27)<a class="headerlink" href="#gap-analysis-open-items-2026-08-27" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Основано на WAVE 1 audit (<code>docs/audit/CURRENT_STATE_2026-08-27.md</code>) + повторная
+проверка кода/артефактов 2026-08-27. Коммиты cycle 8-21 закрыли большинство
+P0/P1/P2/P4; ниже — только реально OPEN пункты с file:line evidence.</p>
+</blockquote>
+<h2 id="0">0. Сводка<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Пункт</th>
+<th>Реальный статус</th>
+<th>LOC</th>
+<th>Спринт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3.15</td>
+<td><code>.coverage</code> integrity</td>
+<td><strong>MISDIAGNOSED</strong> — xml не повреждён, а stale/partial</td>
+<td>~10 (docs+make)</td>
+<td>now (quick win)</td>
+</tr>
+<tr>
+<td>P3.16</td>
+<td>Coverage ratchet 75%</td>
+<td>OPEN, ground truth ~7% (не 9.56%)</td>
+<td>80-120 тестов / фаза</td>
+<td>S172-S179</td>
+</tr>
+<tr>
+<td>P3.17</td>
+<td>Mutation scope</td>
+<td>PARTIAL — 4 модуля</td>
+<td>+2 пути / +0 кода</td>
+<td>S172</td>
+</tr>
+<tr>
+<td>P1.7</td>
+<td>frontend facade migration</td>
+<td>OPEN — 1/31 файл; 18 из 30 <strong>не migratable</strong></td>
+<td>~13 файлов</td>
+<td>S172-S173</td>
+</tr>
+<tr>
+<td>P4.19</td>
+<td>Aggregator timeout</td>
+<td><strong>REAL BUG</strong> — timeout drop'ает данные (FIXED cycle 22)</td>
+<td>~25 + 2 теста</td>
+<td>✅ DONE</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-p315-coverage-coveragexml-integrity">1. P3.15 — <code>.coverage</code> / <code>coverage.xml</code> integrity<a class="headerlink" href="#1-p315-coverage-coveragexml-integrity" title="Permanent link">&para;</a></h2>
+<h3 id="_1">Факты<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>.coverage</code> (SQLite, 1019904 B, 13:12): 2095 файлов, <code>coverage report
+  --include="src/backend/*"</code> → <code>TOTAL 106241 96903 23434 151 7%</code>,
+  <code>Coverage failure: total of 7 is less than fail-under=60</code>.</li>
+<li><code>coverage.xml</code> (48777 B, тот же 13:12): <code>lines-valid=1032 lines-covered=217
+  line-rate=0.2103 branch-rate=0.05446</code>, <code>&lt;source&gt;/…/src&lt;/source&gt;</code>.</li>
+<li>Claim аудита <code>docs/audit/CURRENT_STATE_2026-08-27.md:38</code>
+  (<code>lines-valid=107349 / line-rate=0.01125</code>) более не воспроизводится.</li>
+<li>Оба файла НЕ в git: <code>.gitignore:14</code> (<code>.coverage</code>), <code>:15</code> (<code>.coverage.*</code>),
+  <code>:168</code> (<code>coverage.xml</code>), <code>:169</code> (<code>coverage.json</code>).</li>
+</ul>
+<h3 id="_2">Что нужно<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>Не «фикс повреждения», а устранение источника рассинхронизации:
+1. Удалять stale артефакты перед прогоном (<code>rm -f .coverage* coverage.xml</code>)
+   в make-цели coverage.
+2. Генерировать <code>coverage.xml</code> строго из того же <code>.coverage</code>
+   (<code>coverage xml</code> сразу после <code>coverage report</code>, один include-набор).
+3. Обновить <code>CURRENT_STATE_2026-08-27.md:38</code> — пометить claim как ARCHIVED
+   (по образцу «False Claims Archive», commit <code>81b693c6</code>).</p>
+<h3 id="_3">Сложность / риски / зависимости<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>LOC: ~10 (make/quality.mk + 3 строки docs). Тесты: 0.</li>
+<li>Риск: нет — артефакты gitignored, prod-код не затронут.</li>
+<li>Зависимости: нет.</li>
+<li><strong>Рекомендация: делать немедленно (no-regret).</strong></li>
+</ul>
+<hr />
+<h2 id="2-p316-coverage-ratchet-75">2. P3.16 — Coverage ratchet до 75%<a class="headerlink" href="#2-p316-coverage-ratchet-75" title="Permanent link">&para;</a></h2>
+<h3 id="_4">Факты<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>План существует: <code>docs/audit/COVERAGE_RATCHET_PLAN.md</code> (commit <code>c08dada5</code>),
+  8 недель, +5pp / 2 недели, Sprint A→D.</li>
+<li>Gate: <code>pyproject.toml:1080</code> → <code>fail_under = 60</code>; фактическое измерение 7%.</li>
+<li>Per-layer (<code>tools/coverage/per_layer_diagnostic.py</code>): core 5.4% (18103 stmts),
+  infrastructure 0.8% (24620), services 0.3% (18941), dsl 0% (30312),
+  entrypoints 0% (11377).</li>
+<li>Блокер измерения: <code>COVERAGE_RATCHET_PLAN.md:29-33</code> — полный <code>tests/unit/</code>
+  OOM-killed (137) в едином процессе, требуется pytest-xdist split.</li>
+</ul>
+<h3 id="gap">Gap<a class="headerlink" href="#gap" title="Permanent link">&para;</a></h3>
+<ul>
+<li>7% → 75% = <strong>−68 pp</strong> при 106k statements ⇒ ≈ 72k новых покрытых строк.
+  Реалистично только траншами; на 1-2 дня НЕ ship-able.</li>
+<li>Настоящая блокирующая задача первого шага — <strong>не тесты, а измеримость</strong>:
+  без воспроизводимого полного прогона ratchet нельзя контролировать.</li>
+</ul>
+<h3 id="_5">Что нужно (порядок)<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>make coverage-xdist</code>: <code>pytest -n auto --cov=src/backend --cov-branch</code></li>
+<li><code>coverage combine</code> (устраняет OOM). ~15 LOC в make/quality.mk.</li>
+<li>Зафиксировать честный full-suite baseline в <code>.baselines/coverage.json</code>
+   (заменить историческое 51.04% на измеренное; поле <code>_comment</code> уже
+   подготовлено под reconcile).</li>
+<li>Затем — Sprint A плана (core/utils, core/auth, core/di/providers,
+   80-120 тестов, +5pp).</li>
+</ol>
+<h3 id="_6">Сложность / риски / зависимости<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Шаг 1: LOC ~15, риск низкий (может всплыть test-isolation flakiness при -n auto).</li>
+<li>Шаг 2: LOC ~20 (json), риск: «регрессия» цифры 51.04 → ~10% в дашбордах —
+  требует явной пометки «reconciled, not regression».</li>
+<li>Шаг 3: 80-120 тестов / 2 недели на транш.</li>
+<li>Зависимость: шаг 3 требует шага 1 (иначе не измерить дельту).</li>
+<li><strong>Рекомендация: шаги 1-2 — S172; шаг 3 — S172-S179 (ratchet).</strong></li>
+<li>Дополнительно: не поднимать <code>fail_under</code> до 75, пока факт ниже —
+  оставить 60 как «декларативную цель», иначе CI постоянно красный.</li>
+</ul>
+<hr />
+<h2 id="3-p317-mutation-testing-scope">3. P3.17 — Mutation testing scope<a class="headerlink" href="#3-p317-mutation-testing-scope" title="Permanent link">&para;</a></h2>
+<h3 id="_7">Факты<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pyproject.toml:1164-1174</code> <code>[tool.mutmut].source_paths</code> = <strong>4 модуля</strong>:</li>
+<li><code>src/backend/core/config/features/__init__.py</code></li>
+<li><code>src/backend/dsl/builders/base/__init__.py</code></li>
+<li><code>src/backend/core/resilience/breaker.py</code></li>
+<li><code>src/backend/core/tenancy/__init__.py</code> (добавлен commit <code>39bf22d3</code>)</li>
+<li>Tooling готов: <code>tools/run_mutation_tests.sh</code>, <code>tools/checks/run_mutmut.py</code>,
+  <code>tools/checks/check_mutmut.py</code> (threshold 55%).</li>
+<li><strong>Uncommitted</strong>: <code>make/quality.mk:76-91</code> (diff) добавляет цели
+  <code>mutation</code>, <code>mutation-quick</code>, <code>mutation-gate</code>; <code>Makefile:68</code> — .PHONY.
+  Эти изменения ещё не в git (dirty working tree).</li>
+</ul>
+<h3 id="gap_1">Gap<a class="headerlink" href="#gap_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Незакоммиченные make-цели — риск потери работы.</li>
+<li>Scope 4 модуля покрывает security-critical (tenancy, breaker, feature flags),
+   но не покрывает: <code>core/auth/*</code>, <code>core/ai/gateway_orchestrator_mixin.py</code>
+   (P0.2 tool whitelist), <code>entrypoints/middlewares/rpa_policy.py</code> (deny-by-default).</li>
+</ol>
+<h3 id="_8">Что нужно<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Закоммитить make-цели (atomic: <code>build(make): mutation targets</code>).</li>
+<li>Расширить scope до 6: + <code>core/ai/gateway_orchestrator_mixin.py</code>,</li>
+<li><code>entrypoints/middlewares/rpa_policy.py</code> (оба — P0-security surface,
+  где mutation-тест реально ловит регрессии авторизации).</li>
+</ul>
+<h3 id="_9">Сложность / риски / зависимости<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>LOC: 2 строки конфига + commit. Тесты: 0 новых (mutmut использует существующие).</li>
+<li>Риск: mutation score может упасть ниже threshold 55% на новых модулях →
+  сначала запустить <code>make mutation-quick</code>, потом решать про gate.</li>
+<li>Зависимость: нет.</li>
+<li><strong>Рекомендация: S172, 0.5 дня.</strong></li>
+</ul>
+<hr />
+<h2 id="4-p17-frontend-facade-migration-corefrontend_facade-coreapi">4. P1.7 — Frontend facade migration (core.frontend_facade → core.api)<a class="headerlink" href="#4-p17-frontend-facade-migration-corefrontend_facade-coreapi" title="Permanent link">&para;</a></h2>
+<h3 id="_10">Факты<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Мигрирован 1 файл: <code>src/frontend/streamlit_app/shared/audit_event_lite.py:88</code>
+  → <code>from src.backend.core.api import emit_audit_safe</code> (commit <code>f7f0a867</code>).</li>
+<li>Осталось <strong>30 файлов</strong> с <code>frontend_facade</code> (grep по <code>src/frontend/**/*.py</code>).</li>
+<li><code>core.api</code> уже экспортирует нужные примитивы:
+  <code>src/backend/core/api/__init__.py:70</code> (<code>emit_audit_safe</code>), <code>:172-175</code>,
+  <code>:192-195</code> (<code>get_logger</code>), <code>:196-198</code> (<code>feature_flags</code>).</li>
+</ul>
+<h3 id="30">Критичное уточнение: миграция НЕ на 30 файлов<a class="headerlink" href="#30" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/frontend_facade.py:11-45</code> реэкспортирует ДВА источника:
+- <strong>core.</strong>* — <code>emit_audit_safe</code>, <code>feature_flags</code>, <code>get_logger</code>,
+  <code>express_settings</code>, <code>Outbox*</code>, <code>FakeOutbox</code>, <code>ImportSource*</code>,
+  <code>get_express_*_provider</code> → <strong>migratable в core.api</strong>;
+- <strong>services.dsl_portal</strong> — <code>Pipeline</code>, <code>WorkflowDeclaration</code>, <code>to_mermaid</code>,
+  <code>to_graphviz</code>, <code>compute_step_diff</code>, <code>get_saga_history</code>, <code>get_saga_stats</code>,
+  <code>get_global_registry</code>, <code>list_*</code>, <code>get_whoosh_index</code>, <code>load_pipeline_from_yaml</code>,
+  <code>get_ai_cost_snapshot</code>, <code>get_default_stuck_monitor</code>, <code>search_workflow_templates</code>
+  → <strong>НЕ в core.api</strong> и не должны там быть (frontend → services запрещён напрямую).</p>
+<p>Разбивка по 30 файлам (usage-count по символам):
+- только core-символы (migratable): ~12-13 файлов —
+  <code>pages/00_Вход.py</code>, <code>app.py</code>, <code>pages/10_Заказы.py</code>,
+  <code>pages/43_Логи_в_реальном_времени.py</code>, <code>api_clients/k4.py</code>,
+  <code>pages/36_Экспресс_боты.py</code>, <code>pages/_groups/replay/{render,helpers}.py</code>,
+  <code>pages/_groups/schema/{registry_tab,import_tab}.py</code>, <code>pages/52_Устойчивость.py</code>,
+  <code>pages/54_Replay_DLQ.py</code>, <code>pages/55_Монитор_пула.py</code>, <code>pages/58_Шина_действий.py</code>;
+- dsl_portal-символы (НЕ migratable без нового services-фасада): ~17 файлов —
+  <code>pages/{15,17,18,19,23,33,34,63,66,96}_*.py</code>,
+  <code>pages/_editor/{properties,yaml_sync,workflow_diff,visual/tab_canvas}.py</code>,
+  <code>pages/_groups/dsl/dsl_templates/workflow_templates_tab.py</code>.</p>
+<h3 id="_11">Что нужно<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Фаза 1 (S172): 12-13 файлов × 1-2 строки импорта → <code>core.api</code>.</li>
+<li>Фаза 2 (S173, решение архитектуры): либо оставить <code>frontend_facade</code> как
+  единственную точку для dsl_portal-символов (и переименовать в
+  <code>portal_facade</code>), либо завести <code>services/dsl_portal/api.py</code>.
+  <strong>Рекомендация: оставить <code>frontend_facade</code> для dsl_portal — YAGNI/ponytail.</strong>
+  Т.е. P1.7 закрывается на ~13 файлах, а не 30/33.</li>
+</ul>
+<h3 id="_12">Сложность / риски / зависимости<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Фаза 1: ~26 изменённых строк, тесты: smoke-import (Streamlit-страницы не
+  покрыты unit-тестами → верификация через <code>python -c "import ast; compile(...)"</code>
+  или существующий <code>tests/unit/frontend/*</code> если есть).</li>
+<li>Риск: <code>core.api</code> — lazy <code>__getattr__</code>; опечатка в имени даёт runtime
+  AttributeError только при рендере страницы. Митигация: тест-параметризация
+  «все импортируемые frontend-символы резолвятся из core.api».</li>
+<li>Зависимость: нет.</li>
+<li><strong>Рекомендация: S172 фаза 1, S173 решение по фазе 2.</strong></li>
+</ul>
+<hr />
+<h2 id="5-p419-aggregator-timeout-fixed-cycle-22">5. P4.19 — Aggregator timeout (✅ FIXED cycle 22)<a class="headerlink" href="#5-p419-aggregator-timeout-fixed-cycle-22" title="Permanent link">&para;</a></h2>
+<h3 id="_13">Факты до фикса<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/flow_control/aggregator.py</code>:
+- <code>:35</code> <code>timeout_seconds: float = 30.0</code>, <code>:42</code> <code>self._timeout</code>;
+- <code>:80-85</code> <code>_flush_expired()</code>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">expired</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">ts</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_timestamps</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">now</span> <span class="o">-</span> <span class="n">ts</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_timeout</span><span class="p">]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">expired</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_buffers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>      <span class="c1"># &lt;-- данные ВЫБРАСЫВАЮТСЯ</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_timestamps</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+- Docstring <code>:21-26</code> обещает: «выдаёт агрегированный результат по достижении
+  <code>batch_size</code> <strong>или</strong> <code>timeout</code>» — контракт НЕ выполняется.
+- Docstring <code>:81</code> честно говорит «Remove buffers … to prevent memory leaks»,
+  т.е. это eviction, а не flush.
+- Вызывается только из <code>process()</code> (<code>:54</code>) под локом — <strong>нет таймера</strong>:
+  при отсутствии входящих сообщений partial-батч не эмитится никогда.
+- Тесты: <code>tests/unit/dsl/engine/processors/eip/test_flow_control.py:239-257</code>
+  <code>test_aggregator_flush_expired</code> фиксировал ТЕКУЩЕЕ (drop) поведение:
+  после expiry <code>e2.properties["aggregated"] is False</code> — т.е. тест закреплял баг.
+- Билдер: <code>src/backend/dsl/builders/eip/transformation.py:51</code> — единственный
+  production call-site.</p>
+<h3 id="cycle-22-2026-08-27">Что было сделано (cycle 22, 2026-08-27)<a class="headerlink" href="#cycle-22-2026-08-27" title="Permanent link">&para;</a></h3>
+<p>Минимальный фикс per ponytail/YAGNI (без background timer'ов):
+1. Переименован <code>_flush_expired</code> → <code>_evict_expired</code>.
+2. Docstring переписан: timeout = eviction (memory protection), НЕ flush.
+   Указано: «Если нужен strict timeout semantics (partial-emit), используй
+   :class:<code>SlidingWindowAggregator</code> (planned S176)».
+3. Добавлен счётчик <code>_evicted_batches</code> + <code>evicted_batches</code> property:
+   инкрементируется на каждый eviction (timeout + max_buffer head-drop +
+   _MAX_CORRELATION_KEYS overflow). Видно в observability.
+4. Обновлён тест: <code>test_aggregator_flush_expired</code> → <code>test_aggregator_evicts_expired</code>,
+   добавлены assertions на <code>proc.evicted_batches == 1</code> и на то, что <code>_buffers["k1"]</code>
+   содержит только <code>["b"]</code> (не <code>["a", "b"]</code>).</p>
+<h3 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pytest tests/unit/dsl/engine/processors/eip/test_flow_control.py</code> → 27 passed</li>
+<li><code>ruff check</code> → All checks passed</li>
+<li><code>ruff format</code> → 1 file reformatted (trailing comma)</li>
+</ul>
+<h3 id="deferred">Сложность / риски / зависимости (deferred)<a class="headerlink" href="#deferred" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Strict timeout</strong> (variant 2: partial-emit через background task): отложено в S176,
+  требует ADR + <code>SlidingWindowAggregator</code> новый класс. Out of YAGNI.</li>
+<li>Существующий production call-site (<code>builders/eip/transformation.py:51</code>)
+  продолжает работать с новой семантикой (eviction).</li>
+</ul>
+<hr />
+<h2 id="6-next-step-ship-1-2">6. Три конкретных next-step (ship за 1-2 дня)<a class="headerlink" href="#6-next-step-ship-1-2" title="Permanent link">&para;</a></h2>
+<h3 id="ns-1-no-regret-quick-win-2">NS-1 (no-regret quick win, ~2 ч)<a class="headerlink" href="#ns-1-no-regret-quick-win-2" title="Permanent link">&para;</a></h3>
+<p><code>build(make): commit mutation targets + coverage artifact hygiene</code>
+- закоммитить <code>make/quality.mk:76-91</code> + <code>Makefile:68</code> (уже написаны, dirty);
+- в coverage-цель добавить <code>rm -f .coverage* coverage.xml</code> перед прогоном и
+  <code>coverage xml</code> сразу после <code>coverage report</code> (устраняет P3.15 навсегда);
+- обновить <code>docs/audit/CURRENT_STATE_2026-08-27.md:38</code> — claim про «повреждён»
+  → ARCHIVED + фактические <code>lines-valid=1032 / line-rate=0.2103</code>.
+Риск: 0. Прод-код не тронут.</p>
+<h3 id="ns-2-docstest-improvement-4">NS-2 (docs/test improvement, ~4 ч)<a class="headerlink" href="#ns-2-docstest-improvement-4" title="Permanent link">&para;</a></h3>
+<p><code>fix(mcp): P1.9' Python 2 syntax в tools_convert.py:54</code>
+- <code>tools_convert.py:54</code> содержит <code>except X, Y:</code> (Py2 syntax).
+- AST parser fail'ит → layer scanner пропускает файл → скрытая violation.
+- Fix: переписать на <code>except X as Y:</code> (Py3 syntax).
+- Verify: <code>python -m py_compile tools_convert.py</code> + <code>make layers</code>.</p>
+<h3 id="ns-3-6">NS-3 (опционально, если есть время, ~6 ч)<a class="headerlink" href="#ns-3-6" title="Permanent link">&para;</a></h3>
+<p><code>test(frontend): миграция 12 core-only страниц на core.api + guard-тест</code>
+- 12-13 файлов из списка §4 «migratable»;
+- параметризованный тест: все frontend-импортируемые символы резолвятся из
+  <code>core.api</code> (страхует lazy <code>__getattr__</code>);
+- <code>frontend_facade</code> остаётся для dsl_portal-символов (17 файлов) — зафиксировать
+  это решение в <code>.claude/DECISIONS.md</code>, чтобы P1.7 не выглядел «33 файла долга».
+Риск: средний (Streamlit-страницы без unit-покрытия) → guard-тест обязателен.</p>
+<hr />
+<h2 id="7">7. Что НЕ надо делать сейчас<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Поднимать <code>pyproject.toml:1080 fail_under</code> c 60 до 75 — факт 7%, CI станет
+  постоянно красным.</li>
+<li>Гнаться за 75% coverage без <code>pytest-xdist</code> split — измерение OOM-падает,
+  прогресс невозможно верифицировать.</li>
+<li>Реализовывать time-based flush в Aggregator background-таской — нарушает
+  stateless-контракт процессора при отсутствии подтверждённого требования.</li>
+<li>Мигрировать dsl_portal-символы в <code>core.api</code> — ломает границу слоёв
+  (frontend → services запрещён напрямую).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

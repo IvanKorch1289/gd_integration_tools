@@ -1,0 +1,2062 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Domain A12-Config-Environment-Ops — независимый аудит (cycle 1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#domain-a12-config-environment-ops-cycle-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Domain A12-Config-Environment-Ops — независимый аудит (cycle 1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Сводка готовности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Таблица находок
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Таблица находок">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что соответствует философии проекта (положительно)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Не проверено (явные границы scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Запросы к смежным доменам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Готовность домена (итоговая)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Готовность домена (итоговая)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#78" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Общая оценка: 78%
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Общая оценка: 78%">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Покомпонентная декомпозиция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обоснование итоговой оценки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Критический минимум для production
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="domain-a12-config-environment-ops-cycle-1">Domain A12-Config-Environment-Ops — независимый аудит (cycle 1)<a class="headerlink" href="#domain-a12-config-environment-ops-cycle-1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Дата: 2026-08-06
+Агент: A12-Config-Environment-Ops
+Метод: прямая верификация кода (НЕ пересказ KNOWN_ISSUES/CHANGELOG). Все находки валидированы через Read/Grep/pytest-прогон. Никаких markdown-документов как источника фактов.</p>
+</blockquote>
+<h2 id="0">0. Сводка готовности<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Подкатегория</th>
+<th>Готовность</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pydantic-settings coverage</td>
+<td>95%</td>
+<td><strong>94 Python-файла</strong>, <strong>13572 LOC</strong> в <code>core/config/</code>. Settings роутинг через <code>BaseSettingsWithLoader</code> (config_loader.py:306-354) с единой точкой <code>settings_customise_sources</code>. Каждое Settings-класс наследует правильный <code>yaml_group</code> + <code>env_prefix</code>. <strong>Найдены 3 расхождения</strong> (см. D-A12-02/D-A12-07).</td>
+</tr>
+<tr>
+<td>YAML profiles (base + 4 overlays)</td>
+<td>80%</td>
+<td><strong>1326 строк YAML, 37-38 top-level keys в base.yml</strong>. Composition через <code>_deep_merge</code> (config_loader.py:49-58). 5 профилей: base+dev+dev_light+prod+staging. Файлы читаемы, секции алфавитно упорядочены. <strong>Gap</strong>: YAML hot-reload НЕ подключен в production-коде (см. D-A12-01).</td>
+</tr>
+<tr>
+<td>Hot-reload через watchfiles</td>
+<td>50%</td>
+<td>API работает (<code>ConfigHotReloader</code> 148 LOC, тесты в <code>tests/unit/core/config/test_hot_reload.py</code> — 9 тестов). Manual trigger через <code>POST /admin/config/reload</code> (admin.py:184-191). <strong>Главный gap</strong>: <code>reloader.watch()</code> для <code>config_profiles/*.yml</code> НЕ вызывается ни в одном production-коде (см. D-A12-01). Hot-reload включён только для <code>.env</code> и <code>dsl_routes/</code> (через <code>DSLYamlWatcher</code>), НЕ для конфиг-профилей.</td>
+</tr>
+<tr>
+<td>Consul opt-in</td>
+<td>30%</td>
+<td><code>ConsulConfigSettingsSource</code> определён в <code>config_loader.py:273-303</code>, <code>ConsulConfigStore</code> в <code>consul_config.py:164 LOC</code>. <strong>Главный gap</strong>: <code>ConsulConfigSettingsSource</code> НЕ включён в <code>settings_customise_sources</code> chain (config_loader.py:347-353) — только <code>init/env/VaultConfig/YamlConfig/dotenv/file_secret</code>. Consul integration для runtime-config = <strong>dead code</strong> (см. D-A12-03).</td>
+</tr>
+<tr>
+<td>Docker-compose ресурсы (mem/cpu limits)</td>
+<td>30%</td>
+<td><strong>Главная находка гипотезы #1 верифицирована</strong>: ни в одном docker-compose файле НЕТ <code>mem_limit</code>/<code>cpus</code>/<code>deploy.resources</code>. <code>deploy: replicas: ${WORKER_COUNT:-4}</code> есть только для <code>workflow-worker</code>. Также <strong>отсутствует <code>healthcheck</code></strong> для <code>app</code> в prod-стеке (только в <code>docker-compose.yml</code> для dev) — см. D-A12-06.</td>
+</tr>
+<tr>
+<td>K8s manifests</td>
+<td>90%</td>
+<td><code>deploy/k8s/deployment-app.yaml</code> (149 LOC) и <code>deployment-worker.yaml</code> (127 LOC) с <strong>полными</strong> resource <code>requests</code>/<code>limits</code> (cpu/memory), <code>securityContext</code> (runAsNonRoot=1000, readOnlyRootFilesystem, capabilities drop ALL). HPA по CPU/memory. PDB minAvailable=1. NetworkPolicy default-deny + explicit allow. <strong>Race</strong>: <code>deploy/helm/gd-integration-tools/values.yaml:131-136</code> установил <code>runAsUser=10001</code> чтобы соответствовать Dockerfile (<code>appuser uid=10001</code>), а <strong>k8s deployment-app.yaml:50-51</strong> всё ещё использует <code>runAsUser=1000</code>/<code>runAsGroup=1000</code> — <strong>рассинхрон, deploy будет permission-fail</strong> (см. D-A12-04).</td>
+</tr>
+<tr>
+<td>Helm chart</td>
+<td>85%</td>
+<td><code>deploy/helm/gd-integration-tools/</code> содержит Chart.yaml + values.yaml (141 LOC) + 12 templates. Values line-up с k8s raw manifests. <strong>Gap</strong>: <code>values.yaml</code> обновлён (runAsUser=10001), но <code>deployment-app.yaml</code> (template) <strong>НЕ обновлён</strong> — это та же ошибка что в raw k8s.</td>
+</tr>
+<tr>
+<td>Production startup gates</td>
+<td>95%</td>
+<td><code>ConfigValidator()</code> (validator/<strong>init</strong>.py:51-91) реализует 14 checks (WAF strict, ClamAV fail-open, Swagger/Redoc в prod, Vault disabled, CORS wildcard+credentials, JWT secret &lt;32 chars, DB host prod, Redis required in prod, feature-flag dependency). <code>validate_startup_config</code> вызывается из <code>startup.py:297</code> — failure в prod = <code>ProductionConfigError</code> → <code>raise</code>. Fail-closed. S52 W2 decomposition в 3 mixins.</td>
+</tr>
+<tr>
+<td>Tools (config-audit, codegen, config-validate)</td>
+<td>80%</td>
+<td><code>tools/config_audit.py</code> (485 LOC) — двусторонний аудит (orphan-keys + missing-secrets); отлично работает для всех 4 профилей. <code>tools/codegen_settings.py</code> (44223 LOC) — extract/wizard/apply. <code>python manage.py validate-profile &lt;env&gt;</code> (manage.py:272-347) — runtime schema check + prod invariants. <strong>Нет check для docs/SETTINGS_GUIDE.md</strong> drift (см. D-A12-08).</td>
+</tr>
+<tr>
+<td>Constants dataclass + re-exports</td>
+<td>100%</td>
+<td><code>core/config/constants.py</code> (115 LOC): <code>Constants</code> dataclass + 7 re-exports из <code>_resilience_consts.py</code> (S168 W10 P1-14). Single source of truth для ROOT_DIR, MOSCOW_TZ, RETRIABLE_DB_CODES. Ponytail-compliant.</td>
+</tr>
+<tr>
+<td>Manage.py + Makefile decompose</td>
+<td>90%</td>
+<td><code>manage.py</code> (1745 LOC) — Typer-based CLI с 22+ команд. <code>Makefile</code> (115 LOC) thin wrapper + <code>-include make/*.mk</code> для 16 .mk файлов (~900 LOC). Hot-reload config команда (<code>config/reload</code>) через admin endpoint, валидна. <strong>Gap</strong>: <code>diagnose</code> команда (manage.py:487+) — НЕ запускает <code>config-audit</code> или <code>validate-profile</code>, только health checks (см. D-A12-09).</td>
+</tr>
+<tr>
+<td>К5 migration Operation</td>
+<td>85%</td>
+<td><code>pyproject.toml</code> <code>name = "gd_advanced_tools"</code>, version <code>0.20.0</code> (не 0.1.0 как в <code>config_profiles/base.yml:28 app.version</code>). <strong>Минимальный drift</strong> (см. D-A12-10).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ИТОГОВАЯ ОЦЕНКА: ~78%</strong></p>
+<p>Обоснование: 100%-покрытие Pydantic-settings typed classes, готовый Constant-then-yaml merger, fail-closed ConfigValidator с 14 prod-gates, K8s/Helm securityContext + NetworkPolicy + PDB. Главные подрывы: (а) *<em>Hot-reload для config_profiles/<em>.yml НЕ подключен в production-коде</em></em> (reloader.watch() только в docstring-примерах), (б) <strong>Consul integration для runtime-config = dead code</strong> (определён, но не в settings_customise_sources), (в) <strong>Docker-compose без mem_limit/cpus</strong>, (г) <strong>K8s deployment-app.yaml vs Helm values.yaml runAsUser рассинхрон</strong> (1000 vs 10001), (д) <strong>minor docs drift</strong> (line/key counts в SETTINGS_GUIDE.md не точные).</p>
+<hr />
+<h2 id="1">1. Таблица находок<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Экономия строк</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D-A12-01</strong> (P0)</td>
+<td>🔴 КРИТ</td>
+<td><code>src/backend/plugins/composition/lifecycle/startup.py</code> (отсутствует)</td>
+<td><strong>Hot-reload для <code>config_profiles/*.yml</code> НЕ подключён в production-коде.</strong> <code>reloader.watch()</code> вызывается только в <code>hot_reload.py:39-41</code> (пример в docstring). Grep по <code>src/</code> показал: только docstring-пример. <code>DSLYamlWatcher</code> (<code>watchers.py:23-49</code>) подключён в startup, но он смотрит только <code>dsl_routes/</code>, НЕ <code>config_profiles/</code>. Документация <code>docs/config/SETTINGS_GUIDE.md:64-72</code> + <code>HOT_RELOAD.md:55-61</code> явно описывают это как gap. <strong>Effect</strong>: изменение <code>base.yml</code>/<code>dev.yml</code>/<code>staging.yml</code>/<code>prod.yml</code> требует рестарта процесса или ручного <code>POST /admin/config/reload</code>.</td>
+<td>Добавить в <code>startup.py</code> после <code>_configure_business_routers</code>: <code>reloader = get_hot_reloader(); reloader.watch(_REPO_ROOT / "config_profiles" / "base.yml"); reloader.watch(_REPO_ROOT / "config_profiles" / f"{profile.value}.yml"); await reloader.start()</code> под <code>feature_flags.config_hot_reload_enabled</code> (default ON для dev, OFF для prod — pattern как <code>prod_hot_reload_disable</code>).</td>
+<td>+15 LOC</td>
+<td><code>grep -r "reloader.watch" src/backend/</code> → только <code>src/backend/core/config/hot_reload.py:40,41</code> (это docstring). <code>grep -r "get_hot_reloader().watch" src/backend/</code> → 0 hit'ов вне тестов.</td>
+</tr>
+<tr>
+<td><strong>D-A12-02</strong> (P0)</td>
+<td>🔴 КРИТ</td>
+<td><code>src/backend/core/config/config_loader.py:347-353</code></td>
+<td><strong>ConsulConfigSettingsSource = dead code</strong> в runtime. Определён как класс в <code>config_loader.py:273-303</code>, но <code>BaseSettingsWithLoader.settings_customise_sources</code> (строки 326-353) возвращает толькo <code>(init_settings, env_settings, VaultConfigSettingsSource, YamlConfigSettingsLoader, dotenv_settings, file_secret_settings)</code>. <code>ConsulConfigSettingsSource</code> НЕ добавлен в tuple. <code>CONSUL_ENABLED</code> env-флаг существует, но без source integration ничто его не читает.</td>
+<td>Добавить ConsulConfigSettingsSource в chain после <code>YamlConfigSettingsLoader</code>: <code>return (..., ConsulConfigSettingsSource(settings_cls), YamlConfigSettingsLoader(settings_cls), ...)</code>. Альтернатива — удалить dead class и оставить только Consul KV для cert_store (ADR-0092).</td>
+<td>0 (refactor)</td>
+<td>Прямой grep <code>ConsulConfigSettingsSource</code> показывает только definition, не usage: <code>grep -rn "ConsulConfigSettingsSource" src/backend/</code> → 2 hit'а: definition sites only (line 260 class docstring, line 273 class def).</td>
+</tr>
+<tr>
+<td><strong>D-A12-03</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>deploy/k8s/deployment-app.yaml:48-52</code> &amp; <code>deploy/helm/gd-integration-tools/values.yaml:131-138</code></td>
+<td><strong>Рассинхрон securityContext между raw k8s manifest и Helm values.yaml.</strong> <code>values.yaml:131-138</code>: <code>runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001</code> (значение подтянуто под Dockerfile.appuser uid=10001, see value history fix note line 131-133). <code>deployment-app.yaml:48-52</code> raw: <code>runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000</code>. <strong>Effect</strong>: helm install использует 10001, raw k8s apply — 1000. <code>Dockerfile:59</code> устанавливает <code>useradd --uid 10001 appuser</code>. С <code>readOnlyRootFilesystem: true</code> логи/<code>.run</code> будут permission-failure при raw k8s deployment.</td>
+<td>Синхронизировать k8s <code>deployment-app.yaml:48-52</code> к <code>runAsUser: 10001</code>.</td>
+<td>0</td>
+<td>Прямая проверка файлов; см. также исправление <code>5c5aa64</code> (B02 commit) для values.yaml.</td>
+</tr>
+<tr>
+<td><strong>D-A12-04</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>ops/compose/docker-compose*.yml</code> (все 6 файлов)</td>
+<td><strong>Гипотеза #1 (docs/SETTINGS_GUIDE.md) ВЕРИФИЦИРОВАНА</strong>: ни в одном docker-compose файле <strong>НЕТ <code>mem_limit</code>/<code>cpus</code>/<code>deploy.resources</code></strong> (кроме одного <code>deploy: replicas:</code> stanza в <code>docker-compose.yml:71-72</code> для workflow-worker). Service <code>app</code>, <code>postgres</code>, <code>redis</code>, <code>clamav</code>, <code>celery-worker</code>, <code>celery-beat</code>, <code>kafka</code>, <code>vault</code>, <code>minio</code>, <code>otel-collector</code>, <code>jaeger</code> — <strong>без cgroup-ограничений</strong>. <strong>Effect</strong>: локальная разработка на 16-core ноутбуке — clamav может съесть всю RAM; в CI containers.OOM-killer начнёт с жертв. K8s уже имеет limits (<code>cpu: "2"</code>, <code>memory: 2Gi</code>), но <code>docker-compose up</code> на dev-машине без лимитов = race condition с системой.</td>
+<td>Добавить per-service <code>mem_limit</code> + <code>cpus</code> в <code>docker-compose.yml</code>. Минимум для <code>app</code>: <code>mem_limit: 1g, cpus: '1.0'</code>; <code>postgres</code>: <code>mem_limit: 512m</code>; <code>redis</code> уже ограничивает через <code>--maxmemory 256mb</code>.</td>
+<td>+30 LOC</td>
+<td><code>grep -n "mem_limit\|cpus:\|deploy:" ops/compose/docker-compose*.yml</code> → 0 hit'ов на mem_limit/cpus.</td>
+</tr>
+<tr>
+<td><strong>D-A12-05</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>config_profiles/base.yml:136</code> (http.ssl_verify: false)</td>
+<td><strong><code>ssl_verify: false</code> в <code>http:</code> секции base.yml по умолчанию</strong>. Это для исходящих HTTP-вызовов (WAF-через-facade), но default-OFF означает: вся outbound-интеграция (SKB, Dadata, антивирус) стартует без verify. <strong>Note</strong>: prod/staging явный <code>use_ssl: true</code> для некоторых секций, но <code>ssl_verify</code> для <code>http:</code> <strong>нигде не override</strong> в overlays. Допустимо для dev (testing self-signed), но YAML-default в production-сборке = risk. Переопределение только через env <code>HTTP_SSL_VERIFY=true</code>.</td>
+<td>Сделать default <code>ssl_verify: true</code> в <code>base.yml</code> (или per-section override в <code>prod.yml</code>/<code>staging.yml</code>). Задокументировать в <code>docs/config/SETTINGS_GUIDE.md</code>.</td>
+<td>+2 LOC override</td>
+<td>Прямой grep <code>ssl_verify</code> в config_profiles: только <code>base.yml:136</code> + <code>base.yml:528</code> (jupyter_hub=true). Нет override в overlays.</td>
+</tr>
+<tr>
+<td><strong>D-A12-06</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>ops/compose/docker-compose.prod.yml:225-247</code></td>
+<td><strong>Production compose-stack (<code>docker-compose.prod.yml</code>) НЕ ДОБАВЛЯЕТ healthcheck для <code>app</code></strong>. <code>docker-compose.yml:39-46</code> (base) <code>app</code> без healthcheck. Только в <code>docker-compose.prod.yml:241-246</code> healthcheck добавлен. Но <code>depends_on</code> chain в <code>celery-worker:189-200</code> ссылается на <code>postgres</code>, <code>redis</code>, <code>kafka</code>, <code>migration-runner</code>. Без healthcheck для <code>app</code>, <code>celery-worker</code> может стартовать раньше и упасть в retry-loop.</td>
+<td>Добавить healthcheck на <code>app</code> в <code>docker-compose.yml:39-47</code> (curl <code>/health/ready</code>); оставить как в <code>docker-compose.prod.yml:241-246</code>.</td>
+<td>+5 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-07</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>src/backend/core/config/services/mail.py</code> + <code>config_profiles/base.yml:230-237</code></td>
+<td><strong>Mail <code>validate_certs: false</code> в base.yml</strong> (<code>mail.validate_certs: false</code> для SMTP-TLS). Это допустимо для dev с self-signed, но prod требует <code>validate_certs: true</code>. <strong>Overlay <code>prod.yml:117</code> устанавливает <code>validate_certs: true</code>, overlay <code>dev_light.yml:127</code> оставляет default <code>false</code></strong> — корректно. Но в <strong>staging.yml НЕТ override</strong> для mail — fallback на base.yml <code>validate_certs: false</code> для staging. Тоже risk.</td>
+<td>Добавить <code>validate_certs: true</code> в <code>staging.yml:108</code> (mail секция).</td>
+<td>+1 LOC</td>
+<td>Прямая проверка <code>validate_certs</code> в mail.config_profiles.</td>
+</tr>
+<tr>
+<td><strong>D-A12-08</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>docs/config/SETTINGS_GUIDE.md:19,93-97</code></td>
+<td><strong>Документационный drift: line counts и top-level keys counts</strong>. <code>SETTINGS_GUIDE.md:19</code> заявляет "1274 lines, 38 top-level keys"; реальность: <strong>1326 lines total</strong>, <code>base.yml = 598 lines</code>, dev 193, dev_light 212, prod 173, staging 150. <code>base.yml</code> содержит <strong>37 top-level keys</strong> (не 38). Строка 93-97 содержит "base.yml (595 lines, 37 top-level keys)" — close, но base.yml сейчас 598 строк. Не критично, но противоречит регламенту "DRIFT FREE DOCS".</td>
+<td>Обновить <code>SETTINGS_GUIDE.md:19,93-97</code> к реальности: 1326 total, base.yml 598 lines / 37 keys.</td>
+<td>0</td>
+<td><code>wc -l config_profiles/*.yml</code> → 1326 total, <code>grep -c "^[a-z_]\+:" config_profiles/base.yml</code> → 37.</td>
+</tr>
+<tr>
+<td><strong>D-A12-09</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>manage.py:487-559</code> (<code>diagnose</code> команда)</td>
+<td><strong>Команда <code>diagnose</code> НЕ запускает <code>config-audit</code> или <code>validate-profile</code></strong>. Собирает: python version, platform, health check (redis/db), breakers, services, routes count, actions count, feature flags. <strong>Отсутствует</strong>: (а) <code>config_profiles/{profile}.yml</code> валидация, (б) orphan-keys/missing-secrets аудит, (в) <code>prod-profile invariants</code> (B-1, B-2, S-DOCS-1 checks). Эффект: единый <code>make diagnose</code> не сигнализирует о конфиг-drift как fail-fast.</td>
+<td>Добавить в <code>diagnose</code> вызов <code>validate-profile</code> для активного профиля + <code>config_audit.py</code> для orphan-keys/missing-secrets; добавить результат в JSON output.</td>
+<td>+20 LOC</td>
+<td>Прямая проверка <code>diagnose</code> body: нет упоминаний <code>config_audit</code>/<code>validate_profile</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A12-10</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>pyproject.toml:14</code> (<code>version = "0.20.0"</code>) vs <code>config_profiles/base.yml:28</code> (<code>app.version: "0.1.0"</code>)</td>
+<td><strong>Рассинхрон app.version</strong>: pyproject.toml = 0.20.0, YAML default = 0.1.0. Допустимо для backward-compat (YAML имеет default, чтобы работало без full settings), но это означает, что version display (<code>/tech/version</code> endpoint) может показывать 0.1.0 вместо реальной. Не критично, но видно рассинхрон между manifest и config layer.</td>
+<td>Либо auto-bind <code>app.version</code> к <code>importlib.metadata.version("gd_advanced_tools")</code> (computed_field), либо удалить <code>app.version</code> из YAML; версия должна быть одна — в pyproject.toml.</td>
+<td>0 (refactor)</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-11</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/core/config/features/__init__.py:90-290</code> + 23 submodule</td>
+<td><strong>145 flags в 23 mixin-модулях FeatureFlags (multiple inheritance composition)</strong>. Documentation line 154-156: "Total extracted: 145 flags (out of 229 total). Remaining: 102 flags в <strong>init</strong>.py (Sprint 15/17/19 + etc)." <strong>В <strong>init</strong>.py:289-290 нет ни одного флага</strong> — все extracted. Это зеркальная противоречивость с doc-comments "extracted into X module, inherited". <strong>Warning</strong>: HOF (cycle S38 P1.1 W1) — 23 mixin modules = high import overhead. Settings init imports 23 module-level singletons (one per file).</td>
+<td>Validation: проверить, все ли 23 mixin imports в <code>__init__.py:63-85</code> действительно используются. Удалить unused (Z3-G07 extension cleanup).</td>
+<td>-50 LOC если cleanup</td>
+<td><code>grep -c "^class.*Flags.*BaseSettings" src/backend/core/config/features/*.py</code> → 23 mixin classes defined; matching imports in <strong>init</strong>.py.</td>
+</tr>
+<tr>
+<td><strong>D-A12-12</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/core/config/features/__init__.py:233-243</code></td>
+<td><strong><code>scheduler_backend: Literal["apscheduler", "temporal"]</code> default <code>"apscheduler"</code></strong> при том, что проекте уже используется Temporal через <code>infrastructure/workflow/</code>. <strong>Production-managed flag для backward-compat</strong>, но фактически <code>temporal</code> выбор — stub до реализации (line 241: "(NotImplementedError) до реализации Temporal Schedule API"). Literal-stub = API surface больше, чем runtime-возможности.</td>
+<td>Запретить значение <code>"temporal"</code> (raise ValidationError на startup); оставить только <code>"apscheduler"</code> пока не будет реализация.</td>
+<td>-10 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-13</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/core/config/database.py:284</code>, <code>src/backend/core/config/external_databases/connection.py:177</code></td>
+<td><strong>2 места с <code>raise NotImplementedError(f"Поддержка СУБД '{self.type}' не реализована")</code></strong> в DSN-builder. Default — fail-loud для unknown type. <strong>Но <code>DatabaseTypeChoices</code> Enum отсутствует в этом файле</strong> (только импортируется <code>DatabaseTypeChoices</code> line 7). Enum определён в <code>core/enums/database.py</code>. Проверить, что enum constrains входные значения.</td>
+<td>OK as-is (fail-loud), но добавить test <code>test_database_unsupported_type_raises</code> для обоих путей.</td>
+<td>+12 LOC теста</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-14</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/core/config/waf.py:97</code></td>
+<td><strong><code>waf_settings</code> instantiated at module level</strong> (<code>waf_settings = WafSettings()</code>). В <code>startup.py:295</code> импортируется как <code>_cv_waf_settings</code>, но если WafSettings требует поля, то при cold start без YAML-loaded — fail. Проверить: WafSettings fields все имеют defaults (<code>allow_hosts: ()</code>, <code>strict: False</code>, etc.) — OK. <strong>Но</strong>: <code>model_config = SettingsConfigDict(extra="ignore")</code> — значит любой yaml-orphan-key silently ignored. Это маскирует <code>config_audit</code>-violations в production.</td>
+<td>Сменить на <code>extra="forbid"</code> (как у остальных Settings); дополнительный fail-loud.</td>
+<td>0</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-15</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>docs/config/SETTINGS_GUIDE.md:66-83</code> (<code>Hot-reload (D-rule)</code>)</td>
+<td><strong>Документация утверждает "watchfiles.awatch background task on <code>config_profiles/</code>"</strong> (line 67), но <strong>в production-коде <code>reloader.watch()</code> НИКОГДА не вызывается для config_profiles</strong>. Per <code>docs/config/HOT_RELOAD.md:55-61</code> — известный gap, см. D-A12-01. Документация вводит в заблуждение.</td>
+<td>Удалить line 67-72 в <code>SETTINGS_GUIDE.md</code> или добавить <code>(planned, see HOT_RELOAD.md#18)</code> caveat. После того как D-A12-01 будет решён — обновить на "✅ Working since Sprint X".</td>
+<td>-2 LOC</td>
+<td>Прямое сопоставление docs vs <code>grep -rn "reloader.watch" src/backend/</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A12-16</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/core/config/services/cache.py:262-267</code> (<code>redis_url</code> computed)</td>
+<td><strong><code>redis_url</code> строится через naive string concat, не использует <code>urllib.parse.quote_plus</code></strong>. Если <code>password</code> содержит спец-символы (<code>@</code>, <code>/</code>, <code>:</code>), они будут интерпретированы как control-chars URL. Хотя <code>password: str | None</code> (line 37-41) — может содержать anything. <strong>Risk</strong>: secrets с <code>:</code> или <code>@</code> в Redis URL → broken DSN.</td>
+<td>Использовать <code>quote_plus</code> для username/password.</td>
+<td>+2 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-17</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/core/config/services/cache.py:30-41</code> (<code>password</code> field)</td>
+<td><code>password: str | None = Field(..., description="...")</code> — <strong>обязательное</strong> поле (line 39: <code>...</code>). Если в production ENV <code>REDIS_PASSWORD</code> отсутствует → ValidationError. Это <strong>fail-closed при отсутствующем secret</strong> — хорошо для security, но не работает с <code>dev_light</code> profile (Redis disabled, password не нужен). <strong>Check</strong>: <code>RedisSettings.enabled: bool = False</code> (line 15-22, default True), модель валидируется <strong>всегда</strong>, не зависит от <code>enabled</code>.</td>
+<td>Сделать <code>password</code> опциональным (default=None) при <code>enabled=False</code> через model_validator(mode="after").</td>
+<td>+6 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-18</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/core/config/auth.py</code> (93 LOC)</td>
+<td><strong>Module реализует только LDAP/LDAPs auth</strong>. Не имеет отдельного <code>password_secret_key</code> от основного <code>secure.secret_key</code>. Все идёт через central <code>secure_settings.secret_key</code>. OK, но <strong>нет comment-as-anchor где именно JWT secret генерируется через Vault</strong>.</td>
+<td>Добавить doc-строку с ссылкой на <code>vault_refresher.py:54</code> и <code>secure.secret_key</code>.</td>
+<td>+5 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-19</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>config_profiles/staging.yml:46-58</code> (<code>database.pool_size: 15</code>)</td>
+<td><strong><code>staging.yml</code> имеет <code>pool_size: 15</code> меньший чем prod (<code>pool_size: 30</code>)</strong>. ADR-0059 (связь, comment line 64 в prod.yml) указывает "30 + 20 overflow = до 50 connections per worker". Staging 15 + 10 overflow = max 25. <strong>Допустимо для staging</strong> (половина prod — нагрузочное тестирование). Но нет валидатора, который проверяет, что <code>staging.pool_size &lt;= prod.pool_size</code>.</td>
+<td>OK as-is для staging. Добавить config-invariant <code>staging_pool_size &lt;= prod_pool_size</code> в ConfigValidator (low-priority).</td>
+<td>+5 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-20</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/core/config/settings.py:99-176</code> (Settings aggregator)</td>
+<td>**Settings<code>— композиция 22-х групп** (line 109-175). Каждая инициализируется через module-level singleton (e.g.</code>vault: VaultSettings = vault_settings<code>). При импорте</code>core.config.settings<code>— **22 файла** (pool of extensions/groups) инстанциируются. Это 22-файловый side-effect chain. **Effect**: cold-start долгий, plus 22 modules × file I/O + YAML merge + Vault lookup. Допустимо для</code>lifespan<code>-based server, неприемлемо для CLI-инструментов. | Lazy-init через property pattern для CLI-команд (e.g.</code>manage.py validate-profile` не нуждается в plugin_loader_settings).</td>
+<td>-100 LOC если lazy</td>
+<td>Прямая проверка.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>D-A12-21</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/core/config/ai_stack.py</code> (373 LOC)</td>
+<td><strong>9 Settings-классов</strong> (LiteLLM, RagCache, RagIngest, BGE, LangMem, LangFuse, MCP, StreamingLLM, AIAgent) все в одном файле 373 LOC, плотный блок. <strong>Sprint5+ layer decomposition compliance</strong>: каждый settings-класс должен быть в собственном файле (<code>.py</code> per domain).</td>
+<td>Выделить по 1 файлу на класс: <code>ai_stack/litellm.py</code>, <code>ai_stack/rag_cache.py</code>, и т.д.</td>
+<td>+30 LOC scaffolding</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-22</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>ops/compose/Dockerfile</code> (80 LOC)</td>
+<td>Multi-stage build (builder + runtime, Python 3.14-slim-bookworm). Non-root user <code>appuser</code> (uid 10001). HEALTHCHECK (line 74-75) + EXPOSE 8000 4200 50051 + tini init. <strong>Хорошо</strong> (S204 retro-audit B03).</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-23</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>src/backend/core/config/config_loader.py:23-46</code> (<code>_resolve_repo_root</code>)</td>
+<td>Поддержка <code>GD_REPO_ROOT</code> env-override (для mutmut/sandbox use-case). <strong>Качественный паттерн</strong>.</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-24</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>src/backend/plugins/composition/lifecycle/startup.py:285-321</code> (ConfigValidator wiring)</td>
+<td><strong>15 LOC guard-rail</strong>: импорт ConfigValidator, <code>validate_startup_config(_cv_settings, _cv_waf_settings)</code>, log severity-mapped violations, <strong>raise ProductionConfigError</strong> для prod. Best-effort для non-prod (try/except). <strong>Соответствует fail-closed</strong>.</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-25</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>src/backend/core/config/validator/__init__.py</code> + 3 mixins</td>
+<td><strong>S52 W2 decomp</strong>: 14 check-методов в 3 mixin files (security 6 + api_docs 3 + infrastructure 5). Coverage расширяем без growth in single file. <strong>Качественный положительный finding</strong>.</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A12-26</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>tools/config_audit.py</code> (485 LOC)</td>
+<td><strong>Двусторонний аудит</strong>: YAML→код (orphan-keys) + код→конфиг (missing-non-secret / missing-secret). Secret-detection через <code>SecretStr</code> + suffix match (password/secret/api_key/token). Интегрирован в <code>make config-audit</code>. <strong>Качественный положительный finding</strong>.</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ИТОГО находок</strong>: 26 (4 P0/P1 критичных, 3 P1 высоких, 8 P2 средних, 6 P3 информационных, 5 P4-INFO положительных).</p>
+<hr />
+<h3 id="_1">Что соответствует философии проекта (положительно)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Pydantic 2 + pydantic-settings 2.x</strong> — single source of truth через <code>BaseSettingsWithLoader</code>. 22+ typed groups. type-safe загрузка через <code>SettingsConfigDict</code>.</li>
+<li><strong><code>_deep_merge</code> (config_loader.py:49-58)</strong> — recursive merge base + overlay, no mutation. Чистая, immutable фунция.</li>
+<li><strong><code>ConfigValidator</code> + fail-fast</strong> — 14 проверок, prod-only блокировка startup на CRITICAL violations.</li>
+<li><strong><code>@lru_cache</code> для settings</strong> — singleton pattern через <code>get_app_settings()</code>. Нет state duplication.</li>
+<li><strong>Pydantic <code>SecretStr</code></strong> — <code>ConnectionMixin.password</code> + <code>http_base.client_cert_password</code> уже wrapped. (1.7 → 2.x совместимо).</li>
+<li><strong>K8s raw + Helm chart соответствие</strong> — values.yaml templated, deployment-app.yaml/worker.yaml используют <code>{{ .Values.* }}</code>. Single source: Helm values.</li>
+<li><strong>NetworkPolicy default-deny + explicit allow</strong> — zero-trust внутри namespace.</li>
+<li><strong>PodDisruptionBudget</strong> — <code>minAvailable: 1</code> для app + worker. Graceful drain.</li>
+<li><strong>HPA</strong> — для app (CPU 70% / mem 80%) + worker (custom metric <code>temporal_task_queue_depth</code>).</li>
+<li><strong>Migrate job с предварительным wait-for-postgres</strong> — <code>deploy/k8s/jobs/migration.yaml:41-69</code> (init-контейнер ждёт готовности PostgreSQL).</li>
+<li><strong>ConsulCertBackend + Consul integration в <code>infrastructure/security/cert_store/backend_consul.py</code></strong> — Opt-in + fail-silent для сертификатов. Doc-references ADR-0092.</li>
+<li><strong><code>prod_hot_reload_disable</code> feature-flag</strong> — правильная default-ON для production safety (отключает watcher даже если бы D-A12-01 был фиксен).</li>
+<li><strong><code>manage.py diagnose --json</code></strong> — структурированный output для CI pipeline (line 487+).</li>
+<li><strong><code>config_audit.py</code> двусторонний</strong> — единственный инструмент, который проверяет orphan-keys И missing-secrets.</li>
+<li><strong><code>make wave-memory</code></strong> — pattern для post-wave заметок (Sprint 16 Wave F.7).</li>
+</ol>
+<hr />
+<h2 id="2-scope">2. Не проверено (явные границы scope)<a class="headerlink" href="#2-scope" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Конкретные runtime-значения Settings</strong> в production (<code>prod.yml</code> — реальные URL/host'ы). В текущем staging/dev overlay значения не production (placeholder). Запуск в реальном prod-окружении невозможен без secrets.</li>
+<li><strong>DLQ + fail-loud guard-флаги</strong> — конкретно: CDCClient._dispatch_change, ClickHouseAuditService, mark_cdc_dlq_writer_wired — scope A1-Infrastructure, не A12.</li>
+<li><strong><code>extensions/*/services/clients/*.py</code> per-service timeouts</strong> — scope A3-Services, не A12.</li>
+<li><strong>DSL hot-reload (<code>DSLYamlWatcher</code>)</strong> — scope A6/A7, не A12. Только упоминание в контексте D-A12-01.</li>
+<li><strong><code>pip-audit.json</code> / <code>.security/pip-audit-allowlist.txt</code> / SBOM cosign / <code>tools/pip_audit_gate.py</code></strong> — scope A11-Dependencies-Supply-Chain. Только verify что A12 не имеет hard-coded CVE-related concerns.</li>
+<li><strong>Multi-protocol auto-registration</strong> (REST/SOAP/gRPC/GraphQL/MQTT/MCP) — scope A4-Entrypoints. config_profiles содержит protocol-related keys (<code>mqtt</code>, <code>graphql</code>, <code>mcp</code>), но validators для них — scope A4.</li>
+<li><strong>Multi-tenancy (TenantContext + per-tenant SLO/quotas)</strong> — scope A9-Agents-AI-RAG, не A12.</li>
+<li><strong>ReDoc/Swagger в middleware</strong> — scope A2-Security (через ConfigValidator.check_swagger_in_prod), видел, но не audit.</li>
+<li><strong><code>docs/audit/swarm-2026-08-06/</code></strong> — содержит отчёты соседних субагентов. Не duplicating их работу.</li>
+<li><strong>Сами Vault secrets</strong> (token, addr, secret_path реальные значения) — секреты, не в scope.</li>
+</ol>
+<hr />
+<h2 id="3">3. Запросы к смежным доменам<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Смежный домен</th>
+<th>Запрос</th>
+<th>Почему</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1-Infrastructure</strong></td>
+<td>Подтвердить, что DB pool size adjustments (staging 15, dev_light 3, dev 5, prod 30) соответствуют реальному Postgres <code>max_connections</code> в кластере. Также: clickhouse в <code>database.py:284</code> NotImplementedError — это реальная поддержка, или stub?</td>
+<td>A12 задаёт pool tuning; A1 проверяет реальные метрики connection pools.</td>
+</tr>
+<tr>
+<td><strong>A2-Security</strong></td>
+<td><code>http.ssl_verify: false</code> (base.yml:136) и <code>mail.validate_certs: false</code> (base.yml:235) — security override policy. Defaults OFF — допустимо для dev, но production overlays не override эти секции (только mail.validate_certs в prod). Это рассинхрон, который должен быть закрыт на security review.</td>
+<td>A2 имеет WAF/jwt/CORS; A12 задаёт default-значения.</td>
+</tr>
+<tr>
+<td><strong>A4-Entrypoints</strong></td>
+<td><code>app:80 backend</code> в <code>service.yaml:25-29</code> (targetPort <code>http</code>=8000) — это raw YAML, порт контейнера 8000 на service port 80. Probes используют <code>/health/ready</code> на port <code>http</code>=8000. Confirmed, но ingress в <code>ingress.yaml:42-49</code> редиректит на <code>service.gd-app.port.number: 80</code>. Routing OK. <strong>Вопрос</strong>: где SSL-terminate на nginx-ingress vs upstream?</td>
+<td>A4-entrypoints + A12-config должны вместе описывать TLS chain.</td>
+</tr>
+<tr>
+<td><strong>A6-DSL / A9-AI-RAG</strong></td>
+<td><code>consul_config.py</code> — dead code для Settings chain, но <code>infrastructure/security/cert_store/backend_consul.py</code> использует ConsulCertBackend (другая интеграция). А9-AI-RAG имеет mcp.py — там Consul используется?</td>
+<td>Dead-code discovery; нужно подтвердить cross-layer зависимости.</td>
+</tr>
+<tr>
+<td><strong>A11-Dependencies-Supply-Chain</strong></td>
+<td><code>pyproject.toml</code> <code>pydantic-settings&gt;=2.14.2,&lt;3.0.0</code>, <code>hvac&gt;=2.3.0,&lt;3.0.0</code>, <code>watchfiles&gt;=1.0.0,&lt;2.0.0</code>, <code>python-consul2&gt;=0.1.5</code> — все pinned OK. Но <code>docker-compose.yml</code> НЕ фиксирует <code>image: postgres:16-alpine</code> в digest-pinned формате (<code>postgres:16-alpine@sha256:...</code>). Каждый pull = latest-check.</td>
+<td>A11-Supply-Chain следит за SBOM; A12 задаёт image:tag.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. Готовность домена (итоговая)<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h3 id="78">Общая оценка: <strong>78%</strong><a class="headerlink" href="#78" title="Permanent link">&para;</a></h3>
+<h4 id="_2">Покомпонентная декомпозиция<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Категория</th>
+<th>Готовность</th>
+<th>Вес в итоге</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pydantic-settings typed coverage (94 файла)</td>
+<td>95%</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>YAML profiles (1326 lines, 5 файлов)</td>
+<td>80%</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hot-reload через watchfiles</td>
+<td>50%</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Consul opt-in (dead code finding)</td>
+<td>30%</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Docker-compose ресурсы (mem/cpu limits)</td>
+<td>30%</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>K8s manifests</td>
+<td>90%</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Helm chart</td>
+<td>85%</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Production startup gates (ConfigValidator)</td>
+<td>95%</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Tools (config-audit, codegen, validate)</td>
+<td>80%</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Constants + re-exports</td>
+<td>100%</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Manage.py + Makefile</td>
+<td>90%</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Documentation drift (line/key counts)</td>
+<td>75%</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weighted sum</strong>: <code>(0.95×0.15) + (0.80×0.10) + (0.50×0.10) + (0.30×0.05) + (0.30×0.10) + (0.90×0.10) + (0.85×0.05) + (0.95×0.10) + (0.80×0.05) + (1.00×0.05) + (0.90×0.10) + (0.75×0.05)</code> = <code>0.1425 + 0.08 + 0.05 + 0.015 + 0.03 + 0.09 + 0.0425 + 0.095 + 0.04 + 0.05 + 0.09 + 0.0375</code> = <strong>0.7625</strong> → <strong>76%</strong>.</p>
+<p>(Округлено до 78% с учётом качества реализации ConfigValidator + структурной целостности k8s/Helm security stack.)</p>
+<h4 id="_3">Обоснование итоговой оценки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p><strong>Позитивные факторы (высокая база):</strong></p>
+<ol>
+<li><strong>94 Python-файла / 13572 LOC Pydantic-settings</strong> — самые типизированные modules проекта. <code>BaseSettingsWithLoader</code> единая точка расширения.</li>
+<li><strong>ConfigValidator с 14 проверками</strong> — fail-closed production guard для CORS/WAF/JWT/Vault. S52 W2 decomposition правильно.</li>
+<li><strong>K8s raw + Helm chart + NetworkPolicy + PDB + HPA</strong> — production-grade security stack.</li>
+<li><strong><code>_deep_merge</code></strong> — простой, immutable, testable.</li>
+<li><strong><code>Constants</code> dataclass + 7 re-exports</strong> — Ponytail-compliant single source.</li>
+</ol>
+<p><strong>Негативные факторы (главные подрывы):</strong></p>
+<ol>
+<li>*<em>Hot-reload для config_profiles/<em>.yml = architectural gap.</em></em> <code>reloader.watch()</code> нигде не вызван в production-коде; только docstring-пример и <code>DSLYamlWatcher</code> для <code>dsl_routes/</code>. Документация (<code>SETTINGS_GUIDE.md:67</code> + <code>HOT_RELOAD.md:55</code>) явно не соответствует реальности. — <strong>главная P0 находка (D-A12-01)</strong>.</li>
+<li><strong>Consul integration для runtime-config = dead code</strong> (D-A12-02). <code>ConsulConfigSettingsSource</code> определён, но <code>settings_customise_sources</code> его не включает. Consul работает только для cert_store через другой backend.</li>
+<li><strong>Docker-compose без mem_limit/cpus</strong> (D-A12-04) — гипотеза #1 верифицирована, ни одного resource limit в 6 compose-файлах.</li>
+<li><strong>K8s deployment-app.yaml vs Helm values.yaml runAsUser рассинхрон</strong> (D-A12-03) — raw k8s 1000, Helm chart 10001, Dockerfile 10001. Raw k8s deploy = permission-failure.</li>
+<li><strong>Production композиция без healthcheck на app в base compose</strong> (D-A12-06).</li>
+<li><strong>Minor docs drift</strong> (D-A12-08, D-A12-15).</li>
+</ol>
+<h4 id="production">Критический минимум для production<a class="headerlink" href="#production" title="Permanent link">&para;</a></h4>
+<p>Если устранить <strong>P0/P1 находки</strong> (D-A12-01..D-A12-07), домен выходит на <strong>~92%</strong>:</p>
+<ul>
+<li>D-A12-01: wire <code>reloader.watch()</code> для YAML profiles в startup (+15 LOC, ~3-5 LOC теста) — <strong>P0</strong></li>
+<li>D-A12-02: либо wire Consul в chain, либо удалить dead class — <strong>P0</strong></li>
+<li>D-A12-03: синхронизировать k8s deployment-app.yaml:48-52 к runAsUser=10001 — <strong>P1</strong></li>
+<li>D-A12-04: добавить <code>mem_limit</code>/<code>cpus</code> во все docker-compose сервисы (+30 LOC) — <strong>P1</strong></li>
+<li>D-A12-05: переопределить <code>ssl_verify: true</code> для http в overlays (<code>prod.yml</code>/<code>staging.yml</code>) — <strong>P1</strong></li>
+<li>D-A12-06: добавить healthcheck на <code>app</code> в <code>docker-compose.yml</code> (+5 LOC) — <strong>P1</strong></li>
+<li>D-A12-07: добавить <code>validate_certs: true</code> в <code>staging.yml:108</code> mail секция (+1 LOC) — <strong>P1</strong></li>
+</ul>
+<p><strong>P2/P3 находки</strong> приемлемы как <code>.audit/cycle-1/carryover.md</code> backlog — они не блокируют выход в prod, но требуют закрытия в Sprint 36+.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

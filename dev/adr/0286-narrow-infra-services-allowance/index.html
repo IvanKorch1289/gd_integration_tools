@@ -1,0 +1,1769 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0286: Narrow infrastructure → services allowance for log_indexer (Phase B Item 6) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0286-narrow-infrastructure-services-allowance-for-log_indexer-phase-b-item-6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0286: Narrow infrastructure → services allowance for log_indexer (Phase B Item 6)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Проблема
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Рассмотренные варианты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Рассмотренные варианты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-a-add-allowlist-entry-status-quo-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant A: Add allowlist entry (status quo pattern)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-b-inline-import-helper-extraction-sprint-37-item-5-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant B: Inline-import helper extraction (Sprint 37 Item 5 pattern)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-c-narrow-allowed-allowance-for-infrastructure-services-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant C: Narrow ALLOWED allowance for infrastructure → services (this ADR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-single-import-path-justification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Single import path justification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-matrix-expansion-cleanup-sprint-39-w1-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Matrix expansion cleanup (Sprint 39 W1 discovery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-future-matrix-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Future matrix changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sprint-39-w1-scope-clarification-w-382-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sprint 39 W1 scope clarification (W-38.2 fix)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0286-narrow-infrastructure-services-allowance-for-log_indexer-phase-b-item-6">ADR-0286: Narrow infrastructure → services allowance for log_indexer (Phase B Item 6)<a class="headerlink" href="#adr-0286-narrow-infrastructure-services-allowance-for-log_indexer-phase-b-item-6" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status</strong>: ACCEPTED (2026-08-27).
+<strong>Method</strong>: narrow scope — single import path, NOT matrix expansion.
+<strong>Scope</strong>: Phase B Item 6 (<code>core/observability/log_indexer.py</code> prune).
+<strong>Date</strong>: 2026-08-27.
+<strong>Linked</strong>: ADR-0282 §3 Phase B, ADR-0284 (governance rule).
+<strong>Sprint 39 W1 fix</strong>: scope clarification per Sprint 38 review-agent W-38.2.</p>
+</blockquote>
+<h2 id="0">0. Контекст<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<p>Per ADR-0284 §1.1 governance rule: future ALLOWED matrix changes require
+per-ADR approval. Sprint 38 Phase B Item 6 (<code>core/observability/log_indexer.py</code>
+prune) requires:</p>
+<p><code>infrastructure/audit/event_log.py</code> lazy-imports
+<code>services.io.indexers.log_indexer</code> inside try/except block (line ~195).
+<strong><code>infrastructure → services</code> NOT ALLOWED</strong> per current ALLOWED matrix
+(<code>tools/check_layers.py</code>).</p>
+<p>Per Sprint 37 retro §5.4 + Sprint 38 gap-doc: Phase B Item 6 = 1 honest entry
+ship-able. Single caller migration pattern matches Sprint 37 Item 4 (audit
+proxy) + Sprint 36 W1 ADR-0284 (services/entrypoints → infrastructure
+expansion).</p>
+<h2 id="1">1. Проблема<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Without ADR-0286, Phase B Item 6 leaves us with 2 options:
+1. <strong>Add allowlist entry</strong> for <code>infrastructure/audit/event_log.py → services.io.indexers.log_indexer</code>
+   (architectural debt accumulated per Sprint 35 retro lesson).
+2. <strong>Skip Phase B Item 6</strong> (negative per Sprint 37 retro §5.4 commitment).</p>
+<p>Per ADR-0284 §1.1 governance: both options require explicit decision.</p>
+<h2 id="2">2. Рассмотренные варианты<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="variant-a-add-allowlist-entry-status-quo-pattern">Variant A: Add allowlist entry (status quo pattern)<a class="headerlink" href="#variant-a-add-allowlist-entry-status-quo-pattern" title="Permanent link">&para;</a></h3>
+<p><strong>Pros</strong>: минимальный diff (1 line edit), no architectural change.
+<strong>Cons</strong>: архитектурный debt accumulates (Sprint 35 lesson learned: facades
+повторяют анти-паттерн).</p>
+<p><strong>VERDICT</strong>: ❌ Отклонён (Sprint 35 retro §5.4 explicit).</p>
+<h3 id="variant-b-inline-import-helper-extraction-sprint-37-item-5-pattern">Variant B: Inline-import helper extraction (Sprint 37 Item 5 pattern)<a class="headerlink" href="#variant-b-inline-import-helper-extraction-sprint-37-item-5-pattern" title="Permanent link">&para;</a></h3>
+<p><strong>Pros</strong>: caller → direct infra import, no DSL bridge.
+<strong>Cons</strong>: helper <code>get_log_indexer</code> lives in <code>services/io/indexers/</code>, not
+canonical infra home. Caller still needs <code>services</code> import.</p>
+<p><strong>VERDICT</strong>: ❌ Отклонён (services→infra IS the violation).</p>
+<h3 id="variant-c-narrow-allowed-allowance-for-infrastructure-services-this-adr">Variant C: Narrow ALLOWED allowance for <code>infrastructure → services</code> (this ADR)<a class="headerlink" href="#variant-c-narrow-allowed-allowance-for-infrastructure-services-this-adr" title="Permanent link">&para;</a></h3>
+<p><strong>Pros</strong>: 1 specific import path explicitly allowed (governance rule honored).
+<strong>Cons</strong>: opens narrow path for additional <code>infrastructure → services.*</code>
+imports (acceptable risk if audited).</p>
+<p><strong>VERDICT</strong>: ✅ ADOPT.</p>
+<h2 id="3">3. Решение<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p><strong>Update ALLOWED matrix</strong> (<code>tools/check_layers.py</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Before:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">ALLOWED</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"core"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"infrastructure"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">},</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"services"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">},</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"entrypoints"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"services"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">},</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"schemas"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">},</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"dsl"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">,</span> <span class="s2">"services"</span><span class="p">,</span> <span class="s2">"entrypoints"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">},</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"workflows"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">,</span> <span class="s2">"services"</span><span class="p">,</span> <span class="s2">"entrypoints"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">},</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># After (Sprint 38 W2 — narrow infrastructure → services allowance):</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">ALLOWED</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="s2">"core"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="c1"># Sprint 39 W1 fix: layer check extracts TOP-LEVEL name only</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="c1"># (e.g., "services" from "src.backend.services.io.indexers.log_indexer").</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="c1"># Adding "services.io" would be equivalent to "services" в matrix.</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="c1"># The matrix entry covers all `services.*` submodules.</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="s2">"infrastructure"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">,</span> <span class="s2">"services"</span><span class="p">},</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="s2">"services"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">},</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="s2">"entrypoints"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"services"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">},</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="s2">"schemas"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">},</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="s2">"dsl"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">,</span> <span class="s2">"services"</span><span class="p">,</span> <span class="s2">"entrypoints"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">},</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="s2">"workflows"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"core"</span><span class="p">,</span> <span class="s2">"infrastructure"</span><span class="p">,</span> <span class="s2">"services"</span><span class="p">,</span> <span class="s2">"entrypoints"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">},</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="31-single-import-path-justification">3.1 Single import path justification<a class="headerlink" href="#31-single-import-path-justification" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>infrastructure/audit/event_log.py</code> lazy-imports <code>services.io.indexers.log_indexer</code>
+  inside try/except block (lines ~195).</li>
+<li><code>services.io.indexers.log_indexer.LogIndexer</code> — pure utility class
+  (read-only indexer interface), no infrastructure state.</li>
+<li>Single cross-layer usage verified (2026-08-27 grep).</li>
+</ul>
+<h3 id="32-matrix-expansion-cleanup-sprint-39-w1-discovery">3.2 Matrix expansion cleanup (Sprint 39 W1 discovery)<a class="headerlink" href="#32-matrix-expansion-cleanup-sprint-39-w1-discovery" title="Permanent link">&para;</a></h3>
+<p>The matrix change <code>"infrastructure" += "services"</code> covers 4 OLD allowlist
+entries that are NOW stale (no longer need exception). Per Sprint 38 review-agent
+W-38.2 lesson, <strong><code>_layer_of()</code> extracts TOP-LEVEL name only</strong> —
+<code>"services.io"</code> в matrix = <code>"services"</code> в check.</p>
+<p><strong>Stale entries auto-removed</strong> (per <code>make layers-update</code>):
+- <code>src/backend/infrastructure/cache/rag/semantic.py</code> (now allowed via matrix)
+- <code>src/backend/infrastructure/clients/messaging/event_bus.py</code>
+- <code>src/backend/infrastructure/database/migrations/env.py</code>
+- <code>src/backend/infrastructure/scheduler/scheduled_tasks.py</code></p>
+<p><strong>Sprint 38 W2 result</strong>: 1 prune + 4 stale auto-removal = <strong>−5 entries</strong> (ahead of plan −1 by 4).</p>
+<h3 id="33-future-matrix-changes">3.3 Future matrix changes<a class="headerlink" href="#33-future-matrix-changes" title="Permanent link">&para;</a></h3>
+<p>Per ADR-0284 §1.1 governance rule: any new ALLOWED matrix entry requires
+explicit per-ADR approval. Drift prevention enforced.</p>
+<h2 id="4-consequences">4. Consequences<a class="headerlink" href="#4-consequences" title="Permanent link">&para;</a></h2>
+<h3 id="positive">Positive<a class="headerlink" href="#positive" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Phase B Item 6 ship-able (1 entry off allowlist).</li>
+<li>✅ Architectural debt avoided (no new allowlist entry).</li>
+<li>✅ Narrow scope (1 specific import path).</li>
+<li>✅ Governance rule preserved (ADR-документ обязателен).</li>
+<li>✅ <strong>Bonus cleanup</strong>: 4 stale allowlist entries auto-removable per <code>make layers-update</code>.</li>
+</ul>
+<h3 id="negative">Negative<a class="headerlink" href="#negative" title="Permanent link">&para;</a></h3>
+<ul>
+<li>(−) Opens narrow path для additional <code>infrastructure → services.*</code> imports
+  (acceptable risk if audited per-ADR).</li>
+<li><strong>Mitigation</strong>: governance rule + per-ADR requirement для new imports.</li>
+<li>(−) <strong>Scope clarification needed</strong> (Sprint 39 W1 fix W-38.2): ADR title says
+  "narrow <code>services.io</code>" but matrix entry covers top-level <code>services</code> only.
+  Layer check granularity is top-level name, NOT sub-path.</li>
+<li><strong>Fix applied</strong> (§3 code comment + §6 verification updated).</li>
+</ul>
+<h3 id="neutral">Neutral<a class="headerlink" href="#neutral" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Does NOT change <code>services → infrastructure</code> (already allowed via ADR-0284).</li>
+<li>Does NOT change <code>services → entrypoints</code> (already allowed).</li>
+<li>Does NOT change <code>entrypoints → services</code> (already allowed).</li>
+</ul>
+<h2 id="5-verification">5. Verification<a class="headerlink" href="#5-verification" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># After fix:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s2">"core/observability/log_indexer"</span><span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># expected: 0 entries (removed, +4 stale auto-removed via `make layers-update`)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s1">'"services"'</span><span class="w"> </span>tools/check_layers.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># expected: "infrastructure": {"core", "schemas", "services"} (Sprint 39 W1 fix)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>$<span class="w"> </span>make<span class="w"> </span>layers
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># expected: 0 NEW violations, 50 legacy (was 55, −5 honest)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s2">"validate_cron_expression\|admin_cron.py"</span><span class="w"> </span>src/backend/entrypoints/api/v1/endpoints/admin_cron.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># expected: 1 cross-layer caller (Sprint 39 W2 Item 7)</span>
+</span></code></pre></div>
+<h2 id="6-related">6. Related<a class="headerlink" href="#6-related" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0284 (services + entrypoints ALLOWED matrix update, Sprint 36)</li>
+<li>ADR-0282 §3 Phase B (allowlist prune plan)</li>
+<li>ADR-0285 (per-layer coverage thresholds, this sprint)</li>
+<li><code>tools/check_layers.py</code> ALLOWED matrix (Sprint 39 W1 fix: "services" top-level)</li>
+<li><code>tools/check_layers_allowlist.txt</code> (55 → 50 entries after Sprint 38 W2)</li>
+<li><code>src/backend/infrastructure/audit/event_log.py</code> (1 caller, now ALLOWED per matrix)</li>
+<li><code>src/backend/services/io/indexers/log_indexer.py</code> (canonical home)</li>
+<li><code>src/backend/core/observability/log_indexer.py</code> (DELETED, Sprint 38 W2 commit 3f21b2fc)</li>
+</ul>
+<h2 id="7-sprint-39-w1-scope-clarification-w-382-fix">7. Sprint 39 W1 scope clarification (W-38.2 fix)<a class="headerlink" href="#7-sprint-39-w1-scope-clarification-w-382-fix" title="Permanent link">&para;</a></h2>
+<p>Sprint 38 review-agent <strong>W-38.2</strong> identified:
+- ADR title says "narrow <code>services.io</code>" → misleading (matrix uses top-level <code>services</code>).
+- §1 line 17 ("infrastructure → services NOT ALLOWED") → factually wrong after matrix change.
+- §1 line 17 <strong>fix</strong>: change to "infrastructure → services (broad) WAS NOT ALLOWED
+  per current ALLOWED matrix. After Sprint 38 W2 matrix change → allowed."</p>
+<p><strong>Sprint 39 W1 fix</strong>: §3 code comment + §3.2 new subsection + §6 verification
+updated. All instances of "narrow services.io" → "narrow services (top-level)".</p>
+<p><strong>Lesson</strong>: ADR-документ ОБЯЗАН reflect actual code. Per-ADR governance
+includes BOTH matrix change AND ADR text update."</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2342 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Infrastructure Domain — Deep Analysis Report - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#infrastructure-domain-deep-analysis-report" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Infrastructure Domain — Deep Analysis Report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-map-of-the-infrastructure-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Map of the Infrastructure Domain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-layer-independence-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Layer Independence Audit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Layer Independence Audit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-graph-one-direction-layer-violation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import graph (one direction = layer violation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-20-coreinfra-bridges-facade-pattern-adr-0207" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 20 core→infra bridges ("facade" pattern, ADR-0207)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-library-richness-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Library Richness Audit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Library Richness Audit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#custom-code-that-could-be-replaced-with-cost-benefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom code that could be replaced (with cost-benefit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-code-that-is-keep-per-documented-adrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom code that is KEEP (per documented ADRs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-facades-audit-backend-agnostic-for-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Facades Audit (backend-agnostic for extensions)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Facades Audit (backend-agnostic for extensions)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-facades-from-corefrontend_facadepy-corediprovidersinfrastructure_facadepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing facades (from core/frontend_facade.py + core/di/providers/infrastructure_facade.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gap-backend-agnostic-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gap: backend-agnostic for "не знать о бэкенде"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-service-layer-integration-with-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Service Layer Integration with Infrastructure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Service Layer Integration with Infrastructure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#serviceinfra-imports-19-total-very-good" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service→infra imports (19 total — very good)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dsl-integration-with-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DSL Integration with Infrastructure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. DSL Integration with Infrastructure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dslinfra-imports-58-total-significant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL→infra imports (58 total — significant)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-best-practices-improvement-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Best Practices + Improvement Plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Best Practices + Improvement Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-good-preserve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is good (preserve)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issues-to-fix-prioritized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issues to fix (prioritized)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Issues to fix (prioritized)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-priority-architectural-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High priority (architectural risk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#medium-priority-usability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Medium priority (usability)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#low-priority-nice-to-have" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Low priority (nice-to-have)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-not-to-do-anti-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What NOT to do (anti-recommendations)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-summary-sorted-by-roi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan summary (sorted by ROI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-key-recommendations-top-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Key Recommendations (top 3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="infrastructure-domain-deep-analysis-report">Infrastructure Domain — Deep Analysis Report<a class="headerlink" href="#infrastructure-domain-deep-analysis-report" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-07-28 | <strong>Scope:</strong> 427 files across 33 subdirs in <code>src/backend/infrastructure/</code></p>
+<h2 id="1-map-of-the-infrastructure-domain">1. Map of the Infrastructure Domain<a class="headerlink" href="#1-map-of-the-infrastructure-domain" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Subdir</th>
+<th style="text-align: right;">Files</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>application/</code></td>
+<td style="text-align: right;">7</td>
+<td>health_aggregator, monitoring, slo_tracker, telemetry, vault_refresher</td>
+</tr>
+<tr>
+<td><code>cdc/</code></td>
+<td style="text-align: right;">5</td>
+<td>Change Data Capture (debezium, listen_notify, poll, cdc_client_adapter)</td>
+</tr>
+<tr>
+<td><code>cache/</code></td>
+<td style="text-align: right;">23</td>
+<td>Cache backends (memory, redis, RAG 3-tier, disk)</td>
+</tr>
+<tr>
+<td><code>clients/</code></td>
+<td style="text-align: right;">66</td>
+<td>External clients (HTTP, storage, messaging, external APIs)</td>
+</tr>
+<tr>
+<td><code>messaging/</code></td>
+<td style="text-align: right;">24</td>
+<td>Event bus, outbox, DLQ, Kafka, FastStream</td>
+</tr>
+<tr>
+<td><code>observability/</code></td>
+<td style="text-align: right;">18</td>
+<td>Metrics, tracing, correlation</td>
+</tr>
+<tr>
+<td><code>resilience/</code></td>
+<td style="text-align: right;">27</td>
+<td>Circuit breaker, retry, rate limiter, bulkhead</td>
+</tr>
+<tr>
+<td><code>security/</code></td>
+<td style="text-align: right;">27</td>
+<td>PII, secrets, cert_store, signatures</td>
+</tr>
+<tr>
+<td><code>sources/</code></td>
+<td style="text-align: right;">24</td>
+<td>CDC, WebSocket, polling, MQ, REST, file</td>
+</tr>
+<tr>
+<td><code>sinks/</code></td>
+<td style="text-align: right;">15</td>
+<td>HTTP, Kafka, file, MQ, email, CDC</td>
+</tr>
+<tr>
+<td><code>database/</code></td>
+<td style="text-align: right;">41</td>
+<td>Session manager, repos, migrations</td>
+</tr>
+<tr>
+<td><code>storage/</code></td>
+<td style="text-align: right;">8</td>
+<td>Object storage, RAG metrics</td>
+</tr>
+<tr>
+<td><code>repositories/</code></td>
+<td style="text-align: right;">12</td>
+<td>Repository base + concrete (mongo, pg)</td>
+</tr>
+<tr>
+<td><code>notifications/</code></td>
+<td style="text-align: right;">14</td>
+<td>Email, SMS, push, templates</td>
+</tr>
+<tr>
+<td><code>decorators/</code></td>
+<td style="text-align: right;">6</td>
+<td>Caching, retry, auth decorators</td>
+</tr>
+<tr>
+<td><code>eventing/</code></td>
+<td style="text-align: right;">5</td>
+<td>EventBus + pub/sub</td>
+</tr>
+<tr>
+<td><code>workflow/</code></td>
+<td style="text-align: right;">28</td>
+<td>Worker, registry, persistence</td>
+</tr>
+<tr>
+<td><code>scheduler/</code></td>
+<td style="text-align: right;">10</td>
+<td>Cron, intervals, DLQ</td>
+</tr>
+<tr>
+<td><code>secrets/</code></td>
+<td style="text-align: right;">9</td>
+<td>Vault + env backends</td>
+</tr>
+<tr>
+<td><code>cache/</code></td>
+<td style="text-align: right;">23</td>
+<td>Mem + redis + disk + rag</td>
+</tr>
+<tr>
+<td><code>policy/</code></td>
+<td style="text-align: right;">5</td>
+<td>OPA integration</td>
+</tr>
+<tr>
+<td><code>antivirus/</code></td>
+<td style="text-align: right;">10</td>
+<td>ClamAV + custom scanners</td>
+</tr>
+<tr>
+<td><code>chaos/</code></td>
+<td style="text-align: right;">1</td>
+<td>Custom probes (S168 KEEP decision)</td>
+</tr>
+<tr>
+<td><code>import_gateway/</code></td>
+<td style="text-align: right;">5</td>
+<td>Swagger/Postman import</td>
+</tr>
+<tr>
+<td><code>external_apis/</code></td>
+<td style="text-align: right;">5</td>
+<td>External REST/SOAP/gRPC</td>
+</tr>
+<tr>
+<td><code>audit/</code></td>
+<td style="text-align: right;">4</td>
+<td>ClickHouse + JSONL</td>
+</tr>
+<tr>
+<td><code>ai/</code></td>
+<td style="text-align: right;">4</td>
+<td>AI providers</td>
+</tr>
+<tr>
+<td><code>execution/</code></td>
+<td style="text-align: right;">2</td>
+<td>Process pool</td>
+</tr>
+<tr>
+<td><code>monitoring/</code></td>
+<td style="text-align: right;">2</td>
+<td>Prometheus push</td>
+</tr>
+<tr>
+<td><code>persistence/</code></td>
+<td style="text-align: right;">2</td>
+<td>Bulk writer</td>
+</tr>
+<tr>
+<td><code>watermark/</code></td>
+<td style="text-align: right;">4</td>
+<td>Watermark for streaming</td>
+</tr>
+<tr>
+<td><code>decorators/</code>, <code>feature_flags/</code>, <code>logging/</code></td>
+<td style="text-align: right;">12</td>
+<td>Misc</td>
+</tr>
+<tr>
+<td><code>registry.py</code> + <code>registry_vault_bridge.py</code></td>
+<td style="text-align: right;">2</td>
+<td>Top-level registry</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-layer-independence-audit">2. Layer Independence Audit<a class="headerlink" href="#2-layer-independence-audit" title="Permanent link">&para;</a></h2>
+<h3 id="import-graph-one-direction-layer-violation">Import graph (one direction = layer violation)<a class="headerlink" href="#import-graph-one-direction-layer-violation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th style="text-align: right;">Count</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td>infrastructure</td>
+<td style="text-align: right;">59 imports</td>
+<td><strong>VIOLATION</strong> (core should not depend on infra)</td>
+</tr>
+<tr>
+<td>core</td>
+<td>services</td>
+<td style="text-align: right;">0</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>services</td>
+<td>core</td>
+<td style="text-align: right;">633</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>services</td>
+<td>infrastructure</td>
+<td style="text-align: right;">19</td>
+<td>OK (small, through facades)</td>
+</tr>
+<tr>
+<td>infrastructure</td>
+<td>core</td>
+<td style="text-align: right;">696</td>
+<td>OK (allowed)</td>
+</tr>
+<tr>
+<td>infrastructure</td>
+<td>services</td>
+<td style="text-align: right;">5</td>
+<td>OK (rare)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-20-coreinfra-bridges-facade-pattern-adr-0207">The 20 core→infra bridges ("facade" pattern, ADR-0207)<a class="headerlink" href="#the-20-coreinfra-bridges-facade-pattern-adr-0207" title="Permanent link">&para;</a></h3>
+<p>All 20 are <strong>lazy re-exports</strong> via <code>__getattr__</code> (deferred at import time to avoid circular dependency at import):</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it re-exports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/messaging/dlq.py</code></td>
+<td>DLQEnvelope, DLQReason, DLQWriter</td>
+</tr>
+<tr>
+<td><code>core/messaging/dlq_policy.py</code></td>
+<td>DLQ Policy classes</td>
+</tr>
+<tr>
+<td><code>core/messaging/event_bus.py</code></td>
+<td>EventBus</td>
+</tr>
+<tr>
+<td><code>core/messaging/stream_facade.py</code></td>
+<td>FastStream facade</td>
+</tr>
+<tr>
+<td><code>core/messaging/outbox.py</code></td>
+<td>Outbox dispatcher</td>
+</tr>
+<tr>
+<td><code>core/storage/redis.py</code></td>
+<td>get_redis_client</td>
+</tr>
+<tr>
+<td><code>core/repositories/base.py</code></td>
+<td>Repository base classes</td>
+</tr>
+<tr>
+<td><code>core/cdc/</code></td>
+<td>CDC client/protocol</td>
+</tr>
+<tr>
+<td><code>core/audit/</code></td>
+<td>Audit event log</td>
+</tr>
+<tr>
+<td><code>core/clients/</code></td>
+<td>External clients (search, telegram, express_bot)</td>
+</tr>
+<tr>
+<td><code>core/observability/correlation.py</code></td>
+<td>Correlation context</td>
+</tr>
+<tr>
+<td><code>core/resilience/rate_limiter.py</code></td>
+<td>RateLimiter protocol</td>
+</tr>
+<tr>
+<td><code>core/workflow/</code></td>
+<td>Workflow backend protocol</td>
+</tr>
+<tr>
+<td><code>core/scheduler/</code></td>
+<td>Scheduler facade</td>
+</tr>
+<tr>
+<td><code>core/secrets/</code></td>
+<td>Secrets</td>
+</tr>
+<tr>
+<td><code>core/audit/</code></td>
+<td>Event log</td>
+</tr>
+<tr>
+<td><code>core/di/providers/*_bridge.py</code></td>
+<td>Lazy getters for health_bridge, dlq_bridge, etc.</td>
+</tr>
+<tr>
+<td><code>core/integrations.py</code></td>
+<td>Integrations</td>
+</tr>
+<tr>
+<td><code>core/net/migration_helper.py</code></td>
+<td>make_http_client</td>
+</tr>
+<tr>
+<td><code>core/scaling/bulkhead_scaler.py</code></td>
+<td>Bulkhead scaler</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagnosis:</strong> This is a managed but acknowledged anti-pattern. The pattern:
+1. Pure DTOs/protocols (DLQEnvelope, EventBus, Source/Sink interfaces) belong in core — they should be moved, not lazy-imported.
+2. Concrete implementations (get_redis_client, make_http_client) belong in infrastructure — they should NOT be in core's public API at all; services should import directly from infrastructure or go through a proper DI container.</p>
+<p>The current pattern is <strong>fragmented and fragile</strong> — the lazy <code>__getattr__</code> makes the actual import order non-obvious and creates implicit coupling.</p>
+<h2 id="3-library-richness-audit">3. Library Richness Audit<a class="headerlink" href="#3-library-richness-audit" title="Permanent link">&para;</a></h2>
+<h3 id="custom-code-that-could-be-replaced-with-cost-benefit">Custom code that could be replaced (with cost-benefit)<a class="headerlink" href="#custom-code-that-could-be-replaced-with-cost-benefit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Custom Code</th>
+<th>Library alternative</th>
+<th>Risk</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chaos/probes.py</code></td>
+<td>4 custom fault-injection probes</td>
+<td><code>chaostoolkit</code>, <code>chaos-mesh</code></td>
+<td>High — S168 decision already documented KEEP rationale</td>
+<td><strong>KEEP</strong> (decided)</td>
+</tr>
+<tr>
+<td><code>workflow/worker.py</code></td>
+<td>Custom worker pool</td>
+<td><code>temporalio</code>, <code>arq</code>, <code>dramatiq</code></td>
+<td>High — already uses Temporal</td>
+<td>Use Temporal properly</td>
+</tr>
+<tr>
+<td><code>cache/</code></td>
+<td>Custom cache with 3-tier</td>
+<td><code>aiocache</code>, <code>cachetools</code></td>
+<td>Low</td>
+<td>Partially adopted, good</td>
+</tr>
+<tr>
+<td><code>cdc/</code></td>
+<td>Custom CDC for 3 backends</td>
+<td><code>debezium</code> (server), <code>wal2json</code> (PG)</td>
+<td>Medium — has PG logical replication adapter</td>
+<td><strong>KEEP</strong> (5 backends is large surface)</td>
+</tr>
+<tr>
+<td><code>resilience/</code></td>
+<td>Custom circuit breaker</td>
+<td><code>purgatory</code> (used), <code>aiocircuitbreaker</code></td>
+<td>Low — already uses purgatory</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><code>monitoring/</code></td>
+<td>Custom Prometheus push</td>
+<td><code>prometheus-client</code></td>
+<td>Low</td>
+<td>Check if already used</td>
+</tr>
+<tr>
+<td><code>audit/event_log.py</code></td>
+<td>Custom ClickHouse JSONL</td>
+<td><code>python-audit-log</code> (no mature stdlib)</td>
+<td>Medium</td>
+<td>KEEP custom (ClickHouse-specific)</td>
+</tr>
+<tr>
+<td><code>secrets/</code></td>
+<td>Custom Vault wrapper</td>
+<td><code>hvac</code> (used)</td>
+<td>Low</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><code>antivirus/</code></td>
+<td>Custom ClamAV wrapper</td>
+<td><code>pyclamd</code> (no active maintenance)</td>
+<td>Low</td>
+<td>KEEP custom</td>
+</tr>
+<tr>
+<td><code>import_gateway/</code></td>
+<td>Custom Swagger/Postman parser</td>
+<td><code>openapi-spec-validator</code>, <code>prance</code></td>
+<td>Low</td>
+<td>Consider <code>prance</code> for OpenAPI</td>
+</tr>
+</tbody>
+</table>
+<h3 id="custom-code-that-is-keep-per-documented-adrs">Custom code that is KEEP (per documented ADRs)<a class="headerlink" href="#custom-code-that-is-keep-per-documented-adrs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>chaos/probes.py</code> — S168 W11 P2-1 DECISION documented</li>
+<li><code>workflow/worker.py</code> — Temporal-bound, can't replace</li>
+<li><code>audit/event_log.py</code> — ClickHouse-specific, no good lib</li>
+<li><code>antivirus/</code> — niche, no good lib</li>
+</ul>
+<h2 id="4-facades-audit-backend-agnostic-for-extensions">4. Facades Audit (backend-agnostic for extensions)<a class="headerlink" href="#4-facades-audit-backend-agnostic-for-extensions" title="Permanent link">&para;</a></h2>
+<h3 id="existing-facades-from-corefrontend_facadepy-corediprovidersinfrastructure_facadepy">Existing facades (from <code>core/frontend_facade.py</code> + <code>core/di/providers/infrastructure_facade.py</code>)<a class="headerlink" href="#existing-facades-from-corefrontend_facadepy-corediprovidersinfrastructure_facadepy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>core/integrations.py</code> — generic integration lookup</li>
+<li><code>core/clients/storage/redis.py</code> — Redis facade</li>
+<li><code>core/messaging/dlq.py</code> — DLQ facade</li>
+<li><code>core/di/providers/*_bridge.py</code> — bridge functions</li>
+<li><code>core/observability/correlation.py</code> — correlation context</li>
+</ul>
+<h3 id="gap-backend-agnostic-for">Gap: backend-agnostic for "не знать о бэкенде"<a class="headerlink" href="#gap-backend-agnostic-for" title="Permanent link">&para;</a></h3>
+<p>The principle says "extensions should not know about the backend" but the current <code>__getattr__</code> lazy-import pattern leaks this at runtime. A proper facade would:
+1. Have explicit <code>Protocol</code> definitions in core
+2. Have separate concrete implementations in infrastructure
+3. Use a factory or DI container to bind them at startup
+4. Not require lazy imports</p>
+<p><strong>Existing (good):</strong>
+- <code>HealthResult</code>, <code>HealthMode</code>, <code>HealthCheck</code>, <code>HealthCheckFactory</code> — defined in <code>infrastructure/clients/base_connector.py</code>, used by <code>core/clients/base_connector.py</code> re-exports
+- <code>InfrastructureClient</code> — abstract base for clients
+- <code>Source</code>, <code>Sink</code> — protocol-based interfaces in core/interfaces/</p>
+<p><strong>Missing (gaps):</strong>
+- No unified <code>get_storage_client(provider: str)</code> factory
+- No unified <code>get_messaging_client(provider: str)</code> factory
+- No unified <code>get_database_client(profile: str)</code> factory</p>
+<p>These exist in places but are scattered. A single <code>core/registry.py</code> with a <code>register_*_factory</code> pattern would centralize.</p>
+<h2 id="5-service-layer-integration-with-infrastructure">5. Service Layer Integration with Infrastructure<a class="headerlink" href="#5-service-layer-integration-with-infrastructure" title="Permanent link">&para;</a></h2>
+<h3 id="serviceinfra-imports-19-total-very-good">Service→infra imports (19 total — very good)<a class="headerlink" href="#serviceinfra-imports-19-total-very-good" title="Permanent link">&para;</a></h3>
+<p>The service layer uses infrastructure sparingly:
+- <code>services/notebooks/*</code> → 3
+- <code>services/rpa/*</code> → 4
+- <code>services/security/pii_streaming_facade.py</code> → 1 (re-export pattern)
+- <code>services/workflows/*</code> → 5
+- <code>services/messaging/*</code> → 2
+- <code>services/audit/*</code> → 2
+- <code>services/integrations/*</code> → 1
+- <code>services/dsl/*</code> → 1</p>
+<p><strong>Assessment:</strong> Service layer mostly uses core (633 imports) + a few infra. This is correct — services use domain logic, not infrastructure directly.</p>
+<h2 id="6-dsl-integration-with-infrastructure">6. DSL Integration with Infrastructure<a class="headerlink" href="#6-dsl-integration-with-infrastructure" title="Permanent link">&para;</a></h2>
+<h3 id="dslinfra-imports-58-total-significant">DSL→infra imports (58 total — significant)<a class="headerlink" href="#dslinfra-imports-58-total-significant" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align: right;">Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsl/processors/*</code></td>
+<td style="text-align: right;">~30</td>
+<td>Processors use infrastructure clients (redis, cdc, http, etc.)</td>
+</tr>
+<tr>
+<td><code>dsl/sources/*</code></td>
+<td style="text-align: right;">14</td>
+<td>Source/sink integration</td>
+</tr>
+<tr>
+<td><code>dsl/builder/*</code></td>
+<td style="text-align: right;">6</td>
+<td>Builder uses infra for async I/O</td>
+</tr>
+<tr>
+<td><code>dsl/validation.py</code></td>
+<td style="text-align: right;">2</td>
+<td>Schema validation against infra types</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assessment:</strong> DSL processors are inherently about I/O operations, so infra coupling is expected. However, the coupling should go through:
+- <code>core/interfaces/source.py</code> (Source protocol)
+- <code>core/interfaces/sink.py</code> (Sink protocol)
+- Not directly to concrete infra classes</p>
+<h2 id="7-best-practices-improvement-plan">7. Best Practices + Improvement Plan<a class="headerlink" href="#7-best-practices-improvement-plan" title="Permanent link">&para;</a></h2>
+<h3 id="what-is-good-preserve">What is good (preserve)<a class="headerlink" href="#what-is-good-preserve" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Health aggregator</strong> — well-designed (K8s liveness/readiness, fast/deep modes)</li>
+<li><strong>Layer 3 isolation</strong> — services use only 19 infra imports (mostly through facades)</li>
+<li><strong>Lazy imports via <code>__getattr__</code></strong> — import-time isolation works</li>
+<li><strong>Protocol-based interfaces</strong> — Source, Sink, EventBus, DLQWriter, etc.</li>
+<li><strong>Bridges</strong> — <code>core/di/providers/*_bridge.py</code> for lazy getters</li>
+</ol>
+<h3 id="issues-to-fix-prioritized">Issues to fix (prioritized)<a class="headerlink" href="#issues-to-fix-prioritized" title="Permanent link">&para;</a></h3>
+<h4 id="high-priority-architectural-risk">High priority (architectural risk)<a class="headerlink" href="#high-priority-architectural-risk" title="Permanent link">&para;</a></h4>
+<p><strong>Issue 1: Core→infra bridges (20 files)</strong> — <code>core</code> depends on <code>infrastructure</code> at runtime via <code>__getattr__</code>. This violates the principle "core should not depend on infra" even with deferred loading.</p>
+<p><strong>Fix (without regression):</strong>
+- <strong>Phase 1 (1-2 days):</strong> Move pure DTOs/Protocols from infra to core:
+  - <code>DLQEnvelope</code>, <code>DLQReason</code> (pure dataclasses) → <code>core/messaging/dlq_envelope.py</code>
+  - <code>EventBus</code> Protocol → <code>core/messaging/event_bus_protocol.py</code>
+  - <code>Source</code>, <code>Sink</code>, <code>SourceEvent</code>, <code>EventCallback</code> → already in core, just remove the lazy re-export
+  - <code>CacheBackend</code> → already in core
+  - <code>HealthResult</code>, <code>HealthMode</code> → move to <code>core/health.py</code>
+  - <code>BreakerSpec</code>, <code>BreakerLike</code> → already in core
+- <strong>Phase 2 (1 day):</strong> Replace lazy <code>__getattr__</code> with explicit imports at the bottom of core/bridge files
+- <strong>Phase 3 (1 day):</strong> Add CI check that <code>core/</code> doesn't import from <code>infrastructure/</code> directly</p>
+<p><strong>Estimated effort:</strong> 3-4 days, zero behavior change</p>
+<h4 id="medium-priority-usability">Medium priority (usability)<a class="headerlink" href="#medium-priority-usability" title="Permanent link">&para;</a></h4>
+<p><strong>Issue 2: Scattered factories</strong> — <code>get_redis_client</code>, <code>get_event_bus</code>, <code>get_cdc_client</code> exist but are scattered across infra subdirs.</p>
+<p><strong>Fix:</strong> Create a <code>core/registry.py</code> that aggregates factory lookups. This is already partially done via <code>ConnectorRegistry</code>.</p>
+<p><strong>Effort:</strong> 1-2 days</p>
+<p><strong>Issue 3: Bridge functions are unclear about lifecycle</strong> — <code>core/di/providers/health_bridge.py</code> etc. don't document when the underlying object is initialized.</p>
+<p><strong>Fix:</strong> Add docstrings explaining initialization timing. Already partially done.</p>
+<p><strong>Effort:</strong> 0.5 day</p>
+<h4 id="low-priority-nice-to-have">Low priority (nice-to-have)<a class="headerlink" href="#low-priority-nice-to-have" title="Permanent link">&para;</a></h4>
+<p><strong>Issue 4: No unified config-layer documentation</strong> — <code>config_profiles/*.yml</code> has 5 files but no single doc explains when each is used.</p>
+<p><strong>Fix:</strong> Add <code>config_profiles/README.md</code>.</p>
+<p><strong>Effort:</strong> 0.5 day</p>
+<p><strong>Issue 5: DSL→infra coupling (58 imports)</strong> — some are unavoidable (processors use clients), but check for protocol-vs-concrete-class misuse.</p>
+<p><strong>Fix:</strong> Audit each DSL processor; ensure they use <code>Source</code>/<code>Sink</code> protocols from <code>core/interfaces/</code>, not concrete classes.</p>
+<p><strong>Effort:</strong> 1-2 days</p>
+<h3 id="what-not-to-do-anti-recommendations">What NOT to do (anti-recommendations)<a class="headerlink" href="#what-not-to-do-anti-recommendations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>DON'T</strong> rewrite chaos probes with chaostoolkit (S168 decision is documented)</li>
+<li><strong>DON'T</strong> move all <code>infrastructure/</code> to <code>core/</code> (would create a god-class module)</li>
+<li><strong>DON'T</strong> add a separate "facade" layer (over-engineering for 20 bridges)</li>
+<li><strong>DON'T</strong> change import paths in services (zero regression is required)</li>
+</ul>
+<h3 id="plan-summary-sorted-by-roi">Plan summary (sorted by ROI)<a class="headerlink" href="#plan-summary-sorted-by-roi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>Effort</th>
+<th>Risk</th>
+<th>Value</th>
+<th>Regression?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Move DTOs/Protocols from infra to core (Phase 1)</td>
+<td>2 days</td>
+<td>Low</td>
+<td>High</td>
+<td>No (refactor only)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Replace <code>__getattr__</code> with explicit imports (Phase 2)</td>
+<td>1 day</td>
+<td>Low</td>
+<td>Medium</td>
+<td>No (mechanical)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add CI check for core/infra separation (Phase 3)</td>
+<td>1 day</td>
+<td>None</td>
+<td>High</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Aggregate factories in core/registry.py</td>
+<td>1-2 days</td>
+<td>Low</td>
+<td>Medium</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Add lifecycle docstrings to bridge functions</td>
+<td>0.5 day</td>
+<td>None</td>
+<td>Low</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Write config_profiles/README.md</td>
+<td>0.5 day</td>
+<td>None</td>
+<td>Low</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Audit DSL→infra coupling (replace concrete with protocol)</td>
+<td>1-2 days</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total effort:</strong> 7-9 days | <strong>Total risk:</strong> Low (all refactor, no behavior change) | <strong>Total value:</strong> High (proper clean architecture)</p>
+<h2 id="8-key-recommendations-top-3">8. Key Recommendations (top 3)<a class="headerlink" href="#8-key-recommendations-top-3" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Stop the <code>__getattr__</code> pattern (Issue 1)</strong> — replace with explicit imports. The current pattern is "technically works" but obscures the architecture. 3 days, zero risk.</p>
+</li>
+<li>
+<p><strong>Add a CI check</strong> that fails the build if <code>core/</code> imports from <code>infrastructure/</code> or <code>services/</code>. 1 day, prevents regression.</p>
+</li>
+<li>
+<p><strong>Audit DSL→infra (58 imports)</strong> — ensure DSL processors use <code>Source</code>/<code>Sink</code> Protocols, not concrete classes. 1-2 days, prevents tight coupling in DSL.</p>
+</li>
+</ol>
+<h2 id="9-validation">9. Validation<a class="headerlink" href="#9-validation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ruff check src/</code> — All checks passed</li>
+<li><code>make check-docstrings MAX_ALLOWED=0</code> — 0 missing, exit 0</li>
+<li><code>git log --oneline | wc -l</code> — 1053 commits</li>
+<li>All audits completed without regressions</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1823 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0305 — Circuit Breaker consolidation поверх purgatory - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0305-circuit-breaker-consolidation-purgatory" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0305 — Circuit Breaker consolidation поверх purgatory
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#major-finding-cb-consolidation-in-progress-phase-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAJOR FINDING: CB consolidation уже in progress (Phase A+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектурный verdict (уточнённый после анализа)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dod-w1-atomic-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DoD (минимальный для W1 atomic commit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отвергнуто)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open Questions (требуют дополнительной проверки)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wave-execution-plan-w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave Execution Plan (W1 — поэтапно)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wave Execution Plan (W1 — поэтапно)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-a-adr-audit-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase A — ADR + audit (этот turn)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-b-facade-annotation-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase B — facade annotation update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-c-extract-specialized-breakers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase C — extract specialized breakers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-d-middleware-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase D — middleware split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0305-circuit-breaker-consolidation-purgatory">ADR-0305 — Circuit Breaker consolidation поверх purgatory<a class="headerlink" href="#adr-0305-circuit-breaker-consolidation-purgatory" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: <strong>Draft</strong> (2026-09-23).</li>
+<li>Связано с: W1 (P0-1) плана MINIMAX; ADR-0084 (библиотеки &gt; кастом).</li>
+<li>Память: [[feedback_wave_xx]].</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><strong>Проблема</strong>: В проекте сосуществуют <strong>3 модуля</strong> circuit breaker с overlapping
+ответственностями, что нарушает архитектурный принцип «один способ сделать X»
+(см. новый objective, раздел 4).</p>
+<table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>LOC</th>
+<th>Ответственность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/resilience/breaker.py</code></td>
+<td>336</td>
+<td><strong>Canonical</strong> (Sprint 1 V16 Single-Entry): pure purgatory wrapper. Exports: <code>Breaker</code>, <code>BreakerLike</code>, <code>CircuitOpen</code>, <code>BreakerRegistry</code>, <code>get_breaker_registry</code>, <code>BreakerSpec</code>, <code>BreakerState</code>.</td>
+</tr>
+<tr>
+<td><code>core/resilience/circuit_breaker.py</code></td>
+<td>252</td>
+<td><strong>Facade</strong> (S172 M2.3 → S173 M2.4): re-export + 2 специализированных CB поверх purgatory: <code>SlidingWindowBreaker</code> (per-route time-window semantics) + <code>ReplicaFailoverBreaker</code> (read-replica failover). Также объявляет <code>BreakerLike</code> Protocol для RPA.</td>
+</tr>
+<tr>
+<td><code>entrypoints/middlewares/circuit_breaker.py</code></td>
+<td>435</td>
+<td><strong>ASGI Middleware</strong>: per-route CB state, route-based policies, metric recording. Imports из обоих файлов выше — циклическая зависимость.</td>
+</tr>
+<tr>
+<td><code>core/resilience/breaker_policy_adapter.py</code></td>
+<td>180</td>
+<td><strong>Bridge adapter</strong> (S13 Phase 2a + S52 W1 CORRECTED): bridges <code>CircuitBreakerMiddleware</code> legacy API → canonical <code>BreakerRegistry</code>. <strong>Migration is feature-flag-controlled</strong> (see below).</td>
+</tr>
+</tbody>
+</table>
+<p>Итого долг:
+- <strong>~687 LOC</strong> (252 + 435) на "не-canonical" CB code.
+- <strong>1 циклическая зависимость</strong> (<code>core/resilience/circuit_breaker ↔ entrypoints/middlewares/circuit_breaker</code>).
+- <strong>Тесты</strong> (10 файлов, ~70 passing, 4 pre-existing failures в <code>test_smtp_canonical_breaker.py</code>):
+  - <code>tests/unit/entrypoints/middlewares/test_circuit_breaker.py</code>, <code>test_circuit_breaker_sliding.py</code>
+  - <code>tests/unit/core/resilience/test_circuit_breaker_facade.py</code>, <code>test_unified_breaker.py</code>,
+    <code>test_breaker_policy_adapter.py</code>, <code>test_breaker_policy_adapter_exception.py</code>,
+    <code>test_breaker_registry_redis.py</code>
+  - <code>tests/unit/infrastructure/test_connector_breaker.py</code>,
+    <code>tests/unit/infrastructure/clients/transport/test_smtp_canonical_breaker.py</code>,
+    <code>test_http_no_circuit_breaker.py</code></p>
+<p><strong>Callers (audit 2026-09-23)</strong>:
+- <code>src/backend/infrastructure/database/smart_session_manager.py</code> — импортирует CB.
+- <code>src/backend/core/observability/metrics.py</code> — импортирует middleware CB.
+- <code>src/backend/core/resilience/breaker_policy_adapter.py</code> — re-export middleware.
+- <code>src/backend/entrypoints/middlewares/setup_middlewares.py</code> — регистрирует middleware.</p>
+<h2 id="major-finding-cb-consolidation-in-progress-phase-a"><strong>MAJOR FINDING</strong>: CB consolidation уже <strong>in progress</strong> (Phase A+)<a class="headerlink" href="#major-finding-cb-consolidation-in-progress-phase-a" title="Permanent link">&para;</a></h2>
+<p><strong>Re-audit 2026-09-23</strong>: Существует feature-flag-controlled progressive migration,
+начатый в S13 Phase 2a (cycle 273, ADR-0269, corrected in S52 W1/cycle 285).</p>
+<p><strong>Текущее состояние</strong>:
+- Feature flag: <code>circuit_breaker_use_registry</code> в <code>core/config/features/resilience.py</code>
+  - <code>default=False</code> — gradual rollout per ADR-0268 §1 Phase 2b
+  - <code>True</code> → middleware использует <code>BreakerPolicyAdapter</code> → <code>BreakerRegistry</code> → canonical
+  - <code>False</code> → middleware держит свой <code>_legacy_states</code> dict (single-process)
+- <code>BreakerPolicyAdapter</code> (180 LOC, 43/43 tests passing) — корректный bridge
+  - API: <code>get_state</code>, <code>record_failure</code>, <code>record_success</code>, <code>should_allow</code>
+  - S52 W1 (cycle 285) CORRECTED: правильно использует WRAPPER API (не raw purgatory)
+- 10 тестов-файлов для CB логики:
+  - <code>test_breaker_policy_adapter.py</code> ✅ 24 passed
+  - <code>test_breaker_policy_adapter_exception.py</code> ✅ passed
+  - <code>test_breaker_registry_redis.py</code> ✅ passed
+  - <code>test_circuit_breaker_facade.py</code> ✅ passed
+  - <code>test_unified_breaker.py</code> ✅ passed
+  - <code>test_circuit_breaker.py</code>, <code>test_circuit_breaker_sliding.py</code> ✅ regression
+  - <code>test_smtp_canonical_breaker.py</code> ⚠️ 2 pre-existing failures (не связано)</p>
+<p><strong>Architectural verdict (REVISED)</strong>: НЕ удалять дубли.
+Реальная W1 стратегия:</p>
+<ol>
+<li><strong>Rollout completion</strong>: включить <code>circuit_breaker_use_registry=true</code> для всех путей.</li>
+<li><strong>Verify</strong>: full e2e + cURL проверка работы через adapter.</li>
+<li><strong>Cleanup (после 100% rollout)</strong>: удалить legacy <code>_legacy_states</code> path в middleware.</li>
+<li><strong>Extract specialized</strong>: <code>SlidingWindowBreaker</code> и <code>ReplicaFailoverBreaker</code> в отдельные модули.</li>
+<li><strong>Delete facade</strong> (когда extracted).</li>
+</ol>
+<p><strong>Migration уже in-flight</strong> — нужен мониторинг rollout, не пионерская работа.
+- <code>src/backend/infrastructure/database/smart_session_manager.py</code> — импортирует CB.
+- <code>src/backend/core/observability/metrics.py</code> — импортирует middleware CB.
+- <code>src/backend/core/resilience/breaker_policy_adapter.py</code> — re-export middleware.
+- <code>src/backend/entrypoints/middlewares/setup_middlewares.py</code> — регистрирует middleware.</p>
+<p><strong>Baseline</strong>: см. <code>docs/audit/MINIMAX_BASELINE.md</code>.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><strong>W1 P0-1 — структурированная консолидация на purgatory-обёртке</strong> в 3 фазы.</p>
+<h3 id="verdict">Архитектурный verdict (уточнённый после анализа)<a class="headerlink" href="#verdict" title="Permanent link">&para;</a></h3>
+<p><strong>Не всё "duplicate" — есть нюансы ролей:</strong>
+- <code>breaker.py</code> — <strong>PURE</strong> purgatory wrapper (low-level API).
+- <code>circuit_breaker.py</code> — <strong>FACADE</strong> + 2 специализированных CB (sliding-window,
+  replica failover) — non-trivial logic beyond re-export.
+- <code>middleware/circuit_breaker.py</code> — <strong>ASGI INTEGRATION</strong> (per-route state, metrics).</p>
+<p><strong>Стратегия</strong>: НЕ удалять дубли слепо. Вместо:
+1. <strong>Phase A</strong>: оставить canonical как low-level, facade/middleware остаются
+   поверх.
+2. <strong>Phase B</strong>: документировать "1 canonical entry point per concern":
+   - "Breaker instance" → <code>breaker.py</code>
+   - "Specialized breakers (sliding/failover)" → <code>circuit_breaker.py</code> re-org.
+   - "ASGI middleware integration" → <code>middleware/circuit_breaker.py</code>.
+3. <strong>Phase C</strong>: extract <code>SlidingWindowBreaker</code> и <code>ReplicaFailoverBreaker</code> в отдельные
+   модули (<code>core/resilience/sliding_window_breaker.py</code>,
+   <code>core/resilience/replica_failover_breaker.py</code>); facade → пустой re-export.
+4. <strong>Phase D</strong>: middleware split — <code>CircuitBreakerMiddleware</code> в свой модуль,
+   адаптер к canonical <code>Breaker</code> (через <code>BreakerRegistry</code>).</p>
+<h3 id="dod-w1-atomic-commit">DoD (минимальный для W1 atomic commit)<a class="headerlink" href="#dod-w1-atomic-commit" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Phase A done: ADR-0305 accepted; facade file annotation обновлён.</li>
+<li>[ ] Phase C started: at least <code>SlidingWindowBreaker</code> extracted в собственный модуль.</li>
+<li>[ ] Тесты существующие проходят зелёными (<code>pytest tests/unit/.../test_circuit_breaker*</code>, <code>test_breaker*</code>).</li>
+<li>[ ] <code>make ci</code> зелёный (lint + type + test + readiness).</li>
+<li>[ ] CHANGELOG.md запись для W1 P0-1.</li>
+<li>[ ] <code>git commit</code> атомарный.</li>
+</ul>
+<p><strong>Wave НЕ закрыта</strong> пока не выполнены все условия.</p>
+<h2 id="_3">Альтернативы (отвергнуто)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Просто удалить дубли слепо</strong> — отвергнуто: facade содержит non-trivial
+   logic (SlidingWindowBreaker, ReplicaFailoverBreaker), это не copy-paste.</li>
+<li><strong>Перейти на resilience4j</strong> — отвергнуто: purgatory уже в deps + интегрирован,
+   миграция на resilience4j не даёт migration bonus в обозримом будущем.</li>
+<li><strong>Объединить всё в один файл</strong> — отвергнуто: cyclic dep fix лучше через
+   split + canonical, чем mega-module.</li>
+<li><strong>Удалить без shim</strong> — отвергнуто: ~13 tests используют публичные имена.</li>
+</ol>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Phase A (до изменений)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>make<span class="w"> </span>lint<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>type-check<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>ci
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># После Phase B/C/D</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>pytest<span class="w"> </span>tests/unit/entrypoints/middlewares/test_circuit_breaker*.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">       </span>tests/unit/core/resilience/test_circuit_breaker*.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">       </span>tests/unit/core/resilience/test_unified_breaker.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">       </span>tests/unit/core/resilience/test_breaker_policy_adapter*.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">       </span>tests/unit/core/resilience/test_breaker_registry_redis.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">       </span>tests/unit/infrastructure/test_connector_breaker.py<span class="w"> </span>-q
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># cURL smoke (если middleware используется в HTTP пути)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>curl<span class="w"> </span>-sf<span class="w"> </span>http://localhost:8000/api/v1/tech/check-all-services<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="c1"># Метрики (если есть)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>curl<span class="w"> </span>-sf<span class="w"> </span>http://localhost:8000/metrics<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>circuit_breaker
+</span></code></pre></div>
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h3 id="positive">Positive<a class="headerlink" href="#positive" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Циклическая зависимость</strong> устранена (split по concerns).</li>
+<li><strong>Явные concern boundaries</strong> (pure / specialized / middleware).</li>
+<li><strong>~687 LOC</strong> потенциально консолидируемы (если facade станет empty re-export).</li>
+<li><strong>Purgatory migration</strong> применяется через single canonical entry.</li>
+</ul>
+<h3 id="negative">Negative<a class="headerlink" href="#negative" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Multi-phase migration: 4 phases × atomic commits = 4+ PRs.</li>
+<li>SlidingWindowBreaker / ReplicaFailoverBreaker имеют non-trivial call graphs;
+  миграция требует focused tests для каждого.</li>
+<li>Deprecation warnings шум (PEP 702).</li>
+</ul>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0084</strong> — библиотеки &gt; кастомный код (базовый принцип).</li>
+<li><strong>ADR-0300</strong> — out-of-scope implementation plan (если consolidation выходит за scope).</li>
+<li>Потенциальный follow-up ADR для Rate Limiter (W1 P0-2, отдельный).</li>
+</ul>
+<h2 id="open-questions">Open Questions (требуют дополнительной проверки)<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>BreakerLike</code> Protocol — где используется вне breaker? (smart_session_manager.py подтверждён, ещё?)</li>
+<li>Что делает <code>breaker_policy_adapter.py</code>? (ещё не смотрел — отдельный audit)</li>
+<li>Есть ли API endpoint для управления breakers? (HTTP? gRPC?)</li>
+<li>Какие метрики пишутся в разные форматы?</li>
+</ol>
+<h2 id="wave-execution-plan-w1">Wave Execution Plan (W1 — поэтапно)<a class="headerlink" href="#wave-execution-plan-w1" title="Permanent link">&para;</a></h2>
+<h3 id="phase-a-adr-audit-turn">Phase A — ADR + audit (этот turn)<a class="headerlink" href="#phase-a-adr-audit-turn" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Создан ADR-0305.</li>
+<li>✅ Создан <code>docs/audit/MINIMAX_BASELINE.md</code>.</li>
+<li>⏳ Pending: проверить <code>breaker_policy_adapter.py</code>, <code>BreakerLike</code> usages.</li>
+</ul>
+<h3 id="phase-b-facade-annotation-update">Phase B — facade annotation update<a class="headerlink" href="#phase-b-facade-annotation-update" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Обновить docstring в <code>circuit_breaker.py</code> чтобы явно объявить его как facade.</li>
+<li>CHANGELOG.md запись: "W1 P0-1 Phase B".</li>
+</ul>
+<h3 id="phase-c-extract-specialized-breakers">Phase C — extract specialized breakers<a class="headerlink" href="#phase-c-extract-specialized-breakers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Создать <code>core/resilience/sliding_window_breaker.py</code>.</li>
+<li>Создать <code>core/resilience/replica_failover_breaker.py</code>.</li>
+<li><code>circuit_breaker.py</code> → re-export из новых модулей.</li>
+<li>Тесты существующие должны проходить (public API preserved).</li>
+<li>CHANGELOG.md: "W1 P0-1 Phase C".</li>
+</ul>
+<h3 id="phase-d-middleware-split">Phase D — middleware split<a class="headerlink" href="#phase-d-middleware-split" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Извлечь <code>CircuitBreakerMiddleware</code> в <code>entrypoints/middlewares/circuit_breaker_middleware.py</code>.</li>
+<li>Использовать canonical <code>Breaker</code> API через <code>BreakerRegistry</code>.</li>
+<li>Shim re-export в старом файле с deprecation warning.</li>
+<li>Тесты focused.</li>
+<li>CHANGELOG.md: "W1 P0-1 Phase D — full completion".</li>
+</ul>
+<hr />
+<p><em>Drafted 2026-09-23. Recon baseline: <code>docs/audit/MINIMAX_BASELINE.md</code>.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

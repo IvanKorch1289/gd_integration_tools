@@ -1,0 +1,2201 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>FACTCHECK — проверка утверждений о текущем коде, 2026-08-13 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#factcheck-2026-08-13" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FACTCHECK — проверка утверждений о текущем коде, 2026-08-13
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-routebuilder-76-mixin-mro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. RouteBuilder — 76 mixin-классов в одном MRO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. RouteBuilder — 76 mixin-классов в одном MRO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Источник утверждения (в коде)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-declaration-36-top-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Класс-declaration (36 top-level)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-runtime-mro-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Runtime MRO count (фактическое число)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-god-class-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 God-class verdict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-frontend-layer-violations-31-streamlit_app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Frontend layer violations — 31 файл в streamlit_app
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Frontend layer violations — 31 файл в streamlit_app">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Прямой подсчёт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-15-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Выборочный список (15 из 31)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-srcbackendcoreapi__init__py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Проверка src/backend/core/api/__init__.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-architecture-violation-severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Architecture violation severity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-layer-violations-check-check_layerspy-0-new-x-legacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Layer violations check — check_layers.py 0 new / X legacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Layer violations check — check_layers.py 0 new / X legacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-layer-checker-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Запуск layer-checker (runtime)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Allowlist — содержимое
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Корреляция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Что доказывает текущее число
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-docsautoapimd-stale-sphinx-vs-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. docs/AUTOAPI.md помечен stale (sphinx vs mkdocs)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. docs/AUTOAPI.md помечен stale (sphinx vs mkdocs)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Содержимое документа
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-sphinx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Проверка sphinx артефактов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-mkdocs-migration-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 mkdocs migration — status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Рекомендация
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ratelimiter-4-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. RateLimiter — 4-layer иерархия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. RateLimiter — 4-layer иерархия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Четыре разных класса в 4 разных файлах
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-architecture-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Различие слоёв (architecture map)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-hierarchy-intentional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Hierarchy intentional?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дополнительные находки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Дополнительные находки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#asyncapi-404" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsyncAPI 404 — точные пути
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grpc-servicer-request_streaming-cycle-181" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gRPC servicer request_streaming атрибут — cycle 181
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка вердиктов
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="factcheck-2026-08-13">FACTCHECK — проверка утверждений о текущем коде, 2026-08-13<a class="headerlink" href="#factcheck-2026-08-13" title="Permanent link">&para;</a></h1>
+<p><strong>Author:</strong> FACTCHECK subagent
+<strong>Branch:</strong> master @ bc147a92
+<strong>Method:</strong> grep / Read / python introspection of HEAD, cited file:line</p>
+<hr />
+<h2 id="_1">Сводка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Утверждение</th>
+<th>Вердикт</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RouteBuilder ~76 mixin-классов в одном MRO</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong></td>
+<td><code>src/backend/dsl/builders/base/__init__.py:140</code> + runtime MRO: 76 (включая сам класс)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31 файл в <code>src/frontend/streamlit_app/</code> импортирует <code>src.backend.*</code> напрямую</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong></td>
+<td><code>grep -lrE '(from\|import) src\.backend\.' src/frontend/streamlit_app --include='*.py' \| wc -l = 31</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>tools/check_layers.py</code> отчитывается "0 new / X legacy"; X совпадает с количеством строк allowlist</td>
+<td><strong>ПОДТВЕРЖДЕНО ЧАСТИЧНО</strong></td>
+<td>runtime: <code>0 новых (файлов: 2280; baseline: 167 legacy)</code>; allowlist: 172 строки (167 entries + 5 comment lines)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>docs/AUTOAPI.md</code> помечен stale (sphinx vs mkdocs)</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong></td>
+<td><code>docs/AUTOAPI.md:3-9</code> упоминает sphinx-autoapi как ✅, но mkdocs.yml активен (B2 commit 7499f0a, 2026-07+)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RateLimiter 4-слойная иерархия различает Protocol/Policy/Checker</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong></td>
+<td>4 distinct classes в 4 файлах</td>
+</tr>
+</tbody>
+</table>
+<p>Доп. находки:
+- AsyncAPI 404 — корневой <code>/asyncapi</code> действительно отсутствует; правильный путь <code>/api/v1/asyncapi.{yaml,json}</code> (<code>entrypoints/api/v1/endpoints/asyncapi.py:20-46</code>).
+- gRPC servicer <code>request_streaming</code> баг — cycle 183 коммит c5cdedb7 уже наложил патч (<code>grpc_server/__init__.py:45-93</code>).</p>
+<hr />
+<h2 id="1-routebuilder-76-mixin-mro">1. RouteBuilder — 76 mixin-классов в одном MRO<a class="headerlink" href="#1-routebuilder-76-mixin-mro" title="Permanent link">&para;</a></h2>
+<p><strong>Утверждение:</strong> "RouteBuilder has ~76 mixin classes in single MRO
+(<code>src/backend/dsl/builders/base/__init__.py</code>). Check god-class claim."</p>
+<p><strong>Вердикт: ПОДТВЕРЖДЕНО.</strong></p>
+<h3 id="11">1.1 Источник утверждения (в коде)<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/builders/base/__init__.py:1-12</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">"""RouteBuilder package (S57 W1 decomp from base.py 648 LOC).</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="sd">76 mixin-классов в MRO (36 top-level declared в class-decl ниже + 42</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">sub-mixin'а от composite-mixin'ов: ``IntegrationMixin``, ``AgentDSLMixin``,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">``EIPMixin``, ``TransportSourcesMixin``, ``AIRPAMixin``,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">``IntegrationCoreMixin`` и т.д.).</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sd">...</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">"""</span>
+</span></code></pre></div>
+<h3 id="12-declaration-36-top-level">1.2 Класс-declaration (36 top-level)<a class="headerlink" href="#12-declaration-36-top-level" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/builders/base/__init__.py:102-139</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">RouteBuilder</span><span class="p">(</span>  <span class="c1"># type: ignore[misc]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">AIRPAMixin</span><span class="p">,</span> <span class="n">BatchMixin</span><span class="p">,</span> <span class="n">CollectionMixin</span><span class="p">,</span> <span class="n">EIPContentMixin</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">ContentMixin</span><span class="p">,</span> <span class="n">ControlFlowMixin</span><span class="p">,</span> <span class="n">DataStoreStepMixin</span><span class="p">,</span> <span class="n">DataStoreMixin</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">DeferredExecutionMixin</span><span class="p">,</span> <span class="n">EIPMixin</span><span class="p">,</span> <span class="n">EventBusMixin</span><span class="p">,</span> <span class="n">IntegrationMixin</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">ConvertersMixin</span><span class="p">,</span> <span class="n">FormatConvertersMixin</span><span class="p">,</span> <span class="n">RequestReplyMixin</span><span class="p">,</span> <span class="n">SagaLRAMixin</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">TemplateEngineChainMixin</span><span class="p">,</span> <span class="n">TemplateEngineMixin</span><span class="p">,</span> <span class="n">InfrastructureDSL</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">AgentDSLMixin</span><span class="p">,</span> <span class="n">PlanExecuteMixin</span><span class="p">,</span> <span class="n">ReflectionLoopMixin</span><span class="p">,</span> <span class="n">RouterSpecialistMixin</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">NotebookMixin</span><span class="p">,</span> <span class="n">VariableMixin</span><span class="p">,</span> <span class="n">PolicyMixin</span><span class="p">,</span> <span class="n">FluentMixin</span><span class="p">,</span> <span class="n">ConfigMixin</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">ValidationMixin</span><span class="p">,</span> <span class="n">DepsMixin</span><span class="p">,</span> <span class="n">FeatureMixin</span><span class="p">,</span> <span class="n">ResilienceMixin</span><span class="p">,</span> <span class="n">ComplianceMixin</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">MiddlewareMixin</span><span class="p">,</span> <span class="n">IPRestrictionMixin</span><span class="p">,</span> <span class="n">TransportSourcesMixin</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">):</span>
+</span></code></pre></div>
+<p>36 mixin-имён в <code>class(...):</code> declaration.</p>
+<h3 id="13-runtime-mro-count">1.3 Runtime MRO count (фактическое число)<a class="headerlink" href="#13-runtime-mro-count" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>gd_integration_tools<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">import sys; sys.path.insert(0, 'src')</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">from src.backend.dsl.builders.base import RouteBuilder</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="s2">mixins = {k.__name__ for k in RouteBuilder.__mro__</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="s2">          if k.__name__.endswith('Mixin') or k.__name__=='RouteBuilder'}</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="s2">print(len(mixins))</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s2">"</span>
+</span></code></pre></div>
+<p>Output: <code>76</code> (75 mixin-class names + RouteBuilder itself).</p>
+<p>Top-level mixin bases: 36 (<code>RouteBuilder.__bases__</code> длина).
+Distinct Mixin-class names в полном MRO: 75.
+Плюс сам RouteBuilder = 76. Полное совпадение с docstring.</p>
+<h3 id="14-god-class-verdict">1.4 God-class verdict<a class="headerlink" href="#14-god-class-verdict" title="Permanent link">&para;</a></h3>
+<ul>
+<li>6 core-методов (<code>_add</code>, <code>_add_lazy</code>, <code>process</code>, <code>build</code>, <code>from_</code>,
+  <code>from_registered_source</code>) + 75 mixin-trait'ов = god-class.</li>
+<li><code>from src/backend/dsl/builders/base/__init__.py:140-180</code> доктрина
+  декомпозиции описана, но реальный DSL код использует одну ту же точку
+  импорта <code>from src.backend.dsl.builders.base import RouteBuilder</code>.</li>
+</ul>
+<p><strong>Вывод:</strong> god-class — структурный факт. Декомпозиция по mixin-файлам
+(Ponytail/YAGNI смягчение) состоялась, но MRO длиной 76 — индикатор
+накопленного поверхностного дизайна. Sprint 179+ должен следить за
+производительностью attribute lookup через <code>__slots__</code> (поля объявлены
+на строках 178-188 того же файла).</p>
+<hr />
+<h2 id="2-frontend-layer-violations-31-streamlit_app">2. Frontend layer violations — 31 файл в streamlit_app<a class="headerlink" href="#2-frontend-layer-violations-31-streamlit_app" title="Permanent link">&para;</a></h2>
+<p><strong>Утверждение:</strong> "31 files in <code>src/frontend/streamlit_app/</code> import
+<code>src.backend.*</code> directly."</p>
+<p><strong>Вердикт: ПОДТВЕРЖДЕНО.</strong></p>
+<h3 id="21">2.1 Прямой подсчёт<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-lrE<span class="w"> </span><span class="s2">"(^| )from src\.backend\.|(^| )import src\.backend\."</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>src/frontend/streamlit_app<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="m">31</span>
+</span></code></pre></div>
+<h3 id="22-15-31">2.2 Выборочный список (15 из 31)<a class="headerlink" href="#22-15-31" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>src/frontend/streamlit_app/pages/34_DSL_Отладчик.py
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>src/frontend/streamlit_app/pages/_groups/schema/registry_tab.py
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>src/frontend/streamlit_app/pages/_groups/schema/import_tab.py
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>src/frontend/streamlit_app/pages/_groups/replay/render.py
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>src/frontend/streamlit_app/pages/_groups/replay/helpers.py
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>src/frontend/streamlit_app/pages/_groups/dsl/dsl_templates/workflow_templates_tab.py
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>src/frontend/streamlit_app/pages/33_DSL_Шаблоны.py
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>src/frontend/streamlit_app/pages/_editor/workflow_diff.py
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>src/frontend/streamlit_app/pages/_editor/properties.py
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>src/frontend/streamlit_app/pages/_editor/visual/tab_canvas.py
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>src/frontend/streamlit_app/pages/_editor/yaml_sync.py
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>src/frontend/streamlit_app/pages/66_Логи_Воркфлоу.py
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>src/frontend/streamlit_app/pages/23_AI_Учёт_затрат.py
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>src/frontend/streamlit_app/pages/19_Saga_Компенсации.py
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>src/frontend/streamlit_app/pages/43_Логи_в_реальном_времени.py
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>... (31 total)
+</span></code></pre></div>
+<h3 id="23-srcbackendcoreapi__init__py">2.3 Проверка <code>src/backend/core/api/__init__.py</code><a class="headerlink" href="#23-srcbackendcoreapi__init__py" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span>src/backend/core/api/__init__.py
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="m">177</span><span class="w"> </span>src/backend/core/api/__init__.py
+</span></code></pre></div>
+<p>Файл существует, 177 строк — публичный API фасад ядра. Используется ли?</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-lrE<span class="w"> </span><span class="s2">"from src\.backend\.core\.api"</span><span class="w"> </span>src/frontend/streamlit_app<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="m">0</span>
+</span></code></pre></div>
+<p><strong>Результат: 0 frontend-файлов импортирует facade.</strong> Все 31 streamlit-файл
+импортируют внутренние модули backend напрямую, минуя facade.
+Декларированная в V11+ роль "публичного API" для <code>core/api/__init__.py</code>
+<strong>фактически не работает как mediated boundary</strong>.</p>
+<h3 id="24-architecture-violation-severity">2.4 Architecture violation severity<a class="headerlink" href="#24-architecture-violation-severity" title="Permanent link">&para;</a></h3>
+<p>Layer violation в Архитектурной Аудитной карте V2:
+<code>frontend/</code> не должно импортировать <code>src/backend/*</code> напрямую — только
+через HTTP/RPC. Допустимо через type-only stubs в <code>src/frontend/streamlit_app/types/</code>,
+но НЕ через импорт runtime-модулей backend.</p>
+<p><code>docs/audit/ARC-005_LAYER_VIOLATIONS_ANALYSIS.md</code> уже существует — там
+анализируется тот же вопрос (V2 ARC).</p>
+<p><strong>Вывод:</strong> violation count = 31 — подтверждено. Facade
+<code>src/backend/core/api/__init__.py</code> — НЕ используется frontend'ом как
+mediator; architectural debt остаётся неликвидированным.</p>
+<hr />
+<h2 id="3-layer-violations-check-check_layerspy-0-new-x-legacy">3. Layer violations check — <code>check_layers.py</code> 0 new / X legacy<a class="headerlink" href="#3-layer-violations-check-check_layerspy-0-new-x-legacy" title="Permanent link">&para;</a></h2>
+<p><strong>Утверждение:</strong> "<code>tools/check_layers_allowlist.txt</code> line count vs reports
+claim. Run <code>python tools/check_layers.py --root src</code> to get current
+<code>0 new / X legacy</code> — does X match allowlist count?"</p>
+<p><strong>Вердикт: ПОДТВЕРЖДЕНО ЧАСТИЧНО.</strong> Runtime X = 167, allowlist entries = 167
+(matches), но allowlist файл = 172 физических строк (167 entries + 5 строк
+header-комментариев).</p>
+<h3 id="31-layer-checker-runtime">3.1 Запуск layer-checker (runtime)<a class="headerlink" href="#31-layer-checker-runtime" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>gd_integration_tools<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Нарушений:<span class="w"> </span><span class="m">0</span><span class="w"> </span>новых<span class="w">  </span><span class="o">(</span>файлов:<span class="w"> </span><span class="m">2280</span><span class="p">;</span><span class="w"> </span>baseline:<span class="w"> </span><span class="m">167</span><span class="w"> </span>legacy<span class="o">)</span>
+</span></code></pre></div>
+<h3 id="32-allowlist">3.2 Allowlist — содержимое<a class="headerlink" href="#32-allowlist" title="Permanent link">&para;</a></h3>
+<p><code>tools/check_layers_allowlist.txt</code> — формат
+<code>&lt;rel_path&gt;\t&lt;importer_layer&gt;\t&lt;imported_module&gt;</code> (комментарий в первых
+5 строках файла):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="m">172</span><span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^[a-zA-Z]"</span><span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="m">167</span>
+</span></code></pre></div>
+<p>172 строки всего; 167 — реальных entries (5 — header-комментарии
+<code>#</code> и пустые).</p>
+<h3 id="33">3.3 Корреляция<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<p><code>baseline: 167 legacy</code> ⇄ <code>grep -cE "^[a-zA-Z]" = 167</code> ⇄ <code>wc -l = 172 (167+5)</code>.</p>
+<p><strong>Точное совпадение</strong> по entries. <code>wc -l</code> слегка больше из-за header.</p>
+<h3 id="34">3.4 Что доказывает текущее число<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>0 new</code> — никаких новых нарушений не появилось после фиксации baseline.</li>
+<li><code>167 legacy</code> — список известных нарушений. Уменьшение baseline —
+  индикатор работы (цель архитектуры — свести к 0).</li>
+</ul>
+<p>Это <strong>согласуется</strong> с утверждением; никаких регрессий нет.</p>
+<hr />
+<h2 id="4-docsautoapimd-stale-sphinx-vs-mkdocs">4. <code>docs/AUTOAPI.md</code> помечен stale (sphinx vs mkdocs)<a class="headerlink" href="#4-docsautoapimd-stale-sphinx-vs-mkdocs" title="Permanent link">&para;</a></h2>
+<p><strong>Утверждение:</strong> "AUTOAPI.md marked stale (sphinx vs mkdocs) — verify status,
+find sphinx refs."</p>
+<p><strong>Вердикт: ПОДТВЕРЖДЕНО.</strong></p>
+<h3 id="41">4.1 Содержимое документа<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
+<p><code>docs/AUTOAPI.md:1-9</code>:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gh"># Auto-Generated API Reference (v19)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="gs">**Tool**</span>: [<span class="nt">sphinx-autoapi 3.8.0</span>](<span class="na">https://sphinx-autoapi.readthedocs.io/</span>)
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="gs">**Status**</span>: ✅ Setup complete (2026-06-05)
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>...
+</span></code></pre></div>
+<h3 id="42-sphinx">4.2 Проверка sphinx артефактов<a class="headerlink" href="#42-sphinx" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">"sphinx-autoapi|sphinx|rst\b"</span><span class="w"> </span>docs/AUTOAPI.md<span class="w"> </span>docs/autoapi/<span class="w"> </span>mkdocs.yml<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>docs/AUTOAPI.md:**Tool**:<span class="w"> </span><span class="o">[</span>sphinx-autoapi<span class="w"> </span><span class="m">3</span>.8.0<span class="o">](</span>https://sphinx-autoapi.readthedocs.io/<span class="o">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>docs/AUTOAPI.md:исходного<span class="w"> </span>кода<span class="w"> </span>при<span class="w"> </span>помощи<span class="w"> </span><span class="sb">`</span>sphinx-autoapi<span class="sb">`</span><span class="w"> </span>и<span class="w"> </span>публикуется<span class="w"> </span>в
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>docs/AUTOAPI.md:<span class="sb">`</span>sphinx-autoapi<span class="sb">`</span><span class="w"> </span>обходит<span class="w"> </span>следующие<span class="w"> </span>директории<span class="w"> </span><span class="o">(</span>настроено<span class="w"> </span>в
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>docs/AUTOAPI.md:-<span class="w"> </span><span class="o">[</span>Sphinx<span class="w"> </span>autodoc<span class="o">](</span>https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html<span class="o">)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>docs/AUTOAPI.md:-<span class="w"> </span><span class="o">[</span>sphinx-autoapi<span class="w"> </span>docs<span class="o">](</span>https://sphinx-autoapi.readthedocs.io/<span class="o">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>docs/AUTOAPI.md:-<span class="w"> </span><span class="o">[</span>Napoleon<span class="w"> </span><span class="o">(</span>Google<span class="w"> </span>docstrings<span class="o">)](</span>https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html<span class="o">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>docs/AUTOAPI.md:-<span class="w"> </span><span class="o">[</span>Sphinx<span class="w"> </span>RTD<span class="w"> </span>theme<span class="o">](</span>https://sphinx-rtd-theme.readthedocs.io/<span class="o">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>docs/autoapi/external_facade/index.rst<span class="w">      </span>Singleton<span class="w"> </span>accessor<span class="w"> </span><span class="o">(</span>lazy-init<span class="w"> </span>на<span class="w"> </span>first<span class="w"> </span>call<span class="o">)</span>.
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>docs/autoapi/card_tokenize/index.rst<span class="w">        </span>BIN<span class="w"> </span><span class="o">(</span>first<span class="w"> </span><span class="m">6</span><span class="w"> </span>digits<span class="o">)</span><span class="w"> </span>—<span class="w"> </span>для<span class="w"> </span>BIN<span class="w"> </span>routing.
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>docs/autoapi/src/backend/dsl/engine/tracer/index.rst<span class="w">      </span>:returns:<span class="w"> </span>List<span class="w"> </span>of<span class="w"> </span>TraceEvent<span class="w"> </span>в<span class="w"> </span>chronological<span class="w"> </span>order<span class="w"> </span><span class="o">(</span>oldest<span class="w"> </span>first<span class="o">)</span>.
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>...<span class="w"> </span>и<span class="w"> </span>т.д.
+</span></code></pre></div>
+<p><code>docs/autoapi/</code> содержит <strong>.rst файлы</strong> (sphinx-формат), но в <code>mkdocs.yml</code> они
+не включены.</p>
+<h3 id="43-mkdocs-migration-status">4.3 mkdocs migration — status<a class="headerlink" href="#43-mkdocs-migration-status" title="Permanent link">&para;</a></h3>
+<p><code>AGENTS.md</code> указывает:</p>
+<blockquote>
+<p>Sprint 171 (S170+): ... M7 ... См. <code>docs/integration/INTEGRATION_GUIDE.md</code></p>
+</blockquote>
+<p>И:</p>
+<blockquote>
+<p>B2 | mkdocs migration (M10.2) | 7499f0a | ✅</p>
+</blockquote>
+<p>Это означает, что с commit <code>7499f0a</code> (Sprint 178+ Era / V22) mkdocs — основная
+документация; sphinx auto-generated reference — устарел.</p>
+<p><code>docs/AUTOAPI.md</code> помечен <code>v19</code> и <code>Status: ✅</code> от 2026-06-05, но не обновлён
+под mkdocs. <strong>Stale assertion подтверждено.</strong></p>
+<h3 id="44">4.4 Рекомендация<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
+<p>Переписать <code>docs/AUTOAPI.md</code> под mkdocs + mkdocstrings, удалить устаревшие
+.rst файлы в <code>docs/autoapi/</code>. Sprint 178+ backlog item.</p>
+<hr />
+<h2 id="5-ratelimiter-4-layer">5. RateLimiter — 4-layer иерархия<a class="headerlink" href="#5-ratelimiter-4-layer" title="Permanent link">&para;</a></h2>
+<p><strong>Утверждение:</strong> "RateLimiter 4-layer intentional hierarchy — verify
+documentation/code distinguishes <code>RateLimiter</code> Protocol vs <code>RateLimitChecker</code>
+gateway vs <code>RateLimiterPolicy</code> vs <code>RateLimitPolicy</code>."</p>
+<p><strong>Вердикт: ПОДТВЕРЖДЕНО.</strong></p>
+<h3 id="51-4">5.1 Четыре разных класса в 4 разных файлах<a class="headerlink" href="#51-4" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">"^class RateLimiter\b|^class RateLimitChecker\b|^class RateLimitPolicy\b|^class RateLimiterPolicy\b"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span>src/backend<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>src/backend/infrastructure/resilience/unified_rate_limiter.py:<span class="w">    </span>class<span class="w"> </span>RateLimiterPolicy:<span class="w">                   </span><span class="c1"># impl class (concrete policy)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>src/backend/core/resilience/resilience_profile.py:<span class="w">                  </span>class<span class="w"> </span>RateLimitPolicy:<span class="w">                  </span><span class="c1"># config-level policy dataclass</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>src/backend/core/resilience/rate_limiter.py:<span class="w">                        </span>class<span class="w"> </span>RateLimiter<span class="o">(</span>Protocol<span class="o">)</span>:<span class="w">            </span><span class="c1"># Protocol (abstraction)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>src/backend/core/interfaces/ratelimit_gateway.py:<span class="w">                    </span>class<span class="w"> </span>RateLimitChecker<span class="o">(</span>Protocol<span class="o">)</span>:<span class="w">       </span><span class="c1"># Protocol (gateway)</span>
+</span></code></pre></div>
+<h3 id="52-architecture-map">5.2 Различие слоёв (architecture map)<a class="headerlink" href="#52-architecture-map" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Класс</th>
+<th>Где</th>
+<th>Тип</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Protocol (абстракция)</td>
+<td><code>RateLimiter</code></td>
+<td><code>core/resilience/rate_limiter.py</code></td>
+<td><code>Protocol</code></td>
+<td>Базовый контракт rate-limit операций</td>
+</tr>
+<tr>
+<td>2. Gateway (gateway DI)</td>
+<td><code>RateLimitChecker</code></td>
+<td><code>core/interfaces/ratelimit_gateway.py</code></td>
+<td><code>Protocol</code></td>
+<td>DI-mediated gateway для app-level checks</td>
+</tr>
+<tr>
+<td>3. Concrete Policy</td>
+<td><code>RateLimiterPolicy</code></td>
+<td><code>infrastructure/resilience/unified_rate_limiter.py</code></td>
+<td>class</td>
+<td>Реализация (Redis/local/in-memory)</td>
+</tr>
+<tr>
+<td>4. Config-level Policy</td>
+<td><code>RateLimitPolicy</code></td>
+<td><code>core/resilience/resilience_profile.py</code></td>
+<td>class</td>
+<td>per-profile config dataclass</td>
+</tr>
+</tbody>
+</table>
+<p>Дополнительные классы того же семейства (для полноты):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>src/backend/infrastructure/resilience/unified_rate_limiter.py:32:  class RateLimitExceeded(Exception)
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>src/backend/infrastructure/resilience/unified_rate_limiter.py:45:  class RateLimit
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>src/backend/infrastructure/resilience/unified_rate_limiter.py:79:  class RedisRateLimiter
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>src/backend/infrastructure/resilience/unified_rate_limiter.py:193: class ResourceRateLimiter
+</span></code></pre></div>
+<h3 id="53-hierarchy-intentional">5.3 Hierarchy intentional?<a class="headerlink" href="#53-hierarchy-intentional" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>RateLimiter</code> Protocol → <code>RedisRateLimiter: RateLimiter</code> (impl)</li>
+<li><code>RateLimitChecker</code> Protocol → gateway DI provider (через
+  <code>core/di/providers/resilience_bridge.py</code>)</li>
+<li><code>RateLimitPolicy</code> (dataclass in <code>resilience_profile.py</code>) — конфиг
+  per-route/per-profile</li>
+<li><code>RateLimiterPolicy</code> (concrete class) — runtime policy aggregation</li>
+</ul>
+<p>Различие <strong>намеренное</strong> и подтверждено кодом. 4 слоя — это:
+Protocol-abstract / Gateway-abstract / Config-policy / Runtime-policy —
+стандартный separation-of-concerns для rate-limiter.</p>
+<p><strong>Вывод:</strong> утверждение точно; иерархия логически согласована.</p>
+<hr />
+<h2 id="_2">Дополнительные находки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="asyncapi-404">AsyncAPI 404 — точные пути<a class="headerlink" href="#asyncapi-404" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/entrypoints/asyncapi/__init__.py:1-9</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="sd">"""REST endpoint: ``GET /api/v1/asyncapi.{yaml,json}``.</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="sd">Возвращает AsyncAPI 3.0 спецификацию FastStream-источников</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="sd">(Redis / RabbitMQ / Kafka). Используется внешними клиентами</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="sd">(studio.asyncapi.com, кодогенерация) и developer portal.</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="sd">"""</span>
+</span></code></pre></div>
+<p>Реальные маршруты (<code>src/backend/entrypoints/api/v1/endpoints/asyncapi.py:20-46</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/asyncapi.yaml"</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_asyncapi_yaml</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span> <span class="o">...</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nd">@router</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/asyncapi.json"</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_asyncapi_json</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span> <span class="o">...</span>
+</span></code></pre></div>
+<p>Корневой <code>/asyncapi</code> НЕ существует. Правильный путь:
+- <code>GET /api/v1/asyncapi.json</code>
+- <code>GET /api/v1/asyncapi.yaml</code></p>
+<p>(всё под <code>/api/v1/</code> префиксом, не голый корень).</p>
+<h3 id="grpc-servicer-request_streaming-cycle-181">gRPC servicer <code>request_streaming</code> атрибут — cycle 181<a class="headerlink" href="#grpc-servicer-request_streaming-cycle-181" title="Permanent link">&para;</a></h3>
+<p>Bug: gRPC v1.66+ проверяет <code>method.request_streaming</code> при регистрации
+servicer methods.</p>
+<p><strong>Fix commit:</strong> <code>c5cdedb7 fix(grpc): patch parent + subclass gRPC methods
+(D-AUDIT-18301 cycle-183)</code> (HEAD текущего бранча).</p>
+<p><code>src/backend/entrypoints/grpc/grpc_server/__init__.py:35-93</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># D-AUDIT-18301 fix (cycle 183): gRPC v1.66+ checks</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="c1"># `method.request_streaming` attribute when registering servicers.</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># Our servicer methods are async (coroutines), not callable with</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1"># that attribute → server fails with</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># "'function' object has no attribute 'request_streaming'"</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1"># when handling Invoke/Read/Write/etc.</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1">#</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="c1"># Fix: patch RPC methods на PARENT classes (InvokerServiceServicer и др.</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1"># сгенерированные grpc-tools). Subclass переопределяет методы,</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="c1"># но gRPC.register смотрит на parent → patch parent.</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">_patch_rpc_methods</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.grpc.protobuf</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>        <span class="n">invoker_pb2_grpc</span><span class="p">,</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>        <span class="n">orders_pb2_grpc</span><span class="p">,</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>        <span class="n">files_pb2_grpc</span><span class="p">,</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="p">)</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>    <span class="n">_parent_class_method_map</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>        <span class="n">invoker_pb2_grpc</span><span class="o">.</span><span class="n">InvokerServiceServicer</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Invoke"</span><span class="p">,),</span>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="n">invoker_pb2_grpc</span><span class="o">.</span><span class="n">InvokerServiceStub</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Invoke"</span><span class="p">,),</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>        <span class="n">files_pb2_grpc</span><span class="o">.</span><span class="n">FileStreamServiceServicer</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Read"</span><span class="p">,</span> <span class="s2">"Write"</span><span class="p">,</span> <span class="s2">"Open"</span><span class="p">),</span>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>        <span class="n">files_pb2_grpc</span><span class="o">.</span><span class="n">FileStreamServiceStub</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Read"</span><span class="p">,</span> <span class="s2">"Write"</span><span class="p">,</span> <span class="s2">"Open"</span><span class="p">),</span>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>    <span class="p">}</span>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>    <span class="k">for</span> <span class="n">_parent_cls</span><span class="p">,</span> <span class="n">_method_names</span> <span class="ow">in</span> <span class="n">_parent_class_method_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>        <span class="k">for</span> <span class="n">_method_name</span> <span class="ow">in</span> <span class="n">_method_names</span><span class="p">:</span>
+</span><span id="__span-15-25"><a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>            <span class="n">_method</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_parent_cls</span><span class="p">,</span> <span class="n">_method_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-15-26"><a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>            <span class="k">if</span> <span class="n">_method</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_method</span><span class="p">):</span>
+</span><span id="__span-15-27"><a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>                <span class="k">continue</span>
+</span><span id="__span-15-28"><a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">_method</span><span class="p">,</span> <span class="s2">"request_streaming"</span><span class="p">):</span>
+</span><span id="__span-15-29"><a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>                <span class="n">_method</span><span class="o">.</span><span class="n">request_streaming</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># type: ignore[attr-defined]</span>
+</span><span id="__span-15-30"><a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">_method</span><span class="p">,</span> <span class="s2">"response_streaming"</span><span class="p">):</span>
+</span><span id="__span-15-31"><a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>                <span class="n">_method</span><span class="o">.</span><span class="n">response_streaming</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># type: ignore[attr-defined]</span>
+</span></code></pre></div>
+<p>Affected servicers:
+- <code>invoker_pb2_grpc.InvokerServiceServicer.Invoke</code>
+- <code>invoker_pb2_grpc.InvokerServiceStub.Invoke</code>
+- <code>files_pb2_grpc.FileStreamServiceServicer.{Read, Write, Open}</code>
+- <code>files_pb2_grpc.FileStreamServiceStub.{Read, Write, Open}</code></p>
+<ul>
+<li>subclass methods — <code>InvokerGRPCServicer</code>, <code>OrderGRPCServicer</code>,
+  <code>FileStreamGRPCServicer</code> — для тех же имён + <code>Execute</code>, <code>Stream</code>,
+  <code>Create</code>, <code>ReadMany</code>, <code>Update</code>, <code>Delete</code>, <code>List</code>.</li>
+</ul>
+<p><strong>Вердикт:</strong> patch код есть в HEAD, но фактический smoke-test на
+<code>/tmp/order_service.sock</code> НЕ прошёл (см.
+FUNCTIONAL_BASELINE_2026-08-13.md: gRPC server not running). Patch есть,
+но gRPC server crashed at boot — другой issue.</p>
+<hr />
+<h2 id="_3">Сводка вердиктов<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Утверждение</th>
+<th>Вердикт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RouteBuilder ~76 mixin MRO</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> (точно 76 = 75 mixins + RouteBuilder)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31 файл frontend импортирует backend</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> (count = 31)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0 new / 167 legacy vs allowlist</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> (167 entries ⇄ 172 lines incl. comments)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AUTOAPI.md stale (sphinx vs mkdocs)</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> (.rst остались, mkdocs миграция в B2)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RateLimiter 4-слоя</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> (4 distinct classes, разные layers)</td>
+</tr>
+<tr>
+<td>доп</td>
+<td>AsyncAPI 404</td>
+<td><strong>RESOLVED</strong> (правильный путь <code>/api/v1/asyncapi.{json,yaml}</code>)</td>
+</tr>
+<tr>
+<td>доп</td>
+<td>gRPC request_streaming bug</td>
+<td><strong>PATCHED in HEAD</strong> (cycle 183), но gRPC server не запущен (отдельный issue)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1937 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Анализ: оптимизация integration/RPA, замена кастома на библиотеки - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#integrationrpa" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Анализ: оптимизация integration/RPA, замена кастома на библиотеки
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Мёртвый код (кандидаты на удаление)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Мёртвый код (кандидаты на удаление)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-corerate_limiter-245-loc-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 core/rate_limiter/ — 245 LOC, 0 импортеров
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-coreutilscache_keyspy-48-loc-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 core/utils/cache_keys.py — 48 LOC, 0 импортеров
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Проверено и ОСТАВЛЕНО (не мёртвое)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Кандидаты на замену кастома библиотеками
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Кандидаты на замену кастома библиотеками">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-corerpa_recorderrecorderpy-252-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 core/rpa_recorder/recorder.py (252 LOC) — НЕ заменять
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-servicesrpabrowser_cookies_storepy-232-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 services/rpa/browser_cookies_store.py (232 LOC) — НЕ заменять
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-infrastructureresilience-3140-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 infrastructure/resilience/ (3140 LOC) — НЕ заменять
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Библиотеки-кандидаты для будущих workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Библиотеки-кандидаты для будущих workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-rpa-pytest-playwright-high-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 RPA: pytest-playwright (⭐ high value)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-rpa-tenacity-retry-browserpool-medium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 RPA: tenacity для retry в BrowserPool (⭐ medium)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-integration-respx-http-mock-rpa-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Integration: respx для HTTP-mock в RPA-тестах (✅ уже есть)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-integration-hypothesis-property-based-dsl-high" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Integration: hypothesis для property-based тестов DSL (⭐ high)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-observability-opentelemetry-instrumentation-playwright-medium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Observability: opentelemetry-instrumentation-playwright (⭐ medium)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-resilience-aioresilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Resilience: aioresilience (❌ НЕ рекомендую)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-integrationrpa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Оптимизация integration/RPA — конкретные идеи
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Оптимизация integration/RPA — конкретные идеи">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-rpa-browserpool-warm-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 RPA: BrowserPool warm-start — ❌ ПРОВЕРЕНО, НЕ ДАЁТ ПОЛЬЗЫ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-rpa-context-recycling-ttl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 RPA: context recycling по TTL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-integration-batch-dispatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Integration: batch dispatcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ponytail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Рекомендованный порядок (Ponytail)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Уже сделанное (этот цикл)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="integrationrpa">Анализ: оптимизация integration/RPA, замена кастома на библиотеки<a class="headerlink" href="#integrationrpa" title="Permanent link">&para;</a></h1>
+<p><strong>Дата</strong>: 2026-10-15 · <strong>HEAD</strong>: <code>a053f722e</code> · <strong>Scope</strong>: integration + RPA слои</p>
+<h2 id="executive-summary">Executive summary<a class="headerlink" href="#executive-summary" title="Permanent link">&para;</a></h2>
+<p>Проанализированы <code>src/backend/services/rpa/</code> (1455 LOC), <code>src/backend/core/rpa_recorder/</code>
+(308 LOC), <code>src/backend/infrastructure/resilience/</code> (3140 LOC) и
+<code>src/backend/core/utils/</code>. Обнаружено:</p>
+<ul>
+<li><strong>3 мёртвых модуля</strong> (~397 LOC) — кандидаты на удаление (требуют ADR);</li>
+<li><strong>2 кандидата на замену кастома библиотеками</strong> — оценено, но миграция
+  дороже текущего состояния;</li>
+<li><strong>5 библиотек-кандидатов</strong> для будущих workflow (Ponytail — не добавлять
+  без use case).</li>
+</ul>
+<hr />
+<h2 id="1">1. Мёртвый код (кандидаты на удаление)<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h3 id="11-corerate_limiter-245-loc-0">1.1 <code>core/rate_limiter/</code> — 245 LOC, 0 импортеров<a class="headerlink" href="#11-corerate_limiter-245-loc-0" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/core/rate_limiter/__init__.py   41 LOC
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>src/backend/core/rate_limiter/limiter.py   204 LOC
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>src/backend/core/rate_limiter/DEPRECATED.md (уже помечен)
+</span></code></pre></div>
+<p><strong>Факт</strong>: <code>grep -rn "from src.backend.core.rate_limiter" src/ tests/</code> → 0
+импортеров вне самого пакета. Реальный rate-limiting идёт через
+<code>infrastructure/resilience/unified_rate_limiter.py</code> (Redis-backed,
+multi-instance safe) + <code>entrypoints/dependencies/rate_limit.py</code>
+(SafeRateLimiter).</p>
+<p><strong>Причина дублирования</strong>: кастомный token-bucket (<code>limiter.py:75-91</code>)
+с <code>time.sleep()</code> в <code>acquire()</code> — синхронный блокирующий код, непригодный
+для async event loop. <code>unified_rate_limiter</code> решает эту проблему через
+Redis + <code>try_acquire_async</code>.</p>
+<p><strong>Рекомендация</strong>: <code>git rm -r src/backend/core/rate_limiter/</code>.
+Требует ADR (CLAUDE.md: «удалять файлы/модули» — запрещено без подтверждения).</p>
+<h3 id="12-coreutilscache_keyspy-48-loc-0">1.2 <code>core/utils/cache_keys.py</code> — 48 LOC, 0 импортеров<a class="headerlink" href="#12-coreutilscache_keyspy-48-loc-0" title="Permanent link">&para;</a></h3>
+<p><strong>Факт</strong>: нет ни одного импорта в <code>src/</code> или <code>tests/</code>. Содержит
+хелперы для формирования cache-key строк — вероятно, superseded
+inline-шаблонами в вызывающих модулях.</p>
+<p><strong>Рекомендация</strong>: удалить после подтверждения (ADR).</p>
+<h3 id="13">1.3 Проверено и ОСТАВЛЕНО (не мёртвое)<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th style="text-align: right;">LOC</th>
+<th style="text-align: right;">Импортеров</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/utils/json_utils.py</code></td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">3 (<code>dumps_str</code>)</td>
+<td>оставить</td>
+</tr>
+<tr>
+<td><code>core/utils/converters.py</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+<td>оставить</td>
+</tr>
+<tr>
+<td><code>core/utils/datetime_utils.py</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td>оставить</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2">2. Кандидаты на замену кастома библиотеками<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="21-corerpa_recorderrecorderpy-252-loc">2.1 <code>core/rpa_recorder/recorder.py</code> (252 LOC) — НЕ заменять<a class="headerlink" href="#21-corerpa_recorderrecorderpy-252-loc" title="Permanent link">&para;</a></h3>
+<p><strong>Что внутри</strong>: генератор Selenium-подобных тестов с <code># TODO</code> markers
+(<code>recorder.py:173, 205, 217</code>).</p>
+<p><strong>Оценка замены</strong>: Playwright имеет встроенный <code>playwright codegen</code> +
+<code>record_har_path</code>. Но наш recorder пишет <strong>assertions</strong>, а не только
+селекторы — это другая семантика.</p>
+<p><strong>Решение</strong>: оставить как есть, но добавить в backlog:
+- удалить <code># TODO</code> markers (сделать шаблоны самодостаточными);
+- либо мигрировать на Playwright <code>trace</code> API (по аналогии с RPA
+  integration suite, который уже использует реальный Chromium).</p>
+<h3 id="22-servicesrpabrowser_cookies_storepy-232-loc">2.2 <code>services/rpa/browser_cookies_store.py</code> (232 LOC) — НЕ заменять<a class="headerlink" href="#22-servicesrpabrowser_cookies_storepy-232-loc" title="Permanent link">&para;</a></h3>
+<p><strong>Что внутри</strong>: персистентность cookies для tenant-isolated RPA-сессий.</p>
+<p><strong>Оценка замены</strong>: Playwright <code>storage_state()</code> умеет экспортировать/
+импортировать cookies+localStorage, но <strong>не поддерживает multi-tenant
+разделение</strong> — это наша бизнес-фича (tenant_id в ключе).</p>
+<p><strong>Решение</strong>: оставить. Это domain-логика, не инфраструктура.</p>
+<h3 id="23-infrastructureresilience-3140-loc">2.3 <code>infrastructure/resilience/</code> (3140 LOC) — НЕ заменять<a class="headerlink" href="#23-infrastructureresilience-3140-loc" title="Permanent link">&para;</a></h3>
+<p>Кастомные <code>snapshot_job.py</code> (450), <code>coordinator.py</code> (398),
+<code>region_routing.py</code> (229) — это <strong>tenacity + purgatory</strong> поверх Redis,
+но с domain-специфичной логикой (failover между регионами, health
+probing). Tenacity не покрывает cross-region routing.</p>
+<p><strong>Решение</strong>: оставить. CLAUDE.md R-V15-8 требует tenacity-unification —
+это уже сделано (custom retry в <code>core/orchestration/retry.py</code>
+консолидирован).</p>
+<hr />
+<h2 id="3-workflow">3. Библиотеки-кандидаты для будущих workflow<a class="headerlink" href="#3-workflow" title="Permanent link">&para;</a></h2>
+<p>Ponytail-подход: <strong>не добавлять без реального use case</strong>. Ниже —
+кандидаты с обоснованием и оценкой.</p>
+<h3 id="31-rpa-pytest-playwright-high-value">3.1 RPA: <code>pytest-playwright</code> (⭐ high value)<a class="headerlink" href="#31-rpa-pytest-playwright-high-value" title="Permanent link">&para;</a></h3>
+<p><strong>Проблема</strong>: RPA integration-тесты сейчас требуют ручного <code>pytest.mark</code>
+и кастомных фикстур. <code>playwright</code> уже в deps.</p>
+<p><strong>Use case</strong>: <code>@pytest.mark.playwright("chromium")</code> + автоматический
+browser lifecycle + trace-on-failure (trace.zip уже используется в
+нашей battery).</p>
+<p><strong>Оценка</strong>: 1 dev-week на миграцию существующих 9 real-browser тестов
+на pytest-playwright fixtures. <strong>Выгода</strong>: автоматический
+<code>--tracing=retain-on-failure</code> (убирает ручной screenshot/trace код).</p>
+<h3 id="32-rpa-tenacity-retry-browserpool-medium">3.2 RPA: <code>tenacity</code> для retry в BrowserPool (⭐ medium)<a class="headerlink" href="#32-rpa-tenacity-retry-browserpool-medium" title="Permanent link">&para;</a></h3>
+<p><strong>Проблема</strong>: <code>browser_pool.acquire()</code> при таймауте просто
+блокируется на семафоре — нет retry/backoff метрики.</p>
+<p><strong>Use case</strong>: retry при transient browser-crash (Playwright
+<code>TargetClosedError</code>).</p>
+<p><strong>Речень</strong>: tenacity уже в core deps (R-V15-8). 2-3 строки кода
+вместо кастомного retry-loop.</p>
+<h3 id="33-integration-respx-http-mock-rpa-">3.3 Integration: <code>respx</code> для HTTP-mock в RPA-тестах (✅ уже есть)<a class="headerlink" href="#33-integration-respx-http-mock-rpa-" title="Permanent link">&para;</a></h3>
+<p><code>respx&gt;=0.22,&lt;1</code> в testkit extra — покрывает HTTP-mock. Проверено:
+<code>tests/unit/services/rpa/test_desktop_rpa_client.py</code> уже использует
+respx. <strong>Действий не требуется.</strong></p>
+<h3 id="34-integration-hypothesis-property-based-dsl-high">3.4 Integration: <code>hypothesis</code> для property-based тестов DSL (⭐ high)<a class="headerlink" href="#34-integration-hypothesis-property-based-dsl-high" title="Permanent link">&para;</a></h3>
+<p><strong>Проблема</strong>: DSL pipeline (<code>Engine → Processor[]</code>) не имеет
+property-based тестов. <code>hypothesis</code> уже в dev-deps (<code>hypothesis&gt;=6.168.0</code>).</p>
+<p><strong>Use case</strong>: <code>@given(st.lists(processor_specs))</code> → проверить что
+pipeline <strong>никогда</strong> не падает на валидных входах (idempotency,
+ordering, error propagation).</p>
+<p><strong>Оценка</strong>: 1 dev-week. <strong>Выгода</strong>: ловит edge-cases, которые
+ручные тесты пропускают (Sprint-специфично).</p>
+<h3 id="35-observability-opentelemetry-instrumentation-playwright-medium">3.5 Observability: <code>opentelemetry-instrumentation-playwright</code> (⭐ medium)<a class="headerlink" href="#35-observability-opentelemetry-instrumentation-playwright-medium" title="Permanent link">&para;</a></h3>
+<p><strong>Проблема</strong>: RPA-действия не видны в traces (только LangFuse для LLM).</p>
+<p><strong>Use case</strong>: каждое <code>page.goto()</code> → span с <code>url</code>, <code>duration_ms</code>,
+<code>tenant_id</code>. Три первопричинные метрики RPA: latency per selector,
+failure rate per selector, session duration.</p>
+<p><strong>Оценка</strong>: 3-5 дней (OTel-инструментация Playwright неофициальная,
+нужен ручной wrapper). <strong>Выгода</strong>: RPA становится наблюдаемым
+наравне с HTTP.</p>
+<h3 id="36-resilience-aioresilience">3.6 Resilience: <code>aioresilience</code> (❌ НЕ рекомендую)<a class="headerlink" href="#36-resilience-aioresilience" title="Permanent link">&para;</a></h3>
+<p>Дублирует tenacity + наш <code>unified_rate_limiter</code>. Не добавляем.</p>
+<hr />
+<h2 id="4-integrationrpa">4. Оптимизация integration/RPA — конкретные идеи<a class="headerlink" href="#4-integrationrpa" title="Permanent link">&para;</a></h2>
+<h3 id="41-rpa-browserpool-warm-start">4.1 RPA: BrowserPool warm-start — ❌ ПРОВЕРЕНО, НЕ ДАЁТ ПОЛЬЗЫ<a class="headerlink" href="#41-rpa-browserpool-warm-start" title="Permanent link">&para;</a></h3>
+<p><strong>Гипотеза</strong>: <code>browser.new_context()</code> — I/O-bound (CDP round-trip),
+поэтому последовательный цикл сериализует N независимых вызовов и
+<code>asyncio.gather()</code> даст ~5x ускорение.</p>
+<p><strong>Что сделано</strong>: реализован <code>asyncio.gather()</code> вместо цикла, измерено
+на настоящем Chromium (size=6), затем <strong>откачено</strong>.</p>
+<p><strong>Замеры</strong> (3 trial, size=6, headless Chromium):
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>последовательно: 0.397s / 0.336s / 0.389s   (median ~0.389s)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>параллельно:     0.396s
+</span></code></pre></div></p>
+<p><strong>Вывод</strong>: разница в пределах шума. <code>new_context()</code> в Playwright
+<strong>CPU-bound</strong>, а не I/O-bound — Chromium создаёт contexts в процессе
+сам, а сетевой round-trip только запускает операцию. <code>gather()</code>
+не помогает и добавляет сложность.</p>
+<p><strong>Решение</strong>: оставить последовательный цикл. Гипотеза опровергнута
+замером, а не рассуждением (Ponytail-подход: проверять перед
+оптимизацией).</p>
+<h3 id="42-rpa-context-recycling-ttl">4.2 RPA: context recycling по TTL<a class="headerlink" href="#42-rpa-context-recycling-ttl" title="Permanent link">&para;</a></h3>
+<p><strong>Текущее состояние</strong>: контексты живут до <code>shutdown()</code>.</p>
+<p><strong>Проблема</strong>: долгоживущий pool накапливает memory (cookies, cache,
+service workers).</p>
+<p><strong>Идея</strong>: TTL + lazy recreate (context старше <code>rpa.context_ttl_seconds</code> →
+закрыть при следующем acquire). Уже есть <code>browser_cookies_store</code> для
+персистентности — переиспользовать его.</p>
+<p><strong>Оценка</strong>: 1 dev-week. <strong>Выгода</strong>: memory hygiene в long-running
+RPA workers.</p>
+<h3 id="43-integration-batch-dispatcher">4.3 Integration: batch dispatcher<a class="headerlink" href="#43-integration-batch-dispatcher" title="Permanent link">&para;</a></h3>
+<p><strong>Текущее состояние</strong>: <code>dispatch_action()</code> — один action за раз.</p>
+<p><strong>Проблема</strong>: DSL route с 10 <code>call_function</code> шагами → 10 dispatch
+вызовов с overhead на каждый.</p>
+<p><strong>Идея</strong>: <code>dispatch_batch([...])</code> в <code>ActionHandlerRegistry</code> —
+один <code>try_acquire</code> для всей пачки. <strong>Оценка</strong>: только если профилирование
+покажет bottleneck (не делаем на основе предположения).</p>
+<hr />
+<h2 id="5-ponytail">5. Рекомендованный порядок (Ponytail)<a class="headerlink" href="#5-ponytail" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Приоритет</th>
+<th>Действие</th>
+<th>Оценка</th>
+<th>Выгода</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Удалить <code>core/rate_limiter/</code> + <code>core/utils/cache_keys.py</code> (ADR)</td>
+<td>0.5 дня</td>
+<td>−293 LOC мёртвого кода</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><code>pytest-playwright</code> fixtures для RPA-тестов</td>
+<td>1 неделя</td>
+<td>автоматический trace-on-failure</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><code>hypothesis</code> property-тесты для DSL pipeline</td>
+<td>1 неделя</td>
+<td>ловит edge-cases</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><code>tenacity</code> retry в <code>BrowserPool.acquire()</code></td>
+<td>0.5 дня</td>
+<td>resilience к browser-crash</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Context TTL recycling</td>
+<td>1 день</td>
+<td>memory hygiene</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>OTel wrapper для Playwright</td>
+<td>3-5 дней</td>
+<td>RPA observability</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>Batch dispatcher (после профилирования)</td>
+<td>1 день</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Отменено после замера</strong>: параллельное создание контекстов
+(разница 0.396s vs 0.389s = шум; <code>new_context()</code> CPU-bound).</p>
+<p><strong>Не рекомендуем</strong>: <code>aioresilience</code>, замена <code>rpa_recorder</code> на Playwright
+codegen, замена <code>browser_cookies_store</code> на <code>storage_state()</code>.</p>
+<hr />
+<h2 id="6">6. Уже сделанное (этот цикл)<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>fastapi_limiter==0.2.0</code> bug: обойдён через <code>SafeRateLimiter</code>
+  subclass (<code>entrypoints/dependencies/rate_limit.py</code>);</li>
+<li>31 CVE из Dependabot batch закрыты upgrade'ами;</li>
+<li>langfuse v3 test-regression (Presidio/spaCy/sympy hang) закрыта;</li>
+<li><code>tools/scaffold.py</code> processor template переведён с no-op на рабочий
+  паттерн + 6 regression-тестов.</li>
+</ul>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0072 (PII anonymization в LangFuse traces) — источник
+  <code>sanitize_traces</code> default-ON.</li>
+<li>ADR-0290 (pip-audit allowlist prune history) — контекст allowlist.</li>
+<li>R-V15-8 (tenacity unification) — constraint для раздела 2.3.</li>
+<li><code>docs/architecture/canonical-module-map.md</code> — каноническая карта.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

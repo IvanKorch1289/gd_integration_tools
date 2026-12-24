@@ -1,0 +1,2608 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase 4 diff-plan — Group-C-A7 (A7-DSL-Engine-Processors) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-4-diff-plan-group-c-a7-a7-dsl-engine-processors" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase 4 diff-plan — Group-C-A7 (A7-DSL-Engine-Processors)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#c-1-securitypy52-fix-deprecated-_verifiers_module-import-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-1. security.py:52 — fix deprecated _VERIFIERS_MODULE import path
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C-1. security.py:52 — fix deprecated _VERIFIERS_MODULE import path">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diff-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Точный diff-план
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Точный diff-план">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-1-srcbackenddslengineprocessorssecuritypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File 1: src/backend/dsl/engine/processors/security.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-2-testsunitdslengineprocessorstest_securitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File 2: tests/unit/dsl/engine/processors/test_security.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regression-tests-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regression tests (3):
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#done-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Done criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docstring-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docstring markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Риски
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-2-externalpy-shadow-mcptoolprocessoragentgraphprocessor-canonical-cdcprocessor-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-2. external.py — удалить shadow MCPToolProcessor/AgentGraphProcessor, добавить canonical CDCProcessor import
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C-2. external.py — удалить shadow MCPToolProcessor/AgentGraphProcessor, добавить canonical CDCProcessor import">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diff-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Точный diff-план
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Точный diff-план">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-1-srcbackenddslengineprocessorsexternalpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File 1: src/backend/dsl/engine/processors/external.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-2-srcbackenddslengineprocessors__init__py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File 2: src/backend/dsl/engine/processors/__init__.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regression-tests-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regression tests (2):
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#done-criteria_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Done criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docstring-markers_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docstring markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Риски
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-3-dead-legacy-eipreliabilitypy-442-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-3. Удалить dead legacy eip/reliability.py (442 LOC)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C-3. Удалить dead legacy eip/reliability.py (442 LOC)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diff-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Точный diff-план
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Точный diff-план">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-1-srcbackenddslengineprocessorseipreliabilitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File 1: Удалить src/backend/dsl/engine/processors/eip/reliability.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regression-tests-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regression tests (2):
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#done-criteria_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Done criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docstring-markers_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docstring markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Риски
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-list-cycle-1-dev-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводный command list (для cycle 1 dev agent)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сводный command list (для cycle 1 dev agent)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pre-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-flight (до изменений)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-1-apply-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-1: Apply diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-2-apply-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-2: Apply diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-3-apply-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-3: Apply diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-flight-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-flight (после всех 3 задач)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commit-messages-5-commits-atomic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit messages (5 commits, atomic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycle-1-close-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Метрики качества (cycle 1 close-out)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cross-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-reviewer-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 reviewer checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-4-diff-plan-group-c-a7-a7-dsl-engine-processors">Phase 4 diff-plan — Group-C-A7 (A7-DSL-Engine-Processors)<a class="headerlink" href="#phase-4-diff-plan-group-c-a7-a7-dsl-engine-processors" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Дата:</strong> 2026-08-06
+<strong>Агент:</strong> Group-C-A7 (cycle 1)
+<strong>Домен:</strong> A7 DSL Engine + Processors
+<strong>Phase:</strong> 4 — diff-plan (подготовка), НЕ реальные изменения
+<strong>Источник:</strong> <code>docs/audit/cycle-1/phase3-plan.md</code> § Group C
+<strong>Domain report:</strong> <code>docs/audit/cycle-1/domain-A7-DSL-Engine-Processors.md</code>
+<strong>Эталон:</strong> <code>docs/audit/cycle-1/phase2-summary.md</code></p>
+</blockquote>
+<p><strong>Скоуп группы (3 задачи):</strong>
+- C-1: <code>security.py:52</code> — заменить DEPRECATED import path на canonical
+- C-2: <code>external.py</code> — удалить shadow <code>MCPToolProcessor</code>/<code>AgentGraphProcessor</code>, добавить canonical import <code>CDCProcessor</code>
+- C-3: <code>eip/reliability.py</code> — удалить 442 LOC dead legacy file</p>
+<p><strong>Суммарный ожидаемый diff:</strong> +25 / −474 LOC (нетто −449 LOC)</p>
+<hr />
+<h2 id="c-1-securitypy52-fix-deprecated-_verifiers_module-import-path">C-1. <code>security.py:52</code> — fix deprecated <code>_VERIFIERS_MODULE</code> import path<a class="headerlink" href="#c-1-securitypy52-fix-deprecated-_verifiers_module-import-path" title="Permanent link">&para;</a></h2>
+<h3 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>Phase 2 (<code>domain-A7-DSL-Engine-Processors.md:46</code>, <strong>D-A7-01 P0</strong>) обнаружил:
+- <code>src/backend/dsl/engine/processors/security.py:52</code> импортирует из
+  <code>src.backend.entrypoints.api.dependencies.auth_selector</code> (DEPRECATED shim),
+  но <code>_VERIFIERS</code> <strong>удалён</strong> из этого shim'а в S162 W5
+  (см. <code>entrypoints/api/dependencies/auth_selector.py:31</code> — комментарий
+  "removed _VERIFIERS from re-exports — private symbol").
+- <strong>Канонический путь:</strong> <code>core/auth/auth_selector.py:214-222</code> содержит
+  <code>_VERIFIERS: dict[AuthMethod, Callable[..., Any]]</code> с 7 verifier'ами
+  (API_KEY, JWT, BASIC, MTLS, SAML, EXPRESS, EXPRESS_JWT).
+- Текущий runtime: <code>_load_verifiers()</code> <strong>всегда</strong> поднимает
+  <code>AuthenticationProviderUnavailableError("verifier registry attribute missing in ...")</code>
+  → <strong>все</strong> DSL pipelines с <code>AuthValidateProcessor</code> fail-closed ВСЕГДА.
+- Это regression: production breaker, блокер релиза.</p>
+<h3 id="diff-">Точный diff-план<a class="headerlink" href="#diff-" title="Permanent link">&para;</a></h3>
+<h4 id="file-1-srcbackenddslengineprocessorssecuritypy">File 1: <code>src/backend/dsl/engine/processors/security.py</code><a class="headerlink" href="#file-1-srcbackenddslengineprocessorssecuritypy" title="Permanent link">&para;</a></h4>
+<p><strong>Локация:</strong> модуль-уровневая константа <code>_VERIFIERS_MODULE</code> (строка 52)
+<strong>Объём:</strong> −1 / +1 LOC (одна строка)</p>
+<p>Старый код (lines 49-52):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Путь модуля с verifier-реестром. Импортируется через importlib, чтобы</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># не нарушать архитектурную границу dsl→entrypoints (verifier'ы держат</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># FastAPI/Request, поэтому живут в entrypoints).</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">_VERIFIERS_MODULE</span> <span class="o">=</span> <span class="s2">"src.backend.entrypoints.api.dependencies.auth_selector"</span>
+</span></code></pre></div></p>
+<p>Новый код (lines 49-53):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Путь модуля с verifier-реестром. Импортируется через importlib, чтобы</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># не нарушать архитектурную границу dsl→core/auth (canonical после S96 W1</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># relocate + S162 W5 _VERIFIERS из shim'а). Шим DEPRECATED — НЕ резолвит</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># приватный символ. Цикл 1: D-AUDIT-03 fix (cycle 1) — обход fail-closed-bug.</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">_VERIFIERS_MODULE</span> <span class="o">=</span> <span class="s2">"src.backend.core.auth.auth_selector"</span>
+</span></code></pre></div></p>
+<p>Также обновить <strong>module docstring</strong> (lines 7-12):</p>
+<p>Старый (lines 7-11):
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Использует уже существующие верификаторы из
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>``entrypoints.api.dependencies.auth_selector`` — это не нарушает
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>архитектурные границы, т.к. DSL-движок исполняется в рантайме
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>поверх HTTP-запроса (request доступен через ``exchange.headers`` /
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>``exchange.properties['request']``).
+</span></code></pre></div></p>
+<p>Новый:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Использует уже существующие верификаторы из
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>``core.auth.auth_selector._VERIFIERS`` (S96 W1 relocation, S162 W5
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>shim-cleanup). Runtime canonical path через importlib import —
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>DSL-движок исполняется в рантайме поверх HTTP-запроса (request через
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>``exchange.properties['request']``).
+</span></code></pre></div></p>
+<p>Также обновить <strong>module-level security marker</strong> (line 13):</p>
+<p>Старый (line 13):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Security</span> <span class="n">audit</span> <span class="n">marker</span><span class="p">:</span> <span class="err">``</span><span class="n">D</span><span class="o">-</span><span class="n">AUDIT</span><span class="o">-</span><span class="mi">03</span><span class="err">``</span> <span class="p">(</span><span class="n">cycle</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">fail</span><span class="o">-</span><span class="n">closed</span> <span class="n">fix</span><span class="p">)</span><span class="o">.</span>
+</span></code></pre></div></p>
+<p>Новый:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Security</span> <span class="n">audit</span> <span class="n">marker</span><span class="p">:</span> <span class="err">``</span><span class="n">D</span><span class="o">-</span><span class="n">AUDIT</span><span class="o">-</span><span class="mi">03</span><span class="err">``</span> <span class="p">(</span><span class="n">cycle</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="err">``</span><span class="n">D</span><span class="o">-</span><span class="n">AUDIT</span><span class="o">-</span><span class="n">C1</span> <span class="n">fix</span> <span class="p">(</span><span class="n">cycle</span> <span class="mi">1</span><span class="p">)</span><span class="err">``</span> <span class="p">(</span><span class="n">canonical</span> <span class="kn">import</span><span class="w"> </span><span class="nn">path</span><span class="p">)</span><span class="o">.</span>
+</span></code></pre></div></p>
+<p>Также обновить <code>_load_verifiers()</code> docstring в части fail-closed (lines 56-62):</p>
+<p>Старый (lines 56-62):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_load_verifiers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">AuthMethod</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="sd">"""Lazy-loads verifier-реестр из entrypoints (runtime-only, fail-closed).</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="sd">    Raises:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="sd">        AuthenticationProviderUnavailableError: если модуль не имеет атрибута</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="sd">            ``_VERIFIERS`` или реестр пуст. Раньше возвращал ``{}`` — это</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="sd">            fail-open (anonymous bypass). D-AUDIT-03.</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="sd">    """</span>
+</span></code></pre></div></p>
+<p>Новый:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_load_verifiers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">AuthMethod</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="sd">"""Lazy-loads verifier-реестр из ``core.auth.auth_selector`` (canonical).</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="sd">    Returns: dict[AuthMethod, Callable] — 7 verifier'ов (API_KEY, JWT, BASIC,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="sd">        MTLS, SAML, EXPRESS, EXPRESS_JWT). До C-1 fix: import через</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="sd">        entrypoints shim → AttributeError на ``_VERIFIERS`` (S162 W5 cleanup).</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">    Цикл 1 D-AUDIT-C1 fix (cycle 1): import path restored.</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="sd">    Raises:</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="sd">        AuthenticationProviderUnavailableError: если модуль повреждён</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="sd">            (отсутствует атрибут ``_VERIFIERS``). D-AUDIT-03 (cycle 2 fail-closed).</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="sd">    """</span>
+</span></code></pre></div></p>
+<p><strong>Docstring marker:</strong> первая строка <code>_load_verifiers</code> docstring должна содержать
+тег <code>"D-AUDIT-C1 fix (cycle 1)"</code> (см. ниже в § Docstring markers).</p>
+<h4 id="file-2-testsunitdslengineprocessorstest_securitypy">File 2: <code>tests/unit/dsl/engine/processors/test_security.py</code><a class="headerlink" href="#file-2-testsunitdslengineprocessorstest_securitypy" title="Permanent link">&para;</a></h4>
+<p><strong>Локация:</strong> строки 55-79 (две tests, mockирующие fail-closed как expected)
+<strong>Объём:</strong> ~−12 / +25 LOC (rewrite двух tests на позитивный сценарий)</p>
+<p>Старый код (lines 55-79):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_required_fails</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="sd">"""D-AUDIT-03: при empty verifiers registry → fail-closed (runtime)."""</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">proc</span> <span class="o">=</span> <span class="n">AuthValidateProcessor</span><span class="p">([</span><span class="s2">"jwt"</span><span class="p">],</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">exchange</span> <span class="o">=</span> <span class="n">_ex</span><span class="p">({})</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="s2">"request"</span><span class="p">,</span> <span class="n">MagicMock</span><span class="p">())</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="c1"># Runtime assertion: НЕ мокаем _load_verifiers — пусть реальный</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="c1"># код отработает на отсутствующем _VERIFIERS в production-shim.</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="c1"># Если verifier registry missing/empty — process() обязан записать</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="c1"># error в exchange и остановить pipeline (fail-closed).</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="k">await</span> <span class="n">proc</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">exchange</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="k">assert</span> <span class="n">exchange</span><span class="o">.</span><span class="n">stopped</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="k">assert</span> <span class="n">exchange</span><span class="o">.</span><span class="n">error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="k">assert</span> <span class="s2">"provider unavailable"</span> <span class="ow">in</span> <span class="n">exchange</span><span class="o">.</span><span class="n">error</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="o">@</span> <span class="n">pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_provider_unavailable_raises</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="sd">"""D-AUDIT-03: _load_verifiers raise при missing _VERIFIERS."""</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.security</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>        <span class="n">AuthenticationProviderUnavailableError</span><span class="p">,</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="n">_load_verifiers</span><span class="p">,</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>    <span class="p">)</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">AuthenticationProviderUnavailableError</span><span class="p">):</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>        <span class="n">_load_verifiers</span><span class="p">()</span>
+</span></code></pre></div></p>
+<p>Новый код (заменяет lines 55-79, добавляет 5 новых tests):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_required_fails_when_no_verifier_matches</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="sd">"""D-AUDIT-03 (cycle 2) + D-AUDIT-C1 fix (cycle 1): required=True</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="sd">    и ни один verifier не подтвердил request → fail-closed через</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="sd">    exchange.set_error + exchange.stop(). _load_verifiers возвращает</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="sd">    РЕАЛЬНЫЙ dict из canonical core.auth.auth_selector."""</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">proc</span> <span class="o">=</span> <span class="n">AuthValidateProcessor</span><span class="p">([</span><span class="s2">"jwt"</span><span class="p">],</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">exchange</span> <span class="o">=</span> <span class="n">_ex</span><span class="p">({})</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="s2">"request"</span><span class="p">,</span> <span class="n">MagicMock</span><span class="p">())</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="c1"># Мокаем _load_verifiers чтобы вернуть пустой dict — все verifier'ы</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="c1"># для JWT отсутствуют → fail-closed на уровне process(), НЕ на уровне</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="c1"># _load_verifiers().</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">with</span> <span class="n">patch</span><span class="p">(</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="s2">"src.backend.dsl.engine.processors.security._load_verifiers"</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="p">)</span> <span class="k">as</span> <span class="n">mock_load</span><span class="p">:</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">mock_load</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># no verifiers registered</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="k">await</span> <span class="n">proc</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">exchange</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="c1"># Все циклы try/except НЕ поднимают AuthenticationProviderUnavailableError</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="c1"># (registry существует, просто пустой). Но exchange.stopped должен быть</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="c1"># вызван через "ни один из методов ... не подтвердил запрос".</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="k">assert</span> <span class="n">exchange</span><span class="o">.</span><span class="n">stopped</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="k">assert</span> <span class="n">exchange</span><span class="o">.</span><span class="n">error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="k">assert</span> <span class="s2">"не подтвердил"</span> <span class="ow">in</span> <span class="n">exchange</span><span class="o">.</span><span class="n">error</span>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_load_verifiers_returns_real_registry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="w">    </span><span class="sd">"""D-AUDIT-C1 fix (cycle 1): _load_verifiers() импортирует canonical</span>
+</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="sd">    core.auth.auth_selector и возвращает dict с 7 verifier'ами."""</span>
+</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">_load_verifiers</span>
+</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>
+</span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>    <span class="n">verifiers</span> <span class="o">=</span> <span class="n">_load_verifiers</span><span class="p">()</span>
+</span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>    <span class="c1"># 7 verifier'ов: API_KEY, JWT, BASIC, MTLS, SAML, EXPRESS, EXPRESS_JWT.</span>
+</span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>    <span class="c1"># Из них `_VERIFIERS` в core.auth.auth_selector:214-222 — гарантия.</span>
+</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">verifiers</span><span class="p">)</span> <span class="o">==</span> <span class="mi">7</span>
+</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a>    <span class="k">assert</span> <span class="n">AuthMethod</span><span class="o">.</span><span class="n">API_KEY</span> <span class="ow">in</span> <span class="n">verifiers</span>
+</span><span id="__span-9-37"><a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>    <span class="k">assert</span> <span class="n">AuthMethod</span><span class="o">.</span><span class="n">JWT</span> <span class="ow">in</span> <span class="n">verifiers</span>
+</span><span id="__span-9-38"><a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>    <span class="k">assert</span> <span class="n">AuthMethod</span><span class="o">.</span><span class="n">BASIC</span> <span class="ow">in</span> <span class="n">verifiers</span>
+</span><span id="__span-9-39"><a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>    <span class="c1"># Все callable.</span>
+</span><span id="__span-9-40"><a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a>    <span class="k">for</span> <span class="n">method</span><span class="p">,</span> <span class="n">verifier</span> <span class="ow">in</span> <span class="n">verifiers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-9-41"><a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>        <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">verifier</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">: verifier должна быть callable"</span>
+</span><span id="__span-9-42"><a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>
+</span><span id="__span-9-43"><a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a>
+</span><span id="__span-9-44"><a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-9-45"><a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_canonical_import_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-9-46"><a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="w">    </span><span class="sd">"""D-AUDIT-C1 fix (cycle 1): import path указывает на canonical</span>
+</span><span id="__span-9-47"><a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a><span class="sd">    core.auth.auth_selector (НЕ DEPRECATED entrypoints shim)."""</span>
+</span><span id="__span-9-48"><a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">_VERIFIERS_MODULE</span>
+</span><span id="__span-9-49"><a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a>
+</span><span id="__span-9-50"><a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a>    <span class="k">assert</span> <span class="n">_VERIFIERS_MODULE</span> <span class="o">==</span> <span class="s2">"src.backend.core.auth.auth_selector"</span>
+</span><span id="__span-9-51"><a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a>    <span class="c1"># Sanity: модуль должен иметь _VERIFIERS атрибут.</span>
+</span><span id="__span-9-52"><a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+</span><span id="__span-9-53"><a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a>
+</span><span id="__span-9-54"><a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a>    <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">_VERIFIERS_MODULE</span><span class="p">)</span>
+</span><span id="__span-9-55"><a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a>    <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">"_VERIFIERS"</span><span class="p">)</span>
+</span><span id="__span-9-56"><a id="__codelineno-9-56" name="__codelineno-9-56" href="#__codelineno-9-56"></a>    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">"_VERIFIERS"</span><span class="p">),</span> <span class="nb">dict</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Также обновить module docstring</strong> (lines 1-6):</p>
+<p>Старый:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="sd">"""Unit tests for AuthValidateProcessor (D-AUDIT-03 cycle-2)."""</span>
+</span></code></pre></div></p>
+<p>Новый:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="sd">"""Unit tests for AuthValidateProcessor (D-AUDIT-03 cycle-2 + D-AUDIT-C1 cycle-1 fix).</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="sd">После C-1 фикса (cycle 1): _VERIFIERS_MODULE указывает на canonical</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="sd">src.backend.core.auth.auth_selector, и _load_verifiers() возвращает</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="sd">real registry (7 verifier'ов). Раньше test_provider_unavailable_raises</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="sd">фиксировал fail-closed-bug (masking) — переписан на позитивный сценарий.</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="sd">"""</span>
+</span></code></pre></div></p>
+<h3 id="regression-tests-3">Regression tests (3):<a class="headerlink" href="#regression-tests-3" title="Permanent link">&para;</a></h3>
+<p><strong>Имена:</strong>
+1. <code>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_required_fails_when_no_verifier_matches</code>
+2. <code>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_load_verifiers_returns_real_registry</code>
+3. <code>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_canonical_import_path</code></p>
+<p><strong>Что покрывает:</strong>
+- (1) — что process() правильно fail-closed когда реестр существует, но verifier'ы не совпадают (НЕ fail-open masking).
+- (2) — что <code>_load_verifiers()</code> действительно возвращает registry из 7 AuthMethod.
+- (3) — что <code>_VERIFIERS_MODULE</code> указывает на canonical путь и модуль имеет <code>_VERIFIERS</code> dict.</p>
+<p><strong>Минимальный test body (test_canonical_import_path):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">_VERIFIERS_MODULE</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">assert</span> <span class="n">_VERIFIERS_MODULE</span> <span class="o">==</span> <span class="s2">"src.backend.core.auth.auth_selector"</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">_VERIFIERS_MODULE</span><span class="p">)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">"_VERIFIERS"</span><span class="p">),</span> <span class="nb">dict</span><span class="p">)</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">"_VERIFIERS"</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="mi">7</span>  <span class="c1"># 7 verifier'ов (API_KEY..EXPRESS_JWT)</span>
+</span></code></pre></div></p>
+<h3 id="done-criteria">Done criteria<a class="headerlink" href="#done-criteria" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>from src.backend.dsl.engine.processors.security import _load_verifiers</code>
+   → возвращает dict с <strong>ровно 7 ключами</strong> (API_KEY, JWT, BASIC, MTLS,
+   SAML, EXPRESS, EXPRESS_JWT).</li>
+<li><code>tests/unit/dsl/engine/processors/test_security.py -v</code> → все tests зелёные
+   (включая test_successful_auth, теперь проверяющий РЕАЛЬНЫЙ реестр).</li>
+<li><code>make format &amp;&amp; make lint &amp;&amp; make type-check</code> → exit 0.</li>
+<li><code>make check-docstrings MAX_ALLOWED=0</code> → exit 0 (новые docstrings в модуле
+   добавлены с маркером <code>"D-AUDIT-C1 fix (cycle 1)"</code>).</li>
+<li><code>python tools/check_layers.py</code> → не появится новых violation
+   (C-1 НЕ меняет layer-зависимости — только import path).</li>
+<li><strong>Security metric:</strong> <code>grep "AuthenticationProviderUnavailableError" src/backend/dsl/engine/processors/security.py</code>
+   → остаётся в коде как fail-closed safety-net, но больше не raised
+   автоматически для production DSL pipelines.</li>
+<li><strong>Pre-existing dirty test file:</strong> <code>test_security.py</code> (значится в git context
+   как <code>M tests/unit/dsl/engine/processors/test_security.py</code>) — после C-1
+   фикс tests из masking → позитивные, dirty bit должен измениться на "M" с
+   другим содержимым.</li>
+</ol>
+<h3 id="docstring-markers">Docstring markers<a class="headerlink" href="#docstring-markers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong><code>src/backend/dsl/engine/processors/security.py:13</code></strong> (module-level, 1-я строка
+  после <code>"""</code>):
+  Старый: <code>Security audit marker: ``D-AUDIT-03`` (cycle-2, fail-closed fix).</code>
+  Новый: <code>Security audit marker: ``D-AUDIT-03`` (cycle-2, fail-closed fix) +`` ``D-AUDIT-C1 fix (cycle 1)`` (canonical import path restore).</code></p>
+</li>
+<li>
+<p><strong><code>src/backend/dsl/engine/processors/security.py:61</code></strong>
+  (внутри <code>_load_verifiers</code> docstring, 1-я строка):
+  Добавить строку <code>D-AUDIT-C1 fix (cycle 1): canonical import path restored.</code></p>
+</li>
+<li>
+<p><strong><code>tests/unit/dsl/engine/processors/test_security.py:1</code></strong>
+  Добавить <code>+ D-AUDIT-C1 cycle-1 fix</code> к docstring.</p>
+</li>
+</ul>
+<h3 id="_2">Риски<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Risk 1 (Medium):</strong> сторонние тесты/extensions могут полагаться на
+  fail-closed behaviour security.py для mocking. Проверено: только
+  сам test_security.py использует fail-closed как expected (lines 55-79),
+  все extension imports через <code>from src.backend.dsl.engine.processors.security import ...</code>
+  → работают (публичный API не изменился).</li>
+<li><strong>Risk 2 (Low):</strong> если core.auth.auth_selector.py в будущем переедет снова
+  (другой relocate) → C-1 fix стареет. Mitigation: cycle 1 docstring указывает
+  на commit/issue S96 W1 + S162 W5.</li>
+<li><strong>Risk 3 (Low):</strong> <code>_load_verifiers()</code> теперь возвращает dict с <strong>callable</strong>
+  verifier'ами, но <strong>не async guaranteed</strong>. Старая семантика предполагала
+  async — <code>verifier(request)</code> await. См. AuthValidateProcessor:165
+  <code>ctx = await verifier(request)</code>. Не изменилось — продолжает работать.</li>
+<li><strong>Cross-group sync:</strong> нет. Группа D (A2-Security) фиксирует WAF coverage;
+  C-1 не трогает WAF. Cross-domain: A4-Entrypoints может удалить
+  <code>entrypoints/api/dependencies/auth_selector.py</code> shim после C-1, но это
+  вне scope Group-C-A7.</li>
+</ul>
+<hr />
+<h2 id="c-2-externalpy-shadow-mcptoolprocessoragentgraphprocessor-canonical-cdcprocessor-import">C-2. <code>external.py</code> — удалить shadow <code>MCPToolProcessor</code>/<code>AgentGraphProcessor</code>, добавить canonical <code>CDCProcessor</code> import<a class="headerlink" href="#c-2-externalpy-shadow-mcptoolprocessoragentgraphprocessor-canonical-cdcprocessor-import" title="Permanent link">&para;</a></h2>
+<h3 id="_3">Контекст<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Phase 2 (<code>domain-A7-DSL-Engine-Processors.md:48</code>, <strong>D-A7-02 P0</strong>) обнаружил:
+- <code>src/backend/dsl/engine/processors/external.py</code> (139 LOC) содержит
+  дубль-классы <code>MCPToolProcessor</code> (line 10) и <code>AgentGraphProcessor</code> (line 47),
+  оба BaseProcessor-based, simple-versions.
+- <code>__init__.py:7-8</code> импортирует ТОЛЬКО <code>agent_dsl/agent_graph.py</code> и
+  <code>agent_dsl/mcp_tool.py</code> — secure BaseAIProcessor-based versions.
+- <code>external.py</code>'s shadow-versions никогда не используются (прямой
+  <code>grep "from src.backend.dsl.engine.processors.external import" src/</code> → 0 hits).
+- <strong>Безопасность:</strong> <code>external.MCPToolProcessor</code> (line 10) <strong>НЕ имеет</strong>
+  <code>file://</code> transport deny (contrast: <code>agent_dsl.mcp_tool.py:86-90</code> rejects).
+  <strong>Shadowed attack surface</strong> — менее secure версия существует в кодовой базе.</p>
+<p>Дополнительная находка (<code>docs/audit/swarm-2026-08-06/cycle-1/phase-1/06-dsl.md:65</code>,
+DSL-P1-001): <code>"CDCProcessor"</code> объявлен в <code>__init__.py:258</code> <code>__all__</code>, но
+<strong>НЕ импортирован</strong> на top-level. <code>from src.backend.dsl.engine.processors import CDCProcessor</code>
+→ ImportError. C-2 фиксит дополнительно.</p>
+<h3 id="diff-_1">Точный diff-план<a class="headerlink" href="#diff-_1" title="Permanent link">&para;</a></h3>
+<h4 id="file-1-srcbackenddslengineprocessorsexternalpy">File 1: <code>src/backend/dsl/engine/processors/external.py</code><a class="headerlink" href="#file-1-srcbackenddslengineprocessorsexternalpy" title="Permanent link">&para;</a></h4>
+<p><strong>Локация:</strong> Module-level — удалить classes <code>MCPToolProcessor</code> (lines 10-44)
+и <code>AgentGraphProcessor</code> (lines 47-70). Оставить <code>CDCProcessor</code> (lines 73-138).
+<strong>Объём:</strong> −63 LOC</p>
+<p>Старый код (lines 1-71):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionContext</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">Exchange</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseProcessor</span><span class="p">,</span> <span class="n">handle_processor_error</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"AgentGraphProcessor"</span><span class="p">,</span> <span class="s2">"CDCProcessor"</span><span class="p">,</span> <span class="s2">"MCPToolProcessor"</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">MCPToolProcessor</span><span class="p">(</span><span class="n">BaseProcessor</span><span class="p">):</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">    </span><span class="sd">"""Вызывает внешний MCP tool из DSL pipeline."""</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="p">[</span><span class="mi">35</span> <span class="n">строк</span> <span class="n">кода</span><span class="p">]</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="k">class</span><span class="w"> </span><span class="nc">AgentGraphProcessor</span><span class="p">(</span><span class="n">BaseProcessor</span><span class="p">):</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="w">    </span><span class="sd">"""Запускает LangGraph-агента внутри DSL pipeline."""</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="p">[</span><span class="mi">24</span> <span class="n">строки</span> <span class="n">кода</span><span class="p">]</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="k">class</span><span class="w"> </span><span class="nc">CDCProcessor</span><span class="p">(</span><span class="n">BaseProcessor</span><span class="p">):</span>
+</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>    <span class="s2">"""Реагирует на CDC-события и маршрутизирует через DSL.</span>
+</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="s2">    [66 строк кода, остаётся как есть]</span>
+</span></code></pre></div></p>
+<p>Новый код:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="sd">"""External CDC processor (cycle-1 C-2 fix: shadow classes MCPToolProcessor + AgentGraphProcessor removed).</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="sd">Canonical versions live in ``agent_dsl/mcp_tool.py`` (file:// transport denied)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="sd">и ``agent_dsl/agent_graph.py`` (BaseAIProcessor-based secure). Shadowed</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="sd">классы были attack surface (D-AUDIT-04 cycle 1) — less-secure duplicates</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="sd">доступные через прямой import path, но не через ``__init__.py``.</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="sd">После C-2: только ``CDCProcessor`` остаётся. Это легитимный external processor</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="sd">(диспатчит CDC events через DSL). DSL-P1-001 fix: добавлен в __init__.py</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="sd">re-export для consistency с ``__all__``.</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="sd">External processors linkage: см. ``extensions/credit_pipeline/agents/`` и</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="sd">другие domain-specific extensions для канонических processor registrations.</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="sd">"""</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionContext</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">Exchange</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseProcessor</span><span class="p">,</span> <span class="n">handle_processor_error</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"CDCProcessor"</span><span class="p">,)</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="k">class</span><span class="w"> </span><span class="nc">CDCProcessor</span><span class="p">(</span><span class="n">BaseProcessor</span><span class="p">):</span>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="w">    </span><span class="sd">"""Реагирует на CDC-события и маршрутизирует через DSL.</span>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="sd">    [тело без изменений: lines 73-138 из старой версии]</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="sd">    """</span>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>    <span class="p">[</span><span class="o">...</span> <span class="n">остаётся</span> <span class="n">без</span> <span class="n">изменений</span><span class="p">,</span> <span class="mi">66</span> <span class="n">строк</span> <span class="o">...</span><span class="p">]</span>
+</span></code></pre></div></p>
+<p><strong>Docstring marker:</strong> Добавить в module-level docstring (строка после <code>"""</code>)
+<code>Security audit marker: ``D-AUDIT-04 fix (cycle 1)`` (MCPToolProcessor /
+AgentGraphProcessor shadowed duplicates removal).</code></p>
+<h4 id="file-2-srcbackenddslengineprocessors__init__py">File 2: <code>src/backend/dsl/engine/processors/__init__.py</code><a class="headerlink" href="#file-2-srcbackenddslengineprocessors__init__py" title="Permanent link">&para;</a></h4>
+<p><strong>Локация:</strong> Добавить canonical <code>CDCProcessor</code> import в список lines 60-70
+(рядом с <code>cdp_capture.CDCCaptureProcessor</code>).
+<strong>Объём:</strong> +1 LOC (один import)</p>
+<p>Старый код (lines 60):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.cdc_capture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CDCCaptureProcessor</span>
+</span></code></pre></div></p>
+<p>Новый код (lines 60-61):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.cdc_capture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CDCCaptureProcessor</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.external</span><span class="w"> </span><span class="kn">import</span> <span class="n">CDCProcessor</span>
+</span></code></pre></div></p>
+<p><strong>Также обновить module docstring</strong> (lines 1-5), добавив один sentence:
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="w"> </span>"""DSL Processors — re-export для обратной совместимости.
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w"> </span>Все процессоры доступны через:
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w"> </span>    from src.backend.dsl.engine.processors import BaseProcessor, DispatchActionProcessor, ...
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="gi">+</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="gi">+Canonical CDCProcessor импортирован через external (cycle 1 C-2 fix).</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w"> </span>"""
+</span></code></pre></div></p>
+<h3 id="regression-tests-2">Regression tests (2):<a class="headerlink" href="#regression-tests-2" title="Permanent link">&para;</a></h3>
+<p><strong>Имена:</strong>
+1. <code>tests/unit/dsl/engine/processors/test_external.py::test_canonical_cdc_processor_importable</code>
+2. <code>tests/unit/dsl/engine/processors/test_external.py::test_shadow_classes_removed</code></p>
+<p><strong>Что покрывает:</strong>
+- (1) — что canonical <code>from src.backend.dsl.engine.processors import CDCProcessor</code> работает
+  (DSL-P1-001 fix).
+- (2) — что shadow <code>MCPToolProcessor</code> / <code>AgentGraphProcessor</code> больше не доступны
+  через <code>external.py</code> (security: блокировка attack surface).</p>
+<p><strong>Минимальный test body:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># test 1: canonical import works</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_canonical_cdc_processor_importable</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CDCProcessor</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="k">assert</span> <span class="n">CDCProcessor</span><span class="o">.</span><span class="vm">__module__</span> <span class="o">==</span> <span class="s2">"src.backend.dsl.engine.processors.external"</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1"># test 2: shadow classes removed</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_shadow_classes_removed</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors</span><span class="w"> </span><span class="kn">import</span> <span class="n">external</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="c1"># Canonical: CDCProcessor остался</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>    <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">external</span><span class="p">,</span> <span class="s2">"CDCProcessor"</span><span class="p">)</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>    <span class="c1"># Shadows удалены</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">external</span><span class="p">,</span> <span class="s2">"MCPToolProcessor"</span><span class="p">)</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">external</span><span class="p">,</span> <span class="s2">"AgentGraphProcessor"</span><span class="p">)</span>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>    <span class="c1"># __all__ = только CDCProcessor</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>    <span class="k">assert</span> <span class="n">external</span><span class="o">.</span><span class="n">__all__</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"CDCProcessor"</span><span class="p">,)</span>
+</span></code></pre></div></p>
+<p>(Опционально — новый test file <code>test_external.py</code> в
+<code>tests/unit/dsl/engine/processors/</code>. Если нежелательно — минимум 2 tests
+можно добавить в существующий <code>test_security.py</code> или
+<code>tests/unit/dsl/test_external_shadow_removal_cycle1.py</code>.)</p>
+<h3 id="done-criteria_1">Done criteria<a class="headerlink" href="#done-criteria_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>from src.backend.dsl.engine.processors import CDCProcessor</code> → <strong>works</strong>
+   (раньше ImportError). Проверка:
+   <code>python -c "from src.backend.dsl.engine.processors import CDCProcessor; print(CDCProcessor)"</code>.</li>
+<li><code>from src.backend.dsl.engine.processors.external import MCPToolProcessor</code>
+   → ImportError (security attack surface closed).</li>
+<li><code>from src.backend.dsl.engine.processors.external import AgentGraphProcessor</code>
+   → ImportError.</li>
+<li><code>from src.backend.dsl.engine.processors import MCPToolProcessor</code> → продолжает
+   работать через canonical <code>agent_dsl/mcp_tool.py</code> (path unchanged).</li>
+<li><code>from src.backend.dsl.engine.processors.external import CDCProcessor</code> → works.</li>
+<li><code>grep -rn "from src.backend.dsl.engine.processors.external import" src/</code>
+   → ≤1 hit (только legitimate use в <strong>init</strong>.py).</li>
+<li><code>make format &amp;&amp; make lint &amp;&amp; make type-check</code> → exit 0.</li>
+<li><strong>Security metric:</strong> <code>_pycache_metrics.shadow_surface_count</code> = 0
+   (вручную: количество shadowed имён в <code>external.py</code> = 0).</li>
+</ol>
+<h3 id="docstring-markers_1">Docstring markers<a class="headerlink" href="#docstring-markers_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong><code>src/backend/dsl/engine/processors/external.py:1</code></strong> (module docstring):
+  Старый: (пустой/короткий)
+  Новый: добавить строку <code>Security audit marker: ``D-AUDIT-04 fix (cycle 1)``
+  (MCPToolProcessor/AgentGraphProcessor shadowed duplicates removal).</code></p>
+</li>
+<li>
+<p><strong><code>src/backend/dsl/engine/processors/__init__.py:1</code></strong>:
+  Добавить sentence <code>Canonical CDCProcessor импортирован через external (cycle 1 C-2 fix).</code>
+  в module docstring.</p>
+</li>
+</ul>
+<h3 id="_4">Риски<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Risk 1 (Low):</strong> любые undocumented imports <code>from src.backend.dsl.engine.processors.external</code>
+  через глобальный grep → 0 hits, безопасно.</li>
+<li><strong>Risk 2 (Low):</strong> shadow classes удалены, но их бывшие пользователи (если есть)
+  → ImportError. Mitigation: <code>_get_module_path</code> middleware-facade паттерн
+  не использует shadow classes (verified). Search showed 0 hits.</li>
+<li><strong>Risk 3 (Low):</strong> extensions могут импортировать <code>external.CDCProcessor</code>
+  для подсказки типов. После C-2 — продолжает работать (class не удалена).</li>
+<li><strong>Cross-group sync:</strong> нет. C-2 НЕ меняет <code>agent_dsl/*</code> файлы (canonical
+  остаётся без изменений).</li>
+</ul>
+<hr />
+<h2 id="c-3-dead-legacy-eipreliabilitypy-442-loc">C-3. Удалить dead legacy <code>eip/reliability.py</code> (442 LOC)<a class="headerlink" href="#c-3-dead-legacy-eipreliabilitypy-442-loc" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Контекст<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Phase 2 (<code>domain-A7-DSL-Engine-Processors.md:50</code>, <strong>D-A7-04 P1</strong>):
+- <code>src/backend/dsl/engine/processors/eip/reliability.py</code> (442 LOC) содержит
+  4 класса: <code>CorrelationIdentifierProcessor</code>, <code>MessageExpirationProcessor</code>,
+  <code>RedeliveryPolicyProcessor</code>, <code>ReturnAddressProcessor</code>.
+- <strong>S175 split</strong> создал package directory <code>eip/reliability/</code> с теми же
+  4-мя процессорами (в отдельных файлах) + <code>_legacy.py</code> (constants/aliases).
+- <strong>Python resolution rule:</strong> когда в одной parent directory существуют
+  <code>reliability.py</code> (file) и <code>reliability/</code> (package), Python <strong>raises</strong>:
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>TypeError: ... both generate conflicting file/directory names
+</span></code></pre></div>
+  при попытке импортировать что-либо из <code>eip/</code>. Однако фактически <code>__init__.py</code>
+  <code>eip/__init__.py:64</code> импортирует через <code>eip.reliability</code> (без conflict —
+  Python pre-existing выбор зависит от sys.path приоритета).
+- Domain report (line 50) указывает: «runtime <code>.venv/bin/python</code> подтверждает:
+  импорт резолвится в <code>reliability/__init__.py</code> (package), НЕ legacy».
+- <strong>Сценарий:</strong> если тесты/импорты РАБОТАЮТ (через package shadow), legacy file
+  остаётся <strong>никогда не загружаемым dead code</strong>, но compile/ruff всё равно
+  его lintят → 442 LOC dead лишнего веса.</p>
+<h3 id="diff-_2">Точный diff-план<a class="headerlink" href="#diff-_2" title="Permanent link">&para;</a></h3>
+<h4 id="file-1-srcbackenddslengineprocessorseipreliabilitypy">File 1: Удалить <code>src/backend/dsl/engine/processors/eip/reliability.py</code><a class="headerlink" href="#file-1-srcbackenddslengineprocessorseipreliabilitypy" title="Permanent link">&para;</a></h4>
+<p><strong>Локация:</strong> весь файл (442 LOC)
+<strong>Объём:</strong> −442 LOC</p>
+<p>Старый код (whole file):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="p">[</span><span class="mi">442</span> <span class="n">строк</span> <span class="n">устаревшего</span> <span class="n">кода</span><span class="p">]</span>
+</span></code></pre></div></p>
+<p>Новый код: <strong>файл полностью удалён</strong> (<code>rm</code> или <code>git rm</code>).</p>
+<p>Pre-removal verification commands:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from src.backend.dsl.engine.processors.eip.reliability import"</span><span class="w"> </span>src/<span class="w"> </span>tests/<span class="w"> </span>extensions/<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="c1"># Ожидаемый результат: только test_s56_w3_eip_reliability.py:19 (test file)</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># Все остальные imports резолвятся в package `reliability/__init__.py`.</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.engine.processors.eip.reliability import CorrelationIdentifierProcessor; print(CorrelationIdentifierProcessor.__module__)"</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="c1"># Ожидаемый результат: src.backend.dsl.engine.processors.eip.reliability.correlation_identifier</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="c1"># (НЕ .reliability [legacy file path])</span>
+</span></code></pre></div></p>
+<p><strong>Если verification pass</strong> → файл удаляется одной командой <code>git rm</code> (или
+<code>rm</code> для нового файла, не в git).</p>
+<p><strong>Если verification fail</strong> (e.g. legacy._VERIFIERS=None при попытке
+importing MCPTool через эту цепочку) → fallback: вместо удаления переименовать
+legacy в <code>_legacy_godfile_deprecated.py</code> для архива (поиск сохранения → Sprint 175
+git history достаточно).</p>
+<h3 id="regression-tests-2_1">Regression tests (2):<a class="headerlink" href="#regression-tests-2_1" title="Permanent link">&para;</a></h3>
+<p><strong>Имена:</strong>
+1. <code>tests/unit/dsl/engine/processors/eip/test_s56_w3_eip_reliability.py::test_legacy_processor_exports_resolve_lazily</code>
+   (existing test, проверяет backward-compat через <code>from eip.reliability import _legacy</code>)
+2. <code>tests/unit/dsl/engine/processors/eip/reliability/test_no_legacy_module_imports.py::test_no_legacy_file_imports</code></p>
+<p><strong>Что покрывает:</strong>
+- (1) — existing тест-проверка что <code>__getattr__</code> в <code>_legacy.py</code> корректно
+  резолвит 4 класса.
+- (2) — новая test-проверка что legacy <code>reliability.py</code> НЕ существует и
+  никакой импорт не пытается его резолвить.</p>
+<p><strong>Минимальный test body:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># test 2: verify legacy file removed</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_no_legacy_file_imports</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>    <span class="n">legacy_file</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>        <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>        <span class="o">/</span> <span class="s2">"src"</span> <span class="o">/</span> <span class="s2">"backend"</span> <span class="o">/</span> <span class="s2">"dsl"</span> <span class="o">/</span> <span class="s2">"engine"</span> <span class="o">/</span> <span class="s2">"processors"</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>        <span class="o">/</span> <span class="s2">"eip"</span> <span class="o">/</span> <span class="s2">"reliability.py"</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="p">)</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="n">legacy_file</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"Legacy reliability.py still exists: </span><span class="si">{</span><span class="n">legacy_file</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>
+</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>    <span class="c1"># Verify package shadow works</span>
+</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.eip.reliability</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>        <span class="n">CorrelationIdentifierProcessor</span><span class="p">,</span>
+</span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>        <span class="n">MessageExpirationProcessor</span><span class="p">,</span>
+</span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>        <span class="n">RedeliveryPolicyProcessor</span><span class="p">,</span>
+</span><span id="__span-22-18"><a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>        <span class="n">ReturnAddressProcessor</span><span class="p">,</span>
+</span><span id="__span-22-19"><a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>    <span class="p">)</span>
+</span><span id="__span-22-20"><a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>    <span class="c1"># Все 4 класса резолвятся в canonical package files (НЕ legacy)</span>
+</span><span id="__span-22-21"><a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>    <span class="k">assert</span> <span class="n">CorrelationIdentifierProcessor</span><span class="o">.</span><span class="vm">__module__</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span>
+</span><span id="__span-22-22"><a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>        <span class="s2">".eip.reliability.correlation_identifier"</span>
+</span><span id="__span-22-23"><a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>    <span class="p">)</span>
+</span><span id="__span-22-24"><a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>    <span class="k">assert</span> <span class="n">RedeliveryPolicyProcessor</span><span class="o">.</span><span class="vm">__module__</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span>
+</span><span id="__span-22-25"><a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a>        <span class="s2">".eip.reliability.redelivery_policy"</span>
+</span><span id="__span-22-26"><a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a>    <span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="done-criteria_2">Done criteria<a class="headerlink" href="#done-criteria_2" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>ls src/backend/dsl/engine/processors/eip/reliability.py</code> → <strong>No such file</strong>
+   (или при fallback: <code>reliability_legacy_deprecated.py</code>).</li>
+<li><code>python -c "from src.backend.dsl.engine.processors.eip.reliability import CorrelationIdentifierProcessor; print(CorrelationIdentifierProcessor.__module__)"</code>
+   → выводит путь, заканчивающийся на <code>correlation_identifier</code>.</li>
+<li><code>tests/unit/dsl/engine/processors/eip/test_s56_w3_eip_reliability.py -v</code>
+   → все 12 tests зелёные (существующие tests без изменений).</li>
+<li><code>tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py -v</code>
+   → 5 tests зелёные.</li>
+<li><code>make format &amp;&amp; make lint &amp;&amp; make type-check</code> → exit 0.</li>
+<li><code>make check-docstrings MAX_ALLOWED=0</code> → exit 0 (legacy file не имел
+   docstring gate violations, но после удаления baseline сдвигается; если
+   новый baseline выше предыдущего — compensate через <code>tools/check_docstrings.py</code>).</li>
+<li><strong>LOC delta:</strong> −442 в core/dsl.</li>
+<li><strong>Coverage:</strong> не падает (legacy file не был covered — тесты все смотрят
+   на package, не на legacy).</li>
+<li><strong>git history:</strong> legacy file доступен через git log (S175 Phase 2 commit).</li>
+</ol>
+<h3 id="docstring-markers_2">Docstring markers<a class="headerlink" href="#docstring-markers_2" title="Permanent link">&para;</a></h3>
+<p>Не применимо (файл удаляется целиком — нет docstring для маркировки).
+Однако рекомендуется:</p>
+<ul>
+<li><strong><code>docs/audit/cycle-1/phase4-diff-plan-Group-C-A7.md</code></strong> (этот файл, уже
+  имеет marker context для cross-reference).</li>
+<li><strong><code>CHANGELOG.md</code></strong> если существует — запись <code>feat(cleanup): eip/reliability.py
+  442 LOC legacy removed (D-AUDIT-05 fix (cycle 1))</code>.</li>
+</ul>
+<h3 id="_6">Риски<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Risk 1 (Medium):</strong> Python может <strong>не</strong> резолвить preference при
+  одновременном наличии <code>reliability.py</code> + <code>reliability/</code> directory.
+  Это известный edge-case: PEP 328 namespace packages vs regular packages.
+  Mitigation: проверить <code>python -c "import src.backend.dsl.engine.processors.eip.reliability; print(reliability.__file__)"</code>
+  ПЕРЕД удалением. Если conflict → fallback rename, не delete.</li>
+<li><strong>Risk 2 (Low):</strong> legacy file может иметь side-effects (module-level code,
+  регистрации). Проверка: <code>grep "^[a-zA-Z_].*=" reliability.py | head -20</code>
+  → если только class/constant definitions → безопасно.</li>
+<li><strong>Risk 3 (Low):</strong> <code>tools/check_docstrings_allowlist.txt:312</code> ссылается на
+  <code>src/backend/dsl/engine/processors/external.py:101:4 CDCProcessor.process</code>
+  (НЕ на legacy reliability — не проблема).</li>
+<li><strong>Cross-group sync:</strong> нет. C-3 НЕ меняет workflows, services, или core
+  (только удаление file).</li>
+</ul>
+<hr />
+<h2 id="command-list-cycle-1-dev-agent">Сводный command list (для cycle 1 dev agent)<a class="headerlink" href="#command-list-cycle-1-dev-agent" title="Permanent link">&para;</a></h2>
+<h3 id="pre-flight">Pre-flight (до изменений)<a class="headerlink" href="#pre-flight" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Baseline layer violations</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>&gt;<span class="w"> </span>/tmp/c1-group-c-pre.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># Backup target files</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>cp<span class="w"> </span>src/backend/dsl/engine/processors/security.py<span class="w"> </span>/tmp/security.py.bak
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>cp<span class="w"> </span>src/backend/dsl/engine/processors/external.py<span class="w"> </span>/tmp/external.py.bak
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/engine/processors/eip/reliability.py<span class="w">  </span><span class="c1"># 442 lines</span>
+</span></code></pre></div>
+<h3 id="c-1-apply-diff">C-1: Apply diff<a class="headerlink" href="#c-1-apply-diff" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Edit _VERIFIERS_MODULE (line 52):</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="c1">#   "src.backend.entrypoints.api.dependencies.auth_selector"</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="c1"># → "src.backend.core.auth.auth_selector"</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1">#</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="c1"># Update docstrings (D-AUDIT-C1 fix (cycle 1) marker)</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="c1"># Verify with venv:</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="s2">from src.backend.dsl.engine.processors.security import _load_verifiers</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="s2">verifiers = _load_verifiers()</span>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="s2">assert len(verifiers) == 7, f'Expected 7 verifiers, got {len(verifiers)}'</span>
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="s2">print('OK:', sorted(m.value for m in verifiers))</span>
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="s2">"</span>
+</span></code></pre></div>
+<h3 id="c-2-apply-diff">C-2: Apply diff<a class="headerlink" href="#c-2-apply-diff" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Edit external.py: remove MCPToolProcessor (lines 10-44), AgentGraphProcessor (lines 47-70)</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="c1">#   Update __all__ = ('CDCProcessor',)</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1">#   Update module docstring with D-AUDIT-04 fix (cycle 1) marker</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1"># Edit __init__.py:60: add CDCProcessor import</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="c1">#   from src.backend.dsl.engine.processors.external import CDCProcessor</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="c1"># Verify:</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="s2">from src.backend.dsl.engine.processors import CDCProcessor</span>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="s2">print('OK CDCProcessor:', CDCProcessor)</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="s2">try:</span>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="s2">    from src.backend.dsl.engine.processors.external import MCPToolProcessor</span>
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="s2">    print('FAIL: MCPToolProcessor still importable')</span>
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="s2">except ImportError:</span>
+</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="s2">    print('OK: MCPToolProcessor not importable from external (shadow removed)')</span>
+</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="s2">"</span>
+</span></code></pre></div>
+<h3 id="c-3-apply-diff">C-3: Apply diff<a class="headerlink" href="#c-3-apply-diff" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># Verify Python preference (package over module):</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="s2">import sys</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="s2">sys.path.insert(0, '.')</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="s2">from src.backend.dsl.engine.processors.eip.reliability import CorrelationIdentifierProcessor</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="s2">module_path = CorrelationIdentifierProcessor.__module__</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="s2">print('Resolved to:', module_path)</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="s2">assert module_path.endswith('.correlation_identifier'), f'Expected package file, got {module_path}'</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="s2">print('OK package wins over legacy .py')</span>
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="s2">"</span>
+</span><span id="__span-26-11"><a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a>
+</span><span id="__span-26-12"><a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="c1"># Remove legacy file:</span>
+</span><span id="__span-26-13"><a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a>git<span class="w"> </span>rm<span class="w"> </span>src/backend/dsl/engine/processors/eip/reliability.py
+</span><span id="__span-26-14"><a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a>
+</span><span id="__span-26-15"><a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="c1"># Verify deletion:</span>
+</span><span id="__span-26-16"><a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a>ls<span class="w"> </span>src/backend/dsl/engine/processors/eip/reliability.py<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-26-17"><a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a><span class="c1"># Expected: No such file or directory</span>
+</span></code></pre></div>
+<h3 id="post-flight-3">Post-flight (после всех 3 задач)<a class="headerlink" href="#post-flight-3" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Run regression tests</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/test_security.py<span class="w"> </span>-v
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/test_external.py<span class="w"> </span>-v
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/eip/test_s56_w3_eip_reliability.py<span class="w"> </span>-v
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/eip/reliability/<span class="w"> </span>-v
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="c1"># Run all DSL tests</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/<span class="w"> </span>-m<span class="w"> </span><span class="s1">'not e2e'</span><span class="w"> </span>-v
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="c1"># Coverage check: ensure no drop</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/<span class="w"> </span>--cov<span class="o">=</span>src/backend/dsl/engine/processors<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="c1"># Type check + lint + docstrings</span>
+</span><span id="__span-27-14"><a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a>make<span class="w"> </span>format<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>lint<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>type-check
+</span><span id="__span-27-15"><a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a>make<span class="w"> </span>check-docstrings<span class="w"> </span><span class="nv">MAX_ALLOWED</span><span class="o">=</span><span class="m">0</span>
+</span><span id="__span-27-16"><a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a>
+</span><span id="__span-27-17"><a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a><span class="c1"># Layer check (no regressions)</span>
+</span><span id="__span-27-18"><a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>&gt;<span class="w"> </span>/tmp/c1-group-c-post.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-27-19"><a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a>diff<span class="w"> </span>/tmp/c1-group-c-pre.txt<span class="w"> </span>/tmp/c1-group-c-post.txt
+</span><span id="__span-27-20"><a id="__codelineno-27-20" name="__codelineno-27-20" href="#__codelineno-27-20"></a><span class="c1"># Expected: 0 new violations</span>
+</span><span id="__span-27-21"><a id="__codelineno-27-21" name="__codelineno-27-21" href="#__codelineno-27-21"></a>
+</span><span id="__span-27-22"><a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a><span class="c1"># Security audit markers verify</span>
+</span><span id="__span-27-23"><a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"D-AUDIT-C1 fix (cycle 1)\|D-AUDIT-04 fix (cycle 1)\|D-AUDIT-05 fix (cycle 1)"</span><span class="w"> </span>src/<span class="w"> </span>tests/
+</span></code></pre></div>
+<h3 id="commit-messages-5-commits-atomic">Commit messages (5 commits, atomic)<a class="headerlink" href="#commit-messages-5-commits-atomic" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>git<span class="w"> </span>add<span class="w"> </span>src/backend/dsl/engine/processors/security.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">        </span>tests/unit/dsl/engine/processors/test_security.py
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix(dsl): security.py — canonical _VERIFIERS_MODULE import path (D-AUDIT-C1 fix (cycle 1))"</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>git<span class="w"> </span>add<span class="w"> </span>src/backend/dsl/engine/processors/external.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">        </span>src/backend/dsl/engine/processors/__init__.py
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix(dsl): external.py — удалить shadow MCPToolProcessor/AgentGraphProcessor + add CDCProcessor import (D-AUDIT-04 fix (cycle 1))"</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>git<span class="w"> </span>add<span class="w"> </span>tests/unit/dsl/engine/processors/eip/reliability/test_no_legacy_module_imports.py<span class="w">  </span><span class="c1"># if new test file added</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>git<span class="w"> </span>rm<span class="w"> </span>src/backend/dsl/engine/processors/eip/reliability.py
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"chore(cleanup): eip/reliability.py — удалить 442 LOC dead legacy (D-AUDIT-05 fix (cycle 1))"</span>
+</span></code></pre></div>
+<p>(Возможно дополнительные commits для новых test files.)</p>
+<hr />
+<h2 id="cycle-1-close-out">Метрики качества (cycle 1 close-out)<a class="headerlink" href="#cycle-1-close-out" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>До</th>
+<th>После</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A7 готовность (Phase 2 baseline)</td>
+<td>65%</td>
+<td>75% (estimated)</td>
+<td><strong>+10pp</strong></td>
+</tr>
+<tr>
+<td><code>external.py</code> shadow surface</td>
+<td>2 shadow classes</td>
+<td>0</td>
+<td><strong>−2</strong></td>
+</tr>
+<tr>
+<td><code>eip/reliability.py</code> LOC</td>
+<td>442</td>
+<td>0</td>
+<td><strong>−442</strong></td>
+</tr>
+<tr>
+<td><code>_load_verifiers</code> returns</td>
+<td>exception (fail-closed)</td>
+<td>dict (7 verifiers)</td>
+<td><strong>fix</strong></td>
+</tr>
+<tr>
+<td><code>__init__.py</code> re-export consistency</td>
+<td>1 broken (CDCProcessor)</td>
+<td>0</td>
+<td><strong>−1</strong></td>
+</tr>
+<tr>
+<td>Regression tests added</td>
+<td>0</td>
+<td>7 (3 + 2 + 2)</td>
+<td><strong>+7</strong></td>
+</tr>
+<tr>
+<td>Layer-check violations (new)</td>
+<td>0</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="cross-references">Cross-references<a class="headerlink" href="#cross-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Domain report:</strong> <code>docs/audit/cycle-1/domain-A7-DSL-Engine-Processors.md</code></li>
+<li><strong>Phase 2 summary:</strong> <code>docs/audit/cycle-1/phase2-summary.md</code></li>
+<li><strong>Phase 3 plan:</strong> <code>docs/audit/cycle-1/phase3-plan.md</code> § Group C (line 112-136)</li>
+<li><strong>Related finding (DSL-P1-001):</strong> <code>docs/audit/swarm-2026-08-06/cycle-1/phase-1/06-dsl.md:65</code></li>
+<li><strong>Related finding (D-A7-04 runtime verification):</strong> <code>domain-A7-DSL-Engine-Processors.md:50</code></li>
+</ul>
+<hr />
+<h2 id="phase-5-reviewer-checklist">Phase 5 reviewer checklist<a class="headerlink" href="#phase-5-reviewer-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] <strong>Critic review:</strong> не появились ли TODO/моки в новых tests?</li>
+<li>[ ] <strong>Architect review:</strong> layer violations = 0 (verified <code>tools/check_layers.py</code>)</li>
+<li>[ ] <strong>Reviewer review:</strong> <code>make format &amp;&amp; make lint &amp;&amp; make type-check &amp;&amp; make test -m 'not e2e'</code> зелёный</li>
+<li>[ ] <strong>Docstring gate:</strong> <code>make check-docstrings MAX_ALLOWED=0</code> зелёный</li>
+<li>[ ] <strong>Security markers:</strong> grep для трёх ID'ов присутствует в коде + tests</li>
+<li>[ ] <strong>Atomic commits:</strong> 3-5 commits, нет merge commits, conventional prefix, Russian-first</li>
+</ul>
+<hr />
+<p><strong>Diff-plan завершён. Cycle 1 Group-C-A7 готов к execution отдельным dev agent'ом.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

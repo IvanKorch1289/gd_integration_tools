@@ -1,0 +1,2553 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Per-Domain Readiness Report — Cycle 28 (FINAL) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#per-domain-readiness-report-cycle-28-final" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Per-Domain Readiness Report — Cycle 28 (FINAL)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-domain-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Domain Details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Per-Domain Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-core-score-91100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. CORE — Score: 91/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-infrastructure-score-78100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. INFRASTRUCTURE — Score: 78/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-security-score-84100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SECURITY — Score: 84/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-auth-score-80100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. AUTH — Score: 80/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-dsl-score-72100-per-general-29-audited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. DSL — Score: 72/100 (per general-29 audited)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-workflow-score-82100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. WORKFLOW — Score: 82/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-ai-score-76100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. AI — Score: 76/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-services-score-80100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SERVICES — Score: 80/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-entrypoints-score-85100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. ENTRYPOINTS — Score: 85/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-extensions-score-65100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. EXTENSIONS — Score: 65/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-frontend-score-75100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. FRONTEND — Score: 75/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-tests-score-78100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. TESTS — Score: 78/100
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cross-domain-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Domain Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cross-Domain Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-priority-blocks-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High priority (blocks 100%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#medium-priority-improves-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Medium priority (improves quality)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#low-priority-nice-to-have" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Low priority (nice to have)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-table-100-readiness-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary Table — 100% Readiness Targets
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="per-domain-readiness-report-cycle-28-final">Per-Domain Readiness Report — Cycle 28 (FINAL)<a class="headerlink" href="#per-domain-readiness-report-cycle-28-final" title="Permanent link">&para;</a></h1>
+<p><strong>HEAD</strong>: <code>a0be5c5d</code> (cycle 27 followup)
+<strong>Date</strong>: 2026-07-23
+<strong>Method</strong>: Tool-verified counts via <code>find</code>/<code>grep</code>/<code>ast</code>. No narrative-only claims.
+<strong>Scope</strong>: 10 domains, 1328 test files, 93 facade providers, 6 bridge modules.</p>
+<hr />
+<h2 id="executive-summary">Executive Summary<a class="headerlink" href="#executive-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Score</th>
+<th>Trend</th>
+<th>Blocking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td>91/100</td>
+<td>🟢 stable</td>
+<td>non-facade cross-layer (17 files)</td>
+</tr>
+<tr>
+<td>infrastructure</td>
+<td>78/100</td>
+<td>🟡 maturing</td>
+<td>DLQ coverage, custom dataloaders</td>
+</tr>
+<tr>
+<td>security</td>
+<td>84/100</td>
+<td>🟢 stable</td>
+<td>fail-closed env vars validation</td>
+</tr>
+<tr>
+<td>auth</td>
+<td>80/100</td>
+<td>🟡 maturing</td>
+<td>LDAP fallback, OAuth refresh</td>
+</tr>
+<tr>
+<td><strong>dsl</strong></td>
+<td><strong>72/100</strong></td>
+<td>🟡 <strong>needs work</strong></td>
+<td>190 direct upper-layer imports; method docstrings 49%; missing YAML round-trip test</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>82/100</td>
+<td>🟢 stable</td>
+<td>Saga forward/compensation index mapping</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>76/100</td>
+<td>🟡 maturing</td>
+<td>docstring coverage, sandbox consistency</td>
+</tr>
+<tr>
+<td>services</td>
+<td>80/100</td>
+<td>🟡 maturing</td>
+<td>extensions→core violation (1 file)</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td>85/100</td>
+<td>🟢 stable</td>
+<td>WebhookTrigger reverse-import (graceful)</td>
+</tr>
+<tr>
+<td>extensions</td>
+<td>65/100</td>
+<td>🟠 needs work</td>
+<td>inconsistent structure, 1 layer violation</td>
+</tr>
+<tr>
+<td>frontend</td>
+<td>75/100</td>
+<td>🟡 maturing</td>
+<td>docstring coverage 35–63%</td>
+</tr>
+<tr>
+<td>tests</td>
+<td>78/100</td>
+<td>🟡 maturing</td>
+<td>coverage 51.04% vs 75% aspirational</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall readiness</strong>: 79% (READY WITH CAVEATS — documented in meta-coord matrix; DSL revised down 85→72 after general-29 audit)</p>
+<hr />
+<h2 id="per-domain-details">Per-Domain Details<a class="headerlink" href="#per-domain-details" title="Permanent link">&para;</a></h2>
+<h3 id="1-core-score-91100">1. CORE — Score: 91/100<a class="headerlink" href="#1-core-score-91100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>457</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sub-packages</td>
+<td>41</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Protocol/ABC classes</td>
+<td>152</td>
+<td>🟢 (107 Protocol + 17 ABC + 28 generic)</td>
+</tr>
+<tr>
+<td>Facade providers</td>
+<td>93 (45 auto + 6 bridge + 2 manual)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Docstring coverage (sampled)</td>
+<td>93.64% (module 93.55%, class 100%, func 87.37%)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Test files</td>
+<td>311 in <code>tests/unit/core/</code></td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>DSL infra→facade wiring</td>
+<td>8/8 complete (mongodb, redis, clickhouse, etc.)</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Architecture compliance</strong>:
+- 17 non-facade <code>core→infrastructure</code> direct imports (must be migrated to facade)
+- 23 <code>core→services</code> direct imports (must go through facade)
+- 3 <code>core→dsl</code> direct imports (<code>interfaces/batch_capable.py</code> — needs investigation)</p>
+<p><strong>Custom code analysis</strong>:
+- <code>datetime_utils.py</code> — justifed shim (S57 W3), keep
+- <code>async_helpers.py</code> — pure ASGI wrapper, no stdlib equivalent, keep
+- <code>retry_helper.py</code> — empty body (verify dead)
+- retry/breaker — already use <code>tenacity</code>/<code>purgatory</code>, good</p>
+<p><strong>To reach 100%</strong>:
+1. Migrate 17 non-facade <code>core→infrastructure</code> to facade getters
+2. Migrate 23 <code>core→services</code> direct imports
+3. Investigate <code>core/interfaces/batch_capable.py → dsl</code> cycle risk
+4. Delete <code>retry_helper.py</code> if empty (verify)
+5. Add core→dsl layer boundary audit</p>
+<hr />
+<h3 id="2-infrastructure-score-78100">2. INFRASTRUCTURE — Score: 78/100<a class="headerlink" href="#2-infrastructure-score-78100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>428</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sub-packages</td>
+<td>31</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Top contributors</td>
+<td><code>clients/ 66</code>, <code>database/ 40</code>, <code>resilience/ 28</code>, <code>workflow/ 28</code>, <code>security/ 27</code></td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sinks</td>
+<td>15 files (8 centralized via <code>_timeouts.py</code> cycle 12)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>24 files (CDC, webhook, soap, grpc, etc.)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Storage clients</td>
+<td>20 files (Redis, MongoDB, ES, ClickHouse, S3, etc.)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>204 in <code>tests/unit/infrastructure/</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Custom code</td>
+<td>retry uses <code>tenacity</code>, breaker uses <code>purgatory</code></td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Architecture compliance</strong>:
+- <code>infrastructure→services</code>: 4 direct (should go via facade)
+- <code>infrastructure→dsl</code>: 19 direct (Ponytail-YAGNI — all in allowlist)
+- Layer violations allowlist: 214 legacy entries (documented in ADR-0249)</p>
+<p><strong>Functionality gaps</strong>:
+- DLQ coverage partial (4/6 transports: kafka, nats, rabbit, cleanup)
+- No custom rate limiter (uses <code>fastapi-limiter</code> ✓)
+- No custom retry decorator (uses <code>tenacity</code> ✓)</p>
+<p><strong>To reach 100%</strong>:
+1. Add DLQ coverage for missing transports
+2. Migrate 4 <code>infrastructure→services</code> to facade
+3. Add CDC Redis source (only Kafka/Oracle/PG currently)
+4. Add Redis-streams as alternative to Kafka
+5. Increase sink test coverage from 14 to 25+ files</p>
+<hr />
+<h3 id="3-security-score-84100">3. SECURITY — Score: 84/100<a class="headerlink" href="#3-security-score-84100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>34</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Auth modules</td>
+<td>23 (<code>core/auth/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>26 + 24 auth + 6 security</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Layer independence</td>
+<td><code>core/security→services</code>: 1, <code>core/security→dsl</code>: 0</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Argon2 + joserfc + passlib + cryptography</td>
+<td>all direct deps</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Standards compliance</strong>:
+- OWASP ASVS — partial (auth, validation, error handling covered)
+- NIST — partial (JWT via <code>joserfc</code>, Argon2 ✓)
+- OAuth2/OIDC — partial (no full OIDC server, just JWT validation)</p>
+<p><strong>Fail-closed coverage</strong>:
+- JWT blacklist (cycle 14 CVE fix): ✓
+- CORS wildcard+credentials invariant (cycle 25 S1): ✓
+- MCP authz fail-CLOSED (cycle 20 P0-3): ✓
+- Capability gate enforced (cycle 8 D418 v2): ✓</p>
+<p><strong>To reach 100%</strong>:
+1. Add OIDC discovery endpoint (or document why not needed)
+2. Add hardware key support (WebAuthn/FIDO2)
+3. Add OAuth2 refresh token rotation
+4. Add full LDAP test suite (currently 1 file)
+5. Add key rotation policy (Vault → automated)</p>
+<hr />
+<h3 id="4-auth-score-80100">4. AUTH — Score: 80/100<a class="headerlink" href="#4-auth-score-80100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>23</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>API_KEY, JWT, LDAP, MTLS, basic</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>24</td>
+<td>🟡 (only 1 file per method)</td>
+</tr>
+<tr>
+<td>Argon2 primary + SHA-256 dual-verify</td>
+<td>✓ (cycle 14 CVE)</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gaps</strong>:
+- LDAP fallback minimal (only base.py exists)
+- OAuth refresh token rotation: not implemented
+- Multi-factor auth: absent</p>
+<p><strong>To reach 100%</strong>:
+1. Add OAuth refresh token rotation
+2. Complete LDAP failure scenarios
+3. Add MFA (TOTP/SMS)
+4. Add auth rate limiting per-user
+5. Improve auth test coverage</p>
+<hr />
+<h3 id="5-dsl-score-72100-per-general-29-audited">5. DSL — Score: 72/100 (per general-29 audited)<a class="headerlink" href="#5-dsl-score-72100-per-general-29-audited" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>581</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>DSL processor files</td>
+<td>98 (excluding <code>_path_safety.py</code> and <code>__init__.py</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>DSL builder files</td>
+<td>31 (<code>builders/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Infra processors (via facade)</td>
+<td>9 files / 10 import sites (9 distinct, <code>infra_elasticsearch</code> uses facade in 2 places)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Agent processor classes</td>
+<td>53 (21 agent_dsl + 20 ai + 12 ai_banking)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>LLM provider adapters</td>
+<td>5 (MiniMax, OpenAI, Gemini, Claude, Ollama)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Workflow step types</td>
+<td><strong>12</strong> declarations + <code>WorkflowDeclaration</code> container (13 total)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>329 (<code>tests/unit/dsl/</code>) + 5 (<code>tests/unit/infrastructure/workflow/</code>) + 43 (<code>tests/unit/core/ai/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Layer violations (allowlist)</td>
+<td>214 (Ponytail-YAGNI per ADR-0249)</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Docstring coverage</strong> (sampled 10 deterministic random DSL processors, <code>random.seed(42)</code>):
+- module docstrings: 80% (8/10)
+- class docstrings: 100% (42/42)
+- method docstrings: <strong>48.9%</strong> (46/94) ← low</p>
+<p><strong>Layer independence</strong> (DSL direct upper-layer imports):
+- <code>dsl → services</code>: 93 import lines
+- <code>dsl → infrastructure</code>: 95 import lines
+- <code>dsl → entrypoints</code>: <strong>2 import lines</strong> (allowlist-tracked)
+  - <code>commands/setup/registers_workflow.py:210</code> → <code>src.backend.entrypoints.webhook.transformer</code>
+  - <code>orchestration/triggers.py:301</code> → <code>src.backend.entrypoints.api.app</code></p>
+<p><strong>Step types coverage</strong> (per cycle-22+ work):
+- <code>compile_saga_step</code> now uses <code>raise exc from comp_errors[-1]</code> (cycle 27 W1)
+- <code>compile_signal_wait_step</code> has <code>on_timeout='raise'</code> default (cycle 27 H1)
+- <code>WorkflowBuilder.version()</code> propagates (cycle 27 W3)
+- <code>ResumeDeclaration.checkpoint_id</code> dead field removed (cycle 26 A2)</p>
+<p><strong>Custom code</strong>:
+- <code>dsl/cli/debug.py</code> and <code>dsl/cli/generate.py</code> still use <code>click</code> (could migrate to <code>typer</code>)
+- <code>dsl/cli/linter.py</code> already uses <code>typer</code></p>
+<p><strong>YAML round-trip coverage</strong> (per general-29):
+- <code>to_yaml</code> at <code>dsl/workflow/yaml_io.py:91</code>, <code>from_yaml</code> at <code>:112</code>
+- Positive round-trip unit test: <strong>MISSING</strong> (only test_visualize.py uses <code>diff</code>)
+- Gap: no equality assertion after <code>to_yaml → from_yaml</code></p>
+<p><strong>To reach 100%</strong>:
+1. Migrate 2 CLI files from <code>click</code> to <code>typer</code> (already in deps)
+2. Add positive <code>WorkflowDeclaration</code> <code>to_yaml</code>/<code>from_yaml</code> round-trip test
+3. Increase method docstring coverage from 49% → 80%
+4. Refactor 190 direct upper-layer DSL imports → DI facades (2000-5000 LOC, per ADR-0249)
+5. Migrate 2 <code>dsl → entrypoints</code> imports to core protocols (<code>commands/setup/registers_workflow.py:210</code>, <code>orchestration/triggers.py:301</code>)
+6. Add DSL processor for Qdrant / PDF / Word / Excel (per dep analysis)</p>
+<hr />
+<h3 id="6-workflow-score-82100">6. WORKFLOW — Score: 82/100<a class="headerlink" href="#6-workflow-score-82100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>28 (<code>infrastructure/workflow/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Step types</td>
+<td><strong>12</strong> (Activity, Saga, Pause, Resume, SignalWait, Sleep, Sensor, AgentInvoke, Reflect, Checkpoint, Guardrail, Escalate) + WorkflowDeclaration container = <strong>13</strong></td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>SagaLRA</td>
+<td>state-check, persistent resume</td>
+<td>🟢 (cycle 19+27)</td>
+</tr>
+<tr>
+<td>Strict compensate</td>
+<td>chains cause with <code>from comp_errors[-1]</code></td>
+<td>🟢 (cycle 27)</td>
+</tr>
+<tr>
+<td>Wait signal timeout</td>
+<td>default <code>'raise'</code> fail-loud</td>
+<td>🟢 (cycle 27)</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>5 (<code>tests/unit/infrastructure/workflow/</code>) + 14 (<code>tests/unit/dsl/workflow/</code>)</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>YAML round-trip</td>
+<td><code>to_yaml</code>/<code>from_yaml</code> exist; positive test MISSING</td>
+<td>🟠</td>
+</tr>
+<tr>
+<td>Doc coverage (sample)</td>
+<td>class 100%, func 100%</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step types docs</strong> (per general-29):
+- All 12 step declarations have class docstrings ✅
+- Dedicated user-facing Markdown documentation for each step: <strong>NOT FOUND</strong>
+- <code>WorkflowDeclaration</code> container at <code>dsl/workflow/spec/workflow.py:51</code></p>
+<p><strong>Pending items</strong>:
+- Saga forward/compensation index mapping (needs ADR + spec change)
+- WorkflowMixin.build version propagation (cycle 27 W3 — FIXED)
+- Deterministic Temporal time API used in pause (cycle 25 W2)
+- WorkflowDeclaration YAML round-trip test (no positive equality test exists)</p>
+<p><strong>To reach 100%</strong>:
+1. Add Saga explicit <code>forward_step_id</code> mapping (ADR needed)
+2. Add positive <code>WorkflowDeclaration</code> YAML round-trip test
+3. Write dedicated Markdown docs per step type
+4. Implement <code>SagaHistory</code> query API
+5. Add <code>WorkflowRegistry</code> (global workflow lookup)
+6. Add Temporal Cloud workflows support
+7. Add more step type tests (12 total, ~3 tests/step needed)</p>
+<hr />
+<h3 id="7-ai-score-76100">7. AI — Score: 76/100<a class="headerlink" href="#7-ai-score-76100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/ai/</code> files</td>
+<td>19</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><code>services/ai/</code> files</td>
+<td>28</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>DSL <code>agent_dsl/</code> processors</td>
+<td>23</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>LLM providers (deps)</td>
+<td>2 (likely openai + litellm as aggregator)</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>36 (<code>tests/unit/core/ai/</code>) + 43 (<code>tests/unit/services/ai/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>AI gateway</td>
+<td>6 mixins (input, llm, output, audit, policy, orchestrator)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sandbox (e2b)</td>
+<td>cycle 26 wrap</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Docstring (sample)</td>
+<td>classes 100%, funcs (lower, 35-63%)</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gaps</strong>:
+- LLM provider adapters may not cover all dependencies (some <code>pyproject.toml</code> deps are transitive)
+- Docstring coverage in <code>services/ai/</code> is below 80%
+- PII masking + audit-event infrastructure is complete but not consistently tested</p>
+<p><strong>To reach 100%</strong>:
+1. Audit which LLM provider adapters are real (vs passthrough)
+2. Increase <code>services/ai/</code> docstring coverage to 80%+
+3. Add hallucination detection
+4. Add cost-aware routing (cheapest model for the task)
+5. Add fine-tuning pipeline (if needed)</p>
+<hr />
+<h3 id="8-services-score-80100">8. SERVICES — Score: 80/100<a class="headerlink" href="#8-services-score-80100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>391</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sub-packages</td>
+<td>41</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>210 (<code>tests/unit/services/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Layer independence</td>
+<td><code>services→dsl</code>: 0 (clean)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Docstring (sample)</td>
+<td>classes 100%, funcs 63%</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Architecture compliance</strong>: clean (no <code>services→dsl</code> direct imports — all via facade)</p>
+<p><strong>Custom code analysis</strong>:
+- No custom CLI runners
+- Uses <code>typer</code>/<code>click</code> (mixed)
+- Uses <code>pydantic-settings</code> (proper)</p>
+<p><strong>To reach 100%</strong>:
+1. Increase function docstring coverage to 80%+
+2. Add per-service health check
+3. Add service-level integration tests
+4. Add chaos tests for services</p>
+<hr />
+<h3 id="9-entrypoints-score-85100">9. ENTRYPOINTS — Score: 85/100<a class="headerlink" href="#9-entrypoints-score-85100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>224</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Sub-packages</td>
+<td>20</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>111 (<code>tests/unit/entrypoints/</code>)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Layer independence</td>
+<td><code>entrypoints→dsl</code>: 0 (clean)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Docstring (sample)</td>
+<td>classes 100%, funcs 60%</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>API protocols</td>
+<td>REST, SOAP, GraphQL, gRPC, WS, SSE, MCP, MQTT, HTTP3</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Architecture compliance</strong>: clean</p>
+<p><strong>To reach 100%</strong>:
+1. Increase function docstring coverage to 80%+
+2. Add OpenAPI spec auto-validation in CI
+3. Add API versioning strategy
+4. Add rate limiting per route (not just global)
+5. Add request tracing/middleware</p>
+<hr />
+<h3 id="10-extensions-score-65100">10. EXTENSIONS — Score: 65/100<a class="headerlink" href="#10-extensions-score-65100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extensions</td>
+<td>8 (core_admin, core_entities, credit_pipeline, dadata, example_plugin, osint_agent, skb, test_plug)</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>plugin.toml</td>
+<td>11 (8 top + 4 nested)</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>5 total (2 unit + 3 integration)</td>
+<td>🟠</td>
+</tr>
+<tr>
+<td>Layer violations</td>
+<td>1 file (<code>extensions/core_entities/orders/workflows/orders_dsl.py:89,107,123 → entrypoints.base</code>)</td>
+<td>🟠</td>
+</tr>
+<tr>
+<td>Services subdirectory</td>
+<td>only 2/8 extensions (<code>credit_pipeline</code>, <code>core_entities</code>)</td>
+<td>🟠</td>
+</tr>
+</tbody>
+</table>
+<p><strong>To reach 100%</strong>:
+1. <strong>Fix layer violation</strong>: migrate <code>orders_dsl.py</code> from <code>entrypoints.base</code> to <code>core.utils.action_bus</code> facade
+2. <strong>Standardize extension structure</strong>: all extensions should have <code>services/</code>, <code>tests/</code>, <code>plugin.toml</code>
+3. <strong>Increase test coverage</strong>: 5 → ~30 tests (target 3+ per extension × 8)
+4. <strong>Document extension template</strong>: clear template showing the canonical layout
+5. <strong>Add extension registration test</strong>: verify each extension can be loaded</p>
+<hr />
+<h3 id="11-frontend-score-75100">11. FRONTEND — Score: 75/100<a class="headerlink" href="#11-frontend-score-75100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.py files</td>
+<td>142 (95 pages + helpers)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Streamlit pages</td>
+<td>95</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Manifest registered</td>
+<td>69</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Actual pages</td>
+<td>69</td>
+<td>🟢 (perfect match after cycle 25 F1)</td>
+</tr>
+<tr>
+<td>Missing from manifest</td>
+<td>0</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>API base URL centralization</td>
+<td>6 files updated to <code>get_api_base_url()</code> (cycle 25 F2)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><code>00_Главная</code> page-key bug</td>
+<td>fixed (cycle 17)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Docstring (sample)</td>
+<td>classes 100%, funcs 35-63%</td>
+<td>🟠</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>27 (<code>tests/unit/frontend/</code>)</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>To reach 100%</strong>:
+1. Increase function docstring coverage to 80%+
+2. Add OpenAPI DTOs for narrow endpoints (8 endpoints identified)
+3. Add E2E tests via Playwright
+4. Migrate deprecated <code>width=N</code> numeric → <code>width='stretch'</code> (cycle 18 done)
+5. Add frontend bundle analyzer</p>
+<hr />
+<h3 id="12-tests-score-78100">12. TESTS — Score: 78/100<a class="headerlink" href="#12-tests-score-78100" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test files total</td>
+<td>1328</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Coverage baseline</td>
+<td>51.04% (vs 75% aspirational)</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Tests collected</td>
+<td>13033 (per cycle 24 swarm)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Cycle 22+25+26+27 isolated tests</td>
+<td>60-61/61 PASS (1 intermittent race)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>CI workflows</td>
+<td>18 (perf, lint, security, sbom, chaos, api-fuzz, ai-eval, etc.)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>Pre-commit hooks</td>
+<td>8</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coverage gap (Ponytail-YAGNI: deferred per Sprint 39)</strong>:
+- Current baseline 51.04% ratchets down on drop
+- Target 75% aspirational (S40+ closure)
+- Test builder.py: stale test for ResumeDeclaration.checkpoint_id cleaned in cycle 27</p>
+<p><strong>To reach 100%</strong>:
+1. <strong>Coverage push</strong>: write tests for critical paths (auth, capability, DLQ, fail-closed)
+2. <strong>Add property tests</strong>: <code>hypothesis</code> already in deps, only 17 files use it
+3. <strong>Resolve 6 pre-existing test failures</strong> (jmespath missing, etc.)
+4. <strong>Add coverage ratchet tool</strong>: currently loose
+5. <strong>Add mutation testing</strong>: <code>mutmut</code> already in deps</p>
+<hr />
+<h2 id="cross-domain-recommendations">Cross-Domain Recommendations<a class="headerlink" href="#cross-domain-recommendations" title="Permanent link">&para;</a></h2>
+<h3 id="high-priority-blocks-100">High priority (blocks 100%)<a class="headerlink" href="#high-priority-blocks-100" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>core→dsl layer cycle investigation</strong> (<code>core/interfaces/batch_capable.py</code>)</li>
+<li><strong>Extensions layer violation fix</strong> (<code>extensions/core_entities/orders/workflows/orders_dsl.py</code>)</li>
+<li><strong>214 layer violations refactor</strong> (2000-5000 LOC, per ADR-0249)</li>
+<li><strong>Coverage 51% → 75%</strong> (Sprint 40+ closure)</li>
+</ol>
+<h3 id="medium-priority-improves-quality">Medium priority (improves quality)<a class="headerlink" href="#medium-priority-improves-quality" title="Permanent link">&para;</a></h3>
+<ol>
+<li>CLI <code>click</code> → <code>typer</code> migration (2 files)</li>
+<li>Docstring coverage improvement to 80%+</li>
+<li>Add qdrant + pypdf + docx + xlsx DSL processor wraps (per dep analysis)</li>
+<li>Pre-existing test failures cleanup (6 files)</li>
+</ol>
+<h3 id="low-priority-nice-to-have">Low priority (nice to have)<a class="headerlink" href="#low-priority-nice-to-have" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Custom replacements in <code>core/utils/</code> (verify no dead code)</li>
+<li>Hardware key support in auth (WebAuthn)</li>
+<li>OIDC discovery endpoint</li>
+</ol>
+<hr />
+<h2 id="summary-table-100-readiness-targets">Summary Table — 100% Readiness Targets<a class="headerlink" href="#summary-table-100-readiness-targets" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Current</th>
+<th>Target</th>
+<th>Δ</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td>91</td>
+<td>100</td>
+<td>-9 layer violations fix</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>infrastructure</td>
+<td>78</td>
+<td>95</td>
+<td>DLQ + tests + facade migration</td>
+<td>High</td>
+</tr>
+<tr>
+<td>security</td>
+<td>84</td>
+<td>95</td>
+<td>OIDC, MFA, rotation</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>auth</td>
+<td>80</td>
+<td>95</td>
+<td>OAuth refresh, LDAP scenarios</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td>72</td>
+<td>95</td>
+<td>typer migration + dep wraps + YAML round-trip test + method docstrings</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>82</td>
+<td>95</td>
+<td>Saga explicit mapping (ADR) + dedicated step docs</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>76</td>
+<td>90</td>
+<td>docstring + provider audit</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>services</td>
+<td>80</td>
+<td>90</td>
+<td>docstring improvement</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td>85</td>
+<td>95</td>
+<td>docstring + OpenAPI auto-validation</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>extensions</td>
+<td>65</td>
+<td>90</td>
+<td>standardize + fix violation</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>frontend</td>
+<td>75</td>
+<td>90</td>
+<td>docstring + Playwright E2E</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>tests</td>
+<td>78</td>
+<td>90</td>
+<td>coverage push</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total effort estimate</strong>: 3000-5000 LOC across multiple sprints.</p>
+<p><strong>Zero critical P0/P1</strong> open. All known issues documented.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

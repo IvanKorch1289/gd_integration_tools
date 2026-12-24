@@ -1,0 +1,1793 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0370 — Консолидация RPA-конфига, честная документация и тестовая гигиена - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0370-rpa-" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0370 — Консолидация RPA-конфига, честная документация и тестовая гигиена
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-rpasettings-d3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Мёртвые поля RPASettings удалены (решение D3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-5-rpa-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Описания 5 RPA-флагов приведены в соответствие
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-core_capabilities-4-capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CORE_CAPABILITIES дополнен 4 capability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-capability-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Capability-каталог перегенерирован, гейт перенесён в CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Документация приведена в соответствие с кодом
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Тестовая гигиена
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0370-rpa-">ADR-0370 — Консолидация RPA-конфига, честная документация и тестовая гигиена<a class="headerlink" href="#adr-0370-rpa-" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-28, cycle 172)</li>
+<li><strong>Cycle</strong>: 172 (Wave 14, RPA-ревью, кластер C5)</li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0358 (allowlist файловых путей и единый path-барьер DSL)</li>
+<li>ADR-0361 (семантика <code>required_capability</code>)</li>
+<li>ADR-0362 (config-audit: orphan vs missing)</li>
+<li>ADR-0364 (удаление мёртвого кода — волна 13)</li>
+<li>ADR-0366 (runtime-enforcement capability-гейта DSL)</li>
+<li>ADR-0367 (файловый доступ и защита от инъекций в RPA-процессорах)</li>
+<li>ADR-0368 (fail-closed whitelist shell-команд)</li>
+<li>ADR-0369 (достижимость RPA-шагов из YAML и канон имён)</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>src/backend/core/config/services/rpa.py</code></li>
+<li><code>src/backend/core/config/features/{sprints_18_21,sprint19_dx,experimental,infrastructure}.py</code> (только описания флагов)</li>
+<li><code>src/backend/core/security/capabilities/core_declarations.py</code></li>
+<li><code>config_profiles/base.yml</code> (только секция <code>rpa:</code>)</li>
+<li><code>docs/rpa/RPA_GUIDE.md</code>, <code>docs/rpa/DSL_AUDIT.md</code>, <code>docs/reference/capabilities.md</code></li>
+<li><code>tests/rpa/*</code>, <code>tests/unit/dsl/engine/processors/rpa/**</code>, <code>tests/unit/services/rpa/**</code></li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Wave 14 (ревью RPA роем из 8 агентов; решения владельца —
+<code>artifacts/current_audit/RPA_REVIEW_DECISIONS_2026-10-28.md</code>) зафиксировала
+дефекты, которые не ломают код, но ломают доверие к конфигурации и к
+документации RPA.</p>
+<ol>
+<li>
+<p><strong>Мёртвые поля <code>RPASettings</code> (решение D3).</strong> 13 полей
+   (<code>desktop_base_url</code>, <code>desktop_api_key</code>, <code>desktop_timeout</code>,
+   <code>desktop_ttl_seconds</code>, <code>desktop_max_sessions</code>, <code>desktop_cb_*</code> (2),
+   <code>desktop_retry_max_attempts</code>, <code>browser_kind</code>,
+   <code>browser_viewport_width</code>, <code>browser_viewport_height</code>, <code>ocr_enabled</code>,
+   <code>ocr_default_lang</code>) <strong>не читаются нигде</strong> в <code>src/</code> (проверено grep'ом:
+   0 чтений). При этом модель объявлена с <code>extra="forbid"</code> и префиксом
+   <code>RPA_</code> → унаследованная env-переменная <code>RPA_DESKTOP_API_KEY</code> (или
+   <code>RPA_OCR_ENABLED</code>) роняет старт процесса с <code>ValidationError</code>, хотя
+   параметр всё равно никто не использует. Плюс <code>ocr_enabled</code>/<code>ocr_default_lang</code>
+   дублировали feature-флаг <code>rpa_ocr_enabled</code>, который читает
+   <code>services/rpa/ocr_processor.py</code>.</p>
+</li>
+<li>
+<p><strong>Документация врала.</strong> Capability-таблица <code>docs/rpa/RPA_GUIDE.md</code>
+   содержала 16 несуществующих имён из 33 (<code>rpa.file.archive</code>,
+   <code>rpa.file.hash</code>, <code>rpa.doc.pdf.read</code>, <code>rpa.banking.citrix</code>, <code>rpa.file.*</code>
+   для crypto/template/regex, <code>rpa.doc.excel.read</code> …) — реальные имена
+   живут в vocabulary (<code>rpa_fs.py</code>) и выглядят иначе
+   (<code>rpa.archive.execute</code>, <code>rpa.hash.compute</code>, <code>rpa.pdf.read</code>,
+   <code>rpa.citrix.invoke</code>, <code>rpa.crypto.encrypt</code>, …). Кроме того: в таблице
+   был несуществующий <code>ImageConvertProcessor</code>; пример YAML-маршрута ссылался
+   на методы <code>RouteBuilder</code>, которых не существует; утверждение
+   «Audit events → ClickHouse/Redis» не имело потребителя
+   (<code>audit_event</code> объявлен на 308 процессорах и <strong>ни разу</strong> не читается);
+   роль для HTTP-слоя бралась из заголовка <code>X-Roles</code>, тогда как
+   middleware читает <code>scope["state"]["auth"].roles</code>
+   (<code>rpa_policy.py:104-116</code>); в разделе настроек фигурировали
+   несуществующие <code>rpa.shell_timeout_s</code>, <code>rpa.file_watch_timeout_s</code>,
+   <code>rpa.max_archive_size_mb</code>, <code>rpa.process_pool_size</code>.
+   <code>docs/rpa/DSL_AUDIT.md</code> содержал 4 из 5 «GAP»-процессоров, которые давно
+   реализованы, и taxonomy из capability-имён, которых нет в vocabulary.</p>
+</li>
+<li>
+<p><strong>Capability-каталог отставал.</strong> <code>docs/reference/capabilities.md</code> —
+   генерируемый артефакт (<code>make capability-catalog</code>), но содержал 51 строку
+   из 108 capability. Свежесть проверял только pre-commit hook, которого нет
+   в CI.</p>
+</li>
+<li>
+<p><strong><code>CORE_CAPABILITIES</code> неполон.</strong> В baseline-декларацию ядра не входили
+   4 capability, которые реально используются процессорами и есть
+   в vocabulary: <code>web_search.perplexity.invoke</code>, <code>web_search.tavily.invoke</code>,
+   <code>workflow.claim_check.store</code>, <code>workflow.continue_as_new.request</code>.
+   Capability-гейт fail-closed → эти процессоры получали blanket-deny.</p>
+</li>
+<li>
+<p><strong>Описания флагов противоречили значениям.</strong> 5 RPA-флагов имели
+   <code>default=True</code> при описании «default-OFF до …»
+   (<code>rpa_resilience_wrapper_enabled</code>, <code>desktop_rpa_session_pool_enabled</code>,
+   <code>browser_cookies_redis_persist</code>, <code>rpa_session_persistence</code>,
+   <code>rpa_ocr_enabled</code>).</p>
+</li>
+<li>
+<p><strong>Тестовая гигиена.</strong> Осиротевшие дубли <code>tests/rpa/</code> ломали CI:
+   <code>test_browser_cookies.py</code> требовал Fernet-ключ (нет в окружении),
+   <code>test_desktop_pool.py</code> ждал <code>httpx.AsyncClient</code> вместо
+   <code>OutboundHttpClient</code>. <code>test_more_rpa_tools.py</code> <strong>присваивал</strong>
+   <code>ftplib.FTP</code>/<code>ftplib.FTP_TLS</code> на глобальном модуле — мутация переживала
+   тест и ломала соседние FTP-тесты при <code>pytest -n auto</code>.
+   <code>test_new_rpa_tools.py</code> писал в общий <code>/tmp/dsl</code> вместо <code>tmp_path</code>.
+   <code>test_operation_processors.py</code> проверял моки без значений
+   (<code>assert_called()</code>) — тест проходил бы и при неверных аргументах.
+   <code>ImageOcrProcessor.process</code> и 5 процессоров <code>rpa_banking.py</code> не имели
+   покрытия вообще.</p>
+</li>
+</ol>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-rpasettings-d3">1. Мёртвые поля <code>RPASettings</code> удалены (решение D3)<a class="headerlink" href="#1-rpasettings-d3" title="Permanent link">&para;</a></h3>
+<p>Перед удалением — grep-проверка: <code>RPA_*</code> в репозитории встречается только
+в <code>tools/config_audit_allowlist.txt</code> (allowlist config-audit'а, а не
+env-деплой), в <code>.env.example</code> и профилях — <strong>нет</strong>. Старт приложения
+не падает.</p>
+<p>В модели остались 4 живых поля (их читает <code>services/rpa/browser_pool.py</code>):
+<code>browser_pool_size</code>, <code>browser_headless</code>, <code>browser_launch_max_retries</code>,
+<code>browser_launch_retry_base_seconds</code>. Параметры desktop-RPA pool'а
+(<code>base_url</code>, <code>api_key</code>, <code>timeout</code>, <code>ttl_seconds</code>, <code>max_sessions</code>) —
+ctor-аргументы <code>DesktopRPASessionPool</code>, а не настройки приложения.</p>
+<p>Секция <code>rpa:</code> в <code>config_profiles/base.yml</code> содержит ровно эти 4 поля →
+<code>tools/config_audit.py --scope orphans</code> = 0.</p>
+<p><strong>Release-note обязателен:</strong> удаление полей — breaking change для
+окружений, где выставлены <code>RPA_DESKTOP_*</code> / <code>RPA_OCR_*</code> /
+<code>RPA_BROWSER_VIEWPORT_*</code> / <code>RPA_BROWSER_KIND</code> (при <code>extra="forbid"</code> старт
+упадёт с <code>ValidationError</code> — это осознанный fail-fast, а не тихая потеря
+настройки).</p>
+<h3 id="2-5-rpa-">2. Описания 5 RPA-флагов приведены в соответствие<a class="headerlink" href="#2-5-rpa-" title="Permanent link">&para;</a></h3>
+<p>Использован паттерн <code>tenant_cache_prefix_enabled</code>: описание явно фиксирует
+фактическое значение по умолчанию (<code>True</code>) и явно называет прежнюю
+формулировку цитатой (цитата — отсылка к истории, а не утверждение).
+Гейт <code>tests/unit/services/rpa/test_rpa_feature_flags.py</code> не допускает
+возврата противоречия.</p>
+<h3 id="3-core_capabilities-4-capability">3. <code>CORE_CAPABILITIES</code> дополнен 4 capability<a class="headerlink" href="#3-core_capabilities-4-capability" title="Permanent link">&para;</a></h3>
+<p><code>web_search.perplexity.invoke</code>, <code>web_search.tavily.invoke</code>,
+<code>workflow.claim_check.store</code>, <code>workflow.continue_as_new.request</code> добавлены
+в baseline-декларацию ядра; гейт
+<code>tests/unit/services/rpa/test_core_capabilities.py</code> проверяет, что
+<code>CORE_CAPABILITIES ⊆ vocabulary</code> и что все 4 присутствуют.</p>
+<h3 id="4-capability-ci">4. Capability-каталог перегенерирован, гейт перенесён в CI<a class="headerlink" href="#4-capability-ci" title="Permanent link">&para;</a></h3>
+<p><code>docs/reference/capabilities.md</code> перегенерирован
+(<code>tools/export_v11_artefacts.py capability-catalog</code>) → 108 строк.
+Свежесть теперь проверяется pytest'ом (<code>tests/rpa/test_capability_catalog_freshness.py</code>),
+а значит — в CI (<code>pytest tests</code>).</p>
+<h3 id="5">5. Документация приведена в соответствие с кодом<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>RPA_GUIDE.md</code>: capability-таблица перегенерирована (41 capability,
+  46 процессоров), пример YAML использует <strong>реальные</strong> методы
+  <code>RouteBuilder</code> (<code>file_list</code> / <code>terminal_exec</code> / <code>file_delete</code> /
+  <code>csv_read</code> / <code>csv_write</code> / <code>email_read</code> — появились в ADR-0369), добавлен
+  раздел про path-allowlist (<code>settings.dsl.allowed_paths</code>, env
+  <code>DSL_ALLOWED_PATHS</code>, ADR-0358), исправлен источник роли
+  (<code>scope["state"]["auth"].roles</code>), audit-события помечены как
+  <strong>нереализованные</strong>, удалён <code>ImageConvertProcessor</code>, исправлены
+  счётчики (посчитаны через AST) и несуществующие поля настроек.</li>
+<li><code>DSL_AUDIT.md</code>: GAPS-таблица и taxonomy приведены к коду (закрытые
+  пункты вынесены отдельно, taxonomy ссылается только на существующие
+  capability).</li>
+</ul>
+<p>Гейт актуальности — <code>tests/rpa/test_rpa_docs.py</code>: capability-таблица
+должна совпадать с vocabulary, а упомянутые процессоры — существовать
+в <code>src/backend</code>.</p>
+<h3 id="6">6. Тестовая гигиена<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Непокрытые кейсы из <code>tests/rpa/</code> перенесены в
+  <code>tests/unit/services/rpa/</code> (multi-tenant изоляция, TTL=86400,
+  worker-restart, session-affinity, TTL-expiry, force-reconnect,
+  разные app_name → разные клиенты), после чего <strong>осиротевшие файлы
+  <code>tests/rpa/test_browser_cookies.py</code> и <code>tests/rpa/test_desktop_pool.py</code>
+  удалены</strong>.</li>
+<li>Глобальная мутация <code>ftplib</code> заменена на <code>monkeypatch.setattr</code>.</li>
+<li>Запись в общий <code>/tmp/dsl</code> заменена на <code>tmp_path</code> + <code>DSL_ALLOWED_PATHS</code>.</li>
+<li>Моки в <code>test_operation_processors.py</code> проверяют значения
+  (<code>assert_called_once_with</code> по ключу, данным и результату).</li>
+<li>Добавлены тесты на <code>ImageOcrProcessor.process</code> и на 5 процессоров
+  <code>rpa_banking.py</code> (happy path, deny-путь, валидация ctor).</li>
+<li>Гейт <code>tests/unit/dsl/engine/processors/rpa/operations/test_rpa_test_hygiene.py</code>
+  (AST-скан) не допускает возврата мутации глобальных модулей, записи
+  в общий <code>/tmp</code> и value-less mock-assertions.</li>
+</ul>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Оставить мёртвые поля, пометив deprecated.</strong> Отклонено: конфиг
+   продолжает врать (тот же принцип, что в ADR-0362), а <code>extra="forbid"</code>
+   сохраняет риск падения старта. Владелец в раунде 1 (решение D3)
+   выбрал удаление.</li>
+<li><strong>Удалить поля, но ослабить <code>extra="forbid"</code> до <code>extra="ignore"</code>.</strong>
+   Отклонено: теряется защита от опечаток в env-имёнх (ADR-0362),
+   конфликтует с принципом «fail-fast на неизвестной конфигурации».</li>
+<li><strong>Не трогать документацию, исправить только код.</strong> Отклонено: именно
+   документация была источником 16 выдуманных capability; без
+   автоматического гейта расхождение вернётся при следующем
+   переименовании в vocabulary.</li>
+<li><strong>Перенести <code>tests/rpa/*</code> в <code>tests/unit/</code> целиком (без удаления
+   дублей).</strong> Отклонено: файлы дублировали уже существующие тесты и
+   падали из-за устаревшего API (Fernet-ключ, тип клиента) — перенос
+   сохранил бы мусор в CI.</li>
+<li><strong>Удалить <code>audit_event</code> у 308 процессоров</strong> («нет потребителя —
+   значит, поле лишнее»). Отклонено: поле — часть публичного контракта
+   процессоров; правильная фикса — подключить audit-sink (owner-задача),
+   а не снести пол-контракта в одном цикле. Документация честно
+   помечает поведение как нереализованное.</li>
+<li><strong>Перенести гейт свежести каталога в <code>tests/tools/</code>.</strong> Отклонено:
+   <code>tests/tools/</code> вне зоны кластера C5; гейт положен в <code>tests/rpa/</code>,
+   где он всё равно исполняется тем же CI-прогоном.</li>
+</ol>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> конфигурация RPA описывает только то, что реально
+  работает; capability-каталог и документация не расходятся с кодом
+  (и защищены гейтами); CI больше не падает на осиротевших дублях и
+  глобальной поллюции; 4 capability, которым раньше грозило blanket-deny,
+  объявлены в baseline ядра.</li>
+<li><strong>Негативные (breaking):</strong> окружения с выставленными <code>RPA_DESKTOP_*</code>,
+  <code>RPA_OCR_*</code>, <code>RPA_BROWSER_VIEWPORT_*</code>, <code>RPA_BROWSER_KIND</code> упадут на
+  старте с <code>ValidationError</code> → <strong>release-note обязателен</strong>; удалённые
+  поля не восстанавливаются автоматически.</li>
+<li><strong>Долги, зафиксированные за владельцем:</strong> (а) потребитель
+  <code>audit_event</code> (audit-sink для DSL-процессоров); (б) capability-гейт
+  для legacy proxy/antivirus-процессоров; (в) <code>FileSearchProcessor</code>
+  (единственный открытый gap из <code>DSL_AUDIT.md</code>); (г) deprecation-нота
+  для <code>services/rpa/ocr_processor.py</code> (дублирует <code>ImageOcrProcessor</code>;
+  удаление отложено, C3 чинит таймаут tesseract).</li>
+<li><strong>Вне зоны кластера C5:</strong> реализация <code>audit_event</code>-потребителя,
+  capability-гейт legacy-процессоров, <code>FileSearchProcessor</code>,
+  <code>services/rpa/ocr_processor.py</code>.</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/rpa<span class="w"> </span>tests/unit/services/rpa<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>tests/unit/dsl/engine/processors/rpa<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:randomly
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span>src/backend/core/config/services/rpa.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span>src/backend/core/config/features/sprints_18_21.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span>src/backend/core/config/features/sprint19_dx.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span>src/backend/core/config/features/experimental.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span>src/backend/core/config/features/infrastructure.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span>src/backend/core/security/capabilities/core_declarations.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span>tests/rpa<span class="w"> </span>tests/unit/services/rpa<span class="w"> </span>tests/unit/dsl/engine/processors/rpa
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">          </span><span class="c1"># 41 (без новых)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>src<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">    </span><span class="c1"># 0</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.venv/bin/python<span class="w"> </span>tools/check_v11_artefacts.py<span class="w">             </span><span class="c1"># capabilities.md свеж</span>
+</span></code></pre></div>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0358</strong> — источник истины для path-allowlist (<code>settings.dsl.allowed_paths</code>),
+  на который ссылается обновлённый <code>RPA_GUIDE.md</code>.</li>
+<li><strong>ADR-0361</strong> — семантика <code>required_capability</code>; baseline-декларация ядра
+  расширена в этом ADR.</li>
+<li><strong>ADR-0362</strong> — <code>orphan</code> vs <code>missing</code> в config-audit: секция <code>rpa:</code> в
+  <code>base.yml</code> обязана состоять только из живых полей модели.</li>
+<li><strong>ADR-0364</strong> — общий принцип удаления мёртвого кода (применён к полям
+  конфигурации).</li>
+<li><strong>ADR-0366</strong> — runtime-enforcement capability-гейта: объявленные здесь
+  4 capability иначе получали blanket-deny.</li>
+<li><strong>ADR-0367 / ADR-0368 / ADR-0369</strong> — соседние кластеры cycle 172;
+  <code>RPA_GUIDE.md</code> ссылается на них.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

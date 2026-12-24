@@ -1,0 +1,1891 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>T-C7-04 (D-AUDIT-704) — wire ActivityBridge в production lifespan - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#t-c7-04-d-audit-704-wire-activitybridge-production-lifespan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              T-C7-04 (D-AUDIT-704) — wire ActivityBridge в production lifespan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Проблема
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cycle-7-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Решение (cycle 7 completion)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Изменённые файлы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Тесты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Тесты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cycle-1-regression-d-a8-04-77-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle-1 regression (D-A8-04): 7/7 PASS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#langgraph-checkpoint-test-suite-1313-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Существующий LangGraph checkpoint test suite: 13/13 PASS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#full-brief-scope-30-pass-1-pre-existing-fail-4-skipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full brief scope: 30 PASS, 1 PRE-EXISTING FAIL, 4 skipped
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-runtime-integrity-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Runtime integrity check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-gates-cycle-1-preflight-hard-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Gates (cycle-1-preflight + hard rules)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-hard-rules-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Hard rules verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-docstring-cycle-7d-audit-704" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Docstring-маркеры cycle-7/D-AUDIT-704
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="t-c7-04-d-audit-704-wire-activitybridge-production-lifespan">T-C7-04 (D-AUDIT-704) — wire ActivityBridge в production lifespan<a class="headerlink" href="#t-c7-04-d-audit-704-wire-activitybridge-production-lifespan" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>HEAD:</strong> <code>ea8c3cae</code> + 1 source правка + 1 test file (cycle-7)
+<strong>Фикс:</strong> DOMAIN-WF-P0-003 (residual с cycle 1)
+<strong>Author:</strong> cycle 7 dev-agent (D-AUDIT-704)</p>
+<hr />
+<h2 id="1">1. Проблема<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><code>register_langgraph_checkpoint_activities</code> определена в
+<code>src/backend/dsl/workflow/compiler/activity_bridge.py:155-169</code>
+(S100 W1), но <strong>0 call-sites в <code>src/backend/</code></strong> (только тесты).
+Это значит:</p>
+<ul>
+<li><code>compile_agent_invoke_step</code> с <code>durable=True</code> зовёт
+  <code>workflow.execute_activity("_langgraph_checkpoint_get", ...)</code> →
+  Temporal Worker <strong>без activity-registration</strong> → падает с
+  <code>ActivityNotRegisteredError</code>.</li>
+<li><code>durable=True</code> (LangGraph checkpoint) режим — <strong>dead code в
+  production</strong>; agent-invocation durable mode «бумажный».</li>
+</ul>
+<p>Дополнительный контекст (D-A8-04 fix, cycle 1 / <code>76f6af7e</code>):
+<code>TemporalWorkerRuntime</code> подключён в <code>setup_infra/lifecycle.py</code>,
+но <code>start_temporal_worker_runtime</code> (в
+<code>infrastructure/workflow/temporal_worker_runtime.py</code>) намеренно
+передавал <code>activities=[]</code> — комментарий явно требует wire на
+composition layer (plugins/ — sandbox; infrastructure/ не может
+импортировать dsl/).</p>
+<p><strong>Частичный fix в <code>ea8c3cae</code>:</strong> cycle 28 (concurrent agent) добавил
+kw-only <code>activities: list[Any] | None = None</code> параметр в
+<code>start_temporal_worker_runtime</code> + заменил shadowing <code>activities=[]</code>
+на <code>activities_to_use = activities or []</code>. Docstring упомянул
+<code>_start_temporal_worker_runtime_with_activities</code> wrapper, но сам
+wrapper не был создан. <strong>Cycle 7 завершает wiring</strong> (композиция
+helper + wrapper + starting_operations entry swap).</p>
+<hr />
+<h2 id="2-cycle-7-completion">2. Решение (cycle 7 completion)<a class="headerlink" href="#2-cycle-7-completion" title="Permanent link">&para;</a></h2>
+<p>Composition-layer wiring в <code>setup_infra/lifecycle.py</code>:
+1. <strong><code>_build_temporal_activities()</code></strong> — новый helper. Создаёт
+   <code>ActivityBridge</code>, вызывает <code>register_langgraph_checkpoint_activities(bridge)</code>,
+   затем <code>bridge.decorate()</code> (для <code>@activity.defn</code> маркеров) и
+   возвращает список activity-callable. Graceful degradation:
+   <code>ImportError</code> activity_bridge или <code>RuntimeError</code> temporalio
+   → <code>[]</code> (Worker стартует без checkpoint activities).
+2. <strong><code>_start_temporal_worker_runtime_with_activities()</code></strong> —
+   wrapper вокруг <code>start_temporal_worker_runtime(activities=...)</code>.
+3. <strong><code>starting_operations</code></strong> — заменён entry <code>start_temporal_worker_runtime</code>
+   на wrapper (cycle 1 D-A8-04 entry остался, но теперь через wrapper).</p>
+<p><code>infrastructure/workflow/temporal_worker_runtime.py</code> уже имеет
+kw-only <code>activities</code> параметр (cycle 28 partial fix); cycle 7
+НЕ модифицирует этот файл (см. diff stat — touched только
+<code>lifecycle.py</code>).</p>
+<hr />
+<h2 id="3">3. Изменённые файлы<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Изменения</th>
+<th>LOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/plugins/composition/setup_infra/lifecycle.py</code></td>
+<td>+74 (build fn + wrapper + entry swap + D-AUDIT-704 docstring)</td>
+<td>+74 / -3</td>
+</tr>
+<tr>
+<td><code>tests/workflow/test_d_audit_704_activity_bridge_wired.py</code></td>
+<td>NEW: 9 tests (3 уровня: builder / wrapper / runtime param)</td>
+<td>+252 / -0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total: 1 source file + 1 new test file, 326 / 3 LOC.</strong>
+2 atomic правки (1 source + 1 test file).</p>
+<p><strong>Note:</strong> <code>temporal_worker_runtime.py</code> уже содержит kw-only
+<code>activities</code> параметр (cycle 28 partial fix в <code>ea8c3cae</code>).
+Cycle 7 не дублирует эти изменения — изменяет только
+<code>lifecycle.py</code> (composition layer, где dsl-импорты разрешены).</p>
+<hr />
+<h2 id="4">4. Тесты<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p><code>tests/workflow/test_d_audit_704_activity_bridge_wired.py</code> — 9 tests:</p>
+<table>
+<thead>
+<tr>
+<th>Класс</th>
+<th>Тест</th>
+<th>Что проверяет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestBuildTemporalActivities</code></td>
+<td><code>test_returns_two_checkpoint_activities</code></td>
+<td><code>_build_temporal_activities()</code> → 2 activities (get + put)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>test_registers_langgraph_checkpoint_activities</code></td>
+<td><code>register_langgraph_checkpoint_activities(bridge)</code> + <code>bridge.decorate()</code> вызваны</td>
+</tr>
+<tr>
+<td></td>
+<td><code>test_decorate_failure_returns_empty_list</code></td>
+<td><code>RuntimeError</code> от <code>bridge.decorate</code> → <code>[]</code> (graceful)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>test_activity_bridge_import_failure_returns_empty_list</code></td>
+<td><code>ImportError</code> activity_bridge → <code>[]</code> (graceful)</td>
+</tr>
+<tr>
+<td><code>TestWrapperInStartingOperations</code></td>
+<td><code>test_starting_operations_uses_wrapper</code></td>
+<td>entry в <code>starting_operations</code> — wrapper (async)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>test_wrapper_calls_register_and_passes_activities</code></td>
+<td>wrapper зовёт <code>_build_temporal_activities</code> → <code>start_temporal_worker_runtime(activities=...)</code></td>
+</tr>
+<tr>
+<td><code>TestStartTemporalWorkerRuntimeActivitiesParam</code></td>
+<td><code>test_activities_propagates_to_worker</code></td>
+<td>kw-only <code>activities=[...]</code> → Worker(...).activities</td>
+</tr>
+<tr>
+<td></td>
+<td><code>test_default_activities_is_empty_list</code></td>
+<td>default (no kwarg) → <code>[]</code> (cycle 1 backward-compat)</td>
+</tr>
+<tr>
+<td>(module-level)</td>
+<td><code>test_checkpoint_activities_identity_in_bridge</code></td>
+<td>identity-match: <code>register_langgraph_checkpoint_activities</code> сохраняет reference к <code>_langgraph_checkpoint_*</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test output</strong> (<code>.venv/bin/python -m pytest tests/workflow/test_d_audit_704_activity_bridge_wired.py</code>):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tests/workflow/test_d_audit_704_activity_bridge_wired.py
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  TestBuildTemporalActivities::test_returns_two_checkpoint_activities PASSED
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  TestBuildTemporalActivities::test_registers_langgraph_checkpoint_activities PASSED
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  TestBuildTemporalActivities::test_decorate_failure_returns_empty_list PASSED
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  TestBuildTemporalActivities::test_activity_bridge_import_failure_returns_empty_list PASSED
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  TestWrapperInStartingOperations::test_starting_operations_uses_wrapper PASSED
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  TestWrapperInStartingOperations::test_wrapper_calls_register_and_passes_activities PASSED
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  TestStartTemporalWorkerRuntimeActivitiesParam::test_activities_propagates_to_worker PASSED
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  TestStartTemporalWorkerRuntimeActivitiesParam::test_default_activities_is_empty_list PASSED
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  test_checkpoint_activities_identity_in_bridge PASSED
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>============================== 9 passed in 3.89s ==============================
+</span></code></pre></div>
+<h3 id="cycle-1-regression-d-a8-04-77-pass">Cycle-1 regression (D-A8-04): 7/7 PASS<a class="headerlink" href="#cycle-1-regression-d-a8-04-77-pass" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tests/unit/infrastructure/workflow/test_temporal_worker_runtime.py
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  TestTemporalWorkerRuntimeCreation::test_worker_creation_with_classes PASSED
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  TestTemporalWorkerRuntimeCreation::test_worker_creation_no_classes_skips_registration PASSED
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  TestTemporalWorkerRuntimeCreation::test_start_stop_lifecycle PASSED
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  TestTemporalWorkerRuntimeCreation::test_stop_is_idempotent PASSED
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  TestTemporalWorkerRuntimeCreation::test_double_start_raises PASSED
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  TestStartTemporalWorkerRuntimeFeatureFlag::test_feature_flag_disabled_skips_start PASSED
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  TestStartTemporalWorkerRuntimeFeatureFlag::test_feature_flag_enabled_starts_worker PASSED
+</span></code></pre></div>
+<p>Backward-compat: <code>test_feature_flag_enabled_starts_worker</code> по-прежнему
+проверяет <code>kwargs["activities"] == []</code> (default path), и тест зелёный.</p>
+<h3 id="langgraph-checkpoint-test-suite-1313-pass">Существующий LangGraph checkpoint test suite: 13/13 PASS<a class="headerlink" href="#langgraph-checkpoint-test-suite-1313-pass" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>tests/unit/dsl/workflow/compiler/test_langgraph_checkpoint.py
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  ... 13 tests (get / put / register / compile_agent_invoke_step durable)
+</span></code></pre></div>
+<h3 id="full-brief-scope-30-pass-1-pre-existing-fail-4-skipped">Full brief scope: 30 PASS, 1 PRE-EXISTING FAIL, 4 skipped<a class="headerlink" href="#full-brief-scope-30-pass-1-pre-existing-fail-4-skipped" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>.venv/bin/python -m pytest tests/unit/dsl/workflow/compiler/ tests/workflow/ tests/unit/infrastructure/workflow/test_temporal_worker_runtime.py
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>============================= 30 passed, 1 failed, 4 skipped ==============================
+</span></code></pre></div>
+<p><strong>1 failure</strong> — <code>test_step_compilers.py::test_sensor_step_returns_truthy_first_iteration</code> —
+<strong>PRE-EXISTING</strong> (regression от D-A8-10 cycle 1, не от D-AUDIT-704).
+Verified без моих изменений через <code>git stash --include-untracked</code>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>.venv/bin/python -m pytest tests/unit/dsl/workflow/compiler/ tests/workflow/
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  1 failed, 55 passed, 4 skipped  ← тот же FAIL без моих правок
+</span></code></pre></div></p>
+<p>Тест использует <code>SensorDeclaration(predicate="src.x:check", poll_interval_s=10.0)</code>
+без <code>timeout_s</code> — D-A8-10 (<code>e5dcf18c</code>) сделал <code>timeout_s</code> обязательным.
+Также <code>test_sensor_polling_caps.py:42-43</code> напрямую пишет в <code>sys.modules</code>
+без <code>monkeypatch</code> cleanup, что «разблокирует» sensor test.
+<strong>Не в scope cycle-7</strong> (правило: cycle 1+2+3+4+5+6 правки НЕ переписывать).</p>
+<hr />
+<h2 id="5-runtime-integrity-check">5. Runtime integrity check<a class="headerlink" href="#5-runtime-integrity-check" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 1. wrapper exists</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">inspect</span><span class="o">.</span><span class="n">iscoroutinefunction</span><span class="p">(</span><span class="n">lifecycle</span><span class="o">.</span><span class="n">_build_temporal_activities</span><span class="p">)</span>               <span class="c1"># True</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">inspect</span><span class="o">.</span><span class="n">iscoroutinefunction</span><span class="p">(</span><span class="n">lifecycle</span><span class="o">.</span><span class="n">_start_temporal_worker_runtime_with_activities</span><span class="p">)</span>  <span class="c1"># True</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># 2. starting_operations wired</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">entry</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(((</span><span class="n">n</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">_g</span> <span class="ow">in</span> <span class="n">lifecycle</span><span class="o">.</span><span class="n">starting_operations</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="s1">'start_temporal_worker_runtime'</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'='</span><span class="p">,</span> <span class="n">entry</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># → start_temporal_worker_runtime = _start_temporal_worker_runtime_with_activities</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># 3. start_temporal_worker_runtime signature</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">temporal_worker_runtime</span><span class="o">.</span><span class="n">start_temporal_worker_runtime</span><span class="p">)</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="c1"># → (*, activities: 'list[Any] | None' = None) -&gt; 'None'</span>
+</span></code></pre></div>
+<hr />
+<h2 id="6-gates-cycle-1-preflight-hard-rules">6. Gates (cycle-1-preflight + hard rules)<a class="headerlink" href="#6-gates-cycle-1-preflight-hard-rules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Baseline</th>
+<th>Cycle 7</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td>175/0</td>
+<td>175/0 (2278 files)</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td>27</td>
+<td>27</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Docstring gate (<code>make check-docstrings MAX_ALLOWED=0</code>)</td>
+<td>0 missing</td>
+<td>0 missing</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>uv.lock</code> churn</td>
+<td>0</td>
+<td>0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>s3.py</code> modified</td>
+<td>нет</td>
+<td>нет</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>blue_green.sh</code> modified</td>
+<td>нет</td>
+<td>нет</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>test_blue_green_switch.py</code> modified</td>
+<td>нет</td>
+<td>нет</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>gateway_adapter.py:128-129</code> modified</td>
+<td>нет</td>
+<td>нет (UNTOUCHED)</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Cycle 1+2+3+4+5+6 commits</td>
+<td>21+ atomic</td>
+<td>НЕ переписаны</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>except Exception</code> без concrete handling</td>
+<td>unchanged</td>
+<td>НЕ удалял</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Russian docstrings</td>
+<td>unchanged</td>
+<td>НЕ переводил</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Docstring-маркер <code>cycle-7/D-AUDIT-704</code></td>
+<td>n/a</td>
+<td>+3 (см. исходники)</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Working tree preflight</td>
+<td>40 entries (pre-existing)</td>
+<td>38 entries (+my 2 новых артефакта, -2 цикл-6 стираются stash'ом concurrent agent)</td>
+<td><strong>PRE-EXISTING FAIL</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Working tree FAIL — pre-existing</strong> (cycle-1+2+3+4+5+6 untracked reports
++ my new artifacts: 1 test file + 1 report dir). Не в scope cycle-7 fix.</p>
+<hr />
+<h2 id="7-hard-rules-verification">7. Hard rules verification<a class="headerlink" href="#7-hard-rules-verification" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Layer checker</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>→<span class="w"> </span>Нарушений:<span class="w"> </span><span class="m">0</span><span class="w"> </span>новых<span class="w"> </span><span class="o">(</span>файлов:<span class="w"> </span><span class="m">2278</span><span class="p">;</span><span class="w"> </span>baseline:<span class="w"> </span><span class="m">175</span><span class="w"> </span>legacy<span class="o">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Docstring gate</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span>→<span class="w"> </span>Total:<span class="w"> </span><span class="m">0</span><span class="w"> </span>missing<span class="w"> </span>docstrings<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>files<span class="w"> </span><span class="o">(</span>Files<span class="w"> </span>scanned:<span class="w"> </span><span class="m">2278</span><span class="o">)</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1"># Allowlist count</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>.security/pip-audit-allowlist.txt
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">  </span>→<span class="w"> </span><span class="m">27</span><span class="w"> </span><span class="o">(</span>no<span class="w"> </span>new<span class="w"> </span>CVE<span class="o">)</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="c1"># uv.lock</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>git<span class="w"> </span>diff<span class="w"> </span>uv.lock<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">  </span>→<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>no<span class="w"> </span>churn<span class="o">)</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="c1"># Protected files UNTOUCHED</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--<span class="w"> </span>src/backend/infrastructure/storage/s3.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">                       </span>tools/blue_green.sh<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">                       </span>tests/unit/tools/test_blue_green_switch.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">                       </span>src/backend/services/ai/gateway_adapter.py
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">  </span>→<span class="w"> </span><span class="o">(</span>empty<span class="w"> </span>—<span class="w"> </span>all<span class="w"> </span>UNTOUCHED<span class="o">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="8-docstring-cycle-7d-audit-704">8. Docstring-маркеры <code>cycle-7/D-AUDIT-704</code><a class="headerlink" href="#8-docstring-cycle-7d-audit-704" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>src/backend/plugins/composition/setup_infra/lifecycle.py</code> —
+  docstring <code>_build_temporal_activities</code> (D-AUDIT-704 fix),
+  docstring <code>_start_temporal_worker_runtime_with_activities</code>,
+  inline comment в <code>starting_operations</code>.</li>
+</ul>
+<p>Все на русском (per project rules), не переводил.</p>
+<hr />
+<h2 id="9-verdict">9. Verdict<a class="headerlink" href="#9-verdict" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Status:</strong> COMPLETE.</li>
+<li><strong>D-AUDIT-704 closed:</strong> <code>register_langgraph_checkpoint_activities</code> теперь
+  вызывается в production lifespan (через composition-layer wrapper).</li>
+<li><strong>9/9 new tests PASS</strong>, <strong>cycle-1 regression 7/7 PASS</strong>,
+  <strong>LangGraph checkpoint test suite 13/13 PASS</strong>.</li>
+<li><strong>Diff scope:</strong> 1 source file (lifecycle.py), +74 / -3 LOC, 1 new test file
+  (+252 LOC). Минимальный, ponytail-совместимый.</li>
+<li><strong>0 hard rule violations.</strong> No regressions в cycle 1+2+3+4+5+6.</li>
+<li><strong>Concurrent agent coordination:</strong> cycle 28 partial fix (kw-only
+  signature в <code>temporal_worker_runtime.py</code>) сохранён нетронутым;
+  cycle 7 завершает composition-layer wiring (это minimal merge).</li>
+</ul>
+<hr />
+<p><em>Cycle 7 D-AUDIT-704 report. 1 source правка + 1 test file, 30 tests зелёных, 0 hard rule violations, 0 regressions.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

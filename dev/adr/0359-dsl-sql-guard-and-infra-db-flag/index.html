@@ -1,0 +1,1876 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0359 — Канонический SQL-guard для DSL и fail-closed flag для infra_db_query (cycle 172) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0359-sql-guard-dsl-fail-closed-flag-infra_db_query-cycle-172" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0359 — Канонический SQL-guard для DSL и fail-closed flag для infra_db_query (cycle 172)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#infra_db_query-sql-runtime-capability-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        infra_db_query: произвольный SQL без runtime capability и нерабочий runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guard был неоднородным
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Единый helper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-guard-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Guard в процессорах с произвольным SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-infra_db_query-feature-flag-default-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. infra_db_query — feature-flag, default OFF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Рабочее исполнение внутреннего SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-capability-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Capability-барьер отложен
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guard_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Известные ограничения guard'а
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Известные ограничения guard&#39;а">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guard-2-q8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расширение guard'а (гриллинг раунд 2, Q8) — файловые команды и функции
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Альтернативы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-_validate_sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант A: оставить локальные копии _validate_sql (отклонён)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-infra_db_query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант B: сразу включить infra_db_query (отклонён)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-required_capability-infra_db_query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант C: добавить required_capability только к infra_db_query (отклонён сейчас)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-sql-parser-cycle-172" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант D: сразу использовать полноценный SQL parser (отклонён для Cycle 172)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Последствия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Позитивные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Негативные и ограничения
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка после реализации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0359-sql-guard-dsl-fail-closed-flag-infra_db_query-cycle-172">ADR-0359 — Канонический SQL-guard для DSL и fail-closed flag для <code>infra_db_query</code> (cycle 172)<a class="headerlink" href="#adr-0359-sql-guard-dsl-fail-closed-flag-infra_db_query-cycle-172" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-27, cycle 172)</li>
+<li>Cycle: 172</li>
+<li>Связан с:</li>
+<li><a href="../0112-security-audit-status/">ADR-0112</a> — allowlist/escape-паттерн для SQL</li>
+<li><a href="../0109a-script-runner-dsl/">ADR-0109a</a> — fail-closed для RCE-класса DSL-шага</li>
+<li><a href="../0361-capability-enforcement-required-capability-semantics/">ADR-0361</a> — capability-барьер для SQL-процессоров (отдельная задача)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/dsl/engine/processors/_sql_validation.py</code></li>
+<li><code>src/backend/dsl/engine/processors/infra_db.py</code></li>
+<li><code>src/backend/dsl/engine/processors/db_query_external.py</code></li>
+<li><code>src/backend/dsl/engine/processors/duckdb_query.py</code></li>
+<li><code>src/backend/dsl/engine/processors/infra_clickhouse.py</code></li>
+<li><code>src/backend/dsl/engine/processors/components/databasequeryprocessor.py</code></li>
+<li><code>src/backend/dsl/engine/processors/jdbc_query.py</code></li>
+<li><code>src/backend/core/config/features/dsl.py</code></li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="infra_db_query-sql-runtime-capability-runtime"><code>infra_db_query</code>: произвольный SQL без runtime capability и нерабочий runtime<a class="headerlink" href="#infra_db_query-sql-runtime-capability-runtime" title="Permanent link">&para;</a></h3>
+<p>До Wave 13 DSL-шаг <code>infra_db_query</code> выполнял произвольный SQL к
+внутренней БД. Runtime capability-барьера у него не было: запись
+<code>capabilities=("db.read",)</code> в реестре процессора была метаданными, но
+не заменяла <code>required_capability</code>/<code>auth_check</code>.</p>
+<p>Шаг был также нерабочим в SQLAlchemy 2.x:</p>
+<ul>
+<li>в БД передавалась «сырая» строка вместо <code>sqlalchemy.text(...)</code>, из-за
+  чего runtime получал <code>ObjectNotExecutableError</code>;</li>
+<li>вызывался несуществующий у session manager метод <code>session()</code> вместо
+  <code>create_session()</code>.</li>
+</ul>
+<p>Эти дефекты и требования к исправлению зафиксированы в
+<code>src/backend/dsl/engine/processors/infra_db.py:10-27</code>.</p>
+<h3 id="guard">Guard был неоднородным<a class="headerlink" href="#guard" title="Permanent link">&para;</a></h3>
+<p>Один и тот же запрет DDL/privilege-команд и multi-statement был
+реализован копиями <code>_validate_sql</code> в <code>jdbc_query</code>,
+<code>components/databasequeryprocessor</code> и <code>infra_db</code>. При этом
+<code>db_query_external</code>, <code>duckdb_query</code> и <code>infra_clickhouse</code> вообще не
+проходили этот guard.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-helper">1. Единый helper<a class="headerlink" href="#1-helper" title="Permanent link">&para;</a></h3>
+<p>Создан канонический модуль
+<code>src/backend/dsl/engine/processors/_sql_validation.py</code> с API
+<code>FORBIDDEN_SQL</code> и <code>validate_sql()</code> (строки 1-48).</p>
+<p><code>validate_sql()</code>:</p>
+<ul>
+<li>запрещает multi-statement (<code>;</code> внутри запроса);</li>
+<li>запрещает команды <code>DROP</code>, <code>ALTER</code>, <code>TRUNCATE</code>, <code>CREATE</code>, <code>GRANT</code>,
+  <code>REVOKE</code>;</li>
+<li>сравнивает первое слово запроса с allowlist запрещённых команд.</li>
+</ul>
+<p>Запрещённый набор и правила проверки находятся в
+<code>src/backend/dsl/engine/processors/_sql_validation.py:26-48</code>.</p>
+<p>Три бывшие копии теперь используют общий helper:
+<code>src/backend/dsl/engine/processors/jdbc_query.py:64-93</code>,
+<code>src/backend/dsl/engine/processors/components/databasequeryprocessor.py:48-58</code>,
+<code>src/backend/dsl/engine/processors/infra_db.py:137-141</code>.</p>
+<h3 id="2-guard-sql">2. Guard в процессорах с произвольным SQL<a class="headerlink" href="#2-guard-sql" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Процессор</th>
+<th>Проверка до обращения к БД</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>infra_db_query</code></td>
+<td><code>src/backend/dsl/engine/processors/infra_db.py:125-151</code></td>
+</tr>
+<tr>
+<td><code>db_query_external</code></td>
+<td><code>src/backend/dsl/engine/processors/db_query_external.py:108-129</code></td>
+</tr>
+<tr>
+<td><code>duckdb_query</code></td>
+<td><code>src/backend/dsl/engine/processors/duckdb_query.py:89-105</code></td>
+</tr>
+<tr>
+<td><code>infra_clickhouse_query</code></td>
+<td><code>src/backend/dsl/engine/processors/infra_clickhouse.py:45-58</code></td>
+</tr>
+</tbody>
+</table>
+<p>Процессоры с фиксированным SQL не требуют этого guard'а: они не дают
+caller'у задать произвольное выражение. При нарушении guard процессор
+вызывает <code>exchange.fail(...)</code> и выходит <strong>до</strong> открытия сессии или
+выполнения запроса.</p>
+<h3 id="3-infra_db_query-feature-flag-default-off">3. <code>infra_db_query</code> — feature-flag, default OFF<a class="headerlink" href="#3-infra_db_query-feature-flag-default-off" title="Permanent link">&para;</a></h3>
+<p>Добавлен <code>feature_flags.infra_db_query_enabled</code> с <code>default=False</code>
+(<code>src/backend/core/config/features/dsl.py:180-194</code>). Flag зарегистрирован
+в <code>tools/checks/feature_flag_registry.toml:61</code>.</p>
+<p>Если flag выключен или не может быть прочитан, процессор fail-closed:
+логирует ошибку, помечает exchange как failed и не выполняет ни одного
+SQL-вызова
+(<code>src/backend/dsl/engine/processors/infra_db.py:92-107</code>,
+<code>src/backend/dsl/engine/processors/infra_db.py:125-135</code>). Это тот же
+fail-closed принцип, что применён к RCE-классу <code>script_runner</code>
+(<code>src/backend/dsl/engine/processors/script_runner.py:1-22</code>).</p>
+<h3 id="4-sql">4. Рабочее исполнение внутреннего SQL<a class="headerlink" href="#4-sql" title="Permanent link">&para;</a></h3>
+<p>При включённом flag и успешной валидации <code>infra_db_query</code>:</p>
+<ul>
+<li>получает internal session manager через DI;</li>
+<li>открывает сессию через <code>create_session()</code>;</li>
+<li>выполняет <code>session.execute(text(sql), params)</code>;</li>
+<li>для <code>SELECT</code> возвращает <code>list[dict]</code>, для DML коммитит и возвращает
+  <code>rowcount</code>.</li>
+</ul>
+<p>Реализация: <code>src/backend/dsl/engine/processors/infra_db.py:143-157</code>.
+Параметры значений передаются bind-параметрами, а не конкатенацией.</p>
+<h3 id="5-capability-">5. Capability-барьер отложен<a class="headerlink" href="#5-capability-" title="Permanent link">&para;</a></h3>
+<p><code>required_capability</code> намеренно не добавлен: текущий runtime
+authorization-путь deny-all, поэтому такое требование сделало бы шаг
+недоступным для всех. Это явно зафиксировано в
+<code>src/backend/dsl/engine/processors/infra_db.py:29-34</code> и
+<code>src/backend/dsl/engine/processors/db_query_external.py:108-115</code>.
+Capability-решение вынесено в <a href="../0361-capability-enforcement-required-capability-semantics/">ADR-0361</a>.</p>
+<h2 id="guard_1">Известные ограничения guard'а<a class="headerlink" href="#guard_1" title="Permanent link">&para;</a></h2>
+<p>Текущий guard проверяет только первое слово
+(<code>src/backend/dsl/engine/processors/_sql_validation.py:43-48</code>). Поэтому
+он не ловит:</p>
+<ul>
+<li>запрещённую команду с предшествующим комментарием, например
+  <code>/*x*/DROP TABLE users</code>;</li>
+<li>вложенную запись в CTE, например
+  <code>WITH x AS (DELETE FROM users RETURNING *) SELECT * FROM x</code>.</li>
+</ul>
+<p>Это осознанный потолок текущего решения. Ближайший апгрейд — SQL
+parse-уровень или read-only роль БД.</p>
+<p>Для DuckDB guard также не ограничивает файловые операции
+<code>read_csv</code>, <code>COPY TO</code> и <code>ATTACH</code>; риск явно отмечен в
+<code>src/backend/dsl/engine/processors/duckdb_query.py:17-22</code>.</p>
+<h3 id="guard-2-q8">Расширение guard'а (гриллинг раунд 2, Q8) — файловые команды и функции<a class="headerlink" href="#guard-2-q8" title="Permanent link">&para;</a></h3>
+<p><strong>Согласовано владельцем.</strong> <code>FORBIDDEN_SQL</code> дополнена командами
+<code>ATTACH</code>, <code>DETACH</code>, <code>COPY</code>, <code>INSTALL</code>, <code>LOAD</code>, <code>EXPORT</code>, <code>IMPORT</code> — они дают
+доступ к файловой системе (PostgreSQL: <code>COPY ... FROM '/etc/passwd'</code>;
+DuckDB: <code>ATTACH</code>/<code>COPY TO</code>) либо тянут удалённые модули.</p>
+<p>Дополнительно запрещены <strong>файловые функции</strong> (отдельный публичный набор
+<code>FORBIDDEN_FUNCTIONS</code>): <code>read_csv</code>, <code>read_csv_auto</code>, <code>read_parquet</code>,
+<code>read_json</code>, <code>read_json_auto</code>, <code>glob</code>.</p>
+<p>Поиск запрещённых слов идёт <strong>по всему SQL</strong>, а не только по первому слову:
+перед сканированием вырезаются строковые литералы (<code>'…'</code>, <code>"…"</code>, <code>`…`</code>,
+<code>$tag$…$tag$</code>, <code>$$…$$</code>) и комментарии (<code>--…</code>, <code>/*…*/</code>), поэтому значение
+<code>'copy'</code> в условии не считается командой. Ошибки сохраняют прежние тексты
+(<code>SQL command 'DROP' is not allowed</code>, <code>Multi-statement SQL is not allowed</code>),
+для функций — новая формулировка <code>SQL function 'read_csv' is not allowed</code>.</p>
+<p><strong>Остаточный предел</strong> (тот же класс, что и раньше): вложенные CTE
+(<code>WITH x AS (DELETE …)</code>) и команды в комментариях не ловятся; неявное чтение
+файла в DuckDB через <code>FROM 'data.csv'</code> (без функции) — тоже; динамические имена
+функций не разбираются. Апгрейд — SQL parse-уровень или read-only роль БД.</p>
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="a-_validate_sql">Вариант A: оставить локальные копии <code>_validate_sql</code> (отклонён)<a class="headerlink" href="#a-_validate_sql" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён:</strong> копии расходились по набору правил и не
+покрывали <code>db_query_external</code>, <code>duckdb_query</code> и <code>infra_clickhouse</code>.
+Единый helper убирает дрейф и делает guard одинаковым для всех
+SQL-процессоров.</p>
+<h3 id="b-infra_db_query">Вариант B: сразу включить <code>infra_db_query</code> (отклонён)<a class="headerlink" href="#b-infra_db_query" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён:</strong> произвольный SQL к внутренней БД имеет тот же
+класс риска, что и произвольное выполнение кода. Default-OFF и
+fail-closed дают явный операционный переключатель вместо неявного
+включения опасной возможности.</p>
+<h3 id="c-required_capability-infra_db_query">Вариант C: добавить <code>required_capability</code> только к <code>infra_db_query</code> (отклонён сейчас)<a class="headerlink" href="#c-required_capability-infra_db_query" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён сейчас:</strong> capability-путь сейчас deny-all; такой
+барьер сделал бы шаг полностью недоступным и не проверил бы SQL-семантику.
+Решение о capability вынесено в <a href="../0361-capability-enforcement-required-capability-semantics/">ADR-0361</a>.</p>
+<h3 id="d-sql-parser-cycle-172">Вариант D: сразу использовать полноценный SQL parser (отклонён для Cycle 172)<a class="headerlink" href="#d-sql-parser-cycle-172" title="Permanent link">&para;</a></h3>
+<p><strong>Почему отклонён:</strong> parser-уровень требует поддержки нескольких
+диалектов и заметно расширяет scope. Минимальный общий guard закрывает
+известные DDL/privilege/multi-statement случаи, а его предел явно
+документирован.</p>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Позитивные<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>infra_db_query</code> выключен по умолчанию и гарантированно не ходит в БД
+  при OFF.</li>
+<li>Внутренний SQL теперь действительно исполняется через поддерживаемый
+  API session manager и SQLAlchemy <code>text()</code>.</li>
+<li>Multi-statement и DDL/privilege-команды отклоняются единообразно и
+  до похода в БД.</li>
+<li>Guard и bind-параметры не зависят от capability-пути.</li>
+</ul>
+<h3 id="_6">Негативные и ограничения<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Guard остаётся лексическим, а не синтаксическим.</li>
+<li>DuckDB-путь сохраняет доступ к файловой системе.</li>
+<li>Capability-барьера у SQL-процессоров пока нет; это отдельное
+  незакрытое решение <a href="../0361-capability-enforcement-required-capability-semantics/">ADR-0361</a>.</li>
+<li>Включение <code>infra_db_query</code> требует явного runtime-решения оператора.</li>
+</ul>
+<h2 id="_7">Проверка после реализации<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_infra_db_query.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>tests/unit/dsl/test_db_query_external.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>tests/unit/dsl/test_duckdb_query_smoke.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_jdbc_query.py<span class="w"> </span>-q
+</span></code></pre></div>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../0112-security-audit-status/">ADR-0112</a> — allowlist + escape как
+  defence-in-depth для SQL.</li>
+<li><a href="../0109a-script-runner-dsl/">ADR-0109a</a> — precedent fail-closed для
+  DSL-шага с RCE-классом риска.</li>
+<li><a href="../0361-capability-enforcement-required-capability-semantics/">ADR-0361</a> — capability-барьер для SQL-процессоров.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2709 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Domain Audit — Бизнес-логика (extensions/**) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#domain-audit-extensions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Domain Audit — Бизнес-логика (extensions/**)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope и «не проверено»
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope и «не проверено»">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-in-scope-grepstatic-ast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 In-scope (проверено прочтением/grep/static AST)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Не проверено
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-di-registry-dead-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 — DI registry dead-link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-saga-import-dead-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 — Saga import dead-link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-fail-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 — Fail-OPEN кредитный скоринг
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-004-fail-open-osint-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-004 — Fail-OPEN OSINT-агент
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-001-import-infrastructure-importlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-001 — Прямой import infrastructure через importlib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-002-soft-layer-violation-core-shim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-002 — Soft layer violation через core shim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-003-orders_dslpy-disconnected-from-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-003 — orders_dsl.py disconnected from runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-004-workflow-yaml-dead-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-004 — Workflow YAML dead references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-001-todo-docstrings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-001 — Устаревшие TODO в docstrings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-002-repositories-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-002 — Repositories в extensions не используются
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-003-skb-client-production-caller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-003 — SKB client без production caller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-004-todo-manifest-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-004 — TODO в manifest header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-005-workflow-yaml-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-005 — Workflow YAML test не проверяет резолв функций
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-001-_make_handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-001 — Дублирование _make_handler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-001-v15-gap-slice-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-001 — V15 GAP Slice 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-002-workflow-yaml-ai-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-002 — Workflow YAML для AI-примеров без функций
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Contradictions / overlaps to flag">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c1-orders_dsl-orders_saga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C1. Расхождение orders_dsl ↔ orders_saga
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c2-get_file_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C2. get_file_service через два сломанных пути
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3-test_repository_patternpy-vs-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C3. test_repository_pattern.py vs реальная imports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c4-capability-declaration-vs-actual-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4. Capability declaration vs actual usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c5-_make_handler-p3-001-copy-paste-helper-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C5. _make_handler дубликат (см. P3-001) — типичный copy-paste при отсутствии helper в core.
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Readiness score 0–100
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Readiness score 0–100">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Формула
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Подсчёт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Обоснование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Итог
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Recommended next tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Recommended next tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 1 (блокеры запуска)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-architecture-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 2 (architecture cleanup)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-tests-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 3 (tests / docs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Commands run
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Commands run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-repo-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Repo discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-static-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Static analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-di-registry-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 DI registry verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-cross-module-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Cross-module consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-import-graph-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Import-graph verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-module-count-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Module-count summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-test-execution-missing-dep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Test execution (не удалось — missing dep)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-static-ast-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 Static AST walk
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Сводка
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="domain-audit-extensions">Domain Audit — Бизнес-логика (extensions/**)<a class="headerlink" href="#domain-audit-extensions" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Phase 1 / Cycle 1 / Swarm audit (2026-08-06)
+Analyst: independent reviewer (Business Logic domain)
+Scope: <code>extensions/**</code> + tests внутри <code>extensions/**</code>
+Baseline: <code>b69d6b49bc62918a02e47dc20ab81615fd8500b1</code>
+Rules (from AGENTS.md / system prompt, condensed): Python 3.14+, async-first, русские docstrings/comments, бизнес-логика только в <code>extensions/</code>, EIP/Camel-like DSL, fail-closed security, layered architecture.</p>
+</blockquote>
+<hr />
+<h2 id="1-scope">1. Scope и «не проверено»<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<h3 id="11-in-scope-grepstatic-ast">1.1 In-scope (проверено прочтением/grep/static AST)<a class="headerlink" href="#11-in-scope-grepstatic-ast" title="Permanent link">&para;</a></h3>
+<ul>
+<li>11 plugin.toml: <code>core_admin</code>, <code>core_entities/{files,orderkinds,orders,users}</code>, <code>credit_pipeline</code>, <code>dadata</code>, <code>example_plugin</code>, <code>osint_agent</code>, <code>skb</code>, <code>test_plug</code>.</li>
+<li>117 <code>.py</code> файлов, 5 768 LOC, 20 test-файлов в extensions/.</li>
+<li>4 YAML workflow: <code>extensions/credit_pipeline/workflows/*.workflow.yaml</code>.</li>
+<li>Все доменные модули каждого extension: <code>plugin.py</code>, <code>admin.py</code>, <code>domain/</code>, <code>services/</code>, <code>repositories/</code>, <code>schemas/</code>, <code>workflows/</code>, <code>functions/</code>, <code>tests/</code>.</li>
+<li>DI registry, который extensions используют косвенно: <code>src/backend/core/di/module_registry.py</code>, <code>src/backend/core/di/providers/db.py</code>, <code>src/backend/core/di/module_registry_extensions.py</code>.</li>
+<li>Потребители extensions в <code>src/</code>: <code>src/backend/plugins/composition/{workflow,service}_setup.py</code>, <code>src/backend/utilities/admin_panel/setup_admin.py</code>, <code>src/backend/infrastructure/database/migrations/env.py</code>, <code>src/backend/dsl/commands/setup/registers_domains.py</code> (только import-graph).</li>
+</ul>
+<h3 id="12">1.2 Не проверено<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Runtime-флоу под нагрузкой и в Temporal runtime — статический аудит.</li>
+<li>Качество prompts в <code>extensions/osint_agent/functions/osint_workflow.py::OSINT_REPORT_TEMPLATE</code> — нет golden-test для LLM-output.</li>
+<li>Точные правила <code>BasePlugin.on_register_repositories/processors</code> — проверял поверхностно (deferred у <code>credit_pipeline</code>).</li>
+<li>Multi-tenant <code>CapabilityGate.check_tenant</code> — упоминается в <code>example_plugin/plugin.toml</code> как «Slice 1» (только имя), runtime-test отсутствует в extensions/.</li>
+<li>Код <code>src/backend/services/integrations/skb.py</code> (читал только шапку).</li>
+<li>Тесты в <code>extensions/credit_pipeline/tests/test_actions_registration.py</code> и др. <strong>не запускал</strong> (среда без <code>email-validator</code>; см. §10). Проверял AST/grep.</li>
+<li><code>extensions/skb/services/waf_route.py</code> — прочитан полностью (32 LOC, pure function), дальнейшее не нужно.</li>
+<li><code>extensions/credit_pipeline/services/clients/__init__.py</code> — прочитан, empty <code>__all__</code>.</li>
+</ul>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Что подтверждено</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>Capability gates объявлены в plugin.toml</strong> для всех реальных extensions (net.outbound на конкретные домены, db.read/write на конкретные ресурсы, mq.publish с glob).</td>
+<td><code>extensions/credit_pipeline/plugin.toml:25-37</code>, <code>extensions/core_entities/{files,orderkinds,orders,users}/plugin.toml</code>, <code>extensions/osint_agent/plugin.toml:13-17</code>.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Никаких прямых <code>from src.backend.infrastructure</code>/<code>from src.backend.services</code> в extensions/</strong>. Все импорты extension-кода из <code>src.backend.{core,dsl,schemas,utilities}</code> + <code>extensions.&lt;peer&gt;</code>.</td>
+<td><code>grep -E "^(from|import) (gd_integration_tools\.infrastructure\|src\.backend\.infrastructure\|infrastructure\.)" extensions/</code> → 0 hits. <code>grep "^(from\|import) (gd_integration_tools\.services\|src\.backend\.services\|services\.)"</code> → 0 hits.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Domain-модели используют <code>TenantMixin</code></strong> (multi-tenant isolation на уровне SQLAlchemy) для 4/4 core_entities.</td>
+<td><code>extensions/core_entities/orders/domain/models.py:17</code>, <code>users/.../models.py:32</code>, <code>files/.../models.py:15</code>, <code>orderkinds/.../models.py:19</code>.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong><code>test_repository_pattern.py</code> проверяет facade-boundary</strong> (<code>infrastructure.repositories.base</code> не должно встречаться в исходнике репозитория).</td>
+<td><code>extensions/core_entities/{files,orderkinds,orders}/tests/test_repository_pattern.py</code>.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Real business logic в <code>extensions/credit_pipeline/agents/__init__.py</code></strong> — три полноценных async-агента (scoring, parser, decision), не stubs (<code>stub: False</code>), с <code>model_version</code> маркером.</td>
+<td><code>extensions/credit_pipeline/agents/__init__.py:53-191</code> (191 LOC, реальные DTI-вычисления и нормализация).</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><strong><code>extensions/osint_agent/functions/osint_workflow.py</code></strong> реализует полный pipeline: валидация ИНН через <code>core.dsl.helpers.banking.validate_inn</code> (через core facade), 3 типа поисковых запросов, парсер отчёта.</td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:1-340</code> (340 LOC).</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><strong>Workflow DSL usage</strong> в <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> (saga, sensor, sleep, sub_workflow). Корректно использует <code>WorkflowBuilder</code> из <code>src/backend/dsl/workflow/builder/__init__.py</code>.</td>
+<td><code>extensions/core_entities/orders/workflows/orders_dsl.py:169-343</code> (370 LOC).</td>
+</tr>
+<tr>
+<td>S8</td>
+<td><strong>User/Order/OrderKind services корректно наследуют <code>BaseService</code></strong> из core.</td>
+<td><code>extensions/core_entities/users/services/users.py:47-49</code>, <code>extensions/core_entities/orders/services/orders.py:47-51</code>.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td><strong>Argon2id password hashing</strong> в <code>User</code> (замена устаревшего passlib), OWASP-параметры в <code>_get_password_hasher()</code>.</td>
+<td><code>extensions/core_entities/users/domain/models.py:26-50</code>.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td><strong>Пароли LDAP auto-provisioning</strong> через <code>AdDirectoryClient</code> с get-or-create + sync attrs.</td>
+<td><code>extensions/core_entities/users/services/users.py:176-313</code> (138 LOC реальной логики).</td>
+</tr>
+<tr>
+<td>S11</td>
+<td><strong>Backward-compat shim с <code>DeprecationWarning</code></strong> в <code>src/backend/services/io/files.py</code> (legacy → extension) — соответствует R-V15-16 миграции.</td>
+<td><code>src/backend/services/io/files.py:14-19</code>.</td>
+</tr>
+<tr>
+<td>S12</td>
+<td><strong>Schemas-only extensions</strong> (<code>core_admin</code>, <code>dadata</code>, <code>skb</code>) — минимальный <code>SchemasOnlyEntry</code> без логики, чисто Pydantic. Соответствует <code>S168 W17 P2-10</code>.</td>
+<td><code>extensions/core_admin/schemas_only.py</code>, <code>extensions/dadata/schemas_only.py</code>, <code>extensions/skb/schemas_only.py</code> (все по 5 LOC).</td>
+</tr>
+<tr>
+<td>S13</td>
+<td><strong><code>OrderKindRepository</code> корректно изолирован</strong> в <code>extensions/core_entities/orderkinds/repositories/orderkinds.py:11</code> через <code>core.repositories.base</code>.</td>
+<td>Verified AST.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td><strong>Тесты покрывают plugin lifecycle</strong> (BasePlugin subclass, on_load/on_shutdown) для всех core_entities plugins.</td>
+<td><code>extensions/core_entities/{files,orderkinds,orders,users}/tests/test_plugin_*.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-findings-table">3. Findings table<a class="headerlink" href="#3-findings-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>path:line</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001</td>
+<td><strong>P0</strong></td>
+<td><code>src/backend/core/di/module_registry.py:136-137</code> + <code>src/backend/core/di/providers/db.py:53-58</code></td>
+<td><code>repos.files</code> и <code>repos.orders</code> маппятся на несуществующие <code>src.backend.infrastructure.repositories.{files,orders}</code>. <code>get_file_repo_provider()</code> и <code>repos.orders</code> → <code>ModuleNotFoundError</code> в runtime. <strong>Ломает composition root</strong> (<code>service_setup.register_all_services</code>).</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-002</td>
+<td><strong>P0</strong></td>
+<td><code>src/backend/plugins/composition/workflow_setup.py:76-83</code></td>
+<td>Импортирует <code>extensions.core_entities.orders.workflows.orders_saga.build_orders_saga_workflow</code> и <code>extensions.credit_pipeline.workflows.payments_saga.build_payments_saga_workflow</code> — <strong>оба модуля не существуют</strong>. При <code>WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED=true</code> → <code>ModuleNotFoundError</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-003</td>
+<td><strong>P0</strong></td>
+<td><code>extensions/credit_pipeline/agents/__init__.py:84-94</code> (<code>scoring_agent</code>)</td>
+<td><strong>Fail-OPEN в кредитном скоринге</strong>: если нет <code>income</code>/<code>amount</code> → <code>base_score = 750</code> (LOW risk). В реальном кредитном конвейере это означает выдачу кредита неизвестному клиенту. Маркер <code>stub: False</code> маскирует это как production-ready.</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-004</td>
+<td><strong>P0</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:309-313, 333-334</code></td>
+<td><strong>Fail-OPEN в OSINT-агенте</strong>: при исключении в <code>_search_multi_provider</code> результаты молча обнуляются; при сбое LLM-gateway <code>raw_text = prompt</code> (т.е. template возвращается как «отчёт»). Отчёт проходит валидацию (<code>validate_report</code>) без реальных данных.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-001</td>
+<td><strong>P1</strong></td>
+<td><code>extensions/core_entities/orders/services/orders.py:44, 413</code></td>
+<td><strong>Прямой импорт infrastructure layer</strong> через <code>importlib.import_module("src.backend.infrastructure.external_apis.s3")</code>. Dynamic-import обходит AST-линтер. Нарушает инвариант <code>extensions → only core + capability-checked facades</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-002</td>
+<td><strong>P1</strong></td>
+<td><code>extensions/core_entities/orders/services/orders.py:22</code>, <code>extensions/core_entities/orderkinds/services/orderkinds.py:15</code></td>
+<td><strong>Soft layer violation</strong>: импорт из <code>src.backend.core.integrations.skb</code> — это re-export shim <code>src.backend.services.integrations.skb</code>. Документировано (ADR-0207), но формально это мост из extensions в services через core.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-003</td>
+<td><strong>P1</strong></td>
+<td><code>extensions/core_entities/orders/workflows/orders_dsl.py:370 LOC</code></td>
+<td><code>build_all_order_workflows()</code> определён, <strong>не вызывается ни одним продьюсером в <code>src/</code></strong> (production использует отсутствующий <code>orders_saga</code> из P0-002). Extension не регистрирует workflow через lifecycle-hook <code>on_register_workflows</code> — модуль изолирован от runtime.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-004</td>
+<td><strong>P1</strong></td>
+<td><code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml:22, 30, 43</code></td>
+<td>YAML workflow ссылается на несуществующие функции: <code>extensions.credit_pipeline.services.clients.skb:fetch_for_workflow</code> (нет в skb.py: только <code>get_request_kinds/create_request/get_result</code>), <code>extensions.credit_pipeline.functions.publish:emit_decision</code> (модуль <code>publish.py</code> отсутствует целиком). Workflow-loader сломается при попытке резолва.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-001</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/credit_pipeline/functions/__init__.py:3</code>, <code>routes/__init__.py:3</code>, <code>services/clients/__init__.py:3</code>, <code>workflows/__init__.py:3</code></td>
+<td>TODO-комментарии в scaffold-docstring, упоминающие Sprint 8+ Team T3 как план. Устаревший signal — большая часть из TODO выполнена (agent'ы реализованы, normalize.py создан, SKB client написан), но TODO не удалены.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-002</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/core_entities/files/repositories/files.py</code> (76 LOC), <code>extensions/core_entities/orders/repositories/orders.py</code> (108 LOC)</td>
+<td>Репозитории в extensions существуют, <strong>но не используются</strong>: services идут через <code>importlib.import_module("extensions.&lt;peer&gt;.repositories.&lt;name&gt;")</code> для orders, но через <strong>сломанный</strong> <code>get_file_repo_provider()</code> для files. После фикса P0-001 они могут стать dead code (если останется indirect через DI).</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-003</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/credit_pipeline/services/clients/skb.py:79-149</code></td>
+<td><code>CreditSKBClient</code> реализован, но <strong>используется только в собственных smoke-тестах</strong> (<code>test_skb_client_smoke.py</code>); в production нет ни одного caller (verified grep). За feature_flag (default OFF) — намеренный scaffold, но не задокументировано как таковой.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-004</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/credit_pipeline/plugin.toml:6-19</code> (header comment)</td>
+<td>TODO-список в самом manifest (SKB client, NBKI/CBR/Spark, normalize, workflow, routes, models, actions). <strong>Многие пункты выполнены</strong> (SKB client, normalize, models, actions 3 шт.), но TODO остался. Вводит в заблуждение читателя manifest.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-005</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/credit_pipeline/tests/test_workflow_yaml.py</code></td>
+<td>Smoke-test <code>credit_assessment.workflow.yaml</code> <strong>не проверяет, что <code>function:</code> ссылки резолвятся</strong> — тест проходит, хотя <code>fetch_for_workflow</code>/<code>emit_decision</code> не существуют (см. P1-004).</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-001</td>
+<td><strong>P3</strong></td>
+<td><code>extensions/credit_pipeline/plugin.py:44-58</code> + <code>extensions/osint_agent/plugin.py:48-55</code></td>
+<td><strong>Дублирование <code>_make_handler</code></strong> (action wrapper, извлекает payload из kwargs). 2 копии по ~10 LOC идентичной логики.</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-002</td>
+<td><strong>P3</strong></td>
+<td><code>extensions/core_entities/orders/services/orders.py:18</code>, <code>extensions/core_entities/users/services/users.py:...</code> (broad except pattern)</td>
+<td><code>except Exception</code> встречается 15+ раз. Часть — legitimate boundary wrapping (ServiceError). Часть в <code>_index_order_async</code> (fire-and-forget, помечено <code># noqa: BLE001</code>) — спорно, но документировано. Не блокер.</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-001</td>
+<td><strong>P4</strong></td>
+<td><code>extensions/example_plugin/plugin.toml:32-79</code></td>
+<td>Документированный V15 GAP Slice 1: только имена capabilities в <code>[[tenants]]</code>, без scope. Не реализован <code>[[tenants]]</code> блок в реальных multi-tenant extensions (<code>credit_pipeline</code>, <code>osint_agent</code>).</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-002</td>
+<td><strong>P4</strong></td>
+<td><code>extensions/credit_pipeline/workflows/*.workflow.yaml</code> (4 файла, 254 LOC суммарно)</td>
+<td><code>code_interpreter_loop</code>, <code>multi_agent_supervisor</code>, <code>rag_augmented_saga</code> ссылаются на <code>services.ai.*</code> функции, которые <strong>не существуют в extensions</strong> (README явно говорит «декларативный пример, функции — отдельный wave»). Не блокер, но <strong>не работают</strong> как real workflows.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="domain-p0-001-di-registry-dead-link">DOMAIN-P0-001 — DI registry dead-link<a class="headerlink" href="#domain-p0-001-di-registry-dead-link" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>src/backend/core/di/module_registry.py:136-137</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="s2">"repos.files"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_INFRA</span><span class="si">}</span><span class="s2">.repositories.files"</span><span class="p">,</span>       <span class="c1"># module does not exist</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s2">"repos.orders"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_INFRA</span><span class="si">}</span><span class="s2">.repositories.orders"</span><span class="p">,</span>     <span class="c1"># module does not exist</span>
+</span></code></pre></div></p>
+<p><code>repos.users</code>, <code>repos.express_*</code>, <code>repos.connector_configs</code> тоже missing, но в extensions используются только <code>files</code> и <code>orders</code>.</p>
+<p><strong>Caller</strong> (<code>src/backend/core/di/providers/db.py:53-58</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_file_repo_provider</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">if</span> <span class="s2">"file_repo"</span> <span class="ow">in</span> <span class="n">_overrides</span><span class="p">:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="k">return</span> <span class="n">_overrides</span><span class="p">[</span><span class="s2">"file_repo"</span><span class="p">]</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">module</span> <span class="o">=</span> <span class="n">resolve_module</span><span class="p">(</span><span class="s2">"repos.files"</span><span class="p">)</span>          <span class="c1"># → ImportError</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="n">module</span><span class="o">.</span><span class="n">get_file_repo</span><span class="p">()</span>
+</span></code></pre></div></p>
+<p><strong>Trigger</strong> (<code>src/backend/plugins/composition/service_setup.py:204-207</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">register_factory</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">get_order_service</span><span class="p">)</span>        <span class="c1"># uses extensions.core_entities.orders.services.orders</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">register_factory</span><span class="p">(</span><span class="s2">"files"</span><span class="p">,</span> <span class="n">get_file_service</span><span class="p">)</span>          <span class="c1"># calls get_file_repo_provider() → ModuleNotFoundError</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">register_factory</span><span class="p">(</span><span class="s2">"orderkinds"</span><span class="p">,</span> <span class="n">get_order_kind_service</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Verified runtime</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ python -c "from src.backend.core.di.providers.db import get_file_repo_provider; get_file_repo_provider()"
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ModuleNotFoundError: No module named 'src.backend.infrastructure.repositories.files'
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>$ python -c "from src.backend.core.di.module_registry import validate_modules; ..." | grep files
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  repos.files                              -&gt; src.backend.infrastructure.repositories.files
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  repos.orders                             -&gt; src.backend.infrastructure.repositories.orders
+</span></code></pre></div></p>
+<p><strong>Impact</strong>: P0 — <strong>composition root падает на старте приложения</strong>. <code>register_all_services()</code> в <code>service_setup.py</code> импортирует <code>extensions.core_entities.files.services.files.get_file_service</code>, который при первом вызове вызывает <code>get_file_repo_provider()</code> → <code>ModuleNotFoundError</code>. Это блокирует старт backend.</p>
+<p><strong>Recommendation</strong> (минимальная):
+1. Удалить <code>repos.files</code>/<code>repos.orders</code> из <code>INFRA_MODULES</code> в <code>src/backend/core/di/module_registry.py</code>.
+2. В <code>extensions/core_entities/files/services/files.py::get_file_service()</code> перейти на прямой <code>from extensions.core_entities.files.repositories.files import get_file_repo</code> (вместо сломанного <code>get_file_repo_provider()</code>).
+3. Аналогично для orders — service уже использует <code>importlib.import_module("extensions.core_entities.orders.repositories.orders")</code> (см. <code>extensions/core_entities/orders/services/orders.py:411</code>); можно просто убрать динамику.
+4. Расширения должны регистрировать свои модули через <code>register_extension_module()</code> (см. <code>src/backend/core/di/module_registry_extensions.py</code>), чтобы не зависеть от core INFRA_MODULES.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_get_file_repo_provider_returns_extension_repo"</code> — <code>get_file_repo_provider()</code> (после фикса) должен вернуть экземпляр <code>extensions.core_entities.files.repositories.files.FileRepository</code>. Также <code>python -c "from src.backend.plugins.composition.service_setup import register_all_services; register_all_services()"</code> без падения.</p>
+<hr />
+<h3 id="domain-p0-002-saga-import-dead-link">DOMAIN-P0-002 — Saga import dead-link<a class="headerlink" href="#domain-p0-002-saga-import-dead-link" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>src/backend/plugins/composition/workflow_setup.py:76-83</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">extensions.core_entities.orders.workflows.orders_saga</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">build_orders_saga_workflow</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">extensions.credit_pipeline.workflows.payments_saga</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">build_payments_saga_workflow</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Verified</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ find extensions -name "orders_saga*" -o -name "payments_saga*"
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a># пусто
+</span></code></pre></div></p>
+<p><strong>Что есть</strong>:
+* <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> (370 LOC) — другой модуль, не <code>orders_saga</code>.
+* <code>extensions/credit_pipeline/workflows/{credit_assessment,code_interpreter_loop,multi_agent_supervisor,rag_augmented_saga}.workflow.yaml</code> — четыре YAML-файла, никакого <code>payments_saga.py</code>.</p>
+<p><strong>Impact</strong>: P0 — при <code>settings.workflow.bootstrap_defaults_enabled=True</code> (флаг существует в <code>src/backend/core/config/settings.py</code> — не проверял deep, но <code>workflow_setup.py</code> ссылается на <code>settings.workflow.bootstrap_defaults_enabled</code>) <code>_bootstrap_default_declarations()</code> упадёт на <code>ImportError</code>.</p>
+<p><strong>Recommendation</strong>:
+* Либо восстановить <code>extensions.core_entities.orders.workflows.orders_saga</code> с <code>build_orders_saga_workflow()</code> (Pydantic WorkflowDeclaration).
+* Либо удалить импорт из <code>workflow_setup.py</code>, заменив на <code>from extensions.core_entities.orders.workflows.orders_dsl import build_all_order_workflows</code> (этот существует и возвращает dict).</p>
+<p><strong>Test criterion</strong>: <code>pytest -k test_bootstrap_default_declarations</code> — должен пройти без <code>ImportError</code> при любом значении флага.</p>
+<hr />
+<h3 id="domain-p0-003-fail-open">DOMAIN-P0-003 — Fail-OPEN кредитный скоринг<a class="headerlink" href="#domain-p0-003-fail-open" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/agents/__init__.py:84-94</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">base_score</span> <span class="o">=</span> <span class="mi">750</span>  <span class="c1"># Default for unknown</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">if</span> <span class="n">income</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">if</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">:</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="n">base_score</span> <span class="o">=</span> <span class="mi">800</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">elif</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">:</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="n">base_score</span> <span class="o">=</span> <span class="mi">720</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">elif</span> <span class="n">dti</span> <span class="o">&lt;</span> <span class="mf">0.7</span><span class="p">:</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="n">base_score</span> <span class="o">=</span> <span class="mi">650</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="n">base_score</span> <span class="o">=</span> <span class="mi">500</span>
+</span></code></pre></div></p>
+<p><code>scoring_agent</code> отдаёт <code>risk_class="LOW"</code> при <code>score &gt;= 700</code> (<code>apply_rules</code> в <code>extensions/credit_pipeline/functions/normalize.py:41</code>). <code>decision_agent</code> одобряет при <code>credit_score &gt;= 600</code> (<code>extensions/credit_pipeline/agents/__init__.py:39, 170</code>). <strong>Пустой/неполный payload → score 750 → APPROVE</strong>.</p>
+<p><code>stub: False</code> маркер на строке 106 явно говорит «это НЕ stub». Но фактически это rule-based placeholder (<code>s76-w1-rule-based-v1</code> model_version).</p>
+<p><strong>Impact</strong>: P0 — <strong>fail-open в финансовом домене</strong>. Плагин зарегистрирован как <code>trust_tier = "A"</code> (banking-critical, <code>extensions/credit_pipeline/plugin.toml:22</code>), capabilities для <code>*.skb-techno.ru</code> и <code>*.nbki.ru</code> уже декларированы. Если этот код достигнет production до замены на ML/SKB/НБКИ integration — silent credit approval для неизвестных клиентов.</p>
+<p><strong>Recommendation</strong>:
+1. Сделать <code>base_score</code> явным <code>0</code> (REJECT) при отсутствии обязательных полей, <strong>или</strong> поднять исключение <code>ValueError("insufficient data for scoring")</code> чтобы DSL-step упал (fail-closed по умолчанию).
+2. Удалить маркер <code>stub: False</code> или установить <code>stub: True</code> пока это rule-based placeholder.
+3. Переименовать <code>model_version</code> в <code>s76-w1-rule-based-PLACEHOLDER</code> для однозначности.</p>
+<p><strong>Test criterion</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_scoring_agent_missing_data_raises_or_rejects</span><span class="p">():</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">scoring_agent</span><span class="p">({})</span>  <span class="c1"># empty payload</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">"credit_score"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">600</span> <span class="ow">or</span> <span class="s2">"raised"</span>  <span class="c1"># не должен одобрять</span>
+</span></code></pre></div></p>
+<hr />
+<h3 id="domain-p0-004-fail-open-osint-">DOMAIN-P0-004 — Fail-OPEN OSINT-агент<a class="headerlink" href="#domain-p0-004-fail-open-osint-" title="Permanent link">&para;</a></h3>
+<p><strong>path 1</strong>: <code>extensions/osint_agent/functions/osint_workflow.py:309-313</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">results_general</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"general"</span><span class="p">])</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="o">...</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">results_general</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="o">...</span>
+</span></code></pre></div></p>
+<p>Если все три поиска упали → отчёт формируется на пустых данных.</p>
+<p><strong>path 2</strong>: <code>extensions/osint_agent/functions/osint_workflow.py:323-334</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.ai.llm_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_litellm_gateway</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">gateway</span> <span class="o">=</span> <span class="n">get_litellm_gateway</span><span class="p">()</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">gateway</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">raw_text</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">raw_text</span> <span class="o">=</span> <span class="n">prompt</span>   <span class="c1"># !!! LLM-sbой → template уходит как «отчёт»</span>
+</span></code></pre></div></p>
+<p><code>prompt</code> сам по себе валиден по <code>MAX_REPORT_LENGTH=3000</code> (<code>osint_workflow.py:67</code>) и <code>validate_report(raw_text)</code> парсит секции. <strong>Если LLM упал, отчёт содержит только шаблон — проходит валидацию как будто всё OK.</strong></p>
+<p><strong>Impact</strong>: P0 — для OSINT-агента, который используется как due-diligence по клиенту, fail-OPEN означает «выдать пустой/неверный отчёт, когда внешний API/ML упал». Это может привести к принятию бизнес-решений на невалидных данных.</p>
+<p><strong>Recommendation</strong>:
+1. Если <code>_search_multi_provider</code> упал для всех трёх запросов → поднять исключение (<code>RuntimeError("OSINT: search providers unavailable")</code>); пусть DSL-step решает retry/fallback policy.
+2. Если LLM-gateway упал → поднять исключение вместо <code>raw_text = prompt</code>.
+3. Добавить <code>validate_inn</code> check для ИНН и явный контракт: <code>if not results: raise ValueError("no search results")</code>.</p>
+<p><strong>Test criterion</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_run_osint_when_search_fails_raises</span><span class="p">():</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">with</span> <span class="n">mock</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">side_effect</span><span class="o">=</span><span class="ne">ConnectionError</span><span class="p">):</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>            <span class="k">await</span> <span class="n">run_osint</span><span class="p">({</span><span class="s2">"inn"</span><span class="p">:</span> <span class="s2">"7707083893"</span><span class="p">})</span>
+</span></code></pre></div></p>
+<hr />
+<h3 id="domain-p1-001-import-infrastructure-importlib">DOMAIN-P1-001 — Прямой import infrastructure через importlib<a class="headerlink" href="#domain-p1-001-import-infrastructure-importlib" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/core_entities/orders/services/orders.py:44, 413</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">_S3_MOD</span> <span class="o">=</span> <span class="s2">"src.backend.infrastructure.external_apis.s3"</span>  <span class="c1"># line 44</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="o">...</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">s3_service</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">_S3_MOD</span><span class="p">)</span><span class="o">.</span><span class="n">get_s3_service_dependency</span><span class="p">()</span>  <span class="c1"># line 413</span>
+</span></code></pre></div></p>
+<p>Dynamic import через <code>importlib.import_module</code> обходит AST-линтер слоёв (по комментарию в <code>src/backend/core/di/module_registry.py:72-75</code>). <strong>Это нарушение архитектурного инварианта</strong> <code>extensions → only core + capability-checked facades</code>, хоть и технически выполнимо.</p>
+<p><strong>Impact</strong>: P1 — слой нарушен; extensions напрямую зависит от infrastructure. Если <code>src/backend/infrastructure/external_apis/s3.py</code> рефакторится — ломается <code>OrderService</code> без compile-time-warning.</p>
+<p><strong>Recommendation</strong>:
+* Ввести core-facade (по образцу <code>core.integrations.web_search</code>): <code>src/backend/core/integrations/s3.py</code> с <code>get_s3_service_dependency()</code> через <code>resolve_module("external_apis.s3")</code> (как в DI-providers).
+* Extension должен импортировать только из <code>src.backend.core.integrations.s3</code>.</p>
+<p><strong>Test criterion</strong>: <code>extensions/core_entities/orders/tests/test_layer_boundary.py::test_no_direct_infra_import</code> — AST-check по <code>extensions/core_entities/orders/services/orders.py</code> не должен содержать literal <code>"src.backend.infrastructure"</code> (по аналогии с <code>test_repository_pattern.py:30-39</code>).</p>
+<hr />
+<h3 id="domain-p1-002-soft-layer-violation-core-shim">DOMAIN-P1-002 — Soft layer violation через core shim<a class="headerlink" href="#domain-p1-002-soft-layer-violation-core-shim" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/core_entities/orders/services/orders.py:22</code>, <code>extensions/core_entities/orderkinds/services/orderkinds.py:15</code>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.integrations.skb</span><span class="w"> </span><span class="kn">import</span> <span class="n">APISKBService</span><span class="p">,</span> <span class="n">get_skb_service</span>
+</span></code></pre></div></p>
+<p><code>src/backend/core/integrations/skb.py</code> — это re-export shim (<code>from src.backend.services.integrations.skb import APISKBService, get_skb_service</code>). Документировано в ADR-0207. Формально extensions → services через core-shim.</p>
+<p><strong>Impact</strong>: P1 — soft violation. Архитектурно правильный путь — <code>src/backend/core/integrations/skb.py</code> должен быть <strong>facade</strong> (как <code>core.integrations.web_search.py</code>), а не shim. Сейчас он re-export-ит класс напрямую, теряя indirection.</p>
+<p><strong>Recommendation</strong>:
+* <code>src/backend/core/integrations/skb.py</code> переписать как facade (как <code>web_search.py</code>): класс резолвится через <code>infrastructure_locator.get_skb_service_class()</code>.
+* Extensions импортируют <code>from src.backend.core.integrations.skb import APISKBService, get_skb_service</code> — сигнатура не меняется.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k test_core_integrations_skb_is_facade</code> — <code>inspect.getsource(skb_shim)</code> не содержит <code>from src.backend.services</code>.</p>
+<hr />
+<h3 id="domain-p1-003-orders_dslpy-disconnected-from-runtime">DOMAIN-P1-003 — <code>orders_dsl.py</code> disconnected from runtime<a class="headerlink" href="#domain-p1-003-orders_dslpy-disconnected-from-runtime" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> (370 LOC)</p>
+<p>Модуль определяет 5 <code>*_workflow_spec()</code> функций + <code>build_all_order_workflows()</code>. <strong>Ни один production caller в <code>src/</code></strong> (verified grep):
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$ grep -rn "orders_dsl\|build_all_order_workflows" src/
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a># пусто
+</span></code></pre></div></p>
+<p>Production код импортирует несуществующий <code>extensions.core_entities.orders.workflows.orders_saga</code> (см. P0-002). То есть:
+* <code>orders_dsl.py</code> — полноценная реализация (saga, sensor, retry, sub_workflow), но <strong>изолирована</strong>.
+* <code>orders_saga.py</code> — то, что ждёт <code>workflow_setup.py</code>, <strong>отсутствует</strong>.</p>
+<p><strong>Impact</strong>: P1 — 370 LOC бизнес-логики не доходят до runtime. Workflows из <code>orders_dsl.py</code> (5 штук) не зарегистрированы, поэтому orders full-processing pipeline работает через legacy путь, минуя Temporal durable semantics.</p>
+<p><strong>Recommendation</strong>:
+* Переименовать <code>orders_dsl.py</code> → <code>orders_saga.py</code> (соответствует ожиданию <code>workflow_setup.py</code>).
+* Или обновить <code>workflow_setup.py:76-83</code> чтобы импортировать <code>build_all_order_workflows()</code> из текущего <code>orders_dsl.py</code>.
+* Добавить <code>extensions/core_entities/orders/plugin.py::on_register_workflows()</code> hook чтобы регистрация шла через plugin lifecycle, а не composition root.</p>
+<p><strong>Test criterion</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># extensions/core_entities/orders/tests/test_workflow_dsl.py</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_build_all_order_workflows_returns_five</span><span class="p">():</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">flows</span> <span class="o">=</span> <span class="n">build_all_order_workflows</span><span class="p">()</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">flows</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"notifications.send_email"</span><span class="p">,</span> <span class="s2">"orders.create_skb"</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>                          <span class="s2">"orders.poll_skb_result"</span><span class="p">,</span> <span class="s2">"orders.send_skb_result"</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>                          <span class="s2">"orders.full_processing"</span><span class="p">}</span>
+</span></code></pre></div></p>
+<p>(Тестов для <code>orders_dsl.py</code> сейчас <strong>нет в extensions</strong> — отдельный sub-issue, см. P2-area.)</p>
+<hr />
+<h3 id="domain-p1-004-workflow-yaml-dead-references">DOMAIN-P1-004 — Workflow YAML dead references<a class="headerlink" href="#domain-p1-004-workflow-yaml-dead-references" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml:22, 30, 43</code>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">activities</span><span class="p">:</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fetch_skb_report</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">function</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extensions.credit_pipeline.services.clients.skb:fetch_for_workflow</span><span class="w">    </span><span class="c1"># не существует</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fetch_nbki_report</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="nt">function</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extensions.credit_pipeline.services.clients.skb:fetch_for_workflow</span><span class="w">    </span><span class="c1"># не существует</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">normalize_responses</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="nt">function</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extensions.credit_pipeline.functions.normalize:apply_rules</span><span class="w">           </span><span class="c1"># OK</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">publish_decision</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="nt">function</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extensions.credit_pipeline.functions.publish:emit_decision</span><span class="w">            </span><span class="c1"># модуль publish.py не существует</span>
+</span></code></pre></div></p>
+<p><strong>Verified</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>$ grep "def " extensions/credit_pipeline/services/clients/skb.py
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>def __init__, _request, _waf_route, get_request_kinds, create_request, get_result, get_credit_skb_client
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a># fetch_for_workflow — отсутствует
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>$ find extensions/credit_pipeline/functions -name "publish.py"
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a># пусто
+</span></code></pre></div></p>
+<p><strong>Impact</strong>: P1 — при runtime-регистрации workflow через <code>WorkflowCompilerRegistry.bulk_register()</code> и попытке резолва activity функций — <code>ImportError</code> для <code>fetch_for_workflow</code> и <code>emit_decision</code>.</p>
+<p><strong>Recommendation</strong>:
+1. Добавить <code>async def fetch_for_workflow(payload: dict) -&gt; dict</code> в <code>skb.py</code> (тривиальный wrapper над существующими <code>get_request_kinds/create_request/get_result</code>).
+2. Создать <code>extensions/credit_pipeline/functions/publish.py</code> с <code>async def emit_decision(payload: dict) -&gt; dict</code> (минимум — <code>logger.info("decision=%s", payload)</code>; реальная публикация — Sprint 8+).
+3. <strong>Или</strong> упростить workflow до одного <code>apply_rules</code> step'а пока нет SKB/НБКИ clients.</p>
+<p><strong>Test criterion</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># extensions/credit_pipeline/tests/test_workflow_yaml.py (расширить)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_workflow_yaml_activity_functions_resolve</span><span class="p">():</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="k">for</span> <span class="n">activity</span> <span class="ow">in</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">_WORKFLOW_PATH</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"activities"</span><span class="p">]:</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        <span class="n">mod_path</span><span class="p">,</span> <span class="n">fn_name</span> <span class="o">=</span> <span class="n">activity</span><span class="p">[</span><span class="s2">"function"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        <span class="n">mod</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">mod_path</span><span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>        <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">mod</span><span class="p">,</span> <span class="n">fn_name</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"missing </span><span class="si">{</span><span class="n">activity</span><span class="p">[</span><span class="s1">'function'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+</span></code></pre></div></p>
+<hr />
+<h3 id="domain-p2-001-todo-docstrings">DOMAIN-P2-001 — Устаревшие TODO в docstrings<a class="headerlink" href="#domain-p2-001-todo-docstrings" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/{functions,routes,services/clients,workflows}/__init__.py:3</code></p>
+<p>Все 4 файла содержат TODO-список «Sprint 8+ Team T3: реализовать X/Y/Z». Большая часть выполнена (SKB client, normalize.py, domain/models.py, actions <code>credit_pipeline.{score,parse,decide}</code>), но TODO не удалены.</p>
+<p><strong>Impact</strong>: P2 — мислид для читателя. Создаёт впечатление незавершённого scaffold, когда фактически scaffold уже далеко за пределами TODO.</p>
+<p><strong>Recommendation</strong>: убрать TODO-списки или заменить на «Status: implemented per S76 W2» с коротким changelog.</p>
+<hr />
+<h3 id="domain-p2-002-repositories-extensions">DOMAIN-P2-002 — Repositories в extensions не используются<a class="headerlink" href="#domain-p2-002-repositories-extensions" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/core_entities/files/repositories/files.py:64-75</code>, <code>extensions/core_entities/orders/repositories/orders.py:98-107</code></p>
+<p><code>get_file_repo()</code> и <code>get_order_repo()</code> определены в extensions, <strong>но <code>get_file_service()</code> идёт через <code>get_file_repo_provider()</code></strong> (сломанный P0-001), а <code>get_order_service()</code> использует <code>importlib.import_module("extensions.core_entities.orders.repositories.orders")</code> — dynamic import.</p>
+<p><strong>Impact</strong>: P2 — после фикса P0-001 нужно решить: extension-repo canonical (рекомендуется) или продолжать indirection. Текущий mix — architectural smell.</p>
+<p><strong>Recommendation</strong>: extension-repo становится canonical для своих services, инжектится напрямую (без <code>importlib</code>). См. P1-001.</p>
+<hr />
+<h3 id="domain-p2-003-skb-client-production-caller">DOMAIN-P2-003 — SKB client без production caller<a class="headerlink" href="#domain-p2-003-skb-client-production-caller" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/services/clients/skb.py:149 LOC</code></p>
+<p>Verified: <code>grep -rn "CreditSKBClient\|get_credit_skb_client" extensions/ src/backend/core/</code> — все ссылки либо внутри <code>skb.py</code>, либо в <code>test_skb_client_smoke.py</code>. <strong>В production нет ни одного caller.</strong></p>
+<p><strong>Impact</strong>: P2 — scaffold (под <code>feature_flag.credit_pipeline_v2</code>, default OFF), но не отмечен как таковой явно. 149 LOC мёртвого кода в проде.</p>
+<p><strong>Recommendation</strong>: либо задокументировать явно <code># Scaffold: gated by feature_flag.credit_pipeline_v2</code>, либо переключить feature flag default ON и подключить к реальному callsite.</p>
+<hr />
+<h3 id="domain-p2-004-todo-manifest-header">DOMAIN-P2-004 — TODO в manifest header<a class="headerlink" href="#domain-p2-004-todo-manifest-header" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/plugin.toml:6-19</code></p>
+<p>Manifest содержит inline TODO-список в комментарии header. Непосредственно перед <code>[plugin]</code>. 7 пунктов, многие выполнены.</p>
+<p><strong>Impact</strong>: P2 — manifest-header — публичный документ для PluginLoader; TODO там — сигнал «плагин scaffold».</p>
+<p><strong>Recommendation</strong>: убрать TODO или заменить на status note.</p>
+<hr />
+<h3 id="domain-p2-005-workflow-yaml-test">DOMAIN-P2-005 — Workflow YAML test не проверяет резолв функций<a class="headerlink" href="#domain-p2-005-workflow-yaml-test" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/tests/test_workflow_yaml.py:23-48</code></p>
+<p>Тест проверяет: имя, версию, наличие <code>activities</code>/<code>steps</code>/<code>compensation</code>, <code>rule_engine</code>. <strong>Не проверяет</strong>, что <code>function:</code> references резолвятся в importable модули.</p>
+<p><strong>Impact</strong>: P2 — тест зелёный при сломанном workflow (см. P1-004).</p>
+<p><strong>Recommendation</strong>: добавить <code>test_workflow_yaml_activity_functions_resolve</code> (см. P1-004).</p>
+<hr />
+<h3 id="domain-p3-001-_make_handler">DOMAIN-P3-001 — Дублирование <code>_make_handler</code><a class="headerlink" href="#domain-p3-001-_make_handler" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/plugin.py:44-58</code>, <code>extensions/osint_agent/plugin.py:48-55</code></p>
+<p>Оба файла содержат копию <code>_make_handler(agent)</code> (~10 LOC):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_make_handler</span><span class="p">(</span><span class="n">agent</span><span class="p">):</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_handler</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>        <span class="n">payload</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"payload"</span><span class="p">)</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>        <span class="k">if</span> <span class="n">payload</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>            <span class="n">payload</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>        <span class="k">return</span> <span class="k">await</span> <span class="n">agent</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="k">return</span> <span class="n">_handler</span>
+</span></code></pre></div></p>
+<p><strong>Recommendation</strong>: вынести в <code>src/backend/core/interfaces/plugin.py</code> (или новый <code>src/backend/core/dsl/helpers.py</code>) как <code>make_action_payload_wrapper(agent)</code>. Extensions импортируют из core.</p>
+<p><strong>LOC delta</strong>: −20 в extensions, +5 в core = net −15.</p>
+<p><strong>Test criterion</strong>: после рефакторинга оба существующих теста (<code>test_actions_registration.py</code>, <code>test_osint_workflow.py</code>) остаются зелёными.</p>
+<hr />
+<h3 id="domain-p4-001-v15-gap-slice-1">DOMAIN-P4-001 — V15 GAP Slice 1<a class="headerlink" href="#domain-p4-001-v15-gap-slice-1" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/example_plugin/plugin.toml:32-79</code> (комментарий-документация)</p>
+<p>Документирует что <code>[[tenants]]</code> с <code>capabilities = [...]</code> (только имена, без scope) ещё не реализован. <strong>Ни один extension не использует этот паттерн</strong> в реальности (verified grep по всем plugin.toml: ни одного <code>[[tenants]]</code> блока).</p>
+<p><strong>Recommendation</strong>: реализовать <code>[[tenants]]</code> parsing в <code>load_plugin_manifest</code> (S172+, post backlog) для extensions с <code>tenant_aware = true</code>.</p>
+<hr />
+<h3 id="domain-p4-002-workflow-yaml-ai-">DOMAIN-P4-002 — Workflow YAML для AI-примеров без функций<a class="headerlink" href="#domain-p4-002-workflow-yaml-ai-" title="Permanent link">&para;</a></h3>
+<p><strong>path</strong>: <code>extensions/credit_pipeline/workflows/{code_interpreter_loop,multi_agent_supervisor,rag_augmented_saga}.workflow.yaml</code> (159 LOC суммарно)</p>
+<p>Все ссылаются на <code>services.ai.*</code> функции (нет в extensions, нет в <code>src/backend/core/services/</code> — не проверял deep). README явно говорит:</p>
+<blockquote>
+<p>«Реализация функций — отдельный wave (вне S12 K4 W1 scope). Workflow YAML — это <strong>декларация</strong>, она не требует физического кода для парсинга и dry-run. При фактическом запуске Temporal вернёт <code>UnknownActivity</code> для несуществующих handler'ов — для S12 это OK (декларативный пример).»</p>
+</blockquote>
+<p><strong>Impact</strong>: P4 — примеры, не production workflows. Не блокер, но вводят в заблуждение если кто-то попытается их реально запустить.</p>
+<p><strong>Recommendation</strong>: переместить в <code>docs/examples/workflows/</code> или явно пометить <code># EXAMPLE ONLY — not wired to runtime</code>.</p>
+<hr />
+<h2 id="5-contradictions-overlaps-to-flag">5. Contradictions / overlaps to flag<a class="headerlink" href="#5-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<h3 id="c1-orders_dsl-orders_saga">C1. Расхождение <code>orders_dsl</code> ↔ <code>orders_saga</code><a class="headerlink" href="#c1-orders_dsl-orders_saga" title="Permanent link">&para;</a></h3>
+<p>Production ждёт <code>extensions.core_entities.orders.workflows.orders_saga</code>, extension содержит <code>orders_dsl</code>. <strong>Чей это баг — production или extension — непонятно из комментариев</strong>; нужно согласование с владельцем workflow-bootstrap.</p>
+<h3 id="c2-get_file_service">C2. <code>get_file_service</code> через два сломанных пути<a class="headerlink" href="#c2-get_file_service" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Extension <code>extensions/core_entities/files/services/files.py:59</code> использует <code>get_file_repo_provider()</code> → broken.</li>
+<li>Shim <code>src/backend/services/io/files.py:11</code> re-export-ит extension version → тоже broken.</li>
+</ul>
+<p>Оба пути ведут к одному broken <code>INFRA_MODULES["repos.files"]</code>. <strong>Чинить нужно в одном месте</strong> (<code>INFRA_MODULES</code>), но <strong>дополнительно</strong> — переключить extension на свой repo.</p>
+<h3 id="c3-test_repository_patternpy-vs-imports">C3. <code>test_repository_pattern.py</code> vs реальная imports<a class="headerlink" href="#c3-test_repository_patternpy-vs-imports" title="Permanent link">&para;</a></h3>
+<p>Все 4 файла <code>test_repository_pattern.py</code> проверяют, что <code>infrastructure.repositories.base</code> НЕ появляется в исходнике extension-репозитория. <strong>Тесты проходят</strong>. Но реальное использование идёт через DI-facade (<code>get_file_repo_provider()</code>), а facade указывает на infrastructure → <strong>indirect</strong> violation, который тест не ловит (он проверяет только AST extension-репозитория).</p>
+<h3 id="c4-capability-declaration-vs-actual-usage">C4. Capability declaration vs actual usage<a class="headerlink" href="#c4-capability-declaration-vs-actual-usage" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>extensions/credit_pipeline/plugin.toml</code> декларирует <code>db.read/db.write credit_applications</code>, <code>db.read/db.write credit_reports</code>. <strong>Ни один extension-repo не использует <code>credit_applications</code> или <code>credit_reports</code></strong> (extension-ресурсы: <code>files</code>, <code>orders</code>, <code>orderkinds</code>, <code>users</code>). Это <strong>dead capability declarations</strong> — намекает, что Sprint 8+ должен добавить эти ресурсы.</li>
+<li>Аналогично <code>*.nbki.ru</code> net.outbound — нет NBKI client (<code>services/clients/nbki.py</code> отсутствует).</li>
+</ul>
+<h3 id="c5-_make_handler-p3-001-copy-paste-helper-core">C5. <code>_make_handler</code> дубликат (см. P3-001) — типичный copy-paste при отсутствии helper в core.<a class="headerlink" href="#c5-_make_handler-p3-001-copy-paste-helper-core" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="6-readiness-score-0100">6. Readiness score 0–100<a class="headerlink" href="#6-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<h3 id="61">6.1 Формула<a class="headerlink" href="#61" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>readiness = 100
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  − 25 × (P0 count)        # каждый P0 = −25
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  − 10 × (P1 count)        # каждый P1 = −10
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  −  3 × (P2 count)        # каждый P2 = −3
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>  −  1 × (P3 count)        # каждый P3 = −1
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>  +  (strengths bonus, cap +10)
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>  clamp [0, 100]
+</span></code></pre></div>
+<h3 id="62">6.2 Подсчёт<a class="headerlink" href="#62" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>Count</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>4</td>
+<td>−100</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>4</td>
+<td>−40</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>5</td>
+<td>−15</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2</td>
+<td>−2</td>
+</tr>
+<tr>
+<td>Strengths bonus</td>
+<td>14 strengths verified</td>
+<td>+10</td>
+</tr>
+<tr>
+<td><strong>Pre-clamp</strong></td>
+<td></td>
+<td><strong>−147</strong></td>
+</tr>
+<tr>
+<td><strong>Clamped to [0, 100]</strong></td>
+<td></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="63">6.3 Обоснование<a class="headerlink" href="#63" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>4 P0 findings</strong> в одной extension-ветке (orders/files) и одном core-composition (<code>workflow_setup.py</code>). Любой из них <strong>блокирует production startup</strong>:</li>
+<li>P0-001 — composition root падает на <code>get_file_service()</code>.</li>
+<li>P0-002 — composition root падает при <code>bootstrap_defaults_enabled=true</code>.</li>
+<li>P0-003/P0-004 — fail-open в financial/diligence доменах (security/data-loss risk).</li>
+<li><strong>По правилу агента</strong> «оценка ≥80 запрещена при наличии P0/P1» — даже если бы формула давала &gt;80, пришлось бы снизить до 80 max. Текущая формула даёт <strong>0</strong> (clamp), что <strong>соответствует реальности</strong>: extension-ветка core_entities/orders+files неработоспособна в runtime.</li>
+<li>Strengths (S1–S14) подтверждены, но они — <strong>локальные</strong> (хорошо написано внутри изолированного файла); они не компенсируют сломанный composition.</li>
+</ul>
+<h3 id="64">6.4 Итог<a class="headerlink" href="#64" title="Permanent link">&para;</a></h3>
+<p><strong>Readiness = 0/100</strong> — формально. Реально: <strong>~30%</strong> (структура есть, тесты есть, capability gates есть, real logic есть), но <strong>блокирующие P0 в startup-цепочке</strong> означают «не готово к запуску».</p>
+<hr />
+<h2 id="7-recommended-next-tasks">7. Recommended next tasks<a class="headerlink" href="#7-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="1">Приоритет 1 (блокеры запуска)<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>[P0-001] Fix <code>repos.files</code>/<code>repos.orders</code> DI registry.</strong></li>
+<li>Удалить <code>src/backend/core/di/module_registry.py:136-137</code> (<code>repos.files</code>, <code>repos.orders</code>).</li>
+<li>Заменить <code>extensions/core_entities/files/services/files.py::get_file_service()</code> на прямой <code>from extensions.core_entities.files.repositories.files import get_file_repo</code>.</li>
+<li>
+<p>Прогнать <code>python -c "from src.backend.plugins.composition.service_setup import register_all_services; register_all_services()"</code> — должно пройти.</p>
+</li>
+<li>
+<p><strong>[P0-002] Resolve <code>orders_saga</code> / <code>payments_saga</code> import.</strong></p>
+</li>
+<li>Переименовать <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> → <code>orders_saga.py</code>, экспортировать <code>build_orders_saga_workflow()</code>.</li>
+<li>Создать <code>extensions/credit_pipeline/workflows/payments_saga.py</code> с <code>build_payments_saga_workflow()</code> (минимум — single-activity workflow).</li>
+<li>
+<p>Запустить <code>python -c "from src.backend.plugins.composition.workflow_setup import _bootstrap_default_declarations; ..."</code> при <code>WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED=true</code>.</p>
+</li>
+<li>
+<p><strong>[P0-003] Fail-closed в <code>scoring_agent</code>.</strong></p>
+</li>
+<li>Минимальный фикс: <code>if not income or not amount: raise ValueError("scoring requires income + amount")</code>.</li>
+<li>
+<p>Или вернуть <code>credit_score = 0, risk_class="HIGH"</code> + <code>decision="REJECT"</code> (без одобрения).</p>
+</li>
+<li>
+<p><strong>[P0-004] Fail-closed в <code>run_osint</code>.</strong></p>
+</li>
+<li>Заменить <code>except Exception: raw_text = prompt</code> на <code>raise</code>.</li>
+<li>Заменить <code>except Exception: results_general = {...}</code> на <code>raise</code> (или логировать warning + вернуть dict с пустым результатом, <strong>помеченным</strong> как <code>degraded: True</code>).</li>
+</ol>
+<h3 id="2-architecture-cleanup">Приоритет 2 (architecture cleanup)<a class="headerlink" href="#2-architecture-cleanup" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>[P1-001] Устранить прямой importlib infrastructure import в <code>orders.py:44</code>.</strong></li>
+<li>Создать <code>src/backend/core/integrations/s3.py</code> facade (по образцу <code>core.integrations.web_search.py</code>).</li>
+<li>
+<p>Extension использует <code>from src.backend.core.integrations.s3 import get_s3_service_dependency</code>.</p>
+</li>
+<li>
+<p><strong>[P1-003] Подключить <code>orders_dsl</code>/<code>orders_saga</code> к plugin lifecycle.</strong></p>
+</li>
+<li>Добавить <code>OrdersPlugin.on_register_workflows()</code> hook (если есть в BasePlugin; иначе — отдельный registry).</li>
+<li>
+<p>Убрать <code>extensions.core_entities.orders.workflows.orders_saga</code> из <code>_bootstrap_default_declarations</code> (пусть регистрирует plugin).</p>
+</li>
+<li>
+<p><strong>[P1-004] Добавить <code>fetch_for_workflow</code> в <code>extensions/credit_pipeline/services/clients/skb.py</code> и создать <code>extensions/credit_pipeline/functions/publish.py</code> с <code>emit_decision</code>.</strong></p>
+</li>
+</ol>
+<h3 id="3-tests-docs">Приоритет 3 (tests / docs)<a class="headerlink" href="#3-tests-docs" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>[P2-002, P2-005] Добавить test_workflow_dsl.py для orders_dsl и расширить test_workflow_yaml.py для credit_pipeline.</strong></li>
+<li><strong>[P2-001, P2-004] Удалить устаревшие TODO.</strong></li>
+<li><strong>[P3-001] Вынести <code>_make_handler</code> в <code>src/backend/core/interfaces/plugin.py</code> (или новый helper).</strong></li>
+<li><strong>[P4-001] Реализовать <code>[[tenants]]</code> parsing в <code>load_plugin_manifest</code></strong> (для <code>tenant_aware = true</code> extensions: <code>credit_pipeline</code>, <code>osint_agent</code>, <code>test_plug</code>).</li>
+</ol>
+<hr />
+<h2 id="8-commands-run">8. Commands run<a class="headerlink" href="#8-commands-run" title="Permanent link">&para;</a></h2>
+<h3 id="81-repo-discovery">8.1 Repo discovery<a class="headerlink" href="#81-repo-discovery" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>$<span class="w"> </span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-1<span class="w"> </span>b69d6b49bc62918a02e47dc20ab81615fd8500b1
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>b69d6b49<span class="w"> </span>feat<span class="o">(</span>infra<span class="o">)</span>:<span class="w"> </span>DLQ<span class="w"> </span>partition<span class="w"> </span>migration<span class="w"> </span>script<span class="w"> </span>+<span class="w"> </span>dry-run<span class="w"> </span>tests<span class="w"> </span><span class="o">(</span>B-22,<span class="w"> </span>cycle<span class="w"> </span><span class="m">38</span>,<span class="w"> </span>D-AUDIT-#15<span class="o">)</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>HEAD<span class="w"> </span>--<span class="w"> </span>src/backend/infrastructure/storage/s3.py
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="c1"># (no changes from HEAD; working-tree modification is pre-existing per brief)</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>--name-only<span class="w"> </span>b69d6b49bc62918a02e47dc20ab81615fd8500b1<span class="w"> </span>HEAD<span class="w"> </span>--<span class="w"> </span>extensions/
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="c1"># (no changes — extensions unchanged since baseline)</span>
+</span></code></pre></div>
+<h3 id="82-static-analysis">8.2 Static analysis<a class="headerlink" href="#82-static-analysis" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">"^(from|import) (gd_integration_tools\.infrastructure|src\.backend\.infrastructure|infrastructure\.)"</span><span class="w"> </span>extensions/
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="c1"># (no results)</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">"^(from|import) (gd_integration_tools\.services|src\.backend\.services|services\.)"</span><span class="w"> </span>extensions/
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="c1"># (no results)</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from src.backend"</span><span class="w"> </span>extensions/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $4}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="c1"># (only core, dsl, schemas, utilities)</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ast, os; ... # count literal src.backend.infrastructure strings in extensions"</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="c1"># → 1 active (orders.py:44)</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ast, os; ... # count src.backend.services strings"</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="c1"># → 0 active (все в docstrings/comments)</span>
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"TODO\|FIXME\|XXX\|HACK\|NotImplementedError"</span><span class="w"> </span>extensions/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span>
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="c1"># 4 hits, все — TODO в scaffold-docstring</span>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"^\s*pass</span>$<span class="s2">\|^\s*\.\.\.</span>$<span class="s2">"</span><span class="w"> </span>extensions/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span>
+</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="c1"># 3 hits: orders/services/orders.py:38 (TYPE_CHECKING pass), osint_agent/plugin.py:82,86 (no-op hooks)</span>
+</span></code></pre></div>
+<h3 id="83-di-registry-verification">8.3 DI registry verification<a class="headerlink" href="#83-di-registry-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.core.di.providers.db import get_file_repo_provider; get_file_repo_provider()"</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ModuleNotFoundError:<span class="w"> </span>No<span class="w"> </span>module<span class="w"> </span>named<span class="w"> </span><span class="s1">'src.backend.infrastructure.repositories.files'</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.core.di.module_registry import validate_modules; ..."</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="c1"># 14 missing modules total</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="c1"># critical: repos.files, repos.orders (called from extensions)</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>$<span class="w"> </span>find<span class="w"> </span>src/backend/infrastructure/repositories<span class="w"> </span>-name<span class="w"> </span><span class="s2">"files*"</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s2">"orders*"</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="c1"># (no files — only ai_feedback_mongo, connector_configs_mongo, express_*, notebooks_mongo, outbox, rule_engine_repository)</span>
+</span></code></pre></div>
+<h3 id="84-cross-module-consistency">8.4 Cross-module consistency<a class="headerlink" href="#84-cross-module-consistency" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"orders_saga*"</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s2">"payments_saga*"</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="c1"># (empty)</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from extensions.core_entities.orders.workflows"</span><span class="w"> </span>src/
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>src/backend/plugins/composition/workflow_setup.py:76
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="c1"># (imports orders_saga — doesn't exist)</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"publish.py"</span><span class="w"> </span>-path<span class="w"> </span><span class="s2">"*credit_pipeline*"</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="c1"># (empty — credit_assessment.workflow.yaml references emit_decision in missing module)</span>
+</span></code></pre></div>
+<h3 id="85-import-graph-verification">8.5 Import-graph verification<a class="headerlink" href="#85-import-graph-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from extensions.core_entities"</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>src/backend/infrastructure/database/migrations/env.py:<span class="w"> </span>imports<span class="w"> </span><span class="m">4</span><span class="w"> </span>domain<span class="w"> </span>models
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>src/backend/utilities/admin_panel/setup_admin.py:<span class="w"> </span>imports<span class="w"> </span><span class="m">4</span><span class="w"> </span>admin<span class="w"> </span>views
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>src/backend/plugins/composition/service_setup.py:<span class="w"> </span>imports<span class="w"> </span><span class="m">3</span><span class="w"> </span>services
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>src/backend/plugins/composition/workflow_setup.py:<span class="w"> </span>imports<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>both<span class="w"> </span>missing<span class="o">)</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>src/backend/dsl/commands/setup/registers_domains.py:<span class="w"> </span>imports<span class="w"> </span>schemas<span class="w"> </span>+<span class="w"> </span>service
+</span></code></pre></div>
+<h3 id="86-module-count-summary">8.6 Module-count summary<a class="headerlink" href="#86-module-count-summary" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span>!<span class="w"> </span>-path<span class="w"> </span><span class="s2">"*__pycache__*"</span><span class="w"> </span>-exec<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="m">5767</span><span class="w">  </span>итого
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span>!<span class="w"> </span>-path<span class="w"> </span><span class="s2">"*__pycache__*"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="m">117</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"test_*.py"</span><span class="w"> </span>!<span class="w"> </span>-path<span class="w"> </span><span class="s2">"*__pycache__*"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="m">20</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.toml"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="m">11</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>$<span class="w"> </span>find<span class="w"> </span>extensions<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.yaml"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="m">4</span>
+</span></code></pre></div>
+<h3 id="87-test-execution-missing-dep">8.7 Test execution (не удалось — missing dep)<a class="headerlink" href="#87-test-execution-missing-dep" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/credit_pipeline/tests/<span class="w"> </span>-x<span class="w"> </span>--tb<span class="o">=</span>short<span class="w"> </span>-q<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-3
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>ERROR<span class="w"> </span>extensions/credit_pipeline/tests/test_actions_registration.py
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="m">1</span><span class="w"> </span>error<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span>.21s
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="c1"># ImportError: email-validator is not installed</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="c1"># (env-only issue; pyproject.toml declares pydantic[email]&gt;=2.10.3 — runtime env incomplete)</span>
+</span></code></pre></div>
+<h3 id="88-static-ast-walk">8.8 Static AST walk<a class="headerlink" href="#88-static-ast-walk" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="s2">import ast, os</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="s2">for root, dirs, files in os.walk('extensions'):</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="s2">    if '__pycache__' in root: continue</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="s2">    for f in files:</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="s2">        if not f.endswith('.py'): continue</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="s2">        tree = ast.parse(open(os.path.join(root,f)).read())</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="s2">        for node in ast.walk(tree):</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="s2">            if isinstance(node, ast.Constant) and isinstance(node.value, str):</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="s2">                if 'src.backend.infrastructure' in node.value and 'удалён' not in node.value:</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="s2">                    print(f, node.lineno, node.value[:80])</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="s2">"</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="c1"># extensions/core_entities/orders/services/orders.py:44: src.backend.infrastructure.external_apis.s3</span>
+</span></code></pre></div>
+<hr />
+<h2 id="9">9. Сводка<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Real business logic</strong> в extensions есть: credit_pipeline agents, OSINT workflow, Order/OrderKind/User services. ~5 768 LOC, 117 файлов, 11 manifests.</li>
+<li><strong>Critical</strong>: composition root падает на старте (P0-001, P0-002). Без фикса приложение не запустится.</li>
+<li><strong>Critical</strong>: fail-open поведение в кредитном скоринге и OSINT (P0-003, P0-004).</li>
+<li><strong>Layer violations</strong>: 1 прямой infrastructure import через <code>importlib</code> (P1-001), 2 soft violations через core-shim (P1-002).</li>
+<li><strong>Disconnected workflows</strong>: 370 LOC в <code>orders_dsl.py</code> не доходят до runtime (P1-003); workflow YAML ссылается на несуществующие функции (P1-004).</li>
+<li><strong>Tests</strong> покрывают scaffold и lifecycle; <strong>отсутствуют</strong> для <code>orders_dsl.py</code> (370 LOC без unit-тестов).</li>
+<li><strong>No direct infra/services imports</strong> через <code>from/import</code> — verified. Dynamic import через <code>importlib.import_module</code> — единственный канал нарушения.</li>
+<li><strong>Capability gates</strong> объявлены в plugin.toml для всех real extensions.</li>
+</ul>
+<p><strong>Readiness = 0/100</strong> (формула clamp). Реальная готовность с фиксами P0 — за 1-2 sprint'а до 70+.</p>
+<hr />
+<p><em>Отчёт создан: 2026-08-06, phase 1 / cycle 1. Не трогал source code, configs, lockfiles, allowlists. Не делал git mutation.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

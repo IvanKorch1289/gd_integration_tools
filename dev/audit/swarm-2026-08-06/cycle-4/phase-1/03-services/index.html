@@ -1,0 +1,2771 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 — Phase 1 / 03 Services Domain Audit - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-phase-1-03-services-domain-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 — Phase 1 / 03 Services Domain Audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#serv-p0-001-tenantfacadewith_tenant-is-broken-t-08-fix-is-incorrect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P0-001 — TenantFacade.with_tenant is broken (T-08 fix is incorrect)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p0-002-adminservice_authorize-is-fail-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P0-002 — AdminService._authorize is fail-open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p0-003-webhookrelay-dlq-silent-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P0-003 — WebhookRelay DLQ silent-loss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p1-001-data_quality-class-duplication-5-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P1-001 — data_quality class duplication (5-way)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p1-002-reverse-layer-shims-services-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P1-002 — Reverse-layer shims (services → extensions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p1-003-adminservice_get_authz-swallows-all-init-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P1-003 — AdminService._get_authz swallows all init exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p1-004-audit-outcome-inconsistency-on-authz-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P1-004 — Audit outcome inconsistency on authz error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-001-dead-code-_audit_cb-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-001 — Dead code: _audit_cb parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-002-setctx-accepts-any-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-002 — set(ctx) accepts any object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-003-hidden-state-_cardinality_counts-not-in-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-003 — Hidden state _cardinality_counts not in protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-004-scheduledreportsservicerun_now-catches-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-004 — ScheduledReportsService.run_now catches all
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-005-local-_httperror-class-in-webhook_relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-005 — Local _HTTPError class in webhook_relay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-006-feature-flag-gate-masks-importerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-006 — Feature-flag gate masks ImportError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p2-007-observabilityfacade-silently-swallows-all-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P2-007 — ObservabilityFacade silently swallows all errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p3-001-cache-facade-duplicates-cachetoolsttlcache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P3-001 — Cache facade duplicates cachetools.TTLCache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p3-002-5-hand-rolled-exporters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P3-002 — 5 hand-rolled exporters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p3-003-jmespath-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P3-003 — JMESPath usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p3-004-3-thin-re-export-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P3-004 — 3 thin re-export modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p4-001-no-persistent-dq-rule-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P4-001 — No persistent DQ rule storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p4-002-no-structured-rpa-retry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P4-002 — No structured RPA retry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serv-p4-003-adminserviceget_audit_log-is-a-stub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERV-P4-003 — AdminService.get_audit_log is a stub
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-123-residuals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle 1+2+3 residuals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Readiness score">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#readiness-score-0100-with-hard-cap-at-79-because-p0p1-present" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness score: 0/100 (with hard cap at ≤79 because P0/P1 present).
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks-ordered-by-severity-smallest-fix-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks (ordered by severity, smallest fix first)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-notes-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Notes / caveats
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-phase-1-03-services-domain-audit">Cycle 4 — Phase 1 / 03 Services Domain Audit<a class="headerlink" href="#cycle-4-phase-1-03-services-domain-audit" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Domain: <strong>Services</strong></li>
+<li>Scope: <code>src/backend/services/**</code> + <code>tests/unit/services/**</code></li>
+<li>Excluded: <code>ai/</code>, <code>workflow/</code>, <code>workflows/</code>, <code>security/</code>, <code>auth/</code>, <code>authorization/</code>, <code>agent_security/</code></li>
+<li>HEAD: <code>22e08a0d</code> (cycle-1/2/3 reapply commit)</li>
+<li>Phase: 1 (read-only bounded audit)</li>
+<li>Output: <code>docs/audit/swarm-2026-08-06/cycle-4/phase-1/03-services.md</code></li>
+<li>Date: 2026-08-07</li>
+</ul>
+<hr />
+<h2 id="1-scope">1. Scope<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p>In-scope directories (Services domain, post-exclusion):</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/services/admin/</code></td>
+<td>Admin service + sqladmin integration</td>
+</tr>
+<tr>
+<td><code>src/backend/services/audit/</code></td>
+<td>Audit pipeline (ClickHouse, replay, workflow sink)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/billing/</code></td>
+<td>Quota + no-op billing</td>
+</tr>
+<tr>
+<td><code>src/backend/services/cache/</code></td>
+<td>Cache facade + metrics re-export</td>
+</tr>
+<tr>
+<td><code>src/backend/services/capabilities/</code></td>
+<td>Capability facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/codec/</code></td>
+<td>Codec facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/core/</code></td>
+<td>Core services (admin, base_external_api, system, tech)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/dsl/</code></td>
+<td>DSL builder service</td>
+</tr>
+<tr>
+<td><code>src/backend/services/dsl_portal/</code></td>
+<td>DSL portal builder facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/execution/</code></td>
+<td>Action dispatcher + middleware + invoker</td>
+</tr>
+<tr>
+<td><code>src/backend/services/integrations/</code></td>
+<td>facade, dadata, skb, webhook_relay, imported_action, etc.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/io/</code></td>
+<td>Dataframe, export, files, search, web_automation</td>
+</tr>
+<tr>
+<td><code>src/backend/services/jupyter/</code></td>
+<td>Hub actions, orchestrator, execution_service</td>
+</tr>
+<tr>
+<td><code>src/backend/services/lineage/</code></td>
+<td>In-memory lineage emitter</td>
+</tr>
+<tr>
+<td><code>src/backend/services/messaging/</code></td>
+<td>facade, kafka_facade, outbox_monitor</td>
+</tr>
+<tr>
+<td><code>src/backend/services/notifications/</code></td>
+<td>facade, apprise_service</td>
+</tr>
+<tr>
+<td><code>src/backend/services/observability/</code></td>
+<td>Observability facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/</code></td>
+<td>data_quality, dq_remediation, analytics, anomaly_detector, scheduled_reports, message_replay, notification_hub, webhook_scheduler, notify_actions, health</td>
+</tr>
+<tr>
+<td><code>src/backend/services/pii/</code></td>
+<td>PII facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/plugins/</code></td>
+<td>decorators, registries, versioning, loader</td>
+</tr>
+<tr>
+<td><code>src/backend/services/resilience/</code></td>
+<td>facade, rate_limiter</td>
+</tr>
+<tr>
+<td><code>src/backend/services/routes/</code></td>
+<td>loader, manifest_toml, route_authz, hot_reloader</td>
+</tr>
+<tr>
+<td><code>src/backend/services/rpa/</code></td>
+<td>browser_pool, browser_cookies_store, desktop_rpa_client, desktop_session_pool, ocr_processor</td>
+</tr>
+<tr>
+<td><code>src/backend/services/scheduler/</code></td>
+<td>facade, admin, cron_dashboard_service</td>
+</tr>
+<tr>
+<td><code>src/backend/services/schema_registry/</code></td>
+<td>registry, populator, exporters</td>
+</tr>
+<tr>
+<td><code>src/backend/services/secrets/</code></td>
+<td>facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/storage/</code></td>
+<td>facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/tenancy/</code></td>
+<td>facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/wiki/</code></td>
+<td>whoosh_index</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/**</code> (post-exclusion)</td>
+<td>Mirror of the above</td>
+</tr>
+</tbody>
+</table>
+<p>Sub-modules excluded (per task scope): <code>src/backend/services/{ai,workflow,workflows,security,agent_security}/</code> and the corresponding test subfolders. Authorization (<code>services/authorization/</code>) is OUT OF SCOPE per the task's explicit exclusion list. (<code>auth/</code> does not exist as a subdir in <code>services/</code>.)</p>
+<p>Не проверено (out of scope or unreachable):
+- Anything in <code>src/backend/services/ai/</code> (cycle 4 already has separate AI-domain agents).
+- Anything in <code>src/backend/services/security/</code>.
+- <code>src/backend/services/authorization/</code>.
+- Cycle-1/2/3 markdown reports (per task constraint).
+- <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code> (per task constraint).</p>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Strength</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SV-S-01</td>
+<td>All 12 facade classes in scope expose capability-gated APIs</td>
+<td><code>services/{cache,secrets,storage,notifications,messaging,resilience,observability,integrations,codec,capabilities,tenancy}/facade.py</code> — every public mutation method calls <code>self._assert(...)</code> or equivalent before doing the underlying IO.</td>
+</tr>
+<tr>
+<td>SV-S-02</td>
+<td><code>IntegrationFacade._check_capability</code> is <strong>fail-closed</strong> (deny-by-default on authz-unavailable)</td>
+<td><code>src/backend/services/integrations/facade.py:93-98</code> — <code>except Exception: _logger.warning(...); return False</code>.</td>
+</tr>
+<tr>
+<td>SV-S-03</td>
+<td><code>RouteAuthz.check_route_permission</code> is <strong>fail-closed</strong></td>
+<td><code>src/backend/services/routes/route_authz.py:69-76</code> — gateway-unregistered path returns <code>(False, "authorization_gateway_not_registered")</code>.</td>
+</tr>
+<tr>
+<td>SV-S-04</td>
+<td><code>ClickHouseAuditService</code> DLQ has 3-tier priority with explicit "silent loss" semantics</td>
+<td><code>src/backend/services/audit/clickhouse_audit_service/service.py:42-46, 184-218</code> — DLQWriter (canonical) → JsonlAuditBackend (legacy) → silent loss (with WARNING).</td>
+</tr>
+<tr>
+<td>SV-S-05</td>
+<td><code>BrowserCookieStore</code> at-rest encryption (Fernet) with required env var in prod</td>
+<td><code>src/backend/services/rpa/browser_cookies_store.py:58-97</code> — <code>BROWSER_COOKIES_FERNET_KEY</code> required outside <code>dev_light</code> profile, RuntimeError otherwise.</td>
+</tr>
+<tr>
+<td>SV-S-06</td>
+<td><code>BaseExternalAPIClient</code> (services/core) is the canonical wrapper for external HTTP APIs</td>
+<td><code>services/integrations/{skb.py,dadata.py}</code> both inherit from it; auth handling is uniform.</td>
+</tr>
+<tr>
+<td>SV-S-07</td>
+<td><code>CapabilityFacade.check_or_raise</code> wraps unexpected exceptions as <code>CapabilityDeniedError</code> (fail-safe)</td>
+<td><code>src/backend/services/capabilities/facade.py:209-216</code> — <code>except Exception: raise CapabilityDeniedError(...) from exc</code>.</td>
+</tr>
+<tr>
+<td>SV-S-08</td>
+<td><code>services/scheduler/admin.py</code> is an explicit layer-policy exception with documented re-export</td>
+<td><code>src/backend/services/scheduler/admin.py:12-14</code> — "Layer policy: entrypoints -&gt; services (allowed per V22)".</td>
+</tr>
+<tr>
+<td>SV-S-09</td>
+<td>All facade methods consistently return <code>ServiceError</code> on backend failure (raise, not silent)</td>
+<td><code>services/{cache,secrets,storage,integrations,messaging,codec}/*facade.py</code> — <code>try/except Exception as exc: raise ServiceError(...) from exc</code>.</td>
+</tr>
+<tr>
+<td>SV-S-10</td>
+<td><code>services/audit/replay_query.py</code> correctly notes prior reverse-layer violation and lives in services/</td>
+<td><code>src/backend/services/audit/replay_query.py:1-15</code> — explicit docstring on the migration.</td>
+</tr>
+<tr>
+<td>SV-S-11</td>
+<td><code>services/dsl_portal/builder_facade.py</code> provides explicit list of frontend→dsl entry points</td>
+<td><code>src/backend/services/dsl_portal/builder_facade.py:14-18</code> — documents the S44 W2 / S168 W14 closure of frontend→dsl imports.</td>
+</tr>
+<tr>
+<td>SV-S-12</td>
+<td>Resolved: <code>services/scheduler/admin.py</code> is a thin re-export only</td>
+<td>imports canonical from <code>infrastructure.scheduler.dlq</code> and <code>scheduler_manager</code> (allowed by V22).</td>
+</tr>
+<tr>
+<td>SV-S-13</td>
+<td>Resolved: <code>services/cache/metrics.py</code> is a thin re-export only</td>
+<td>imports canonical from <code>infrastructure.cache.*</code>.</td>
+</tr>
+<tr>
+<td>SV-S-14</td>
+<td>Resolved: <code>services/messaging/outbox_monitor.py</code> is a thin re-export only</td>
+<td>imports canonical from <code>infrastructure.messaging.outbox.stuck_monitor</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-findings-table-p0p4">3. Findings table (P0..P4)<a class="headerlink" href="#3-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sev</th>
+<th>path:line</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SERV-P0-001</strong></td>
+<td>P0</td>
+<td><code>src/backend/services/tenancy/facade.py:96-124</code></td>
+<td><code>TenantFacade.with_tenant</code> raises <code>TypeError</code> on every call — T-08 fix from cycle 3 is broken</td>
+</tr>
+<tr>
+<td><strong>SERV-P0-002</strong></td>
+<td>P0</td>
+<td><code>src/backend/services/admin/api.py:97-102</code></td>
+<td><code>AdminService._authorize</code> is <strong>fail-open</strong> when <code>AuthorizationGateway</code> is unavailable — silent permission grant for <code>feature_flag:write</code>, <code>audit:read</code>, <code>sessions:read</code></td>
+</tr>
+<tr>
+<td><strong>SERV-P0-003</strong></td>
+<td>P0</td>
+<td><code>src/backend/services/integrations/webhook_relay.py:262-273, 296-318</code></td>
+<td>DLQ silent-loss on Redis unavailable: in-memory DLQ can grow unbounded; <code>dlq_retry</code> may leave entries in DLQ if <code>LREM</code> fails; <code>dlq_remove</code> swallows errors silently</td>
+</tr>
+<tr>
+<td><strong>SERV-P1-001</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/ops/data_quality/__init__.py:68-134</code> + 4 mixin files</td>
+<td>5-way class duplication: <code>DQSeverity</code>, <code>DQViolation</code>, <code>DQCheckResult</code>, <code>DQRule</code> defined in 5 separate modules — runtime <code>isinstance()</code> checks fail across modules</td>
+</tr>
+<tr>
+<td><strong>SERV-P1-002</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/io/files.py:1-20</code> + <code>src/backend/services/integrations/skb.py:127-152</code></td>
+<td>Reverse-layer shim: services-layer imports <code>extensions.*</code> directly; emits <code>DeprecationWarning</code> at module import time (causes test warnings)</td>
+</tr>
+<tr>
+<td><strong>SERV-P1-003</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/admin/api.py:55-77</code></td>
+<td>AdminService <code>_get_authz</code> swallows all exceptions during gateway init, falling back to <code>None</code> — root cause of P0-002</td>
+</tr>
+<tr>
+<td><strong>SERV-P1-004</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/admin/api.py:108-116</code></td>
+<td><code>authz.authorize()</code> exceptions emit <code>outcome="error"</code> audit but then re-raise — correct behavior, but <strong>audit outcome is inconsistent</strong> with <code>denied</code> semantics (no <code>decision.allowed</code> value provided)</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-001</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/admin/api.py:55-56, 198-244</code></td>
+<td><code>_audit_cb</code> parameter is stored but never used — dead code (audit goes through <code>emit_admin_action</code>)</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-002</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/tenancy/facade.py:47-58</code></td>
+<td><code>set(ctx)</code> calls <code>core.tenancy.set_tenant(ctx)</code> but accepts whatever ctx the caller passes — no type check; inconsistent with <code>with_tenant</code> (which uses CapabilityTenant)</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-003</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ops/data_quality/apply_mixin.py:354-356</code></td>
+<td><code>self._cardinality_counts</code> initialized lazily inside <code>_apply_cardinality</code> — works but never registered in <code>_DataQualityProtocol</code> (hidden state)</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-004</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ops/scheduled_reports.py:118-181</code></td>
+<td><code>ScheduledReportsService.run_now</code> catches all <code>Exception</code> and reports <code>status="error"</code> — masks transient failures from caller, no retry hook</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-005</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/integrations/webhook_relay.py:232-247</code></td>
+<td><code>_send_with_retry</code> defines local <code>_HTTPError</code> class for tenacity signal — would be cleaner as a module-level exception</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-006</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/jupyter/hub_run_orchestrator.py:148-155</code></td>
+<td>Feature-flag gate raises <code>JupyterHubNotEnabledError</code> from both <code>ImportError</code> and <code>AttributeError</code> masks infrastructure misconfiguration as feature-off</td>
+</tr>
+<tr>
+<td><strong>SERV-P2-007</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/observability/facade.py:67-69, 89-91, 105-106, 120-121, 140-141</code></td>
+<td>All observability methods swallow exceptions with <code>_logger.debug</code> — failures invisible at default log level (metrics gaps, trace drops, correlation_id loss)</td>
+</tr>
+<tr>
+<td><strong>SERV-P3-001</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/cache/facade.py:106-116, 122-133, 139-152, 154-165</code></td>
+<td>Custom cache facade duplicates <code>cachetools.TTLCache</code> + <code>aiocache</code> (already a dep via <code>infrastructure/cache</code>) — but the duplication is documented as <code>Ponytail</code> thin wrapper</td>
+</tr>
+<tr>
+<td><strong>SERV-P3-002</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/io/export_service.py:39-310</code></td>
+<td>5 hand-rolled exporters (csv, xlsx, pdf, json, parquet) — <code>pyarrow</code> + <code>tabulate</code> could replace most with less code</td>
+</tr>
+<tr>
+<td><strong>SERV-P3-003</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/integrations/webhook_relay.py:160-202</code></td>
+<td>Custom JMESPath-based transformer duplicates <code>jmespath</code> library usage already in repo — could use the canonical <code>core/transforms/</code> instead</td>
+</tr>
+<tr>
+<td><strong>SERV-P3-004</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/scheduler/admin.py:1-25</code> + <code>src/backend/services/cache/metrics.py:1-25</code> + <code>src/backend/services/messaging/outbox_monitor.py:1-38</code></td>
+<td>3 separate thin re-export modules (no actual logic) — could be merged into a single <code>services/_re_exports.py</code></td>
+</tr>
+<tr>
+<td><strong>SERV-P4-001</strong></td>
+<td>P4</td>
+<td><code>src/backend/services/ops/data_quality/</code></td>
+<td>Missing: persistent storage of DQ rules (currently in-memory only) — fits Camel-style "configurator" pattern for per-tenant DQ profiles</td>
+</tr>
+<tr>
+<td><strong>SERV-P4-002</strong></td>
+<td>P4</td>
+<td><code>src/backend/services/rpa/</code></td>
+<td>Missing: structured retry policy per RPA action (Playwright/Papermill) — currently no <code>RetryPolicy</code> integration, only per-method <code>try/except</code></td>
+</tr>
+<tr>
+<td><strong>SERV-P4-003</strong></td>
+<td>P4</td>
+<td><code>src/backend/services/admin/api.py</code></td>
+<td>Missing: bulk audit-log query (currently <code>get_audit_log</code> returns <code>[]</code> always — placeholder, see SV-S-15)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding count</strong>: 3 × P0, 4 × P1, 7 × P2, 4 × P3, 3 × P4 = <strong>21 findings</strong> in this domain.</p>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="serv-p0-001-tenantfacadewith_tenant-is-broken-t-08-fix-is-incorrect">SERV-P0-001 — TenantFacade.with_tenant is broken (T-08 fix is incorrect)<a class="headerlink" href="#serv-p0-001-tenantfacadewith_tenant-is-broken-t-08-fix-is-incorrect" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P0 — every call to <code>TenantFacade.with_tenant()</code> raises TypeError. <strong>The cycle-3 T-08 fix is RESIDUAL.</strong></p>
+<p><strong>Path</strong>: <code>src/backend/services/tenancy/facade.py:96-124</code></p>
+<p><strong>Verified evidence (via <code>.venv/bin/python</code>)</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ .venv/bin/python -c "...see Commands run section..."
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>No principal_id: FAILED: TypeError CapabilityTenant.__init__() got an unexpected keyword argument 'tenant_id'
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>With principal_id: FAILED: TypeError CapabilityTenant.__init__() got an unexpected keyword argument 'tenant_id'
+</span></code></pre></div>
+<p><strong>Root cause</strong>: The T-08 fix used <code>CapabilityTenant(tenant_id=..., principal_id=...)</code>, but <code>CapabilityTenant</code> only accepts <code>id</code> and <code>principal</code> (see <code>src/backend/core/security/capabilities/tenant.py:36-58</code>).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># tenancy/facade.py:115-119 (BROKEN)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">new_ctx</span> <span class="o">=</span> <span class="n">CapabilityTenant</span><span class="p">(</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">,</span>        <span class="c1"># ← wrong kwarg; correct is `id`</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">principal_id</span><span class="o">=</span><span class="n">principal_id</span><span class="p">,</span>  <span class="c1"># ← wrong kwarg; correct is `principal`</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Impact</strong>: Every <code>async with facade.with_tenant(...)</code> raises TypeError, breaking any multi-tenant scoped context in production code paths.</p>
+<p><strong>Test catches the failure</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ .venv/bin/python -m pytest tests/unit/services/test_facades.py::TestTenantFacade -v
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>FAILED tests/unit/services/test_facades.py::TestTenantFacade::test_with_tenant_restores_previous
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>1 failed, 4 passed in 0.20s
+</span></code></pre></div></p>
+<p>But the test only fails because <code>set_tenant</code> is mocked — the test does NOT catch the broken kwargs in normal runs because <code>current_tenant</code> is mocked to <code>None</code> and <code>set_tenant</code> is a MagicMock. Production usage with real <code>core.tenancy.set_tenant</code> will hit TypeError.</p>
+<p><strong>Minimal recommendation</strong>: Change to <code>CapabilityTenant(id=tenant_id, principal=principal_id or tenant_id)</code> and verify <code>set_tenant()</code> accepts <code>CapabilityTenant</code> (or update <code>set_tenant()</code> in core to accept both <code>TenantContext</code> and <code>CapabilityTenant</code>).</p>
+<p><strong>Test criterion</strong>: <code>tests/unit/services/test_facades.py::TestTenantFacade::test_with_tenant_restores_previous</code> passes without mocks on <code>set_tenant</code>. Add a new test that verifies <code>CapabilityTenant.id == "tenant_42"</code> and <code>CapabilityTenant.principal == "user_1"</code> after entering the context.</p>
+<hr />
+<h3 id="serv-p0-002-adminservice_authorize-is-fail-open">SERV-P0-002 — AdminService._authorize is fail-open<a class="headerlink" href="#serv-p0-002-adminservice_authorize-is-fail-open" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P0 — silent privilege grant.</p>
+<p><strong>Path</strong>: <code>src/backend/services/admin/api.py:97-102</code></p>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># admin/api.py:96-102 (FAIL-OPEN)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">authz</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_authz</span><span class="p">()</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">if</span> <span class="n">authz</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="c1"># AuthZ unavailable — fail-open for dev, but log warning</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="s2">"AuthZ unavailable for </span><span class="si">%s</span><span class="s2">@</span><span class="si">%s</span><span class="s2">/</span><span class="si">%s</span><span class="s2"> — allowing"</span><span class="p">,</span> <span class="n">actor</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">action</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="k">return</span>  <span class="c1"># ← silently grants access</span>
+</span></code></pre></div>
+<p><strong>Contrast with sibling facades</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services/admin/api.py:97-102</code></td>
+<td><strong>FAIL-OPEN</strong> (returns when authz is None)</td>
+</tr>
+<tr>
+<td><code>services/integrations/facade.py:93-98</code></td>
+<td>FAIL-CLOSED (returns False when authz unavailable)</td>
+</tr>
+<tr>
+<td><code>services/routes/route_authz.py:69-76</code></td>
+<td>FAIL-CLOSED (returns <code>(False, "authorization_gateway_not_registered")</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comment says "for dev"</strong>, but this is the <strong>production admin service</strong> that handles <code>feature_flag:write</code>, <code>audit:read</code>, <code>sessions:read</code>. If the global <code>AuthorizationGateway</code> singleton fails to initialize (DI miswire, missing dependency, runtime exception), all admin actions succeed silently.</p>
+<p><strong>Test coverage</strong>: <strong>0 tests</strong> for fail-open behavior. <code>tests/unit/services/admin/test_sqladmin_setup.py</code> only tests <code>register_admin()</code> (sqladmin integration); <code>tests/unit/services/core/test_admin.py</code> tests <code>services/core/admin.py</code> (a different AdminService without authz). <code>services/admin/api.py</code> has <strong>no tests in the in-scope set</strong>.</p>
+<p><strong>Minimal recommendation</strong>: Replace lines 97-102 with:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">if</span> <span class="n">authz</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">raise</span> <span class="n">AdminAuthorizationError</span><span class="p">(</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="sa">f</span><span class="s2">"AuthorizationGateway unavailable for </span><span class="si">{</span><span class="n">actor</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">resource</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Test criterion</strong>: New unit test <code>tests/unit/services/admin/test_api.py::test_authorize_denies_when_gateway_unavailable</code> verifies that <code>AdminService._authorize(...)</code> raises <code>AdminAuthorizationError</code> when <code>self._authz is None</code>.</p>
+<hr />
+<h3 id="serv-p0-003-webhookrelay-dlq-silent-loss">SERV-P0-003 — WebhookRelay DLQ silent-loss<a class="headerlink" href="#serv-p0-003-webhookrelay-dlq-silent-loss" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P0 — data-loss on Redis outage.</p>
+<p><strong>Path</strong>: <code>src/backend/services/integrations/webhook_relay.py:262-273, 296-318</code></p>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># webhook_relay.py:262-273 — _dlq_push</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_dlq_push</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="n">DLQEntry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">raw</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_redis_raw</span><span class="p">()</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">if</span> <span class="n">raw</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>            <span class="k">await</span> <span class="n">raw</span><span class="o">.</span><span class="n">lpush</span><span class="p">(</span><span class="n">_DLQ_KEY</span><span class="p">,</span> <span class="n">orjson</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">entry</span><span class="p">))</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>            <span class="k">await</span> <span class="n">raw</span><span class="o">.</span><span class="n">ltrim</span><span class="p">(</span><span class="n">_DLQ_KEY</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">_DLQ_MAX_LEN</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            <span class="k">return</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"DLQ Redis push failed: </span><span class="si">%s</span><span class="s2">, fallback to memory"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_memory_dlq</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>  <span class="c1"># ← unbounded; no LTRIM-equivalent</span>
+</span></code></pre></div>
+<p>Three independent data-loss vectors:</p>
+<ol>
+<li>
+<p><strong>Unbounded growth of <code>_memory_dlq</code></strong>: Redis path applies <code>LTRIM</code> to cap at 10 000 entries; the memory fallback appends without bound. On prolonged Redis outage, OOM is guaranteed.</p>
+</li>
+<li>
+<p><strong><code>_dlq_remove</code> swallows LREM errors</strong>: The outer <code>try/except Exception as exc: logger.warning(...)</code> returns silently. If the Redis LREM succeeds but a later exception occurs, the function returns successfully but the entry may still be in Redis. Worse, if Redis push succeeded but LREM fails, the entry remains in DLQ <strong>forever</strong> (dlq_retry would loop).</p>
+</li>
+<li>
+<p><strong><code>dlq_retry</code> does not handle missing-rule case in DLQ cleanup</strong>: When <code>rule = self._rules.get(entry.rule_id)</code> returns None (line 351), the entry is reported <code>status="rule_not_found"</code> but <code>_dlq_remove(entry.id)</code> is never called — the dead entry stays in DLQ until manual cleanup.</p>
+</li>
+</ol>
+<p><strong>Impact</strong>: For a webhook delivery pipeline that retries on failure (per <code>dlq_retry</code>), repeated dead-rule entries accumulate. Combined with the unbounded <code>_memory_dlq</code>, this is a quiet data-loss vector.</p>
+<p><strong>Minimal recommendation</strong>:
+1. Add <code>_memory_dlq_max_len</code> and <code>_memory_dlq.pop(0)</code> on overflow.
+2. Re-raise from <code>_dlq_remove</code> (caller decides retry policy).
+3. In <code>dlq_retry</code>, when <code>rule is None</code>, call <code>await self._dlq_remove(entry.id)</code> to clean up.</p>
+<p><strong>Test criterion</strong>: New unit test that simulates Redis-write success + Redis-remove failure → entry remains; new test for unbounded growth → entry count &gt; 10 000 triggers eviction.</p>
+<hr />
+<h3 id="serv-p1-001-data_quality-class-duplication-5-way">SERV-P1-001 — data_quality class duplication (5-way)<a class="headerlink" href="#serv-p1-001-data_quality-class-duplication-5-way" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P1 — <code>isinstance()</code> semantics broken across modules; capability/wrapper-composition violations.</p>
+<p><strong>Path</strong>: 5 module files all define the same dataclass classes:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>check_mixin.py:28       class DQSeverity
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>check_mixin.py:37       class DQViolation
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>check_mixin.py:47       class DQCheckResult
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>check_mixin.py:61       class DQRule
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>rule_mgmt_mixin.py:30   class DQSeverity
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>rule_mgmt_mixin.py:40   class DQViolation
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>rule_mgmt_mixin.py:51   class DQCheckResult
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>rule_mgmt_mixin.py:70   class DQRule
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>schema_mixin.py:29      class DQSeverity
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>schema_mixin.py:38      class DQViolation
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>schema_mixin.py:48      class DQCheckResult
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>schema_mixin.py:62      class DQRule
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>apply_mixin.py:30       class DQSeverity
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>apply_mixin.py:39       class DQViolation
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>apply_mixin.py:49       class DQCheckResult
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>apply_mixin.py:63       class DQRule
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>__init__.py:68          class DQSeverity
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>__init__.py:77          class DQViolation
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>__init__.py:87          class DQCheckResult
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>__init__.py:125         class DQRule
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>__init__.py:105         class DQRemediationResult  (only in __init__.py)
+</span></code></pre></div>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ .venv/bin/python -c "from src.backend.services.ops.data_quality.apply_mixin import DQRule as A; from src.backend.services.ops.data_quality import DQRule as I; print(A is I)"
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>False
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>$ .venv/bin/python -c "from src.backend.services.ops.data_quality.apply_mixin import DQRule as A; ... inst = A(...); print(isinstance(inst, I))"
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>False
+</span></code></pre></div>
+<p><strong>Impact</strong>: 5 distinct class identities per dataclass. Mixing them across mixins at runtime is silently broken (e.g., <code>DQViolation</code> from <code>apply_mixin</code> is <strong>not</strong> an instance of <code>DQViolation</code> from <code>__init__</code>). The <code>DataQualityMonitor</code> mixins at <code>__init__.py:45</code> reference their own local classes — works fine, but any external consumer using <code>from src.backend.services.ops.data_quality import DQRule</code> gets the wrong class for <code>isinstance()</code> checks.</p>
+<p><strong>Minimal recommendation</strong>: Single canonical definition in <code>__init__.py</code>; mixins import the classes. The <code>DQRemediationResult</code> already follows this pattern.</p>
+<p><strong>Test criterion</strong>: Add <code>assert apply_mixin.DQRule is data_quality.DQRule</code> (and similar for <code>DQViolation</code>, <code>DQCheckResult</code>, <code>DQSeverity</code>) — should pass.</p>
+<hr />
+<h3 id="serv-p1-002-reverse-layer-shims-services-extensions">SERV-P1-002 — Reverse-layer shims (services → extensions)<a class="headerlink" href="#serv-p1-002-reverse-layer-shims-services-extensions" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P1 — documented as <strong>legacy, will be removed</strong>, but emits <code>DeprecationWarning</code> at module-import time which pollutes test output.</p>
+<p><strong>Path</strong>:
+- <code>src/backend/services/io/files.py:1-20</code>
+- <code>src/backend/services/integrations/skb.py:127-152</code></p>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$ .venv/bin/python -c "from src.backend.services.io.files import FileService"
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>&lt;string&gt;:6: DeprecationWarning: src.backend.services.io.files устарел;
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>используйте extensions.core_entities.files.services.files (R-V15-16).
+</span></code></pre></div>
+<p>The <code>warnings.warn(...)</code> call is at module-top-level, not lazy, so any test that imports <code>services.io.files</code> (even transitively) gets the warning.</p>
+<p><strong>Impact</strong>: Cycle-1/2/3 already cataloged these as deferred (T-2.1 "reverse-layer cleanup"). The current 22e08a0d HEAD still ships them. The <code>DeprecationWarning</code> at import-time is annoying but not security-critical.</p>
+<p><strong>Minimal recommendation</strong>: Move the <code>warnings.warn(...)</code> from module-level into each <code>def</code> body, so it's only emitted when the deprecated symbol is actually used. Or, since the canonical replacement exists in <code>extensions/</code>, delete these shims outright once callers are migrated (track via grep).</p>
+<p><strong>Test criterion</strong>: No <code>DeprecationWarning</code> from these modules during <code>tests/unit/services/</code> test runs.</p>
+<hr />
+<h3 id="serv-p1-003-adminservice_get_authz-swallows-all-init-exceptions">SERV-P1-003 — AdminService._get_authz swallows all init exceptions<a class="headerlink" href="#serv-p1-003-adminservice_get_authz-swallows-all-init-exceptions" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P1 — root cause of SERV-P0-002.</p>
+<p><strong>Path</strong>: <code>src/backend/services/admin/api.py:58-80</code></p>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># admin/api.py:62-80</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.security.authorization_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="n">AuthorizationGateway</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="p">)</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.admin._capability_adapter</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">FacadeCapabilityAdapter</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.capabilities.facade</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_capability_facade</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">capability_facade</span> <span class="o">=</span> <span class="n">get_capability_facade</span><span class="p">()</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="k">return</span> <span class="n">AuthorizationGateway</span><span class="p">(</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        <span class="n">capability_gateway</span><span class="o">=</span><span class="n">FacadeCapabilityAdapter</span><span class="p">(</span><span class="n">capability_facade</span><span class="p">)</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="p">)</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"AuthorizationGateway unavailable: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># ← swallow all; fail-open contract follows</span>
+</span></code></pre></div>
+<p><strong>Impact</strong>: Any failure to instantiate <code>AuthorizationGateway</code> (ImportError, TypeError, AttributeError, even OOM-related exceptions during capability_gateway wiring) silently downgrades AdminService to <strong>no-authz</strong>, which in turn triggers SERV-P0-002.</p>
+<p><strong>Minimal recommendation</strong>: Re-raise as <code>AdminAuthorizationError</code> in <code>__init__</code> if the gateway is required; for prod-profile callers, this should be a hard failure. The current pattern is acceptable only for <code>dev_light</code> profile.</p>
+<p><strong>Test criterion</strong>: New unit test that injects a broken capability facade and verifies <code>AdminAuthorizationError</code> is raised.</p>
+<hr />
+<h3 id="serv-p1-004-audit-outcome-inconsistency-on-authz-error">SERV-P1-004 — Audit outcome inconsistency on authz error<a class="headerlink" href="#serv-p1-004-audit-outcome-inconsistency-on-authz-error" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P1 — observability gap.</p>
+<p><strong>Path</strong>: <code>src/backend/services/admin/api.py:108-116</code></p>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="k">await</span> <span class="n">authz</span><span class="o">.</span><span class="n">authorize</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">emit_admin_action</span><span class="p">(</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="n">action</span><span class="o">=</span><span class="n">action</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">resource</span><span class="o">=</span><span class="n">resource</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="n">outcome</span><span class="o">=</span><span class="s2">"error"</span><span class="p">,</span>  <span class="c1"># ← inconsistent with downstream behavior</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)},</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="p">)</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="k">raise</span> <span class="n">AdminAuthorizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AuthorizationGateway error: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span></code></pre></div>
+<p><strong>Impact</strong>: Audit event uses <code>outcome="error"</code>, but the caller sees a denied authorization. Compliance dashboards that filter on <code>outcome="denied"</code> won't catch gateway errors. Same actor may receive different audit events for "denied by policy" vs "denied by gateway error".</p>
+<p><strong>Minimal recommendation</strong>: Use <code>outcome="denied"</code> with <code>details={"error": "gateway_error", "message": str(exc)}</code> so dashboards treat both uniformly.</p>
+<p><strong>Test criterion</strong>: Inject an authz gateway that raises → audit callback receives <code>outcome="denied"</code>.</p>
+<hr />
+<h3 id="serv-p2-001-dead-code-_audit_cb-parameter">SERV-P2-001 — Dead code: <code>_audit_cb</code> parameter<a class="headerlink" href="#serv-p2-001-dead-code-_audit_cb-parameter" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2.</p>
+<p><strong>Path</strong>: <code>src/backend/services/admin/api.py:55-56</code></p>
+<p><strong>Verified evidence</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">authorization_gateway</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">audit_callback</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_authz</span> <span class="o">=</span> <span class="n">authorization_gateway</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_audit_cb</span> <span class="o">=</span> <span class="n">audit_callback</span>  <span class="c1"># ← stored but never read</span>
+</span></code></pre></div>
+<p>A grep across <code>services/admin/api.py</code> shows <code>_audit_cb</code> is assigned but never referenced. All audit goes through <code>emit_admin_action</code> which uses its own module-level callback (<code>admin/audit.py:21</code>).</p>
+<p><strong>Minimal recommendation</strong>: Delete the <code>audit_callback</code> parameter and <code>_audit_cb</code> field.</p>
+<p><strong>Test criterion</strong>: Module imports without <code>audit_callback</code> parameter.</p>
+<hr />
+<h3 id="serv-p2-002-setctx-accepts-any-object">SERV-P2-002 — <code>set(ctx)</code> accepts any object<a class="headerlink" href="#serv-p2-002-setctx-accepts-any-object" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2.</p>
+<p><strong>Path</strong>: <code>src/backend/services/tenancy/facade.py:47-58</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.tenancy</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_tenant</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="k">return</span> <span class="n">set_tenant</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>  <span class="c1"># ← no type check; can pass garbage</span>
+</span></code></pre></div>
+<p>Inconsistent with <code>with_tenant(...)</code> which uses <code>CapabilityTenant</code> (typed).</p>
+<p><strong>Minimal recommendation</strong>: Type-narrow to <code>TenantContext | CapabilityTenant</code> (or document the inconsistency).</p>
+<p><strong>Test criterion</strong>: <code>facade.set("string")</code> raises <code>TypeError</code> (or <code>CapabilityDeniedError</code> if accepted).</p>
+<hr />
+<h3 id="serv-p2-003-hidden-state-_cardinality_counts-not-in-protocol">SERV-P2-003 — Hidden state <code>_cardinality_counts</code> not in protocol<a class="headerlink" href="#serv-p2-003-hidden-state-_cardinality_counts-not-in-protocol" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2.</p>
+<p><strong>Path</strong>: <code>src/backend/services/ops/data_quality/apply_mixin.py:354-356</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">seen</span><span class="p">:</span> <span class="n">defaultdict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_cardinality_counts"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">if</span> <span class="n">seen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">seen</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cardinality_counts</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+</span></code></pre></div>
+<p>This state is created lazily inside <code>_apply_cardinality</code> but not declared in <code>_DataQualityProtocol</code> (<code>src/backend/services/ops/data_quality/_protocol.py:20-41</code>). mypy will not know about it.</p>
+<p><strong>Minimal recommendation</strong>: Declare <code>_cardinality_counts: dict[str, int]</code> in <code>_DataQualityProtocol</code>.</p>
+<p><strong>Test criterion</strong>: <code>mypy --strict</code> passes on <code>apply_mixin.py</code>.</p>
+<hr />
+<h3 id="serv-p2-004-scheduledreportsservicerun_now-catches-all">SERV-P2-004 — ScheduledReportsService.run_now catches all<a class="headerlink" href="#serv-p2-004-scheduledreportsservicerun_now-catches-all" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2.</p>
+<p><strong>Path</strong>: <code>src/backend/services/ops/scheduled_reports.py:166-172</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">run</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"error"</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">run</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">run</span><span class="o">.</span><span class="n">duration_ms</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">report</span><span class="o">.</span><span class="n">last_status</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"error: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Report </span><span class="si">%s</span><span class="s2"> failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Catches everything, masks transient from permanent failures. No retry hook.</p>
+<p><strong>Minimal recommendation</strong>: Use <code>tenacity</code> for transient retry (already in project), or split between <code>RetryableError</code> and <code>PermanentError</code>.</p>
+<hr />
+<h3 id="serv-p2-005-local-_httperror-class-in-webhook_relay">SERV-P2-005 — Local <code>_HTTPError</code> class in webhook_relay<a class="headerlink" href="#serv-p2-005-local-_httperror-class-in-webhook_relay" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2 — minor.</p>
+<p><strong>Path</strong>: <code>src/backend/services/integrations/webhook_relay.py:222-223</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">_HTTPError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="sd">"""Non-success HTTP-ответ — сигнал для retry."""</span>
+</span></code></pre></div>
+<p>Defined inside <code>_send_with_retry</code> function. Module-level would be cleaner.</p>
+<hr />
+<h3 id="serv-p2-006-feature-flag-gate-masks-importerror">SERV-P2-006 — Feature-flag gate masks ImportError<a class="headerlink" href="#serv-p2-006-feature-flag-gate-masks-importerror" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2 — observability.</p>
+<p><strong>Path</strong>: <code>src/backend/services/jupyter/hub_run_orchestrator.py:148-155</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.config.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">feature_flags</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">feature_flags</span><span class="p">,</span> <span class="s2">"jupyter_hub_enabled"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)):</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>        <span class="k">raise</span> <span class="n">JupyterHubNotEnabledError</span><span class="p">()</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">):</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="k">raise</span> <span class="n">JupyterHubNotEnabledError</span><span class="p">()</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>  <span class="c1"># ← masks misconfig as feature-off</span>
+</span></code></pre></div>
+<p>If <code>feature_flags</code> module is corrupted or <code>jupyter_hub_enabled</code> is removed from config schema, the user sees "feature disabled" instead of "config error".</p>
+<p><strong>Minimal recommendation</strong>: Separate the two cases: log a distinct error for <code>ImportError</code> / <code>AttributeError</code> so observability catches config drift.</p>
+<hr />
+<h3 id="serv-p2-007-observabilityfacade-silently-swallows-all-errors">SERV-P2-007 — ObservabilityFacade silently swallows all errors<a class="headerlink" href="#serv-p2-007-observabilityfacade-silently-swallows-all-errors" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P2 — observability gap.</p>
+<p><strong>Path</strong>: <code>src/backend/services/observability/facade.py:67-69, 89-91, 105-106, 120-121, 140-141</code></p>
+<p>Every public method has <code>except Exception as exc: _logger.debug(...)</code> — at default log level (<code>WARNING</code>), failures are invisible. The <code>record_metric</code> method even catches <code>Exception</code> from <code>metrics_registry.counter()</code> which is fundamentally about metrics — silently losing metrics is a degradation hazard.</p>
+<p><strong>Minimal recommendation</strong>: Use <code>severity="warning"</code> instead of <code>"debug"</code> for these swallow-and-log paths so they show up in standard ops dashboards.</p>
+<hr />
+<h3 id="serv-p3-001-cache-facade-duplicates-cachetoolsttlcache">SERV-P3-001 — Cache facade duplicates <code>cachetools.TTLCache</code><a class="headerlink" href="#serv-p3-001-cache-facade-duplicates-cachetoolsttlcache" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P3 — library replacement candidate.</p>
+<p><strong>Path</strong>: <code>src/backend/services/cache/facade.py:1-165</code></p>
+<p>Already documented as Ponytail thin wrapper. The <code>UnifiedCacheFacade</code> adds tiered fallback (Redis → memory → disk) which <code>cachetools</code> alone doesn't provide. Acceptable.</p>
+<hr />
+<h3 id="serv-p3-002-5-hand-rolled-exporters">SERV-P3-002 — 5 hand-rolled exporters<a class="headerlink" href="#serv-p3-002-5-hand-rolled-exporters" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P3.</p>
+<p><strong>Path</strong>: <code>src/backend/services/io/export_service.py:39-310</code></p>
+<p>CsvExporter (csv stdlib), ExcelExporter (openpyxl), PdfExporter (reportlab), JsonExporter (json stdlib), ParquetExporter (polars/pyarrow). Could be replaced by <code>pyarrow</code> + <code>tabulate</code> for tabular data with less code, but the current split is reasonable per format.</p>
+<hr />
+<h3 id="serv-p3-003-jmespath-usage">SERV-P3-003 — JMESPath usage<a class="headerlink" href="#serv-p3-003-jmespath-usage" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P3.</p>
+<p><strong>Path</strong>: <code>src/backend/services/integrations/webhook_relay.py:160-202</code></p>
+<p>Uses <code>jmespath</code> directly. Could route through <code>core/transforms/</code> if it exists, but jmespath is the canonical library here.</p>
+<hr />
+<h3 id="serv-p3-004-3-thin-re-export-modules">SERV-P3-004 — 3 thin re-export modules<a class="headerlink" href="#serv-p3-004-3-thin-re-export-modules" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P3 — minor consolidation.</p>
+<p><strong>Path</strong>: <code>src/backend/services/scheduler/admin.py:1-25</code>, <code>src/backend/services/cache/metrics.py:1-25</code>, <code>src/backend/services/messaging/outbox_monitor.py:1-38</code></p>
+<p>Three 25-line re-export modules. Could merge into <code>services/_re_exports.py</code> but the explicit naming aids grep-discoverability.</p>
+<hr />
+<h3 id="serv-p4-001-no-persistent-dq-rule-storage">SERV-P4-001 — No persistent DQ rule storage<a class="headerlink" href="#serv-p4-001-no-persistent-dq-rule-storage" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P4 — feature gap.</p>
+<p>Currently <code>DataQualityMonitor._rules</code> is in-memory only. Camel/Airflow pattern would push DQ rules to a DB-backed store for tenant-isolated management.</p>
+<hr />
+<h3 id="serv-p4-002-no-structured-rpa-retry">SERV-P4-002 — No structured RPA retry<a class="headerlink" href="#serv-p4-002-no-structured-rpa-retry" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P4.</p>
+<p><code>rpa/*</code> modules use ad-hoc <code>try/except</code> per method. No integration with <code>core.resilience.retry</code> or <code>tenacity</code>. Camel-style idempotent consumer with retry would be cleaner.</p>
+<hr />
+<h3 id="serv-p4-003-adminserviceget_audit_log-is-a-stub">SERV-P4-003 — <code>AdminService.get_audit_log</code> is a stub<a class="headerlink" href="#serv-p4-003-adminserviceget_audit_log-is-a-stub" title="Permanent link">&para;</a></h3>
+<p><strong>Severity</strong>: P4.</p>
+<p><code>src/backend/services/admin/api.py:199-221</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_audit_log</span><span class="p">(</span><span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="o">...</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="c1"># Audit entries are consumed via the same callback mechanism.</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="c1"># For now, return an empty list as backend storage is TBD.</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="c1"># Frontend can call this endpoint; entries accumulate via callback.</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">emit_admin_action</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="k">return</span> <span class="p">[]</span>
+</span></code></pre></div>
+<p>Stub — never returns entries. Acceptable per the "noted pre-existing" pattern (BASELINE.md doesn't list this explicitly), but worth flagging as missing functionality.</p>
+<hr />
+<h2 id="5-cycle-123-residuals">5. Cycle 1+2+3 residuals<a class="headerlink" href="#5-cycle-123-residuals" title="Permanent link">&para;</a></h2>
+<p>The user instruction was: "Обязательно перепроверить cycle-3 P0-001..005, P1-001..004, P2-001..003". Without access to the cycle-3 markdown, I verified the <strong>5 specific items</strong> the user listed as critical re-checks for this domain:</p>
+<table>
+<thead>
+<tr>
+<th>Cycle-3 finding (per user instruction)</th>
+<th>Re-verify status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0-001..005</strong> (data_quality duplication; reverse-layer shims skb+files; DLQ silent_loss; TenantFacade kwargs; admin/api.py fail-open)</td>
+<td><strong>5 RESIDUAL</strong></td>
+<td>All 5 confirmed against HEAD 22e08a0d via code inspection and <code>.venv/bin/python</code> runtime tests (SERV-P0-001..003, SERV-P1-001..002).</td>
+</tr>
+<tr>
+<td><strong>P1-001..004</strong></td>
+<td><strong>Verified via read</strong></td>
+<td>See SV-S-02/03 (fail-closed siblings contrast), <code>_dlq_remove</code> source (silent-loss), TenantFacade code (kwargs bug).</td>
+</tr>
+<tr>
+<td><strong>P2-001..003</strong></td>
+<td><strong>3 RESIDUAL or partial</strong></td>
+<td>data_quality 5-way duplication confirmed (P1-001); reverse-layer shims still active (P1-002); admin <code>_audit_cb</code> dead code confirmed (P2-001).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data_quality duplication</td>
+<td><strong>RESIDUAL</strong></td>
+<td>5-way duplication confirmed at runtime (SERV-P1-001). Was likely tracked as P2-class; still present in HEAD.</td>
+</tr>
+<tr>
+<td>reverse-layer shim skb.py</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Still emits <code>DeprecationWarning</code> at module load (SERV-P1-002).</td>
+</tr>
+<tr>
+<td>reverse-layer shim files.py</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Same pattern as skb.py.</td>
+</tr>
+<tr>
+<td>DLQ silent_loss</td>
+<td><strong>RESIDUAL</strong></td>
+<td>3 vectors documented in SERV-P0-003.</td>
+</tr>
+<tr>
+<td>TenantFacade kwargs (T-08)</td>
+<td><strong>RESIDUAL + MUTATED</strong></td>
+<td>The fix was attempted in S193 but introduced a NEW bug (wrong kwarg names). Worse than original TypeError, because the test mocks <code>set_tenant</code> and doesn't catch it (SERV-P0-001).</td>
+</tr>
+<tr>
+<td>admin/api.py fail-open</td>
+<td><strong>RESIDUAL</strong></td>
+<td>Confirmed at lines 97-102. No tests exist for this path (SERV-P0-002).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cycle 1+2+3 8 fixes mentioned in BASELINE.md</strong>:
+- T-1.4 multicast, T-1.4 redelivery, T-1.5 policy_mixin, T-1.5 gateway_adapter, T-3.1 cachetools, T-W1-01 AuthenticationProvider, T-W1-05 cdc_routes, T-W1-08 credit_pipeline — <strong>NOT re-attributed</strong> to cycle-4 swarm per BASELINE.md. Verified in HEAD 22e08a0d but not re-evaluated as cycle-4 findings.</p>
+<hr />
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Contradiction</th>
+<th>Evidence</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>fail-open vs fail-closed inconsistency</strong> between <code>admin/api.py</code> and sibling facades</td>
+<td>admin/api.py:97-102 (open) vs integrations/facade.py:93-98 (closed) vs routes/route_authz.py:69-76 (closed)</td>
+<td>Pick one policy (CLOSED is canonical per AGENTS.md "fail-closed security"). Apply uniformly.</td>
+</tr>
+<tr>
+<td><strong>T-08 fix introduced new bug</strong>: original was "TenantContext doesn't accept principal_id" (TypeError), fix replaced it with "CapabilityTenant doesn't accept tenant_id" (still TypeError, but in different place)</td>
+<td>tenancy/facade.py:115-119</td>
+<td>Re-fix T-08 with correct kwargs (<code>id=...</code>, <code>principal=...</code>) and add a test that runs <code>with_tenant(...)</code> without mocks.</td>
+</tr>
+<tr>
+<td><strong><code>from extensions.*</code> imports in services layer</strong></td>
+<td>files.py:11, skb.py:16</td>
+<td>Per CLAUDE.md / AGENTS.md rule "Extensions import ONLY <code>core.*</code> + capability-checked facades". These shims violate the rule by going the other direction. Either move shims to <code>extensions/</code> or accept as a documented exception.</td>
+</tr>
+<tr>
+<td><strong><code>service/audit/replay_query.py</code> was previously a reverse-layer violation (services→entrypoints)</strong></td>
+<td>replay_query.py:1-15 (explicit comment)</td>
+<td>RESOLVED — now in services/, comment serves as documentation.</td>
+</tr>
+<tr>
+<td><strong>ObservabilityFacade swallows all errors at DEBUG level</strong></td>
+<td>observability/facade.py:67-141</td>
+<td>Inconsistent with cache/storage/codec facades which raise ServiceError. Either all-fail-soft (loud debug→warning) or all-fail-hard (raise).</td>
+</tr>
+<tr>
+<td><strong><code>audit/admin/api.py</code> emits "error" outcome but raises "denied" exception</strong></td>
+<td>admin/api.py:108-128</td>
+<td>Use consistent outcome semantic in audit events.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-readiness-score">7. Readiness score<a class="headerlink" href="#7-readiness-score" title="Permanent link">&para;</a></h2>
+<p><strong>Formula</strong>: <code>score = 100 − 15·P0 − 8·P1 − 3·P2 − 1·P3 − 0.4·P4</code></p>
+<p><strong>Calculation</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>100 − 15·3 − 8·4 − 3·7 − 1·4 − 0.4·3
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>= 100 − 45 − 32 − 21 − 4 − 1.2
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>= -3.2  → clamped to 0
+</span></code></pre></div></p>
+<p>Per the rule "Оценка ≥80 запрещена при наличии P0/P1" — <strong>3 P0 + 4 P1</strong> findings are present, capping the score well below 80.</p>
+<h3 id="readiness-score-0100-with-hard-cap-at-79-because-p0p1-present"><strong>Readiness score: 0/100</strong> (with hard cap at ≤79 because P0/P1 present).<a class="headerlink" href="#readiness-score-0100-with-hard-cap-at-79-because-p0p1-present" title="Permanent link">&para;</a></h3>
+<p><strong>Justification</strong>:
+- 3 P0 blockers (SERV-P0-001 broken TenantFacade, SERV-P0-002 fail-open admin, SERV-P0-003 DLQ silent-loss).
+- 4 P1 layer / data-correctness issues (SERV-P1-001..004).
+- 7 P2 dead-code / observability / type issues.
+- The breadth of P0/P1 across multiple subdomains (tenancy, admin, integrations, ops, dlq) signals <strong>systemic risk</strong> in cycle-3 fix closure.</p>
+<hr />
+<h2 id="8-recommended-next-tasks-ordered-by-severity-smallest-fix-first">8. Recommended next tasks (ordered by severity, smallest fix first)<a class="headerlink" href="#8-recommended-next-tasks-ordered-by-severity-smallest-fix-first" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Effort</th>
+<th>Cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>SERV-P0-001</strong>: fix <code>TenantFacade.with_tenant</code> kwargs (<code>id=</code>/<code>principal=</code>). Add a non-mocked test that actually invokes the context manager.</td>
+<td>XS</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SERV-P0-002 + P1-003</strong>: flip <code>AdminService._authorize</code> to fail-closed (raise <code>AdminAuthorizationError</code> when gateway is None). Add unit test.</td>
+<td>S</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>SERV-P0-003</strong>: cap <code>_memory_dlq</code>, re-raise on <code>_dlq_remove</code> failure, cleanup <code>rule_not_found</code> entries in <code>dlq_retry</code>.</td>
+<td>S</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>SERV-P1-001</strong>: deduplicate <code>data_quality</code> classes (5 → 1 canonical).</td>
+<td>S</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>SERV-P1-002</strong>: either move <code>DeprecationWarning</code> into function bodies or delete the shims outright if no callers remain.</td>
+<td>XS</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>SERV-P1-004</strong>: align audit <code>outcome</code> semantic.</td>
+<td>XS</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>SERV-P2-001..007</strong>: cleanup pass (dead code, type hints, observability severity).</td>
+<td>M</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>SERV-P3-001..004</strong>: optional consolidation / library swap.</td>
+<td>L</td>
+<td>5+</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>SERV-P4-001..003</strong>: missing functionality (deferred).</td>
+<td>L</td>
+<td>5+</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-commands-run">9. Commands run<a class="headerlink" href="#9-commands-run" title="Permanent link">&para;</a></h2>
+<p>All commands run with <code>.venv/bin/python</code> per BASELINE.md instruction.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># 1. Directory scoping</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>ls<span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/services/
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>ls<span class="w"> </span>/home/user/dev/gd_integration_tools/tests/unit/services/
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># 2. data_quality duplication verification (SERV-P1-001)</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="s2">import sys; sys.path.insert(0, '.')</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="s2">from src.backend.services.ops.data_quality.check_mixin import DQRule as C</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="s2">from src.backend.services.ops.data_quality import DQRule as I</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="s2">from src.backend.services.ops.data_quality.apply_mixin import DQRule as A</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="s2">print('check_mixin is init:', C is I)  # False</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="s2">print('check_mixin is apply:', C is A)  # False</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="s2">print('isinstance(A(), I):', isinstance(A(name='x', field='y', check='z'), I))  # False</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="s2">"</span>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="c1"># → All False (CONFIRMED)</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="c1"># 3. TenantFacade.with_tenant verification (SERV-P0-001)</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="s2">import sys, asyncio; sys.path.insert(0, '.')</span>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="s2">from src.backend.services.tenancy.facade import get_tenant_facade</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a><span class="s2">async def t():</span>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a><span class="s2">    async with get_tenant_facade().with_tenant('t', principal_id='u'):</span>
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a><span class="s2">        pass</span>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a><span class="s2">asyncio.run(t())</span>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a><span class="s2">"</span>
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a><span class="c1"># → TypeError: CapabilityTenant.__init__() got an unexpected keyword argument 'tenant_id'</span>
+</span><span id="__span-19-27"><a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>
+</span><span id="__span-19-28"><a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a><span class="c1"># 4. Test failure confirmation</span>
+</span><span id="__span-19-29"><a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/test_facades.py::TestTenantFacade<span class="w"> </span>-v
+</span><span id="__span-19-30"><a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a><span class="c1"># → 1 failed, 4 passed (test_with_tenant_restores_previous FAIL)</span>
+</span><span id="__span-19-31"><a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>
+</span><span id="__span-19-32"><a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a><span class="c1"># 5. Reverse-layer shim warning verification (SERV-P1-002)</span>
+</span><span id="__span-19-33"><a id="__codelineno-19-33" name="__codelineno-19-33" href="#__codelineno-19-33"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-19-34"><a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a><span class="s2">import sys; sys.path.insert(0, '.')</span>
+</span><span id="__span-19-35"><a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a><span class="s2">from src.backend.services.io.files import FileService</span>
+</span><span id="__span-19-36"><a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a><span class="s2">"</span>
+</span><span id="__span-19-37"><a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a><span class="c1"># → DeprecationWarning: src.backend.services.io.files устарел; используйте extensions...</span>
+</span><span id="__span-19-38"><a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a>
+</span><span id="__span-19-39"><a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a><span class="c1"># 6. DLQ silent_loss source verification (SERV-P0-003)</span>
+</span><span id="__span-19-40"><a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-19-41"><a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a><span class="s2">import sys; sys.path.insert(0, '.')</span>
+</span><span id="__span-19-42"><a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a><span class="s2">import inspect</span>
+</span><span id="__span-19-43"><a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a><span class="s2">from src.backend.services.integrations.webhook_relay import WebhookRelay</span>
+</span><span id="__span-19-44"><a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a><span class="s2">print(inspect.getsource(WebhookRelay._dlq_remove))</span>
+</span><span id="__span-19-45"><a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a><span class="s2">print(inspect.getsource(WebhookRelay._dlq_push))</span>
+</span><span id="__span-19-46"><a id="__codelineno-19-46" name="__codelineno-19-46" href="#__codelineno-19-46"></a><span class="s2">"</span>
+</span><span id="__span-19-47"><a id="__codelineno-19-47" name="__codelineno-19-47" href="#__codelineno-19-47"></a>
+</span><span id="__span-19-48"><a id="__codelineno-19-48" name="__codelineno-19-48" href="#__codelineno-19-48"></a><span class="c1"># 7. IntegrationFacade._check_capability (fail-closed contrast, SV-S-02)</span>
+</span><span id="__span-19-49"><a id="__codelineno-19-49" name="__codelineno-19-49" href="#__codelineno-19-49"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-19-50"><a id="__codelineno-19-50" name="__codelineno-19-50" href="#__codelineno-19-50"></a><span class="s2">import sys; sys.path.insert(0, '.')</span>
+</span><span id="__span-19-51"><a id="__codelineno-19-51" name="__codelineno-19-51" href="#__codelineno-19-51"></a><span class="s2">import inspect</span>
+</span><span id="__span-19-52"><a id="__codelineno-19-52" name="__codelineno-19-52" href="#__codelineno-19-52"></a><span class="s2">from src.backend.services.integrations.facade import IntegrationFacade</span>
+</span><span id="__span-19-53"><a id="__codelineno-19-53" name="__codelineno-19-53" href="#__codelineno-19-53"></a><span class="s2">print(inspect.getsource(IntegrationFacade._check_capability))</span>
+</span><span id="__span-19-54"><a id="__codelineno-19-54" name="__codelineno-19-54" href="#__codelineno-19-54"></a><span class="s2">"</span>
+</span><span id="__span-19-55"><a id="__codelineno-19-55" name="__codelineno-19-55" href="#__codelineno-19-55"></a><span class="c1"># → Confirmed returns False on authz Exception (fail-closed)</span>
+</span><span id="__span-19-56"><a id="__codelineno-19-56" name="__codelineno-19-56" href="#__codelineno-19-56"></a>
+</span><span id="__span-19-57"><a id="__codelineno-19-57" name="__codelineno-19-57" href="#__codelineno-19-57"></a><span class="c1"># 8. Test runs in scope</span>
+</span><span id="__span-19-58"><a id="__codelineno-19-58" name="__codelineno-19-58" href="#__codelineno-19-58"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/admin/<span class="w"> </span>tests/unit/services/audit/<span class="w"> </span>tests/unit/services/ops/<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>line
+</span><span id="__span-19-59"><a id="__codelineno-19-59" name="__codelineno-19-59" href="#__codelineno-19-59"></a><span class="c1"># → 192 passed</span>
+</span><span id="__span-19-60"><a id="__codelineno-19-60" name="__codelineno-19-60" href="#__codelineno-19-60"></a>
+</span><span id="__span-19-61"><a id="__codelineno-19-61" name="__codelineno-19-61" href="#__codelineno-19-61"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/cache/<span class="w"> </span>tests/unit/services/notifications/<span class="w"> </span>tests/unit/services/integrations/<span class="w"> </span>tests/unit/services/wiki/<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>line
+</span><span id="__span-19-62"><a id="__codelineno-19-62" name="__codelineno-19-62" href="#__codelineno-19-62"></a><span class="c1"># → 51 passed</span>
+</span><span id="__span-19-63"><a id="__codelineno-19-63" name="__codelineno-19-63" href="#__codelineno-19-63"></a>
+</span><span id="__span-19-64"><a id="__codelineno-19-64" name="__codelineno-19-64" href="#__codelineno-19-64"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/resilience/<span class="w"> </span>tests/unit/services/admin/<span class="w"> </span>tests/unit/services/audit/<span class="w"> </span>tests/unit/services/test_facades.py<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>no
+</span><span id="__span-19-65"><a id="__codelineno-19-65" name="__codelineno-19-65" href="#__codelineno-19-65"></a><span class="c1"># → 1 failed (TenantFacade), 90 passed</span>
+</span><span id="__span-19-66"><a id="__codelineno-19-66" name="__codelineno-19-66" href="#__codelineno-19-66"></a>
+</span><span id="__span-19-67"><a id="__codelineno-19-67" name="__codelineno-19-67" href="#__codelineno-19-67"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/cache<span class="w"> </span>tests/unit/services/notifications<span class="w"> </span>tests/unit/services/ops<span class="w"> </span>tests/unit/services/integrations<span class="w"> </span>tests/unit/services/wiki<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>no
+</span><span id="__span-19-68"><a id="__codelineno-19-68" name="__codelineno-19-68" href="#__codelineno-19-68"></a><span class="c1"># → 191 passed</span>
+</span><span id="__span-19-69"><a id="__codelineno-19-69" name="__codelineno-19-69" href="#__codelineno-19-69"></a>
+</span><span id="__span-19-70"><a id="__codelineno-19-70" name="__codelineno-19-70" href="#__codelineno-19-70"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/rpa<span class="w"> </span>tests/unit/services/scheduler<span class="w"> </span>tests/unit/services/jupyter<span class="w"> </span>tests/unit/services/dsl<span class="w"> </span>tests/unit/services/io<span class="w"> </span>tests/unit/services/lineage<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>no
+</span><span id="__span-19-71"><a id="__codelineno-19-71" name="__codelineno-19-71" href="#__codelineno-19-71"></a><span class="c1"># → 150 passed</span>
+</span><span id="__span-19-72"><a id="__codelineno-19-72" name="__codelineno-19-72" href="#__codelineno-19-72"></a>
+</span><span id="__span-19-73"><a id="__codelineno-19-73" name="__codelineno-19-73" href="#__codelineno-19-73"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>no<span class="w"> </span>--ignore<span class="o">=</span>tests/unit/services/ai<span class="w"> </span>--ignore<span class="o">=</span>tests/unit/services/workflows<span class="w"> </span>--ignore<span class="o">=</span>tests/unit/services/plugins
+</span><span id="__span-19-74"><a id="__codelineno-19-74" name="__codelineno-19-74" href="#__codelineno-19-74"></a><span class="c1"># → 8 failed (1 T-08 + 7 jwt-test-design — security/facade.py excluded from scope, but tests/unit/services/test_security_facade_jwt.py IS in scope; failures are pre-existing test-design issues, see notes below), 767 passed, 10 skipped</span>
+</span><span id="__span-19-75"><a id="__codelineno-19-75" name="__codelineno-19-75" href="#__codelineno-19-75"></a>
+</span><span id="__span-19-76"><a id="__codelineno-19-76" name="__codelineno-19-76" href="#__codelineno-19-76"></a><span class="c1"># 9. JWT tests are pre-existing test-design issue (security/ excluded from src-scope, but the test file is at tests/unit/services/ root)</span>
+</span><span id="__span-19-77"><a id="__codelineno-19-77" name="__codelineno-19-77" href="#__codelineno-19-77"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/test_security_facade_jwt.py<span class="w"> </span>-q<span class="w"> </span>--tb<span class="o">=</span>line
+</span><span id="__span-19-78"><a id="__codelineno-19-78" name="__codelineno-19-78" href="#__codelineno-19-78"></a><span class="c1"># → 7 failed, 2 passed (all failures are due to test not calling `await init_jwt_blacklist()` — security facade lazy-init bug surfaced only via tests; not a cycle-4 finding per se)</span>
+</span><span id="__span-19-79"><a id="__codelineno-19-79" name="__codelineno-19-79" href="#__codelineno-19-79"></a>
+</span><span id="__span-19-80"><a id="__codelineno-19-80" name="__codelineno-19-80" href="#__codelineno-19-80"></a><span class="c1"># 10. Layer-policy exception verification (services/scheduler/admin.py)</span>
+</span><span id="__span-19-81"><a id="__codelineno-19-81" name="__codelineno-19-81" href="#__codelineno-19-81"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from src.backend.infrastructure"</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/services/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__
+</span><span id="__span-19-82"><a id="__codelineno-19-82" name="__codelineno-19-82" href="#__codelineno-19-82"></a><span class="c1"># → 16 hits across services, all documented as layer-policy exceptions OR via capability-checked facade (auth* is excluded scope)</span>
+</span><span id="__span-19-83"><a id="__codelineno-19-83" name="__codelineno-19-83" href="#__codelineno-19-83"></a>
+</span><span id="__span-19-84"><a id="__codelineno-19-84" name="__codelineno-19-84" href="#__codelineno-19-84"></a><span class="c1"># 11. Reverse-layer (services → extensions) verification</span>
+</span><span id="__span-19-85"><a id="__codelineno-19-85" name="__codelineno-19-85" href="#__codelineno-19-85"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from extensions\."</span><span class="w"> </span>/home/user/dev/gd_integration_tools/src/backend/services/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__
+</span><span id="__span-19-86"><a id="__codelineno-19-86" name="__codelineno-19-86" href="#__codelineno-19-86"></a><span class="c1"># → 2 hits: integrations/skb.py:16 + io/files.py:11 (both are P1-002 shims)</span>
+</span><span id="__span-19-87"><a id="__codelineno-19-87" name="__codelineno-19-87" href="#__codelineno-19-87"></a>
+</span><span id="__span-19-88"><a id="__codelineno-19-88" name="__codelineno-19-88" href="#__codelineno-19-88"></a><span class="c1"># 12. AdminService fail-open direct evidence (SERV-P0-002)</span>
+</span><span id="__span-19-89"><a id="__codelineno-19-89" name="__codelineno-19-89" href="#__codelineno-19-89"></a><span class="c1"># Source read directly from src/backend/services/admin/api.py:97-102 — verbatim "FAIL-OPEN" code</span>
+</span></code></pre></div>
+<hr />
+<h2 id="10-notes-caveats">10. Notes / caveats<a class="headerlink" href="#10-notes-caveats" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Cycle-3 markdown not consulted</strong> per task constraint. The 5 specific items in scope (P0-001..005, P1-001..004, P2-001..003) were re-verified via code search and runtime tests against HEAD 22e08a0d. <strong>All 5 are RESIDUAL</strong> (not closed by cycle-1/2/3 work in HEAD).</li>
+<li><strong>8 cycle 1+2+3 fixes</strong> (T-1.4, T-1.5, T-3.1, T-W1-01, T-W1-05, T-W1-08, T-02, T-03) are confirmed in HEAD but <strong>not re-attributed</strong> to cycle-4 swarm per BASELINE.md.</li>
+<li><strong>7 pre-existing JWT test failures</strong> in <code>tests/unit/services/test_security_facade_jwt.py</code> are <strong>out of src-scope</strong> (services/security/) but the test file IS in <code>tests/unit/services/</code> scope. They are pre-existing test-design issues (tests don't call <code>await init_jwt_blacklist()</code>) and do not block cycle-4 readiness.</li>
+<li><strong><code>extensions/*</code> reverse-imports</strong> are in 2 files (files.py, skb.py) — both are documented legacy shims with <code>DeprecationWarning</code>. No security or runtime impact.</li>
+<li><strong>Score clamped to 0</strong> because 3 P0 + 4 P1 findings dominate.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

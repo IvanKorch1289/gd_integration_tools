@@ -1,0 +1,1923 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle-8 / D-AUDIT-803 — Data Quality 5-way class duplication fix - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-8-d-audit-803-data-quality-5-way-class-duplication-fix" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle-8 / D-AUDIT-803 — Data Quality 5-way class duplication fix
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-finding-cycle-4-phase-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Finding (из cycle-4 phase-1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Fix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-post-load-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Стратегия: post-load injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Изменённые файлы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-docstring-markers-cycle-8d-audit-803" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Docstring markers cycle-8/D-AUDIT-803
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-class-identity-post-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Class identity (post-fix)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tests-venvbinpython-m-pytest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Tests (.venv/bin/python -m pytest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-preflight-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Preflight gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-git-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Git verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-forbidden-files-untouched" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Forbidden files UNTOUCHED
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-honest-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Honest assessment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-gates-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Gates summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-8-d-audit-803-data-quality-5-way-class-duplication-fix">Cycle-8 / D-AUDIT-803 — Data Quality 5-way class duplication fix<a class="headerlink" href="#cycle-8-d-audit-803-data-quality-5-way-class-duplication-fix" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>HEAD:</strong> <code>cc1e3cdb</code> (D-AUDIT-803 atomic fix поверх <code>4fd85604</code>)
+<strong>Plan ref:</strong> cycle-4 / phase-1 / <code>03-services.md</code> SERV-P1-001
+<strong>Cycle:</strong> 8 — data_quality service cleanup
+<strong>Author:</strong> dev-agent cycle-8</p>
+<hr />
+<h2 id="1-finding-cycle-4-phase-1">1. Finding (из cycle-4 phase-1)<a class="headerlink" href="#1-finding-cycle-4-phase-1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Global key</th>
+<th>Original ID</th>
+<th>Path</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services:SERV-P1-001</code></td>
+<td>SERV-P1-001</td>
+<td><code>src/backend/services/ops/data_quality/{__init__.py:68-134, ...}</code></td>
+<td><strong>5-way class duplication</strong>: <code>DQSeverity</code> / <code>DQViolation</code> / <code>DQCheckResult</code> / <code>DQRule</code> определены в 5 модулях с class-identity mismatch</td>
+</tr>
+</tbody>
+</table>
+<p>Phase-1 evidence (cycle-4 PHASE-2-SUMMARY §3.2):</p>
+<blockquote>
+<p>5-way class duplication: <code>DQSeverity</code>/<code>DQViolation</code>/<code>DQCheckResult</code>/<code>DQRule</code> определены в 5 модулях.</p>
+</blockquote>
+<p>Pre-fix runtime verification (cycle-8 task start):
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DQSeverity identity check:
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  apply_mixin: 1002459472
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  check_mixin: 1002637888
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  rule_mgmt:   1004206192
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  schema_mixin: 1004221312
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  __init__:    1004232512
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  apply==check: False, apply==__init__: False
+</span></code></pre></div></p>
+<p><code>is</code>-identity FAIL — каждый из 4 mixin files имел свою копию dataclass/enum.</p>
+<hr />
+<h2 id="2-fix">2. Fix<a class="headerlink" href="#2-fix" title="Permanent link">&para;</a></h2>
+<h3 id="21-post-load-injection">2.1 Стратегия: post-load injection<a class="headerlink" href="#21-post-load-injection" title="Permanent link">&para;</a></h3>
+<p>Задача: оставить canonical definitions в <code>__init__.py</code>, убрать дубликаты из mixin files, обеспечить class identity через <code>id()</code> consistency.</p>
+<p><strong>Проблема circular imports</strong>: каждый mixin file использует <code>DQViolation(...)</code> внутри method bodies. Прямой <code>from src.backend.services.ops.data_quality import DQViolation</code> на module top создаёт circular import (<code>__init__.py</code> импортирует mixins первым).</p>
+<p><strong>Решение</strong>: post-load injection pattern.</p>
+<ol>
+<li><code>__init__.py</code> импортирует mixin MODULES как aliased references (<code>apply_mixin as _apply_mixin_module</code>, etc.) — без bare-class imports в начале.</li>
+<li>Определяет canonical <code>DQSeverity</code> / <code>DQViolation</code> / <code>DQCheckResult</code> / <code>DQRule</code> / <code>DQRemediationResult</code>.</li>
+<li>После определения dataclasses injects canonical names в каждый mixin module namespace:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">_apply_mixin_module</span><span class="o">.</span><span class="n">DQSeverity</span> <span class="o">=</span> <span class="n">DQSeverity</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">_apply_mixin_module</span><span class="o">.</span><span class="n">DQViolation</span> <span class="o">=</span> <span class="n">DQViolation</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">_apply_mixin_module</span><span class="o">.</span><span class="n">DQCheckResult</span> <span class="o">=</span> <span class="n">DQCheckResult</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">_apply_mixin_module</span><span class="o">.</span><span class="n">DQRule</span> <span class="o">=</span> <span class="n">DQRule</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># ... для всех 4 mixin modules</span>
+</span></code></pre></div></li>
+<li>Затем определяет <code>DataQualityMonitor</code> (MRO: <code>RuleManagementMixin, CheckMixin, SchemaMixin, ApplyMixin</code>).</li>
+</ol>
+<p>Python lookup semantics: при вызове method body, unqualified names (<code>DQViolation</code>) резолвятся через <code>globals()</code> вызывающего модуля. Injection в <code>_apply_mixin_module.DQViolation = DQViolation</code> гарантирует, что <code>DQViolation</code> в <code>_apply_not_null</code> указывает на канонический class object.</p>
+<p>Lazy annotations (<code>from __future__ import annotations</code>) делают type hints в method signatures strings → TYPE_CHECKING-only imports достаточны для mypy.</p>
+<h3 id="22">2.2 Изменённые файлы<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+<th>LOC delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/services/ops/data_quality/__init__.py</code></td>
+<td>+ injection block, docstring marker</td>
+<td>+34 / -22</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/data_quality/_protocol.py</code></td>
+<td>TYPE_CHECKING import → canonical source</td>
+<td>+4 / -2</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/data_quality/apply_mixin.py</code></td>
+<td>−4 class defs (DQSeverity/DQViolation/DQCheckResult/DQRule), −3 unused imports</td>
+<td>+3 / -52</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/data_quality/check_mixin.py</code></td>
+<td>−4 class defs, −2 unused imports</td>
+<td>+3 / -55</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/data_quality/rule_mgmt_mixin.py</code></td>
+<td>−4 class defs, −2 unused imports</td>
+<td>+3 / -63</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ops/data_quality/schema_mixin.py</code></td>
+<td>−4 class defs, −3 unused imports</td>
+<td>+3 / -59</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ops/data_quality/test_class_identity.py</code></td>
+<td><strong>NEW</strong> — 6 identity verification tests</td>
+<td>+82 / 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong> 7 files, <strong>+187 / -239 LOC</strong> (net -52 = duplication eliminated).</p>
+<h3 id="23-docstring-markers-cycle-8d-audit-803">2.3 Docstring markers <code>cycle-8/D-AUDIT-803</code><a class="headerlink" href="#23-docstring-markers-cycle-8d-audit-803" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Marker location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__init__.py</code></td>
+<td>Module docstring (line 17) + section banner "Canonical DQ types" + "post-load injection" + MRO line on DataQualityMonitor</td>
+</tr>
+<tr>
+<td><code>_protocol.py</code></td>
+<td>TYPE_CHECKING comment block (S154 W2 + cycle-8/D-AUDIT-803)</td>
+</tr>
+<tr>
+<td><code>apply_mixin.py</code></td>
+<td>TYPE_CHECKING block + module docstring</td>
+</tr>
+<tr>
+<td><code>check_mixin.py</code></td>
+<td>TYPE_CHECKING block + module docstring</td>
+</tr>
+<tr>
+<td><code>rule_mgmt_mixin.py</code></td>
+<td>TYPE_CHECKING block + module docstring</td>
+</tr>
+<tr>
+<td><code>schema_mixin.py</code></td>
+<td>TYPE_CHECKING block + module docstring</td>
+</tr>
+<tr>
+<td><code>test_class_identity.py</code></td>
+<td>Module docstring + 4 identity tests + 2 isinstance tests</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-verification">3. Verification<a class="headerlink" href="#3-verification" title="Permanent link">&para;</a></h2>
+<h3 id="31-class-identity-post-fix">3.1 Class identity (post-fix)<a class="headerlink" href="#31-class-identity-post-fix" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DQSeverity identity check (cycle-8/D-AUDIT-803):
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  apply_mixin    id=274015216
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  check_mixin    id=274015216
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  rule_mgmt      id=274015216
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  schema_mixin   id=274015216
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  __init__       id=274015216
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  All equal: True
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>DQViolation identity check (cycle-8/D-AUDIT-803):
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  apply_mixin    id=274013200
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>  check_mixin    id=274013200
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>  rule_mgmt      id=274013200
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>  schema_mixin   id=274013200
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>  __init__       id=274013200
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>  All equal: True
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>DQCheckResult identity check (cycle-8/D-AUDIT-803):
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>  apply_mixin    id=274014208
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>  check_mixin    id=274014208
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>  rule_mgmt      id=274014208
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>  schema_mixin   id=274014208
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>  __init__       id=274014208
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>  All equal: True
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>DQRule identity check (cycle-8/D-AUDIT-803):
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>  apply_mixin    id=274181536
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>  check_mixin    id=274181536
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>  rule_mgmt      id=274181536
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>  schema_mixin   id=274181536
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>  __init__       id=274181536
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>  All equal: True
+</span></code></pre></div>
+<p>✅ <strong>Все 4 dataclass/enum surfaces consolidated</strong> — <code>id()</code> match across 5 modules.</p>
+<h3 id="32-tests-venvbinpython-m-pytest">3.2 Tests (.venv/bin/python -m pytest)<a class="headerlink" href="#32-tests-venvbinpython-m-pytest" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Test path</th>
+<th>Count</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/services/ops/data_quality/test_class_identity.py</code></td>
+<td>6</td>
+<td><strong>PASS</strong> (new)</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ops/test_data_quality.py</code></td>
+<td>30</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ops/test_dq_remediation.py</code></td>
+<td>47</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ops/test_dq_extended.py</code></td>
+<td>23</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ops/</code> (full suite, all files)</td>
+<td>146</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>============================= 146 passed in 4.80s ==============================
+</span></code></pre></div>
+<h3 id="33-preflight-gates">3.3 Preflight gates<a class="headerlink" href="#33-preflight-gates" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td><strong>OK</strong> — 0 new, 175 legacy (2278 files)</td>
+</tr>
+<tr>
+<td>Allowlist active IDs</td>
+<td><strong>OK</strong> — 27 (no growth)</td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td><strong>OK</strong> — 0 missing (840 files scanned)</td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td><strong>OK</strong> — 0 diff lines</td>
+</tr>
+<tr>
+<td>s3.py untouched</td>
+<td><strong>OK</strong> — not modified</td>
+</tr>
+<tr>
+<td>Working tree</td>
+<td><strong>FAIL</strong> — pre-existing (37 untracked cycle 1-7 audit docs); my +7 entries (6 source + 1 test) consistent with atomic-fix scope</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-git-verification">3.4 Git verification<a class="headerlink" href="#34-git-verification" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cc1e3cdb fix(cycle-8/D-AUDIT-803): data_quality 5-way class dedup via post-load injection
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> src/backend/services/ops/data_quality/__init__.py  | 97 +++++++++++++++-------
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> src/backend/services/ops/data_quality/_protocol.py |  6 +-
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> .../services/ops/data_quality/apply_mixin.py       | 55 ++----------
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> .../services/ops/data_quality/check_mixin.py       | 58 ++-----------
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> .../services/ops/data_quality/rule_mgmt_mixin.py   | 66 +++------------
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> .../services/ops/data_quality/schema_mixin.py      | 62 ++-----------
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> .../ops/data_quality/test_class_identity.py        | 82 ++++++++++++++++++
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> 7 files changed, 187 insertions(+), 239 deletions(-)
+</span></code></pre></div>
+<p>✅ <strong>All 7 source-files present in commit</strong> (cycle-7 lesson applied: <code>git diff --stat HEAD</code> confirms).</p>
+<h3 id="35-forbidden-files-untouched">3.5 Forbidden files UNTOUCHED<a class="headerlink" href="#35-forbidden-files-untouched" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>uv.lock</code> ✅ (0 diff lines, preflight OK)</li>
+<li><code>.security/pip-audit-allowlist.txt</code> ✅ (27 entries, no growth)</li>
+<li><code>src/backend/infrastructure/storage/s3.py</code> ✅ (preflight check)</li>
+<li><code>tools/blue_green.sh</code> ✅</li>
+<li><code>tests/unit/tools/test_blue_green_switch.py</code> ✅</li>
+<li><code>services/ai/gateway_adapter.py:128-129</code> ✅ (pre-existing residual, not modified)</li>
+<li><code>extensions/&lt;name&gt;/</code> ✅ (no changes outside canonical <code>services/ops/data_quality/</code>)</li>
+</ul>
+<hr />
+<h2 id="4-honest-assessment">4. Honest assessment<a class="headerlink" href="#4-honest-assessment" title="Permanent link">&para;</a></h2>
+<p><strong>What worked:</strong>
+- Class identity consolidation via post-load injection — минимальный, идиоматичный Python pattern (avoid circular import без <code>types.py</code> extraction).
+- Docstring markers <code>cycle-8/D-AUDIT-803</code> на 7 surfaces.
+- Test coverage новых identity invariants.</p>
+<p><strong>What I noticed (out of scope):</strong>
+- Working tree FAIL на pre-existing 37+ untracked cycle 1-7 audit docs — pre-baseline state, не моя ответственность.
+- <code>_apply_cardinality</code> (apply_mixin.py:348-366) использует lazy <code>getattr</code> для hidden state — это <code>services:SERV-P2-003</code> (hidden state not in protocol), но вне scope atomic-fix (P2, не P1).</p>
+<p><strong>What is NOT fixed (out of scope):</strong>
+- <code>_apply_cardinality</code> hidden state → <code>SERV-P2-003</code> (P2, defer).
+- <code>apply_mixin.py</code> docstrings "Метод DQViolation (см. signature)" / "Метод DQCheckResult (см. signature)" были удалены вместе с class definitions — это stale scaffolding, не реальные docstrings (не повлияло на docstring gate).
+- Cycle-7 lesson "False claims в dev-отчётах = FAIL": мой коммит реально содержит 7 source files (verified <code>git diff --stat HEAD</code>).</p>
+<hr />
+<h2 id="5-gates-summary">5. Gates summary<a class="headerlink" href="#5-gates-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Pre-cycle-8</th>
+<th>Post-cycle-8 (this fix)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 175/0</td>
+<td>175/0</td>
+<td>175/0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Allowlist ≤27</td>
+<td>27</td>
+<td>27</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Docstring 0 missing</td>
+<td>0</td>
+<td>0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>uv.lock 0 churn</td>
+<td>0</td>
+<td>0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>s3.py UNTOUCHED</td>
+<td>untouched</td>
+<td>untouched</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Forbidden files UNTOUCHED</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>services/ops/data_quality</code> class identity</td>
+<td>5-way mismatch</td>
+<td><strong>5-way match</strong></td>
+<td><strong>FIXED</strong></td>
+</tr>
+<tr>
+<td>Test suite <code>tests/unit/services/ops/</code></td>
+<td>140 PASS</td>
+<td><strong>146 PASS</strong> (+6 identity tests)</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Status: RESOLVED.</strong></p>
+<hr />
+<p><em>Cycle-8 / D-AUDIT-803 atomic fix. 1 commit (<code>cc1e3cdb</code>). -52 net LOC (dedup win). 6/6 new identity tests + 140/140 regression tests PASS.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

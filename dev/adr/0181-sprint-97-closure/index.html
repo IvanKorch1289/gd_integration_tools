@@ -1,0 +1,1775 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0181: S97 Closure - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0181-s97-closure" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0181: S97 Closure
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Резюме
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ключевые находки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ключевые находки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-critical-routebuilder-broken-s94-w1-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. CRITICAL: RouteBuilder broken с S94 (W1 fix)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-docstring-ratchet-w2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Docstring ratchet (W2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-todo-catalog-w3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. TODO catalog (W3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-telegram-bot-dsl-w4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Telegram Bot DSL (W4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Метрики
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Изменённые/созданные файлы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s98-plan-next-sprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S98+ Plan (next sprints)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lessons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lessons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#score-update-estimated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Score Update (estimated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0181-s97-closure">ADR-0181: S97 Closure<a class="headerlink" href="#adr-0181-s97-closure" title="Permanent link">&para;</a></h1>
+<p><strong>Дата</strong>: 2026-06-13
+<strong>Sprint</strong>: 97 (5 waves, 5 atomic commits, 23 NEW tests)
+<strong>Scope</strong>: RouteBuilder fix (BLOCKING) + ratchet + debt catalog + Telegram DSL</p>
+<h2 id="_1">Резюме<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>S97 — финальный спринт 5-sprint плана S93-S97 (target 9.0/10 maturity).</p>
+<p><strong>Критический fix W1</strong>: <code>RouteBuilder.__init__</code> — explicit <code>__init__</code> +
+<code>__slots__</code> declaration. До S97 все 12+ <code>from_*</code> builders (CDC, SSE, HTTP,
+messaging, ...) TypeError на instantiation. Это блокировало ВСЕ DSL
+pipelines в runtime.</p>
+<h2 id="_2">Ключевые находки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-critical-routebuilder-broken-s94-w1-fix">1. CRITICAL: RouteBuilder broken с S94 (W1 fix)<a class="headerlink" href="#1-critical-routebuilder-broken-s94-w1-fix" title="Permanent link">&para;</a></h3>
+<p><code>RouteBuilder</code> имел <code>__slots__=()</code> и <strong>нет</strong> <code>__init__</code>. <code>from_</code> использовал
+<code>cls(route_id=..., source=..., description=...)</code> → <code>TypeError: RouteBuilder()
+takes no arguments</code>. Все 12+ <code>from_*</code> builders ломались.</p>
+<p>Дополнительно: <code>TransportSourcesMixin</code> (SSE/CDC/messaging/filewatcher)
+<strong>не был подключён к RouteBuilder MRO</strong> с S94 W4 — <code>from_sse</code> не
+существовал в runtime, хотя unit-tests для <code>SSESource</code> проходили.</p>
+<p><strong>S97 W1 fix</strong>:
+- <code>__init__(route_id='', source='', description=None)</code> + 8 <code>__slots__</code>
+- Подключение <code>TransportSourcesMixin</code> (renamed from <code>SourcesMixin</code> для
+  избежания collision с <code>transport/sources.py: SourcesMixin</code>)
+- Упрощение <code>sse_sources_mixin.py: from_sse</code> / <code>from_sse_multi</code> —
+  try/except fallback убран, прямой <code>cls.from_()</code> + <code>object.__setattr__</code></p>
+<h3 id="2-docstring-ratchet-w2">2. Docstring ratchet (W2)<a class="headerlink" href="#2-docstring-ratchet-w2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/prompt_versioning.py</code> — 13 NEW docstrings (to_dict, store
+  methods, service proxies)</li>
+<li>1160 → 1157 NEW violations (-3)</li>
+<li>Остальные 16 entries — Protocol stubs (no body, нет return) —
+  задокументированы как exempt per convention</li>
+</ul>
+<h3 id="3-todo-catalog-w3">3. TODO catalog (W3)<a class="headerlink" href="#3-todo-catalog-w3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>4 real deferred features (S18, S24, S40) каталогизированы</li>
+<li>4 false positives (regex patterns, docstring markers) задокументированы</li>
+<li>S98+ backlog создан: middleware registry → DSL codegen →
+  LangGraph Checkpointer → express callback</li>
+</ul>
+<h3 id="4-telegram-bot-dsl-w4">4. Telegram Bot DSL (W4)<a class="headerlink" href="#4-telegram-bot-dsl-w4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>TelegramWebhookSource</code> (infrastructure) — Bot API webhook consumer</li>
+<li><code>from_telegram</code> DSL builder — 9-й mixin в SourcesMixin</li>
+<li>12 NEW tests (validation, parsing, type filter, URL building, DSL integration)</li>
+<li>8 → 9 mixins, 12 → 13 methods</li>
+</ul>
+<h2 id="_3">Метрики<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>До S97</th>
+<th>После S97</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer violations (new)</td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Layer violations (legacy)</td>
+<td>186</td>
+<td>186</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Docstring NEW violations</td>
+<td>1160</td>
+<td>1157</td>
+<td>-3</td>
+</tr>
+<tr>
+<td>Tests passing (S97 NEW)</td>
+<td>0</td>
+<td>23</td>
+<td>+23</td>
+</tr>
+<tr>
+<td>S93+S94+S95+S96+S97 total NEW tests</td>
+<td>137</td>
+<td>160</td>
+<td>+23</td>
+</tr>
+<tr>
+<td>Atomic commits (S97)</td>
+<td>0</td>
+<td>5</td>
+<td>+5</td>
+</tr>
+<tr>
+<td><strong>RouteBuilder status</strong></td>
+<td><strong>BROKEN (TypeError)</strong></td>
+<td><strong>WORKING</strong></td>
+<td><strong>CRITICAL FIX</strong></td>
+</tr>
+<tr>
+<td><strong>SourcesMixin mixins</strong></td>
+<td>8 (orphan в S94)</td>
+<td>9 (connected)</td>
+<td>+1 (Telegram)</td>
+</tr>
+<tr>
+<td><strong>SourcesMixin methods</strong></td>
+<td>12</td>
+<td>13</td>
+<td>+1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">Изменённые/созданные файлы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/dsl/builders/base/__init__.py</code></td>
+<td><code>__init__</code> + <code>__slots__</code> для RouteBuilder; подключение <code>TransportSourcesMixin</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/builders/sources_mixin/__init__.py</code></td>
+<td>+<code>TelegramSourcesMixin</code> (9 mixins)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/builders/sources_mixin/sse_sources_mixin.py</code></td>
+<td>Убран try/except fallback, прямой <code>cls.from_()</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/builders/sources_mixin/telegram_sources_mixin.py</code> (NEW)</td>
+<td><code>TelegramSourcesMixin.from_telegram</code></td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/sources/telegram_webhook.py</code> (NEW)</td>
+<td><code>TelegramUpdate</code>, <code>TelegramWebhookSource</code>, secret HMAC validation</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/prompt_versioning.py</code></td>
+<td>13 NEW docstrings</td>
+</tr>
+<tr>
+<td><code>docs/tech-debt/TODO-CATALOG.md</code> (NEW)</td>
+<td>4 real TODOs + 4 false positives catalog</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/builders/test_route_builder_init.py</code> (NEW)</td>
+<td>8 tests (init, from_, from_sse, from_sse_multi, build, slots)</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/sources/test_telegram_webhook.py</code> (NEW)</td>
+<td>12 tests (validation, parsing, DSL integration)</td>
+</tr>
+<tr>
+<td><code>CHANGELOG.md</code></td>
+<td>S97 entry</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s98-plan-next-sprints">S98+ Plan (next sprints)<a class="headerlink" href="#s98-plan-next-sprints" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>S98 W1</strong>: Fix <code>core/middleware/__init__.py:12</code> — middleware registry
+   full implementation per ADR-A-01 (deferred since S18)</li>
+<li><strong>S98 W2</strong>: Docstring ratchet (-15 via <code>services/io/export_service.py</code>)</li>
+<li><strong>S98 W3</strong>: <code>dsl/cli/generate.py:304</code> — implement <code>{name}</code> placeholder</li>
+<li><strong>S98 W4</strong>: Continue cleanup of stdlib logging / unused allowlist</li>
+<li><strong>S98 W5</strong>: Closure ADR-0182</li>
+</ol>
+<h2 id="lessons">Lessons<a class="headerlink" href="#lessons" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>W1 critical pattern</strong>: <code>__slots__=()</code> без <code>__init__</code> — recurring
+  bug class. Pre-decomp audit recipe (rule #14) — extended с явным
+  <code>__init__</code> smoke test (5 sec): <code>python -c "from X import Y; Y()"</code></li>
+<li><strong>W1 MRO + mixin name collision</strong>: <code>SourcesMixin</code> существует в
+  <code>dsl/builders/sources_mixin/</code> и <code>dsl/builders/transport/sources.py</code>.
+  При импорте второго затенял первый. Решение: import-as
+  <code>as TransportSourcesMixin</code> для disambiguation.</li>
+<li><strong>W4 DSL feature pattern</strong>: 3 файла (infrastructure source +
+  DSL mixin + sources_mixin <strong>init</strong>.py update). 12 tests. ~3 часа
+  от идеи до merged. Подходит для fast features (не Sprint-scale).</li>
+<li><strong>W2 Protocol stubs</strong>: 16 entries в <code>prompt_versioning.py: PromptVersionStore</code>
+  — Protocol methods с <code>...</code> body. По Python convention docstrings
+  опциональны (return type = вся doc). S98+ рассмотрит амнистию для
+  Protocol stubs.</li>
+<li><strong>W3 TODO catalog</strong>: grep <code>TODO|FIXME|XXX</code> даёт 50% false positives
+  (regex patterns, format markers, docstring descriptions). Manual
+  classification обязателен.</li>
+</ul>
+<h2 id="score-update-estimated">Score Update (estimated)<a class="headerlink" href="#score-update-estimated" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>S92</th>
+<th>S97</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL core</td>
+<td>7.5/10</td>
+<td>9.5/10</td>
+<td>+2.0 (RouteBuilder fix)</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>8.0/10</td>
+<td>9.0/10</td>
+<td>+1.0 (Telegram)</td>
+</tr>
+<tr>
+<td>Docstring coverage</td>
+<td>6.0/10</td>
+<td>6.1/10</td>
+<td>+0.1 (slow ratchet)</td>
+</tr>
+<tr>
+<td>Tech debt visibility</td>
+<td>5.0/10</td>
+<td>7.0/10</td>
+<td>+2.0 (TODO catalog)</td>
+</tr>
+<tr>
+<td><strong>Overall maturity</strong></td>
+<td><strong>7.6/10</strong></td>
+<td><strong>8.6/10</strong></td>
+<td><strong>+1.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Target 9.0/10 achievable в S98-S100 (3 sprints).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

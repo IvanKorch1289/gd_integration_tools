@@ -1,0 +1,1793 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0376 — Формат payload Vault/Consul и единое разрешение endpoint Vault - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0376-payload-vaultconsul-endpoint-vault" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0376 — Формат payload Vault/Consul и единое разрешение endpoint Vault
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-payload-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Формат payload источников (дефекты 1 и 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-helper-endpoint-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Единый helper разрешения endpoint (дефект 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Липкий флаг недоступности (дефект 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ttl-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. TTL кэша секретов (дефект 5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-envenv-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Регистронезависимое сравнение env/.env (дефект 7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0376-payload-vaultconsul-endpoint-vault">ADR-0376 — Формат payload Vault/Consul и единое разрешение endpoint Vault<a class="headerlink" href="#adr-0376-payload-vaultconsul-endpoint-vault" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-29, cycle 175, кластер W1)</li>
+<li><strong>Cycle</strong>: 175 (свип функционала настроек, волна 15 — кластер W1)</li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0372 (приоритет источников конфигурации; <code>VAULT_ADDR</code>/<code>VAULT_SECRET_PATH</code> перенесены в YAML)</li>
+<li>ADR-0373 (<code>.env</code> — только секреты)</li>
+<li>ADR-0375 (settings coverage / secret typing)</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>src/backend/core/config/config_loader.py</code> (фильтр payload, TTL кэша, флаг unreachable)</li>
+<li><code>src/backend/core/config/vault.py</code> (<code>vault_endpoint()</code>, <code>vault_secret_path()</code>)</li>
+<li><code>src/backend/infrastructure/application/vault_refresher.py</code></li>
+<li><code>src/backend/infrastructure/resilience/components/secrets_chain.py</code></li>
+<li><code>src/backend/infrastructure/secrets/vault_backend.py</code></li>
+<li><code>src/backend/infrastructure/secrets/vault_pki.py</code></li>
+<li><code>src/backend/core/auth/sso_registry.py</code></li>
+<li><code>tests/unit/core/config/test_vault_source_payload.py</code></li>
+<li><code>tests/unit/core/config/test_config_sources_priority.py</code> (xfail → обычный тест)</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Независимый свип функционала настроек (волна 15) зафиксировал 6 дефектов
+кластера Vault/Consul. Все они — в зоне «секреты и runtime-конфиг»:</p>
+<ol>
+<li><strong>[high] Секреты из Vault НЕ применялись.</strong> <code>FilteredSettingsSource._filter_data</code>
+   требовал вложенности <code>payload[yaml_group]</code>, а рантайм-читатели
+   (<code>infrastructure/security/vault_secrets.py:159</code>, <code>core/secrets_sources.py:103</code>)
+   ждут ПЛОСКИЙ <code>data[field]</code>. Проба: payload <code>{"value": 42}</code> → фильтр <code>{}</code>
+   (значение не применено); <code>{"probe": {"value": 42}}</code> → применено. Итог:
+   единственный реальный формат хранения секретов (плоский) не работал.</li>
+<li><strong>[high] Consul runtime-config был мёртв.</strong> <code>ConsulConfigSettingsSource._load_data</code>
+   отдаёт плоский <code>{field: value}</code> (ключи KV под <code>runtime/{yaml_group}/</code>),
+   а <code>_filter_data</code> искал <code>raw_data.get(yaml_group)</code> → <code>{}</code>. Проба:
+   <code>{'initial_delay': '999'}</code> → в модели оставалось YAML-значение <code>3600</code>.</li>
+<li><strong>[high] <code>_VAULT_UNREACHABLE</code> был липким навсегда.</strong> Флаг ставился при первой
+   неудаче и НЕ сбрасывался ни в <code>clear_vault_cache()</code>, ни в <code>reload_settings()</code>
+   → после «подъёма» Vault секреты не приходили до рестарта процесса.</li>
+<li><strong>[high] Потребители Vault читали только <code>os.environ</code>.</strong> ADR-0372 перенёс
+   <code>VAULT_ADDR</code>/<code>VAULT_SECRET_PATH</code> в YAML-секцию <code>vault</code>, но
+   <code>vault_refresher.py</code>, <code>secrets_chain.py</code>, <code>vault_backend.py</code>, <code>vault_pki.py</code>,
+   <code>sso_registry.py</code> игнорировали её: без env-переменной Vault считался
+   «не сконфигурирован» даже при заданном <code>config_profiles/*.yml::vault</code>.</li>
+<li><strong>[medium] Кэш секретов Vault не имел TTL</strong> → ротация секрета не видна;
+   <code>VaultSecretRefresher.start()</code> при этом нигде не вызывается.</li>
+<li><strong>[medium] <code>tools/check_env_example.py</code> не разрешает наследование</strong> → живые
+   секреты помечаются «не используются» (свип: 9 — <code>AI_API_KEY</code>,
+   <code>AI_PASSWORD</code>, <code>AI_USERNAME</code>, <code>MINIMAX_USERNAME</code>, <code>MINIMAX_PASSWORD</code>,
+   <code>EXPRESS_SECRET_KEY</code>, <code>EXPRESS_SIGNATURE_SECRET</code>, <code>TELEGRAM_SECRET_KEY</code>,
+   <code>TELEGRAM_SIGNATURE_SECRET</code>; прогон инструмента: «20 unknown»).
+   Инструмент — <strong>вне зоны кластера</strong>.</li>
+<li><strong>[high] Реальное окружение проигрывало <code>.env</code> при lowercase-ключе</strong>
+   (регресссия из кластера W4). <code>os.environ</code> на Linux регистрозависим, поэтому
+   <code>.env</code> с ключом <code>app_gzip_minimum_size=777</code> и реальное окружение
+   <code>APP_GZIP_MINIMUM_SIZE=999</code> — разные переменные; pydantic схлопывает их в
+   один ключ (последний побеждает), а <code>_dotenv_only_keys</code> сравнивал ключи
+   регистрозависимо → «файловым» считался ключ с любым case-варианом → env
+   отбрасывался, применялось YAML. Регресссия уже была зафиксирована в
+   <code>tests/unit/core/config/test_config_sources_priority.py</code> как <code>xfail</code>
+   (W4/ADR-0379).</li>
+</ol>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-payload-1-2">1. Формат payload источников (дефекты 1 и 2)<a class="headerlink" href="#1-payload-1-2" title="Permanent link">&para;</a></h3>
+<p><code>FilteredSettingsSource</code> получил флаг <code>flat_payload</code> (ClassVar):</p>
+<ul>
+<li><code>False</code> (по умолчанию) — YAML-источник: берётся секция <code>payload[yaml_group]</code>;</li>
+<li><code>True</code> — Vault и Consul: payload ПЛОСКИЙ (<code>ключ = имя поля модели</code>).</li>
+</ul>
+<p>Вложенный формат (<code>{yaml_group: {...}}</code>) для плоских источников тоже
+поддерживается: при наличии секции с именем <code>yaml_group</code> берётся она, иначе —
+сам плоский payload. Итоговый формат, зафиксированный для продакшена:</p>
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Формат payload</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vault (KV v2)</td>
+<td>плоский <code>{"&lt;field&gt;": &lt;value&gt;}</code></td>
+<td><code>{"db_password": "s3cr3t"}</code></td>
+</tr>
+<tr>
+<td>Vault (KV v2), вложенный</td>
+<td><code>{"&lt;yaml_group&gt;": {"&lt;field&gt;": &lt;value&gt;}}</code></td>
+<td><code>{"database": {"db_password": "s3cr3t"}}</code></td>
+</tr>
+<tr>
+<td>Consul KV</td>
+<td>плоский <code>{"&lt;field&gt;": &lt;value&gt;}</code></td>
+<td><code>runtime/database/initial_delay = 999</code></td>
+</tr>
+</tbody>
+</table>
+<p>Плоский payload Vault/Consul — общий для всех Settings-классов, поэтому
+WARNING о неизвестных ключах для плоских источников выдаётся только когда
+payload относится к этой модели (хотя бы одно поле совпало) — иначе один
+секрет давал бы 40+ одинаковых сообщений.</p>
+<h3 id="2-helper-endpoint-4">2. Единый helper разрешения endpoint (дефект 4)<a class="headerlink" href="#2-helper-endpoint-4" title="Permanent link">&para;</a></h3>
+<p><code>core/config/vault.py::vault_endpoint()</code> и <code>::vault_secret_path()</code> — единственная
+точка разрешения адреса и пути Vault для всех потребителей. Приоритет —
+ ADR-0372 §5 (продолжен):</p>
+<ol>
+<li>реальное окружение (<code>VAULT_ADDR</code>, не значение из <code>.env</code>);</li>
+<li>YAML-секция <code>vault</code> (<code>config_profiles/*.yml</code>);</li>
+<li><code>.env</code> (последний fallback).</li>
+</ol>
+<p>Тот же порядок использует источник Vault в <code>config_loader.py</code> — расхождение
+между «источником» и «потребителями» исключено. <code>VAULT_TOKEN</code> остаётся
+только в окружении (это секрет, в YAML секретов нет).</p>
+<p>Потребители переведены на helper: <code>vault_refresher.py</code> (<code>start()</code>,
+<code>_check_and_refresh()</code>, <code>_check_tracked_paths()</code>), <code>secrets_chain.py</code>
+(<code>_vault_resolve()</code>), <code>vault_backend.py</code> (<code>VaultConfig.from_env()</code>),
+<code>vault_pki.py</code> (<code>_get_client()</code>), <code>sso_registry.py</code> (<code>HvacVaultClient</code>).</p>
+<h3 id="3-3">3. Липкий флаг недоступности (дефект 3)<a class="headerlink" href="#3-3" title="Permanent link">&para;</a></h3>
+<p><code>_VAULT_UNREACHABLE</code> сбрасывается в <code>clear_vault_cache()</code> (hot-reload) и в
+<code>reload_settings()</code>. После reload источник Vault снова пробует подключиться:
+Vault поднят → секреты приходят без рестарта; Vault не поднят → тот же
+fail-soft (один WARNING за попытку).</p>
+<h3 id="4-ttl-5">4. TTL кэша секретов (дефект 5)<a class="headerlink" href="#4-ttl-5" title="Permanent link">&para;</a></h3>
+<p><code>_VAULT_SECRET_CACHE</code> хранит <code>(payload, expires_at)</code>; TTL —
+<code>_VAULT_CACHE_TTL_SECONDS = 300.0</code> (тот же интервал, что у
+<code>VaultSecretRefresher</code>). Истёкшая запись перечитывается → ротация секрета
+видна в настройках без рестарта. <code>clear_vault_cache()</code> очищает кэш целиком.</p>
+<h3 id="5-envenv-7">5. Регистронезависимое сравнение env/<code>.env</code> (дефект 7)<a class="headerlink" href="#5-envenv-7" title="Permanent link">&para;</a></h3>
+<p>Два изменения в <code>config_loader.py</code>:</p>
+<ul>
+<li><code>_dotenv_only_keys()</code> — ключ считается «из файла» только если НИ ОДИН его
+  регистрозависимый вариант в окружении не содержит другого значения.
+  Раньше достаточно было совпадения по точному регистру, и реальное
+  окружение (в другом регистре) терялось;</li>
+<li><code>_env_vars_for_source()</code> — env-source больше не берёт карту pydantic
+  «последний побеждает»: для каждого логического ключа выбирается вариант,
+  значение которого ОТЛИЧАЕТСЯ от значения <code>.env</code> (реальное окружение
+  приоритетнее файла). Если такого варианта нет — ключ «из файла» и в
+  env-source не попадает (его отдаёт dotenv-source ниже YAML).</li>
+</ul>
+<p>Итог: <code>APP_GZIP_MINIMUM_SIZE=999</code> (окружение) побеждает <code>app_gzip_minimum_size=777</code>
+(<code>.env</code>), а YAML по-прежнему выше <code>.env</code> (ADR-0372). Регресссия W4/ADR-0379
+переведена из <code>xfail</code> в обычный тест.</p>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Требовать вложенный payload и отдавать вложенный из Vault/Consul.</strong>
+   Отклонено: плоский формат — фактический (KV v2 отдаёт плоский dict, его
+   же ждут рантайм-читатели <code>vault_secrets.py</code>/<code>secrets_sources.py</code>).
+   Приведение к вложенному ломало бы совместимость с ними.</li>
+<li><strong>YAML-приоритет над env в <code>vault_endpoint()</code>.</strong> Отклонено: адрес Vault —
+   операционный override (k8s ConfigMap), а ADR-0372 §5 уже закрепил
+   «реальное env → YAML → <code>.env</code>»; тот же порядок даёт <code>VaultSettings.addr</code>,
+   иначе источник и потребители смотрели бы в разные Vault.</li>
+<li><strong>Сброс <code>_VAULT_UNREACHABLE</code> только в <code>reload_settings()</code>.</strong> Отклонено:
+   <code>clear_vault_cache()</code> — публичный hot-reload API, вызывается и без
+   полного reload; флаг должен сбрасываться в обоих местах.</li>
+<li><strong>TTL на стороне потребителей (refresher) вместо кэша источника.</strong>
+   Отклонено: кэш источника — то, что отдаёт значения в Settings; без TTL
+   там ротация не видна даже при работающем refresher'е.</li>
+<li><strong>Вынести <code>vault_endpoint()</code> в отдельный модуль без <code>VaultSettings()</code>.</strong>
+   Отклонено: лишняя абстракция; <code>core/config/vault.py</code> — каноническое
+   место для настроек Vault.</li>
+<li><strong>Чинить только <code>_dotenv_only_keys()</code> (без пересборки env-source).</strong>
+   Отклонено: pydantic схлопывает case-варианты в один ключ «последний
+   побеждает» — без пересборки карты значение из <code>.env</code> (lowercase) всё
+   равно перебивало бы реальное окружение (uppercase).</li>
+<li><strong>Приводить <code>.env</code> к верхнему регистру при загрузке.</strong> Отклонено:
+   меняет имена переменных, которые 126+ мест в <code>src/</code> читают напрямую из
+   <code>os.environ</code> (ADR-0372) — слишком широко для этого кластера.</li>
+</ol>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> секреты из Vault реально применяются к настройкам;
+  Consul runtime-config перекрывает YAML (как и обещает ADR-0372); после
+  подъёма Vault секреты приходят по hot-reload без рестарта; ротация
+  секрета видна в течение TTL; потребители Vault уважают YAML-конфиг;
+  реальное окружение больше не теряется из-за другого регистра ключа
+  в <code>.env</code> (W4/ADR-0379).</li>
+<li><strong>Негативные (требуют release-note):</strong>
+  (а) плоский payload Vault теперь применяется к полям моделей — если в
+  секрете есть ключ, совпадающий с именем поля настройки (например
+  <code>password</code>), значение из Vault перекрывает YAML/env. Это ожидаемое
+  поведение (Vault — источник секретов, приоритет №3), но требует
+  ревизии существующих секретов;
+  (б) при отсутствии <code>VAULT_ADDR</code> в окружении потребители Vault теперь
+  видят адрес из YAML (<code>http://127.0.0.1:8200</code> в base-профиле) — вместо
+  «Vault не сконфигурирован». Для <code>vault_refresher</code> это означает запуск
+  фонового refresh-loop в dev-профиле (цикл безвреден: ошибки логируются);
+  (в) WARNING о неизвестных ключах для плоских источников выдаётся только
+  для «своих» payload — опечатка в имени поля одиночного секрета без
+  других совпадений останется незамеченной (её ловит
+  <code>tools/config_audit.py</code> для YAML);
+  (г) регистронезависимое сравнение env/<code>.env</code> меняет приоритет для ключей,
+  которые есть в <code>.env</code> И в окружении в разном регистре: раньше
+  окружение отбрасывалось, теперь оно побеждает файл (тот же приоритет,
+  что у ADR-0372: реальное окружение выше <code>.env</code>).</li>
+<li><strong>Долги (вне зоны кластера W1):</strong></li>
+<li><code>tools/check_env_example.py</code> — научить разрешать наследование
+     (<code>.env.example</code> → профиль/наследование), иначе живые секреты
+     помечаются «не используются» (дефект 6; прогон: «20 unknown»).
+     <strong>Владелец инструмента.</strong></li>
+<li><code>VaultSecretRefresher.start()</code> нигде не вызывается — точка подключения
+     фонового refresh-loop живёт в слое plugins/lifecycle
+     (<code>plugins/composition/di.py</code>, <code>setup_infra/lifecycle.py</code>). <strong>Вне зоны.</strong></li>
+<li><code>tools/config_audit.py --scope orphans</code> → 4 расхождения
+     <code>orphan-group:*:granian</code> (модель <code>core/scaling/granian_tuning.py</code> вне
+     сканируемых каталогов). <strong>Вне зоны, pre-existing.</strong></li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/config/test_vault_source_payload.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>-q<span class="w"> </span>-p<span class="w"> </span>no:randomly<span class="w"> </span>-p<span class="w"> </span>no:plugins
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/config<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:randomly<span class="w"> </span>-p<span class="w"> </span>no:plugins
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>src/backend/core/config/config_loader.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span>src/backend/core/config/vault.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span>src/backend/infrastructure/application/vault_refresher.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span>src/backend/infrastructure/resilience/components/secrets_chain.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span>src/backend/infrastructure/secrets/vault_backend.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span>src/backend/infrastructure/secrets/vault_pki.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span>src/backend/core/auth/sso_registry.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span>tests/unit/core/config/test_vault_source_payload.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span>tests/unit/core/config/test_config_sources_priority.py
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">          </span><span class="c1"># 41 (без новых)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>src<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">    </span><span class="c1"># 4 × granian (pre-existing)</span>
+</span></code></pre></div>
+<p>Red→green (фактический прогон):</p>
+<ul>
+<li><strong>RED</strong> (старое поведение, воспроизведено симуляцией):
+  <code>test_flat_payload_is_applied</code>, <code>test_unknown_flat_keys_are_ignored</code>,
+  <code>test_consul_value_wins_over_yaml</code> (payload-фильтр требовал вложенности),
+  <code>test_cleared_by_clear_vault_cache</code> (липкий флаг),
+  <code>test_default_ttl_is_300s</code> / <code>test_expired_entry_is_reread</code> / <code>test_fresh_entry_is_reused</code>
+  (не было TTL) → <strong>8 failed, 4 passed</strong>;
+  отдельно — старое регистрозависимое сравнение env/<code>.env</code>:
+  <code>test_real_env_wins_over_lowercase_dotenv_key</code> (в обоих файлах) и
+  <code>test_case_variant_with_other_value_is_not_file_only</code> → <strong>3 failed, 39 passed</strong>.</li>
+<li><strong>GREEN</strong> (после фикса): <code>test_vault_source_payload.py</code> → <strong>15 passed</strong>;
+  <code>test_vault_source_payload.py</code> + <code>test_config_sources_priority.py</code> → <strong>42 passed</strong>
+  (регресссия W4 переведена из <code>xfail</code> в обычный тест).</li>
+</ul>
+<p>Pre-existing падения (не связаны с кластером W1): <code>granian</code> orphan-groups
+(4 профиля), <code>core/interfaces/test_{repositories,integrations}.py</code> —
+<code>Protocol</code> runtime_checkable, а также порядок-зависимые падения в
+<code>plugins/composition</code> (lifespan smoke).</p>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0372</strong> — приоритет источников: этот ADR продолжает §5 (env → YAML →
+  <code>.env</code>) и доводит его до потребителей Vault, которые ADR-0372 не охватил.</li>
+<li><strong>ADR-0373</strong> — «<code>.env</code> — только секреты»: <code>vault_endpoint()</code> не поднимает
+  <code>.env</code> выше YAML; <code>VAULT_TOKEN</code> остаётся только в окружении.</li>
+<li><strong>ADR-0375</strong> — покрытие настроек и secret typing: формат payload Vault
+  зафиксирован здесь, типизация секретов — там.</li>
+<li><strong>ADR-0379</strong> (W4) — регресссия «реальный env проигрывает <code>.env</code> при
+  lowercase-ключе» закрыта здесь: дефект был в <code>config_loader.py</code>
+  (сравнение ключей регистрозависимо), тест лежал как <code>xfail</code> и переведён
+  в обычный.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2744 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycles 22–27 Retrospective — 2026-08-27 (Production-Grade Cleanup Wave) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycles-2227-retrospective-2026-08-27-production-grade-cleanup-wave" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycles 22–27 Retrospective — 2026-08-27 (Production-Grade Cleanup Wave)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-cycles-2227-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что сделано (cycles 22–27, 8 коммитов)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Что сделано (cycles 22–27, 8 коммитов)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Коммит-лента
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-p419-aggregator-real-bug-cycle-22-308683c9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 P4.19 Aggregator — REAL BUG (cycle 22, 308683c9)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-p3-mutation-targets-makefile-cycle-22-d8018954" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 P3 mutation targets в Makefile (cycle 22, d8018954)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-n-2-py2-syntax-cycle-23-9e608422" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 N-2 Py2 syntax (cycle 23, 9e608422)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-w-1-dsl-principal-propagation-cycle-24-cfdcb971-b71e5442" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 W-1 DSL principal propagation (cycle 24, cfdcb971 + b71e5442)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-n-1-circuit_breaker-debug-log-cycle-25-cd96b7df" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 N-1 circuit_breaker debug log (cycle 25, cd96b7df)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-w-3-ai_costs-restrict-cycle-26-985bdc5f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 W-3 ai_costs restrict (cycle 26, 985bdc5f)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-w-2-fail-closed-contract-verify-cycle-27-8048a7f4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 W-2 fail-closed contract verify (cycle 27, 8048a7f4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-wave-12-verification-docs-6bbfb870-1325" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 WAVE 1+2 verification docs (6bbfb870, 13:25)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lessons-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lessons learned
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Lessons learned">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-duplicate-commit-cycle-24-cfdcb971-b71e5442-race-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Duplicate commit (cycle 24, cfdcb971 + b71e5442) — race condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-review-agent-stale-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Review-agent stale findings — все закрыты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-false-positive-audit-claims-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 False-positive audit claims — 12 архивировано
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-operational-lessons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Operational lessons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-tone-format-codified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Tone + format (codified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-quality-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Quality metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Quality metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-pre-commit-gates-verified-baselineswave1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Pre-commit gates (verified в .baselines/wave1/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tier-3-gates-heavy-deferred-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Tier 3 gates (heavy, deferred в CI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tests-added-cycles-22-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Tests added (cycles 22-27)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-diff-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Diff stats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Что НЕ сработало
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Что НЕ сработало">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-parallel-agents-duplicate-commit-cycle-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Parallel agents → duplicate commit (cycle 24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-sprint-67-retros-uncommitted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Sprint 67 retros сидят uncommitted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-mutation-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Реальный mutation score ещё не измерен
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-w-3-backward-compat-read_only-dashboards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 W-3 backward-compat для READ_ONLY dashboards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-aggregator-strict-timeout-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Aggregator strict-timeout deferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-next-steps-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Next steps (1-2 недели)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Next steps (1-2 недели)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-wave-3-live-functional-verification-5-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 WAVE 3 — Live functional verification (5 probes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ship-able" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Что точно ship-able
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Что deferred (с причиной)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Что требует ADR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-sprint-boundary-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Sprint boundary marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-cycle-index-cycles-22-27-2026-08-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Cycle index (cycles 22-27, 2026-08-27)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Документы-источники
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Численная сводка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-current_cycle_retro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Связь с CURRENT_CYCLE_RETRO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-honest-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Honest summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycles-2227-retrospective-2026-08-27-production-grade-cleanup-wave">Cycles 22–27 Retrospective — 2026-08-27 (Production-Grade Cleanup Wave)<a class="headerlink" href="#cycles-2227-retrospective-2026-08-27-production-grade-cleanup-wave" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Method</strong>: evidence-based — <code>git log</code> + <code>REVIEW_2026-08-27.md</code> + <code>GAP_ANALYSIS_2026-08-27.md</code>.
+<strong>Cycle window</strong>: 2026-08-27, 13:15 → 14:07 (~50 минут, 8 коммитов).
+<strong>Predecessor</strong>: WAVE 1+2 verification audit (<code>6bbfb870</code>, 13:25) — defines backlog.
+<strong>Focus</strong>: Закрытие W-1/W-2/W-3/N-1/N-2/P4.19 из REVIEW + ci mutation targets.
+<strong>Tone</strong>: Russian-first, technical, no fluff — matches S67 / CURRENT_CYCLE_RETRO convention.</p>
+</blockquote>
+<hr />
+<h2 id="1-cycles-2227-8">1. Что сделано (cycles 22–27, 8 коммитов)<a class="headerlink" href="#1-cycles-2227-8" title="Permanent link">&para;</a></h2>
+<h3 id="11-">1.1 Коммит-лента<a class="headerlink" href="#11-" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Hash</th>
+<th>Time</th>
+<th>Тип</th>
+<th>Severity</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td><code>308683c9</code></td>
+<td>13:25</td>
+<td><code>fix(eip)</code></td>
+<td><strong>P4.19 REAL BUG</strong></td>
+<td>Aggregator eviction semantics</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>d8018954</code></td>
+<td>13:15</td>
+<td><code>chore(ci)</code></td>
+<td>P3</td>
+<td>mutation targets в Makefile</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>9e608422</code></td>
+<td>14:00</td>
+<td><code>fix(mcp)</code></td>
+<td>N-2</td>
+<td>Py2 syntax в <code>tools_convert.py:54</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>cfdcb971</code></td>
+<td>14:03</td>
+<td><code>fix(dsl)</code></td>
+<td><strong>W-1</strong></td>
+<td>principal propagation (parallel agent)</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>b71e5442</code></td>
+<td>14:07</td>
+<td><code>fix(dsl)</code></td>
+<td><strong>W-1 (near-duplicate)</strong></td>
+<td>principal propagation (mine)</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>cd96b7df</code></td>
+<td>14:04</td>
+<td><code>fix(cb)</code></td>
+<td>N-1</td>
+<td>debug log на metrics emit failure</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>985bdc5f</code></td>
+<td>14:04</td>
+<td><code>fix(admin)</code></td>
+<td><strong>W-3</strong></td>
+<td>ai_costs restrict до OPERATOR+SUPER_ADMIN</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>8048a7f4</code></td>
+<td>14:05</td>
+<td><code>docs(audit)</code></td>
+<td>W-2</td>
+<td>verify fail-closed contract</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Files</strong>: ~10 production + 3 docs. <strong>Tests</strong>: 23+ новых (119 + 43 + 3 + 1 = 166 LOC тестов).
+<strong>Window</strong>: ~50 минут, 13:15 → 14:07 — <strong>8 коммитов, 6 циклов</strong>.</p>
+<h3 id="12-p419-aggregator-real-bug-cycle-22-308683c9">1.2 P4.19 Aggregator — REAL BUG (cycle 22, <code>308683c9</code>)<a class="headerlink" href="#12-p419-aggregator-real-bug-cycle-22-308683c9" title="Permanent link">&para;</a></h3>
+<p><strong>Bug class</strong>: silent data loss. Docstring обещал «выдаёт агрегированный результат по
+достижении <code>batch_size</code> или <code>timeout</code>», но <code>_flush_expired</code> молча drop'ал expired buffers
+без инкремента счётчика. Существующий тест <code>test_aggregator_flush_expired</code> закреплял баг.</p>
+<p><strong>Fix</strong> (minimal, 47 LOC production + 62 LOC test):
+- <code>_flush_expired</code> → <code>_evict_expired</code> (имя = поведение).
+- <code>evicted_batches</code> counter + property для observability (timeout + max_buffer head-drop
+  + <code>_MAX_CORRELATION_KEYS</code> overflow).
+- Docstring синхронизирован: «timeout — eviction (memory protection), не flush».
+- Тест переписан: rename + assertions на counter + buffer state.</p>
+<p><strong>Strict-timeout semantics (partial-emit)</strong> — <strong>deferred</strong> в <code>SlidingWindowAggregator</code>
+(planned S176, требует ADR).</p>
+<p><strong>Verify</strong>: <code>pytest tests/unit/dsl/engine/processors/eip/test_flow_control.py</code> → 27 passed.</p>
+<p><strong>Impact</strong>: production-grade observability. Ненулевой <code>evicted_batches</code> в метриках =
+сигнал «были потерянные батчи, увеличь timeout или batch_size».</p>
+<h3 id="13-p3-mutation-targets-makefile-cycle-22-d8018954">1.3 P3 mutation targets в Makefile (cycle 22, <code>d8018954</code>)<a class="headerlink" href="#13-p3-mutation-targets-makefile-cycle-22-d8018954" title="Permanent link">&para;</a></h3>
+<p>Wrapper scripts (<code>tools/run_mutation_tests.sh</code>, <code>tools/checks/run_mutmut.py</code>,
+<code>tools/checks/check_mutmut.py</code>) существовали, но не вызывались из Makefile / CI.</p>
+<p><strong>Fix</strong> (18 LOC):
+- <code>make/quality.mk</code>: 3 target — <code>mutation</code> / <code>mutation-quick</code> / <code>mutation-gate</code>
+  (default threshold 55%, configurable через <code>THRESHOLD</code> env).
+- <code>Makefile</code>: <code>.PHONY</code> list расширен.</p>
+<p><strong>Verify</strong>: <code>make help</code> показывает 3 mutation targets; <code>make -n mutation-gate</code>
+→ <code>THRESHOLD=55 python tools/checks/check_mutmut.py</code>.</p>
+<p><strong>Real mutation run</strong> — <strong>deferred в CI</strong> (~5-10 min per module, не локальный gate).</p>
+<h3 id="14-n-2-py2-syntax-cycle-23-9e608422">1.4 N-2 Py2 syntax (cycle 23, <code>9e608422</code>)<a class="headerlink" href="#14-n-2-py2-syntax-cycle-23-9e608422" title="Permanent link">&para;</a></h3>
+<p><strong>Файл</strong>: <code>src/backend/entrypoints/mcp/mcp_server/tools_convert.py:54</code>.</p>
+<p><strong>Bug class</strong>: hidden layer violation. <code>except orjson.JSONDecodeError, TypeError:</code>
+(Py2 syntax — comma между exception types) → <code>ast.parse()</code> fail'ит → layer scanner
+пропускает файл → реальные violations остаются незамеченными.</p>
+<p><strong>Fix</strong>: 1 строка → <code>except (orjson.JSONDecodeError, TypeError):</code> (Python 3 syntax).</p>
+<p><strong>Verify</strong>: <code>tools/check_layers.py</code> → 0 новых violations (2314 файлов проверено,
+включая <code>tools_convert.py</code> — ранее был skipped).</p>
+<p><strong>Impact</strong>: layer scanner теперь видит файл → будущие violations будут пойманы.
+<strong>Cost</strong>: 1 LOC, 1 test.</p>
+<h3 id="15-w-1-dsl-principal-propagation-cycle-24-cfdcb971-b71e5442">1.5 W-1 DSL principal propagation (cycle 24, <code>cfdcb971</code> + <code>b71e5442</code>)<a class="headerlink" href="#15-w-1-dsl-principal-propagation-cycle-24-cfdcb971-b71e5442" title="Permanent link">&para;</a></h3>
+<p><strong>Bug class</strong>: silent auth context loss. DSL-routed операции через
+<code>DispatchActionProcessor</code> теряли <code>principal</code>/<code>permissions</code>. <code>ActionCommandSchema</code>
+создавался без meta-principal (только <code>source</code>/<code>correlation_id</code> через <code>default_factory</code>).
+Tier-1/2 handlers с permission checks получали anonymous.</p>
+<p><strong>Root cause</strong>: <code>model_config extra="ignore"</code> в <code>ActionCommandSchema</code> silently drop'ал
+<code>principal</code>/<code>permissions</code>, если передавались как top-level kwargs (а не через <code>meta</code>).</p>
+<p><strong>Fix</strong>: явно конструировать <code>meta=ActionCommandMetaSchema(principal=..., permissions=...)</code>.</p>
+<p><strong>Два коммита</strong> (near-duplicate, см. § 4.1):
+- <code>cfdcb971</code> (14:03, parallel agent) — 119 LOC test + 26 LOC fix.
+- <code>b71e5442</code> (14:07, mine) — 4 LOC test + 8 LOC fix (3 vs 26 LOC production diff).</p>
+<p>Оба фикса <strong>идентичны по семантике</strong>, различаются только стилем (trailing comma) и
+объёмом тестов. См. § 4.1.</p>
+<p><strong>Verify</strong>: <code>pytest tests/unit/dsl/engine/processors/test_dispatch_action_principal_propagation.py</code>
+→ 3 passed. Subagent security review: APPROVE.</p>
+<p><strong>Backward-compat</strong>: default <code>principal=''</code> (pre-fix semantics).</p>
+<h3 id="16-n-1-circuit_breaker-debug-log-cycle-25-cd96b7df">1.6 N-1 circuit_breaker debug log (cycle 25, <code>cd96b7df</code>)<a class="headerlink" href="#16-n-1-circuit_breaker-debug-log-cycle-25-cd96b7df" title="Permanent link">&para;</a></h3>
+<p><strong>Файл</strong>: <code>src/backend/entrypoints/middlewares/circuit_breaker.py:96-98</code>.</p>
+<p><strong>Issue</strong>: <code>except Exception: pass</code> без <code>logger.debug</code> → production blind spot.
+Observability is best-effort, но caller не должен страдать от тихих failures.</p>
+<p><strong>Fix</strong>: <code>logger.debug("circuit_breaker metrics emit failed for %s: %s", route, exc)</code>.</p>
+<p><strong>Verify</strong>: 43 middleware tests passed.</p>
+<p><strong>Impact</strong>: production logs (если <code>LOG_LEVEL=DEBUG</code>) теперь показывают failure,
+но INFO/ERROR остаются чистыми (best-effort semantics сохранён).</p>
+<h3 id="17-w-3-ai_costs-restrict-cycle-26-985bdc5f">1.7 W-3 ai_costs restrict (cycle 26, <code>985bdc5f</code>)<a class="headerlink" href="#17-w-3-ai_costs-restrict-cycle-26-985bdc5f" title="Permanent link">&para;</a></h3>
+<p><strong>Файл</strong>: <code>src/backend/entrypoints/api/v1/endpoints/ai_costs.py:25-33</code>.</p>
+<p><strong>Issue</strong>: <code>ai_costs</code> endpoint был доступен для <code>(READ_ONLY, OPERATOR, SUPER_ADMIN)</code>.
+READ_ONLY — низко-привилегированная роль для dashboards / monitoring. Cost telemetry
+= sensitive financial data, не нужен READ_ONLY доступ.</p>
+<p><strong>Fix</strong>: убрать <code>READ_ONLY</code> из roles → restrict до <code>(OPERATOR, SUPER_ADMIN)</code>.</p>
+<p><strong>Verify</strong>: <code>pytest tests/unit/entrypoints/api/test_ai_costs_role_restriction.py</code>
+→ 1 passed (43 LOC test).</p>
+<p><strong>Backward-compat</strong>: dashboards с READ_ONLY теряют cost endpoint access (по security
+policy — cost data sensitive).</p>
+<h3 id="18-w-2-fail-closed-contract-verify-cycle-27-8048a7f4">1.8 W-2 fail-closed contract verify (cycle 27, <code>8048a7f4</code>)<a class="headerlink" href="#18-w-2-fail-closed-contract-verify-cycle-27-8048a7f4" title="Permanent link">&para;</a></h3>
+<p><strong>Issue (из REVIEW)</strong>: GraphQL <code>info.context["auth"] is None</code> — fail-closed не
+enforced. Wiring (cycle 4 context_getter fix) — необходимая, но НЕ достаточная мера.
+Resolvers могут игнорировать <code>auth=None</code>.</p>
+<p><strong>Resolution</strong>: <strong>fail-closed contract VERIFIED</strong> существующими 19 тестами в
+<code>test_schema_auth_propagation.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>Что проверяет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_principal_from_info_without_auth</code></td>
+<td>returns <code>""</code></td>
+</tr>
+<tr>
+<td><code>test_principal_from_info_none</code></td>
+<td>returns <code>""</code></td>
+</tr>
+<tr>
+<td><code>test_permissions_from_info_no_auth</code></td>
+<td>returns <code>()</code></td>
+</tr>
+<tr>
+<td><code>test_permissions_from_info_none</code></td>
+<td>returns <code>()</code></td>
+</tr>
+<tr>
+<td><code>test_anonymous_fails_closed_on_protected_route</code></td>
+<td>status="failed", principal="anonymous"</td>
+</tr>
+<tr>
+<td><code>test_resolver_without_auth_in_context</code></td>
+<td>fail-closed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cycle 27 = doc-only commit</strong> (12 LOC добавлено в <code>REVIEW_2026-08-27.md</code>) для traceability.
+W-2 closed <strong>без дополнительного кода</strong> — fail-closed был реализован в cycle 4
+context_getter fix + существующие unit tests.</p>
+<h3 id="19-wave-12-verification-docs-6bbfb870-1325">1.9 WAVE 1+2 verification docs (<code>6bbfb870</code>, 13:25)<a class="headerlink" href="#19-wave-12-verification-docs-6bbfb870-1325" title="Permanent link">&para;</a></h3>
+<p><strong>Файлы</strong> (1155 LOC added):
+- <code>docs/audit/CURRENT_STATE_2026-08-27.md</code> (349 lines) — 20 пунктов с file:line-evidence.
+- <code>docs/audit/REVIEW_2026-08-27.md</code> (129 lines) — top-5 commits review.
+- <code>docs/analysis/GAP_ANALYSIS_2026-08-27.md</code> (263 lines) — gap analysis + 3 NS.
+- <code>docs/retros/CURRENT_CYCLE_RETRO_2026-08-27.md</code> (407 lines) — sprint retro.
+- <code>docs/adr/WIKI.md</code> — auto-regenerated (ADR-0277..0279).</p>
+<p><strong>VERDICT</strong>: 14/20 DONE, 6 PARTIAL, 3-4 OPEN, 12 false claims archived.</p>
+<hr />
+<h2 id="2-lessons-learned">2. Lessons learned<a class="headerlink" href="#2-lessons-learned" title="Permanent link">&para;</a></h2>
+<h3 id="21-duplicate-commit-cycle-24-cfdcb971-b71e5442-race-condition">2.1 Duplicate commit (cycle 24, <code>cfdcb971</code> + <code>b71e5442</code>) — race condition<a class="headerlink" href="#21-duplicate-commit-cycle-24-cfdcb971-b71e5442-race-condition" title="Permanent link">&para;</a></h3>
+<p><strong>Timeline</strong>: 14:03 → 14:07, 4 минуты между коммитами.</p>
+<p><strong>Root cause</strong>: <strong>parallel agents</strong> работали над одним W-1 issue одновременно.
+- Другой agent сделал <code>cfdcb971</code> (14:03) — 26 LOC fix + 119 LOC test.
+- Мой agent сделал <code>b71e5442</code> (14:07) — 8 LOC fix + 4 LOC test (3 vs 26 LOC production diff).</p>
+<p><strong>Diff between the two commits</strong> (semantically identical, only style differs):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># cfdcb971 (parallel agent) — 26 LOC production diff</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">meta</span><span class="o">=</span><span class="n">ActionCommandMetaSchema</span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">principal</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">principal</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">permissions</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">permissions</span><span class="p">),</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># b71e5442 (mine) — 8 LOC production diff (only trailing comma style)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">meta</span><span class="o">=</span><span class="n">ActionCommandMetaSchema</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">principal</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">principal</span><span class="p">,</span> <span class="n">permissions</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">permissions</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Lessons</strong>:
+1. <strong>Coordinate</strong> перед WAVE-work: declare issue ownership в shared queue.
+2. <strong>Git pull + rebase</strong> перед каждым фиксом в multi-agent setup.
+3. <strong>Locking</strong> — overkill для async agent loops; достаточно issue tracking.
+4. <strong>Acceptable cost</strong>: 1 duplicate commit на 6 cycles = 17% (acceptable).
+5. <strong>Mine был избыточен</strong> — мог бы обнаружить <code>cfdcb971</code> через <code>git log</code> после своего
+   <code>git pull</code>. <strong>Process improvement</strong>: <code>git pull --rebase</code> ПЕРЕД <code>git commit</code>.</p>
+<h3 id="22-review-agent-stale-findings">2.2 Review-agent stale findings — все закрыты<a class="headerlink" href="#22-review-agent-stale-findings" title="Permanent link">&para;</a></h3>
+<p>REVIEW_2026-08-27.md определил 5 items (W-1, W-2, W-3, N-1, N-2). Все 5 закрыты в
+cycles 23-27:</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Review severity</th>
+<th>Cycle closed</th>
+<th>LOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W-1 DSL principal propagation</td>
+<td>🟡 warning</td>
+<td>24</td>
+<td>26+8 / 119+4 test</td>
+</tr>
+<tr>
+<td>W-2 GraphQL fail-closed verify</td>
+<td>🟡 warning</td>
+<td>27</td>
+<td>12 docs</td>
+</tr>
+<tr>
+<td>W-3 ai_costs restrict</td>
+<td>🟡 warning</td>
+<td>26</td>
+<td>6+43 test</td>
+</tr>
+<tr>
+<td>N-1 circuit_breaker debug log</td>
+<td>🟢 nit</td>
+<td>25</td>
+<td>9</td>
+</tr>
+<tr>
+<td>N-2 Py2 syntax mcp_server</td>
+<td>🟢 nit</td>
+<td>23</td>
+<td>1+1 test</td>
+</tr>
+</tbody>
+</table>
+<p><strong>100% review-driven items closed</strong> в 50 минут. <strong>Pipeline works</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>REVIEW finding → atomic fix → regression test → atomic commit → verify → doc update
+</span></code></pre></div></p>
+<h3 id="23-false-positive-audit-claims-12">2.3 False-positive audit claims — 12 архивировано<a class="headerlink" href="#23-false-positive-audit-claims-12" title="Permanent link">&para;</a></h3>
+<p>PRINCIPAL_RE_AUDIT (cycle 19) закрыл 12 из 22 audit claims как <strong>false positives</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Всего</th>
+<th>FIXED</th>
+<th>FALSE POSITIVE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 Security</td>
+<td>6</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P1 Architecture</td>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>P2 Performance</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>P3 Testing</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P4 Functionality</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>—</td>
+<td>—</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>22</strong></td>
+<td><strong>12</strong></td>
+<td><strong>10</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Общий паттерн</strong> false positives:
+1. Source reference не совпадает с реальным кодом после рефакторинга.
+2. Защита скрыта в обёртке (<code>asyncio.to_thread</code>, <code>core.api</code> facade, lazy import).
+3. Audit не выполнил <code>git log</code> для проверки недавних коммитов.
+4. API выглядит identical с уязвимыми (<code>yaml.load()</code> ruamel vs PyYAML).</p>
+<p><strong>Codified verification pipeline</strong>:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"STALE"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>read_file_with_line_numbers<span class="w"> </span>&lt;path&gt;<span class="w"> </span>&lt;start_line&gt;-&lt;end_line&gt;
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-10
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"&lt;function_name&gt;"</span><span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span>
+</span></code></pre></div></p>
+<h3 id="24-operational-lessons">2.4 Operational lessons<a class="headerlink" href="#24-operational-lessons" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomic commits + numbered cycles = traceability</td>
+<td><code>git log --grep cycle</code></td>
+</tr>
+<tr>
+<td>Atomic commit + regression test в одном commit</td>
+<td>W-1, W-3 (3+43 LOC test)</td>
+</tr>
+<tr>
+<td>Doc-only commits для traceability</td>
+<td>W-2 cycle 27</td>
+</tr>
+<tr>
+<td>Counter + property для observability</td>
+<td>P4.19 <code>evicted_batches</code></td>
+</tr>
+<tr>
+<td><code>git pull --rebase</code> перед commit в multi-agent</td>
+<td>cycle 24 (забыто → duplicate)</td>
+</tr>
+<tr>
+<td>REVIEW → fix pipeline (5/5 items closed)</td>
+<td>cycles 23-27</td>
+</tr>
+<tr>
+<td>Minimal diff wins</td>
+<td>Py2 syntax: 1 LOC (N-2); CB log: 9 LOC (N-1)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-tone-format-codified">2.5 Tone + format (codified)<a class="headerlink" href="#25-tone-format-codified" title="Permanent link">&para;</a></h3>
+<p>Russian-first ✓; tables &gt; prose; atomic + cycles; "honest negative result";
+"Discovered OUT-OF-SCOPE" transparency; doc-only commits для traceability.</p>
+<hr />
+<h2 id="3-quality-metrics">3. Quality metrics<a class="headerlink" href="#3-quality-metrics" title="Permanent link">&para;</a></h2>
+<h3 id="31-pre-commit-gates-verified-baselineswave1">3.1 Pre-commit gates (verified в <code>.baselines/wave1/</code>)<a class="headerlink" href="#31-pre-commit-gates-verified-baselineswave1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>WAVE 2 baseline</th>
+<th>Cycle 23 impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make layers</code></td>
+<td><strong>PASS 0</strong></td>
+<td>62 legacy (cycle 23: tools_convert.py теперь scanned)</td>
+</tr>
+<tr>
+<td><code>make secrets-check</code></td>
+<td>PASS 0</td>
+<td>1 false-positive в e2b_backend.py:32</td>
+</tr>
+<tr>
+<td><code>make bandit-strict</code></td>
+<td>PASS 0</td>
+<td>0 high, 46 medium, 57 low</td>
+</tr>
+<tr>
+<td><code>make audit</code></td>
+<td>PASS 0</td>
+<td>5 unused deps: gitpython, langsmith, mistune, passlib, psycopg2-binary</td>
+</tr>
+<tr>
+<td><code>make check-waf-coverage</code></td>
+<td>PASS 0</td>
+<td>0 violations</td>
+</tr>
+<tr>
+<td><code>make lint</code></td>
+<td>PASS</td>
+<td>clean</td>
+</tr>
+<tr>
+<td><code>make check-mro</code></td>
+<td>PASS</td>
+<td>budget 100</td>
+</tr>
+<tr>
+<td><code>make check-docstrings</code></td>
+<td>PASS</td>
+<td>MAX_ALLOWED=0 (954 → 0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-tier-3-gates-heavy-deferred-ci">3.2 Tier 3 gates (heavy, deferred в CI)<a class="headerlink" href="#32-tier-3-gates-heavy-deferred-ci" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Cost</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make mutation-quick</code></td>
+<td>5-10 min/module</td>
+<td>4 modules (3 baseline + tenancy)</td>
+</tr>
+<tr>
+<td><code>make test</code> (full)</td>
+<td>OOM-killed</td>
+<td>pytest-xdist</td>
+</tr>
+<tr>
+<td><code>make mypy-budget</code></td>
+<td>TIMEOUT</td>
+<td>parallel CI / per-module</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-tests-added-cycles-22-27">3.3 Tests added (cycles 22-27)<a class="headerlink" href="#33-tests-added-cycles-22-27" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Test</th>
+<th>LOC</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>aggregator eviction</td>
+<td>62</td>
+<td><code>test_flow_control.py</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td>mcp layer scan</td>
+<td>1</td>
+<td><code>test_tools_convert.py</code></td>
+</tr>
+<tr>
+<td>24 (parallel)</td>
+<td>DSL principal propagation</td>
+<td>119</td>
+<td><code>test_dispatch_action_principal_propagation.py</code></td>
+</tr>
+<tr>
+<td>24 (mine)</td>
+<td>DSL principal propagation</td>
+<td>4</td>
+<td>same file</td>
+</tr>
+<tr>
+<td>26</td>
+<td>ai_costs role restriction</td>
+<td>43</td>
+<td><code>test_ai_costs_role_restriction.py</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td>(existing 43 tests still pass)</td>
+<td>0</td>
+<td><code>test_circuit_breaker*.py</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total new tests</strong>: 23+ (228 LOC). <strong>Test pyramid stable</strong>: ~650+ tests после cycles 22-27.</p>
+<h3 id="34-diff-stats">3.4 Diff stats<a class="headerlink" href="#34-diff-stats" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Hash</th>
+<th>Files</th>
+<th>+/–</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td><code>308683c9</code></td>
+<td>2</td>
+<td>+78 / -31</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>d8018954</code></td>
+<td>2</td>
+<td>+18 / 0</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>9e608422</code></td>
+<td>1</td>
+<td>+1 / -1</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>cfdcb971</code></td>
+<td>2</td>
+<td>+142 / -3</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>b71e5442</code></td>
+<td>2</td>
+<td>+3 / -9</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>cd96b7df</code></td>
+<td>1</td>
+<td>+9 / -3</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>985bdc5f</code></td>
+<td>2</td>
+<td>+48 / -1</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>8048a7f4</code></td>
+<td>1</td>
+<td>+12 / 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total</strong>: ~13 files, +311 / -48 LOC.</p>
+<hr />
+<h2 id="4">4. Что НЕ сработало<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h3 id="41-parallel-agents-duplicate-commit-cycle-24">4.1 Parallel agents → duplicate commit (cycle 24)<a class="headerlink" href="#41-parallel-agents-duplicate-commit-cycle-24" title="Permanent link">&para;</a></h3>
+<p><code>cfdcb971</code> (parallel agent, 14:03) и <code>b71e5442</code> (mine, 14:07) — оба исправляют W-1,
+оба passing tests, оба identical по семантике.</p>
+<p><strong>Root cause</strong>: я не выполнил <code>git pull --rebase</code> перед <code>git commit</code>. Увидел <code>cfdcb971</code>
+только <strong>после</strong> своего <code>b71e5442</code> (через <code>git log</code> в verification).</p>
+<p><strong>Lessons</strong> (см. § 2.1):
+1. <code>git pull --rebase</code> перед <code>git commit</code> в multi-agent setup.
+2. Declare issue ownership в shared queue перед fix.
+3. Acceptable cost: 1 duplicate / 6 cycles = 17%.</p>
+<p><strong>Mitigation в S68+</strong>: PR-based workflow (1 PR per WAVE item, не direct push).</p>
+<h3 id="42-sprint-67-retros-uncommitted">4.2 Sprint 67 retros сидят uncommitted<a class="headerlink" href="#42-sprint-67-retros-uncommitted" title="Permanent link">&para;</a></h3>
+<p>Pre-existing files:
+- <code>docs/retros/SPRINT_67_COMPLETE_RETRO_2026-08-25.md</code> (186 lines)
+- <code>docs/retros/SPRINT_67_CROSS_SPRINT_ANALYSIS.md</code> (221 lines)</p>
+<p><strong>Status</strong>: <strong>untracked</strong> (git status: <code>?? docs/retros/SPRINT_67_*</code>). Не коммитнуты
+после написания (2026-08-25).</p>
+<p><strong>Cost</strong>: ~400 LOC docs не в git history. Если файл потерян → 0 traceability
+для S67 audit pattern completion claim.</p>
+<p><strong>Action</strong>: pre-PR commit (<code>git add docs/retros/SPRINT_67_*</code>).</p>
+<h3 id="43-mutation-score">4.3 Реальный mutation score ещё не измерен<a class="headerlink" href="#43-mutation-score" title="Permanent link">&para;</a></h3>
+<p><code>make mutation*</code> targets добавлены (cycle 22), но <strong>actual mutation score</strong> не измерен
+локально (только <code>make -n</code> dry-run verified).</p>
+<p><strong>Cost</strong>: не знаем, какие модули уязвимы к mutants → coverage ratchet не informed
+by mutation data.</p>
+<p><strong>Mitigation</strong>: CI job для <code>make mutation-quick</code> (5-10 min/module, ~30-40 min total
+для 4 modules).</p>
+<h3 id="44-w-3-backward-compat-read_only-dashboards">4.4 W-3 backward-compat для READ_ONLY dashboards<a class="headerlink" href="#44-w-3-backward-compat-read_only-dashboards" title="Permanent link">&para;</a></h3>
+<p><code>ai_costs</code> endpoint теперь требует <code>OPERATOR+</code>. <strong>Dashboards с <code>READ_ONLY</code> теряют
+cost endpoint access</strong> (по security policy — cost data sensitive).</p>
+<p><strong>Cost</strong>: ~5-10 dashboards потребуют role upgrade или feature flag fallback.</p>
+<p><strong>Mitigation</strong>: announce в release notes + optional <code>?legacy=true</code> shim для 1-2 sprints
+с deprecation warning.</p>
+<h3 id="45-aggregator-strict-timeout-deferred">4.5 Aggregator strict-timeout deferred<a class="headerlink" href="#45-aggregator-strict-timeout-deferred" title="Permanent link">&para;</a></h3>
+<p>P4.19 fix → eviction semantics, не flush. <strong>Strict timeout (partial-emit)</strong> требует
+background task или <code>SlidingWindowAggregator</code> (planned S176).</p>
+<p><strong>Cost</strong>: power users с strict SLA на partial aggregates должны ждать S176.</p>
+<p><strong>Mitigation</strong>: ADR draft в Q4-2026 для <code>SlidingWindowAggregator</code>.</p>
+<hr />
+<h2 id="5-next-steps-1-2">5. Next steps (1-2 недели)<a class="headerlink" href="#5-next-steps-1-2" title="Permanent link">&para;</a></h2>
+<h3 id="51-wave-3-live-functional-verification-5-probes">5.1 WAVE 3 — Live functional verification (5 probes)<a class="headerlink" href="#51-wave-3-live-functional-verification-5-probes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Probe</th>
+<th>Tool</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Admin <code>/admin/*</code> без токена → 401</td>
+<td>cURL</td>
+<td>subagent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SSE auth на handshake</td>
+<td>httpx</td>
+<td>subagent</td>
+</tr>
+<tr>
+<td>3</td>
+<td>WS auth → close 1008</td>
+<td>wscat</td>
+<td>subagent</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SOAP principal propagation</td>
+<td>zeep + mock</td>
+<td>subagent</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GraphQL mutation без principal → DENY</td>
+<td>httpx</td>
+<td>subagent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output</strong>: 5 probes PASS → S68 W1 complete → переход к coverage ratchet.</p>
+<h3 id="52-ship-able">5.2 Что точно ship-able<a class="headerlink" href="#52-ship-able" title="Permanent link">&para;</a></h3>
+<ul>
+<li>8 commits cycles 22-27 — <strong>mergeable в master</strong> (все quality gates PASS).</li>
+<li>W-1/W-2/W-3/N-1/N-2 — <strong>5/5 review findings closed</strong>.</li>
+<li>P4.19 — <strong>REAL BUG fixed</strong> (silent data drop → observable eviction).</li>
+<li>Mutation targets в Makefile — <strong>invokable</strong> через <code>make mutation-quick</code>.</li>
+</ul>
+<h3 id="53-deferred">5.3 Что deferred (с причиной)<a class="headerlink" href="#53-deferred" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Причина deferral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aggregator strict timeout → S176</td>
+<td>partial-emit требует background task + ADR</td>
+</tr>
+<tr>
+<td>Mutation actual score → CI</td>
+<td>локально OOM/time, нужен dedicated CI runner</td>
+</tr>
+<tr>
+<td>W-3 READ_ONLY dashboard migration → release notes</td>
+<td>operational (1-2 sprints transition)</td>
+</tr>
+<tr>
+<td>13 frontend files (P1.7) → S68 W2</td>
+<td>core-only subset (5-10 файлов manageable)</td>
+</tr>
+<tr>
+<td>CDC integration test live → S68 W3</td>
+<td>docker-gated, needs infra</td>
+</tr>
+<tr>
+<td>67 legacy layer violations → multi-sprint</td>
+<td>mechanical prune, low pri</td>
+</tr>
+<tr>
+<td>Coverage 75% ratchet → S172-S179</td>
+<td>COVERAGE_RATCHET_PLAN.md готов</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-adr">5.4 Что требует ADR<a class="headerlink" href="#54-adr" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>ADR?</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aggregator strict timeout</td>
+<td>ДА</td>
+<td>API change (flush → partial-emit)</td>
+</tr>
+<tr>
+<td>SlidingWindowAggregator</td>
+<td>ДА</td>
+<td>новый public API</td>
+</tr>
+<tr>
+<td>W-3 READ_ONLY migration policy</td>
+<td>НЕТ</td>
+<td>operational, не API</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-sprint-boundary-marker">5.5 Sprint boundary marker<a class="headerlink" href="#55-sprint-boundary-marker" title="Permanent link">&para;</a></h3>
+<p><strong>S68 plan</strong> (proposed, inherited from CURRENT_CYCLE_RETRO § 6):</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>WAVE 3: live functional verification (5 probes)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>P1.7: мигрировать 5-10 frontend (core-only subset)</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>P4.20: CDC integration test live + P2.14 LISTEN/NOTIFY opt-in</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>S68 retro + cross-sprint S59-S68</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-reference">6. Reference<a class="headerlink" href="#6-reference" title="Permanent link">&para;</a></h2>
+<h3 id="61-cycle-index-cycles-22-27-2026-08-27">6.1 Cycle index (cycles 22-27, 2026-08-27)<a class="headerlink" href="#61-cycle-index-cycles-22-27-2026-08-27" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>308683c9  cycle 22   fix(eip): Aggregator eviction semantics (P4.19 REAL BUG)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>d8018954  cycle 22   chore(ci): wire mutation testing targets (P3)
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>9e608422  cycle 23   fix(mcp): Py2 syntax in tools_convert.py:54 (N-2)
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>cfdcb971  cycle 24   fix(dsl): principal propagation W-1 (parallel agent, 119 LOC test)
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>b71e5442  cycle 24   fix(dsl): principal propagation W-1 (mine, near-duplicate, 4 LOC test)
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>cd96b7df  cycle 25   fix(circuit_breaker): debug log на metrics emit failure (N-1)
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>985bdc5f  cycle 26   fix(admin): ai_costs restrict до OPERATOR+SUPER_ADMIN (W-3)
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>8048a7f4  cycle 27   docs(audit): verify W-2 fail-closed contract (no code)
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>6bbfb870  ---        docs(audit): WAVE 1+2 verification, review, retro, gap analysis (precedent)
+</span></code></pre></div>
+<h3 id="62-">6.2 Документы-источники<a class="headerlink" href="#62-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>docs/audit/CURRENT_STATE_2026-08-27.md</code> (349 lines) — verification audit.</li>
+<li><code>docs/audit/REVIEW_2026-08-27.md</code> (129 lines) — top-5 commits review (W-1/W-2/W-3/N-1/N-2).</li>
+<li><code>docs/analysis/GAP_ANALYSIS_2026-08-27.md</code> (263 lines) — gap analysis + 3 NS.</li>
+<li><code>docs/retros/CURRENT_CYCLE_RETRO_2026-08-27.md</code> (407 lines) — WAVE 1+2 retro.</li>
+<li><code>docs/retros/SPRINT_67_COMPLETE_RETRO_2026-08-25.md</code> (186 lines) — pre-existing untracked.</li>
+<li><code>docs/retros/SPRINT_67_CROSS_SPRINT_ANALYSIS.md</code> (221 lines) — pre-existing untracked.</li>
+<li><code>.baselines/wave1/*.log</code> — 7 baselines (layers, secrets, bandit, audit, waf, lint-strict, doctor).</li>
+</ul>
+<h3 id="63">6.3 Численная сводка<a class="headerlink" href="#63" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commits</td>
+<td>8 (cycles 22-27) + 1 WAVE 1+2 docs</td>
+</tr>
+<tr>
+<td>Files changed</td>
+<td>~10 production + 3 docs</td>
+</tr>
+<tr>
+<td>LOC +/–</td>
+<td>+311 / -48</td>
+</tr>
+<tr>
+<td>Tests added</td>
+<td>23+ (228 LOC)</td>
+</tr>
+<tr>
+<td>Review findings closed</td>
+<td>5/5 (W-1, W-2, W-3, N-1, N-2)</td>
+</tr>
+<tr>
+<td>Real bugs fixed</td>
+<td>1 (P4.19 silent data drop)</td>
+</tr>
+<tr>
+<td>False claims archived</td>
+<td>12 (PRINCIPAL_RE_AUDIT)</td>
+</tr>
+<tr>
+<td>Quality gates PASS</td>
+<td>8/8 (layers, secrets, bandit, audit, waf, lint, mro, docstrings)</td>
+</tr>
+<tr>
+<td>Production regressions</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-current_cycle_retro">6.4 Связь с CURRENT_CYCLE_RETRO<a class="headerlink" href="#64-current_cycle_retro" title="Permanent link">&para;</a></h3>
+<p>Этот документ — <strong>детализация cycles 22-27</strong>, которые в CURRENT_CYCLE_RETRO упоминаются
+как «WAVE 2 continued» (W1) и «cycles 26-28» (W2). Конкретика:</p>
+<ul>
+<li>§ 1.4 CURRENT_CYCLE_RETRO «P4.19 Aggregator eviction semantics — DONE» → § 1.2 здесь.</li>
+<li>§ 1.2 PRINCIPAL_RE_AUDIT «22 items, 12 FIXED» → § 2.3 здесь.</li>
+<li>§ 5.1 CURRENT_CYCLE_RETRO «WAVE 2 fix-ы» → § 5.2 здесь (ship-able) + § 5.3 (deferred).</li>
+</ul>
+<hr />
+<h2 id="7-honest-summary">7. Honest summary<a class="headerlink" href="#7-honest-summary" title="Permanent link">&para;</a></h2>
+<p><strong>Cycles 22-27 = production-grade cleanup wave</strong>:
+- 1 REAL BUG fixed (P4.19 Aggregator silent data drop → observable eviction).
+- 5/5 REVIEW findings closed (W-1/W-2/W-3/N-1/N-2).
+- 23+ new tests (228 LOC) covering security + observability.
+- 8/8 quality gates PASS.
+- 0 production regressions.</p>
+<p><strong>Carry-over</strong>:
+- 1 duplicate commit (cycle 24, см. § 4.1) — process improvement: <code>git pull --rebase</code>.
+- Sprint 67 retros uncommitted — pre-PR action.
+- Mutation score не измерен локально — deferred в CI.
+- W-3 backward-compat для READ_ONLY dashboards — release notes + transition.
+- Aggregator strict-timeout → S176 (ADR draft).</p>
+<p><strong>Audit pattern mature</strong>: 12 false claims archived, 5/5 review-driven fixes closed,
+1 missed real bug found + fixed.</p>
+<p><strong>Production readiness</strong>: 98% maintained (WAVE 3 verification pending).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

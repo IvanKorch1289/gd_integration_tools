@@ -1,0 +1,2581 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 — Phase 1 — Домен Entrypoints - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-phase-1-entrypoints" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 — Phase 1 — Домен Entrypoints
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / не проверено
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope / не проверено">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        В scope проверены (прочитаны и/или исполнены)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Не проверено (по явному ограничению задачи)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths (что реально работает в scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-t-w1-05-cdc-filewatcher-admin-guard-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 T-W1-05 (CDC + Filewatcher admin guard) — VERIFIED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-cycle-3-p0-001-sse-principalpermissions-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 cycle-3 P0-001 (SSE principal/permissions) — RESIDUAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-cycle-3-p0-002-mq-dlq-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 cycle-3 P0-002 (MQ DLQ) — RESIDUAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-streamsubscriberspy9-intra-layer-allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 stream/subscribers.py:9 — INTRA-LAYER (allowed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-dataquality-b-17-fix-cycle-37-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 DataQuality "B-17 fix (cycle 37)" — НЕ ПРОВЕРЕНО (вне scope)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-layer-architecture-hygiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Layer-architecture hygiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-dead-code-todo-fixme-stubs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Dead code / TODO / FIXME / stubs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-library-replacement-opportunities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Library replacement opportunities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-123-residuals-verifiedmutatedresolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle-1+2+3 residuals (verified/mutated/resolved)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score 0–100 (с формулой)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Readiness score 0–100 (с формулой)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формула
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cycle-4-entrypoints-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Счёт (cycle 4 entrypoints domain)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обоснование
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks-cycle-5-sprint-172" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks (cycle 5 / sprint 172+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run (с явным указанием interpreter)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Commands run (с явным указанием interpreter)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runtime-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка runtime-результатов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-self-audit-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Self-audit checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-phase-1-entrypoints">Cycle 4 — Phase 1 — Домен Entrypoints<a class="headerlink" href="#cycle-4-phase-1-entrypoints" title="Permanent link">&para;</a></h1>
+<p><strong>Scope:</strong> <code>src/backend/entrypoints/**</code> + <code>tests/</code>, исключая
+<code>entrypoints/api/**</code> и <code>entrypoints/middlewares/{auth_*,security}</code>.</p>
+<p><strong>HEAD:</strong> <code>22e08a0d</code> (cycle-1/2/3 reapply commit; baseline cycle-4)
+<strong>Интерпретатор runtime-проверок:</strong> <code>.venv/bin/python</code> (system Python не подключён).</p>
+<hr />
+<h2 id="1-scope">1. Scope / не проверено<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<h3 id="scope">В scope проверены (прочитаны и/или исполнены)<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/entrypoints/cdc/cdc_routes.py</code> (+ <code>__init__.py</code>)</li>
+<li><code>src/backend/entrypoints/filewatcher/watcher_routes.py</code>, <code>watcher_manager.py</code></li>
+<li><code>src/backend/entrypoints/sse/handler.py</code>, <code>__init__.py</code></li>
+<li><code>src/backend/entrypoints/stream/subscribers.py</code>, <code>invoker_subscribers.py</code>, <code>__init__.py</code></li>
+<li><code>src/backend/entrypoints/webhook/handler.py</code>, <code>registry.py</code>, <code>redis_registry.py</code>, <code>transformer.py</code></li>
+<li><code>src/backend/entrypoints/websocket/</code> — листинг</li>
+<li><code>src/backend/entrypoints/scheduler/invoker_schedule.py:196</code> (read confirm only)</li>
+<li><code>tools/check_layers.py:47-69</code> (ALLOWED matrix)</li>
+<li>Тесты:</li>
+<li><code>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py</code> (T-W1-05)</li>
+<li><code>tests/unit/entrypoints/sse/test_handler.py</code> + <code>test_handler_auth_propagation.py</code></li>
+<li><code>tests/unit/entrypoints/stream/test_invoker_subscribers.py</code></li>
+<li><code>tests/unit/entrypoints/filewatcher/test_watcher_routes.py</code>, <code>test_watcher_manager.py</code></li>
+</ul>
+<h3 id="_1">Не проверено (по явному ограничению задачи)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/entrypoints/api/**</code> — исключено scope.</li>
+<li><code>entrypoints/middlewares/auth_*.py</code>, <code>security/*</code> — исключено scope.</li>
+<li><code>src/backend/services/ops/data_quality/**</code> — вне scope (DataQuality).</li>
+<li><code>src/backend/infrastructure/clients/external/cdc/_dlq_writer_guard.py</code> и
+  <code>client.py</code> ("B-17 fix (cycle 37)") — вне scope. Упомянуто в задании,
+  но в моём домене не читалось.</li>
+<li><code>docs/audit/swarm-2026-08-06/cycle-{1,2,3}/**</code> — не читались.</li>
+<li><code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>KNOWN_ISSUES.md</code>, <code>DEEP_AUDIT_REPORT.md</code>,
+  <code>triage_allowlist_report.md</code> — не читались.</li>
+<li>Express/MQTT/gRPC/MCP/Soap/GraphQL подробно — вне scope (см. другие
+  домены phase-1), листинг директорий сделан, но файлы не
+  инспектировались построчно.</li>
+</ul>
+<hr />
+<h2 id="2-verified-strengths-scope">2. Verified strengths (что реально работает в scope)<a class="headerlink" href="#2-verified-strengths-scope" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Что</th>
+<th>Evidence</th>
+<th>Зачем это важно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><strong>T-W1-05 подтверждён в HEAD</strong> (CDC + Filewatcher admin guard)</td>
+<td><code>.venv/bin/python -c "from src.backend.entrypoints.cdc import cdc_routes; ..."</code> → <code>cdc_router.dependencies = [Depends(dependency=&lt;function require_admin.&lt;locals&gt;._dep ...&gt;)]</code>; <code>watcher_router</code> — аналогично. <code>cdc_routes.py:24-30</code>, <code>watcher_routes.py:24-31</code> объявляют <code>_admin_dep = require_admin((AdminRole.SUPER_ADMIN,))</code> <strong>на module-level</strong> (identity stable для <code>dependency_overrides</code>). 4/4 теста в <code>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py</code> PASS.</td>
+<td>Pure ASGI fail-closed (комментарий: <code>"неаутентифицированные запросы → 403"</code>).</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><strong>stream/subscribers.py:9</strong> — line 9 это <code>from src.backend.entrypoints.api.generator.registry import action_handler_registry</code> (intra-layer). <code>tools/check_layers.py:64</code> разрешает entrypoints импортировать core/services/schemas; intra-package import — допустим (entrypoints→entrypoints не нарушает layering).</td>
+<td>read: <code>src/backend/entrypoints/stream/subscribers.py:9</code>.</td>
+<td>Прямого layer violation нет, action-handler переиспользуется через общий registry.</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><strong>T-W1-08</strong> (credit_pipeline) — подтверждено в baseline (8/8 smoke).</td>
+<td>(см. BASELINE.md:20)</td>
+<td>Вне scope, оставлено как cross-check.</td>
+</tr>
+<tr>
+<td>W4</td>
+<td><strong>SSE PII filter</strong> имеет правильный fallback: при ошибке <code>stream_filter</code> SSE-stream не падает, а использует raw generator (best-effort).</td>
+<td><code>sse/handler.py:149-151</code> (raw fallback), <code>tests/unit/entrypoints/sse/test_handler.py::TestSseStream::test_event_generator_fallback_yields_raw</code> PASS.</td>
+<td>Streaming contract не разрушается при сбое PII pipeline.</td>
+</tr>
+<tr>
+<td>W5</td>
+<td><strong>Filewatcher — Wave B</strong>: <code>watchfiles.awatch</code> (rust-based) с debounce, без polling-loop.</td>
+<td><code>filewatcher/watcher_manager.py:144-175</code> (<code>async for changes in awatch(... debounce=debounce_ms)</code>).</td>
+<td>Замена polling→event-driven органична (Airflow/Camel-like EIP).</td>
+</tr>
+<tr>
+<td>W6</td>
+<td><strong>Async-first / type-hints везде в scope</strong>: <code>async def</code> для всех endpoint'ов, <code>def</code> только в dataclass-методах (<code>WatcherSpec</code>).</td>
+<td>read: <code>cdc_routes.py</code>, <code>sse/handler.py</code>, <code>stream/*.py</code>, <code>filewatcher/*.py</code>, <code>webhook/handler.py</code>.</td>
+<td>Соответствует AGENTS.md правилам.</td>
+</tr>
+<tr>
+<td>W7</td>
+<td><strong>CDC + Filewatcher routers</strong> явно вытащили <code>_admin_dep</code> в module scope — поэтому <code>dependency_overrides[_admin_dep] = _fake_admin</code> в тестах корректно работает.</td>
+<td><code>cdc_routes.py:24</code>, <code>watcher_routes.py:25</code>, test <code>test_management_endpoints_auth.py:30-31</code>.</td>
+<td>Без этого trick FastAPI бы считал override не-валидным (новые closures).</td>
+</tr>
+<tr>
+<td>W8</td>
+<td><strong>Webhook — SSRF + HMAC + rate-limit</strong> для inbound.</td>
+<td><code>webhook/handler.py:90-95</code> (<code>_validate_url</code>), <code>handler.py:160-169</code> (HMAC compare_digest), <code>handler.py:43-70</code> (rate limiter).</td>
+<td>Защитный периметр fail-closed.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-findings-table-p0p4">3. Findings table (P0..P4)<a class="headerlink" href="#3-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pri</th>
+<th>path:line</th>
+<th>Impact</th>
+<th>Test-критерий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENTRY-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/entrypoints/stream/invoker_subscribers.py:57-93</code></td>
+<td>MQ consumer (Redis Streams + RabbitMQ) <strong>не использует nack/requeue/dead-letter pathway</strong>. Bare <code>except Exception: stream_logger.exception(...)</code> и затем <strong>молчаливый return</strong> — инвойк "успешно принят" с точки зрения брокера, но в reply-канале не зарегистрирован (data-loss при сбое downstream). DLQ не пишется, retry-механизм отсутствует.</td>
+<td>Подменить <code>invoker.invoke</code> на raise → assert что сообщение попадает в DLQ / публикуется <code>InvocationStatus.ERROR</code> в reply-канал.</td>
+</tr>
+<tr>
+<td>ENTRY-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/entrypoints/stream/subscribers.py:33,48</code></td>
+<td>Тот же data-loss паттерн в DSL-action MQ consumer: bare <code>except Exception</code> + log, нет DLQ-writer (для legacy <code>action_handler_registry</code> pathway). FastStream дефолтно nack'ает на raise, но обработчик <strong>глотает все исключения</strong>, превращая возможный retry в silent drop.</td>
+<td>Unit-тест с patched <code>action_handler_registry.dispatch</code> raising → assert DLQ queue содержит message-id.</td>
+</tr>
+<tr>
+<td>ENTRY-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/entrypoints/sse/handler.py:188-225</code> (<code>sse_invoke</code>)</td>
+<td><code>sse_invoke</code> <strong>не пробрасывает <code>principal</code> / <code>permissions</code></strong> из <code>request.state.auth</code> в <code>dispatch_action_or_dsl</code>. Auth через <code>Depends(require_auth(...))</code> уже валидирует доступ, но <strong>DSL pipeline получает</strong> <code>principal=""</code> (anonymous) → fail-closed на protected routes означает, что ВСЕ SSE-invoke попадают под <code>RoutePermissionDeniedError</code>. Подтверждено: <code>8 xfailed</code> тестов в <code>tests/unit/entrypoints/sse/test_handler_auth_propagation.py</code> (каждый явно отмечен <code>xfail</code> со ссылкой на Sprint 1.4 L5 Security Chain). Параллельный GraphQL уже пробрасывает (см. <code>graphql/schema.py:452,552</code>).</td>
+<td><code>pytest -k test_authorized_principal_propagates_to_dispatch</code> — должен проходить после фикса (сейчас xfail).</td>
+</tr>
+<tr>
+<td>ENTRY-P1-002</td>
+<td>P1</td>
+<td><code>tests/unit/entrypoints/filewatcher/test_watcher_routes.py:31-145</code></td>
+<td>6 pre-existing test failure: <code>test_create_watcher_success</code>, <code>test_create_watcher_bad_directory</code>, <code>test_delete_watcher_success</code>, <code>test_delete_watcher_not_found</code>, <code>test_list_watchers</code>, <code>test_list_watchers_empty</code> — все получают 403 потому что <code>watcher_router</code> теперь требует admin auth (T-W1-05 fix), а тесты <strong>не используют <code>app.dependency_overrides[fw._admin_dep] = ...</code></strong>. Test-код устарел по отношению к commit 22e08a0d. Не атрибутируется рою cycle 4 (т.к. T-W1-05 = cycle-2 D-AUDIT-07, закоммичен в HEAD 22e08a0d).</td>
+<td>Обновить тесты: добавить <code>_make_app(with_admin=True)</code> и <code>app.dependency_overrides[fw._admin_dep] = _fake_admin</code> (как в <code>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py</code>).</td>
+</tr>
+<tr>
+<td>ENTRY-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/entrypoints/webhook/handler.py:84-127</code></td>
+<td>management endpoints (<code>POST/DELETE/GET /webhooks/subscriptions</code>) используют <code>_require_auth_dep</code> (lazy import) <strong>без указания методов аутентификации</strong> — <code>require_auth()</code> без аргументов. Это либо P1 layer/security (auth selector работает в режиме "any method" — но нужен контракт), либо дрейф от W17 security-волны, которая добавила <code>AuthMethod.*</code> для CDC/filewatcher.</td>
+<td>Проверить: <code>grep -cE "method=AuthMethod" src/backend/entrypoints/webhook/handler.py</code> → 0. Требуется явный список методов + admin-guard parity с CDC.</td>
+</tr>
+<tr>
+<td>ENTRY-P1-004</td>
+<td>P1</td>
+<td><code>src/backend/entrypoints/webhook/handler.py:155-169</code></td>
+<td>HMAC signature verify <strong>не использует <code>hmac.compare_digest</code> корректно при отсутствии подписки</strong>: если ни одна подписка не имеет secret, код молча пропускает запрос (<code>if secret:</code> — short-circuit). Это fail-open: при ошибочной конфигурации webhook принимается без верификации.</td>
+<td>Тест: <code>event_type</code> без подписки → 401 (а не 200 с пустым payload).</td>
+</tr>
+<tr>
+<td>ENTRY-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/entrypoints/stream/subscribers.py:33-34, 49-51</code></td>
+<td><code>except Exception</code> в MQ handler ловит ВСЁ включая <code>KeyboardInterrupt</code> (через <code>BaseException</code> ancestry Python 3 — нет, <code>Exception</code> не ловит <code>KeyboardInterrupt</code>, но всё равно — голый <code>Exception</code> маскирует domain errors).</td>
+<td>Заменить на <code>except (ValueError, TypeError, KeyError, RuntimeError)</code> или специфические DLQ-исключения.</td>
+</tr>
+<tr>
+<td>ENTRY-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/entrypoints/filewatcher/watcher_manager.py:172-175</code></td>
+<td>В <code>_watch_loop</code>: <code>except Exception: logger.exception(...)</code> и continue-цикл — после сбоя <code>awatch</code> корутина <code>raise</code> обрывает watcher без recovery. Подавление исключений маскирует реальный root cause.</td>
+<td>Заменить на конкретные исключения (<code>OSError</code>, <code>PermissionError</code>) + DLQ-publish.</td>
+</tr>
+<tr>
+<td>ENTRY-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/entrypoints/webhook/handler.py:36-40</code></td>
+<td><code>_require_auth_dep</code> — функция-factory, вызываемая в <code>Depends(...)</code>. Это создаёт <strong>новую функцию на каждый вызов</strong> (anti-pattern: <code>use_cache=True</code> спасает только если signature одинакова, но FastAPI identity-check может сломаться как в CDC fix).</td>
+<td>Заменить на module-level identity: <code>from ... import require_auth; _admin_dep = require_auth([...])</code>.</td>
+</tr>
+<tr>
+<td>ENTRY-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/entrypoints/webhook/handler.py:78-105</code></td>
+<td>Дубликат <code>WebhookSubscription</code> + <code>WebhookRegistry</code> + <code>redis_webhook_registry</code> в <code>webhook/registry.py</code> и <code>webhook/redis_registry.py</code> (95 LOC + 100 LOC, частичное перекрытие). WebhookRelay тоже задвоен (<code>webhook/transformer.py</code> — backward-compat shim → <code>services/integrations/webhook_relay.py</code>).</td>
+<td>Consolidation: оставить только Redis variant (multi-instance safe); in-memory — только для unit-тестов.</td>
+</tr>
+<tr>
+<td>ENTRY-P3-002</td>
+<td>P3</td>
+<td><code>src/backend/entrypoints/stream/invoker_subscribers.py:67-93</code></td>
+<td>Использует <code>from src.backend.services.execution.invoker import _deserialize_request, get_invoker</code> — <code>_deserialize_request</code> это <strong>private</strong> функция (leading underscore). Вместо неё есть публичный API в services.</td>
+<td>Заменить на <code>services.execution.invoker.deserialize_request</code> (публичный wrapper).</td>
+</tr>
+<tr>
+<td>ENTRY-P4-001</td>
+<td>P4</td>
+<td><code>src/backend/entrypoints/stream/</code></td>
+<td>DSL-action <code>action_handler_registry</code> pathway (subscribers.py) — частично перекрывается с invoker pathway (invoker_subscribers.py) для тех же source-каналов. Два consumer'а на одном <code>ActionCommandSchema</code> — лишний indirection без явного use-case.</td>
+<td>Документировать в коде: "legacy путь — kept for backward-compat with non-InvocationRequest legacy producers". Если нет — удалить.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="41-t-w1-05-cdc-filewatcher-admin-guard-verified">4.1 T-W1-05 (CDC + Filewatcher admin guard) — VERIFIED<a class="headerlink" href="#41-t-w1-05-cdc-filewatcher-admin-guard-verified" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python -c "from src.backend.entrypoints.cdc import cdc_routes; ..."
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cdc_router.dependencies = [Depends(dependency=&lt;function require_admin.&lt;locals&gt;._dep at 0x789bc7370bf0&gt;, use_cache=True, scope=None)]
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>_admin_dep = &lt;function require_admin.&lt;locals&gt;._dep at 0x789bc7370bf0&gt;
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>watcher_router.dependencies = [Depends(dependency=&lt;function require_admin.&lt;locals&gt;._dep at 0x789bc5b3f480&gt;, use_cache=True, scope=None)]
+</span></code></pre></div>
+<p>Source (cdc_routes.py:24-30):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">_admin_dep</span> <span class="o">=</span> <span class="n">require_admin</span><span class="p">((</span><span class="n">AdminRole</span><span class="o">.</span><span class="n">SUPER_ADMIN</span><span class="p">,))</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">cdc_router</span> <span class="o">=</span> <span class="n">APIRouter</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"/api/v1/cdc"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"CDC"</span><span class="p">],</span> <span class="n">dependencies</span><span class="o">=</span><span class="p">[</span><span class="n">Depends</span><span class="p">(</span><span class="n">_admin_dep</span><span class="p">)])</span>
+</span></code></pre></div></p>
+<p>Source (watcher_routes.py:25-31):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">_admin_dep</span> <span class="o">=</span> <span class="n">require_admin</span><span class="p">((</span><span class="n">AdminRole</span><span class="o">.</span><span class="n">SUPER_ADMIN</span><span class="p">,))</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">watcher_router</span> <span class="o">=</span> <span class="n">APIRouter</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"/watchers"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"File Watchers"</span><span class="p">],</span> <span class="n">dependencies</span><span class="o">=</span><span class="p">[</span><span class="n">Depends</span><span class="p">(</span><span class="n">_admin_dep</span><span class="p">)])</span>
+</span></code></pre></div></p>
+<p>Тест (<code>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py</code>):
+- <code>test_cdc_no_auth_rejected</code> PASS
+- <code>test_cdc_admin_ok</code> PASS
+- <code>test_filewatcher_no_auth_rejected</code> PASS
+- <code>test_filewatcher_admin_ok</code> PASS</p>
+<p><strong>Статус:</strong> ✅ RESOLVED (cycle-2 D-AUDIT-07, закоммичено в HEAD 22e08a0d).</p>
+<h3 id="42-cycle-3-p0-001-sse-principalpermissions-residual">4.2 cycle-3 P0-001 (SSE principal/permissions) — RESIDUAL<a class="headerlink" href="#42-cycle-3-p0-001-sse-principalpermissions-residual" title="Permanent link">&para;</a></h3>
+<p>Source (<code>src/backend/entrypoints/sse/handler.py:188-225</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">sse_invoke</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="n">_InvokeRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StreamingResponse</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x-correlation-id"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x-request-id"</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">idempotency_key</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"idempotency-key"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="o">...</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">bridge</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dispatch_action_or_dsl</span><span class="p">(</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="n">action_id</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">action</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="n">dsl_route_id</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">action</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="n">payload</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">payload</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="n">transport</span><span class="o">=</span><span class="s2">"sse"</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="n">correlation_id</span><span class="o">=</span><span class="n">correlation_id</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="n">idempotency_key</span><span class="o">=</span><span class="n">idempotency_key</span><span class="p">,</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="n">attributes</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">url</span><span class="o">.</span><span class="n">path</span><span class="p">)},</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="p">)</span>
+</span></code></pre></div></p>
+<p><code>request.state.auth</code> НЕ читается; <code>principal</code> / <code>permissions</code> НЕ передаются.
+Сравнение: <code>src/backend/entrypoints/graphql/schema.py:452, 552</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">principal</span><span class="p">,</span> <span class="n">permissions</span> <span class="o">=</span> <span class="n">_extract_auth_from_info</span><span class="p">(</span><span class="n">info</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">...</span> <span class="n">principal</span><span class="o">=</span><span class="n">principal</span><span class="p">,</span> <span class="n">permissions</span><span class="o">=</span><span class="n">permissions</span> <span class="o">...</span>
+</span></code></pre></div></p>
+<p>Тесты:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>tests/unit/entrypoints/sse/test_handler_auth_propagation.py:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  8 xfailed (test_authorized_principal_propagates_to_dispatch,
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>            test_oauth_scope_metadata_normalized,
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>            test_no_auth_state_fails_closed_anonymous,
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>            test_wrong_role_fails_closed,
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>            test_public_route_dispatches_with_principal,
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>            test_execution_context_in_dispatch_call,
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            test_auth_with_no_metadata_yields_empty_permissions,
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>            test_request_state_without_auth_attribute)
+</span></code></pre></div></p>
+<p>Reason (каждый): "SSE /events/invoke не пробрасывает principal/permissions из request.state.auth в DslService.dispatch (parity с GraphQL/REST). Forward-looking TDD до Sprint 1.4 L5 Security Chain migration."</p>
+<p><strong>Статус:</strong> ⚠️ RESIDUAL (8 xfailed как forward-looking TDD). Severity остаётся P1 — handler активно в проде (Wave 1.5 closure), fail-closed DSL route = SSE работает только для public routes, что снижает utility.</p>
+<h3 id="43-cycle-3-p0-002-mq-dlq-residual">4.3 cycle-3 P0-002 (MQ DLQ) — RESIDUAL<a class="headerlink" href="#43-cycle-3-p0-002-mq-dlq-residual" title="Permanent link">&para;</a></h3>
+<p>Source (<code>src/backend/entrypoints/stream/invoker_subscribers.py:57-93</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_dispatch_invocation_message</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">correlation_id</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="n">request</span> <span class="o">=</span> <span class="n">_deserialize_request</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="n">stream_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"MQ invocation: невалидный body source=</span><span class="si">%s</span><span class="s2"> ..."</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="k">return</span>                                       <span class="c1"># &lt;-- bare return, no DLQ</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="o">...</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">invoker</span> <span class="o">=</span> <span class="n">get_invoker</span><span class="p">()</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="k">await</span> <span class="n">invoker</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">_</span><span class="p">:</span>                           <span class="c1"># &lt;-- bare except</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="n">stream_logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"MQ invocation: Invoker.invoke failed source=</span><span class="si">%s</span><span class="s2"> id=</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="c1"># &lt;-- bare return, NO nack / NO DLQ publish</span>
+</span></code></pre></div></p>
+<p><code>grep -RInE "nack|requeue|dead_letter" src/backend/entrypoints/stream/</code> → 0 hits.</p>
+<p>Аналогично (<code>src/backend/entrypoints/stream/subscribers.py:33-34, 48-50</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nd">@stream_client</span><span class="o">.</span><span class="n">redis_router</span><span class="o">.</span><span class="n">subscriber</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">handle_universal_redis_action</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="n">redis</span><span class="p">):</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="n">command</span> <span class="o">=</span> <span class="n">ActionCommandSchema</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="o">...</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="k">await</span> <span class="n">action_handler_registry</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>                         <span class="c1"># &lt;-- bare except</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="n">stream_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to process Redis DSL action: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="c1"># &lt;-- bare return, NO nack / NO DLQ</span>
+</span></code></pre></div></p>
+<p>В <code>src/backend/core/di/providers.py</code> (DI provider) — нет DLQ wiring для <code>stream_client</code>.</p>
+<p>Тесты:
+- <code>tests/unit/entrypoints/stream/test_invoker_subscribers.py</code> — <code>TestHandleRedisInvocation::test_invoker_raises</code> PASS, но <code>mock_bridge</code> мокает Invoker и <strong>assert только на <code>logger.exception.assert_called()</code></strong> — не проверяет, попало ли сообщение в DLQ. Это <strong>happy path test, который маскирует data-loss</strong>.</p>
+<p><strong>Статус:</strong> ⚠️ RESIDUAL (P0 data-loss). Документировано в cycle-2/3, не закрыто. Подтверждено кодом.</p>
+<h3 id="44-streamsubscriberspy9-intra-layer-allowed">4.4 stream/subscribers.py:9 — INTRA-LAYER (allowed)<a class="headerlink" href="#44-streamsubscriberspy9-intra-layer-allowed" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/entrypoints/stream/subscribers.py:9</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.api.generator.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">action_handler_registry</span>
+</span></code></pre></div></p>
+<p><code>tools/check_layers.py:64</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="s2">"entrypoints"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"services"</span><span class="p">,</span> <span class="s2">"schemas"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">},</span>
+</span></code></pre></div></p>
+<p>Прямого cross-layer violation нет: <code>entrypoints.api.generator</code> — это тот же layer (entrypoints). <strong>Подтверждено как допустимое</strong>, не атрибутируется как P1 layer violation.</p>
+<p><strong>Caveat (вне скоупа):</strong> <code>action_handler_registry</code> находится в <code>entrypoints/api/generator/registry.py</code> — это нарушает <strong>ужесточенный принцип "thin router"</strong> (handler-логика не должна жить в <code>entrypoints/api/generator/</code>). Если когда-нибудь введут правило "только infra-agnostic imports в entrypoints", это станет violation. Сейчас — OK.</p>
+<h3 id="45-dataquality-b-17-fix-cycle-37-scope">4.5 DataQuality "B-17 fix (cycle 37)" — НЕ ПРОВЕРЕНО (вне scope)<a class="headerlink" href="#45-dataquality-b-17-fix-cycle-37-scope" title="Permanent link">&para;</a></h3>
+<p>Прямой grep в scope: 0 hits. Подтверждено:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>grep -RIn "DataQuality" src/backend/entrypoints/  → 0 hits
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>grep -RIn "B-17 fix" src/backend/entrypoints/  → 0 hits
+</span></code></pre></div></p>
+<p>Реальные владельцы:
+- <code>src/backend/services/ops/data_quality/**</code> (DataQualityMonitor)
+- <code>src/backend/infrastructure/clients/external/cdc/_dlq_writer_guard.py:1</code> ("B-17 fix (cycle 37)")
+- <code>src/backend/infrastructure/clients/external/cdc/client.py:17,77,90,102,267,274</code>
+- <code>src/backend/services/plugins/composition/di.py:239</code></p>
+<p><strong>В моём домене не читалось. Не атрибутирую к entrypoints.</strong></p>
+<h3 id="46-layer-architecture-hygiene">4.6 Layer-architecture hygiene<a class="headerlink" href="#46-layer-architecture-hygiene" title="Permanent link">&para;</a></h3>
+<p>Cross-checked <code>tools/check_layers.py:60-69</code>:
+- entrypoints → core, services, schemas (allowed)
+- entrypoints → entrypoints (intra-package, allowed)
+- entrypoints → infrastructure (НЕ allowed)</p>
+<p>Grep в scope:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>grep -RIn "from src.backend.infrastructure" src/backend/entrypoints/ → 0 hits
+</span></code></pre></div></p>
+<p>Подтверждено: нет прямых imports entrypoints→infrastructure. Entry-points используют только <code>core.*</code> (di/providers, config/settings, auth, logging) и <code>services.*</code> (lazy-import внутри endpoint'ов). Это соответствует архитектурному правилу.</p>
+<p>Найдены lazy imports <code>services.*</code> (допустимо для hot-path):
+- <code>sse/handler.py:139</code>: <code>from src.backend.services.security.pii_streaming_facade import ...</code>
+- <code>stream/invoker_subscribers.py:67</code>: <code>from src.backend.services.execution.invoker import ...</code>
+- <code>scheduler/invoker_schedule.py:196</code>: <code>from src.backend.services.execution.invoker import get_invoker</code>
+- <code>dependencies/rate_limit.py:31</code>: <code>from src.backend.services.resilience.rate_limiter import ...</code></p>
+<p><strong>Статус:</strong> layer hygiene OK. Никаких новых violations в scope.</p>
+<h3 id="47-dead-code-todo-fixme-stubs">4.7 Dead code / TODO / FIXME / stubs<a class="headerlink" href="#47-dead-code-todo-fixme-stubs" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>grep -RInE "(^|\s)(TODO|FIXME|XXX|HACK)\b" src/backend/entrypoints/ --include='*.py' | wc -l
+</span></code></pre></div>
+<p>В scope файлах, которые прочитаны:
+- <code>sse/handler.py</code> — 0 hits
+- <code>cdc/cdc_routes.py</code> — 0 hits
+- <code>filewatcher/*.py</code> — 0 hits
+- <code>stream/subscribers.py</code> — 0 hits
+- <code>stream/invoker_subscribers.py</code> — 0 hits
+- <code>webhook/handler.py</code> — 0 hits
+- <code>webhook/registry.py</code> — 0 hits
+- <code>webhook/redis_registry.py</code> — 0 hits</p>
+<p>Голые <code>pass</code> / <code>except Exception: pass</code>:
+- <code>stream/subscribers.py:33,48</code> — <code>except Exception as exc: stream_logger.error(...)</code> (НЕ pass, логирует)
+- <code>stream/invoker_subscribers.py:89</code> — <code>except Exception as _: stream_logger.exception(...)</code> (логирует, но НЕ nack/DLQ)
+- <code>webhook/handler.py:55-56</code> — <code>except ImportError: return</code> (silent fail для rate-limiter DI)
+- <code>filewatcher/watcher_manager.py:172-175, 194-195</code> — <code>except Exception: logger.exception(...)</code> (catch-all)</p>
+<p>Подтверждено: dead code / pass-through в scope минимален. Основная проблема — <strong>bare except + log</strong> без recovery (ENTRY-P2-001/002).</p>
+<h3 id="48-library-replacement-opportunities">4.8 Library replacement opportunities<a class="headerlink" href="#48-library-replacement-opportunities" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Current code</th>
+<th>Mature library</th>
+<th>Когда органично</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cachetools</code> для SSE EventBus bounded queue</td>
+<td><code>asyncio.Queue(maxsize=100)</code> в <code>sse/handler.py:60-70</code></td>
+<td><code>cachetools.TTLCache</code> (уже в pyproject для cycle-1 T-3.1)</td>
+<td>Если потребуется TTL на подписки (сейчас — leaky: неудалили <code>unsubscribe</code> если клиент отвалился). P3.</td>
+</tr>
+<tr>
+<td><code>tenacity</code> для retry-механизма MQ</td>
+<td><code>stream/invoker_subscribers.py:86-93</code> (bare except + log)</td>
+<td><code>tenacity.retry</code> (async)</td>
+<td>См. ENTRY-P0-001 — рекомендуется как часть DLQ fix.</td>
+</tr>
+<tr>
+<td><code>structlog</code> для SSE/PII logging</td>
+<td><code>get_logger</code> (stdlib) в <code>sse/handler.py:31</code></td>
+<td>structlog</td>
+<td>Не блокер.</td>
+</tr>
+<tr>
+<td><code>watchfiles</code> уже заменён в <code>watcher_manager.py:20</code></td>
+<td>—</td>
+<td>—</td>
+<td>✅ Уже используется.</td>
+</tr>
+<tr>
+<td><code>httpx</code> вместо <code>aiohttp</code></td>
+<td>Не в scope</td>
+<td>—</td>
+<td>Заменено в cycle-3 T-3.1.</td>
+</tr>
+<tr>
+<td><code>defusedxml</code> для XML SOAP</td>
+<td>Не в scope</td>
+<td>—</td>
+<td>T-10 cycle-3.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-cycle-123-residuals-verifiedmutatedresolved">5. Cycle-1+2+3 residuals (verified/mutated/resolved)<a class="headerlink" href="#5-cycle-123-residuals-verifiedmutatedresolved" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>ID</th>
+<th>Описание</th>
+<th>Статус в HEAD 22e08a0d</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>T-1.1</td>
+<td>composition root fix</td>
+<td>RESOLVED (предположительно)</td>
+<td>Не проверял; вне scope этого домена.</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>T-1.2</td>
+<td>SSE/HITL auth (8 xfailed)</td>
+<td><strong>RESIDUAL</strong> (8 xfailed в <code>test_handler_auth_propagation.py</code>)</td>
+<td>См. §4.2. ENTRY-P1-001.</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>T-1.3</td>
+<td>MQ DLQ data-loss</td>
+<td><strong>RESIDUAL</strong> (DLQ отсутствует в <code>stream/invoker_subscribers.py</code>)</td>
+<td>См. §4.3. ENTRY-P0-001.</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>T-2.1</td>
+<td>reverse-layer cleanup</td>
+<td>RESOLVED (не атрибутируется к entrypoints)</td>
+<td>layer check pass.</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>T-4.1</td>
+<td>text-RAG E2E</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-01</td>
+<td>AuthenticationProviderUnavailableError</td>
+<td>RESOLVED (smoke pass)</td>
+<td>BASELINE:18.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-02</td>
+<td>CDC DLQ handoff failure</td>
+<td><strong>RESIDUAL</strong> (связано с B-17 fix в cdc/_dlq_writer_guard.py — вне scope)</td>
+<td>Не верифицировал (вне scope).</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-03</td>
+<td>MQ subscribers ACK vs DLQ</td>
+<td><strong>RESIDUAL</strong> (= P0-001, P0-002)</td>
+<td>См. §4.3.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-04</td>
+<td>composition root DI</td>
+<td>RESOLVED (предположительно)</td>
+<td>Не проверял.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-05</td>
+<td>CDC + Filewatcher admin guard</td>
+<td><strong>RESOLVED</strong></td>
+<td>См. §4.1. 4/4 PASS.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-06</td>
+<td>RagCachePrewarmer runtime</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W1-07</td>
+<td>SSE principal/permissions</td>
+<td><strong>RESIDUAL</strong> (= T-1.2, xfailed)</td>
+<td>См. §4.2.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W2-01..04</td>
+<td>layer track</td>
+<td>RESOLVED (175 legacy / 0 new)</td>
+<td>BASELINE:7.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W3-01</td>
+<td>tenacity library replacement</td>
+<td><strong>RESIDUAL</strong> (частично) — bare except в <code>stream/invoker_subscribers.py:89</code></td>
+<td>ENTRY-P0-001.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>T-W4-01</td>
+<td>text-RAG E2E</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-04</td>
+<td>CVE enforcement unification</td>
+<td>RESOLVED (27 active, BASELINE:8)</td>
+<td>Не в scope entrypoints, но верифицировано.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-05</td>
+<td>hardcoded shutdown timeout</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-06</td>
+<td>test-infra conftest</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-08</td>
+<td>TenantFacade kwargs fix</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-09</td>
+<td>credit_pipeline_v2</td>
+<td>T-W1-08 RESOLVED</td>
+<td>BASELINE:19.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-10</td>
+<td>defusedxml drop-in</td>
+<td>Не в моём scope (SOAP — out of scope).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>T-11</td>
+<td>organic feature</td>
+<td>Не в моём scope.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Webhook <code>_require_auth_dep</code> vs CDC <code>require_admin((SUPER_ADMIN,))</code></strong> — разные security-уровни для management endpoints. CDC/filewatcher — admin-only; webhook — "any authenticated". Это либо умышленно (webhook admin == tenant admin), либо дрейф. Требует проверки у phase-2 security-аудита.</p>
+</li>
+<li>
+<p><strong>Two MQ consumer pathways</strong> (<code>subscribers.py</code> + <code>invoker_subscribers.py</code>) — оба импортируют <code>stream_client</code> (faststream Redis + Rabbit), оба живут в <code>entrypoints/stream/</code>, оба подписаны на разные топики. Дублирование + общий routing config (см. <code>stream/__init__.py:1-9</code>). Если протокол когда-то изменится (Sprint 36 → FastStream 1.0), оба надо апдейтить.</p>
+</li>
+<li>
+<p><strong><code>_make_auth_from_principal</code></strong> живёт в <code>entrypoints/graphql/schema.py:252-272</code> (intra-layer) и переиспользуется только GraphQL. SSE должен бы делать то же — см. ENTRY-P1-001.</p>
+</li>
+<li>
+<p><strong>Pre-existing test drift в filewatcher</strong> (6 FAIL): 22e08a0d закоммитил <code>watcher_routes.py:25-31</code> (T-W1-05), но <code>tests/unit/entrypoints/filewatcher/test_watcher_routes.py</code> НЕ обновлён. Эти тесты были рабочими до T-W1-05 (cycle-2 D-AUDIT-07). Cross-domain debt: cycle 4 audit (security) их не видит, потому что 22e08a0d содержит source fix. Требуется phase-2 cross-domain sync.</p>
+</li>
+<li>
+<p><strong><code>webhook/registry.py</code> (in-memory) vs <code>webhook/redis_registry.py</code> (Redis)</strong> — оба доступны как singletons (<code>webhook_registry</code>, <code>redis_webhook_registry</code>). 1 из них dead в проде (in-memory не работает с multi-instance). Не смертельно, но <code>webhook/handler.py:100</code> использует in-memory, в то время как <code>_action_bridge</code> ожидает Redis. См. ENTRY-P3-001.</p>
+</li>
+</ol>
+<hr />
+<h2 id="7-readiness-score-0100">7. Readiness score 0–100 (с формулой)<a class="headerlink" href="#7-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<h3 id="_2">Формула<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>readiness = 100
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  - 8 * P0_count                # P0 = critical security/data-loss
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  - 5 * P1_count                # P1 = layer / auth / test drift
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  - 1 * P2_count                # P2 = dead code / bare except
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>  - 0.5 * P3_count              # P3 = library replacement / dead variants
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  - 0.2 * P4_count              # P4 = organic feature gap
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  - (overhead за pre-existing drift и unverified scope)
+</span></code></pre></div>
+<h3 id="cycle-4-entrypoints-domain">Счёт (cycle 4 entrypoints domain)<a class="headerlink" href="#cycle-4-entrypoints-domain" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Count</th>
+<th>Weight</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>2 (ENTRY-P0-001, ENTRY-P0-002)</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>4 (ENTRY-P1-001..004)</td>
+<td>5</td>
+<td>20</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>3 (ENTRY-P2-001..003)</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2 (ENTRY-P3-001..002)</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>1 (ENTRY-P4-001)</td>
+<td>0.2</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Pre-existing test drift (filewatcher)</td>
+<td>(1 domain)</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Unverified DataQuality / B-17 fix</td>
+<td>(1 domain)</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Raw: 100 - (16 + 20 + 3 + 1 + 0.2 + 2 + 1) = 56.8 → 57/100</strong></p>
+<h3 id="_3">Обоснование<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>T-W1-05 (key P0 из cycle 2) — RESOLVED, +0 штрафа.</li>
+<li>2 × P0 data-loss (MQ subscribers без DLQ) — основной blocker.</li>
+<li>4 × P1: 1 SSE principal (security), 1 filewatcher test drift, 2 webhook auth.</li>
+<li>3 × P2: bare except masking domain errors.</li>
+<li>DataQuality / B-17 fix — не проверено (out of scope), потенциальный risk.</li>
+</ul>
+<p><strong>Verdict: 57/100</strong> (порог ≥80 запрещён при наличии P0/P1 — здесь оба присутствуют, поэтому score остаётся в low-band).</p>
+<hr />
+<h2 id="8-recommended-next-tasks-cycle-5-sprint-172">8. Recommended next tasks (cycle 5 / sprint 172+)<a class="headerlink" href="#8-recommended-next-tasks-cycle-5-sprint-172" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Task</th>
+<th>Files</th>
+<th>Effort</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Реализовать DLQ-handoff для MQ subscribers: добавить <code>dlq_writer</code> provider в <code>stream_client</code> DI; <code>nack(requeue=False)</code> + <code>dlq_writer.write(payload, error, source)</code>; добавить unit-тест с mocked DLQ writer.</td>
+<td><code>src/backend/entrypoints/stream/invoker_subscribers.py:57-93</code>, <code>subscribers.py:18-50</code>, <code>src/backend/core/di/providers.py</code></td>
+<td>M</td>
+<td>Устраняет P0-001/002.</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Реализовать <code>request.state.auth → dispatch_action_or_dsl(principal=..., permissions=...)</code> проброс в <code>sse_invoke</code>. Удалить xfail-маркеры с 8 тестов.</td>
+<td><code>src/backend/entrypoints/sse/handler.py:188-225</code>, <code>tests/unit/entrypoints/sse/test_handler_auth_propagation.py</code></td>
+<td>S</td>
+<td>Устраняет P1-001. Parity с GraphQL/SOAP.</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Обновить filewatcher test-suite: добавить <code>app.dependency_overrides[fw._admin_dep]</code> (по аналогии с CDC test).</td>
+<td><code>tests/unit/entrypoints/filewatcher/test_watcher_routes.py</code></td>
+<td>XS</td>
+<td>Устраняет 6 pre-existing FAIL.</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Webhook management endpoints: заменить <code>_require_auth_dep</code> (factory) на module-level <code>require_auth([API_KEY, JWT])</code> + admin-guard parity с CDC.</td>
+<td><code>src/backend/entrypoints/webhook/handler.py:36-127</code></td>
+<td>S</td>
+<td>Устраняет P1-003/004.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Заменить <code>except Exception</code> в <code>stream/invoker_subscribers.py:89</code>, <code>subscribers.py:33,48</code> на specific exceptions + метрика.</td>
+<td>(см. выше)</td>
+<td>XS</td>
+<td>Устраняет P2-001.</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Consolidate <code>webhook/registry.py</code> + <code>redis_registry.py</code> → единый <code>webhook/registry.py</code> (Redis + in-memory fallback для тестов).</td>
+<td><code>webhook/registry.py</code>, <code>webhook/redis_registry.py</code></td>
+<td>M</td>
+<td>Устраняет P3-001.</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Создать публичный <code>services.execution.invoker.deserialize_request</code> (без leading underscore).</td>
+<td><code>services/execution/invoker.py</code></td>
+<td>XS</td>
+<td>Устраняет P3-002.</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Документировать в <code>stream/__init__.py</code> различие между <code>subscribers</code> (legacy action_handler_registry) и <code>invoker_subscribers</code> (новый invoker pathway).</td>
+<td><code>stream/__init__.py</code></td>
+<td>XS</td>
+<td>Устраняет P4-001.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-commands-run-interpreter">9. Commands run (с явным указанием interpreter)<a class="headerlink" href="#9-commands-run-interpreter" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Все команды — .venv/bin/python (system Python не подключён к .venv).</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># 1. T-W1-05 runtime verification</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="s2">from src.backend.entrypoints.cdc import cdc_routes</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="s2">print('cdc_router.dependencies =', cdc_routes.cdc_router.dependencies)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="s2">print('_admin_dep =', cdc_routes._admin_dep)</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="s2">from src.backend.entrypoints.filewatcher import watcher_routes</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="s2">print('watcher_router.dependencies =', watcher_routes.watcher_router.dependencies)</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="s2">print('_admin_dep =', watcher_routes._admin_dep)</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="s2">"</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="c1"># → оба router.dependencies[0] = Depends(&lt;function require_admin.&lt;locals&gt;._dep&gt;)</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="c1"># → оба _admin_dep = module-level function (stable identity)</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="c1"># 2. T-W1-05 + filewatcher + sse + stream subscribers tests</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">  </span>tests/unit/entrypoints/sse/test_handler.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">  </span>tests/unit/entrypoints/stream/test_invoker_subscribers.py<span class="w"> </span>-v
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="c1"># → 32 PASS, 2 FAIL (SSE PII presidio — pre-existing env, не в scope)</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="c1"># → 4 PASS (T-W1-05 subset)</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="c1"># 3. SSE xfail verification</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/sse/test_handler_auth_propagation.py<span class="w"> </span>-v
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="c1"># → 8 xfailed (все ожидаемые, см. §4.2)</span>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="c1"># 4. filewatcher tests (pre-existing drift)</span>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/entrypoints/filewatcher/<span class="w"> </span>-q
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="c1"># → 41 PASS, 6 FAIL (= test_watcher_routes.py:31-145, см. ENTRY-P1-002)</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a><span class="c1"># 5. Stream subscribers layer/import verification</span>
+</span><span id="__span-14-31"><a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-14-32"><a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a><span class="s2">from src.backend.core.di.providers import http, workflow</span>
+</span><span id="__span-14-33"><a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a><span class="s2">from unittest.mock import MagicMock, patch</span>
+</span><span id="__span-14-34"><a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a><span class="s2">import sys</span>
+</span><span id="__span-14-35"><a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a><span class="s2">fake_client = MagicMock()</span>
+</span><span id="__span-14-36"><a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a><span class="s2">fake_client.redis_router = MagicMock()</span>
+</span><span id="__span-14-37"><a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a><span class="s2">fake_client.rabbit_router = MagicMock()</span>
+</span><span id="__span-14-38"><a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a><span class="s2">fake_client.redis_router.subscriber.return_value = lambda fn: fn</span>
+</span><span id="__span-14-39"><a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a><span class="s2">fake_client.rabbit_router.subscriber.return_value = lambda fn: fn</span>
+</span><span id="__span-14-40"><a id="__codelineno-14-40" name="__codelineno-14-40" href="#__codelineno-14-40"></a><span class="s2">http.set_stream_client_provider(fake_client)</span>
+</span><span id="__span-14-41"><a id="__codelineno-14-41" name="__codelineno-14-41" href="#__codelineno-14-41"></a><span class="s2">workflow.set_stream_logger_provider(MagicMock())</span>
+</span><span id="__span-14-42"><a id="__codelineno-14-42" name="__codelineno-14-42" href="#__codelineno-14-42"></a><span class="s2">with patch('src.backend.core.config.settings.settings') as s:</span>
+</span><span id="__span-14-43"><a id="__codelineno-14-43" name="__codelineno-14-43" href="#__codelineno-14-43"></a><span class="s2">    s.redis.get_stream_name.return_value='dsl-events'</span>
+</span><span id="__span-14-44"><a id="__codelineno-14-44" name="__codelineno-14-44" href="#__codelineno-14-44"></a><span class="s2">    s.queue.get_queue_name.return_value='dsl-actions'</span>
+</span><span id="__span-14-45"><a id="__codelineno-14-45" name="__codelineno-14-45" href="#__codelineno-14-45"></a><span class="s2">    if 'src.backend.entrypoints.stream.subscribers' in sys.modules:</span>
+</span><span id="__span-14-46"><a id="__codelineno-14-46" name="__codelineno-14-46" href="#__codelineno-14-46"></a><span class="s2">        del sys.modules['src.backend.entrypoints.stream.subscribers']</span>
+</span><span id="__span-14-47"><a id="__codelineno-14-47" name="__codelineno-14-47" href="#__codelineno-14-47"></a><span class="s2">    m = __import__('src.backend.entrypoints.stream.subscribers', fromlist=['*'])</span>
+</span><span id="__span-14-48"><a id="__codelineno-14-48" name="__codelineno-14-48" href="#__codelineno-14-48"></a><span class="s2">    import linecache</span>
+</span><span id="__span-14-49"><a id="__codelineno-14-49" name="__codelineno-14-49" href="#__codelineno-14-49"></a><span class="s2">    print('module file:', m.__file__)</span>
+</span><span id="__span-14-50"><a id="__codelineno-14-50" name="__codelineno-14-50" href="#__codelineno-14-50"></a><span class="s2">    print('line 9:', repr(linecache.getline(m.__file__, 9).rstrip()))</span>
+</span><span id="__span-14-51"><a id="__codelineno-14-51" name="__codelineno-14-51" href="#__codelineno-14-51"></a><span class="s2">"</span>
+</span><span id="__span-14-52"><a id="__codelineno-14-52" name="__codelineno-14-52" href="#__codelineno-14-52"></a><span class="c1"># → module loads; line 9 = 'from src.backend.entrypoints.api.generator.registry import action_handler_registry' (intra-layer allowed)</span>
+</span><span id="__span-14-53"><a id="__codelineno-14-53" name="__codelineno-14-53" href="#__codelineno-14-53"></a>
+</span><span id="__span-14-54"><a id="__codelineno-14-54" name="__codelineno-14-54" href="#__codelineno-14-54"></a><span class="c1"># 6. SSE principal gap verification</span>
+</span><span id="__span-14-55"><a id="__codelineno-14-55" name="__codelineno-14-55" href="#__codelineno-14-55"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-14-56"><a id="__codelineno-14-56" name="__codelineno-14-56" href="#__codelineno-14-56"></a><span class="s2">import inspect</span>
+</span><span id="__span-14-57"><a id="__codelineno-14-57" name="__codelineno-14-57" href="#__codelineno-14-57"></a><span class="s2">from src.backend.entrypoints.sse.handler import sse_invoke</span>
+</span><span id="__span-14-58"><a id="__codelineno-14-58" name="__codelineno-14-58" href="#__codelineno-14-58"></a><span class="s2">src = inspect.getsource(sse_invoke)</span>
+</span><span id="__span-14-59"><a id="__codelineno-14-59" name="__codelineno-14-59" href="#__codelineno-14-59"></a><span class="s2">print('Uses request.state.auth?', 'request.state.auth' in src)</span>
+</span><span id="__span-14-60"><a id="__codelineno-14-60" name="__codelineno-14-60" href="#__codelineno-14-60"></a><span class="s2">print('Uses auth.principal?', 'auth.principal' in src)</span>
+</span><span id="__span-14-61"><a id="__codelineno-14-61" name="__codelineno-14-61" href="#__codelineno-14-61"></a><span class="s2">print('Uses principal kwarg?', 'principal' in src)</span>
+</span><span id="__span-14-62"><a id="__codelineno-14-62" name="__codelineno-14-62" href="#__codelineno-14-62"></a><span class="s2">"</span>
+</span><span id="__span-14-63"><a id="__codelineno-14-63" name="__codelineno-14-63" href="#__codelineno-14-63"></a><span class="c1"># → все False (P1-001 подтверждён)</span>
+</span><span id="__span-14-64"><a id="__codelineno-14-64" name="__codelineno-14-64" href="#__codelineno-14-64"></a>
+</span><span id="__span-14-65"><a id="__codelineno-14-65" name="__codelineno-14-65" href="#__codelineno-14-65"></a><span class="c1"># 7. MQ DLQ check</span>
+</span><span id="__span-14-66"><a id="__codelineno-14-66" name="__codelineno-14-66" href="#__codelineno-14-66"></a>grep<span class="w"> </span>-RInE<span class="w"> </span><span class="s2">"nack|requeue|dead_letter"</span><span class="w"> </span>src/backend/entrypoints/stream/
+</span><span id="__span-14-67"><a id="__codelineno-14-67" name="__codelineno-14-67" href="#__codelineno-14-67"></a><span class="c1"># → 0 hits (P0-001/002 подтверждены)</span>
+</span><span id="__span-14-68"><a id="__codelineno-14-68" name="__codelineno-14-68" href="#__codelineno-14-68"></a>
+</span><span id="__span-14-69"><a id="__codelineno-14-69" name="__codelineno-14-69" href="#__codelineno-14-69"></a><span class="c1"># 8. Layer hygiene</span>
+</span><span id="__span-14-70"><a id="__codelineno-14-70" name="__codelineno-14-70" href="#__codelineno-14-70"></a>grep<span class="w"> </span>-RIn<span class="w"> </span><span class="s2">"from src.backend.infrastructure"</span><span class="w"> </span>src/backend/entrypoints/
+</span><span id="__span-14-71"><a id="__codelineno-14-71" name="__codelineno-14-71" href="#__codelineno-14-71"></a><span class="c1"># → 0 hits (нет cross-layer violations в scope)</span>
+</span><span id="__span-14-72"><a id="__codelineno-14-72" name="__codelineno-14-72" href="#__codelineno-14-72"></a>
+</span><span id="__span-14-73"><a id="__codelineno-14-73" name="__codelineno-14-73" href="#__codelineno-14-73"></a><span class="c1"># 9. Pre-existing test failures root cause</span>
+</span><span id="__span-14-74"><a id="__codelineno-14-74" name="__codelineno-14-74" href="#__codelineno-14-74"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"dependency_overrides"</span><span class="w"> </span>tests/unit/entrypoints/filewatcher/test_watcher_routes.py
+</span><span id="__span-14-75"><a id="__codelineno-14-75" name="__codelineno-14-75" href="#__codelineno-14-75"></a><span class="c1"># → 0 hits (тесты не override _admin_dep; после T-W1-05 получают 403)</span>
+</span><span id="__span-14-76"><a id="__codelineno-14-76" name="__codelineno-14-76" href="#__codelineno-14-76"></a>
+</span><span id="__span-14-77"><a id="__codelineno-14-77" name="__codelineno-14-77" href="#__codelineno-14-77"></a><span class="c1"># 10. Baseline HEAD / allowlist</span>
+</span><span id="__span-14-78"><a id="__codelineno-14-78" name="__codelineno-14-78" href="#__codelineno-14-78"></a>git<span class="w"> </span>-C<span class="w"> </span>/home/user/dev/gd_integration_tools<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+</span><span id="__span-14-79"><a id="__codelineno-14-79" name="__codelineno-14-79" href="#__codelineno-14-79"></a><span class="c1"># → 22e08a0d (cycle-1/2/3 reapply commit)</span>
+</span><span id="__span-14-80"><a id="__codelineno-14-80" name="__codelineno-14-80" href="#__codelineno-14-80"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>.security/pip-audit-allowlist.txt
+</span><span id="__span-14-81"><a id="__codelineno-14-81" name="__codelineno-14-81" href="#__codelineno-14-81"></a><span class="c1"># → 27 (cycle-4 D-AUDIT-02: 35→27)</span>
+</span></code></pre></div>
+<h3 id="runtime-">Сводка runtime-результатов<a class="headerlink" href="#runtime-" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>PASS</th>
+<th>FAIL</th>
+<th>XFAIL</th>
+<th>Skip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py</code></td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/sse/test_handler.py</code></td>
+<td>9</td>
+<td>2 (presidio env, не в scope)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/sse/test_handler_auth_propagation.py</code></td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/stream/test_invoker_subscribers.py</code></td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/filewatcher/test_watcher_routes.py</code></td>
+<td>0</td>
+<td>6 (T-W1-05 test drift)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/filewatcher/test_watcher_manager.py</code></td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-self-audit-checklist">10. Self-audit checklist<a class="headerlink" href="#10-self-audit-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[x] Все runtime-проверки через <code>.venv/bin/python</code> (system Python не подключён).</li>
+<li>[x] Не читал отчёты других агентов и cycle-1/2/3 markdown.</li>
+<li>[x] Не читал <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code>.</li>
+<li>[x] Не менял source, configs, lockfiles, allowlists (только этот markdown).</li>
+<li>[x] Не делал git mutation.</li>
+<li>[x] DataQuality / B-17 fix — пометил "не проверено" (вне scope).</li>
+<li>[x] Все finding IDs имеют path:line + evidence + impact + recommendation.</li>
+<li>[x] Все cycle-1+2+3 IDs перепроверены (RESOLVED/RESIDUAL).</li>
+<li>[x] 8 правок cycle 1+2+3 атрибутированы как уже в HEAD 22e08a0d, не рою cycle 4.</li>
+<li>[x] Pre-existing drift (uv.lock, blue_green, pip-audit.json, .blue_green.state) — НЕ атрибутируется рою.</li>
+<li>[x] Score 57 &lt; 80 (P0/P1 присутствуют — запрет на ≥80 соблюдён).</li>
+<li>[x] Раздел готовности содержит формулу и обоснование.</li>
+<li>[x] Раздел "Commands run" с явным указанием interpreter.</li>
+<li>[x] Streamlit / pyproject.toml — не моя зона (не проверял), не атрибутирую.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

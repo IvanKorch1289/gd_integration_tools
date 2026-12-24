@@ -1,0 +1,1709 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0147 — Sprint 67 closure: torch CVE, namespace markers, JWT consolidation, pre-existing fix (4 commits, 4/4 substantive) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0147-sprint-67-closure-torch-cve-namespace-markers-jwt-consolidation-pre-existing-fix-4-commits-44-substantive" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0147 — Sprint 67 closure: torch CVE, namespace markers, JWT consolidation, pre-existing fix (4 commits, 4/4 substantive)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решения
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решения">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#w0-torch-cve-2025-3000-dismissal-commit-a7ff4a89" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W0: torch CVE-2025-3000 dismissal (commit a7ff4a89)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w1-21-namespace-markers-commit-082539dd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1: 21 namespace markers (commit 082539dd)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w2-jwt-backend-consolidation-commit-0dfd21d7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2: JWT backend consolidation (commit 0dfd21d7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w3-pre-existing-nameerror-fix-commit-4f9431c5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3: pre-existing NameError fix (commit 4f9431c5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w4-regression-tests-canonical-encode-commit-d7d15b1c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4: regression tests для canonical encode() (commit d7d15b1c)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fact-checks-summary-s67" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fact-checks summary (S67)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-gates-s67-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality gates (S67 scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lessons-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lessons learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s68-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S68+ backlog (новое)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0147-sprint-67-closure-torch-cve-namespace-markers-jwt-consolidation-pre-existing-fix-4-commits-44-substantive">ADR-0147 — Sprint 67 closure: torch CVE, namespace markers, JWT consolidation, pre-existing fix (4 commits, 4/4 substantive)<a class="headerlink" href="#adr-0147-sprint-67-closure-torch-cve-namespace-markers-jwt-consolidation-pre-existing-fix-4-commits-44-substantive" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (Autonomous work cycle S67, 2026-06-12)</li>
+<li>Связано с: <code>a7ff4a89</code> (W0 torch CVE), <code>082539dd</code> (W1 namespace), <code>0dfd21d7</code> (W2 JWT), <code>4f9431c5</code> (W3 accessors), <code>d7d15b1c</code> (W4 encode tests)</li>
+<li>Контекст: S66 quick wins closure → 4 P2 backlog items</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>S67 = P2 quick wins closure. <strong>4/4 substantive</strong>:
+- W0: torch CVE-2025-3000 (Dependabot #183) → dismissed <code>tolerable_risk</code>
+- W1: 21 namespace markers (continuation S66 W3)
+- W2: jwt_backend_joserfc shim deletion (380 LOC) + canonical migration
+- W3: pre-existing NameError fix в <code>accessors.py</code> (DatabaseInitializer)
+- W4: regression tests для canonical <code>encode()</code> (9 tests)</p>
+<p><strong>Fact-check corrections</strong> (vs S64/S65 backlog):
+- ❌ <code>plugins/composition/__init__.py:9</code> — <code>graphql_router</code> import <strong>НЕ СУЩЕСТВУЕТ</strong>
+  (никто не импортит <code>graphql_router</code> из <code>composition</code>, файл не имеет
+  такого import'а; claim в pre-existing backlog — fact-check error)
+- ❌ <code>infrastructure/caching/decorator.py:16</code> — <code>redis_client</code> <strong>НЕ СУЩЕСТВУЕТ</strong>
+  (файл <code>decorator.py</code> отсутствует в <code>caching/</code>, <code>caching/</code> dir пустая)
+- ✅ <code>infrastructure/database/database/accessors.py:24,49</code> — <code>DatabaseInitializer</code>/<code>ExternalDatabaseRegistry</code>
+  NameError <strong>РЕАЛЬНЫЙ</strong>, fixed W3</p>
+<h2 id="_2">Решения<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="w0-torch-cve-2025-3000-dismissal-commit-a7ff4a89">W0: torch CVE-2025-3000 dismissal (commit <code>a7ff4a89</code>)<a class="headerlink" href="#w0-torch-cve-2025-3000-dismissal-commit-a7ff4a89" title="Permanent link">&para;</a></h3>
+<p><strong>Dependabot alert #183</strong> dismissed <code>tolerable_risk</code>:
+- PyTorch latest = 2.12.0 = max vulnerable (NO upstream patch)
+- Transitive via <code>sentence-transformers&gt;=3.0.0,&lt;6.0.0</code> (RAG default)
+- Local-only attack vector (CVSS v3 5.3, v4 1.9, EPSS 0.00081%)
+- Lazy import only в 3 файлах (ml_predict, nemo_client, model_loader)
+- Не установлен в dev_light profile
+- <strong>Reopen condition</strong>: автоматически при выходе PyTorch &gt; 2.12.0 с patch</p>
+<h3 id="w1-21-namespace-markers-commit-082539dd">W1: 21 namespace markers (commit <code>082539dd</code>)<a class="headerlink" href="#w1-21-namespace-markers-commit-082539dd" title="Permanent link">&para;</a></h3>
+<p>Continuation S66 W3. PEP 420 docstring pattern (НЕ <code>__all__</code>):
+- Top-level: <code>src/backend/__init__.py</code>
+- 4× <code>core/</code>: <code>core/security</code>
+- 4× <code>dsl/</code>: <code>analysis</code>, <code>commands</code>, <code>transforms</code>
+- 3× <code>entrypoints/</code>: <code>api/dependencies</code>, <code>grpc/protobuf/auto</code>, <code>mqtt</code>
+- 7× <code>infrastructure/</code>: <code>audit</code>, <code>clients/{external,messaging,storage,transport}</code>, <code>monitoring</code>, <code>persistence</code>, <code>security</code>, <code>storage</code>
+- 4× <code>services/</code>: <code>ai/agents_pydantic/examples</code>, <code>ai/llm</code>, <code>core</code>, <code>scheduler</code></p>
+<p>Verified: 0 empty <code>__init__.py</code> осталось (было 24, S66 W3 fixed 5, S67 W1 fixed 21).</p>
+<h3 id="w2-jwt-backend-consolidation-commit-0dfd21d7">W2: JWT backend consolidation (commit <code>0dfd21d7</code>)<a class="headerlink" href="#w2-jwt-backend-consolidation-commit-0dfd21d7" title="Permanent link">&para;</a></h3>
+<p><strong>Analysis P2-28 + TD-S66-W4</strong>: <code>jwt_backend_joserfc.py</code> (380 LOC) + test
+— parallel implementation, НЕ python-jose fallback (ОБА используют
+joserfc). Feature-flag <code>auth_joserfc</code> — meaningless (default-OFF).</p>
+<p><strong>Critical bug fix</strong>: <code>auth_login.py:173</code> использовал <code>subject=</code> kwarg,
+которого НЕ было в shim's <code>encode(claims, *, alg, secret, ...)</code> →
+TypeError маскировался <code>try/except</code> → <strong>mock token fallback</strong> в проде.</p>
+<p>Changes:
+- <code>jwt_backend.py</code>: добавлены top-level <code>encode()</code> и <code>decode()</code> функции
+  (ранее только в shim); <code>encode()</code> использует
+  <code>(subject, claims, *, expires_in)</code> signature совместимый с login.
+- <code>jwt_backend.py</code>: удалён feature-flag dispatch в <code>JwtBackend.decode()</code>
+  (больше не нужен — shim удалён).
+- <code>jwt_backend_joserfc.py</code>: <strong>DELETED</strong> (380 LOC).
+- <code>test_jwt_joserfc.py</code>: <strong>DELETED</strong>.
+- <code>auth_login.py</code>, <code>auth_introspect.py</code>, <code>test_auth_introspect.py</code>:
+  импорты переключены на canonical.</p>
+<p>Verified: 7/7 test_auth_introspect + 111/111 jwt tests pass.</p>
+<h3 id="w3-pre-existing-nameerror-fix-commit-4f9431c5">W3: pre-existing NameError fix (commit <code>4f9431c5</code>)<a class="headerlink" href="#w3-pre-existing-nameerror-fix-commit-4f9431c5" title="Permanent link">&para;</a></h3>
+<p><strong>Real bug</strong>: <code>src/backend/infrastructure/database/database/accessors.py</code>
+ссылался на <code>DatabaseInitializer</code> (line 24) и <code>ExternalDatabaseRegistry</code>
+(line 49) КАК на локальные имена, но НЕ импортировал их.</p>
+<p>При первом вызове <code>get_db_initializer()</code> / <code>get_external_db_registry()</code>
+Python бросал <code>NameError: name 'DatabaseInitializer' is not defined</code>.</p>
+<p>Fix: добавлены imports из same-package <code>initializer.py</code> и <code>registry.py</code>.</p>
+<p>Tests: 6 regression tests в <code>test_accessors_import_fix.py</code>:
+- import smoke + module symbols
+- package re-export resolve (через <code>from ... import DatabaseInitializer</code>)
+- ключевые fix tests: <code>get_db_initializer_no_nameerror</code>,
+  <code>get_external_db_registry_no_nameerror</code> (mock SQLAlchemy engine)
+- <code>__getattr__</code> backward-compat hook</p>
+<h3 id="w4-regression-tests-canonical-encode-commit-d7d15b1c">W4: regression tests для canonical encode() (commit <code>d7d15b1c</code>)<a class="headerlink" href="#w4-regression-tests-canonical-encode-commit-d7d15b1c" title="Permanent link">&para;</a></h3>
+<p>9 тестов покрывают новую canonical <code>encode()</code>:
+- tuple return signature <code>(token_str, expires_in)</code>
+- <code>iat</code>/<code>exp</code> auto-injection (TTL=expires_in, default 3600)
+- custom <code>expires_in</code> (60, 7200)
+- <code>issuer</code> claim
+- ValueError при отсутствии secret / неподдерживаемом alg
+- round-trip <code>encode→decode</code>
+- <code>JwtVerificationError</code> на bad signature
+- <strong>regression test</strong> для call pattern <code>auth_login.py:173</code>
+  (<code>encode(subject=, claims=)</code> — был broken в shim)</p>
+<h2 id="fact-checks-summary-s67">Fact-checks summary (S67)<a class="headerlink" href="#fact-checks-summary-s67" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Реальность</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>torch CVE fix (pin &gt; 2.12.0)</td>
+<td>НЕТ upstream patch (2.12.0 = max)</td>
+<td>✅ dismissed</td>
+</tr>
+<tr>
+<td>24 empty <code>__init__.py</code></td>
+<td>5 fixed S66 W3, 21 fixed S67 W1</td>
+<td>✅ 0 remaining</td>
+</tr>
+<tr>
+<td>jwt_backend consolidation</td>
+<td>REAL (parallel impl, broken shim)</td>
+<td>✅ fixed</td>
+</tr>
+<tr>
+<td><code>auth_login.py:173</code> TypeError</td>
+<td>REAL (masked by try/except)</td>
+<td>✅ fixed</td>
+</tr>
+<tr>
+<td><code>accessors.py</code> NameError</td>
+<td>REAL</td>
+<td>✅ fixed W3</td>
+</tr>
+<tr>
+<td><code>graphql_router</code> import bug</td>
+<td><strong>НЕ СУЩЕСТВУЕТ</strong></td>
+<td>❌ fact-check error</td>
+</tr>
+<tr>
+<td><code>redis_client</code> decorator bug</td>
+<td><strong>НЕ СУЩЕСТВУЕТ</strong> (file missing)</td>
+<td>❌ fact-check error</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quality-gates-s67-scope">Quality gates (S67 scope)<a class="headerlink" href="#quality-gates-s67-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>9/9 NEW jwt tests</strong> pass (test_jwt_backend_encode.py)</li>
+<li><strong>6/6 NEW accessors tests</strong> pass (test_accessors_import_fix.py)</li>
+<li><strong>111/111 jwt tests</strong> total pass (no regression)</li>
+<li><strong>7/7 auth_introspect tests</strong> pass (после import migration)</li>
+<li><strong>0 empty <code>__init__.py</code></strong> в <code>src/backend/</code></li>
+<li><strong>Dependabot alerts</strong>: 0 open</li>
+<li>Pre-existing failures (TD-S64-W3 redis_client) — not in W3 scope (file missing)</li>
+</ul>
+<h2 id="lessons-learned">Lessons learned<a class="headerlink" href="#lessons-learned" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>"Pre-existing bug" claim → verify в коде</strong> — 2/3 claim'ов из S64 backlog
+   оказались fact-check errors (<code>graphql_router</code>, <code>redis_client</code>).
+   Только <code>DatabaseInitializer</code> NameError был real. <strong>Фактчек ДО fix</strong>
+   обязателен даже для "очевидных" pre-existing bugs.</li>
+<li><strong>Masked bugs хуже явных</strong> — <code>auth_login.py:173</code> TypeError маскировался
+   <code>try/except</code> → mock token fallback. Пользователи получали НЕвалидные
+   токены в проде. Consolidation открыл и устранил баг.</li>
+<li><strong>Dependabot dismiss workflow</strong> — <code>tolerable_risk</code> с детальным
+   обоснованием лучше, чем бездумный dismiss. Документирует risk profile
+   для аудита.</li>
+<li><strong>LSP warnings ≠ runtime errors</strong> — Pyright "Import could not be
+   resolved" warnings (от partial view) — это НЕ test failure. Tests
+   passed в venv, где joserfc установлен.</li>
+</ol>
+<h2 id="s68-backlog">S68+ backlog (новое)<a class="headerlink" href="#s68-backlog" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>TD-S67-bug-fact-checks</strong>: документировать в TECH_DEBT что 2/3
+  pre-existing claim'ов были fact-check errors.</li>
+<li><strong>TD-S67-feature-flag-deprecation</strong>: <code>feature_flags.auth_joserfc</code>
+  setting остаётся в коде (no-op). Удалить при следующем feature flag
+  cleanup (S68+).</li>
+<li><strong>35 core → other violations</strong> (L): рефакторинг <code>gateway_pipeline_mixin/*</code>,
+  <code>di/providers/ai.py</code>.</li>
+<li><strong>119 dsl/workflows violations</strong> (L): god-files (<code>agent_registry.py</code>,
+  <code>batch_capable.py</code>, <code>_action_bridge.py</code>).</li>
+<li><strong>TD-S64-W3: redis_client decorator bug</strong>: оригинальный claim —
+  файл отсутствует. Если когда-нибудь понадобится caching decorator,
+  создать с правильным <code>redis_client</code> import.</li>
+<li><strong>AgentSpec.tools runtime enforcement</strong> (L, P0-4 deferred).</li>
+<li><strong>Reopen monitoring</strong>: torch CVE — автоматически при PyTorch &gt; 2.12.0.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

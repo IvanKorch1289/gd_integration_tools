@@ -1,0 +1,1640 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0375 — Полнота покрытия настроек, merged-валидация профиля, константы из YAML, типизация секретов - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0375-merged-yaml" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0375 — Полнота покрытия настроек, merged-валидация профиля, константы из YAML, типизация секретов
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (а) Покрытие yaml-групп
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merged-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (б) Merged-валидация профиля
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaml-hot-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (в) Константы из YAML + hot reload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (г) Типизация секретов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#owner-21-str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Owner-задачи (21 секретное поле оставлено str)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0375-merged-yaml">ADR-0375 — Полнота покрытия настроек, merged-валидация профиля, константы из YAML, типизация секретов<a class="headerlink" href="#adr-0375-merged-yaml" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-28, wave 14, финальный кластер CF4)</li>
+<li>Cycle: 174</li>
+<li>Дата: 2026-10-28</li>
+<li><strong>Затрагивает</strong>: <code>config_profiles/base.yml</code>, <code>manage.py</code>,
+  <code>src/backend/core/config/constants_settings.py</code> (новый),
+  <code>src/backend/core/config/secret.py</code> (новый),
+  <code>src/backend/core/config/validator/profile_merge.py</code> (новый),
+  <code>src/backend/core/config/{security,ai,lineage,influxdb,rag,auth}.py</code>,
+  <code>src/backend/core/config/services/{mail,storage,ldap,cache,jupyter_hub}.py</code>,
+  <code>src/backend/core/config/base/__init__.py</code>,
+  <code>tests/unit/core/config/**</code></li>
+<li><strong>Связан с</strong>: ADR-0371 (инварианты prod-профилей), ADR-0372 (приоритет
+  источников и hot-reload), ADR-0373 (<code>.env</code> только секреты), ADR-0351
+  (orphan-ключи конфигурации)</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Read-only ревью настроек (волна 14) зафиксировало четыре разрыва между
+кодом и конфигурацией:</p>
+<ol>
+<li><strong>30 из 69 yaml-групп не имели секции в <code>base.yml</code>.</strong> Часть групп —
+   secret-only по замыслу, часть — функциональные параметры (<code>bge</code>, <code>llm</code>,
+   <code>rag_cache</code>, <code>outbox</code>, <code>dlq</code>, <code>v11</code>, <code>websocket</code>, …), которые без
+   правки кода настроить было невозможно: параметр жёстко зашит в дефолт
+   модели.</li>
+<li><strong><code>manage.py validate-profile</code> проверял ТОЛЬКО overlay-файл.</strong> Рантайм
+   читает <code>base.yml</code> + overlay (<code>_deep_merge</code>), поэтому инварианты prod,
+   объявленные в <code>base.yml</code> (<code>http.ssl_verify</code>, <code>vault.addr</code>,
+   <code>graphql.enable_introspection</code>), валидатору были не видны — «зелёный»
+   отчёт CLI не означал «эффективный конфиг валиден».</li>
+<li><strong><code>consts</code> (<code>core/config/constants.py</code>) — только код.</strong> Retry/CB-дефолты
+   (<code>INITIAL_DELAY</code>, <code>RETRY_DELAY</code>, <code>MAX_RESULT_ATTEMPTS</code>, <code>DEFAULT_CB_*</code>,
+   <code>DEFAULT_RETRY_*</code>) нельзя было изменить без релиза; YAML/Consul-загрузки
+   не было.</li>
+<li><strong>Секреты — plain <code>str</code>.</strong> ADR-0373 типизировал <code>database.py</code> и
+   <code>mongo.py</code>; остальные ~44 секретных поля оставались строками, значение
+   попадало в <code>repr()</code> модели и в логи.</li>
+</ol>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="yaml-">(а) Покрытие yaml-групп<a class="headerlink" href="#yaml-" title="Permanent link">&para;</a></h3>
+<p><code>config_profiles/base.yml</code> получил 25 новых секций (несекретные поля
+только). Значения секций <strong>равны дефолтам моделей</strong> — подключение YAML не
+меняет поведение, параметр просто становится конфигурируемым. Поля с
+loopback-дефолтом (<code>influxdb.url</code>, <code>policy.opa_url</code>,
+<code>websocket.allowed_origins</code>) намеренно не вынесены: иначе merged
+prod/staging унаследовал бы dev-хост (ADR-0371, loopback-гейт).</p>
+<p>Каждая yaml-группа теперь обязана иметь секцию в <code>base.yml</code> <strong>или</strong> быть
+перечислена в <code>tests/unit/core/config/yaml_group_allowlist.txt</code> с явной
+причиной (<code>profile-overlay-only</code> / <code>runtime-only</code>). Allowlist — не список
+невыполненной работы, а фиксация проектного решения: <code>features</code> (262
+per-profile флага) и <code>workflow</code> (модель без полей, extension point).</p>
+<p>Итог: 70 yaml-групп (69 исходных + новая <code>constants</code>), 68 секций в
+<code>base.yml</code>, 2 записи в allowlist.</p>
+<h3 id="merged-">(б) Merged-валидация профиля<a class="headerlink" href="#merged-" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/config/validator/profile_merge.py</code> собирает merged-конфиг
+(base + overlay) так же, как это делает <code>YamlConfigSettingsLoader</code>, и
+прогоняет по нему <code>ConfigValidator</code>. <code>manage.py validate-profile</code> теперь:
+1. проверяет синтаксис overlay-файла;
+2. сливает base + overlay;
+3. проверяет prod-инварианты по <strong>merged</strong>-значениям;
+4. прогоняет <code>ConfigValidator</code> и печатает нарушения (CRITICAL → exit 1,
+   WARNING → exit 1 при <code>--strict</code>).</p>
+<p>Секции собираются через <code>model_construct</code> — валидации нет, поэтому
+отсутствующие секретные поля (<code>secret_key</code>, <code>password</code>) не роняют CLI.
+Неполный профиль даёт Violation <code>profile.incomplete</code>, а не трейсбек.</p>
+<h3 id="yaml-hot-reload">(в) Константы из YAML + hot reload<a class="headerlink" href="#yaml-hot-reload" title="Permanent link">&para;</a></h3>
+<p><code>ConstantsSettings(BaseSettingsWithLoader)</code> с <code>yaml_group="constants"</code>:
+дефолты модели == значения <code>consts</code> (дефолты берутся из
+<code>Constants.__dataclass_fields__</code>, а не из инстанса — иначе применённое
+YAML-значение переписало бы дефолты модели при повторном импорте).</p>
+<p>Применение override — мутация инстанса <code>consts</code> (ссылки потребителей
+<code>consts.X</code> остаются валидными). Хук — <code>model_post_init</code> модели: он
+срабатывает и при обычном создании, и при <code>model_construct</code>, и — главное —
+при пересборке модульного синглтона в <code>Settings.reload()</code> (ADR-0372),
+который пересоздаёт синглтоны <strong>импортированных</strong> модулей пакета
+<code>core.config</code>. Поэтому модуль <code>constants_settings</code> обязан быть импортирован
+при старте — это сделано в <code>core/config/base/__init__.py</code> (не в
+<code>core/config/__init__.py</code>: пакет выполняется до инициализации
+<code>core.logging</code>, а создание настроек в этот момент тянет логирование и даёт
+циклический импорт).</p>
+<p><strong>Consul для констант НЕ используется.</strong> Роль Consul в проекте —
+DSL-переменные (<code>core/dsl/variable_backend.py</code>) и cert_store. Константы
+кода — не runtime-конфигурация сервиса, а параметры кода: их место в
+YAML-профиле рядом с остальными настройками. Секретов в группе нет.</p>
+<p>Предел: значения, схваченные в момент импорта модуля как default поля
+dataclass'а (<code>BreakerConfig.failure_threshold = consts.DEFAULT_CB_FAILURE_THRESHOLD</code>),
+перечитывают константу один раз — на импорте. «Горячими» остаются
+потребители, читающие <code>consts.X</code> в момент вызова.</p>
+<h3 id="_3">(г) Типизация секретов<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>23 поля типизированы как <code>SecretStr</code> (ADR-0373/ADR-0375): <code>security</code>
+(<code>secret_key</code>, <code>api_key</code>), <code>ai.py</code> (8 моделей: <code>api_key</code> ×8,
+<code>credentials</code> ×2), <code>services/mail.py</code> (<code>password</code>), <code>services/storage.py</code>
+(<code>access_key</code>, <code>secret_key</code>), <code>services/ldap.py</code> (<code>bind_password</code>),
+<code>lineage.py</code> (<code>auth_token</code>), <code>influxdb.py</code> (<code>token</code>),
+<code>services/jupyter_hub.py</code> (<code>api_token</code>), <code>rag.py</code> (<code>qdrant_api_key</code>,
+<code>embedding_api_key</code>), <code>services/cache.py</code> (<code>password</code>, <code>sentinel_password</code>).
+Итого по проекту <code>SecretStr</code> — 29 из 50 секретных полей (6 были типизированы
+в CF3).</p>
+<p>Читатели адаптированы минимально через
+<code>src/backend/core/config/secret.py::secret_value</code> (терпим к <code>SecretStr</code>,
+<code>str</code>, <code>None</code> и «утиным» SecretStr-подобным объектам). Публичные
+контракты не сломаны: <code>AuthConfig.api_key</code>, <code>JwtConfig.secret_key</code>,
+<code>redis_url</code>, S3-параметры и HTTP-заголовки остаются строками. Computed
+field <code>redis_url</code> помечен <code>repr=False</code> — пароль не должен попадать в
+<code>repr()</code> модели (тот же приём, что в <code>database.py</code>/<code>mongo.py</code>).</p>
+<h3 id="owner-21-str">Owner-задачи (21 секретное поле оставлено <code>str</code>)<a class="headerlink" href="#owner-21-str" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>username</code> (8 полей)</strong> — не является секретом в смысле ADR-0373
+  (идентификатор, а не credential), но <code>config_audit</code> считает его
+  секретом. Решение: типизация <code>username</code> — отдельная задача (нужен
+  аудит 37 читателей и правка публичных контрактов).</li>
+<li><strong><code>clickhouse.password</code>, <code>elasticsearch.{api_key,password}</code>,
+  <code>express.{secret_key,signature_secret}</code>, <code>telegram.{secret_key,signature_secret}</code>,
+  <code>vault.token</code>, <code>queue.password</code>, <code>mqtt.password</code>,
+  <code>skb/dadata/huggingface.api_key</code></strong> — типизация требует правки читателей
+  вне <code>core/config</code> (клиенты хранилищ, messaging, внешние API) и/или
+  изменения публичных DTO. Оставлено как <code>str</code> — типизация выполняется
+  отдельным кластером с обновлением контрактов.</li>
+<li><strong><code>database.async_connection_url</code> / <code>mongo.connection_string</code></strong> — секрет
+  попадает в <code>repr</code> через computed field (в <code>database.py</code>/<code>mongo.py</code>
+  <code>repr=False</code> уже стоит — исправлено в CF3).</li>
+</ul>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Поведение рантайма не изменилось: значения новых секций == дефолты,
+  типизация секретов сохраняет строковые контракты.</li>
+<li><code>manage.py validate-profile prod</code> теперь честно видит merged-конфиг:
+  prod даёт 0 CRITICAL и 1 WARNING (<code>waf.clamav_fail_open_in_prod</code> —
+  значение из дефолта модели, до волны невидимое CLI).</li>
+<li>Появился новый гейт: любая yaml-группа без секции в <code>base.yml</code> и без
+  записи в allowlist роняет <code>test_yaml_group_coverage.py</code>.</li>
+<li><code>Settings.reload()</code> (ADR-0372) обновляет константы в рантайме —
+  правка <code>config_profiles/*.yml</code> меняет retry/CB-дефолты без рестарта.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

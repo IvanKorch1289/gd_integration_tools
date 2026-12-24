@@ -1,0 +1,1876 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 202 — gRPC OrderService patch + RouteBuilder perf baseline (2026-08-14) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-202-grpc-orderservice-patch-routebuilder-perf-baseline-2026-08-14" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 202 — gRPC OrderService patch + RouteBuilder perf baseline (2026-08-14)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-grpc-orderservice-patch-cycle-188-continuation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. gRPC OrderService patch (cycle 188 continuation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. gRPC OrderService patch (cycle 188 continuation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-root-cause-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Root cause analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-critical-recursive-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Critical recursive bug
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Test results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-routebuilder-perf-baseline-cycle-202-d-audit-20202" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. RouteBuilder perf baseline (cycle 202, D-AUDIT-20202)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RouteBuilder perf baseline (cycle 202, D-AUDIT-20202)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-baseline-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Baseline measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-threshold-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Threshold strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-decomposition-path-deferred-to-cycle-203" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Decomposition path (deferred to cycle 203+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-validation-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Validation summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Артефакты
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-202-grpc-orderservice-patch-routebuilder-perf-baseline-2026-08-14">Cycle 202 — gRPC OrderService patch + RouteBuilder perf baseline (2026-08-14)<a class="headerlink" href="#cycle-202-grpc-orderservice-patch-routebuilder-perf-baseline-2026-08-14" title="Permanent link">&para;</a></h1>
+<p><strong>Branch:</strong> master @ HEAD
+<strong>Author:</strong> kimi Code CLI (parent agent)
+<strong>Scope:</strong> continuation of cycle 188 (gRPC) + R&amp;D prep for RouteBuilder god-class decomp.</p>
+<hr />
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Status</th>
+<th>Commit</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gRPC OrderService patch (cycle 188 continuation)</td>
+<td>✅ DONE</td>
+<td><code>50109cae</code></td>
+<td>52/52 gRPC tests pass</td>
+</tr>
+<tr>
+<td>RouteBuilder perf baseline (pre-decomp)</td>
+<td>✅ DONE</td>
+<td><code>2dd5257a</code></td>
+<td>5/5 perf tests pass</td>
+</tr>
+<tr>
+<td>RouteBuilder decomposition (atomic)</td>
+<td>⚠️ DEFERRED</td>
+<td>—</td>
+<td>требует cycle 203+ multi-step</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical bug found + fixed during gRPC patch</strong>: <code>_patch_rpc_methods()</code>
+was called inside its own function body (4-space indent) → recursive
+call that never triggered. Cycles 188/194/198 patches were inert. Cycle
+202 fixes the recursive bug.</p>
+<hr />
+<h2 id="1-grpc-orderservice-patch-cycle-188-continuation">1. gRPC OrderService patch (cycle 188 continuation)<a class="headerlink" href="#1-grpc-orderservice-patch-cycle-188-continuation" title="Permanent link">&para;</a></h2>
+<h3 id="11-background">1.1 Background<a class="headerlink" href="#11-background" title="Permanent link">&para;</a></h3>
+<p>DIAGNOSIS_grpc-20001.md (cycle 200) concluded:
+- gRPC 1.83 → 1.78 venv downgrade didn't fix the issue
+- Cython framework check (<code>PyObject_GetAttrString(method, "request_streaming")</code>)
+  bypasses Python attribute lookup
+- "Real Invoke calls fail with downstream servicer impl bug — separate
+  issue from Cython framework check"</p>
+<p>SYNTHESIS_2026-08-13 §Доп.находка B:</p>
+<blockquote>
+<p>"gRPC servicer <code>request_streaming</code> bug — <code>OrderService*</code> НЕ в
+<code>_parent_class_method_map</code>"</p>
+</blockquote>
+<h3 id="12-root-cause-analysis">1.2 Root cause analysis<a class="headerlink" href="#12-root-cause-analysis" title="Permanent link">&para;</a></h3>
+<p>Three gaps in <code>_patch_rpc_methods()</code>:</p>
+<ol>
+<li>
+<p><strong>Missing parent class</strong>: <code>OrderServiceServicer</code> and <code>OrderServiceStub</code>
+   не были в <code>_parent_class_method_map</code> (line 60-63). Циклы 188/194/198
+   patches покрывали InvokerService* и FileService*, но OrderService был
+   упущен.</p>
+</li>
+<li>
+<p><strong>Missing Stub class entry</strong>: <code>_stub_method_map</code> (cycle 188) тоже не
+   включал <code>OrderServiceStub</code> → <code>channel.unary_unary(...)</code> в
+   <code>OrderServiceStub.__init__</code> не получал <code>request_streaming</code>/<code>response_streaming</code>.</p>
+</li>
+<li>
+<p><strong>Missing subclass methods</strong>: <code>OrderGRPCServicer</code> subclasses
+   <code>OrderServiceServicer</code> и override 7 methods (CreateOrder,
+   GetOrderResult, GetOrder, DeleteOrder, CreateSKBOrder, GetFileAndJson,
+   SendOrderData). Subclass loop (line 113) iterates hardcoded list
+   "Invoke, Execute, Stream, Read, Write, Open, Create, ReadMany, Update,
+   Delete, List" — НЕ includes Order-specific methods.</p>
+</li>
+</ol>
+<h3 id="13-critical-recursive-bug">1.3 Critical recursive bug<a class="headerlink" href="#13-critical-recursive-bug" title="Permanent link">&para;</a></h3>
+<p><strong>Pre-cycle-202</strong>: <code>_patch_rpc_methods()</code> call at line 220 was at 4-space
+indent (inside function body). Python interpreted this as:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_patch_rpc_methods</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""..."""</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">...</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">_patch_rpc_methods</span><span class="p">()</span>  <span class="c1"># ← INSIDE function (4 spaces) → infinite recursion</span>
+</span></code></pre></div>
+<p>Recursion limit hit only on import (which the module-level stub setup
+swallowed via <code>getattr(_parent_cls, _method_name, None)</code> returning None
+for missing classes). <strong>Patches никогда не применялись на import</strong> —
+cycles 188/194/198 fixes were all inert.</p>
+<p>Cycle 202 dedent (line 220 from 4 spaces → 0 spaces) → module-level
+call → patch runs on import.</p>
+<h3 id="14-changes">1.4 Changes<a class="headerlink" href="#14-changes" title="Permanent link">&para;</a></h3>
+<p><strong><code>src/backend/entrypoints/grpc/grpc_server/__init__.py</code></strong> (+41 lines):</p>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>_parent_class_method_map = {
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w"> </span>   invoker_pb2_grpc.InvokerServiceServicer: ("Invoke",),
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w"> </span>   invoker_pb2_grpc.InvokerServiceStub: ("Invoke",),
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w"> </span>   files_pb2_grpc.FileServiceServicer: ("Read", "Write", "Open"),
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w"> </span>   files_pb2_grpc.FileServiceStub: ("Read", "Write", "Open"),
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="gi">+   # D-AUDIT-20201 (cycle 202): OrderService 7 RPC methods</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="gi">+   orders_pb2_grpc.OrderServiceServicer: (</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="gi">+       "CreateOrder", "GetOrderResult", "GetOrder", "DeleteOrder",</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="gi">+       "CreateSKBOrder", "GetFileAndJson", "SendOrderData",</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="gi">+   ),</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="gi">+   orders_pb2_grpc.OrderServiceStub: (</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="gi">+       "CreateOrder", "GetOrderResult", "GetOrder", "DeleteOrder",</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="gi">+       "CreateSKBOrder", "GetFileAndJson", "SendOrderData",</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="gi">+   ),</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>}
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a># Second import block: add orders_pb2_grpc
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>from src.backend.entrypoints.grpc.protobuf import (
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w"> </span>   invoker_pb2_grpc,
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w"> </span>   files_pb2_grpc,
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="gi">+   orders_pb2_grpc,</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>)
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>_stub_method_map = {
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w"> </span>   invoker_pb2_grpc.InvokerServiceStub: ("Invoke",),
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w"> </span>   files_pb2_grpc.FileServiceStub: ("Read", "Write", "Open"),
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="gi">+   orders_pb2_grpc.OrderServiceStub: (</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="gi">+       "CreateOrder", "GetOrderResult", "GetOrder", "DeleteOrder",</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="gi">+       "CreateSKBOrder", "GetFileAndJson", "SendOrderData",</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="gi">+   ),</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>}
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a># Subclass loop (line 113) + cycle 198 method __dict__ patch (line 198):
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="gi">+   "CreateOrder", "GetOrderResult", "GetOrder", "DeleteOrder",</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="gi">+   "CreateSKBOrder", "GetFileAndJson", "SendOrderData",</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a># Call at module level (dedent from 4 → 0 spaces).
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="gd">-       _patch_rpc_methods()  # was inside function body (recursive)</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="gi">+ _patch_rpc_methods()  # module-level call</span>
+</span></code></pre></div>
+<p><strong><code>tests/unit/entrypoints/grpc/test_grpc_server.py</code></strong> (+117 lines):
+- Stub fixtures extended with <code>InvokerServiceStub</code>, <code>OrderServiceStub</code>,
+  <code>FileServiceStub</code> (cycles 188+ map references не существовали в stub)
+- OrderService classes с 7-method real <code>def</code> (не MagicMock — hasattr()
+  auto-true с MagicMock)
+- 3 new regression tests:
+  - <code>test_order_service_servicer_methods_have_streaming_attrs</code>
+  - <code>test_order_service_stub_methods_have_streaming_attrs</code>
+  - <code>test_order_grpc_servicer_subclass_methods_have_streaming_attrs</code></p>
+<p><strong><code>tests/unit/entrypoints/grpc/test_file_stream.py</code></strong> (+18 lines):
+Stub fixtures обновлены для актуального patch (OrderService 7-method
+real <code>def</code>, InvokerServiceStub, FileServiceStub).</p>
+<h3 id="15-test-results">1.5 Test results<a class="headerlink" href="#15-test-results" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ pytest tests/unit/entrypoints/grpc/ -q
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>52 passed, 1 warning in 3.94s
+</span></code></pre></div>
+<p>Все pre-existing gRPC tests (file_stream, auto_servicer, correlation,
+test_grpc_server.py smoke tests) + 3 new OrderService regression tests.</p>
+<hr />
+<h2 id="2-routebuilder-perf-baseline-cycle-202-d-audit-20202">2. RouteBuilder perf baseline (cycle 202, D-AUDIT-20202)<a class="headerlink" href="#2-routebuilder-perf-baseline-cycle-202-d-audit-20202" title="Permanent link">&para;</a></h2>
+<h3 id="21-background">2.1 Background<a class="headerlink" href="#21-background" title="Permanent link">&para;</a></h3>
+<p>PLAN_TO_9_10.md §Phase 3.1:</p>
+<blockquote>
+<p>"Cycle 81: Extract 5 RouteBuilder mixins (cycle 9 MRO analysis)
+Cycle 82: Add per-mixin test suites (бывшие 325 рёбер в графе → manageable)
+Cycle 83: Add cycle_2 retro verification"</p>
+</blockquote>
+<p>Эти циклы требуют <strong>perf baseline first</strong> для regression detection.</p>
+<h3 id="22-baseline-measurements">2.2 Baseline measurements<a class="headerlink" href="#22-baseline-measurements" title="Permanent link">&para;</a></h3>
+<p>Файл: <code>tests/unit/dsl/builders/test_route_builder_perf.py</code> (179 LOC).</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Cycle 202 baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MRO length</td>
+<td>82 (76 mixins + RouteBuilder + 5 base)</td>
+</tr>
+<tr>
+<td>Own attrs (<code>__slots__</code>)</td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>description</code> lookup</td>
+<td>0.024 us/call</td>
+</tr>
+<tr>
+<td><code>route_id</code> lookup</td>
+<td>0.024 us/call</td>
+</tr>
+<tr>
+<td><code>source</code> lookup</td>
+<td>0.024 us/call</td>
+</tr>
+<tr>
+<td><code>protocol</code> lookup</td>
+<td>0.030 us/call</td>
+</tr>
+<tr>
+<td><code>cache</code> lookup</td>
+<td>0.030 us/call</td>
+</tr>
+<tr>
+<td><code>feature_flag</code> lookup</td>
+<td>0.030 us/call</td>
+</tr>
+<tr>
+<td><code>add_middleware</code> lookup</td>
+<td>0.235 us/call (MRO traversal)</td>
+</tr>
+<tr>
+<td><code>add_processor</code> lookup</td>
+<td>0.232 us/call (MRO traversal)</td>
+</tr>
+<tr>
+<td><code>RouteBuilder()</code> construction</td>
+<td>0.985 us/instantiation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings</strong>:
+- Slot-backed attrs (<code>description</code>, <code>route_id</code>, <code>source</code>, <code>protocol</code>,
+  <code>cache</code>, <code>feature_flag</code>) &lt; 0.05 us — <strong>negligible</strong>
+- Cross-mixin attrs (<code>add_middleware</code>, <code>add_processor</code>) 0.23 us —
+  <strong>~10x slower</strong> due to MRO traversal
+- Construction ~1 us — dominated by cooperative super().<strong>init</strong>()
+  chain (76 levels)</p>
+<h3 id="23-threshold-strategy">2.3 Threshold strategy<a class="headerlink" href="#23-threshold-strategy" title="Permanent link">&para;</a></h3>
+<p>Ponytail decision: <strong>no hard threshold</strong>. The test logs latency и
+checks &gt;5x regression (5 us threshold). Rationale:</p>
+<ul>
+<li>76-mixin MRO is intentional (architecture per CLAUDE.md)</li>
+<li>Hardcoded threshold would tie to specific hardware (Linux x86_64 dev)</li>
+<li>5x regression is clear signal of major breakage (e.g., unexpected
+  <code>@property</code> decorator, broken <code>__slots__</code>, attr dict re-introduction)</li>
+</ul>
+<h3 id="24-decomposition-path-deferred-to-cycle-203">2.4 Decomposition path (deferred to cycle 203+)<a class="headerlink" href="#24-decomposition-path-deferred-to-cycle-203" title="Permanent link">&para;</a></h3>
+<p>Измеряемые hotspots (0.235 us методы) — <code>add_middleware</code> и
+<code>add_processor</code>. Оба определены в <code>MiddlewareMixin</code> и
+<code>DataStoreStepMixin</code> соответственно. MRO traversal через 76 mixins —
+~0.2 us overhead per lookup.</p>
+<p><strong>3-tier decomposition strategies</strong> (prioritized):</p>
+<p><strong>Tier 1: Mixin grouping (medium risk, medium reward)</strong>
+- Group related mixins в "facade mixins":
+  - <code>TransportMixin</code> ⊃ <code>TransportSourcesMixin</code>, <code>EventBusMixin</code>
+  - <code>ContentMixin</code> ⊃ <code>ContentMixin</code>, <code>EIPContentMixin</code>, <code>FormatConvertersMixin</code>
+  - <code>DataMixin</code> ⊃ <code>DataStoreMixin</code>, <code>DataStoreStepMixin</code>
+- MRO: 76 → ~40 (50% reduction)
+- Risk: order-dependent diamond inheritance (Python C3 linearization must hold)
+- Est: 2-3 cycles</p>
+<p><strong>Tier 2: Protocol extraction (high risk, high reward)</strong>
+- Define <code>RouteBuilderProtocol</code> (typing.Protocol) с minimal interface
+- RouteBuilder delegates через composition (HAS-A, not IS-A)
+- MRO: 76 → 1 (RouteBuilder), methods via <code>__getattr__</code> → Protocol implementation
+- Risk: ~325+ graph edges → re-test all DSL chains
+- Est: 5-8 cycles</p>
+<p><strong>Tier 3: Lazy attribute groups (low risk, low reward)</strong>
+- <code>__getattr__</code> fallback для rarely-used mixins (e.g., <code>notebook_execute</code>)
+- <code>__slots__</code> extension per mixin (currently all 18 slots on RouteBuilder)
+- MRO: 76 (unchanged), but <code>__getattr__</code> overhead &lt; 0.1 us per call
+- Risk: low (additive, no breaking change)
+- Est: 1-2 cycles</p>
+<p><strong>Cycle 202 decision</strong>: defer to cycle 203+. Tier 3 is lowest-risk
+quick win (lazy attribute fallback) but requires careful design
+(specify which mixins are "rare" vs "hot").</p>
+<h3 id="25-tests">2.5 Tests<a class="headerlink" href="#25-tests" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ pytest tests/unit/dsl/builders/test_route_builder_perf.py -v -s
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>test_route_builder_mro_size PASSED
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>test_route_builder_own_dict_size PASSED
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>test_route_builder_attr_lookup_baseline PASSED
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>test_route_builder_instantiation_baseline PASSED
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>test_route_builder_does_not_use_object_setattr_for_own_attrs PASSED
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>5 passed in 2.06s
+</span></code></pre></div>
+<hr />
+<h2 id="3-validation-summary">3. Validation summary<a class="headerlink" href="#3-validation-summary" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ pytest tests/unit/entrypoints/grpc/ -q
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>52 passed, 1 warning in 3.94s
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>$ pytest tests/unit/dsl/builders/test_route_builder_perf.py -v -s
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>5 passed in 2.06s
+</span></code></pre></div>
+<p><strong>Total commits cycle 202</strong>: 2 (50109cae gRPC + 2dd5257a perf baseline).
+<strong>LOC delta</strong>: +41 (gRPC patch) + 195 (test stubs) + 179 (perf baseline) = +415.</p>
+<hr />
+<h2 id="4">4. Артефакты<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>50109cae</code> fix(grpc): D-AUDIT-20201 OrderService patch + dedent recursive call</li>
+<li><code>2dd5257a</code> test(dsl): RouteBuilder perf baseline (cycle 202, D-AUDIT-20202)</li>
+<li>This file: <code>docs/audit/CYCLE-202-GRPC-ROUTEBUILDER.md</code></li>
+</ul>
+<p><strong>HEAD</strong>: <code>2dd5257a</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

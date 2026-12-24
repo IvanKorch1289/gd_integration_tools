@@ -1,0 +1,1875 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0403 — Workflow-SLA/DLQ: удаление мёртвого трекера, честная фиксация DLQ, прод-валидатор JWT/AI-fallback (волна 21, кластер A2) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0403-workflow-sladlq-dlq-jwtai-fallback-21-a2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0403 — Workflow-SLA/DLQ: удаление мёртвого трекера, честная фиксация DLQ, прод-валидатор JWT/AI-fallback (волна 21, кластер A2)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-slatracker-owner-gap-wf-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SlaTracker удалён как мёртвый код (owner-задача GAP-WF-4.5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-workflow-dlq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Workflow-DLQ: «не реализовано» — зафиксировано честно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-extensionscredit_pipeline-activity-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. extensions/credit_pipeline: activity-имена приведены к реальным targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-allowlist-missing-secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Явный allowlist класса missing-secret
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-jwt-ai-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Прод-валидатор: JWT-алгоритм и AI-fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0403-workflow-sladlq-dlq-jwtai-fallback-21-a2">ADR-0403 — Workflow-SLA/DLQ: удаление мёртвого трекера, честная фиксация DLQ, прод-валидатор JWT/AI-fallback (волна 21, кластер A2)<a class="headerlink" href="#adr-0403-workflow-sladlq-dlq-jwtai-fallback-21-a2" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-30, волна 21, кластер A2 — workflow-долг, owner-задачи, прод-валидатор)</li>
+<li>Cycle: 180 (волна 21)</li>
+<li>Связан с:</li>
+<li>ADR-0396 (компенсации и бюджет времени workflow; источник преувеличения про SLA),</li>
+<li>ADR-0398 (build-time резолв activity — <code>collect_activities(validate=True)</code>),</li>
+<li>ADR-0400 (профильный гейт интроспекции GraphQL — образец проверки в <code>profile_merge.py</code>),</li>
+<li>ADR-0373 (env-секреты: правило «в <code>.env</code> только секреты» и гейт <code>missing-secret</code>),</li>
+<li>ADR-0371 (прод-значения, оставленные осознанно: HS256, <code>open_webui</code> вне fallback-цепочки)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/services/workflows/sla_alerting.py</code>,</li>
+<li><code>src/backend/services/workflows/facade.py</code>,</li>
+<li><code>src/backend/infrastructure/workflow/pg_runner_backend.py</code>,</li>
+<li><code>src/backend/core/config/validator/profile_merge.py</code>,</li>
+<li><code>tools/config_audit.py</code>, <code>.security/config-audit-missing-secret-allowlist.txt</code>,</li>
+<li><code>extensions/credit_pipeline/workflows/*.workflow.yaml</code>,</li>
+<li><code>docs/workflows/index.md</code>, <code>docs/runbooks/dlq-replay.md</code>, <code>docs/runbooks/hitl-stuck-workflow.md</code></li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Кластер A2 закрывал пять технических открытых задач по вехам (волна 20 →
+21). Исходное состояние и его фактическая проверка:</p>
+<ol>
+<li><strong><code>SlaTracker</code> мёртв.</strong> Класс <code>SlaTracker</code>
+   (<code>src/backend/services/workflows/sla_alerting.py</code>) не инстанцировался
+   <strong>нигде</strong> в <code>src/</code>: ни в <code>lifespan</code>, ни в worker'ах, ни в composition
+   root. <code>WorkflowFacade</code> принимал <code>sla_tracker</code> опциональным параметром, а
+   сам фасад в <code>src/</code> не создаётся. ADR-0396 утверждал, что «SLA-политика
+   перестала быть инертной» — трекинга SLA в рантайме не было; эскалация
+   (email/Slack) не работала.</li>
+<li><strong>Workflow-DLQ.</strong> <code>PgRunnerWorkflowBackend.replay()</code>
+   (<code>pg_runner_backend.py:250</code>) всегда бросает <code>NotImplementedError</code>. В
+   документации это читалось как «нереализованный DLQ для workflow».
+   Фактически <code>replay()</code> — Temporal-совместимый <strong>replay-gate</strong>
+   (детерминизм history), а не очередь недоставленных сообщений.</li>
+<li><strong>Activity-имена <code>extensions/credit_pipeline</code> не резолвятся.</strong> 15 имён
+   (<code>receive_dataset</code>, <code>llm_propose_code</code>, <code>execute_code_sandboxed</code>,
+   <code>evaluate_results</code>, <code>format_final_report</code>, <code>collect_loan_inputs</code>,
+   <code>supervisor_dispatch</code>, <code>risk_agent</code>, <code>compliance_agent</code>, <code>scoring_agent</code>,
+   <code>consolidate_results</code>, <code>final_decision</code>, <code>fetch_credit_data</code>,
+   <code>rag_query_legal_policies</code>, <code>llm_credit_decision</code>) отсутствуют и в
+   action-реестре ядра, и среди <code>module:fn</code>-ссылок расширения. ADR-0398
+   включил build-time резолв (<code>collect_activities(declarations,
+   validate=True)</code>) → Worker Temporal падал на старте со списком неизвестных
+   имён (auto-load подхватывает <code>extensions/*/workflows/*.workflow.yaml</code>).</li>
+<li><strong>Baseline <code>missing-secret</code>.</strong> <code>tools/config_audit.py</code> умел блокировать
+   класс <code>missing-secret</code>, но долг по нему не был зафиксирован явно:
+   allowlist общий для всех видов расхождений и без обязательных
+   обоснований. Проверка фактического состояния: долг по классу = <strong>0</strong>
+   (все 51 секретное поле Settings-классов документированы в
+   <code>.env.example</code>) — волна 18 закрыла прежние 64 записи.</li>
+<li><strong>Прод-валидатор.</strong> <code>manage.py validate-profile prod</code> не сверял
+   <code>security.algorithm</code> с наличием секрета и не проверял
+   <code>ai_providers.fallback_chain</code> на loopback-хосты.</li>
+</ol>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-slatracker-owner-gap-wf-45">1. <code>SlaTracker</code> удалён как мёртвый код (owner-задача GAP-WF-4.5)<a class="headerlink" href="#1-slatracker-owner-gap-wf-45" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Удалены: класс <code>SlaTracker</code>, протокол <code>SlaAlertDispatcher</code>, его
+  in-memory реализация <code>InMemorySlaAlertDispatcher</code>, а также параметр
+  <code>sla_tracker</code> и методы <code>_track_sla</code>/<code>_untrack_sla</code> в <code>WorkflowFacade</code>.</li>
+<li>Оставлена чистая функция оценки <code>evaluate_sla</code> (+ <code>SlaBreachRecord</code>,
+  <code>SlaBreachLevel</code>): она эмитит метрику
+  <code>workflow_sla_compliance_total{level}</code>, на которую завязан дашборд
+  <code>infrastructure/observability/grafana/workflow_sla_compliance.json</code>.
+  Удаление функции потребовало бы правки файлов вне зоны кластера
+  (дашборд, feature-flag-документация).</li>
+<li>В <code>WorkflowFacade</code> сохранён <code>sla_resolver</code>: SLA hard-limit как бюджет
+  времени (<code>execution_timeout</code>) — контракт ADR-0396, не требующий
+  фонового исполнителя.</li>
+<li>Docstring'и <code>sla_alerting.py</code> и <code>facade.py</code> теперь прямо фиксируют:
+  «SLA-алертинг <strong>не реализован</strong>», с идентификатором owner-задачи
+  <code>GAP-WF-4.5</code>.</li>
+</ul>
+<p><strong>Почему не «создать фасад в composition root и включить трекинг»:</strong>
+(а) composition root (<code>src/backend/plugins/composition/**</code>) и
+production-путь старта workflow
+(<code>src/backend/dsl/engine/processors/invoke_workflow.py</code>, который стартует
+workflow напрямую через <code>WorkflowBackend</code>, минуя фасад) — <strong>вне зоны
+кластера</strong>; (б) канала эскалации (email/Slack) в репозитории нет — был
+только in-memory тест-дубль; (в) трекер без подписки на старт/завершение
+workflow — фоновая задача, которая ничего не отслеживает (тихое
+«зелёное» состояние). Поднять «настоящий» трекер можно только вместе с
+подключением фасада к production-пути — это отдельная задача владельца
+K3 DSL+Workflow (см. «Открытое»).</p>
+<h3 id="2-workflow-dlq">2. Workflow-DLQ: «не реализовано» — зафиксировано честно<a class="headerlink" href="#2-workflow-dlq" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Реализация DLQ-поступления для исчерпавших попыток шагов <strong>не
+  выполнена</strong>: точка решения о retry-бюджете находится в
+  <code>infrastructure/workflow/runner.py</code> (вне зоны кластера), а «очереди
+  недоставленных workflow-сообщений» в модели нет — <code>workflow_events</code> это
+  append-only event log инстанса.</li>
+<li>В коде и документации зафиксировано фактическое поведение: retry-бюджет
+  исчерпан → терминальный <code>WorkflowStatus.failed</code> + метрика
+  <code>record_workflow_status</code> + текст ошибки в <code>workflow_instances.error</code> +
+  компенсации выполненных forward-шагов (ADR-0396). Записи в DLQ и
+  переигровки шага нет.</li>
+<li><code>pg_runner_backend.py</code>: docstring модуля получил раздел «Workflow-DLQ»,
+  <code>replay()</code> — разъяснение «это replay-gate, а не DLQ» в docstring'е и в
+  тексте <code>NotImplementedError</code> (с ссылкой на ADR-0403).</li>
+<li><code>docs/runbooks/dlq-replay.md</code> получил явный scope-marker: runbook
+  относится к messaging-транспортам, workflow-шаги в этот DLQ не попадают.
+  Формулировка волны 20 про messaging-DLQ не откатывается.</li>
+<li><code>docs/workflows/index.md</code> — уточнён путь «исчерпание попыток → FAILED»
+  и добавлена ссылка на owner-задачу.</li>
+</ul>
+<h3 id="3-extensionscredit_pipeline-activity-targets">3. <code>extensions/credit_pipeline</code>: activity-имена приведены к реальным targets<a class="headerlink" href="#3-extensionscredit_pipeline-activity-targets" title="Permanent link">&para;</a></h3>
+<p>Изменены только имена (и payload-аргументы под контракт цели); порядок
+шагов, <code>wait_signal</code> и saga-структура не менялись:</p>
+<table>
+<thead>
+<tr>
+<th>Было (не существовало)</th>
+<th>Стало (реальная цель)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>receive_dataset</code></td>
+<td><code>extensions.credit_pipeline.services.clients.skb:fetch_result</code></td>
+</tr>
+<tr>
+<td><code>llm_propose_code</code></td>
+<td><code>ai.chat</code></td>
+</tr>
+<tr>
+<td><code>execute_code_sandboxed</code></td>
+<td><code>ai.run_agent</code></td>
+</tr>
+<tr>
+<td><code>evaluate_results</code></td>
+<td><code>extensions.credit_pipeline.functions.normalize:apply_rules</code></td>
+</tr>
+<tr>
+<td><code>format_final_report</code></td>
+<td><code>export.to_pdf</code></td>
+</tr>
+<tr>
+<td><code>collect_loan_inputs</code></td>
+<td><code>extensions.credit_pipeline.services.clients.skb:fetch_result</code></td>
+</tr>
+<tr>
+<td><code>supervisor_dispatch</code></td>
+<td><code>ai.run_agent</code></td>
+</tr>
+<tr>
+<td><code>risk_agent</code></td>
+<td><code>extensions.credit_pipeline.agents:scoring_agent</code></td>
+</tr>
+<tr>
+<td><code>compliance_agent</code></td>
+<td><code>extensions.credit_pipeline.agents:document_parser_agent</code></td>
+</tr>
+<tr>
+<td><code>scoring_agent</code></td>
+<td><code>extensions.credit_pipeline.agents:scoring_agent</code></td>
+</tr>
+<tr>
+<td><code>consolidate_results</code></td>
+<td><code>extensions.credit_pipeline.functions.normalize:apply_rules</code></td>
+</tr>
+<tr>
+<td><code>final_decision</code></td>
+<td><code>extensions.credit_pipeline.agents:decision_agent</code></td>
+</tr>
+<tr>
+<td><code>fetch_credit_data</code></td>
+<td><code>extensions.credit_pipeline.services.clients.skb:fetch_result</code></td>
+</tr>
+<tr>
+<td><code>rag_query_legal_policies</code></td>
+<td><code>rag.search</code></td>
+</tr>
+<tr>
+<td><code>llm_credit_decision</code></td>
+<td><code>extensions.credit_pipeline.agents:decision_agent</code></td>
+</tr>
+<tr>
+<td><code>fund_account</code> (saga forward)</td>
+<td><code>webhook.schedule</code></td>
+</tr>
+<tr>
+<td><code>refund_account</code> (saga compensate)</td>
+<td><code>webhook.cancel</code></td>
+</tr>
+</tbody>
+</table>
+<p>Основание выбора целей: (а) <code>module:fn</code>-ссылки резолвятся на build-time
+<strong>без</strong> action-реестра — plugin-registrations грузятся в фазе services
+позже фазы infrastructure, где собирается activity-list Worker'а, поэтому
+names вида <code>credit_pipeline.*</code> в YAML-декларациях использовать нельзя;
+(б) saga-пара — единственная реальная пара «создать/отменить» в ядре
+(ledger-операций в расширении нет).</p>
+<p>Соответствие «старое имя → новая цель» зафиксировано в шапке каждого
+YAML-файла; <code>extensions/credit_pipeline/workflows/README.md</code> обновлён
+(утратившее «при запуске Temporal вернёт UnknownActivity — для S12 это
+OK» удалено).</p>
+<h3 id="4-allowlist-missing-secret">4. Явный allowlist класса <code>missing-secret</code><a class="headerlink" href="#4-allowlist-missing-secret" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Новый файл <code>.security/config-audit-missing-secret-allowlist.txt</code> —
+  отдельный baseline класса <code>missing-secret</code> с форматом
+  <code>&lt;kind&gt;:&lt;profile&gt;:&lt;group&gt;:&lt;name&gt;  # owner=&lt;team&gt; | reason=&lt;обоснование&gt;</code>.</li>
+<li><code>tools/config_audit.py</code>:</li>
+<li>новая функция <code>load_justified_allowlist()</code> — запись действует <strong>только</strong>
+    если в комментарии есть <code>owner=</code> и <code>reason=</code>; записи без них
+    игнорируются и печатаются как «необоснованные» (гейт продолжает
+    блокировать — сигнал не теряется);</li>
+<li>новый CLI-флаг <code>--missing-secret-allowlist</code> (по умолчанию — новый
+    файл) и поля в JSON-выводе (<code>missing_secret_allowlist</code>,
+    <code>unjustified_allowlist_entries</code>).</li>
+<li>Текущий долг по классу — <strong>0 записей</strong>; файл существует как явный
+  baseline и место для будущих обоснованных исключений (решение
+  владельца безопасности).</li>
+</ul>
+<h3 id="5-jwt-ai-fallback">5. Прод-валидатор: JWT-алгоритм и AI-fallback<a class="headerlink" href="#5-jwt-ai-fallback" title="Permanent link">&para;</a></h3>
+<p>В <code>src/backend/core/config/validator/profile_merge.py</code> добавлены две
+проверки (по образцу ADR-0400):</p>
+<ul>
+<li><code>security.jwt_symmetric_algorithm_without_secret</code> (CRITICAL) — в prod
+  симметричный алгоритм (<code>HS*</code>) требует гарантированного источника
+  секрета: <code>security.secret_key</code> в YAML, env <code>SEC_SECRET_KEY</code> или Vault
+  (<code>vault.enabled</code> + <code>addr</code> + <code>secret_path</code>). Источники — из моделей и
+  рантайм-контракта (<code>SecureSettings</code>, <code>VaultSettings</code>).</li>
+<li><code>ai_providers.fallback_chain_localhost</code> (CRITICAL) — в prod
+  fallback-цепочка AI не должна содержать провайдера с loopback-<code>base_url</code>
+  (<code>localhost</code> / <code>127.0.0.1</code> / <code>::1</code> / <code>0.0.0.0</code>).</li>
+</ul>
+<p>Значения политики <strong>не менялись</strong>: <code>security.algorithm</code> в prod остался
+<code>HS256</code> (owner-задача ADR-0371: переход на RS256 требует keypair + JWKS),
+<code>open_webui</code> остался исключённым из prod-цепочки. Валидатор только
+сообщает.</p>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Оставить <code>SlaTracker</code> и «поднять его позже».</strong> Отклонено: мёртвый код
+  с «зелёным» статусом — источник ложной уверенности (ADR-0396 уже
+  преувеличил). Удаление + явный owner-идентификатор честнее.</li>
+<li><strong>Перевести <code>invoke_workflow</code> на фасад (настоящая интеграция).</strong>
+  Отклонено в этом кластере: ломающее изменение (все роуты должны
+  объявить <code>workflow.start</code>), DSL-процессор вне зоны кластера, требует
+  per-ADR решения по capability-матрице (OWNER_TASKS § 1).</li>
+<li><strong>Реализовать DLQ для исчерпавших попыток шагов.</strong> Отклонено: точка
+  решения вне зоны кластера, а модель workflow-DLQ требует нового
+  контракта (что именно «переигровывать»). Зафиксировано как owner-задача.</li>
+<li><strong>Удалить YAML-декларации <code>credit_pipeline</code> целиком.</strong> Отклонено: теряем
+  полезные декларации; переименование на реальные targets сохраняет поток
+  шагов и делает build-time резолв проходящим.</li>
+<li><strong>Оставить <code>evaluate_sla</code> мёртвой функцией / удалить её.</strong> Оставлена:
+  удаление требует правки дашборда и feature-flag-документации (вне зоны),
+  а функция — точка входа для будущего исполнителя.</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Позиции <code>GAP-WF-4.5</code> (SLA-алертинг) закрыты <strong>кодом</strong> (мёртвый код
+  удалён, состояние задокументировано) — владельцу остаётся решить, нужна
+  ли функциональность и как её реализовывать.</li>
+<li><code>docs/roadmap/OWNER_TASKS.md</code> (§ 7, § 8, § 10) описывает состояние до
+  волны 21; обновление реестра — за владельцем roadmap (файл общий для
+  кластеров волны).</li>
+<li>Дашборд <code>workflow_sla_compliance.json</code> и описание feature-флага в
+  <code>core/config/features/ai_rag.py</code> продолжают ссылаться на метрику
+  <code>workflow_sla_compliance_total</code>, которую сейчас никто не эмитит —
+  обновление этих файлов вне зоны кластера.</li>
+<li>Новые CRITICAL-коды прод-валидатора не меняют текущий prod-профиль
+  (<code>manage.py validate-profile prod</code> → 0 CRITICAL): секрет приходит из
+  Vault, <code>open_webui</code> вне цепочки.</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/services/workflows/test_sla_alerting_removed_wave21.py</code> —
+  удаление трекера/диспетчера, отсутствие <code>sla_tracker</code> у фасада, честные
+  docstring'и (падало → зелёное).</li>
+<li><code>tests/unit/infrastructure/workflow/test_pg_runner_backend_dlq_statement.py</code> —
+  «replay — не DLQ», формулировки в коде и документах (падало → зелёное).</li>
+<li><code>tests/unit/extensions/credit_pipeline/test_workflow_activities_resolve.py</code> —
+  <code>collect_activities(validate=True)</code> для всех YAML-деклараций расширений</li>
+<li>проверка <code>module:fn</code>-целей (падало → зелёное).</li>
+<li><code>tests/unit/tools/test_config_audit_missing_secret_allowlist.py</code> —
+  allowlist с обоснованиями; запись без <code>owner=</code> не снимает блокировку
+  (падало → зелёное).</li>
+<li><code>tests/unit/core/config/test_profile_prod_security_policy_gate.py</code> —
+  две новые проверки прод-профиля (падало → зелёное).</li>
+<li>Гейты: <code>tools/config_audit.py --scope orphans</code> → 0; <code>--scope missing</code> → 0;
+  <code>tools/check_layers.py --strict</code>; <code>tools/check_docstrings.py src
+  --max-allowed 0</code>; <code>tools/checks/mypy_budget.py</code>; <code>ruff</code>.</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>GAP-WF-4.5 — SLA-алертинг.</strong> Реализовать исполнителя (реальный
+   dispatcher + подписка на старт/завершение workflow) <strong>или</strong> удалить
+   <code>evaluate_sla</code> вместе с дашбордом <code>workflow_sla_compliance.json</code>.
+   Владелец: K3 DSL+Workflow.</li>
+<li><strong>Workflow-DLQ.</strong> Если нужен DLQ для исчерпавших попыток шагов —
+   определить контракт (что переигровывается, где хранится, кто
+   разбирает) и реализовать в <code>infrastructure/workflow/runner.py</code>.
+   Владелец: K3 DSL+Workflow + K2 (messaging).</li>
+<li><strong>Подключение <code>WorkflowFacade</code> к production-пути</strong> (иначе capability-гейт
+   и audit-emit фасада не работают). Владелец: K3 DSL+Workflow, требует
+   per-ADR решения по capability-матрице.</li>
+<li><strong><code>extensions/credit_pipeline</code>:</strong> e2b-sandbox (code-interpreter),
+   выделенные risk/compliance-агенты, ledger-операции (fund/refund).
+   Владелец: расширение <code>credit_pipeline</code>.</li>
+<li><strong>Реестр owner-задач</strong> (<code>docs/roadmap/OWNER_TASKS.md</code> § 7/§ 8/§ 10) —
+   привести в соответствие с волной 21.</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0396 — workflow-компенсации и бюджет времени (источник
+  преувеличения про SLA).</li>
+<li>ADR-0398 — DSL workflow: activity-резолв, sensor, BPMN gateway.</li>
+<li>ADR-0400 — snapshot/RLS/GraphQL/hot-reload: образец профильного гейта.</li>
+<li>ADR-0373 — env-секреты: правило «в <code>.env</code> только секреты» и гейт
+  <code>missing-secret</code>.</li>
+<li>ADR-0371 — прод-значения, оставленные осознанно (HS256, <code>open_webui</code>).</li>
+<li><code>docs/roadmap/OWNER_TASKS.md</code> § 7 (DLQ), § 8 (<code>SlaTracker</code>), § 10
+  (activity-имена <code>credit_pipeline</code>).</li>
+<li><code>docs/roadmap/PROD_READINESS_GAPS.md</code> — GAP-WF-4.5.</li>
+<li><code>docs/workflows/index.md</code> § «Не реализовано», <code>docs/runbooks/dlq-replay.md</code>,
+  <code>docs/runbooks/hitl-stuck-workflow.md</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

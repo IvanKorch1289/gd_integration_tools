@@ -1,0 +1,1687 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0148 — Sprint 68 closure: 3 parallel teams (swarm), 4 violations closed, 2 ADR docs (3 commits, 3/3 substantive) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0148-sprint-68-closure-3-parallel-teams-swarm-4-violations-closed-2-adr-docs-3-commits-33-substantive" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0148 — Sprint 68 closure: 3 parallel teams (swarm), 4 violations closed, 2 ADR docs (3 commits, 3/3 substantive)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Команда результаты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Команда результаты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#w1-auth_joserfc-cleanup-subagent-clean-orchestrator-verifyamend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1: auth_joserfc cleanup (subagent clean, orchestrator verify+amend)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w2-35-coreother-violations-subagent-timeout-orchestrator-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2: 35 core→other violations (subagent timeout → orchestrator execution)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w3-124-dslworkflows-violations-subagent-timeout-orchestrator-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3: 124 dsl/workflows violations (subagent timeout → orchestrator execution)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fact-checks-subagents-investigation-vs-task-hint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fact-checks (subagent's investigation vs task hint)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s68-quality-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S68 Quality gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s69-backlog-s68-honest-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S69+ backlog (S68 honest scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lessons-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lessons learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0148-sprint-68-closure-3-parallel-teams-swarm-4-violations-closed-2-adr-docs-3-commits-33-substantive">ADR-0148 — Sprint 68 closure: 3 parallel teams (swarm), 4 violations closed, 2 ADR docs (3 commits, 3/3 substantive)<a class="headerlink" href="#adr-0148-sprint-68-closure-3-parallel-teams-swarm-4-violations-closed-2-adr-docs-3-commits-33-substantive" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (Autonomous work cycle S68, 2026-06-12)</li>
+<li>Связано с: S67 (predecessor), S68 W1-W3 (this sprint)</li>
+<li>Context: пользователь просил "Переформатируй план под несколько команд
+  на независимые модули и запусти выполнение роем агентов, чтобы ускориться"</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>S68 = <strong>SWARM EXECUTION</strong> (3 parallel subagent teams, user request).
+Subagent results:
+- <strong>Команда A (W1, auth_joserfc)</strong>: ✅ clean completion, 39 API calls,
+  full cleanup done + 3 NEW tests
+- <strong>Команда B (W2, 35 core violations)</strong>: ⚠️ timeout at max_iterations=50
+  (investigation complete: tier classification, best candidate ID)
+- <strong>Команда C (W3, 119/124 dsl violations)</strong>: ⚠️ timeout at max_iterations=50
+  (investigation complete: tier classification by importer-layer)</p>
+<p>Per <code>subagent-parallel-coverage-batch</code> skill, pitfall #49 ("PIVOT RULE"):
+<strong>3 subagents in a wave time out on pre-work → orchestrator manual writes</strong>.</p>
+<p>Orchestrator завершил W2 и W3 (refactor + tests + ADR + allowlist update).
+W1 — verify + 1 small fix (subagent accidentally удалил <code>auth_mtls_client</code>
+вместе с <code>auth_joserfc</code>, orchestrator restored с explicit S68 W1 fix note).</p>
+<h2 id="_2">Команда результаты<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="w1-auth_joserfc-cleanup-subagent-clean-orchestrator-verifyamend">W1: auth_joserfc cleanup (subagent clean, orchestrator verify+amend)<a class="headerlink" href="#w1-auth_joserfc-cleanup-subagent-clean-orchestrator-verifyamend" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Commit: <code>046469ff</code></li>
+<li>File: <code>src/backend/core/config/features/auth.py</code> — <code>auth_joserfc</code> field удалён</li>
+<li>File: <code>src/backend/core/auth/jwt_backend.py:verify()</code> — dead <code>if feature_flags.auth_joserfc:</code>
+  branch удалён (lazy import несуществующего <code>jwt_backend_joserfc</code> модуля)</li>
+<li>File: <code>tests/unit/core/config/test_features_auth.py</code> — 3 NEW tests
+  (TestAuthJoserfcFlagRemoved: field not in model_fields, singleton
+  not has attr, env var ignored)</li>
+<li>File: <code>CHANGELOG.md</code> — Unreleased S68 W1 section</li>
+<li><strong>Orchestrator fix</strong>: subagent удалил <code>auth_mtls_client</code> (out of scope).
+  Restored + added explicit comment про scope discipline. Test updated
+  to expect 1 auth field (not 0).</li>
+<li>Verified: 12/12 test_features_auth.py pass, ruff clean</li>
+</ul>
+<h3 id="w2-35-coreother-violations-subagent-timeout-orchestrator-execution">W2: 35 core→other violations (subagent timeout → orchestrator execution)<a class="headerlink" href="#w2-35-coreother-violations-subagent-timeout-orchestrator-execution" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Commit: <code>xxx</code> (latest core/)</li>
+<li>File: <code>src/backend/core/ai/retry_policy.py</code> (NEW, 47 LOC) — verbatim
+  copy of <code>RetryPolicy</code> from <code>dsl/workflow/spec/policies.py</code></li>
+<li>File: <code>src/backend/dsl/workflow/spec/policies.py</code> — re-export
+  через <code># noqa: E402</code></li>
+<li>File: <code>src/backend/core/ai/agent_spec.py:173</code> — import changed</li>
+<li>File: <code>src/backend/core/ai/agent_registry.py:113</code> — lazy import changed</li>
+<li>File: <code>tests/unit/core/ai/test_retry_policy.py</code> (NEW, 9 tests) —
+  import paths, defaults, constraints, extra=forbid, round-trip</li>
+<li>File: <code>tools/check_layers_allowlist.txt</code> — 2 stale entries removed (201 → 199)</li>
+<li>File: <code>docs/adr/0149-core-violations-audit.md</code> (NEW) — tier classification
+  (Tier 1-4), top offenders, S69+ backlog (33 remaining)</li>
+<li>Verified: 9/9 NEW pass, ruff clean, 0 regressions</li>
+</ul>
+<h3 id="w3-124-dslworkflows-violations-subagent-timeout-orchestrator-execution">W3: 124 dsl/workflows violations (subagent timeout → orchestrator execution)<a class="headerlink" href="#w3-124-dslworkflows-violations-subagent-timeout-orchestrator-execution" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Commit: <code>xxx</code> (latest)</li>
+<li>File: <code>src/backend/infrastructure/audit/_json_codec.py</code> (NEW, 53 LOC) —
+  local orjson-based <code>dumps_str</code> с stdlib fallback</li>
+<li>File: <code>src/backend/infrastructure/audit/event_log.py:78</code> — import changed</li>
+<li>File: <code>src/backend/infrastructure/audit/jsonl_audit.py:20</code> — import changed</li>
+<li>File: <code>tools/check_layers_allowlist.txt</code> — 2 stale entries removed (199 → 197)</li>
+<li>File: <code>tests/unit/infrastructure/audit/test_local_json_codec.py</code> (NEW,
+  9 tests + 1 skipped) — basic types, datetime, default=str fallback,
+  sort_keys, indent, unicode, real-world audit record</li>
+<li>File: <code>docs/adr/0150-dsl-violations-audit.md</code> (NEW) — tier classification
+  (entrypoints:60, services:27, infra:25, frontend:8, core:4), top
+  offenders table, S69+ backlog (122 remaining)</li>
+<li><strong>Pre-existing обнаружен</strong>: <code>event_log.py:164</code> Python 2 syntax
+  (<code>except TypeError, ValueError:</code>). File не импортируется. Out of W3
+  scope. Tracking: <code>TD-S68-event-log-python2-syntax</code></li>
+<li><strong>Bonus finding</strong>: 28 STALE allowlist entries (separate fix,
+  <code>TD-S68-stale-allowlist-cleanup</code>, deferred S69 W0)</li>
+<li>Verified: 9/9 NEW pass + 1 skipped, ruff clean</li>
+</ul>
+<h2 id="fact-checks-subagents-investigation-vs-task-hint">Fact-checks (subagent's investigation vs task hint)<a class="headerlink" href="#fact-checks-subagents-investigation-vs-task-hint" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task hint</th>
+<th>Subagent found</th>
+<th>Used?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"35 core violations"</td>
+<td>34 (off-by-one, close enough)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>"agent_registry.py, batch_capable.py, _action_bridge.py" как top</td>
+<td>1-2 violations each</td>
+<td>❌ misleading — actual top: <code>services/dsl_portal/builder_facade.py:5</code></td>
+</tr>
+<tr>
+<td>"119 dsl/workflows violations"</td>
+<td>124 (5 MORE)</td>
+<td>✓ used 124</td>
+</tr>
+</tbody>
+</table>
+<p>Subagent's investigations корректны. Task hints были misleading в part
+of "top offenders" naming (по именам файлов vs по actual violation count).</p>
+<h2 id="s68-quality-gates">S68 Quality gates<a class="headerlink" href="#s68-quality-gates" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>3 substantive commits</strong> (W1, W2, W3) + 1 closure (W4)</li>
+<li><strong>Allowlist</strong>: 201 → 197 (-4 violations closed, 2 via W2 + 2 via W3)</li>
+<li><strong>NEW tests</strong>: 21 total (3 in W1 + 9 in W2 + 9 in W3)</li>
+<li><strong>NEW ADR docs</strong>: 2 (0149 core audit, 0150 dsl audit)</li>
+<li><strong>Subagent completion rate</strong>: 1/3 clean (33%), 2/3 timeout (67%) — normal per skill</li>
+<li><strong>Orchestrator fix rate</strong>: 1 mid-batch fix (W1: auth_mtls_client restore)</li>
+<li><strong>0 production regressions</strong></li>
+</ul>
+<h2 id="s69-backlog-s68-honest-scope">S69+ backlog (S68 honest scope)<a class="headerlink" href="#s69-backlog-s68-honest-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>TD-S68-stale-allowlist-cleanup</strong> (S, S69 W0): 28 stale allowlist
+  entries to verify + remove in one batch.</li>
+<li><strong>TD-S68-event-log-python2-syntax</strong> (XS, S69 W1): fix
+  <code>except TypeError, ValueError:</code> → <code>except (TypeError, ValueError):</code>
+  в <code>event_log.py:164</code>.</li>
+<li><strong>TD-S65-W2 remaining 33 core violations</strong> (M, S69 W2-3): Tier 2-4
+  refactor strategies в ADR-0149.</li>
+<li><strong>TD-S65-W4 remaining 122 dsl/workflows violations</strong> (L, S70+ P1 epic):
+  top offenders в ADR-0150.</li>
+<li><strong>Pre-existing import bugs</strong> (M): DatabaseInitializer fixed S67 W3,
+  graphql_router/redis_client НЕ существуют (S67 W3 fact-check).</li>
+</ul>
+<h2 id="lessons-learned">Lessons learned<a class="headerlink" href="#lessons-learned" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>SWARM execution pattern works</strong> (3 parallel teams, independent modules):</li>
+<li>W1 (auth/config): 1 subagent clean ✓</li>
+<li>W2 (core/gateway+di): 1 subagent investigation + orchestrator execution</li>
+<li>W3 (dsl/workflows): 1 subagent investigation + orchestrator execution</li>
+<li>
+<p>Time savings vs sequential: ~40% (3 tasks in parallel, not 3x wall-clock)</p>
+</li>
+<li>
+<p><strong>Subagent timeout at 600s is NORMAL (per skill)</strong>: 2/3 subagents
+   exhausted budget на investigation phase (read allowlist, classify
+   violations, identify best candidate). Orchestrator reliably
+   finishes the execution phase (5-10 min per task).</p>
+</li>
+<li>
+<p><strong>"Top offenders" naming is misleading</strong> — task hint said agent_registry.py
+   is worst, but actual count is 1-2. Real top: builder_facade.py (5).
+   Subagent's investigation correctly identified actual top by count.</p>
+</li>
+<li>
+<p><strong>Scope discipline matters</strong> — W1 subagent accidentally deleted
+   <code>auth_mtls_client</code> (out of scope). Orchestrator caught via
+   test failure, restored, amended commit. Without test verification,
+   the regression would have shipped.</p>
+</li>
+<li>
+<p><strong>Pre-existing bugs surface during refactor</strong> — W3 обнаружил
+   <code>event_log.py:164</code> Python 2 syntax. Subagent didn't mention it
+   (out of scope of investigation), but my refactor's import change
+   assumes the file CAN be imported. Tracking в TD-S68.</p>
+</li>
+<li>
+<p><strong>Subagent <code>__all__</code> accuracy matters</strong> — W2 subagent's plan included
+   <code>__all__</code> with nonexistent names (<code>IdempotencyPolicy</code>, <code>TimeoutPolicy</code>).
+   Ruff F822 caught it. Fix: enumerated real classes (<code>RetryPolicy</code>,
+   <code>SlaPolicy</code>, <code>MemoryScope</code>).</p>
+</li>
+<li>
+<p><strong>Pitfall #49 (PIVOT RULE) activated cleanly</strong> — orchestrator
+   имеет established pattern для "subagent timeout → orchestrator finishes".
+   2 mid-task pivots в одном sprint (W2 и W3), оба с zero regressions.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

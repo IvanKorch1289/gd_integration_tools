@@ -1,0 +1,2015 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cache Architecture Audit — Cycle 163 (2026-10-20) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cache-architecture-audit-cycle-163-2026-10-20" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cache Architecture Audit — Cycle 163 (2026-10-20)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель аудита
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Результаты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-passed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Проверка работоспособности (PASSED)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-critical-finding-adr-0352" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Унификация фасадов (❌ CRITICAL FINDING — ADR-0352)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Унификация фасадов (❌ CRITICAL FINDING — ADR-0352)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-core-srcbackendcorecachefacadepy-399-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Core-фасад (src/backend/core/cache/facade.py, 399 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-services-srcbackendservicescachefacadepy-167-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Services-фасад (src/backend/services/cache/facade.py, 167 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Конфликт
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-gap-fixed-in-this-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Централизованная настройка (⚠️ GAP — fixed in this commit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Централизованная настройка (⚠️ GAP — fixed in this commit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Что работает
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-gap-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Найденный gap (FIXED)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Тестовое покрытие
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-ci-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. CI gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Известные неконсистентности (для будущих циклов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Сводка изменений (этот коммит)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Что НЕ сделано (deferred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-cycle-164-resolved-deferred-items-this-commit-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Cycle 164 — RESOLVED deferred items (this commit set)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cache-architecture-audit-cycle-163-2026-10-20">Cache Architecture Audit — Cycle 163 (2026-10-20)<a class="headerlink" href="#cache-architecture-audit-cycle-163-2026-10-20" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status</strong>: COMPLETED with follow-up actions
+<strong>Date</strong>: 2026-10-20
+<strong>Author</strong>: Mavis (autonomous cycle)
+<strong>Scope</strong>: Cache facade unification, working capability, centralized config</p>
+</blockquote>
+<h2 id="_1">Цель аудита<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Задача: проверить функциональность кэширования приложения — фасады,
+унификацию, работоспособность, централизованную настройку. Исправить
+найденные неконсистентности, актуализировать документацию, протестировать.</p>
+<h2 id="_2">Результаты<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-passed">1. Проверка работоспособности (PASSED)<a class="headerlink" href="#1-passed" title="Permanent link">&para;</a></h3>
+<p>Инфраструктура кэширования протестирована end-to-end:</p>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Файл</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UnifiedCacheFacade</code> (core ABC)</td>
+<td><code>src/backend/core/cache/facade.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>MemoryCacheFacade</code></td>
+<td><code>src/backend/core/cache/facade.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>FallbackCacheFacade</code> (Redis → Memory → Disk)</td>
+<td><code>src/backend/core/cache/facade.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>RedisCacheFacade</code></td>
+<td><code>src/backend/core/cache/facade.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>DiskCacheFacade</code></td>
+<td><code>src/backend/core/cache/facade.py</code></td>
+<td>❌ REMOVED (cycle 164 dead code, ADR-0352 consolidation)</td>
+</tr>
+<tr>
+<td><code>UnifiedCacheFacade</code> (services — capability-checked)</td>
+<td><code>src/backend/services/cache/facade.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>ThreeTierRagCache</code></td>
+<td><code>src/backend/core/cache/rag.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Backend factory</td>
+<td><code>src/backend/infrastructure/cache/factory.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>TenantCacheBackend</code> (multi-tenant prefix)</td>
+<td><code>src/backend/infrastructure/cache/tenant_wrapper.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>TieredCacheBackend</code> (L1+L2)</td>
+<td><code>src/backend/infrastructure/cache/tiered.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>LruMemoryCache</code> (prometheus-metrics)</td>
+<td><code>src/backend/infrastructure/cache/lru_cache.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>CacheInvalidator</code> (tag-based)</td>
+<td><code>src/backend/infrastructure/cache/invalidator.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Backends: redis / keydb / memcached / disk / memory</td>
+<td><code>src/backend/infrastructure/cache/backends/</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>RAG 3-tier cache</td>
+<td><code>src/backend/infrastructure/cache/rag/</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Redis cluster + sentinel modes</td>
+<td><code>src/backend/infrastructure/cache/redis_cluster.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>DI provider</td>
+<td><code>src/backend/core/di/providers/cache.py</code></td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>DI registration (svcs)</td>
+<td><code>src/backend/plugins/composition/service_setup.py::_register_cache_facade</code></td>
+<td>✅ PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test coverage</strong>: 73 cache-related test files across <code>tests/unit/cache/</code>,
+<code>tests/unit/infrastructure/cache/</code>, <code>tests/unit/services/cache/</code>,
+<code>tests/unit/core/cache/</code>, <code>tests/unit/cache/backends/</code>,
+<code>tests/unit/cache/rag/</code>, <code>tests/unit/services/ai/cache/</code>,
+<code>tests/smoke/test_semantic_cache_smoke.py</code>,
+<code>tests/chaos/test_cache_chain_chaos.py</code>, <code>tests/cache/</code>. Smoke run:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tests/unit/core/cache tests/unit/services/cache tests/unit/infrastructure/cache/test_tenant_wrapper.py
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tests/unit/infrastructure/cache/test_lru_cache.py
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>78 passed in 3.31s
+</span></code></pre></div>
+<h3 id="2-critical-finding-adr-0352">2. Унификация фасадов (❌ CRITICAL FINDING — ADR-0352)<a class="headerlink" href="#2-critical-finding-adr-0352" title="Permanent link">&para;</a></h3>
+<p><strong>Проблема</strong>: существуют <strong>ДВА <code>UnifiedCacheFacade</code></strong> с одинаковым именем,
+разными API и разными зонами ответственности.</p>
+<h4 id="21-core-srcbackendcorecachefacadepy-399-loc">2.1 Core-фасад (<code>src/backend/core/cache/facade.py</code>, 399 LOC)<a class="headerlink" href="#21-core-srcbackendcorecachefacadepy-399-loc" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>UnifiedCacheFacade</code> (ABC, Rule 1 single-entry) с concrete-реализациями:</li>
+<li><code>MemoryCacheFacade</code> (dev_light / tests)</li>
+<li><code>FallbackCacheFacade</code> (primary → fallback chain, Rule 6)</li>
+<li><code>RedisCacheFacade</code> (production, RedisBackend wrapper)</li>
+<li>API: <code>get(key)</code>, <code>set(key, value, ttl_seconds, tags)</code>,
+  <code>delete(*keys)</code>, <code>delete_by_tag(tag)</code>, <code>exists(key)</code>, <code>healthcheck()</code>.</li>
+<li>TTL + tag invalidation policy через <code>ClassVar[CacheInvalidationPolicy]</code>.</li>
+<li>Используется: <code>core/di/providers/cache.py::get_cache_facade()</code>.</li>
+</ul>
+<h4 id="22-services-srcbackendservicescachefacadepy-167-loc">2.2 Services-фасад (<code>src/backend/services/cache/facade.py</code>, 167 LOC)<a class="headerlink" href="#22-services-srcbackendservicescachefacadepy-167-loc" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>UnifiedCacheFacade</code> (concrete, P1 S133 W4 — capability-checked).</li>
+<li>API: <code>get(key, namespace='default')</code>,
+  <code>set(key, value, ttl, namespace)</code>, <code>delete(*keys, namespace)</code>,
+  <code>exists(key, namespace)</code>, <code>delete_pattern(pattern, namespace)</code>.</li>
+<li>Возвращает <code>CacheResult(value, hit, backend)</code>.</li>
+<li>Включает capability check (<code>cache.read</code>, <code>cache.write</code> per namespace).</li>
+<li>Tiered fallback: primary → memory → disk (3-tier).</li>
+<li>DI-регистрация через svcs (<code>register_factory(UnifiedCacheFacade, _factory)</code>).</li>
+<li>Используется: <code>plugins/composition/service_setup.py::_register_cache_facade</code>.</li>
+</ul>
+<h4 id="23">2.3 Конфликт<a class="headerlink" href="#23" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Аспект</th>
+<th>Core-фасад</th>
+<th>Services-фасад</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module path</td>
+<td><code>src.backend.core.cache.facade</code></td>
+<td><code>src.backend.services.cache.facade</code></td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>ABC + concrete impls</td>
+<td>Concrete</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>❌ нет</td>
+<td>✅ <code>namespace='default'</code></td>
+</tr>
+<tr>
+<td>Return type</td>
+<td><code>bytes \| None</code></td>
+<td><code>CacheResult(value, hit, backend)</code></td>
+</tr>
+<tr>
+<td>Tag invalidation</td>
+<td>✅ <code>delete_by_tag(tag)</code></td>
+<td>❌ нет (есть <code>delete_pattern</code>)</td>
+</tr>
+<tr>
+<td>Capability check</td>
+<td>❌ нет</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>DI-registration</td>
+<td>❌ нет</td>
+<td>✅ svcs</td>
+</tr>
+<tr>
+<td>TTL semantics</td>
+<td><code>ttl_seconds</code> + global policy</td>
+<td><code>ttl</code> per-call</td>
+</tr>
+<tr>
+<td><code>healthcheck()</code></td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Re-export</td>
+<td><code>core/cache/__init__.py</code></td>
+<td><code>services/cache/__init__.py</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Это нарушает принцип R1 "single canonical API"</strong> из CLAUDE.md.</p>
+<p><strong>Решение</strong>: см. ADR-0352 <code>docs/adr/0352-cache-facade-duplication.md</code>.</p>
+<h3 id="3-gap-fixed-in-this-commit">3. Централизованная настройка (⚠️ GAP — fixed in this commit)<a class="headerlink" href="#3-gap-fixed-in-this-commit" title="Permanent link">&para;</a></h3>
+<h4 id="31">3.1 Что работает<a class="headerlink" href="#31" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>src/backend/core/config/services/cache.py::CacheSettings</code> —
+  основной Pydantic v2 settings-класс через <code>BaseSettingsWithLoader</code>.
+  Поля: <code>backend</code> (Literal["redis","keydb","memcached","memory"]),
+  <code>l1_enabled</code>, <code>l1_maxsize</code>, <code>keydb_active_replica</code>.</li>
+<li><code>RedisSettings</code> — отдельный класс с <code>cluster_mode</code>, <code>cluster_nodes</code>,
+  <code>sentinel_mode</code>, <code>sentinel_nodes</code>, <code>cache_expire_seconds</code>,
+  <code>max_connections</code> и т.д. Включает <code>model_validator</code> для cross-field checks.</li>
+<li>Используется через <code>from src.backend.core.config.services.cache import
+  cache_settings</code> (singleton).</li>
+<li>YAML группа: <code>cache</code> (<code>yaml_group: ClassVar[str] = "cache"</code>),
+  env prefix: <code>CACHE_</code>.</li>
+</ul>
+<h4 id="32-gap-fixed">3.2 Найденный gap (FIXED)<a class="headerlink" href="#32-gap-fixed" title="Permanent link">&para;</a></h4>
+<p><strong>Проблема</strong>: <code>src/backend/plugins/composition/service_setup.py::_register_cache_facade</code>
+резолвил <code>disk_fallback_path</code> через <code>getattr(cache_settings, "disk_fallback_path", None)</code> —
+<strong>но это поле не было определено в <code>CacheSettings</code></strong>. Это нарушает централизованную
+настройку: <code>getattr</code> маскировал отсутствующее поле, и DEFP-значение
+<code>Path("var/cache/disk_fallback")</code> хардкодилось в composition root.</p>
+<p><strong>Fix</strong> (this commit):
+- <code>CacheSettings.disk_fallback_path: str = "var/cache/disk_fallback"</code> —
+  добавлено явное поле с описанием.
+- <code>CacheSettings.disk_fallback_enabled: bool = True</code> —
+  для отключения L3 (например, in-cluster production, где диск — anti-pattern).
+- <code>service_setup.py::_register_cache_facade</code> теперь использует
+  <code>cache_settings.disk_fallback_path</code> и <code>cache_settings.disk_fallback_enabled</code>
+  напрямую, без <code>getattr</code>-fallback.</p>
+<h3 id="4">4. Тестовое покрытие<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tests/unit/core/cache/                → 5+ (facade, init)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tests/unit/services/cache/            → 5+ (facade, metrics, init)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>tests/unit/cache/                     → 8+ (admin_dsl, validator, tier_router, lru_memory, rag/, invalidator)
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>tests/unit/cache/backends/            → 5+ (memcached, keydb, redis, memory)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>tests/unit/cache/rag/                 → 6+ (three_tier, integration, etc.)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>tests/unit/infrastructure/cache/      → 10+ (disk, redis_cluster, tenant_wrapper, lru_cache, cache_invalidator)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>tests/unit/services/ai/cache/         → 1+ (l3_retrieval)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>tests/smoke/                          → 1 (semantic_cache)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>tests/chaos/                          → 1 (cache_chain_chaos)
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>tests/cache/                          → 2 (tenant_isolation, redis_cluster)
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>─────────────────────────────────────────────
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>TOTAL: ~73 test files, 250+ tests
+</span></code></pre></div>
+<h3 id="5-ci-gates">5. CI gates<a class="headerlink" href="#5-ci-gates" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Файл</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer-check (services → core)</td>
+<td><code>tools/check_layers.py</code></td>
+<td>✅ PASS для core/cache</td>
+</tr>
+<tr>
+<td>Stdlib logging check</td>
+<td><code>tools/audit_stdlib_logging.py</code></td>
+<td>✅ PASS (cycle 160)</td>
+</tr>
+<tr>
+<td>Module size check</td>
+<td><code>tools/checks/check_module_size.py</code></td>
+<td>✅ PASS (все модули &lt;500 LOC, facade.py 399 — borderline)</td>
+</tr>
+<tr>
+<td>Backend tests</td>
+<td><code>pytest tests/unit/infrastructure/cache/backends/</code></td>
+<td>✅ PASS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6">6. Известные неконсистентности (для будущих циклов)<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Два <code>UnifiedCacheFacade</code></strong> — главная неконсистентность. ADR-0352.</li>
+<li>✅ <strong>RESOLVED (cycle 164)</strong>: <code>DiskCacheFacade</code> (core) удалена как dead code.
+   Disk-tier теперь ТОЛЬКО через <code>DiskCacheBackend</code> (infrastructure). CI guard
+   <code>tools/checks/check_cache_facade_uniqueness.py</code> добавлен — запрещает
+   <code>class DiskCacheFacade</code> за пределами infrastructure/.</li>
+<li>✅ <strong>RESOLVED (cycle 164)</strong>: <code>cache_expire_seconds</code> мигрирован из
+   <code>RedisSettings</code> → <code>CacheSettings</code> (CACHE concern, не redis-специфичный).
+   <code>RedisSettings.cache_expire_seconds</code> остался как deprecated @property
+   (backward-compat). Decorator + config_profiles/base.yml обновлены.
+   Тесты: <code>tests/unit/core/config/services/test_cache_expire_seconds_migration.py</code>.</li>
+<li>✅ <strong>CLARIFIED (cycle 164)</strong>: Три memory-класса в разных слоях с разными ролями
+   — <strong>intentional design</strong>, не consolidation issue:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Layer</th>
+<th>Interface</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MemoryCacheFacade</code></td>
+<td>core/cache/</td>
+<td><code>UnifiedCacheFacade</code> ABC</td>
+<td>DI fallback chain (<code>get_cache_facade</code>) + <code>FallbackCacheFacade</code> chain</td>
+</tr>
+<tr>
+<td><code>MemoryBackend</code></td>
+<td>infrastructure/cache/</td>
+<td><code>CacheBackend</code> interface</td>
+<td>L1/L2 of services.UnifiedCacheFacade 3-tier (primary/memory/disk)</td>
+</tr>
+<tr>
+<td><code>LruMemoryCache</code></td>
+<td>infrastructure/cache/</td>
+<td>duck-typed</td>
+<td>L1 of RAG 3-tier router (L1 → L2 Redis → L3 Qdrant) with prometheus metrics</td>
+</tr>
+</tbody>
+</table>
+<p>These serve different abstraction levels and SHOULD remain separate.
+   <code>MemoryCacheFacade</code> имеет tag invalidation (отсутствует в <code>MemoryBackend</code>),
+   <code>MemoryBackend</code> имеет <code>delete_pattern</code> (отсутствует в <code>MemoryCacheFacade</code>),
+   <code>LruMemoryCache</code> имеет prometheus metrics + Any types (для RAG embeddings).</p>
+<p>Подробнее: см. ADR-0352 Stage 6 + <code>tests/unit/cache/test_three_memory_roles.py</code>.
+5. (бывший #4) ~~<code>cache_expire_seconds</code> в <code>RedisSettings</code>~~ — RESOLVED cycle 164.
+   cache-параметр, а не Redis-специфичный). Возможно стоит перенести в
+   <code>CacheSettings</code> (требует миграции).
+5. <strong><code>CacheSettings.max_connections</code></strong> отсутствует, хотя <code>RedisSettings.max_connections</code>
+   есть. Дублирование конфига. Требует решения.</p>
+<h3 id="7">7. Сводка изменений (этот коммит)<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Изменение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/core/config/services/cache.py</code></td>
+<td>Добавлены <code>disk_fallback_path</code> и <code>disk_fallback_enabled</code></td>
+</tr>
+<tr>
+<td><code>src/backend/plugins/composition/service_setup.py</code></td>
+<td>Убран <code>getattr</code>-fallback, использован <code>cache_settings.disk_fallback_path</code></td>
+</tr>
+<tr>
+<td><code>docs/cache/CACHE_AUDIT_2026-10-20.md</code></td>
+<td>Новый документ (этот файл)</td>
+</tr>
+<tr>
+<td><code>docs/adr/0352-cache-facade-duplication.md</code></td>
+<td>Новый ADR — two-facade unification plan</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/config/services/test_cache_disk_fallback_settings.py</code></td>
+<td>Новый — smoke test settings</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/cache/test_facade_audit.py</code></td>
+<td>Новый — dual-facade existence smoke test</td>
+</tr>
+<tr>
+<td><code>CHANGELOG.md</code></td>
+<td>Запись о cycle 163</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-deferred">8. Что НЕ сделано (deferred)<a class="headerlink" href="#8-deferred" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Полная унификация двух <code>UnifiedCacheFacade</code></strong> — слишком крупный refactor,
+  требует отдельного wave (Dev2). См. ADR-0352.</li>
+<li>✅ <strong><code>DiskCacheFacade</code> consolidation</strong> — RESOLVED cycle 164 (удалена).</li>
+<li>✅ <strong><code>cache_expire_seconds</code> миграция</strong> — RESOLVED cycle 164 (мигрирован).</li>
+</ul>
+<h3 id="9-cycle-164-resolved-deferred-items-this-commit-set">9. Cycle 164 — RESOLVED deferred items (this commit set)<a class="headerlink" href="#9-cycle-164-resolved-deferred-items-this-commit-set" title="Permanent link">&para;</a></h3>
+<p><strong>ADR-0352 deferred items, выполненные в cycle 164:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DiskCacheFacade vs DiskCacheBackend</td>
+<td>✅ RESOLVED</td>
+<td>DiskCacheFacade (core) удалена. DiskCacheBackend (infrastructure) — единственный disk-tier. CI guard добавлен.</td>
+</tr>
+<tr>
+<td><code>cache_expire_seconds</code> миграция</td>
+<td>✅ RESOLVED</td>
+<td>Поле перенесено из RedisSettings в CacheSettings. Decorator + config_profiles/base.yml обновлены. RedisSettings.cache_expire_seconds сохранён как deprecated @property.</td>
+</tr>
+</tbody>
+</table>
+<p>Refs: ADR-0352, cycle 163 cache audit, cycle 164 consolidation</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

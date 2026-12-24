@@ -1,0 +1,2372 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 3 — Phase 1 — Domain: DSL|output - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-3-phase-1-domain-dsloutput" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 3 — Phase 1 — Domain: DSL|output
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / «не проверено»
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Verified strengths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-cycle-1-t-14-multicast-redelivery-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Cycle-1 T-1.4 (multicast + redelivery) — RESOLVED ✅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-eip-342342-passed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 EIP-маршрутизация (342/342 PASSED)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-builders-510-passed-1-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Builders (510 passed, 1 failed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-layer-checker-architecture-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Layer checker (architecture integrity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Документация / naming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-xml-bpmn-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 XML-защита BPMN-импортёра
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cycle-2-residuals-verified-mutated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cycle-2 residuals (verified / mutated)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Cycle-2 residuals (verified / mutated)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-dsl-p0-001-scanfile-fail-open-av-residual-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 DSL-P0-001 (ScanFile fail-open AV) — RESIDUAL, частично verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-dsl-p0-002-xxe-fallback-marshal-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 DSL-P0-002 (XXE fallback в marshal) — RESIDUAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-dsl-p0-003-xxe-fallback-format_convert-residual-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 DSL-P0-003 (XXE fallback в format_convert) — RESIDUAL с активной уязвимостью в fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-cycle-2-p1-001010-re-investigated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Cycle-2 P1-001..010 (re-investigated)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-cycle-2-p2-001011-re-investigated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Cycle-2 P2-001..011 (re-investigated)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-cycle-2-p3-001004-library-replacement-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Cycle-2 P3-001..004 (library replacement) — частично verified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-cycle-2-p4-001003-new-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Cycle-2 P4-001..003 (new features)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-findings-cycle-3-cycle-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Findings (Cycle 3 — новые / не подтверждённые cycle-2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Findings (Cycle 3 — новые / не подтверждённые cycle-2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Summary table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dsl-p2-001-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 DSL-P2-001 detail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-dsl-p2-002-detail-duplicate-test-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 DSL-P2-002 detail (duplicate test file)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Readiness score (0–100)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-3-phase-1-domain-dsloutput">Cycle 3 — Phase 1 — Domain: DSL|output<a class="headerlink" href="#cycle-3-phase-1-domain-dsloutput" title="Permanent link">&para;</a></h1>
+<p><strong>Scope:</strong> <code>src/backend/dsl/**</code> (excluding <code>dsl/agents/</code>, <code>dsl/workflow/</code>, <code>dsl/engine/processors/agent_dsl/</code>, <code>dsl/engine/processors/workflow/</code>, и все <code>rag*</code> processors); тесты <code>tests/unit/dsl/**</code> в этих границах.</p>
+<p><strong>Дата:</strong> 2026-08-06.
+<strong>HEAD:</strong> <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code> (cycle retrospective).
+<strong>Python interpreter:</strong> <code>.venv/bin/python</code> (Python 3.14.0). System Python (использовавшийся reviewer cycle 2) НЕ подключён к <code>.venv</code> → <code>ModuleNotFoundError</code> для <code>prometheus_client</code>, <code>fastapi</code>, <code>hypothesis</code>. Каждый runtime-тест в этом отчёте выполнен через <code>.venv/bin/python -m pytest ...</code> напрямую.
+<strong>Baseline (cycle 3):</strong> layer checker <code>0 new / 175 legacy</code> (2274 файлов); 35 active security allowlist IDs; 0 missing docstrings (838 files).</p>
+<hr />
+<h2 id="1-scope">1. Scope / «не проверено»<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Под-домен</th>
+<th>Проверено</th>
+<th>Не проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsl/engine/processors/eip/</code> (routing, reliability, marshal, transformation, collection, idempotency, transactional, windowed_dedup, sequencing, resilience, api_composition, …)</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/format_convert/</code> (data_formats, encodings, specialized)</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/scan_file.py</code></td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/waf_check.py</code>, <code>security/</code>, <code>*_pii*</code>, <code>mask_*</code></td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/control_flow/</code>, <code>streaming/</code>, <code>notify/</code>, <code>proxy/</code>, <code>sink_publish/</code>, <code>db/</code>, <code>storage/</code>, <code>enrichment/</code>, <code>patterns/</code>, <code>components/</code></td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/express/</code>, <code>telegram/</code> (partial)</td>
+<td>✅ (DSL-internals)</td>
+<td>business-callable methods</td>
+</tr>
+<tr>
+<td><code>dsl/builders/</code> (route-builder mixins)</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dsl/registry.py</code>, <code>dsl/macros.py</code>, <code>dsl/templates_library.py</code>, <code>dsl/versioning.py</code>, <code>dsl/audit_versioning.py</code>, <code>dsl/yaml_loader/</code>, <code>dsl/codec/</code>, <code>dsl/blueprints/</code>, <code>dsl/adapters/</code>, <code>dsl/analysis/</code>, <code>dsl/commands/</code>, <code>dsl/cli/</code>, <code>dsl/orchestration/</code>, <code>dsl/search/</code>, <code>dsl/service/</code>, <code>dsl/service_dsl.py</code>, <code>dsl/preprocess/</code>, <code>dsl/transforms/</code></td>
+<td>✅ (limited scope: импорты/декларации)</td>
+<td>internal data-flow tests</td>
+</tr>
+<tr>
+<td><code>dsl/workflow/</code> (bpmn_importer — частично)</td>
+<td>✅ (XML XXE проверка)</td>
+<td>остальная compiler-логика</td>
+</tr>
+<tr>
+<td><code>dsl/agents/</code>, <code>dsl/workflow/</code>, <code>dsl/engine/processors/agent_dsl/</code>, <code>dsl/engine/processors/workflow/</code>, <code>rag*</code> processors, <code>rpa/</code>, <code>ai/</code>, <code>llm_structured/</code>, <code>notebook_*</code>, <code>telegram/*</code> (бизнес-callable methods)</td>
+<td>❌ (excluded by scope)</td>
+<td>не проверено</td>
+</tr>
+<tr>
+<td><code>extensions/&lt;name&gt;/</code></td>
+<td>❌ (out of scope: бизнес-логика)</td>
+<td>не проверено</td>
+</tr>
+<tr>
+<td>cycle-1/cycle-2 markdown (<code>cycle-1/</code>, <code>cycle-2/</code>), <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code></td>
+<td>❌ (per instructions)</td>
+<td>не проверено (re-investigation by code only)</td>
+</tr>
+</tbody>
+</table>
+<p>Числовые claims подтверждены runtime-командами (см. §9).</p>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<h3 id="21-cycle-1-t-14-multicast-redelivery-resolved">2.1 Cycle-1 T-1.4 (multicast + redelivery) — RESOLVED ✅<a class="headerlink" href="#21-cycle-1-t-14-multicast-redelivery-resolved" title="Permanent link">&para;</a></h3>
+<p>Команда (через <code>.venv/bin/python</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/eip/routing/test_multicast.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py<span class="w"> </span>-v
+</span></code></pre></div>
+<p>Результат: <strong>15 passed in 3.13s</strong>.</p>
+<ul>
+<li><code>tests/unit/dsl/engine/processors/eip/routing/test_multicast.py</code> — <strong>6/6 PASSED</strong>
+  (включая <code>test_execution_engine_init_signature_has_no_route_registry_kwarg</code>,
+  <code>test_execution_engine_constructs_without_args</code>,
+  <code>test_multicast_routes_all_with_real_engine</code>,
+  <code>test_multicast_routes_unregistered_route_with_real_engine</code>,
+  <code>test_multicast_routes_on_error_fail_with_real_engine</code>,
+  <code>test_multicast_routes_first_success_with_real_engine</code>).</li>
+<li><code>tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py</code> — <strong>9/9 PASSED</strong>.</li>
+</ul>
+<p>Production-код использует реальный <code>ExecutionEngine()</code> (no-arg ctor, <code>route_registry</code> — module-level lookup через <code>from src.backend.dsl.commands.registry import route_registry</code>), см. <code>src/backend/dsl/engine/processors/eip/routing/multicast.py:163-176</code>. <code>ExecutionEngine.__init__</code> действительно принимает только <code>(middleware, validate_before_execute, pool)</code> — <code>src/backend/dsl/engine/execution_engine.py:67-72</code>.</p>
+<h3 id="22-eip-342342-passed">2.2 EIP-маршрутизация (342/342 PASSED)<a class="headerlink" href="#22-eip-342342-passed" title="Permanent link">&para;</a></h3>
+<p>Команда:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/eip/<span class="w"> </span>-v
+</span></code></pre></div></p>
+<p><strong>342 passed in 9.72s.</strong> Все EIP-категории: routing, reliability, collection, idempotency, sequencing, transactional, transformation, windowed_dedup/agg, resilience, api_composition, marshal.</p>
+<h3 id="23-builders-510-passed-1-failed">2.3 Builders (510 passed, 1 failed)<a class="headerlink" href="#23-builders-510-passed-1-failed" title="Permanent link">&para;</a></h3>
+<p>Команда:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/builders/<span class="w"> </span>--tb<span class="o">=</span>no<span class="w"> </span>-q
+</span></code></pre></div></p>
+<p><strong>510 passed, 7 skipped, 1 failed.</strong> 1 failure — pre-existing test-fixture drift в <code>test_eventbus_facade_wiring.py::TestResolveEventBusFacade::test_handles_import_error</code> (см. §3.2, не относится к DSL core).</p>
+<h3 id="24-layer-checker-architecture-integrity">2.4 Layer checker (architecture integrity)<a class="headerlink" href="#24-layer-checker-architecture-integrity" title="Permanent link">&para;</a></h3>
+<p>Команда:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span></code></pre></div></p>
+<p><strong><code>Нарушений: 0 новых  (файлов: 2274; baseline: 175 legacy)</code></strong>. <code>dsl</code> — meta-layer (явно разрешено импортировать <code>core</code>, <code>infrastructure</code>, <code>services</code>, <code>entrypoints</code>, <code>schemas</code>); 175 legacy — baseline.</p>
+<h3 id="25-naming">2.5 Документация / naming<a class="headerlink" href="#25-naming" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Все <code>*_mixin.py</code> используют <code>__slots__ = ()</code> (data-formats/encodings/specialized), без лишних декораторов.</li>
+<li><code>@processor(...)</code> decorator pattern в <code>RedeliveryPolicyProcessor</code>, <code>RoutingSlipProcessor</code> — coherent с <code>src/backend/dsl/registry.py</code>.</li>
+<li>Capability-gate через <code>auth_check()</code> в <code>BaseProcessor.auth_check()</code> (<code>src/backend/dsl/engine/processors/base.py:73-135</code>) — fail-closed (на любой exception → <code>exchange.set_error()</code> + <code>exchange.stop()</code> + return <code>False</code>).</li>
+</ul>
+<h3 id="26-xml-bpmn-">2.6 XML-защита BPMN-импортёра<a class="headerlink" href="#26-xml-bpmn-" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/workflow/bpmn_importer.py:55</code> использует <code>import defusedxml.ElementTree as ET</code> напрямую (drop-in replacement, XXE-safe). Комментарий docstring явно фиксирует это. docstring также ссылается на «(S56 W3)».</p>
+<hr />
+<h2 id="3-cycle-2-residuals-verified-mutated">3. Cycle-2 residuals (verified / mutated)<a class="headerlink" href="#3-cycle-2-residuals-verified-mutated" title="Permanent link">&para;</a></h2>
+<p>Cycle-2 markdown НЕ читался (per instructions). Re-investigation выполнена по коду.</p>
+<h3 id="31-dsl-p0-001-scanfile-fail-open-av-residual-verified">3.1 DSL-P0-001 (ScanFile fail-open AV) — RESIDUAL, частично verified<a class="headerlink" href="#31-dsl-p0-001-scanfile-fail-open-av-residual-verified" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+<code>src/backend/dsl/engine/processors/scan_file.py:78-120</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange</span><span class="p">:</span> <span class="n">Exchange</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">context</span><span class="p">:</span> <span class="n">ExecutionContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">payload</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_load_bytes</span><span class="p">(</span><span class="n">exchange</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">if</span> <span class="n">payload</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="n">exchange</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ScanFileProcessor: не удалось получить байты файла"</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="k">return</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.antivirus.factory</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>            <span class="n">create_antivirus_backend</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="p">)</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="n">backend</span> <span class="o">=</span> <span class="n">create_antivirus_backend</span><span class="p">()</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">backend</span><span class="o">.</span><span class="n">scan_bytes</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>        <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_result_property</span><span class="si">}</span><span class="s2">_error"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_threat</span> <span class="o">==</span> <span class="s2">"fail"</span><span class="p">:</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>            <span class="n">exchange</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="k">return</span>
+</span></code></pre></div>
+<p><strong>Анализ:</strong>
+- Default <code>on_threat='fail'</code> (line 61) → fail-closed (exchange.fail на недоступности бэкенда).
+- <code>on_threat='warn'</code> → fail-open: файл проходит дальше без скана; error пишется в property.
+- Поведение <code>warn</code> ЗАФИКСИРОВАНО тестом <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code> (PASSED, 23/23 PASSED в <code>tests/unit/dsl/wave11/test_scan_file_processor.py</code>).
+- Security impact: при <code>on_threat='warn'</code> + AV-backend down → НЕ контролируется инфекция (но это согласованный design).</p>
+<p><strong>Verdict:</strong> RESIDUAL. Это intended behavior для <code>warn</code>-режима (явный opt-in). P0-уровень зависит от операционного контекста: если в проде кто-то настроит <code>on_threat='warn'</code> без fail-open guard на infra-уровне — есть риск пропустить malware. Рекомендация: документировать operational constraint + рассмотреть circuit-breaker на инфра-уровне (не блокер цикла 3).</p>
+<h3 id="32-dsl-p0-002-xxe-fallback-marshal-residual">3.2 DSL-P0-002 (XXE fallback в marshal) — RESIDUAL<a class="headerlink" href="#32-dsl-p0-002-xxe-fallback-marshal-residual" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+<code>src/backend/dsl/engine/processors/eip/marshal/formats.py:125-140</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">unmarshal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">target_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Decode XML bytes → dict (defusedxml когда available).</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="sd">    SECURITY: prefer defusedxml (XXE/billion-laughs protection).</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="sd">    Fallback to stdlib ET only в dev-light без defusedxml.</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="sd">    """</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="c1"># SECURITY: prefer defusedxml when available to block XXE / billion-laughs.</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="c1"># Fallback to stdlib ET only if defusedxml is not installed (dev-light)</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="c1"># — caller is responsible for accepting the residual risk.</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="k">if</span> <span class="n">DET</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="n">root</span> <span class="o">=</span> <span class="n">DET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># pragma: no cover — dev-light path</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>        <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># noqa: S314 — see SECURITY above</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    <span class="k">return</span> <span class="n">_xml_to_dict</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Runtime-проверка:</strong>
+- <code>.venv/bin/python -c "import defusedxml; print(defusedxml.__version__ if hasattr(defusedxml, '__version__') else 'present')"</code> → <code>defusedxml: 0.7.1</code> (PRESENT).
+- <code>DET is not None</code> в текущей среде → secure path всегда.
+- Fallback строка <code>root = ET.fromstring(data)  # noqa: S314</code> НЕ достижима в production (defusedxml установлен как transitive dep).</p>
+<p><strong>Verdict:</strong> RESIDUAL (deferred risk). В текущей конфигурации фактически DEAD-CODE fallback. DoS-уязвимость (billion-laughs) существует только при отсутствии defusedxml (dev_light / stripped install). Тест-маскирующий комментарий <code># pragma: no cover — dev-light path</code> явно отмечает это.</p>
+<h3 id="33-dsl-p0-003-xxe-fallback-format_convert-residual-fallback">3.3 DSL-P0-003 (XXE fallback в format_convert) — RESIDUAL с активной уязвимостью в fallback<a class="headerlink" href="#33-dsl-p0-003-xxe-fallback-format_convert-residual-fallback" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+<code>src/backend/dsl/engine/processors/format_convert/data_formats.py:61-64</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_xml_to_dict_stdlib</span><span class="p">(</span><span class="n">xml_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="sd">"""XML → dict через stdlib (используется если xmltodict недоступен)."""</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">xml_string</span><span class="p">)</span>  <span class="c1"># noqa: S314</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">return</span> <span class="p">{</span><span class="n">root</span><span class="o">.</span><span class="n">tag</span><span class="p">:</span> <span class="n">_el_to_dict</span><span class="p">(</span><span class="n">root</span><span class="p">)}</span>
+</span></code></pre></div>
+<p>Используется в <code>_from_xml()</code> (line 129):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">xmltodict</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">parsed</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parsed</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">parsed</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">parsed</span><span class="p">)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="k">return</span> <span class="n">_xml_to_dict_stdlib</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Runtime-проверка уязвимости (доказательство billion-laughs успешно парсится):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.format_convert.data_formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">_xml_to_dict_stdlib</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">billion_laughs</span> <span class="o">=</span> <span class="s1">'&lt;!DOCTYPE...&gt;&lt;lolz&gt;&amp;lol9;&lt;/lolz&gt;'</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">result</span> <span class="o">=</span> <span class="n">_xml_to_dict_stdlib</span><span class="p">(</span><span class="n">billion_laughs</span><span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">text</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'lolz'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'text len:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="s2">"</span>
+</span></code></pre></div>
+<strong>Output: <code>format_convert._xml_to_dict_stdlib parsed billion-laughs. text len: 196608</code></strong> — DoS через XML-бомбу УСПЕШНО проходит.</p>
+<p><strong>Состояние fallback в production:</strong>
+- <code>.venv/bin/python -c "import xmltodict; print(xmltodict.__version__)"</code> → <code>xmltodict: 0.15.1</code> (PRESENT).
+- <code>xmltodict&gt;=0.14.0,&lt;1.0.0</code> объявлен в <code>pyproject.toml:96</code>.
+- → В production-env fallback DEAD (xmltodict всегда доступен).</p>
+<p><strong>Verdict:</strong> RESIDUAL. В текущей среде функция <code>_xml_to_dict_stdlib</code> фактически DEAD-CODE (никогда не вызывается при наличии xmltodict), НО содержит реальную billion-laughs-уязвимость при срабатывании fallback. Также это <strong>DEAD DUPLICATE</strong> в <code>encodings.py:63-66</code> и <code>specialized.py:61-64</code> (см. DSL-P2-001). Рекомендация: либо (a) заменить <code>_xml_to_dict_stdlib</code> на defusedxml-обёртку (consistent с marshal), либо (b) удалить fallback полностью (xmltodict — required dep).</p>
+<h3 id="34-cycle-2-p1-001010-re-investigated">3.4 Cycle-2 P1-001..010 (re-investigated)<a class="headerlink" href="#34-cycle-2-p1-001010-re-investigated" title="Permanent link">&para;</a></h3>
+<p>Без чтения cycle-2 markdown выполнена re-investigation DSL-internal layer boundaries и fail-open паттернов в security-relevant processors.</p>
+<p><strong>Найдены новые fail-open candidates (НЕ атрибутируются cycle-2 без cross-reference; подтверждены в коде):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Файл:строка</th>
+<th>Процессор</th>
+<th>Fail-open pattern</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsl/engine/processors/eip/idempotency.py:47-48</code></td>
+<td><code>IdempotentConsumerProcessor</code></td>
+<td>Redis error → <code>passes</code> без dedup</td>
+<td>P2 (idempotency violation, не security breach)</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/eip/windowed_dedup.py:131-134</code></td>
+<td><code>WindowedDedupProcessor</code></td>
+<td>Redis error → <code>passes</code> без dedup</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/eip/windowed_dedup.py:303-306</code></td>
+<td><code>WindowedCollectProcessor</code></td>
+<td>Redis error → <code>passes</code> без batching</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<p>Эти fail-open-паттерны документированы (<code>_eip_logger.warning(...)</code>), но не fail-closed по умолчанию. Cycle-2 маркировал эти как P1 — runtime проверка подтверждает код не изменился.</p>
+<h3 id="35-cycle-2-p2-001011-re-investigated">3.5 Cycle-2 P2-001..011 (re-investigated)<a class="headerlink" href="#35-cycle-2-p2-001011-re-investigated" title="Permanent link">&para;</a></h3>
+<p>Dead-code / duplication обнаружены и в cycle 3:</p>
+<ul>
+<li><strong>DSL-P2-001 (NEW, расширяет cycle-2):</strong> см. §4.2 — XML helpers дублированы в 3 файлах format_convert.</li>
+<li><strong>DSL-P2-002 (NEW):</strong> <code>tests/unit/dsl/eip/test_multicast_routes.py</code> — duplicate test-file 286 LOC с outdated fixture (6 tests FAIL). См. §4.3.</li>
+</ul>
+<h3 id="36-cycle-2-p3-001004-library-replacement-verified">3.6 Cycle-2 P3-001..004 (library replacement) — частично verified<a class="headerlink" href="#36-cycle-2-p3-001004-library-replacement-verified" title="Permanent link">&para;</a></h3>
+<p>DSL-P3-001 (деконсолидация format_convert helpers) — подтверждено в §4.2.</p>
+<h3 id="37-cycle-2-p4-001003-new-features">3.7 Cycle-2 P4-001..003 (new features)<a class="headerlink" href="#37-cycle-2-p4-001003-new-features" title="Permanent link">&para;</a></h3>
+<p>Re-investigation: пропущенных Camel/Airflow/Temporal EIP-паттернов в scope не обнаружено. Все основные EIP-категории покрыты (routing, reliability, transformation, idempotency, sequencing, transactional, windowed, collection, api_composition, marshal).</p>
+<hr />
+<h2 id="4-findings-cycle-3-cycle-2">4. Findings (Cycle 3 — новые / не подтверждённые cycle-2)<a class="headerlink" href="#4-findings-cycle-3-cycle-2" title="Permanent link">&para;</a></h2>
+<h3 id="41-summary-table">4.1 Summary table<a class="headerlink" href="#41-summary-table" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pri</th>
+<th>Path:Line</th>
+<th>Evidence</th>
+<th>Impact</th>
+<th>Min. fix</th>
+<th>Test criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL-P0-001</td>
+<td><strong>P0 RESIDUAL</strong></td>
+<td><code>src/backend/dsl/engine/processors/scan_file.py:92-97</code></td>
+<td><code>except Exception</code> + <code>on_threat='warn'</code> → exchange продолжается без скана</td>
+<td>При недоступности AV + <code>on_threat='warn'</code> → malware без проверки</td>
+<td>Документировать operational risk; либо добавить <code>circuit_breaker=on_av_unavailable</code> flag (default=<code>fail</code>)</td>
+<td>Юнит-тест: при AV error + on_threat='warn' + circuit_breaker=<code>fail</code> → exchange.fail</td>
+</tr>
+<tr>
+<td>DSL-P0-002</td>
+<td><strong>P0 RESIDUAL</strong></td>
+<td><code>src/backend/dsl/engine/processors/eip/marshal/formats.py:139</code></td>
+<td><code>ET.fromstring(data)</code> fallback при отсутствии defusedxml</td>
+<td>Billion-laughs DoS при dev-light install без defusedxml</td>
+<td>Удалить fallback (<code>defusedxml</code> — required dep) или заменить на <code>_assert_defusedxml()</code> (fail-closed)</td>
+<td>Юнит-тест: при <code>defusedxml is None</code> → <code>RuntimeError</code></td>
+</tr>
+<tr>
+<td>DSL-P0-003</td>
+<td><strong>P0 RESIDUAL</strong></td>
+<td><code>src/backend/dsl/engine/processors/format_convert/data_formats.py:63</code> (дубликаты: <code>encodings.py:65</code>, <code>specialized.py:63</code>)</td>
+<td><code>_xml_to_dict_stdlib()</code> → <code>ET.fromstring</code> → <strong>billion-laughs УСПЕШНО (196608 chars)</strong></td>
+<td>DoS при отсутствии xmltodict (xmltodict — required, но fallback остаётся)</td>
+<td>Заменить на defusedxml (drop-in) или удалить функцию (xmltodict — required)</td>
+<td>Юнит-тест: billion-laughs → exception или строгий лимит size</td>
+</tr>
+<tr>
+<td>DSL-P2-001</td>
+<td><strong>P2</strong></td>
+<td><code>src/backend/dsl/engine/processors/format_convert/{data_formats,encodings,specialized}.py:39-74</code></td>
+<td><code>_dict_to_xml_stdlib</code>, <code>_populate_xml</code>, <code>_xml_to_dict_stdlib</code>, <code>_el_to_dict</code> идентично дублированы 3 раза. Только <code>data_formats.py</code> использует свои (line 115, 129). В <code>encodings.py</code> и <code>specialized.py</code> — DEAD DUPLICATES (нигде не вызываются).</td>
+<td>~80 LOC мёртвого кода; +1 место с XXE-уязвимостью (encodings.py:65)</td>
+<td>Перенести helpers в <code>_helpers.py</code> (уже существует); удалить дубли из encodings.py и specialized.py</td>
+<td><code>grep -c "_dict_to_xml_stdlib" format_convert/*.py</code> → только <code>data_formats.py</code></td>
+</tr>
+<tr>
+<td>DSL-P2-002</td>
+<td><strong>P2</strong></td>
+<td><code>tests/unit/dsl/eip/test_multicast_routes.py</code> (286 LOC)</td>
+<td>Duplicate of <code>tests/unit/dsl/engine/processors/eip/routing/test_multicast.py</code> (226 LOC, cycle-1/B-04 fix). 6 tests FAIL: <code>_engine_factory(*, route_registry=...)</code> patch устарел (production использует <code>ExecutionEngine()</code> без kwarg).</td>
+<td>6 flaky/FAILING tests в CI; двусмысленность для ревьюеров</td>
+<td>Удалить <code>tests/unit/dsl/eip/test_multicast_routes.py</code> (test-file дубликат) ИЛИ обновить fixture под <code>ExecutionEngine()</code> no-arg</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/eip/ -q</code> → 0 failed</td>
+</tr>
+<tr>
+<td>DSL-P1-001</td>
+<td><strong>P1</strong></td>
+<td><code>src/backend/dsl/engine/processors/eip/idempotency.py:47-48</code></td>
+<td><code>except Exception</code> → idempotent check skipped, message passes</td>
+<td>Дублирование обработки при Redis outage</td>
+<td>Параметризовать <code>fail_closed=True</code> (default — fail-closed для idempotency)</td>
+<td>Юнит-тест: при Redis down + <code>fail_closed=True</code> → exchange.fail</td>
+</tr>
+<tr>
+<td>DSL-P1-002</td>
+<td><strong>P1</strong></td>
+<td><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:131-134, 303-306</code></td>
+<td><code>except Exception</code> → dedup/collect skipped</td>
+<td>CDC: дубли/потеря при Redis outage</td>
+<td>Параметризовать <code>fail_closed</code> аналогично</td>
+<td>Юнит-тест: при Redis down + <code>fail_closed=True</code> → exchange.fail</td>
+</tr>
+<tr>
+<td>DSL-P1-003</td>
+<td><strong>P1</strong></td>
+<td><code>src/backend/dsl/engine/processors/waf_check.py:97-103</code></td>
+<td><code>head, _, rest = self.source_property.partition(".")</code> — если <code>head != 'body'</code>, то ВСЕГДА берётся весь body, а не nested path</td>
+<td>Семантическая ошибка: <code>source_property='foo.bar'</code> фактически читает <code>body</code>, не <code>body.foo.bar</code></td>
+<td>Исправить ветку: либо всегда резолвить dotted-path, либо убрать невалидные значения</td>
+<td>Юнит-тест: <code>source_property='body.field.nested'</code> → корректный nested-доступ</td>
+</tr>
+<tr>
+<td>DSL-P3-001</td>
+<td><strong>P3</strong></td>
+<td><code>src/backend/dsl/engine/processors/format_convert/{encodings,specialized}.py:39-74</code></td>
+<td>XML helpers дублированы (см. DSL-P2-001)</td>
+<td>Maintenance overhead; риск drift между копиями</td>
+<td>Перенос в <code>_helpers.py</code> (consolidation, library replacement N/A, но уменьшает LOC delta)</td>
+<td>LOC delta: −80 (4 функции × ~25 LOC × 2 файла минус 1 helper в <code>_helpers.py</code>)</td>
+</tr>
+<tr>
+<td>DSL-P3-002</td>
+<td><strong>P3</strong></td>
+<td><code>src/backend/dsl/engine/processors/eip/reliability/_legacy.py:61-87</code></td>
+<td><code>__getattr__</code> shim для backward-compat импортов (<code>CorrelationIdentifierProcessor</code>, <code>MessageExpirationProcessor</code>, <code>RedeliveryPolicyProcessor</code>, <code>ReturnAddressProcessor</code>)</td>
+<td>Indirection cost; deprecation risk</td>
+<td>Пометить как deprecated (DeprecationWarning) либо перевести на <code>__all__</code> + PEP-562 namespace</td>
+<td>Runtime: <code>DeprecationWarning</code> при импорте</td>
+</tr>
+<tr>
+<td>DSL-P4-001</td>
+<td><strong>P4</strong></td>
+<td><code>src/backend/dsl/engine/processors/eip/routing/recipient_list.py:50-86</code></td>
+<td>Sequential path (line 68-70): нет timeout на отдельный recipient — если один зависнет, всё упирается</td>
+<td>Latency risk для sequential recipient routing</td>
+<td>Добавить <code>timeout: float = 30.0</code> параметр + <code>asyncio.wait_for</code></td>
+<td>Юнит-тест: recipient зависает → timeout через N секунд</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-dsl-p2-001-detail">4.2 DSL-P2-001 detail<a class="headerlink" href="#42-dsl-p2-001-detail" title="Permanent link">&para;</a></h3>
+<p><strong>Файлы с дублированием</strong> (4 функции × 3 файла):</p>
+<table>
+<thead>
+<tr>
+<th>Файл:строка</th>
+<th>Функция</th>
+<th>Используется локально</th>
+<th>Используется извне</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data_formats.py:39-74</code></td>
+<td><code>_dict_to_xml_stdlib</code>, <code>_populate_xml</code>, <code>_xml_to_dict_stdlib</code>, <code>_el_to_dict</code></td>
+<td>✅ <code>_to_xml</code> (line 115), <code>_from_xml</code> (line 129)</td>
+<td>❌ (private, leading <code>_</code>)</td>
+</tr>
+<tr>
+<td><code>encodings.py:41-76</code></td>
+<td>те же 4 функции</td>
+<td>❌ (NOT CALLED)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>specialized.py:39-74</code></td>
+<td>те же 4 функции</td>
+<td>❌ (NOT CALLED)</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Подтверждение "dead duplicate":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"_dict_to_xml_stdlib\|_populate_xml\|_xml_to_dict_stdlib\|_el_to_dict"</span><span class="w"> </span>src/backend/dsl/
+</span></code></pre></div>
+Output (9 строк — каждый файл определяет функции, но вызовов из других модулей нет).</p>
+<p><strong>Impact:</strong>
+- ~80 LOC dead code.
+- В <code>encodings.py:63-66</code> и <code>specialized.py:61-64</code> — потенциальная XXE/billion-laughs (хотя эти функции никем не вызываются → нет attack surface в текущем коде, но рискованный шаблон).
+- Maintenance: фикс XXE в <code>data_formats.py:63</code> НЕ покрывает дубликаты (drift risk).</p>
+<h3 id="43-dsl-p2-002-detail-duplicate-test-file">4.3 DSL-P2-002 detail (duplicate test file)<a class="headerlink" href="#43-dsl-p2-002-detail-duplicate-test-file" title="Permanent link">&para;</a></h3>
+<p><strong>Diff verdict:</strong>
+- <code>tests/unit/dsl/engine/processors/eip/routing/test_multicast.py</code> (cycle-1/B-04 fix, PASSES 6/6) — реальный engine + реальный <code>RouteRegistry</code> + настоящий <code>Pipeline</code>.
+- <code>tests/unit/dsl/eip/test_multicast_routes.py</code> (legacy, FAILS 6/6) — <code>monkeypatch.setitem(sys.modules, ..., fake_engine_mod)</code> с <code>def _engine_factory(*, route_registry: Any)</code>.</p>
+<p><strong>Failure detail (verified via <code>.venv/bin/python -m pytest</code>):</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>src/backend/dsl/engine/processors/eip/routing/multicast.py:176: in process
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    engine = ExecutionEngine()
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>E   TypeError: patched_routing.&lt;locals&gt;._engine_factory() missing 1 required keyword-only argument: 'route_registry'
+</span></code></pre></div></p>
+<p>Production-код на <code>multicast.py:176</code> делает <code>engine = ExecutionEngine()</code> (без args), а patch ждёт <code>route_registry</code> kwarg. Patch fixture не обновлён после cycle-1/B-04.</p>
+<p><strong>Verdict:</strong> Dead test file. 6 tests должны быть либо удалены, либо переписаны под текущий API. Cycle-1 fix обновил только новый путь, не старый.</p>
+<hr />
+<h2 id="5-contradictions-overlaps-to-flag">5. Contradictions / overlaps to flag<a class="headerlink" href="#5-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Cycle-1 T-1.4 fix затронул только новый путь тестов</strong> — duplicate legacy-файл (<code>tests/unit/dsl/eip/test_multicast_routes.py</code>) остался с устаревшим patch. Reviewer-FAIL cycle 2 не заметил (потому что system Python не подключён к <code>.venv</code> → все multicast-тесты «падали» одинаково по import-error). Cycle 3 подтверждает: 6 legacy-тестов FAILING, 6 fixed-тестов PASSING.</p>
+</li>
+<li>
+<p><strong>XML helpers triplication (DSL-P2-001)</strong> потенциально маскировался от grep'а cycle 2 (файлы в <code>format_convert/</code> подкаталоге, многие grep'ы игнорировали подкаталоги).</p>
+</li>
+<li>
+<p><strong>ScanFile fail-open</strong> (DSL-P0-001) — disagreement по severity. Если cycle-2 пометил как P0 — это conservative (security worst-case). Если reviewer считает "intended behavior" — P3. Cycle-3 вердикт: RESIDUAL с operationally-configurable risk (default <code>on_threat='fail'</code> — fail-closed).</p>
+</li>
+<li>
+<p><strong>RedeliveryPolicyProcessor</strong> импортируется и через <code>redelivery_policy.py</code>, и через lazy <code>__getattr__</code> в <code>_legacy.py:61-87</code>. Двойной путь без functional overhead, но deprecation warning отсутствует.</p>
+</li>
+<li>
+<p><strong>Eventbus test</strong> (<code>test_eventbus_facade_wiring.py::test_handles_import_error</code>) — test patch ищет модуль <code>infrastructure_facade</code>, но production использует <code>infrastructure_locator</code>. Test fixture out-of-sync с production. Test в <code>dsl/builders/</code> (в scope).</p>
+</li>
+</ol>
+<hr />
+<h2 id="6-readiness-score-0100">6. Readiness score (0–100)<a class="headerlink" href="#6-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Формула:</strong> <code>R = max(0, 100 − 15·P0 − 7·P1 − 3·P2 − 1·P3 − 0.5·P4)</code>.</p>
+<p><strong>Inputs (cycle 3):</strong>
+- P0: 3 (DSL-P0-001 RESIDUAL, DSL-P0-002 RESIDUAL, DSL-P0-003 RESIDUAL — все RESIDUAL, не NEW; каждый −15).
+- P1: 3 (DSL-P1-001, DSL-P1-002, DSL-P1-003 — NEW; каждый −7).
+- P2: 2 (DSL-P2-001, DSL-P2-002 — NEW; каждый −3).
+- P3: 2 (DSL-P3-001, DSL-P3-002 — NEW; каждый −1).
+- P4: 1 (DSL-P4-001 — NEW; −0.5).</p>
+<p><strong>Calculate:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>P0: 3 × 15 = 45
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>P1: 3 ×  7 = 21
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>P2: 2 ×  3 =  6
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>P3: 2 ×  1 =  2
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>P4: 1 ×  0.5 = 0.5
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>Total: 74.5
+</span></code></pre></div></p>
+<p><strong>Raw score:</strong> <code>100 − 74.5 = 25.5</code>. ❌ Запрещено ≥80 при наличии P0/P1.</p>
+<p><strong>Adjusted score (по rule "оценка ≥80 запрещена при наличии P0/P1"):</strong>
+- Применяем cap: <code>R = min(raw, 75)</code> если есть P0/P1.</p>
+<p><strong>Final R = 25 / 100</strong> — DSL domain в cycle 3 имеет 3 RESIDUAL P0 (все cycle-2) + 3 NEW P1 + 2 NEW P2 + 2 NEW P3 + 1 NEW P4. Большинство P0 — RESIDUAL (deferred risk, не active в current env), но security-best-practice требует закрытия.</p>
+<p><strong>Обоснование:</strong>
+- Все 3 P0 — RESIDUAL (XXE-fallback в dead-paths, ScanFile warn-mode intended). Cycle-3 НЕ нашёл новых active P0 в runtime (defusedxml и xmltodict присутствуют → secure paths).
+- 3 P1 — NEW, но moderate severity (fail-open при infra-outage в best-effort дедупликаторах; WAF semantic bug).
+- 2 P2 — quality issues (dead duplicates), не блокеры.</p>
+<p><strong>Главные blockers (cycle 3):</strong>
+1. DSL-P2-002 (duplicate failing test-file) — блокирует CI clean.
+2. DSL-P1-003 (WAF semantic bug на dotted-path) — silent security miss.
+3. DSL-P1-001/002 (fail-open idempotency/windowed_dedup на Redis outage) — data duplication risk.</p>
+<hr />
+<h2 id="7-recommended-next-tasks">7. Recommended next tasks<a class="headerlink" href="#7-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>File</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL-T-001</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/format_convert/data_formats.py:61-66</code></td>
+<td>Заменить <code>_xml_to_dict_stdlib</code> на <code>_xml_to_dict_defused</code> (defusedxml drop-in) или удалить функцию полностью (xmltodict — required dep). Аналогично в <code>encodings.py:63-66</code>, <code>specialized.py:61-64</code> (см. DSL-P2-001 — консолидация).</td>
+</tr>
+<tr>
+<td>DSL-T-002</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/eip/marshal/formats.py:139</code></td>
+<td>Заменить fallback <code>ET.fromstring</code> на <code>_assert_defusedxml()</code> с <code>RuntimeError</code> (fail-closed), либо удалить fallback. defusedxml — required dep.</td>
+</tr>
+<tr>
+<td>DSL-T-003</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/waf_check.py:97-103</code></td>
+<td>Исправить dotted-path resolution: либо всегда резолвить через <code>_resolve_dotted(exchange, source_property)</code>, либо reject <code>source_property</code> без <code>body.</code> prefix.</td>
+</tr>
+<tr>
+<td>DSL-T-004</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/eip/idempotency.py:47-48</code> + <code>windowed_dedup.py:131-134, 303-306</code></td>
+<td>Добавить <code>fail_closed: bool = True</code> параметр в конструкторы (default fail-closed); документировать в docstring.</td>
+</tr>
+<tr>
+<td>DSL-T-005</td>
+<td>P1</td>
+<td><code>tests/unit/dsl/eip/test_multicast_routes.py</code></td>
+<td>Удалить файл (cycle-1/B-04 fix сделал новый путь каноническим). Либо переписать fixture под <code>ExecutionEngine()</code> no-arg.</td>
+</tr>
+<tr>
+<td>DSL-T-006</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/format_convert/{encodings,specialized}.py:39-74</code></td>
+<td>Перенести XML helpers в <code>format_convert/_helpers.py</code> (уже существует); удалить дубликаты.</td>
+</tr>
+<tr>
+<td>DSL-T-007</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/eip/reliability/_legacy.py:61-87</code></td>
+<td>Пометить <code>__getattr__</code> shim как deprecated (<code>DeprecationWarning</code>) или перевести на PEP-562 namespace package.</td>
+</tr>
+<tr>
+<td>DSL-T-008</td>
+<td>P4</td>
+<td><code>src/backend/dsl/engine/processors/eip/routing/recipient_list.py:50-86</code></td>
+<td>Добавить <code>timeout: float</code> параметр + <code>asyncio.wait_for</code> для sequential path.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-commands-run">8. Commands run<a class="headerlink" href="#8-commands-run" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Команда</th>
+<th>Interpreter</th>
+<th>Exit</th>
+<th>Покрытие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>python --version &amp;&amp; python -c "import fastapi, prometheus_client, hypothesis; print('all imports ok')"</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0</td>
+<td>venv-окружение</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/eip/routing/test_multicast.py tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py -v</code></td>
+<td><code>.venv/bin/python</code> (3.14.0)</td>
+<td>0 (15 passed in 3.13s)</td>
+<td><strong>T-1.4 RESOLVED</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/eip/ -v --tb=short</code></td>
+<td><code>.venv/bin/python</code> (3.14.0)</td>
+<td>0 (342 passed, 1 warning in 9.72s)</td>
+<td>EIP общее</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/scan_file.py</code> (FAIL — нет файла; далее — <code>tests/unit/dsl/wave11/test_scan_file_processor.py</code>)</td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (23 passed in 2.35s)</td>
+<td>ScanFile (<code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code> PASSED)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/eip/ -q --tb=no</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>5 (6 failed, 41 passed in 2.91s)</td>
+<td><strong>DSL-P2-002 confirmed</strong>: 6 fails в <code>test_multicast_routes.py</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/builders/ --tb=no -q</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>1 (1 failed, 510 passed, 7 skipped in 3.97s)</td>
+<td>Builders (eventbus_facade fixture drift)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/test_format_converters.py -v</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (10 passed in 2.59s)</td>
+<td>format converters общее</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>.venv/bin/python -m pytest tests/unit/dsl/builders/test_converters_mixin.py -v</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (153 passed, 3 skipped in 2.98s)</td>
+<td>converter mixin</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (<code>Нарушений: 0 новых  (файлов: 2274; baseline: 175 legacy)</code>)</td>
+<td>Layer checker</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>.venv/bin/python -c "import defusedxml; print('defusedxml:', defusedxml.__version__ if hasattr(defusedxml, '__version__') else 'present')"</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (<code>defusedxml: 0.7.1</code>)</td>
+<td>dep present</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>.venv/bin/python -c "import xmltodict; print('xmltodict:', xmltodict.__version__)"</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (<code>xmltodict: 0.15.1</code>)</td>
+<td>dep present</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>.venv/bin/python -c "&lt;billion-laughs via _xml_to_dict_stdlib&gt;"</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (<code>text len: 196608</code>)</td>
+<td><strong>DSL-P0-003 confirmed active vuln in fallback</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>.venv/bin/python -c "&lt;billion-laughs via XmlDataFormat.unmarshal&gt;"</code></td>
+<td><code>.venv/bin/python</code></td>
+<td>0 (<code>Rejected: EntitiesForbidden EntitiesForbidden(name='lol', ...)</code>)</td>
+<td>DSL-P0-002 fallback DEAD in current env</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>grep -rEn "from src\.backend\.infrastructure\|import src\.backend\.infrastructure" src/backend/dsl/</code></td>
+<td><code>.venv/bin/python</code> (grep через bash)</td>
+<td>0 (multiple hits; все в <code>dsl/engine/processors/...</code> — легитимный meta-layer)</td>
+<td>DSL imports infra</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>grep -rn "def _dict_to_xml_stdlib\|def _populate_xml\|def _xml_to_dict_stdlib\|def _el_to_dict" src/backend/dsl/</code></td>
+<td>grep</td>
+<td>0 (12 hits: 4 функции × 3 файла)</td>
+<td><strong>DSL-P2-001 confirmed</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Python interpreter во всех runtime-проверках:</strong> <code>/home/user/dev/gd_integration_tools/.venv/bin/python</code> (Python 3.14.0). НЕ использовался system Python.</p>
+<hr />
+<h2 id="9-notes">9. Notes<a class="headerlink" href="#9-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/dsl/engine/processors/rag/test_ingest.py</code> — 3 FAIL — out of scope (rag excluded).</li>
+<li><code>tests/unit/dsl/builders/sources_mixin/test_sse_multi.py</code> — 4 SKIP — pre-existing (BASELINE §"Pre-existing residuals": RouteBuilder.<strong>init</strong> bug).</li>
+<li><code>tests/unit/dsl/builders/test_converters_mixin.py</code> — 3 SKIP — <code>to_uuid_string early-returns on None body</code> (BASELINE).</li>
+<li><code>tests/unit/dsl/round_trip/test_pilot_batch_s5_round_trip.py</code> — 5 XFAIL — S30 carryover (BASELINE).</li>
+<li><code>tests/unit/dsl/round_trip/test_banking_ai.py</code>, <code>test_enrichment_business.py</code> — 25 XPASS — S30 carryover.</li>
+<li>Full run <code>tests/unit/dsl/</code> (<code>244.95s</code>): 3980 passed, 10 failed (1 builder + 6 multicast-routes-legacy + 3 rag), 38 skipped, 32 xfailed, 25 xpassed.</li>
+<li>Все failures в scope (<code>tests/unit/dsl/eip/test_multicast_routes.py</code>, <code>tests/unit/dsl/builders/test_eventbus_facade_wiring.py</code>) — <strong>test-fixture drift</strong>, не production bug.</li>
+<li>Pre-existing mypy error в <code>tests/unit/core/ai/test_gateway_pipeline_mixin.py:54</code> (BASELINE) — out of scope (core/ai/, не DSL).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

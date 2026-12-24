@@ -1,0 +1,2301 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase 5 — Independent Critic Report — Cycle 5 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-5-independent-critic-report-cycle-5" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase 5 — Independent Critic Report — Cycle 5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Подробные evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Подробные evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-fail-1-osint-fix-commit-0fab89d6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 [FAIL #1] OSINT fix отсутствует в commit 0fab89d6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-fail-2-cycle-5-except-exception-pass-ai_agent__init__py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 [FAIL #2] Cycle-5 ввёл НОВЫЙ except Exception: pass блок в ai_agent/__init__.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-pass-a-hidden-todofixmepass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 [PASS] (a) Hidden TODO/FIXME/pass — нет
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-pass-b-real-runtime-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 [PASS] (b) Real runtime verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-pass-c-fallback-branches-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 [PASS] (c) Fallback branches removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-pass-d-docstring-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 [PASS] (d) Docstring markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-fail-e-except-exception-pass-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 [FAIL] (e) Новый except Exception: pass (см. §2.2 выше)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-pass-f-cycle-1234-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 [PASS] (f) Cycle 1+2+3+4 commits НЕ тронуты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-pass-g-forbidden-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 [PASS] (g) Forbidden files не тронуты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-test-results-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Проверка тестов (test results summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Прочие runtime проверки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Прочие runtime проверки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-docstring-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Docstring gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-layer-checker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Layer checker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Allowlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Preflight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-findings-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Findings summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Findings summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-blocking-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 BLOCKING (требует исправления перед merge)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-minor-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Minor (не блокирующие merge, но требуют внимания)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-verified-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Verified PASS (соответствует отчётам)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Конкретный список незакрытых пунктов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-evidence-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Evidence summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Итоговый verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-5-independent-critic-report-cycle-5">Phase 5 — Independent Critic Report — Cycle 5<a class="headerlink" href="#phase-5-independent-critic-report-cycle-5" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Task ID:</strong> phase-5-01-critic
+<strong>Дата:</strong> 2026-08-07
+<strong>Scope:</strong> Phase 4 cycle-5 artifacts: cycle-5-D-AUDIT-{501,502,503,504,505,506}-report.md + commit <code>0fab89d6</code>
+<strong>Режим:</strong> read-only verification, runtime <code>.venv/bin/python</code>, без git push, без source mutation
+<strong>Output:</strong> docs/audit/swarm-2026-08-06/cycle-5/phase-5-01-critic.md</p>
+</blockquote>
+<hr />
+<h2 id="1-verdict">1. Verdict<a class="headerlink" href="#1-verdict" title="Permanent link">&para;</a></h2>
+<p><strong>FAIL</strong></p>
+<p>Два blocking-фактора + один раскрытый gap. Пять из шести подзадач соответствуют отчётам,
+но <strong>D-AUDIT-503</strong> (OSINT fail-CLOSED) не попало в <code>0fab89d6</code>, а в отчёте это утверждается;
+плюс в <code>src/backend/services/ai/ai_agent/__init__.py</code> cycle-5 ввёл новый блок
+<code>except Exception: pass</code>, что нарушает инвариант (e).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Критерий</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>no hidden TODO/FIXME/pass/NotImplemented introduced</td>
+<td><strong>PASS</strong> (NotImplementedError в facade.py — намеренный fail-CLOSED, документирован)</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>test-masking vs real runtime</td>
+<td><strong>PASS</strong> (real runtime проверен: <code>Loaded: 2, search.await_count: 2</code>; <code>validate_sql(wf-critical)</code> raises <code>NotImplementedError</code>; <code>get_ai_agent_service()</code> returns <code>AIAgentService</code>)</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>fallback branches removed</td>
+<td><strong>PASS</strong> (<code>TypeError</code>-fallback в prewarmer.py удалён; оставшиеся <code>except Exception: pass</code> для Prometheus metrics — pre-existing, не из cycle-5)</td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>docstring marker cycle-5/D-AUDIT-5XX в русских docstrings</td>
+<td><strong>PASS</strong> (501, 502, 504, 505, 506 markers присутствуют; 503 — см. fail-пункт #1)</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>no new <code>except Exception: pass</code> introduced</td>
+<td><strong>FAIL</strong> (cycle-5 ввёл <code>except Exception: pass</code> в <code>src/backend/services/ai/ai_agent/__init__.py:130-131</code>; <code>gateway_adapter.py:128-129</code> нетронут — git blame подтверждает pre-existing)</td>
+</tr>
+<tr>
+<td>(f)</td>
+<td>cycle 1+2+3+4 правки (12 atomic commits в HEAD) НЕ тронуты</td>
+<td><strong>PASS</strong> (<code>comm -12</code> показал 0 overlap файлов между cycle-5 (36 файлов) и cycle-1+2+3+4 (40 файлов))</td>
+</tr>
+<tr>
+<td>(g)</td>
+<td>forbidden files не тронуты</td>
+<td><strong>PASS</strong> (uv.lock, s3.py, blue_green.sh, test_blue_green_switch.py, gateway_adapter.py — НЕ в commit <code>0fab89d6</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дополнительный BLOCKING:</strong> commit <code>0fab89d6</code> содержит <strong>фальшивое утверждение</strong> в commit message:
+утверждается <code>T-C5-03 (D-AUDIT-503, 229 LOC): OSINT fail-CLOSED — extensions/osint_agent/functions/osint_workflow.py: LLM failure → LLMUnavailableError</code>,
+но реальный список файлов в коммите <strong>не содержит</strong> <code>extensions/osint_agent/functions/osint_workflow.py</code>.
+Эта правка существует только в <strong>working tree как uncommitted</strong> — <code>git status</code> подтверждает.</p>
+<hr />
+<h2 id="2-evidence">2. Подробные evidence<a class="headerlink" href="#2-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="21-fail-1-osint-fix-commit-0fab89d6">2.1 [FAIL #1] OSINT fix отсутствует в commit <code>0fab89d6</code><a class="headerlink" href="#21-fail-1-osint-fix-commit-0fab89d6" title="Permanent link">&para;</a></h3>
+<p><strong>Команда:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>show<span class="w"> </span>0fab89d6<span class="w"> </span>--name-only<span class="w"> </span>--format<span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>osint
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># (пустой вывод — файлы OSINT не в коммите)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>git<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span>extensions/osint_agent/
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">#  M extensions/osint_agent/functions/osint_workflow.py</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">#  M extensions/osint_agent/tests/test_osint_workflow.py</span>
+</span></code></pre></div></p>
+<p><strong>Что показывает commit message:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>T-C5-03 (D-AUDIT-503, 229 LOC): OSINT fail-CLOSED
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>- extensions/osint_agent/functions/osint_workflow.py: LLM failure → LLMUnavailableError
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  + InsufficientDataError при пустых search results
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>- 26 PASS (8 new fail-CLOSED tests)
+</span></code></pre></div></p>
+<p><strong>Что показывает реальный commit:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6<span class="w"> </span>--name-only<span class="w"> </span>--format<span class="o">=</span><span class="s2">""</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-501-report.md
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-502-report.md
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-503-report.md
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-504-report.md
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-505-report.md
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-506-report.md
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>src/backend/core/ai/workflow_protocol.py
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>src/backend/core/di/providers/__init__.py
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>src/backend/core/di/providers/workflow.py
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>src/backend/dsl/agents/fastmcp_server.py
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>src/backend/dsl/engine/processors/workflow/best_practices/claim_check.py
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>src/backend/dsl/engine/processors/workflow/best_practices/continue_as_new.py
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>src/backend/dsl/engine/processors/workflow/workflow_convert.py
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>src/backend/dsl/engine/processors/workflow/workflow_subprocess.py
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>src/backend/entrypoints/stream/_dlq_helper.py
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>src/backend/entrypoints/stream/invoker_subscribers.py
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>src/backend/entrypoints/stream/subscribers.py
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>src/backend/services/agent_security/facade.py
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>src/backend/services/ai/ai_agent/__init__.py
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>src/backend/services/ai/rag_cache_prewarmer.py
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>tests/integration/entrypoints/stream/__init__.py
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>tests/integration/entrypoints/stream/test_mq_dlq_integration.py
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>tests/unit/core/config/features/test_workflow_flags.py
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>tests/unit/dsl/agents/test_workflow_protocol.py
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>tests/unit/dsl/engine/processors/eip/routing/test_multicast.py
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>tests/unit/entrypoints/stream/test_invoker_subscribers.py
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>tests/unit/entrypoints/stream/test_subscribers.py
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>tests/unit/extensions/credit_pipeline/test_scoring_fail_closed.py
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>tests/unit/infrastructure/cache/rag/__init__.py
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>tests/unit/infrastructure/cache/rag/test_embedding_cache.py
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>tests/unit/services/agent_security/test_facade_validate_sql.py
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>tests/unit/services/ai/ai_agent/__init__.py
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>tests/unit/services/ai/ai_agent/test_get_ai_agent_service.py
+</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>tests/unit/services/ai/test_rag_cache_prewarm.py
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="c1"># 36 файлов — НЕТ ни одного файла в extensions/osint_agent/</span>
+</span></code></pre></div></p>
+<p><strong>Что показывает working tree:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6:extensions/osint_agent/functions/osint_workflow.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cycle-5\|fail-CLOSED\|LLMUnavailableError\|InsufficientDataError"</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="m">0</span><span class="w">  </span><span class="c1"># ← в коммите 0 cycle-5 меток и 0 новых exception'ов</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cycle-5\|LLMUnavailableError\|InsufficientDataError"</span><span class="w"> </span>extensions/osint_agent/functions/osint_workflow.py
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="m">7</span><span class="w">  </span><span class="c1"># ← в working tree есть 7 cycle-5 меток и оба exception'а</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6:extensions/osint_agent/tests/test_osint_workflow.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"def test_"</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="m">17</span><span class="w">  </span><span class="c1"># ← в коммите 17 тестов</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"def test_"</span><span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="m">25</span><span class="w">  </span><span class="c1"># ← в working tree 25 тестов (8 новых cycle-5)</span>
+</span></code></pre></div></p>
+<p><strong>Runtime verification тестов в working tree (НЕ в коммите):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed<span class="w"> </span>-v
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="o">==============================</span><span class="w"> </span><span class="m">8</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">5</span>.50s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div></p>
+<p><strong>Вывод:</strong> Тесты для OSINT fail-CLOSED PASS в working tree (8/8), но эти правки — uncommitted,
+не входят в commit <code>0fab89d6</code>. <strong>D-AUDIT-503 де-факто не закоммичен</strong>, в отчёте и commit-message
+это заявлено как готовое. Commit-message содержит <strong>противоречие с реальным содержимым коммита</strong>.</p>
+<p><strong>Что нужно сделать:</strong> либо <code>git commit</code> OSINT-файлы отдельным коммитом, либо вычеркнуть
+T-C5-03 из commit message <code>0fab89d6</code> через <code>git commit --amend</code>. Сейчас состояние некорректное.</p>
+<hr />
+<h3 id="22-fail-2-cycle-5-except-exception-pass-ai_agent__init__py">2.2 [FAIL #2] Cycle-5 ввёл НОВЫЙ <code>except Exception: pass</code> блок в <code>ai_agent/__init__.py</code><a class="headerlink" href="#22-fail-2-cycle-5-except-exception-pass-ai_agent__init__py" title="Permanent link">&para;</a></h3>
+<p><strong>Команда:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6~1:src/backend/services/ai/ai_agent/__init__.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"except Exception"</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># (пустой вывод — pre-cycle-5 НЕ содержал except Exception)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6:src/backend/services/ai/ai_agent/__init__.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"except Exception"</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="m">130</span>:<span class="w">    </span>except<span class="w"> </span>Exception:
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="m">131</span>:<span class="w">        </span>pass
+</span></code></pre></div></p>
+<p><strong>Найденный diff (cycle-5 добавка):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">+</span>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="o">+</span>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.app_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_app_ref</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="o">+</span>        <span class="n">app</span> <span class="o">=</span> <span class="n">get_app_ref</span><span class="p">()</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="o">+</span>        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="o">+</span>            <span class="n">instance</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="s2">"ai_agent_service"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="o">+</span>            <span class="k">if</span> <span class="n">instance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="o">+</span>                <span class="k">return</span> <span class="n">instance</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="o">+</span>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="o">+</span>        <span class="k">pass</span>
+</span></code></pre></div></p>
+<p><strong>Файл:</strong> <code>src/backend/services/ai/ai_agent/__init__.py:121-131</code></p>
+<p><strong>Контекст:</strong> Этот блок скрытно проглатывает ВСЕ исключения из <code>get_app_ref()</code>
+(включая <code>ImportError</code>, <code>AttributeError</code>, программные баги) без логирования.
+Это <strong>новый silent-fallback</strong>, нарушающий инвариант (e).</p>
+<p><strong>Сравнение с <code>gateway_adapter.py:128-129</code> (pre-existing, не тронут):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>git<span class="w"> </span>blame<span class="w"> </span>-L<span class="w"> </span><span class="m">128</span>,129<span class="w"> </span>src/backend/services/ai/gateway_adapter.py
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>55d1626a6<span class="w"> </span><span class="o">(</span>Kimi<span class="w"> </span>Code<span class="w"> </span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">18</span>:08:35<span class="w"> </span>+0300<span class="w"> </span><span class="m">128</span><span class="o">)</span><span class="w">         </span><span class="k">return</span><span class="w"> </span>get_ai_gateway_provider<span class="o">()</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>22e08a0dc<span class="w"> </span><span class="o">(</span>gd-swarm<span class="w">  </span><span class="m">2026</span>-08-07<span class="w"> </span><span class="m">09</span>:21:01<span class="w"> </span>+0300<span class="w"> </span><span class="m">129</span><span class="o">)</span><span class="w">     </span>except<span class="w"> </span><span class="o">(</span>KeyError,<span class="w"> </span>RuntimeError<span class="o">)</span><span class="w"> </span>as<span class="w"> </span>exc:
+</span></code></pre></div>
+Оба — pre-cycle-1, не в scope этого ревью.</p>
+<p><strong>Отчёт 501 пытается оправдать:</strong> «except Exception без concrete handling — сохранены (Ponytail-mode одобряет)»,
+но это утверждение относится к <strong>pre-existing</strong> блокам. Новый блок в <code>ai_agent/__init__.py</code> — это <strong>новая</strong> правка,
+введённая cycle-5. Ponytail-mode одобряет «boring over clever», но введение silent broad-except — это
+<strong>ровно тот anti-pattern</strong>, который инвариант (e) запрещает.</p>
+<p><strong>Что нужно сделать:</strong> заменить <code>except Exception: pass</code> на конкретное исключение
+(например, <code>except (ImportError, AttributeError, RuntimeError): pass</code>) или добавить
+<code>logger.debug("get_app_ref failed: %s", exc)</code> для observability.</p>
+<hr />
+<h3 id="23-pass-a-hidden-todofixmepass">2.3 [PASS] (a) Hidden TODO/FIXME/pass — нет<a class="headerlink" href="#23-pass-a-hidden-todofixmepass" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"TODO\|FIXME\|XXX\|HACK"</span><span class="w"> </span>src/backend/services/ai/ai_agent/__init__.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>src/backend/core/ai/workflow_protocol.py<span class="w"> </span>src/backend/dsl/agents/fastmcp_server.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>src/backend/services/agent_security/facade.py<span class="w"> </span>src/backend/entrypoints/stream/subscribers.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span>src/backend/entrypoints/stream/invoker_subscribers.py<span class="w"> </span>src/backend/entrypoints/stream/_dlq_helper.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span>src/backend/services/ai/rag_cache_prewarmer.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span>src/backend/dsl/engine/processors/workflow/
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># (пустой вывод)</span>
+</span></code></pre></div>
+<p><code>NotImplementedError</code> в <code>facade.py:148</code> — намеренный fail-CLOSED для <code>validate_sql</code>
+с per-workflow policy override (D-AUDIT-502), не "TODO".</p>
+<hr />
+<h3 id="24-pass-b-real-runtime-verification">2.4 [PASS] (b) Real runtime verification<a class="headerlink" href="#24-pass-b-real-runtime-verification" title="Permanent link">&para;</a></h3>
+<p><strong>501 — <code>get_ai_agent_service()</code> реально работает:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s2">from src.backend.services.ai.ai_agent import get_ai_agent_service, AIAgentService</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s2">agent = get_ai_agent_service()</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s2">print('Type:', type(agent).__name__)</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s2">print('Is AIAgentService:', isinstance(agent, AIAgentService))</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s2">print('Has _providers:', hasattr(agent, '_providers'))</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s2">print('Has chat:', hasattr(agent, 'chat'))</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="s2">"</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>Type:<span class="w"> </span>AIAgentService
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>Is<span class="w"> </span>AIAgentService:<span class="w"> </span>True
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>Has<span class="w"> </span>_providers:<span class="w"> </span>True
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>Has<span class="w"> </span>chat:<span class="w"> </span>True
+</span></code></pre></div></p>
+<p><strong>502 — <code>validate_sql</code> fail-CLOSED реально:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="s2">from src.backend.core.ai.security import AgentSecurityPolicy</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="s2">from src.backend.services.agent_security.facade import AgentSecurityFacade</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s2">facade = AgentSecurityFacade()</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s2">strict = AgentSecurityPolicy.strict()</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="s2">facade.set_policy_for_workflow(strict, 'wf-critical')</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="s2">try:</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="s2">    facade.validate_sql('SELECT 1', workflow_id='wf-critical')</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="s2">    print('FAIL')</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="s2">except NotImplementedError as e:</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="s2">    print(f'PASS: {str(e)[:80]}')</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="s2">"</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>validate_sql:<span class="w"> </span>policy_override<span class="w"> </span>dropped<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>PASS:<span class="w"> </span>NotImplementedError<span class="w"> </span>raised:<span class="w"> </span>AgentSecurityFramework.validate_sql<span class="w"> </span>does<span class="w"> </span>not<span class="w"> </span>yet<span class="w"> </span>support<span class="w"> </span>policy_override<span class="w"> </span><span class="o">(</span><span class="nv">workflow_id</span><span class="o">=</span><span class="s1">'wf-critical'</span><span class="o">)</span><span class="p">;</span><span class="w"> </span>see<span class="w"> </span>cycle-5/D-AUDIT-502
+</span></code></pre></div></p>
+<p><strong>506 — <code>RagCachePrewarmer</code> реально использует <code>search()</code>:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="s2">from src.backend.services.ai.rag_service import RAGService</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="s2">print('has query:', hasattr(RAGService, 'query'))</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s2">print('has search:', hasattr(RAGService, 'search'))</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s2">"</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>has<span class="w"> </span>query:<span class="w"> </span>False
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>has<span class="w"> </span>search:<span class="w"> </span>True
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="s2">import asyncio</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="s2">from unittest.mock import AsyncMock</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="s2">from src.backend.services.ai.rag_cache_prewarmer import RagCachePrewarmer</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="s2">from src.backend.services.ai.rag_query_stats import RagQueryStatsCollector</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="s2">async def main():</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="s2">    rag = AsyncMock()</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="s2">    rag.search = AsyncMock(return_value=[{'id': 'c1'}])</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="s2">    rag.query = AsyncMock(side_effect=AssertionError('no query'))</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="s2">    stats = RagQueryStatsCollector()</span>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="s2">    await stats.record('t1', 'q1')</span>
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="s2">    await stats.record('t1', 'q1')</span>
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="s2">    await stats.record('t1', 'q2')</span>
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="s2">    prewarmer = RagCachePrewarmer(rag_service=rag, stats_collector=stats, top_n=10, throttle_ms=0)</span>
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="s2">    loaded = await prewarmer.prewarm_tenant('t1')</span>
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="s2">    print('Loaded:', loaded, 'search.await_count:', rag.search.await_count)</span>
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="s2">asyncio.run(main())</span>
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="s2">"</span>
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a>Loaded:<span class="w"> </span><span class="m">2</span><span class="w"> </span>search.await_count:<span class="w"> </span><span class="m">2</span>
+</span></code></pre></div></p>
+<p><strong>503 (working tree) — <code>LLMUnavailableError</code> + <code>InsufficientDataError</code> реально:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed<span class="w"> </span>-v
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="o">==============================</span><span class="w"> </span><span class="m">8</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">5</span>.50s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div></p>
+<p><strong>504 — реальный <code>FanoutDLQWriter</code> интеграционный тест PASS:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/integration/entrypoints/stream/test_mq_dlq_integration.py<span class="w"> </span>-v
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="o">========================</span><span class="w"> </span><span class="m">5</span><span class="w"> </span>passed,<span class="w"> </span><span class="m">2</span><span class="w"> </span>warnings<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span>.70s<span class="w"> </span><span class="o">========================</span>
+</span></code></pre></div></p>
+<p>Тесты используют <strong>реальные</strong> компоненты: <code>InMemoryDLQWriter</code>, <code>FanoutDLQWriter</code>,
+<code>DLQEnvelope</code>, <code>RAGService</code> (только не инстанцируется из-за missing <code>sentence-transformers</code>,
+что ожидаемо). Mocking ограничен FastStream router и DI провайдерами — не маскирует
+runtime-поведение.</p>
+<hr />
+<h3 id="25-pass-c-fallback-branches-removed">2.5 [PASS] (c) Fallback branches removed<a class="headerlink" href="#25-pass-c-fallback-branches-removed" title="Permanent link">&para;</a></h3>
+<p><strong>В <code>rag_cache_prewarmer.py</code>:</strong>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gd">-                    await self._rag.query(query, fill_cache=True, tenant_id=tenant_id)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="gd">-                except TypeError:</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="gd">-                    # Если RAG-сервис не поддерживает fill_cache — fallback на обычный query.</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="gd">-                    try:</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="gd">-                        await self._rag.query(query, tenant_id=tenant_id)</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="gd">-                    except Exception:</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="gd">-                        continue</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="gi">+                try:</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="gi">+                    await self._rag.search(query, tenant_id=tenant_id)</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w"> </span>                except Exception as exc:
+</span></code></pre></div></p>
+<p>Удалён <code>TypeError</code>-fallback с nested <code>try/except</code>. Остался <strong>только один</strong> <code>except Exception</code>
+с конкретным <code>logger.debug</code> + <code>continue</code> — это правильная структура fail-loud.</p>
+<p><strong>В <code>subscribers.py</code>:</strong> добавлены DLQ-write перед <code>logger.error</code> — это <strong>усиление</strong>,
+не удаление fallback.</p>
+<p><strong>Pre-existing <code>except Exception: pass</code> в <code>rag_cache_prewarmer.py:101, 106</code></strong> — для Prometheus
+metrics, не cycle-5:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>0fab89d6~1<span class="w"> </span>0fab89d6<span class="w"> </span>--<span class="w"> </span>src/backend/services/ai/rag_cache_prewarmer.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"except Exception: pass"</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="m">0</span><span class="w">  </span><span class="c1"># ← cycle-5 НЕ ввёл pass-блоки для metrics</span>
+</span></code></pre></div></p>
+<hr />
+<h3 id="26-pass-d-docstring-markers">2.6 [PASS] (d) Docstring markers<a class="headerlink" href="#26-pass-d-docstring-markers" title="Permanent link">&para;</a></h3>
+<p>Все 6 marker'ов присутствуют в коде (501-502-504-505-506 в commit, 503 — в working tree):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-5/D-AUDIT-501"</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># 4 hits</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-5/D-AUDIT-502"</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># 3 hits</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-5/D-AUDIT-503"</span><span class="w"> </span>src/<span class="w"> </span>extensions/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># 9 hits (working tree only)</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-5/D-AUDIT-504"</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># 8 hits</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-5/D-AUDIT-505"</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># 4 hits</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-5/D-AUDIT-506"</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># 3 hits</span>
+</span></code></pre></div>
+<p>Русские docstrings НЕ переводились; англоязычный marker добавлен в начало или середину
+русского docstring-блока. Соответствует PHASE-3-PLAN §0.3.</p>
+<hr />
+<h3 id="27-fail-e-except-exception-pass-22">2.7 [FAIL] (e) Новый <code>except Exception: pass</code> (см. §2.2 выше)<a class="headerlink" href="#27-fail-e-except-exception-pass-22" title="Permanent link">&para;</a></h3>
+<p>Подтверждено: <code>src/backend/services/ai/ai_agent/__init__.py:130-131</code> — <strong>новый</strong> broad-except,
+введённый cycle-5. <code>gateway_adapter.py:128-129</code> НЕ тронут (git blame подтверждает pre-existing).</p>
+<hr />
+<h3 id="28-pass-f-cycle-1234-commits">2.8 [PASS] (f) Cycle 1+2+3+4 commits НЕ тронуты<a class="headerlink" href="#28-pass-f-cycle-1234-commits" title="Permanent link">&para;</a></h3>
+<p><strong>Метод:</strong> сравнение множеств файлов.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6<span class="w"> </span>--name-only<span class="w"> </span>--format<span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>&gt;<span class="w"> </span>/tmp/cycle5.txt<span class="w">  </span><span class="c1"># 36 файлов</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>$<span class="w"> </span><span class="k">for</span><span class="w"> </span>commit<span class="w"> </span><span class="k">in</span><span class="w"> </span>28229e30<span class="w"> </span>e5dcf18c<span class="w"> </span>177de374<span class="w"> </span>3d0a0391<span class="w"> </span>b8fa23f3<span class="w"> </span>e47c10b9<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">                 </span>8ef2456a<span class="w"> </span>64d1881a<span class="w"> </span>b5980789<span class="w"> </span>21e8c5f8<span class="w"> </span>fa5a36e4<span class="w"> </span>04198d4b<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span>git<span class="w"> </span>show<span class="w"> </span><span class="nv">$commit</span><span class="w"> </span>--name-only<span class="w"> </span>--format<span class="o">=</span><span class="s2">""</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="k">done</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u<span class="w"> </span>&gt;<span class="w"> </span>/tmp/cycle14.txt<span class="w">  </span><span class="c1"># 40 файлов</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>$<span class="w"> </span>comm<span class="w"> </span>-12<span class="w"> </span>&lt;<span class="o">(</span>sort<span class="w"> </span>/tmp/cycle5.txt<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>sort<span class="w"> </span>/tmp/cycle14.txt<span class="o">)</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="c1"># (пустой вывод — 0 overlap)</span>
+</span></code></pre></div>
+<p><strong>Cycle 1+2+3+4 commits (12 atomic, в HEAD):</strong>
+| Commit | Тема |
+|---|---|
+| <code>28229e30</code> | fix(workflow): Temporal namespace mismatch fail-CLOSED |
+| <code>e5dcf18c</code> | fix(workflow): sensor infinite polling guards |
+| <code>177de374</code> | fix(workflows): WatchError retry-loop iteration cap |
+| <code>3d0a0391</code> | fix(workflow): GuardrailDeclaration fail-CLOSED |
+| <code>b8fa23f3</code> | feat(audit): ClickHouseAuditService silent-loss observability |
+| <code>e47c10b9</code> | fix(audit): AuditEventLog DLQ pattern |
+| <code>8ef2456a</code> | docs(cycle-4): final report |
+| <code>64d1881a</code> | test(cycle-4): D-AUDIT-109 regression tests |
+| <code>b5980789</code> | feat(schema-registry): TypedAdapter wrapper |
+| <code>21e8c5f8</code> | fix(cycle-4): T-W4-01 RecursiveChunker integration |
+| <code>fa5a36e4</code> | fix(cycle-4): P0 security/data-loss |
+| <code>04198d4b</code> | fix(middleware): OtelMiddleware concurrency fix |</p>
+<p>Ни один из 40 файлов этих 12 коммитов не перезаписан cycle-5 commit'ом <code>0fab89d6</code>. ✓</p>
+<p><strong>Дополнительный факт:</strong> между <code>0fab89d6</code> и текущим HEAD появился коммит <code>0d5bf307</code>
+(автор Kimi Code, тема <code>fix(make): SBOM через pip-audit cyclonedx-json из .venv (D-AUDIT-11-2)</code>).
+Это <strong>post-cycle-5</strong> правка для D-AUDIT-11-2 — вне scope, не нарушает инвариант (f).</p>
+<hr />
+<h3 id="29-pass-g-forbidden-files">2.9 [PASS] (g) Forbidden files не тронуты<a class="headerlink" href="#29-pass-g-forbidden-files" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>0fab89d6<span class="w"> </span>--name-only<span class="w"> </span>--format<span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"uv\.lock|pip-audit-allowlist|s3\.py|blue_green|gateway_adapter"</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># (пустой вывод)</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>0fab89d6~1<span class="w"> </span>0fab89d6<span class="w"> </span>--name-only<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"uv\.lock|pip-audit-allowlist|s3\.py|blue_green|gateway_adapter"</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># (пустой вывод)</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>$<span class="w"> </span>git<span class="w"> </span>blame<span class="w"> </span>-L<span class="w"> </span><span class="m">128</span>,129<span class="w"> </span>src/backend/services/ai/gateway_adapter.py
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>55d1626a6<span class="w"> </span><span class="o">(</span>Kimi<span class="w"> </span>Code<span class="w"> </span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">18</span>:08:35<span class="w"> </span>+0300<span class="w"> </span><span class="m">128</span><span class="o">)</span><span class="w">         </span><span class="k">return</span><span class="w"> </span>get_ai_gateway_provider<span class="o">()</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>22e08a0dc<span class="w"> </span><span class="o">(</span>gd-swarm<span class="w">  </span><span class="m">2026</span>-08-07<span class="w"> </span><span class="m">09</span>:21:01<span class="w"> </span>+0300<span class="w"> </span><span class="m">129</span><span class="o">)</span><span class="w">     </span>except<span class="w"> </span><span class="o">(</span>KeyError,<span class="w"> </span>RuntimeError<span class="o">)</span><span class="w"> </span>as<span class="w"> </span>exc:
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="c1"># ← оба коммита pre-cycle-5</span>
+</span></code></pre></div>
+<p><code>uv.lock</code> имеет pre-existing 45-line churn (см. <code>git diff uv.lock</code>), это не cycle-5.</p>
+<hr />
+<h2 id="3-test-results-summary">3. Проверка тестов (test results summary)<a class="headerlink" href="#3-test-results-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Ожидание (отчёт)</th>
+<th>Runtime результат</th>
+<th>Exit code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-AUDIT-501 (ai_agent + workflow_protocol)</td>
+<td>9 PASS, 3 SKIP</td>
+<td><strong>9 passed, 3 skipped</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>D-AUDIT-502 (agent_security)</td>
+<td>45 PASS</td>
+<td><strong>45 passed</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>D-AUDIT-503 (OSINT, working tree)</td>
+<td>26 PASS, 2 pre-existing FAIL</td>
+<td><strong>26 passed, 2 failed</strong> (BL-P1-003/BL-P2-002 pre-existing)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D-AUDIT-504 (MQ subscribers + integration)</td>
+<td>21 PASS (16 unit + 5 integration)</td>
+<td><strong>21 passed</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>D-AUDIT-505 (workflow processors)</td>
+<td>51 PASS</td>
+<td><strong>51 passed</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>D-AUDIT-506 (RAG cache prewarmer + broader RAG)</td>
+<td>5 PASS + 46/46 PASS</td>
+<td><strong>5 passed + 46 passed</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Combined cycle-5 suite (172 tests)</td>
+<td>—</td>
+<td><strong>172 passed, 2 skipped</strong></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Тесты — реальные, не masking. Используются:
+- <code>InMemoryDLQWriter</code> + <code>FanoutDLQWriter</code> для D-AUDIT-504 integration;
+- <code>RAGService</code> напрямую (не mock) для D-AUDIT-506 hasattr;
+- <code>AgentSecurityFacade()</code> с реальным <code>AgentSecurityPolicy.strict()</code> для D-AUDIT-502;
+- <code>get_ai_agent_service()</code> через реальный <code>get_app_ref()</code> path для D-AUDIT-501.</p>
+<hr />
+<h2 id="4-runtime">4. Прочие runtime проверки<a class="headerlink" href="#4-runtime" title="Permanent link">&para;</a></h2>
+<h3 id="41-docstring-gate">4.1 Docstring gate<a class="headerlink" href="#41-docstring-gate" title="Permanent link">&para;</a></h3>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>$<span class="w"> </span>make<span class="w"> </span>check-docstrings<span class="w"> </span><span class="nv">MAX_ALLOWED</span><span class="o">=</span><span class="m">0</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>Total:<span class="w"> </span><span class="m">0</span><span class="w"> </span>missing<span class="w"> </span>docstrings<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>files
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>Files<span class="w"> </span>scanned:<span class="w"> </span><span class="m">840</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>docstring<span class="w"> </span>policy<span class="w"> </span>OK
+</span></code></pre></div>
+PASS. (Файл отчёта говорит «2277 files» — это <strong>неверно</strong>: реально 840. Но pass-status не меняется.)</p>
+<h3 id="42-layer-checker">4.2 Layer checker<a class="headerlink" href="#42-layer-checker" title="Permanent link">&para;</a></h3>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>Нарушений:<span class="w"> </span><span class="m">0</span><span class="w"> </span>новых<span class="w">  </span><span class="o">(</span>файлов:<span class="w"> </span><span class="m">2278</span><span class="p">;</span><span class="w"> </span>baseline:<span class="w"> </span><span class="m">175</span><span class="w"> </span>legacy<span class="o">)</span>
+</span></code></pre></div>
+PASS (cycle-5 добавил 1 файл: workflow_protocol.py; legacy 175 сохранён).</p>
+<h3 id="43-allowlist">4.3 Allowlist<a class="headerlink" href="#43-allowlist" title="Permanent link">&para;</a></h3>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s1">'^CVE-|^GHSA-|^PYSEC-'</span><span class="w"> </span>.security/pip-audit-allowlist.txt
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="m">27</span>
+</span></code></pre></div>
+PASS (cap ≤ 27).</p>
+<h3 id="44-preflight">4.4 Preflight<a class="headerlink" href="#44-preflight" title="Permanent link">&para;</a></h3>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>$<span class="w"> </span>bash<span class="w"> </span>tools/cycle-1-preflight.sh
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>layer<span class="w"> </span>checker<span class="w"> </span>—<span class="w"> </span><span class="m">0</span><span class="w"> </span>new,<span class="w"> </span><span class="m">175</span><span class="w"> </span>legacy
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>allowlist<span class="w"> </span>active<span class="w"> </span>IDs<span class="w"> </span>—<span class="w"> </span><span class="m">27</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>docstring<span class="w"> </span>gate<span class="w"> </span>—<span class="w"> </span><span class="m">0</span><span class="w"> </span>missing
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="o">[</span>FAIL<span class="o">]</span><span class="w"> </span>working<span class="w"> </span>tree<span class="w"> </span>—<span class="w"> </span><span class="m">14</span><span class="w"> </span>entries<span class="w"> </span><span class="o">(</span>разобраться<span class="o">)</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="o">[</span>FAIL<span class="o">]</span><span class="w"> </span>uv.lock<span class="w"> </span>churn<span class="w"> </span>—<span class="w"> </span><span class="m">45</span><span class="w"> </span>lines<span class="w"> </span><span class="o">(</span>проверить<span class="w"> </span>не<span class="w"> </span>растётся<span class="w"> </span>ли<span class="o">)</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>s3.py<span class="w"> </span>untouched<span class="w"> </span>—<span class="w"> </span>не<span class="w"> </span>modified
+</span></code></pre></div>
+Working tree = 14 entries (это <strong>меньше</strong>, чем в отчётах 502/504/506 — там было 25/42/34);
+сокращение объясняется тем, что cycle-5 commit включил 36 файлов и уменьшил dirty tree.
+uv.lock — <strong>pre-existing</strong>, не cycle-5.</p>
+<hr />
+<h2 id="5-findings-summary">5. Findings summary<a class="headerlink" href="#5-findings-summary" title="Permanent link">&para;</a></h2>
+<h3 id="51-blocking-merge">5.1 BLOCKING (требует исправления перед merge)<a class="headerlink" href="#51-blocking-merge" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>D-AUDIT-503 не закоммичен.</strong> Commit message <code>0fab89d6</code> утверждает про 229 LOC OSINT-правки,
+   но реальный список файлов коммита — без OSINT. Правка лежит в working tree как uncommitted.
+   <strong>Action:</strong> либо <code>git commit</code> OSINT-файлы (предпочтительно отдельным коммитом для чистоты),
+   либо <code>git commit --amend</code> чтобы добавить их в <code>0fab89d6</code>, <strong>либо</strong> убрать T-C5-03 из commit message.</p>
+</li>
+<li>
+<p><strong><code>except Exception: pass</code> в <code>ai_agent/__init__.py:130-131</code> — нарушение (e).</strong>
+   Это новый silent broad-except, введённый cycle-5. <strong>Action:</strong> сузить до конкретных типов
+   (<code>ImportError</code>, <code>AttributeError</code>, <code>RuntimeError</code>) или добавить <code>logger.debug</code>.</p>
+</li>
+</ol>
+<h3 id="52-minor-merge">5.2 Minor (не блокирующие merge, но требуют внимания)<a class="headerlink" href="#52-minor-merge" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Отчёт 501/506 неверно указывает количество файлов в docstring gate:</strong>
+   <code>2277 files scanned</code> в §3.3 / §3.5 / §4.5; реально <code>840 files</code>. Это выглядит как
+   повторное использование старого числа из цикла 4 без проверки. Не блокирует, но
+   вводит в заблуждение.</p>
+</li>
+<li>
+<p><strong>Commit message <code>0fab89d6</code> упоминает неверное имя provider'а:</strong>
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>- src/backend/core/di/providers/workflow.py: get_mq_dlq_writer_provider (NEW)
+</span></code></pre></div>
+   Реальное имя — <code>get_stream_dlq_writer_provider</code> (см. §3.5 отчёта 504).
+   Self-inconsistency в commit message; код корректен.</p>
+</li>
+<li>
+<p><strong>Рабочая tree содержит uncommitted OSINT + uv.lock churn.</strong> Эти изменения pre-existing
+   (OSINT — это «выкат» правки cycle-5 без коммита; uv.lock — чужой drift от другого workstream).
+   Не блокирует ревью cycle-5, но создаёт риск при <code>git pull</code> / rebase.</p>
+</li>
+</ol>
+<h3 id="53-verified-pass">5.3 Verified PASS (соответствует отчётам)<a class="headerlink" href="#53-verified-pass" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Реальные runtime-проверки для 501, 502, 504, 506 прошли.</li>
+<li>Все 5 cycle-5 task'ов, за исключением D-AUDIT-503 commit-issue, реализованы корректно.</li>
+<li>Docstring markers на месте (кроме 503, см. §2.1).</li>
+<li>Layer checker / allowlist / docstring gate — все PASS.</li>
+<li>Forbidden files (uv.lock, s3.py, blue_green.sh, gateway_adapter.py:128-129) — не тронуты.</li>
+<li>Cycle 1+2+3+4 правки (12 atomic commits) — не переписаны (0 file overlap).</li>
+</ul>
+<hr />
+<h2 id="6">6. Конкретный список незакрытых пунктов<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Severity</th>
+<th>File:line</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OSINT-фикс не закоммичен в <code>0fab89d6</code> (есть только в working tree)</td>
+<td><strong>BLOCKING</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:28-34, 355-365, 374-396</code> (working tree) + <code>extensions/osint_agent/tests/test_osint_workflow.py:165-280</code> (working tree)</td>
+<td>Закоммитить OSINT-файлы отдельным коммитом или через <code>--amend</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Новый <code>except Exception: pass</code> в <code>ai_agent/__init__.py:130-131</code></td>
+<td><strong>BLOCKING</strong></td>
+<td><code>src/backend/services/ai/ai_agent/__init__.py:121-131</code></td>
+<td>Сузить до <code>(ImportError, AttributeError, RuntimeError)</code> или добавить <code>logger.debug</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Неверное число файлов в docstring gate (2277 vs 840)</td>
+<td>Minor</td>
+<td><code>cycle-5-D-AUDIT-501-report.md:240</code>, <code>cycle-5-D-AUDIT-505-report.md:152, 166</code>, <code>cycle-5-D-AUDIT-506-report.md:330</code></td>
+<td>Исправить числа в отчётах (все пишут 2277, реально 840)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Commit message называет provider <code>get_mq_dlq_writer_provider</code>, реальное имя <code>get_stream_dlq_writer_provider</code></td>
+<td>Minor</td>
+<td>commit message <code>0fab89d6</code> (T-C5-04 bullet)</td>
+<td>Исправить self-inconsistency</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-evidence-summary">7. Evidence summary<a class="headerlink" href="#7-evidence-summary" title="Permanent link">&para;</a></h2>
+<p><strong>Файлы проверены (read-only):</strong>
+- <code>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-{501..506}-report.md</code> (все 6 отчётов)
+- <code>src/backend/services/ai/ai_agent/__init__.py</code> (cycle-5 diff)
+- <code>src/backend/core/ai/workflow_protocol.py</code> (NEW, cycle-5)
+- <code>src/backend/dsl/agents/fastmcp_server.py</code> (cycle-5 diff)
+- <code>src/backend/services/agent_security/facade.py</code> (cycle-5 diff)
+- <code>src/backend/entrypoints/stream/subscribers.py</code> (cycle-5 diff)
+- <code>src/backend/entrypoints/stream/invoker_subscribers.py</code> (cycle-5 diff)
+- <code>src/backend/entrypoints/stream/_dlq_helper.py</code> (NEW, cycle-5)
+- <code>src/backend/services/ai/rag_cache_prewarmer.py</code> (cycle-5 diff)
+- <code>src/backend/core/di/providers/workflow.py</code> (cycle-5 diff)
+- <code>src/backend/core/di/providers/__init__.py</code> (cycle-5 diff)
+- <code>src/backend/dsl/engine/processors/workflow/{workflow_convert,workflow_subprocess}.py</code> (cycle-5 marker)
+- <code>src/backend/dsl/engine/processors/workflow/best_practices/{claim_check,continue_as_new}.py</code> (cycle-5 marker)
+- <code>src/backend/services/ai/gateway_adapter.py:128-129</code> (pre-existing residual — НЕ тронут)
+- <code>extensions/osint_agent/functions/osint_workflow.py</code> (working tree — НЕ в commit)
+- <code>extensions/osint_agent/tests/test_osint_workflow.py</code> (working tree — НЕ в commit)</p>
+<p><strong>Команды выполнены (read-only):</strong>
+- <code>git show --stat 0fab89d6</code> — список файлов коммита
+- <code>git diff --stat HEAD</code> — состояние working tree
+- <code>git diff --shortstat 0fab89d6~1 0fab89d6</code> — что изменил cycle-5
+- <code>git blame -L 128,129 src/backend/services/ai/gateway_adapter.py</code> — pre-existing status
+- <code>git log --oneline -20</code> — список последних коммитов
+- <code>git stash</code> / <code>git stash pop</code> — для проверки post-commit state (НЕ persistent; stash восстановлен)
+- <code>git show 0fab89d6 --name-only --format="" | grep -i osint</code> — проверка OSINT в коммите
+- <code>git show 0fab89d6 --name-only --format="" &gt; /tmp/cycle5.txt</code> + <code>comm -12</code> — file overlap analysis
+- <code>.venv/bin/python -m pytest ...</code> — все cycle-5 test suites (172 PASS + 2 SKIP)
+- <code>.venv/bin/python -c "..."</code> — real runtime проверки для 501, 502, 506
+- <code>.venv/bin/python tools/check_layers.py --root src</code> — layer checker
+- <code>make check-docstrings MAX_ALLOWED=0</code> — docstring gate
+- <code>bash tools/cycle-1-preflight.sh</code> — preflight
+- <code>grep -cE '^CVE-|^GHSA-|^PYSEC-' .security/pip-audit-allowlist.txt</code> — allowlist count</p>
+<p><strong>Exit codes:</strong>
+- Все runtime-проверки: 0
+- Все pytest suites: 0
+- Preflight: 2 (working tree 14 + uv.lock 45 — pre-existing)
+- Docstring gate: 0
+- Layer checker: 0</p>
+<p><strong>Файлы НЕ модифицированы ревьюером:</strong>
+- Все файлы в src/, tests/, extensions/, configs/ — read-only
+- Создан только этот отчёт: <code>docs/audit/swarm-2026-08-06/cycle-5/phase-5-01-critic.md</code></p>
+<p><strong>Git операции:</strong>
+- <code>git stash</code> / <code>git stash pop</code> (round-trip, никаких persistent изменений)
+- <code>git show</code>, <code>git diff</code>, <code>git log</code>, <code>git blame</code>, <code>git status</code>, <code>git stash list</code> — read-only команды
+- НЕТ: <code>git push</code>, <code>git commit</code>, <code>git reset</code>, <code>git rebase</code>, <code>git pull</code>, <code>git checkout</code></p>
+<hr />
+<h2 id="8-verdict">8. Итоговый verdict<a class="headerlink" href="#8-verdict" title="Permanent link">&para;</a></h2>
+<p><strong>FAIL.</strong> Cycle-5 commit <code>0fab89d6</code> содержит <strong>2 BLOCKING</strong> расхождения с отчётами:</p>
+<ol>
+<li>
+<p><strong>D-AUDIT-503 (OSINT fail-CLOSED) — фикс НЕ в коммите, только в working tree.</strong>
+   Commit message противоречит реальному содержимому.</p>
+</li>
+<li>
+<p><strong><code>except Exception: pass</code> в <code>ai_agent/__init__.py</code> — нарушение инварианта (e).</strong></p>
+</li>
+</ol>
+<p>Обе проблемы <strong>тривиально исправимы</strong> перед merge (одна команда для коммита OSINT,
+5-минутная правка <code>ai_agent/__init__.py</code> для сужения except).</p>
+<p>Все остальные 5 подзадач (501, 502, 504, 505, 506) реализованы корректно:
+real runtime проверен, тесты реальные (не mock-masking), docstring markers на месте,
+forbidden files не тронуты, cycle 1+2+3+4 правки не переписаны.</p>
+<p><strong>Рекомендация:</strong> исправить 2 указанных issue → re-run ревью → PASS.</p>
+<hr />
+<p><strong>Report:</strong> <code>docs/audit/swarm-2026-08-06/cycle-5/phase-5-01-critic.md</code>
+<strong>Author:</strong> Kimi Code CLI (independent critic agent, phase-5-01)
+<strong>Дата:</strong> 2026-08-07
+<strong>Интерпретатор:</strong> <code>.venv/bin/python</code> (per AGENTS.md constraint)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

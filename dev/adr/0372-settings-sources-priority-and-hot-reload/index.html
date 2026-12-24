@@ -1,0 +1,1776 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0372 — Приоритет источников конфигурации и рабочий hot-reload - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0372-hot-reload" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0372 — Приоритет источников конфигурации и рабочий hot-reload
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Фактический приоритет источников (документирован и закреплён кодом)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-settingsreload-in-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Settings.reload() — пересборка in-place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fail-closed-fail-soft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fail-closed / fail-soft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Кэши
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Прочие правки
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0372-hot-reload">ADR-0372 — Приоритет источников конфигурации и рабочий hot-reload<a class="headerlink" href="#adr-0372-hot-reload" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-28, cycle 172)</li>
+<li><strong>Cycle</strong>: 172 (ревью настроек, кластер CF2 — загрузка и перезагрузка)</li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0373 (<code>.env</code> — только секреты; <code>.env.example</code> и гейт <code>check_env_example.py</code>)</li>
+<li>ADR-0362 (config-audit: orphan vs missing)</li>
+<li>ADR-0363 (декларации DB-драйверов и dependency-гейт)</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>src/backend/core/config/config_loader.py</code> (цепочка источников, YAML-кэш, Vault-кэш)</li>
+<li><code>src/backend/core/config/settings.py</code> (<code>Settings.reload()</code>)</li>
+<li><code>src/backend/core/config/hot_reload.py</code> (честный отчёт, абсолютные пути)</li>
+<li><code>src/backend/plugins/composition/setup_infra/lifecycle.py</code> (callback перезагрузки, watcher)</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/admin.py</code> (эндпоинт <code>POST /config/reload</code>)</li>
+<li><code>docs/config/SETTINGS_GUIDE.md</code> (раздел «Приоритет источников»)</li>
+<li><code>tests/unit/core/config/{test_settings_reload,test_config_sources_priority,test_hot_reload,test_vault}.py</code></li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Read-only ревью (4 агента, cycle 172) зафиксировало дефекты, из-за
+которые hot-reload и приоритет источников конфигурации <strong>не работали</strong>:</p>
+<ol>
+<li><strong><code>settings.reload()</code> не существовал.</strong> Корневой <code>Settings</code> — обычный
+   <code>pydantic_settings.BaseSettings</code>, а не <code>BaseSettingsWithLoader</code>.
+   <code>lifecycle.py</code> регистрировал <code>_reload_settings</code>, который делал
+   <code>getattr(settings, "reload", None)</code> → <code>None</code> → callback тихо ничего не
+   делал, а <code>POST /api/v1/admin/config/reload</code> отвечал
+   <code>{"succeeded": 1, "failed": []}</code> — <strong>ложный успех</strong>.</li>
+<li><strong>YAML-кэш не инвалидировался.</strong> <code>_BASE_YAML_CACHE</code>/<code>_OVERLAY_YAML_CACHE</code>
+   (ключ = путь) жили вечно: изменение <code>config_profiles/*.yml</code> не
+   подхватывалось даже при корректном reload.</li>
+<li><strong>Настройки заморожены на импорте.</strong> 40+ модульных синглтонов
+   (<code>core/config/base/__init__.py:21</code>, <code>settings.py:185</code>, <code>@lru_cache
+   get_app_settings</code>) создаются при импорте → перечитывание источников
+   не меняло значения уже созданных объектов.</li>
+<li><strong><code>.env</code> фактически был приоритетом №2.</strong> Module-level
+   <code>load_dotenv(_REPO_ROOT/".env")</code> доинжективал переменные в
+   <code>os.environ</code> <strong>до</strong> сборки цепочки источников → <code>.env</code> перебивал и
+   Vault, и YAML, хотя это нигде не было задокументировано.</li>
+<li><strong>Отсутствие YAML-профиля = тихий откат на дефолты.</strong> Docstring
+   <code>YamlConfigSettingsLoader</code> обещал фатальную ошибку, но
+   <code>FilteredSettingsSource.__call__</code> глотал <code>Exception</code> и возвращал <code>{}</code>.</li>
+<li><strong>Consul перекрыт YAML.</strong> В <code>settings_customise_sources</code> Consul стоял
+   <strong>после</strong> YAML → «runtime-config из Consul KV» не работал; порт
+   Consul терялся (<code>consul_addr.split(":")[0]</code>).</li>
+<li><strong>Vault читался 46 раз на старте</strong> (92 HTTP-запроса) — кэша секрета
+   не было.</li>
+<li><strong><code>VAULT_ADDR</code>/<code>VAULT_SECRET_PATH</code> читались только из env</strong>, хотя
+   <code>.env.example</code> требует задавать их в <code>config_profiles/*.yml::vault</code>.</li>
+<li><strong><code>_is_vault_enabled</code> и чтение YAML шли в обход кэша</strong> (92 из 94
+   <code>safe_load</code> мимо кэша).</li>
+<li><strong>Тестов эффекта hot-reload не было</strong> (<code>test_hot_reload.py</code> проверял
+    только регистрацию колбэков).</li>
+<li><strong>Пути watcher'а относительные</strong> (<code>Path("config_profiles")</code>) →
+    зависели от CWD.</li>
+<li><strong>Приоритет источников нигде не документирован.</strong></li>
+</ol>
+<p>Решения владельца (cycle 172): «в <code>.env</code> — только секреты»; «hot-reload
+должен реально работать»; «prod-профили не должны быть как dev»;
+«приоритет источников должен быть задокументирован и корректен».</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Фактический приоритет источников (документирован и закреплён кодом)<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><code>BaseSettingsWithLoader.settings_customise_sources</code> (выше = приоритетнее):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Источник</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>init-параметры (<code>Settings(...)</code>)</td>
+<td>единственный источник выше процесса</td>
+</tr>
+<tr>
+<td>2</td>
+<td>env процесса</td>
+<td>реальное окружение &gt; всё остальное</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Vault (KV v2)</td>
+<td>секреты; <code>vault.enabled: true</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Consul KV (<code>runtime/{yaml_group}/</code>)</td>
+<td>runtime-конфиг; выше YAML (было ниже)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>YAML (<code>base.yml</code> + overlay профиля)</td>
+<td>несекретная конфигурация</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>.env</code> (dotenv-source)</td>
+<td><strong>только секреты</strong> — ниже YAML</td>
+</tr>
+<tr>
+<td>7</td>
+<td>file-based secrets</td>
+<td>последний</td>
+</tr>
+</tbody>
+</table>
+<p>Значения <code>.env</code> вынесены из env-source в отдельный dotenv-source
+(<code>model_config.env_file</code> + <code>dotenv_filtering="only_existing"</code>), а
+env-source (<code>DotEnvAwareEnvSource</code>) их <strong>не видит</strong> — иначе <code>.env</code> снова
+оказался бы приоритетом №2 и перебивал Vault/YAML. Реальное окружение
+(значение которого отличается от значения в <code>.env</code>) сохраняет приоритет №2.</p>
+<h3 id="2-settingsreload-in-place">2. <code>Settings.reload()</code> — пересборка in-place<a class="headerlink" href="#2-settingsreload-in-place" title="Permanent link">&para;</a></h3>
+<p><code>Settings.reload()</code> (новый метод) вызывает <code>reload_settings(self)</code>:
+сбрасывает YAML-кэш и кэш секретов Vault, пересоздаёт <strong>каждую</strong>
+вложенную модель и <strong>каждый</strong> модульный синглтон пакета <code>core.config</code>
+(обход <code>sys.modules</code>) и переносит значения <strong>in-place</strong>
+(<code>__dict__</code>/<code>__pydantic_fields_set__</code>), чтобы ссылки потребителей
+(<code>app_base_settings</code> и т.п.) не ломались. Ошибка отдельной модели не
+роняет reload — она попадает в <code>failed</code>.</p>
+<h3 id="3-fail-closed-fail-soft">3. Fail-closed / fail-soft<a class="headerlink" href="#3-fail-closed-fail-soft" title="Permanent link">&para;</a></h3>
+<p><code>FilteredSettingsSource.fail_closed</code> (ClassVar): YAML — <code>True</code>
+(отсутствие <code>base.yml</code>/overlay → <code>RuntimeError</code>, приложение не стартует
+на дефолтах); Vault и Consul — <code>False</code> (fail-soft: недоступен → <code>{}</code>).</p>
+<h3 id="4">4. Кэши<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>YAML-кэш: ключ <code>(путь, (mtime_ns, size))</code> → изменение файла
+  инвалидирует запись автоматически; публичный <code>clear_yaml_cache()</code>.</li>
+<li>Vault-кэш: секрет кэшируется по <code>(addr, secret_path)</code> → 1 чтение вместо
+  46; публичный <code>clear_vault_cache()</code>.</li>
+</ul>
+<h3 id="5">5. Прочие правки<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>VAULT_ADDR</code>/<code>VAULT_SECRET_PATH</code>: реальное env → YAML-секция <code>vault</code> →
+  <code>.env</code>; <code>VAULT_TOKEN</code> (секрет): реальное env → <code>.env</code>.</li>
+<li>Consul: <code>urlsplit</code> вместо <code>split(":")[0]</code> — порт и схема сохраняются.</li>
+<li><code>ConfigHotReloader.trigger_reload</code> возвращает честный отчёт
+  (<code>succeeded</code>/<code>failed</code>/<code>callbacks</code>/<code>ok</code>); отсутствие callback'ов — ошибка,
+  а не «успех».</li>
+<li><code>ConfigHotReloader.watch()</code> приводит путь к абсолютному; lifecycle
+  смотрит <code>repo_root()/config_profiles</code> (не зависит от CWD).</li>
+<li><code>register_settings_reload_callback()</code> (hot_reload.py) — callback,
+  который <strong>падает</strong> с <code>RuntimeError</code>, если <code>settings.reload</code> недоступен
+  (вместо тихого «успеха»).</li>
+</ul>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Оставить <code>.env</code> в приоритете env (№2), только задокументировать.</strong>
+   Отклонено: сохраняет дефект ревью (<code>.env</code> перебивает Vault/YAML) и
+   противоречит решению владельца «в <code>.env</code> — только секреты».</li>
+<li><strong>Убрать <code>.env</code> из цепочки совсем</strong> (только <code>os.environ</code>).
+   Отклонено: ломает dev-окружение (<code>DB_USERNAME</code>, <code>SEC_*</code> идут из
+   <code>.env</code>), а также 126 мест в <code>src/</code>, читающих <code>os.environ</code> напрямую.</li>
+<li><strong>Пересоздавать <code>Settings</code> целиком на reload.</strong> Отклонено: ломает
+   ссылки на вложенные модели (40+ потребителей держат <code>app_base_settings</code>).</li>
+<li><strong>Перенести загрузку <code>.env</code> в <code>manage.py</code>/<code>src/backend/main.py</code>.</strong>
+   Отклонено как единственное решение: файлы вне зоны кластера. Точка
+   загрузки — <strong>вход в цепочку источников</strong>
+   (<code>BaseSettingsWithLoader.settings_customise_sources</code> → идемпотентный
+   <code>ensure_env_file_loaded()</code>): это явный entrypoint конфигурации, а не
+   side-effect импорта модуля. CLI может вызвать <code>load_env_file()</code> и
+   раньше — повторный вызов безопасен.</li>
+<li><strong>Кэш Vault per-source-instance.</strong> Отклонено: источник создаётся на
+   каждый Settings-класс (46 штук) — кэш должен быть модульным.</li>
+</ol>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> hot-reload реально работает (YAML → значение →
+  <code>Settings.reload()</code> → обновлённые in-place объекты); админ-эндпоинт
+  больше не врёт; отсутствие YAML-профиля валит старт вместо тихой
+  работы на дефолтах; Consul runtime-config стал работать; старт — 2
+  HTTP-запроса к Vault вместо 92; приоритет источников документирован в
+  <code>SETTINGS_GUIDE.md</code>.</li>
+<li><strong>Негативные (breaking, требует release-note):</strong>
+  (а) <code>VaultSettings.secret_path</code> в окружениях, где <code>.env</code> переопределял
+  YAML, теперь берётся из <code>config_profiles/*.yml::vault</code> (YAML выше
+  <code>.env</code>) — для dev это <code>secret/data/gd_integration_tools</code>;
+  (б) ключи, присутствующие и в <code>.env</code>, и в YAML, теперь определяются
+  YAML-значением;
+  (в) при отсутствии <code>config_profiles/{profile}.yml</code> приложение падает на
+  старте (fail-closed) вместо тихой работы на дефолтах.</li>
+<li><strong>Долги:</strong> (1) вызов <code>load_env_file()</code> из CLI (<code>manage.py</code>,
+  <code>src/backend/main.py</code>) — <strong>вне зоны кластера</strong> (сейчас загрузка
+  происходит во входе в цепочку источников, этого достаточно для старта);
+  (2) <code>docs/config/HOT_RELOAD.md</code>
+  устарел (описывает gap, закрытый в cycle 1) — <strong>вне зоны</strong>;
+  (3) <code>feature_flags</code> (<code>core/config/features/*</code>) — обычный <code>BaseSettings</code>,
+  <code>.env</code> для него не является источником — <strong>вне зоны</strong>;
+  (4) ADR-0373 уже выносит несекретные ключи из <code>.env.example</code>.</li>
+<li><strong>Вне зоны кластера CF2:</strong> <code>src/backend/main.py</code>, <code>manage.py</code>,
+  <code>src/backend/cli/*</code>, <code>core/config/features/*</code>, <code>docs/config/HOT_RELOAD.md</code>,
+  <code>.env.example</code>, <code>docs/adr/INDEX.md</code>.</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># NOTE: после `uv sync --all-extras` плагин `deepeval` (pytest11) ломает</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># старт pytest: `langchain.schema` отсутствует → добавляем `-p no:plugins`.</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/config<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:randomly<span class="w"> </span>-p<span class="w"> </span>no:plugins
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span>src/backend/core/config/config_loader.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span>src/backend/core/config/settings.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span>src/backend/core/config/hot_reload.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span>src/backend/plugins/composition/setup_infra/lifecycle.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span>src/backend/entrypoints/api/v1/endpoints/admin.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span>tests/unit/core/config
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">          </span><span class="c1"># 41 (без новых)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>src<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">    </span><span class="c1"># 0</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.venv/bin/python<span class="w"> </span>tools/check_declared_dependencies.py
+</span></code></pre></div>
+<p>Red→green (фактический прогон):</p>
+<ul>
+<li><strong>RED</strong> (на <code>HEAD</code>): <code>test_settings_reload.py</code> и
+  <code>test_config_sources_priority.py</code> не собираются
+  (<code>ImportError: cannot import name 'clear_yaml_cache'</code> /
+  <code>'DotEnvAwareEnvSource'</code>), плюс 4 падения:
+  <code>test_hot_reload.py::test_watch_makes_relative_path_absolute</code>,
+  <code>::test_trigger_reload_without_callbacks_reports_failure</code>,
+  <code>::test_trigger_reload_reports_callbacks_count</code>,
+  <code>test_vault.py::test_defaults</code> → <code>4 failed, 15 passed, 2 errors</code>.</li>
+<li><strong>GREEN</strong> (после фикса): <code>58 passed</code> в кластерных файлах;
+  <code>tests/unit/core/config</code> → <code>729 passed, 1 failed</code>
+  (падение <code>test_features_dsl.py::test_dsl_field_count</code> — RPA-кластер).</li>
+</ul>
+<p>Поведение на <code>HEAD</code> (для протокола): <code>settings.reload</code> —
+<code>callable = False</code>; <code>trigger_reload()</code> без callback'ов возвращает
+<code>{"succeeded": 0, "failed": []}</code> (ложный «успех»); у
+<code>YamlConfigSettingsLoader</code> нет <code>fail_closed</code>.</p>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0373</strong> — «<code>.env</code> — только секреты»: этот ADR закрепляет
+  приоритет <code>.env</code> ниже YAML; ADR-0373 чистит состав <code>.env.example</code> и
+  добавляет гейт <code>tools/check_env_example.py --secrets-only</code>.</li>
+<li><strong>ADR-0362</strong> — <code>orphan</code> vs <code>missing</code> в config-audit: YAML-секции
+  обязаны состоять только из живых полей моделей.</li>
+<li><strong>ADR-0363</strong> — декларации DB-драйверов: <code>DatabaseConnectionSettings</code>
+  перечитывается на reload, поэтому опечатки в драйверах видны сразу.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

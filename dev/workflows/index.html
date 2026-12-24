@@ -1,0 +1,2342 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+        <link rel="prev" href="../ai/">
+      
+      
+        <link rel="next" href="../entrypoints/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Workflows - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#workflows" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Workflows
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#терминология" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Терминология
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Декларация workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capability-workflow-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability-гейт workflow-активити
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#схема-состояний" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Схема состояний
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-log-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event log и пагинация (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sub_flow-pg-runner-fail-fast-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sub_flow в pg-runner — fail-fast (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-admin-retry-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry-бюджет и admin-retry (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for_each-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты for_each (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr-0399" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Метрики (ADR-0399)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#как-отладить" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как отладить
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Режимы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Возможности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#не-реализовано" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Не реализовано
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        См. также
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#терминология" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Терминология
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Декларация workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capability-workflow-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability-гейт workflow-активити
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#схема-состояний" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Схема состояний
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-log-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event log и пагинация (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sub_flow-pg-runner-fail-fast-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sub_flow в pg-runner — fail-fast (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-admin-retry-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry-бюджет и admin-retry (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for_each-adr-0398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты for_each (ADR-0398)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr-0399" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Метрики (ADR-0399)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#как-отладить" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как отладить
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Режимы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Возможности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#не-реализовано" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Не реализовано
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        См. также
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="workflows">Workflows<a class="headerlink" href="#workflows" title="Permanent link">&para;</a></h1>
+<p>Temporal (production) + LiteTemporalBackend (dev_light).</p>
+<h2 id="терминология">Терминология<a class="headerlink" href="#терминология" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Шаг</strong> (step) — <strong>основной термин</strong>. Шаг — одна декларация в <code>steps[]</code>
+  workflow: <code>type: activity</code>, <code>type: saga</code>, <code>type: wait_signal</code>,
+  <code>type: sleep</code>, <code>type: pause</code>, <code>type: resume</code> и т.д. У шага есть
+  собственные <code>timeout_s</code>, <code>retry_policy</code>, <code>output_key</code>; шаг — единица
+  исполнения, retry и step-level события (<code>step_started</code> /
+  <code>step_finished</code> / <code>step_failed</code>).</li>
+<li><strong>Этап</strong> (stage) — <strong>крупная фаза</strong> workflow, объединяющая несколько
+  шагов (например, «этап скоринга» = <code>activity</code> + <code>activity</code> + <code>saga</code>).
+  Этап — понятийная надстройка для текста и имён шагов; <strong>отдельной
+  сущности в коде этапа нет</strong>: в декларации нет поля <code>stage</code>, в union
+  <code>WorkflowStep</code> типа <code>stage</code> не существует.</li>
+</ul>
+<p>В YAML и в Python-builder используется только «шаг» (<code>steps[]</code>); слово
+«этап» появляется только в описаниях крупных фаз. Смешение терминов
+«step»/«stage» в runbook'ах и туториалах — дефект документации, а не
+API.</p>
+<h2 id="_1">Архитектура<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Workflow-подсистема разложена по четырём слоям (каталога <code>workflows/</code> на
+уровне <code>src/backend/</code> <strong>не существует</strong>):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/core/workflow/            # протоколы backend'а, компенсации, fake-backend
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── backend.py                        # WorkflowBackend (Protocol)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── compensation.py                   # saga-компенсации
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>└── fake_backend.py                   # in-memory backend для тестов
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>src/backend/dsl/workflow/              # декларации, builder, компиляция
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── builder/                          # WorkflowBuilder (fluent API)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── spec/                             # WorkflowDeclaration + union шагов (14 типов)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── activity_declarations.py      # activity / call_function / saga / pause / resume / wait_signal / sleep
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── advanced_declarations.py      # sensor / agent / reflect / checkpoint / guardrail / escalate
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   └── workflow.py                   # WorkflowStep (discriminator = "type")
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── compiler/                         # emitter, activity_bridge, gateways
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── emitter.py                    # WorkflowDeclaration → Temporal @workflow.defn
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── activity_bridge.py            # обёртка activity + capability-guard
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── gateways.py                   # runtime-компиляторы XOR/AND/OR
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├── gateways.py                       # BranchSpec / GatewaySpec
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>├── yaml_io.py                        # load_workflow_from_yaml / to_yaml
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>└── ...                               # launcher, orchestrator, versioning, visualize, dryrun
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>src/backend/infrastructure/workflow/  # бэкенды исполнения + реестр
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>├── temporal_backend.py               # production Temporal
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>├── lite_temporal_backend.py          # dev_light (in-process)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>├── pg_runner_backend.py              # durable-runner на Postgres
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>├── registry.py                       # workflow_registry (descriptor + route_id)
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>├── executor/, pg_runner_internals/   # исполнение шагов и работа с event log
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>└── worker.py, temporal_worker_runtime.py, versioning/
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>src/backend/services/workflows/       # прикладные сервисы поверх workflow
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>├── facade.py                         # WorkflowFacade (сигналы, запуск, отмена)
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>├── hitl_service.py                   # pending-сигналы HITL
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>├── hitl_signal_store.py              # хранилище сигналов (in-memory / Redis)
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── sla_alerting.py                   # оценка SLA (evaluate_sla); трекер удалён (ADR-0403)
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>└── saga_history.py                   # timeline saga-компенсаций
+</span></code></pre></div>
+<p>Подробная карта — <a href="../architecture/workflow_architecture/">Workflow-архитектура</a>.</p>
+<h2 id="dsl">DSL<a class="headerlink" href="#dsl" title="Permanent link">&para;</a></h2>
+<p>Запуск workflow из DSL-роута (<code>RouteBuilder.invoke_workflow</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builders</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">route</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">RouteBuilder</span><span class="p">(</span><span class="s2">"credit_check_flow"</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="o">.</span><span class="n">invoke_workflow</span><span class="p">(</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="s2">"credit_check.full"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">mode</span><span class="o">=</span><span class="s2">"async-api"</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">args</span><span class="o">=</span><span class="p">{</span><span class="s2">"applicant_id"</span><span class="p">:</span> <span class="s2">"$</span><span class="si">{body.applicant_id}</span><span class="s2">"</span><span class="p">},</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">namespace</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">task_queue</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="n">result_property</span><span class="o">=</span><span class="s2">"workflow_result"</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">invocation_id_property</span><span class="o">=</span><span class="s2">"invocation_id"</span><span class="p">,</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="n">reply_timeout_seconds</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="p">)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Сигнатура <code>invoke_workflow</code> (см.
+<code>src/backend/dsl/builders/integration_core/workflow_mixin.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>По умолчанию</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>—</td>
+<td>Логическое имя workflow (обязательный позиционный).</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>"async-api"</code></td>
+<td><code>"sync"</code> / <code>"async-api"</code> / <code>"async-reply"</code>.</td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td><code>None</code></td>
+<td>Аргументы запуска; <code>None</code> → <code>in_message.body</code>.</td>
+</tr>
+<tr>
+<td><code>namespace</code></td>
+<td><code>"default"</code></td>
+<td>Temporal namespace.</td>
+</tr>
+<tr>
+<td><code>task_queue</code></td>
+<td><code>"default"</code></td>
+<td>Temporal task queue.</td>
+</tr>
+<tr>
+<td><code>result_property</code></td>
+<td><code>"workflow_result"</code></td>
+<td>Куда писать результат/handle.</td>
+</tr>
+<tr>
+<td><code>invocation_id_property</code></td>
+<td><code>"invocation_id"</code></td>
+<td>Куда писать <code>workflow_id</code>.</td>
+</tr>
+<tr>
+<td><code>reply_timeout_seconds</code></td>
+<td><code>60.0</code></td>
+<td>Таймаут для <code>mode="async-reply"</code>.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>None</code></td>
+<td>SemVer-диапазон (например <code>"&gt;=1.0,&lt;2.0"</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Параметров <code>wait</code> и <code>timeout</code> у метода <strong>нет</strong> — ожидание реализуется
+через <code>mode</code> и <code>reply_timeout_seconds</code>.</p>
+<h2 id="workflow">Декларация workflow<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h2>
+<p>Python-builder (шаги = <code>ActivityDeclaration</code>; у <code>BranchSpec</code> обязателен
+<code>name</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.workflow.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkflowBuilder</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.workflow.gateways</span><span class="w"> </span><span class="kn">import</span> <span class="n">BranchSpec</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.workflow.spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActivityDeclaration</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">wf</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">WorkflowBuilder</span><span class="p">(</span><span class="s2">"credit_decision"</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="o">.</span><span class="n">default_timeout</span><span class="p">(</span><span class="mf">120.0</span><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="o">.</span><span class="n">activity</span><span class="p">(</span><span class="s2">"fetch_credit_score"</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">{</span><span class="s2">"applicant_id"</span><span class="p">:</span> <span class="s2">"${{ applicant_id }}"</span><span class="p">})</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="o">.</span><span class="n">gateway_xor</span><span class="p">(</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="n">BranchSpec</span><span class="p">(</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            <span class="n">name</span><span class="o">=</span><span class="s2">"high"</span><span class="p">,</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="n">condition</span><span class="o">=</span><span class="s2">"score &gt;= 700"</span><span class="p">,</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>            <span class="n">steps</span><span class="o">=</span><span class="p">[</span><span class="n">ActivityDeclaration</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"approve_loan"</span><span class="p">)],</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="p">),</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">BranchSpec</span><span class="p">(</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>            <span class="n">name</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            <span class="n">condition</span><span class="o">=</span><span class="s2">"score &lt; 700"</span><span class="p">,</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="n">steps</span><span class="o">=</span><span class="p">[</span><span class="n">ActivityDeclaration</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"reject_loan"</span><span class="p">)],</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="p">),</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="p">)</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="o">.</span><span class="n">activity</span><span class="p">(</span><span class="s2">"send_notification"</span><span class="p">)</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>YAML (discriminator шага — поле <code>type</code>; в union <code>WorkflowStep</code> 14 типов,
+<code>gateway</code> среди них <strong>нет</strong> — gateway кодируется как activity с
+<code>args.gateway</code>):</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_decision</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">default_timeout_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fetch_credit_score</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">args</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">applicant_id</span><span class="p">:</span><span class="w"> </span><span class="s">"${{</span><span class="nv"> </span><span class="s">applicant_id</span><span class="nv"> </span><span class="s">}}"</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">timeout_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__gateway__xor_0</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">args</span><span class="p">:</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">      </span><span class="nt">gateway</span><span class="p">:</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xor</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="nt">branches</span><span class="p">:</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">            </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="s">"score</span><span class="nv"> </span><span class="s">&gt;=</span><span class="nv"> </span><span class="s">700"</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">            </span><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approve_loan</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">low</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">            </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="s">"score</span><span class="nv"> </span><span class="s">&lt;</span><span class="nv"> </span><span class="s">700"</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">            </span><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reject_loan</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">send_notification</span>
+</span></code></pre></div>
+<p>Поддерживаемые типы шагов (<code>type</code>): <code>activity</code>, <code>call_function</code>, <code>saga</code>,
+<code>wait_signal</code>, <code>sleep</code>, <code>pause</code>, <code>resume</code>, <code>sensor</code>, <code>agent_invoke</code>,
+<code>reflect</code>, <code>checkpoint</code>, <code>guardrail</code>, <code>escalate</code>, <code>continue_as_new</code>.</p>
+<p>Шаг <code>call_function</code> — прямой вызов module-level функции <code>module:fn</code>
+(без обёртки в <code>ActionHandlerRegistry</code>); в YAML у него поле <code>ref</code>
+вместо <code>name</code>. Если в шаге <code>type: activity</code> указать <code>name</code> вида
+<code>module:fn</code>, декларация нормализуется в <code>type: call_function</code> — поэтому
+<code>required_capabilities</code> у таких шагов недоступны (у <code>call_function</code> нет
+такого поля).</p>
+<p>Плейсхолдеры в <code>args</code> пишутся в DSL-форме <code>"${{ &lt;path&gt; }}"</code> (как в
+<code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml</code>);
+формы <code>"${...}"</code> — это placeholder'ы уровня RouteBuilder, не workflow-DSL.</p>
+<h2 id="capability-workflow-">Capability-гейт workflow-активити<a class="headerlink" href="#capability-workflow-" title="Permanent link">&para;</a></h2>
+<p>Шаг <code>activity</code> может объявить требуемые capability:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fetch_credit_score</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">required_capabilities</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"net.outbound"</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<p><code>required_capabilities</code> (поле <code>ActivityDeclaration</code>) проверяется в
+<code>src/backend/dsl/workflow/compiler/activity_bridge.py</code>: активность
+оборачивается в <code>capability_guarded_activity(...)</code> <strong>до</strong> регистрации в
+Temporal, поэтому отказ происходит fail-closed с
+<code>CapabilityDeniedError</code> до вызова activity. Если runtime-контекст
+плагина недоступен — тоже deny (fail-closed).</p>
+<p>Namespace для проверки определяет runtime-резолвер ADR-0366: <code>route_id</code>
+роута → fallback <code>"core"</code> (baseline) → fail-closed DENY. В prod/staging
+гейт включён, core-baseline выключен — см.
+<a href="../explanation/capability_runtime/">Capability runtime</a>.</p>
+<h2 id="схема-состояний">Схема состояний<a class="headerlink" href="#схема-состояний" title="Permanent link">&para;</a></h2>
+<p>Статусы инстанса — <code>WorkflowStatus</code>
+(<code>src/backend/core/domain/models/workflow_instance.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Статус</th>
+<th>Значение</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pending</code></td>
+<td>создан</td>
+<td>Инстанс создан, первый шаг ещё не начат (worker не подхватил).</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>выполняется</td>
+<td>Workflow активно исполняется worker'ом.</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>приостановлен</td>
+<td>Ждёт внешнего события / таймера (<code>wait_signal</code>, <code>pause</code>).</td>
+</tr>
+<tr>
+<td><code>succeeded</code></td>
+<td>успешно</td>
+<td>Терминальный успешный статус.</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>ошибка</td>
+<td>Терминальный статус: все retry исчерпаны.</td>
+</tr>
+<tr>
+<td><code>cancelling</code></td>
+<td>отменяется</td>
+<td>Получен сигнал cancel, идёт graceful stop.</td>
+</tr>
+<tr>
+<td><code>cancelled</code></td>
+<td>отменён</td>
+<td>Терминальный статус после отмены.</td>
+</tr>
+<tr>
+<td><code>compensating</code></td>
+<td>компенсация</td>
+<td>Выполняются Saga-компенсации отката.</td>
+</tr>
+</tbody>
+</table>
+<p>Переходы:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pending ──► running ──► succeeded
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>              │  │
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>              │  ├──► failed
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>              │  ├──► paused ──► running
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>              │  └──► cancelling ──► cancelled
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>              └──► compensating ──► failed | cancelled
+</span></code></pre></div>
+<p>Наблюдаемость статусов различается по слоям (важно при разборе инстанса):</p>
+<ul>
+<li><code>workflow_instances.status</code> (PG-enum) хранит <strong>instance-level</strong> статус:
+  <code>pending | running | paused | succeeded | failed | cancelling | cancelled</code>.
+  Pg-runner пишет в него <code>update_status(...)</code> при переходах;
+  <code>compensating</code> в эту колонку <strong>не пишется</strong>.</li>
+<li><code>compensating</code> наблюдаем в двух других местах: (а) в <strong>materialized
+  state</strong> (<code>WorkflowState.replay</code> переводит состояние в <code>compensating</code> по
+  событию <code>compensated</code> — это то, что попадает в <code>snapshot_state</code>), и
+  (б) в <code>workflow_state.state</code> (таблица saga-состояний, литералы
+  <code>running | completed | compensating | rolled_back</code>) — её читает
+  <code>compensating-driver</code>, который доигрывает зависшие компенсации.</li>
+<li><code>WorkflowStatus</code> (<code>src/backend/core/domain/models/workflow_instance.py</code>)
+  содержит <code>compensating</code>, поэтому он валиден в фильтре admin-API
+  (<code>GET /api/v1/admin/workflows?status=compensating</code>), но инстанс в этом
+  статусе в PG-таблице не появляется.</li>
+</ul>
+<p>Инстанс и его события хранятся в Postgres: <code>workflow_instances</code>
+(header) и <code>workflow_events</code> (append-only event log, <code>seq</code> +
+<code>step_name</code> + <code>event_type</code>). Типы событий —
+<code>src/backend/core/domain/models/workflow_event.py</code>: instance-level
+(<code>created</code>, <code>paused</code>, <code>resumed</code>, <code>cancelled</code>, <code>snapshotted</code>),
+step-level (<code>step_started</code>, <code>step_finished</code>, <code>step_failed</code>,
+<code>branch_taken</code>, <code>compensated</code>) и <code>signal_received</code>.</p>
+<h2 id="event-log-adr-0398">Event log и пагинация (ADR-0398)<a class="headerlink" href="#event-log-adr-0398" title="Permanent link">&para;</a></h2>
+<p>Event log растёт линейно по числу шагов, сигналов и ретраев, поэтому он
+читается <strong>постранично</strong> по cursor'у <code>seq</code>:</p>
+<ul>
+<li>admin-API: <code>GET /api/v1/admin/workflows/&lt;instance_id&gt;/events?after_seq=&lt;N&gt;&amp;limit=&lt;M&gt;</code>
+  — <code>after_seq</code> — нижняя граница <code>seq</code> (cursor), <code>limit</code> — размер страницы
+  (1…1000, по умолчанию 100). Следующая страница — от <code>seq</code> последнего
+  события предыдущей.</li>
+<li>Внутреннее чтение runner'а (<code>DurableWorkflowRunner._read_all_events</code>)
+  использует тот же cursor с размером страницы <code>event_page_size</code>
+  (<code>RunnerConfig</code>, по умолчанию 1000) и читает <strong>до конца лога</strong>.</li>
+</ul>
+<p>До ADR-0398 runner читал лог одним SELECT'ом с <code>LIMIT 1000</code>: при более
+длинном логе replay находил последний <code>snapshotted</code> только в пределах
+первой тысячи событий, состояние откатывалось к старому snapshot'у, а уже
+выполненные шаги исполнялись повторно (дубли эффектов). Теперь длинные
+workflow корректно восстанавливаются.</p>
+<blockquote>
+<p>Цена: лог инстанса держится в памяти целиком (потолок — десятки тысяч
+событий на инстанс; апгрейд при необходимости — стриминг fold'а прямо
+в SQL).</p>
+</blockquote>
+<p>Помимо event log инстанса, pg-runner эмитит <strong>audit-события шагов</strong>
+(ADR-0414): <code>emit_step_audit</code> (<code>pg_runner_internals/step_audit.py</code>)
+отправляет <code>workflow.step.started</code> и <code>.succeeded</code> / <code>.failed</code> /
+<code>.cancelled</code> в unified audit-service (<code>core.audit.facade.emit_audit</code>) —
+только метаданные, без значений данных шага. Гейт — декларация роутом
+capability <code>audit.write</code>: без декларации событий нет.</p>
+<h2 id="sub_flow-pg-runner-fail-fast-adr-0398"><code>sub_flow</code> в pg-runner — fail-fast (ADR-0398)<a class="headerlink" href="#sub_flow-pg-runner-fail-fast-adr-0398" title="Permanent link">&para;</a></h2>
+<p>Шаг <code>sub_flow</code> требует внешнего оркестратора (Temporal): pg-runner не
+умеет создавать дочерний workflow-инстанс и получать событие
+<code>sub_completed</code>. Поэтому в pg-runner шаг завершается <strong>терминальным
+FAILED</strong> с событием <code>step_failed</code> и причиной:</p>
+<ul>
+<li><code>sub_flow_unsupported</code> — spawn дочернего workflow в pg-runner не
+  поддерживается, используйте <code>TemporalWorkflowBackend</code>;</li>
+<li><code>missing_workflow_name</code> — в шаге не задан <code>workflow_name</code>.</li>
+</ul>
+<p>Раньше шаг только эмитил событие <code>sub_spawned</code> (без <code>child_workflow_id</code>),
+родитель навсегда оставался в статусе <code>running</code>, а шаг переисполнялся на
+каждом backup-poll (30 с) без какого-либо продвижения. Теперь оператор
+видит причину в event log'е, а workflow не «висит» и не дублирует эффекты.</p>
+<blockquote>
+<p>В DSL-декларациях (<code>WorkflowStep</code>) тип <code>sub_flow</code> <strong>не входит</strong> в union
+14 типов — шаг адресуется только внутренним executor'ом pg-runner'а.
+Workflow-в-workflow на уровне DSL делается через
+<code>RouteBuilder.sub_workflow(...)</code> (<code>mode="async-api"</code>).</p>
+</blockquote>
+<h2 id="retry-admin-retry-adr-0398">Retry-бюджет и admin-retry (ADR-0398)<a class="headerlink" href="#retry-admin-retry-adr-0398" title="Permanent link">&para;</a></h2>
+<p>Счётчик падений живёт в event log'е: номер следующей попытки —
+<code>attempts + 1</code>, а исчерпание бюджета (<code>max_attempts</code>) переводит workflow
+в терминальный <code>failed</code>. Поэтому «просто перезапустить» упавший workflow
+через admin-API было нельзя: счётчик оставался, и следующая попытка
+сразу превышала <code>max_attempts</code> — workflow падал again, не выполнив ни
+одного шага.</p>
+<p><code>POST /api/v1/admin/workflows/&lt;instance_id&gt;/retry</code> теперь пишет в event log
+событие <code>resumed</code> с payload <code>{"reason": "admin_retry", "attempts_reset":
+true}</code> <strong>перед</strong> переводом инстанса в <code>pending</code>; при replay этого события
+<code>WorkflowState</code> обнуляет <code>attempts</code>. Один новый тип события не
+вводился: <code>workflow_events.event_type</code> — нативный PG-enum, добавление
+значения потребовало бы Alembic-миграции.</p>
+<p>Терминальные статусы (<code>succeeded</code> / <code>cancelled</code>) admin-retry отвергает
+(409).</p>
+<h2 id="for_each-adr-0398">Результаты <code>for_each</code> (ADR-0398)<a class="headerlink" href="#for_each-adr-0398" title="Permanent link">&para;</a></h2>
+<p>Шаг <code>for_each</code> клал в exchange только значения <strong>последнего</strong> элемента
+(<code>final_body.update(r)</code> в цикле): для трёх item'ов оставалось
+<code>{'current_item': 3, 'out': 'A'}</code>. Теперь per-item результаты
+собираются отдельно и кладутся в exchange под ключом
+<strong><code>for_each_results</code></strong> (список), а в <code>step_finished</code>-payload попадают
+и в <code>exchange_snapshot</code> — то есть переживают шаг и сохраняются в
+snapshot'е. Контракт <code>out</code> не сломан: последнее значение по-прежнему
+видно в exchange.</p>
+<h2 id="adr-0399">Метрики (ADR-0399)<a class="headerlink" href="#adr-0399" title="Permanent link">&para;</a></h2>
+<p>Pg-runner эмитит OTel-метрики (meter <code>gd.workflow</code>) через
+<code>src/backend/infrastructure/observability/otel/setup.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Тип</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workflow.step_duration</code></td>
+<td>histogram</td>
+<td>Длительность шага (ms).</td>
+</tr>
+<tr>
+<td><code>workflow.step_retries</code></td>
+<td>counter</td>
+<td>Число ретраев шага.</td>
+</tr>
+<tr>
+<td><code>workflow.compensation_total</code></td>
+<td>counter</td>
+<td>Выполненные компенсации (событие <code>compensated</code>).</td>
+</tr>
+<tr>
+<td><code>workflow.status</code></td>
+<td>counter</td>
+<td>Переходы в <code>succeeded</code> / <code>failed</code> / <code>paused</code> / <code>cancelled</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Recorders best-effort: отсутствие OTel SDK не ломает исполнение.</p>
+<h2 id="как-отладить">Как отладить<a class="headerlink" href="#как-отладить" title="Permanent link">&para;</a></h2>
+<p>Admin-API (<code>/api/v1/admin/workflows/...</code>) требует admin-роль
+(operator / super_admin).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1. Список инстансов с фильтром по статусу</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows?status=running&amp;limit=50"</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># 2. Детали инстанса: header + snapshot + полный event log</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/&lt;instance_id&gt;"</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># 3. Пагинированный event log (длинные workflow)</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/&lt;instance_id&gt;/events?after_seq=0&amp;limit=100"</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="c1"># 4. Форсированный retry упавшего workflow (202 Accepted)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/&lt;instance_id&gt;/retry"</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="c1"># 5. Graceful cancel (202 Accepted, тело опционально)</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/&lt;instance_id&gt;/cancel"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"reason": "operator escalation"}'</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="c1"># 6. Возобновить paused workflow (202 Accepted)</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/&lt;instance_id&gt;/resume"</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="c1"># 7. Timeline saga-компенсаций</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/&lt;workflow_id&gt;/saga-history?limit=50"</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="c1"># 8. Запуск workflow по имени (wait=false → 202 Accepted + instance_id)</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/trigger/credit_decision"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"applicant_id": "applicant-42"}'</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="c1"># 9. Тот же запуск с ожиданием терминального статуса (timeout_s: 1..600)</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">  </span><span class="s2">"http://localhost:8000/api/v1/admin/workflows/trigger/credit_decision?wait=true&amp;timeout_s=60"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"applicant_id": "applicant-42"}'</span>
+</span></code></pre></div>
+<p>Ответ <code>trigger</code> — <code>WorkflowInstanceRef</code>: <code>id</code>, <code>workflow_name</code>,
+<code>status</code> (один из восьми статусов выше), <code>created_at</code>, <code>result</code>
+(только при <code>wait=true</code> и успехе), <code>error</code>.</p>
+<p>Важно: <code>/api/v1/invocations</code> — <strong>не</strong> API запуска workflow. Он требует
+тело <code>{"action": ..., "payload": {...}, "mode": ...}</code> и отвечает
+<code>status</code> из набора <code>ok | accepted | error</code>. Эти статусы — не статусы
+workflow; для workflow используйте admin-API (см. выше).</p>
+<h2 id="_2">Режимы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Production</strong>: Temporal.io cluster</li>
+<li><strong>dev_light</strong>: LiteTemporalBackend (in-process)</li>
+<li><strong>Durable runner</strong>: <code>pg_runner_backend.py</code> — исполнение поверх Postgres</li>
+</ul>
+<h2 id="_3">Возможности<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>HITL (Human-in-the-loop) signals — <code>wait_signal</code>, <code>services/workflows/hitl_service.py</code></li>
+<li>Saga compensations (LRA pattern) — <code>type: saga</code></li>
+<li>Subworkflows — <code>RouteBuilder.sub_workflow(...)</code> (<code>mode="async-api"</code>)</li>
+<li>Pause/resume/continue — <code>type: pause</code> / <code>type: resume</code> / <code>type: continue_as_new</code></li>
+<li>Failure recovery — <code>retry_policy</code>, admin-API <code>retry</code></li>
+<li>Retry policies (exponential backoff) — <code>spec/policies.py</code></li>
+<li>Async, parallel, sequential — <code>mode</code>, <code>gateway_and</code> / <code>gateway_xor</code> / <code>gateway_or</code></li>
+</ul>
+<h2 id="не-реализовано">Не реализовано<a class="headerlink" href="#не-реализовано" title="Permanent link">&para;</a></h2>
+<ul>
+<li>SLA-эскалация <strong>не реализована</strong> (ADR-0403): исполнитель трекинга
+  (<code>SlaTracker</code>) и протокол диспетчера (<code>SlaAlertDispatcher</code>) удалены как
+  мёртвый код — они не инстанцировались нигде в <code>src/</code>, поэтому эскалация
+  по <code>soft_limit_seconds</code> / <code>hard_limit_seconds</code> в рантайме не
+  работала. Вместо эскалации — метрика <code>workflow_sla_compliance_total</code>
+  (ADR-0408: pg-runner эмитит её на завершениях succeeded/failed при
+  наличии бюджета времени) и поставляемые с helm-чартом Prometheus-правила
+  (<code>prometheusrule.yaml</code>; <code>prometheusRule.enabled</code> по умолчанию <code>false</code>).
+  Чистая оценка SLA — <code>evaluate_sla</code> (вызовов в <code>src/</code> нет).
+  <code>WorkflowFacade</code> больше не принимает <code>sla_tracker</code> (остался
+  <code>sla_resolver</code> — SLA hard-limit как бюджет времени), а сам фасад в <code>src/</code>
+  пока не создаётся: production-путь старта workflow идёт напрямую через
+  <code>WorkflowBackend</code>. <strong>GAP-WF-4.5</strong> закрыт в коде; остаток — включить
+  правила алертинга в окружении.</li>
+<li><code>escalate</code> (<code>type: escalate</code>) и downstream-эскалация — объявлены в
+  union шагов, но отдельного исполнителя эскалации в проде нет.</li>
+</ul>
+<p>GAP-WF-4.5 закрыт в коде; остаток за владельцем окружения — включить
+<code>prometheusRule.enabled</code>. Точные идентификаторы — в
+<code>docs/roadmap/PROD_READINESS_GAPS.md</code>, сводка — в
+<a href="../roadmap/OWNER_TASKS/">OWNER_TASKS.md</a>.</p>
+<blockquote>
+<p><strong>DLQ и replay.</strong> Runbook'а <code>docs/runbooks/dlq-replay.md</code> относится к
+<strong>messaging</strong> (Kafka/RabbitMQ/NATS/Inbox, admin-API <code>/api/v1/admin/dlq/*</code>,
+метрика <code>dlq_depth</code> по транспортам). Workflow в DLQ <strong>не</strong> попадает:
+<code>workflow_events</code> — append-only event log инстанса, а не очередь
+недоставленных сообщений. У workflow нет собственного DLQ; «DLQ-паттерн»
+в компенсациях — это WARNING-лог + audit-событие, то есть сигнал без
+потери данных, но <strong>не</strong> очередь для переигровки. Temporal-совместимый
+<code>replay()</code> в pg-runner не реализован (<code>NotImplementedError</code>, deprecated).</p>
+<p><strong>Что происходит при исчерпании попыток шага</strong> (ADR-0403): retry-бюджет
+исчерпан → терминальный <code>WorkflowStatus.failed</code> + метрика
+<code>record_workflow_status</code> + текст ошибки в <code>workflow_instances.error</code>;
+компенсации уже выполненных forward-шагов выполняются (ADR-0396).
+Записи в DLQ и переигровки шага нет — DLQ для workflow не реализована
+(owner-задача, ADR-0403 §Открытое; <code>docs/runbooks/dlq-replay.md</code> —
+про messaging-DLQ).</p>
+</blockquote>
+<h2 id="_4">См. также<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../dsl/">DSL</a></li>
+<li><a href="../architecture/workflow_architecture/">Workflow-архитектура</a></li>
+<li><a href="worker-versioning/">Worker Versioning</a></li>
+<li><a href="../runbooks/hitl-stuck-workflow/">Runbook: HITL stuck workflow</a></li>
+<li><a href="../roadmap/OWNER_TASKS/">Owner-задачи и известные ограничения</a></li>
+<li><a href="../tutorials/04_temporal_workflow/">Tutorial 04 — Temporal workflow</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

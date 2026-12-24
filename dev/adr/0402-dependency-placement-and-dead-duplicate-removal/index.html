@@ -1,0 +1,1695 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0402 — Размещение зависимостей по extras и удаление мёртвого дубля OCR (волна 21, кластер A1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0402-extras-ocr-21-a1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0402 — Размещение зависимостей по extras и удаление мёртвого дубля OCR (волна 21, кластер A1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-psycopgbinary-extra-db_drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. psycopg[binary] объявлен в extra db_drivers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ocr-adr-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Мёртвый дубль OCR удалён (прецедент ADR-0100)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-pillow-13-owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Pillow 13 — owner-задача (кодовых правок нет)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0402-extras-ocr-21-a1">ADR-0402 — Размещение зависимостей по extras и удаление мёртвого дубля OCR (волна 21, кластер A1)<a class="headerlink" href="#adr-0402-extras-ocr-21-a1" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-30, волна 21, кластер A1 — зависимости и мёртвый дубль)</li>
+<li>Cycle: 180 (волна 21)</li>
+<li>Связан с:</li>
+<li>ADR-0363 (реестр объявлений DSN-драйверов + гейт <code>tools/check_dsn_drivers.py</code>),</li>
+<li>ADR-0383 (деградация соединений; tenant-изоляция raw SQL),</li>
+<li>ADR-0381 (матрица «тип БД × sync/async» и дефолт sync-драйвера PG <code>psycopg</code>),</li>
+<li>ADR-0385 (риск Pillow 12.x — пин <code>&lt;13</code> удерживается из-за <code>streamlit</code>),</li>
+<li>ADR-0388 (политика безопасной загрузки изображений),</li>
+<li>ADR-0393 (предел ожидания OCR в DSL-шаге),</li>
+<li>ADR-0100 (прецедент удаления мёртвого дубля — god-file <code>dsl/builders/eip.py</code>)</li>
+<li>Затрагивает:</li>
+<li><code>pyproject.toml</code> (extra <code>db_drivers</code>, extra <code>sources-cdc</code>),</li>
+<li><code>uv.lock</code> (метаданные проекта: <code>requires-dist</code> по extras),</li>
+<li><code>src/backend/services/rpa/ocr_processor.py</code> (удалён),</li>
+<li><code>tests/unit/services/rpa/test_ocr_processor.py</code> (удалён),</li>
+<li><code>tests/unit/services/rpa/test_ocr_processor_timeout.py</code> (удалён),</li>
+<li><code>tests/unit/core/config/test_driver_extra_placement.py</code> (новый),</li>
+<li><code>tests/unit/services/rpa/test_ocr_processor_removed.py</code> (новый),</li>
+<li><code>docs/roadmap/OWNER_TASKS.md</code> (позиции 2 и 6 — актуализация)</li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Волна 21 закрывает технические открытые задачи по векам из реестра
+owner-задач. Кластер A1 — «зависимости и мёртвый дубль» (ADR-0402).</p>
+<p><strong>1. <code>psycopg[binary]</code> объявлен не в том extra (G11, owner-задача 2).</strong>
+<code>psycopg[binary]&gt;=3.1,&lt;4.0.0</code> был объявлен только в extra <code>sources-cdc</code>,
+тогда как соседние драйверы БД (<code>oracledb</code>, <code>aioodbc</code>, <code>aiomysql</code>,
+<code>clickhouse-connect</code>, <code>pyodbc</code>) живут в extra <code>db_drivers</code>. При этом
+<code>sync_driver</code> PostgreSQL по умолчанию — именно <code>psycopg</code>
+(<code>core/config/database.py</code>: <code>Field(default="psycopg")</code>, ADR-0381). Любой
+образ, собранный без <code>sources-cdc</code> (в частности prod-образ, ставящий
+<code>db_drivers</code>), получал <code>ModuleNotFoundError</code> в
+<code>infrastructure/database/database/initializer.py</code> → warning
+«Sync-драйвер для БД недоступен; sync_engine=None» → durable jobstore
+APScheduler молча заменялся на memory. То есть extra «драйверов БД» не был
+самодостаточным.</p>
+<p><strong>2. Мёртвый дубль OCR-процессора (owner-задача 6).</strong>
+OCR был реализован дважды: <code>services/rpa/ocr_processor.py</code> (протокол
+<code>OCRProcessor</code>, <code>PytesseractOCRProcessor</code>, <code>NoOpOCRProcessor</code>, фабрика
+<code>from_environment</code>) и DSL-шаг <code>ocr</code>
+(<code>dsl/engine/processors/rpa/operations/imageocrprocessor.py</code>, класс
+<code>ImageOcrProcessor</code>). Проверка потребителей: 0 импортов, 0 lazy-импортов,
+0 DI-регистраций в <code>src/</code> — сервисная копия была мёртвой. Предел ожидания
+дублировался: ADR-0368 починил сервисную копию, ADR-0393 добавил тот же
+двойной предел (<code>pytesseract</code> timeout + <code>asyncio.wait_for</code>) в DSL-копию,
+которая вдобавок умеет <code>exchange.fail(...)</code> с понятным сообщением.</p>
+<p><strong>3. Pillow 13 — блокирующий внешний пин (owner-задача 2a).</strong>
+Пин <code>pillow&gt;=12.3.0,&lt;13.0.0</code> стоит в трёх местах <code>pyproject.toml</code>
+(<code>rpa</code>, <code>rpa-windows</code>, <code>multimodal-rag</code>). Факты, проверенные в этой волне:
+<code>streamlit</code> в <code>uv.lock</code> — версия <strong>1.63.0</strong>, её метаданные требуют
+<code>pillow&lt;13,&gt;=7.1.0</code>; установлен <code>pillow 12.3.0</code>; индекс PyPI из этого
+окружения <strong>недоступен</strong> (<code>curl https://pypi.org/simple/pillow/</code> → таймаут
+20 с, HTTP 000), поэтому снятие пина нельзя ни проверить, ни зафиксировать
+в lock-файле. 59 CVE Pillow 12.x (5 CRIT) приняты осознанно (ADR-0385 A5).</p>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-psycopgbinary-extra-db_drivers">1. <code>psycopg[binary]</code> объявлен в extra <code>db_drivers</code><a class="headerlink" href="#1-psycopgbinary-extra-db_drivers" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pyproject.toml:212-226</code> — в extra <code>db_drivers</code> добавлено
+  <code>"psycopg[binary]&gt;=3.1,&lt;4.0.0"</code> с комментарием-обоснованием (ADR-0402).
+  Extra <code>db_drivers</code> теперь самодостаточен для дефолтного sync-PG.</li>
+<li><code>pyproject.toml:516-524</code> — в extra <code>sources-cdc</code> объявление
+  <strong>сохранено</strong>: <code>psycopg</code> там не «лишний дубль», а CDC-транспорт
+  (<code>pgoutput</code> logical replication, <code>infrastructure/sources/cdc.py</code>), и его
+  удаление сломало бы compose-образ (<code>ops/compose/Dockerfile:38</code> ставит
+  <code>--extra sources-cdc</code>) и подсказку в тексте ошибки CDC. Экстра в pip/uv —
+  union: одно и то же требование в двух extras не конфликтует (прецедент:
+  <code>rank-bm25</code> в core-зависимостях и в extra <code>rag</code>).</li>
+<li><code>uv.lock</code> пересобран (<code>uv lock</code>, 712 пакетов, разрешение — из кэша,
+  сети не потребовалось); <code>uv lock --check</code> — зелёный. В метаданных
+  проекта появились две записи <code>requires-dist</code>:
+  <code>psycopg[binary]&lt;4.0.0,&gt;=3.1; extra == "db-drivers"</code> и
+  <code>...; extra == "sources-cdc"</code>.</li>
+<li><code>uv sync --extra db_drivers</code> выполнен (с <code>--inexact</code>, чтобы не вынести
+  из dev-окружения пакеты других extras); установленный проект теперь
+  декларирует <code>psycopg</code> в обоих extras.</li>
+</ul>
+<h3 id="2-ocr-adr-0100">2. Мёртвый дубль OCR удалён (прецедент ADR-0100)<a class="headerlink" href="#2-ocr-adr-0100" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Удалён <code>src/backend/services/rpa/ocr_processor.py</code> (215 LOC) — 0
+  потребителей в <code>src/</code>.</li>
+<li>Удалены его тесты: <code>tests/unit/services/rpa/test_ocr_processor.py</code> и
+  <code>tests/unit/services/rpa/test_ocr_processor_timeout.py</code>. Покрытие
+  таймаута не потеряно: DSL-канон закрыт тестами
+  <code>tests/unit/dsl/engine/processors/rpa/operations/test_imageocrprocessor.py</code>
+  и <code>tests/unit/dsl/engine/processors/rpa/test_adr0393_rpa_guards.py</code>
+  (<code>test_ocr_step_times_out</code>, <code>test_ocr_step_has_default_timeout</code>).</li>
+<li>Канон — DSL-шаг <code>ocr</code> (<code>ImageOcrProcessor</code>): capability-гейт
+  <code>rpa.image.ocr</code>, <code>exchange.fail</code> с понятным сообщением вместо пустой
+  строки, безопасная загрузка изображения (ADR-0388).</li>
+<li>Инвариант «одна реализация OCR» закреплён новым тестом
+  <code>tests/unit/services/rpa/test_ocr_processor_removed.py</code>: модуль
+  отсутствует, ни один модуль <code>src/</code> его не импортирует, канон на месте.</li>
+</ul>
+<h3 id="3-pillow-13-owner-">3. Pillow 13 — owner-задача (кодовых правок нет)<a class="headerlink" href="#3-pillow-13-owner-" title="Permanent link">&para;</a></h3>
+<p>Пункт (а) owner-задачи 2 не закрывается кодом: снятие пина требует
+обновления <code>streamlit</code> (или явного принятия 59 CVE) и пересборки
+lock-файла, а индекс PyPI из текущего окружения недоступен. Пункт
+зафиксирован в <code>docs/roadmap/OWNER_TASKS.md</code> §2 с критериями приёмки:
+<code>streamlit</code> ≥ версии, допускающей <code>pillow&gt;=13</code>; пин снят в трёх местах
+<code>pyproject.toml</code>; <code>uv lock</code> без <code>pillow&lt;13</code>; <code>uv audit --frozen</code> не
+содержит Pillow; <code>tools/config_audit.py --scope orphans</code> → 0.</p>
+<hr />
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Полностью убрать <code>psycopg</code> из <code>sources-cdc</code></strong> — отклонено: extra
+  становится пустым, compose-образ (<code>ops/compose/Dockerfile:38</code>) теряет
+  CDC-драйвер, а подсказка «добавьте optional extra sources-cdc» в
+  <code>infrastructure/sources/cdc.py</code> становится ложной. Перенос объявления
+  без смены состава образа — риск регрессии CDC в контейнере.</li>
+<li><strong>Переименовать extra <code>db_drivers</code> → <code>db-drivers</code></strong> — отклонено:
+  ломает <code>pip install 'gd-advanced-tools[db_drivers]'</code> из сообщений
+  рантайм-guard'а и документации; в <code>uv.lock</code> имя и так нормализуется.</li>
+<li><strong>Перенести канон OCR в слой <code>services</code></strong> — отклонено: DSL-шаг <code>ocr</code>
+  уже в реестре процессоров, покрыт тестами и имеет capability-гейт;
+  перенос означал бы ломающее изменение публичного API DSL и переписывание
+  маршрутов.</li>
+<li><strong>Оставить сервисную копию как «библиотеку для внешних потребителей»</strong> —
+  отклонено: публичного API вне <code>src/</code> нет (0 импортов в репозитории,
+  включая <code>extensions/</code>), а документация <code>docs/rpa/RPA_GUIDE.md</code>
+  каноном называет DSL-шаг <code>ocr</code>.</li>
+<li><strong>Снять пин Pillow и разблокировать lock «по сети»</strong> — отклонено:
+  индекс PyPI из окружения недоступен (таймаут), lock неразрешим;
+  принятие 59 CVE без решения владельца — не наш выбор.</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные</strong>: extra <code>db_drivers</code> самодостаточен — образ, ставящий
+  только его, получает sync-драйвер PostgreSQL и не деградирует в
+  <code>sync_engine=None</code>; в <code>src/</code> осталась одна реализация OCR; lock-файл
+  синхронизирован с манифестом.</li>
+<li><strong>Осознанные изменения поведения</strong>: <code>pip install gd-advanced-tools</code>
+  без extras по-прежнему не ставит <code>psycopg</code> — изменился только состав
+  <code>db_drivers</code>; <code>psycopg</code> теперь заявлен в двух extras (union, конфликта
+  нет).</li>
+<li><strong>Потолок решения</strong>: дублирование объявления <code>psycopg</code> в <code>sources-cdc</code>
+  снимается только вместе с переводом compose-образа на
+  <code>--extra db_drivers</code> и переприцеливанием подсказки в
+  <code>core/config/db_drivers.py</code> (реестр объявлений) — это вне зоны кластера,
+  см. «Связи».</li>
+<li><strong>Вне зоны (волна 21)</strong>: <code>core/config/features/infrastructure.py</code> —
+  feature-flag <code>rpa_ocr_enabled</code> и его описание по-прежнему ссылаются на
+  удалённый сервисный OCR-процессор; флаг больше не управляет
+  реализацией (канон закрыт capability-гейтом <code>rpa.image.ocr</code>), его
+  удаление/переприцеливание — задача владельца конфигурации.</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>.venv/bin/python -m pytest tests/unit/core/config/test_driver_extra_placement.py tests/unit/services/rpa/test_ocr_processor_removed.py -q -p no:randomly</code> — <strong>6 passed</strong> (до правок: 3 failed — дефект воспроизведён).</li>
+<li><code>.venv/bin/python -m pytest tests/unit/core/config tests/unit/services/rpa tests/unit/dsl/engine/processors/rpa tests/unit/docs/test_workflow_docs_wave20.py -q -p no:randomly</code> — 1380 passed, 2 skipped (pre-existing env-зависимые skip'ы).</li>
+<li><code>uv lock --check</code> → <code>Resolved 712 packages</code> (зелёный); <code>uv sync --extra db_drivers --inexact --offline</code> → OK.</li>
+<li><code>.venv/bin/python tools/check_declared_dependencies.py</code> — 0 новых необъявленных зависимостей.</li>
+<li><code>.venv/bin/python tools/check_dsn_drivers.py --ci --scope declarations</code> — «All referenced drivers are declared in extras», exit 0.</li>
+<li><code>.venv/bin/python tools/config_audit.py --scope orphans</code> — 0.</li>
+<li><code>.venv/bin/python tools/check_layers.py --strict</code> — 41 (baseline, новых нет).</li>
+<li><code>.venv/bin/python tools/check_docstrings.py src --max-allowed 0</code> — 0 missing.</li>
+<li><code>.venv/bin/python -m ruff check &lt;файлы кластера&gt;</code> — clean.</li>
+</ul>
+<hr />
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0363 — реестр <code>DB_DRIVER_DECLARATIONS</code> объявляет <code>psycopg</code> в extra
+  <code>sources-cdc</code>; переприцеливание подсказки на <code>db_drivers</code> — отдельная
+  правка (вне зоны, требует перевода compose-образа).</li>
+<li>ADR-0381 — дефолт sync-драйвера PG <code>psycopg</code>; теперь его extra
+  совпадает с extra остальных драйверов БД.</li>
+<li>ADR-0385 / ADR-0388 — пин Pillow <code>&lt;13</code> (owner-задача, кодовых правок
+  нет) и безопасная загрузка изображений в канонном OCR-шаге.</li>
+<li>ADR-0393 — двойной предел ожидания OCR в DSL-шаге (покрытие таймаута
+  перешло к канону вместе с удалением сервисной копии).</li>
+<li>ADR-0100 — прецедент удаления мёртвого дубля (проверка «0 потребителей</li>
+<li>идентичный результат тестов»).</li>
+<li>ADR-0401 — волна 20, кластер W4: тот же формат ADR и тот же перечень
+  гейтов перед сдачей.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

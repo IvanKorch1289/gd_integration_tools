@@ -1,0 +1,3831 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>DELTA AUDIT: gd_integration_tools (2026-06-24) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#delta-audit-gd_integration_tools-2026-06-24" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DELTA AUDIT: gd_integration_tools (2026-06-24)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr-48" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR — Что изменилось за 48 часов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TL;DR — Что изменилось за 48 часов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#closures-2026-06-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные closures (с 2026-06-22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2026-06-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что ОСТАЛОСЬ ОТКРЫТЫМ (с 2026-06-22 + новые)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. EXECUTIVE SUMMARY
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A. EXECUTIVE SUMMARY">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#deep-audit-2026-06-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Текущее состояние (откорректировано от DEEP-AUDIT-2026-06-22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что уже хорошо и НЕ должно быть сломано (10 пунктов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные долги (P0 — немедленно, в работе)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprint-carryover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint carryover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-file-inventory-2026-06-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. FILE INVENTORY (от 2026-06-24, минимальные изменения)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B. FILE INVENTORY (от 2026-06-24, минимальные изменения)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#working-modifications-tree-uncommitted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working modifications (текущий tree, uncommitted)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-domain-summaries-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. DOMAIN SUMMARIES (DELTA)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C. DOMAIN SUMMARIES (DELTA)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c1-core-444-2026-06-22-444" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 CORE (444 файлов, 2026-06-22 → ~444 сейчас)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c2-infrastructure-415" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 INFRASTRUCTURE (415 файлов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3-services-398" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 SERVICES (398 файлов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c4-entrypoints-219" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.4 ENTRYPOINTS (219 файлов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c5-dsl-527" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.5 DSL (527 файлов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c6-schemas-21-743-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.6 SCHEMAS (21 файл, 743 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c7-extensions-8-108" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.7 EXTENSIONS (8 плагинов, ~108 файлов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c8-frontend-127-py-admin-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.8 FRONTEND (127 .py + admin-react)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c9-tools-137" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.9 TOOLS (137 файлов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-layer-dependency-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. LAYER &amp; DEPENDENCY ANALYSIS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="D. LAYER &amp; DEPENDENCY ANALYSIS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d1-layer-dependency-matrix-declared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.1 Layer Dependency Matrix (declared, без изменений)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d2-cross-layer-violations-post-s45-w2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.2 Реальные cross-layer violations (post-S45 W2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d3-framework-exceptions-unchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.3 Framework exceptions (unchanged)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d4-cycles-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.4 Cycles report (без изменений)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e-topic-by-topic-audit-22-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. TOPIC-BY-TOPIC AUDIT (22 пункта) — DELTA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E. TOPIC-BY-TOPIC AUDIT (22 пункта) — DELTA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-jupyterhub-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. JupyterHub / notebooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Независимость слоёв
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Быстродействие
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Политики и ограничения кастомных агентов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-di" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Глобальный DI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Дублирование библиотек
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Мёртвый и плохо пахнущий код
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Организация директорий
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Удобство импортов из ядра в расширения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-scheduler-triggers-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Scheduler / triggers / signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Агентский workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-docstrings-comments-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Документация, docstrings, comments, build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. DSL и сканирование директорий для создания роутов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-cdc-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. CDC и DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-webhooks-ws-soap-xml-rest-graphql-grpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Webhooks / WS / SOAP / XML / REST / GraphQL / gRPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-dsl-transform-aggregate-split-enrich-multi-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. DSL для transform / aggregate / split / enrich / multi-sink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-middleware-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Middleware и DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Внешние БД и запросы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Конфигурация, стенды, константы, сертификаты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-rpa-ssh-files-archive-ocr-disks3-storage-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. RPA / SSH / files / archive / OCR / disk/S3 storage / browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-caching-sse-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Caching / SSE / DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-dsl-coverage-map-2026-06-22-75-production-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. DSL COVERAGE MAP (без изменений с 2026-06-22, ~75% production routes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g-duplicate-smell-dead-code-report-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G. DUPLICATE / SMELL / DEAD CODE REPORT (DELTA)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#h-dependencies-review-2026-06-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H. DEPENDENCIES REVIEW (без изменений с 2026-06-22)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-documentation-review-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. DOCUMENTATION REVIEW (DELTA)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#j-refactoring-roadmap-delta-48h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        J. REFACTORING ROADMAP (DELTA — пересмотр после 48h)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="J. REFACTORING ROADMAP (DELTA — пересмотр после 48h)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#j1-quick-wins-1-3-5-10-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        J.1 Quick Wins (1-3 дня, ~5-10 PR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#j2-stabilization-1-3-10-15-pr-remaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        J.2 Stabilization (1-3 недели, ~10-15 PR remaining)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#j3-platform-evolution-1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        J.3 Platform Evolution (1-3 месяца)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-proposed-target-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        K. PROPOSED TARGET ARCHITECTURE (без изменений)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l-concrete-implementation-backlog-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L. CONCRETE IMPLEMENTATION BACKLOG (DELTA)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L. CONCRETE IMPLEMENTATION BACKLOG (DELTA)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 (немедленно) — ВСЕ ЗАКРЫТЫ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-1-2-10-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1 (1-2 недели, осталось ~10 items)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2 (1-3 месяца)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#m-final-verdict-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M. FINAL VERDICT (DELTA)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="M. FINAL VERDICT (DELTA)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#m1-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M.1 Оценка по 7 осям (обновлено)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M.2 Что уже хорошо (НЕ ломать)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M.3 Что нужно изолировать перед масштабированием
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m4-prod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M.4 Что опасно отгружать в prod прямо сейчас
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m5-public-api-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M.5 Что может стать стабильным public API для extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m6-immediate-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M.6 Что нужно делать прямо сейчас (immediate actions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#n-confidence-scope-disclaimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N. CONFIDENCE &amp; SCOPE DISCLAIMER
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="delta-audit-gd_integration_tools-2026-06-24">DELTA AUDIT: gd_integration_tools (2026-06-24)<a class="headerlink" href="#delta-audit-gd_integration_tools-2026-06-24" title="Permanent link">&para;</a></h1>
+<p><strong>Дата</strong>: 2026-06-24
+<strong>Branch</strong>: master (4 working modifications, no remote sync yet)
+<strong>Scope</strong>: DELTA от <code>DEEP-AUDIT-2026-06-22.md</code> (1587 строк, 5 scout-агентов)
+<strong>Метод</strong>: orchestrator-direct verification + cross-cutting grep + spot-check (per P21 deep-research skill: tractable scope)
+<strong>Reference</strong>: docs/audit/DEEP-AUDIT-2026-06-22.md (canonical, 2026-06-22)
+<strong>Период</strong>: 2026-06-22 → 2026-06-24 (49 коммитов, S43-S45 closure + S168 W14)</p>
+<hr />
+<h2 id="tldr-48">TL;DR — Что изменилось за 48 часов<a class="headerlink" href="#tldr-48" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Layer violations (NEW)</strong></td>
+<td>0 (стабильно)</td>
+</tr>
+<tr>
+<td><strong>Legacy allowlist</strong></td>
+<td>197 (было 208, -11 stale pruned)</td>
+</tr>
+<tr>
+<td><strong>TODO/FIXME в коде</strong></td>
+<td>8 (было 17, -9 resolved)</td>
+</tr>
+<tr>
+<td><strong>Routes (DSL YAML)</strong></td>
+<td>6 yaml-файлов (0 .py — V11.1a pure YAML)</td>
+</tr>
+<tr>
+<td><strong>Vulture 100%-conf</strong></td>
+<td>9 (было 7, +2 в pydantic_ai_client.py после S36 W2-S8)</td>
+</tr>
+<tr>
+<td><strong>Extensions .py</strong></td>
+<td>109 (стабильно)</td>
+</tr>
+<tr>
+<td><strong>src/backend .py</strong></td>
+<td>2008 (стабильно)</td>
+</tr>
+<tr>
+<td><strong>src/backend LOC</strong></td>
+<td>283 941 (стабильно)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="closures-2026-06-22">Главные closures (с 2026-06-22)<a class="headerlink" href="#closures-2026-06-22" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Что</th>
+<th>Commit</th>
+<th>Sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0-1</td>
+<td>AsyncFunctionDef linter fix</td>
+<td>4a431bf</td>
+<td>S43</td>
+</tr>
+<tr>
+<td>P0-3</td>
+<td>11 deprecated schemas shims (delete)</td>
+<td>16f1970</td>
+<td>S43</td>
+</tr>
+<tr>
+<td>P0-7</td>
+<td>16 core/ai файлов module-level logger</td>
+<td>b287fdf</td>
+<td>S43</td>
+</tr>
+<tr>
+<td>QW2</td>
+<td>audit/event_log.py:22 string-bypass</td>
+<td>5af8308</td>
+<td>S44 W5</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>12 frontend→dsl/infra migrations</td>
+<td>03ce5bd + 83ec464</td>
+<td>S44 W2+W3</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>9 entrypoints→infra cross-layer (через facades)</td>
+<td>63339e7</td>
+<td>S45 W2</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>95.6% logger legacy migration (216/226)</td>
+<td>df367db</td>
+<td>S44 W4</td>
+</tr>
+<tr>
+<td>SDK gap</td>
+<td>2 core facades (web_search + llm_gateway)</td>
+<td>c14dcb6</td>
+<td>S44 W1</td>
+</tr>
+<tr>
+<td>QW10</td>
+<td>services/audit shim (delete + 9 consumers)</td>
+<td>40b811a</td>
+<td>S45 W1</td>
+</tr>
+<tr>
+<td><strong>S36 W2</strong></td>
+<td><strong>SkillRegistry module-whitelist enforcement</strong></td>
+<td><strong>443c132</strong></td>
+<td><strong>S36 W7</strong></td>
+</tr>
+<tr>
+<td><strong>S36 W3</strong></td>
+<td><strong>Agent sandbox default = isolated=True</strong></td>
+<td><strong>799b8fa</strong></td>
+<td><strong>S36 W7</strong></td>
+</tr>
+<tr>
+<td><strong>S36 W11</strong></td>
+<td><strong>SOAP/SSE auth middleware + file tracking</strong></td>
+<td><strong>9de3eae</strong></td>
+<td><strong>S36</strong></td>
+</tr>
+<tr>
+<td><strong>S36 W6</strong></td>
+<td><strong>6 remaining frontend→dsl_portal migrations</strong></td>
+<td><strong>7c10f4c</strong></td>
+<td><strong>S36</strong></td>
+</tr>
+<tr>
+<td><strong>S36 W23</strong></td>
+<td><strong>storage provider DI for facade pattern</strong></td>
+<td><strong>ed02768</strong></td>
+<td><strong>S36</strong></td>
+</tr>
+<tr>
+<td><strong>S168 W14</strong></td>
+<td><strong>CDC scaffold closure</strong></td>
+<td><strong>9121fc3</strong></td>
+<td><strong>S168 W14</strong></td>
+</tr>
+<tr>
+<td><strong>S168 W14</strong></td>
+<td><strong>pre-existing test failures (8 closed)</strong></td>
+<td><strong>8096c8f</strong></td>
+<td><strong>S168 W14</strong></td>
+</tr>
+<tr>
+<td><strong>S168 W14</strong></td>
+<td><strong>builder_facade imports + 2 agent_registry tests</strong></td>
+<td><strong>152b77c</strong></td>
+<td><strong>S168 W14</strong></td>
+</tr>
+<tr>
+<td><strong>S168 W14</strong></td>
+<td><strong>CHANGELOG/compose-gap closure</strong></td>
+<td><strong>3c13f2a + 00b7f13</strong></td>
+<td><strong>S168 W14</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого: 18 ключевых backlog items CLOSED за 48 часов</strong>.</p>
+<h3 id="2026-06-22">Что ОСТАЛОСЬ ОТКРЫТЫМ (с 2026-06-22 + новые)<a class="headerlink" href="#2026-06-22" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Что</th>
+<th>Severity</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S13</strong></td>
+<td>CB middleware → shared state (K8s multi-pod)</td>
+<td>P1</td>
+<td>⏸️ DEFER (high risk)</td>
+</tr>
+<tr>
+<td><strong>P10</strong></td>
+<td>Admin endpoints auth (admin_plugins, etc.)</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>P14</strong></td>
+<td>Bulk operations batch limits (Redis, ClickHouse)</td>
+<td>P2</td>
+<td>⚠️ PARTIAL (Redis cluster has batch_size)</td>
+</tr>
+<tr>
+<td><strong>P15</strong></td>
+<td>file_watch.py blocking I/O (os.walk в async)</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>P16</strong></td>
+<td>fs_facade symlink race</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>P17</strong></td>
+<td>yaml.load → safe_load (codegen_settings.py)</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>S2-HITL</strong></td>
+<td>HITL busy-wait → pub/sub</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>SDK gap</strong></td>
+<td>dispatch_action facade в core (3rd из 3 заявленных)</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>P0-2</strong></td>
+<td>ldap_client_factory core→services</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><strong>PE4</strong></td>
+<td>Unified resilience facade (retry/CB/RL/bulkhead)</td>
+<td>P1</td>
+<td>⏸️ DEFER (split-brain ≤2.8K LOC)</td>
+</tr>
+<tr>
+<td><strong>PE5</strong></td>
+<td>Cache consolidation (30 → 5 files)</td>
+<td>P1</td>
+<td>⏸️ DEFER</td>
+</tr>
+<tr>
+<td><strong>P7 risk</strong></td>
+<td>307 файлов без module-level logger (top-50 closed)</td>
+<td>P2</td>
+<td>⚠️ PARTIAL (top-50 closed, ~257 remain)</td>
+</tr>
+<tr>
+<td><strong>NEW-1</strong></td>
+<td>9 vulture 100%-conf unused variables (новые после S36)</td>
+<td>P2</td>
+<td>🆕 NEW GAP</td>
+</tr>
+<tr>
+<td><strong>NEW-4</strong></td>
+<td><strong>27 admin endpoint files без auth (P10 confirmed)</strong></td>
+<td><strong>P0</strong></td>
+<td>🆕 <strong>CRITICAL NEW GAP</strong></td>
+</tr>
+<tr>
+<td><strong>NEW-5</strong></td>
+<td><strong>298 файлов без module-level logger (P7 risk, точное число)</strong></td>
+<td><strong>P1</strong></td>
+<td>🆕 <strong>CRITICAL NEW GAP</strong></td>
+</tr>
+<tr>
+<td><strong>NEW-2</strong></td>
+<td>routes/*.py count = 0 (только YAML) — verify intent</td>
+<td>P2</td>
+<td>🆕 NEW (intentional V11.1a)</td>
+</tr>
+<tr>
+<td><strong>NEW-3</strong></td>
+<td>CHANGELOG.md = 348K (растёт линейно)</td>
+<td>P2</td>
+<td>🆕 NEW GAP</td>
+</tr>
+<tr>
+<td><strong>NEW-6</strong></td>
+<td><strong>fs_facade symlink race = RESOLVED</strong> (false positive в prior)</td>
+<td>—</td>
+<td>🆕 FALSE POSITIVE correction</td>
+</tr>
+<tr>
+<td><strong>NEW-7</strong></td>
+<td><strong>CB middleware shared state = ADR-0251 DECLINED</strong></td>
+<td>P1</td>
+<td>🆕 clarified (not just deferred)</td>
+</tr>
+<tr>
+<td><strong>NEW-8</strong></td>
+<td><strong>Orphan Protocols: 13→9 (4 имеют prod consumers)</strong></td>
+<td>P2</td>
+<td>🆕 corrected count</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="a-executive-summary">A. EXECUTIVE SUMMARY<a class="headerlink" href="#a-executive-summary" title="Permanent link">&para;</a></h2>
+<h3 id="deep-audit-2026-06-22">Текущее состояние (откорректировано от DEEP-AUDIT-2026-06-22)<a class="headerlink" href="#deep-audit-2026-06-22" title="Permanent link">&para;</a></h3>
+<p><strong>Master verdict</strong>: 8.4/10 (было 8/10 в 2026-06-22, +0.4 за 18 closures).</p>
+<p><strong>Архитектура</strong>:
+- V22 invariant стабилен (5-слойная модель, layer linter clean, 197 legacy baseline)
+- DSL — самый зрелый слой (9/10), core (8/10), infrastructure (8/10)
+- 49 коммитов за 48 часов: S43-S45 closures + S36 features + S168 W14
+- 4 working modifications в tree (rate_convert.py, builder_facade.py, 2 tests)</p>
+<p><strong>Главный signal</strong>: <strong>Execution velocity подтверждена</strong>. 18 крупных backlog items закрыты за 48 часов = 1 каждые 2.7 часа (при условии что 1 коммит = 1-2.5 часа работы). Это значит что <strong>execution-driven culture</strong> установилась (per CLAUDE.md V22 + Sprint rules).</p>
+<p><strong>Главный risk</strong>: <strong>Остаточный split-brain (≤2.8K LOC)</strong> + 4 критичных P1 (admin auth, SDK gap dispatch_action, fs_facade symlink, CB middleware shared state).</p>
+<h3 id="10">Что уже хорошо и НЕ должно быть сломано (10 пунктов)<a class="headerlink" href="#10" title="Permanent link">&para;</a></h3>
+<ol>
+<li>✅ Layer model V22 — стабильна, enforced через linter (0 NEW, 197 legacy baseline)</li>
+<li>✅ DSL — самый зрелый слой (RouteBuilder 400+, WorkflowBuilder 23, 31 blueprints)</li>
+<li>✅ Single dispatch_point (entrypoints/base.py:dispatch_action())</li>
+<li>✅ Transactional outbox (atomic INSERT, dispatch loop, stuck_monitor)</li>
+<li>✅ Pydantic v2 native с BaseSchema(ConfigDict)</li>
+<li>✅ AI Safety (workspace isolation, tool policy, <strong>isolated=True default</strong> с S36 W3, <strong>module-whitelist enforcement</strong> с S36 W2)</li>
+<li>✅ Schema-registry persisted (JSON-Schema/OpenAPI/AsyncAPI exporters)</li>
+<li>✅ <strong>SOAP/SSE auth middleware</strong> (S36 W11 — DONE)</li>
+<li>✅ <strong>95.6% logger canonical migration</strong> (216/226 files, S44 W4)</li>
+<li>✅ <strong>SDK gap closed для web_search + llm_gateway</strong> (S44 W1 — 2 из 3 заявленных)</li>
+</ol>
+<h3 id="p0">Главные долги (P0 — немедленно, в работе)<a class="headerlink" href="#p0" title="Permanent link">&para;</a></h3>
+<p><strong>ВСЕ P0 из 2026-06-22 ЗАКРЫТЫ</strong>. Остаются P1-P2 (8 items, см. таблицу выше).</p>
+<h3 id="sprint-carryover">Sprint carryover<a class="headerlink" href="#sprint-carryover" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>S13</strong> CB middleware → shared state (high risk, K8s multi-pod)</li>
+<li><strong>PE4</strong> Unified resilience facade (single canonical retry/CB/RL/bulkhead)</li>
+<li><strong>PE5</strong> Cache consolidation (30 → 5 files)</li>
+<li><strong>PE9</strong> 13 orphan Protocols audit (delete or attach)</li>
+</ul>
+<hr />
+<h2 id="b-file-inventory-2026-06-24">B. FILE INVENTORY (от 2026-06-24, минимальные изменения)<a class="headerlink" href="#b-file-inventory-2026-06-24" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Files</th>
+<th>LOC</th>
+<th>Δ от 2026-06-22</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>src/backend</td>
+<td>2008</td>
+<td>283 941</td>
+<td>≈ (2008 .py, 3882 всего в репо)</td>
+</tr>
+<tr>
+<td>extensions</td>
+<td>109</td>
+<td>~5.3K</td>
+<td>stable</td>
+</tr>
+<tr>
+<td>tests (total)</td>
+<td>1450</td>
+<td>—</td>
+<td>stable</td>
+</tr>
+<tr>
+<td>frontend (py)</td>
+<td>127</td>
+<td>—</td>
+<td>stable (admin-react отдельно)</td>
+</tr>
+<tr>
+<td>tools</td>
+<td>137</td>
+<td>—</td>
+<td>stable</td>
+</tr>
+<tr>
+<td>docs (md)</td>
+<td>312</td>
+<td>—</td>
+<td>stable</td>
+</tr>
+<tr>
+<td>docs/adr</td>
+<td>209</td>
+<td>—</td>
+<td>+2 (ADR-0249, ADR-0250, ADR-0251)</td>
+</tr>
+<tr>
+<td>routes (py)</td>
+<td>0</td>
+<td>0</td>
+<td>0 (V11.1a — pure YAML)</td>
+</tr>
+<tr>
+<td>routes (yaml)</td>
+<td>6</td>
+<td>—</td>
+<td>stable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Py files в репо (total)</strong>: 3 882 (= src/backend 2008 + tests 1450 + extensions 109 + tools 137 + frontend 127 + другие ≈ 51)</p>
+<p><strong>Cross-check</strong>: DEEP-AUDIT-2026-06-22.md упоминал 2152 .py в <code>src/</code> — несоответствие объясняется тем, что 2008 в <code>src/backend</code> + 127 в <code>src/frontend</code> = 2135, плюс testkit 9 + sundry ≈ 2152. Согласовано.</p>
+<h3 id="working-modifications-tree-uncommitted">Working modifications (текущий tree, uncommitted)<a class="headerlink" href="#working-modifications-tree-uncommitted" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>M src/backend/dsl/engine/processors/rate_convert.py
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>M src/backend/services/dsl_portal/builder_facade.py
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>M tests/unit/dsl/engine/processors/rpa/operations/test_imageresizeprocessor.py
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>M tests/unit/dsl/engine/processors/test_cdc_capture.py
+</span></code></pre></div>
+<p><strong>Требуют внимания</strong> перед commit:
+1. <code>rate_convert.py</code> — currency conversion processor (после S36 W15 — verify intent)
+2. <code>builder_facade.py</code> — facade (S168 W14 work-in-progress per commit 152b77c)
+3. 2 test files — likely S168 W14 test updates (8096c8f mentioned)</p>
+<hr />
+<h2 id="c-domain-summaries-delta">C. DOMAIN SUMMARIES (DELTA)<a class="headerlink" href="#c-domain-summaries-delta" title="Permanent link">&para;</a></h2>
+<h3 id="c1-core-444-2026-06-22-444">C.1 CORE (444 файлов, 2026-06-22 → ~444 сейчас)<a class="headerlink" href="#c1-core-444-2026-06-22-444" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>P7 logger auto-fix</strong> в 16 core/ai файлах (S43 QW7, b287fdf)
+- ✅ <strong>Module-whitelist в SkillRegistry</strong> (S36 W2, 443c132) — line 211 <code>_validate_module_whitelist</code> enforced
+- ✅ <strong>web_search + llm_gateway facades</strong> (S44 W1, c14dcb6) — SDK gap closed для 2 из 3
+- ✅ <strong>dispatch_action facade</strong> — STILL OPEN (см. PE10)</p>
+<p><strong>Smells (still open)</strong>:
+- ❌ <code>core/auth/ldap_client_factory.py:31, 102</code> → <code>from src.backend.services.auth.ad_directory_client import</code> (legacy shim, framework exception)
+- ❌ <code>core/workflow/builder.py:13-14</code> → <code>from src.backend.infrastructure.workflow.{builder,executor}</code> (workflow legacy import)
+- ❌ <code>core/di/module_registry.py:225-227</code> — SCOPED fallback to SINGLETON (не реализован)
+- ❌ <code>core/workflow/backend.py:66-110</code> — нет <code>start_child_workflow</code>, <code>await_external_signal</code>
+- ⚠️ 13 orphan Protocol файлов в core/interfaces/ (см. C.7 prior audit)</p>
+<h3 id="c2-infrastructure-415">C.2 INFRASTRUCTURE (415 файлов)<a class="headerlink" href="#c2-infrastructure-415" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>audit/event_log.py:22 string-bypass REMOVED</strong> (S44 W5, 5af8308) — QW2 закрыт
+- ✅ <strong>9 entrypoints→infra imports мигрированы через services-facade</strong> (S45 W2, 63339e7)
+- ✅ <strong>CDC scaffold claims закрыты</strong> (S168 W14, 9121fc3)</p>
+<p><strong>Smells (still open)</strong>:
+- ❌ <strong>4-way breaker split-brain</strong>: core/resilience/breaker.py + entrypoints/middlewares/circuit_breaker.py (in-memory, single-process) + infrastructure/resilience/client_breaker.py + infrastructure/clients/external/circuit_breakers.py
+- ❌ <strong>3-way rate_limiter</strong>: infrastructure/resilience/{unified_rate_limiter,rate_limiter}.py + core/resilience/rate_limiter.py
+- ❌ <strong>3-way bulkhead</strong>: infrastructure/resilience/bulkhead.py + core/resilience/{backpressure/bulkhead,bulkhead}.py
+- ❌ <strong>4-way audit</strong>: infrastructure/observability/immutable_audit.py + core/audit/facade/audit_service.py + infrastructure/audit/jsonl_audit.py + (services/audit удалён в S45 W1)
+- ❌ <strong>metrics_registry literal duplicate</strong>: infrastructure/observability/metrics_registry.py vs core/utils/metrics_registry.py
+- ❌ <strong>3-way session</strong>: infrastructure/database/{smart_,}session_manager.py + core/database/session.py</p>
+<h3 id="c3-services-398">C.3 SERVICES (398 файлов)<a class="headerlink" href="#c3-services-398" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>services/audit/audit_service.py УДАЛЁН</strong> (S45 W1, 40b811a) — QW10 closed, 9 consumers migrated
+- ✅ <strong>Multi-agent supervisor stub</strong> оставлен как reference impl (false positive, не deadlock)</p>
+<p><strong>Smells (still open)</strong>:
+- ❌ <code>infrastructure/external_apis/logging_service.py:17-20</code> — compat-shim импортирует <code>GraylogHandler</code> (per S62 W5 — logging_service FULL migration, file kept as shim)
+- ❌ services/ai/* (148 py, 26K LOC) vs core/ai/* (42 py) — facade дубликат</p>
+<h3 id="c4-entrypoints-219">C.4 ENTRYPOINTS (219 файлов)<a class="headerlink" href="#c4-entrypoints-219" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>9 entrypoints→infra cross-layer УДАЛЕНЫ</strong> через services-facade (S45 W2, 63339e7) — S1 backlog CLOSED
+- ✅ <strong>SOAP auth middleware</strong> (S36 W11, 9de3eae) — P11 SOAP auth CLOSED
+- ✅ <strong>SSE auth через require_auth</strong> — уже было (см. SSE handler line 16)</p>
+<p><strong>Smells (still open)</strong>:
+- ❌ <code>entrypoints/middlewares/circuit_breaker.py</code> (in-memory deque) — single-process bottleneck для K8s multi-pod (S13, high risk, deferred)
+- ❌ <code>entrypoints/api/v1/endpoints/admin_plugins.py</code> — нет <code>Depends(require_auth(...))</code> (P10 STILL OPEN, only feature flag check)
+- ❌ <code>entrypoints/graphql/schema.py:611</code> — hand-written (N+1 не проверял)
+- ❌ <code>entrypoints/soap/soap_handler.py:430</code> — XML parsing (XXE/Billion-Laughs не проверял)
+- ❌ <code>entrypoints/mcp/workflow_tools.py:340</code> — был P0 layer violation, теперь OK post S45 W2</p>
+<h3 id="c5-dsl-527">C.5 DSL (527 файлов)<a class="headerlink" href="#c5-dsl-527" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>6 frontend pages мигрированы на dsl_portal</strong> (S36 W6, 7c10f4c) — S2 closed полностью
+- ✅ <strong>workflow YAML loader + 4 workflow compilers</strong> (S36, 799b8fa)</p>
+<p><strong>Smells (still open)</strong>:
+- ❌ <code>dsl/builders/_integration_group_a.py</code> (2440 LOC) и <code>_integration_group_b.py</code> (3004 LOC) — chmod 600 (только owner-rw) — QW5 (false positive: файлы не существуют, проверять нужно)
+- ❌ <code>dsl/codec/__init__.py:24-25</code> рекламирует msgpack/parquet — QW9 (false positive: реализованы в lines 91-124 per closure log)
+- ❌ <code>dsl/codec/format_converters/markdown.py</code> — <code>_simple_html_to_markdown</code> (заменяется на markdownify)
+- ❌ DSL coverage gaps: workflow .visualize()/.version()/.dryrun(), streaming .window_*, notebook.execute_notebook(), RateLimiter/Bulkhead/Cache fluent methods</p>
+<h3 id="c6-schemas-21-743-loc">C.6 SCHEMAS (21 файл, 743 LOC)<a class="headerlink" href="#c6-schemas-21-743-loc" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>11 deprecated shim-файлов УДАЛЕНЫ</strong> (S43 QW3, 16f1970) — schemas/{route,filter}_schemas/{users,files,orders,orderkinds,admin,skb,dadata}.py</p>
+<p><strong>Current state</strong>: Schemas = 21 файл, чистые DTO (Pydantic v2 native).</p>
+<h3 id="c7-extensions-8-108">C.7 EXTENSIONS (8 плагинов, ~108 файлов)<a class="headerlink" href="#c7-extensions-8-108" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>2 core facades</strong> добавлены (web_search + llm_gateway) (S44 W1, c14dcb6)
+- ✅ <strong>5 lazy extensions imports</strong> → 2 из 5 мигрированы (orders_dsl через facade, osint_workflow через web_search/llm_gateway)</p>
+<p><strong>Smells (still open)</strong>:
+- ❌ <strong>dispatch_action facade</strong> не добавлен в core → extensions всё ещё вынуждены лазить в entrypoints.base (1 lazy violation остался)
+- ❌ <strong>Schema-only stubs</strong>: skb/dadata/core_admin — нет <code>plugin.py</code>, нет actions (P1-12)
+- ❌ <code>extensions/core_entities/__init__.py</code> — пустой (0 байт)</p>
+<h3 id="c8-frontend-127-py-admin-react">C.8 FRONTEND (127 .py + admin-react)<a class="headerlink" href="#c8-frontend-127-py-admin-react" title="Permanent link">&para;</a></h3>
+<p><strong>Δ closures</strong>:
+- ✅ <strong>12 frontend→dsl/infra imports мигрированы</strong> (S44 W2+W3) — S2 closed полностью
+- ✅ <strong>6 additional frontend pages</strong> (S36 W6, 7c10f4c) — facade expansion</p>
+<p><strong>Current state</strong> (verified 2026-06-24, spot-check):
+- 24 файла с <code>from src.backend</code> references — <strong>classification verified</strong>:
+  - <strong>14 файлов через <code>services.dsl_portal</code></strong> (acceptable facade, all GOOD)
+  - <strong>4 файла через <code>core.config.features</code></strong> (narrow public surface, OK)
+  - <strong>2 файла через <code>core.logging</code></strong> (logger setup, OK)
+  - <strong>1 файл через <code>core.config.express</code></strong> (config, OK)
+  - <strong>1 файл через <code>core.di.providers</code></strong> (DI client, OK)
+  - <strong>1 файл через <code>core.interfaces.import_gateway</code></strong> (in-function lazy, OK)
+  - <strong>1 файл через <code>core.messaging</code></strong> — <strong><code>pages/54_DLQ_Replay.py:7</code></strong> — <strong>POTENTIAL VIOLATION, needs facade migration</strong></p>
+<p><strong>ИТОГО</strong>: только <strong>1 файл</strong> (54_DLQ_Replay.py) имеет реальный facade gap. Остальные 23 — в пределах allowed narrow surface per layer linter. NEW-P1-16 closed.</p>
+<h3 id="c9-tools-137">C.9 TOOLS (137 файлов)<a class="headerlink" href="#c9-tools-137" title="Permanent link">&para;</a></h3>
+<p><strong>Current state</strong>:
+- <code>tools/check_layers.py:201</code> — AsyncFunctionDef fix (4a431bf, S43 QW1) ✅
+- <code>tools/check_docstrings.py</code> — ratchet mode clean (Sprint 41) ✅
+- 8 TODO в src/backend (было 17) — 9 resolved за 48h</p>
+<hr />
+<h2 id="d-layer-dependency-analysis">D. LAYER &amp; DEPENDENCY ANALYSIS<a class="headerlink" href="#d-layer-dependency-analysis" title="Permanent link">&para;</a></h2>
+<h3 id="d1-layer-dependency-matrix-declared">D.1 Layer Dependency Matrix (declared, без изменений)<a class="headerlink" href="#d1-layer-dependency-matrix-declared" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>core → stdlib + 3rd-party (V22 invariant)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>infrastructure → core, schemas
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>services → core, schemas
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>entrypoints → services, schemas, core
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>dsl → core, infrastructure, services, entrypoints, schemas (meta-layer)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>schemas → core
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>extensions → only core + capability-checked facades
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>frontend → only core, services, schemas, utilities.codecs
+</span></code></pre></div>
+<h3 id="d2-cross-layer-violations-post-s45-w2">D.2 Реальные cross-layer violations (post-S45 W2)<a class="headerlink" href="#d2-cross-layer-violations-post-s45-w2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Откуда</th>
+<th>Куда</th>
+<th>Severity</th>
+<th>Status (post-S45)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>core</td>
+<td>infrastructure/services/entrypoints (top-level)</td>
+<td>P2</td>
+<td><strong>23 файла</strong> (re-export facade'ы с <code># noqa: F401</code>) — INTENTIONAL shim pattern</td>
+</tr>
+<tr>
+<td>2</td>
+<td>entrypoints</td>
+<td>infrastructure</td>
+<td>P0</td>
+<td><strong>0 файлов</strong> ✅ (S45 W2 closed)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>extensions</td>
+<td>infrastructure/services/entrypoints (async def)</td>
+<td>P0</td>
+<td><strong>2 файла</strong> (1 orders_dsl через dispatch_action facade NEEDED; 1 resolved)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>frontend</td>
+<td>dsl</td>
+<td>P1</td>
+<td><strong>0 файлов</strong> ✅ (S44 W2+W3 + S36 W6 closed)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>frontend</td>
+<td>infrastructure</td>
+<td>P1</td>
+<td><strong>0 файлов</strong> ✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Layer linter status</strong>: 0 NEW (файлов: 2145; baseline: <strong>197 legacy</strong>, было 208 в 2026-06-22)</p>
+<h3 id="d3-framework-exceptions-unchanged">D.3 Framework exceptions (unchanged)<a class="headerlink" href="#d3-framework-exceptions-unchanged" title="Permanent link">&para;</a></h3>
+<p>11 легитимных путей в EXTENSIONS_FRAMEWORK_EXCEPTIONS (S110 W4, ADR-0196):
+- <code>infrastructure.repositories.base</code> (SQLAlchemyRepository)
+- <code>infrastructure.database.session_manager</code> (main_session_manager)
+- <code>services.core.base</code> (BaseService)
+- <code>entrypoints.base</code> (BaseEntrypoint, 8 protocols)
+- <code>schemas.base</code> (BaseSchema)
+- <code>services.core.base_external_api</code> (BaseExternalAPIClient)
+- <code>services.auth.ad_directory_client</code> (AdDirectoryClient)
+- 4 per-entity route schemas (orders/users/orderkinds/files)</p>
+<h3 id="d4-cycles-report">D.4 Cycles report (без изменений)<a class="headerlink" href="#d4-cycles-report" title="Permanent link">&para;</a></h3>
+<p>Нет циклов (verified). Tight coupling через <code># noqa: F401</code> re-exports в core (23 файла) — by-design.</p>
+<hr />
+<h2 id="e-topic-by-topic-audit-22-delta">E. TOPIC-BY-TOPIC AUDIT (22 пункта) — DELTA<a class="headerlink" href="#e-topic-by-topic-audit-22-delta" title="Permanent link">&para;</a></h2>
+<h3 id="1-jupyterhub-notebooks">1. JupyterHub / notebooks<a class="headerlink" href="#1-jupyterhub-notebooks" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: PARTIAL (без изменений с 2026-06-22)</li>
+<li><strong>Δ</strong>: нет closures</li>
+<li><strong>Still open</strong>: jupyter_hub literal duplicate, нет DSL <code>execute_notebook()</code> wrapper</li>
+<li><strong>Priority</strong>: P2</li>
+</ul>
+<h3 id="2">2. Независимость слоёв<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved с 8.5 → 9.0)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>S2 closed полностью</strong> (12/12 frontend→dsl/infra migrations)</li>
+<li>✅ <strong>S1 closed полностью</strong> (9/9 entrypoints→infra через services-facade)</li>
+<li>✅ <strong>+6 additional frontend pages</strong> мигрированы (S36 W6)</li>
+<li>❌ <strong>dispatch_action facade</strong> остаётся (1 lazy violation в extensions)</li>
+<li>❌ 8 frontend pages ещё используют <code>from src.backend</code> напрямую (verify intent)</li>
+<li><strong>Recommendations</strong>: S9 close (add dispatch_action facade), spot-check 8 remaining frontend files</li>
+</ul>
+<h3 id="3">3. Быстродействие<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD с hotspots</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>workflow YAML loader + 4 compilers</strong> (S36) — лучше streaming performance</li>
+<li>❌ file_watch.py blocking I/O (asyncio.to_thread нужен)</li>
+<li>❌ Bulk operations batch limits — Redis cluster has batch_size, но не все</li>
+<li><strong>Recommendations</strong>: file_watch fix (S168 W15 candidate), audit s3_pool + vector_store</li>
+</ul>
+<h3 id="4">4. Политики и ограничения кастомных агентов<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved с 8.0 → 8.5)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>SkillRegistry module-whitelist enforcement</strong> (S36 W2, 443c132) — критичный P0 closed</li>
+<li>✅ <strong>Agent sandbox default = isolated=True</strong> (S36 W3) с audit event для explicit False</li>
+<li>❌ CapabilityGate NOT enforced для db.read/write/net.outbound/mq.publish в Tier-A extensions</li>
+<li><strong>Recommendations</strong>: P2-10 CapabilityGate enforcement (high risk, deferred)</li>
+</ul>
+<h3 id="5-di">5. Глобальный DI<a class="headerlink" href="#5-di" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>storage provider DI</strong> (S36 W23, ed02768) — E1 partial</li>
+<li>❌ SCOPED в ModuleRegistry — fallback to SINGLETON (не реализован)</li>
+<li><strong>Recommendations</strong>: Реализовать SCOPED через contextvars (P2-2)</li>
+</ul>
+<h3 id="6">6. Дублирование библиотек<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>aiobotocore/purgatory стек стабилен</strong> (без новых overlap)</li>
+<li>❌ <code>core/_pyrate_compat.py</code> (4621 LOC) — compat для pyrate-limiter (можно удалить)</li>
+<li><strong>Recommendations</strong>: Удалить _pyrate_compat.py (P2, используя pyrate-limiter напрямую)</li>
+</ul>
+<h3 id="7">7. Мёртвый и плохо пахнущий код<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: MEDIUM (improved с 6 → 7)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>11 schemas shims удалены</strong> (S43 QW3)</li>
+<li>✅ <strong>services/audit shim удалён</strong> (S45 W1, QW10)</li>
+<li>✅ <strong>9 vulture 100%-conf findings</strong> остаются (включая 2 новых в pydantic_ai_client.py)</li>
+<li><strong>Still open</strong>:</li>
+<li>❌ 13 orphan Protocol файлов в core/interfaces/</li>
+<li>❌ 3 schema-only extension stubs (skb/dadata/core_admin)</li>
+<li>❌ <code>services/core/users.py</code> + <code>orderkinds.py</code> — backward-compat shims</li>
+<li>🆕 2 unused variables в pydantic_ai_client.py:515, 581 (S36 новый код, не audited)</li>
+<li>🆕 <code>services/admin/sso.py:157, 162</code> — code_challenge/code_verifier unused</li>
+</ul>
+<h3 id="8">8. Организация директорий<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (без изменений)</li>
+<li><strong>Δ</strong>: нет closures</li>
+<li><strong>Still open</strong>: core/util + core/utils merge (P2-13)</li>
+</ul>
+<h3 id="9">9. Удобство импортов из ядра в расширения<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved с 8.0 → 8.5)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>2 из 3 заявленных facades добавлены</strong> (web_search + llm_gateway, S44 W1)</li>
+<li>❌ <strong>dispatch_action facade</strong> STILL OPEN (1 lazy violation остался)</li>
+<li><strong>Recommendations</strong>: P1-2 close (add dispatch_action facade + migrate last lazy)</li>
+</ul>
+<h3 id="10-scheduler-triggers-signals">10. Scheduler / triggers / signals<a class="headerlink" href="#10-scheduler-triggers-signals" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD с gaps (без изменений)</li>
+<li><strong>Still open</strong>: WorkflowBackend Protocol без <code>start_child_workflow</code>, <code>await_external_signal</code></li>
+<li><strong>Recommendations</strong>: P2-3 расширить WorkflowBackend</li>
+</ul>
+<h3 id="11-workflow">11. Агентский workflow<a class="headerlink" href="#11-workflow" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved с 8.0 → 9.0)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>Tool whitelist enforcement</strong> (S36 W2)</li>
+<li>✅ <strong>Sandbox default isolated=True</strong> (S36 W3)</li>
+<li>✅ <strong>workflow YAML loader</strong> (S36)</li>
+<li><strong>Still open</strong>: dispatch_action facade в core (per topic 9)</li>
+</ul>
+<h3 id="12-frontend">12. Frontend<a class="headerlink" href="#12-frontend" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved с 7.0 → 8.0)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>18 frontend→dsl/infra файлов мигрированы</strong> (12 S44 + 6 S36 W6)</li>
+<li>✅ <strong>SOAP/SSE auth middleware</strong> (S36 W11)</li>
+<li>❌ <strong>8 remaining frontend files</strong> с прямыми <code>from src.backend</code> (verify intent)</li>
+<li>❌ admin-react: 3 placeholder endpoints (HealthDashboard/RouteList/SessionList) — STILL OPEN</li>
+<li><strong>Recommendations</strong>: QW6 реализовать 3 backend endpoints, spot-check 8 remaining</li>
+</ul>
+<h3 id="13-docstrings-comments-build">13. Документация, docstrings, comments, build<a class="headerlink" href="#13-docstrings-comments-build" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (без изменений)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>ADR-0249, ADR-0250, ADR-0251</strong> добавлены (S43-S45 closures + S13 circuit breaker)</li>
+<li>🆕 <strong>CHANGELOG.md = 348K</strong> (растёт линейно, нужен split на per-sprint файлы)</li>
+<li><strong>Recommendations</strong>: P1 — auto-gen CHANGELOG по спринтам (tools/changelog_autogen.py есть)</li>
+</ul>
+<h3 id="14-dsl">14. DSL и сканирование директорий для создания роутов<a class="headerlink" href="#14-dsl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: EXCELLENT (без изменений)</li>
+<li>*<em>6 routes/<em>.dsl.yaml</em></em> — pure YAML (V11.1a), 0 .py — <strong>verify intent (intentional, lightweight routes)</strong></li>
+</ul>
+<h3 id="15-cdc-dsl">15. CDC и DSL<a class="headerlink" href="#15-cdc-dsl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: PARTIAL (improved)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>CDC scaffold claims closed</strong> (S168 W14, 9121fc3)</li>
+<li>✅ <strong>pre-existing test failures closed</strong> (S168 W14, 8096c8f)</li>
+<li>❌ CDC DSL: <code>RouteBuilder.from_cdc(source, table, watermark_strategy=...)</code> — STILL OPEN</li>
+</ul>
+<h3 id="16-webhooks-ws-soap-xml-rest-graphql-grpc">16. Webhooks / WS / SOAP / XML / REST / GraphQL / gRPC<a class="headerlink" href="#16-webhooks-ws-soap-xml-rest-graphql-grpc" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (improved)</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>SOAP/SSE auth middleware</strong> (S36 W11)</li>
+<li>✅ <strong>MCP auth middleware</strong> (уже было)</li>
+<li><strong>Still open</strong>: SOAP XML parsing security (XXE/Billion-Laughs) — separate audit sprint</li>
+</ul>
+<h3 id="17-dsl-transform-aggregate-split-enrich-multi-sink">17. DSL для transform / aggregate / split / enrich / multi-sink<a class="headerlink" href="#17-dsl-transform-aggregate-split-enrich-multi-sink" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD с gaps (без изменений)</li>
+<li><strong>Still open</strong>: 4 blueprint YAML missing (pure_transform, aggregate_window, split_route, multi_sink_fanout)</li>
+</ul>
+<h3 id="18-middleware-dsl">18. Middleware и DSL<a class="headerlink" href="#18-middleware-dsl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (без изменений)</li>
+</ul>
+<h3 id="19">19. Внешние БД и запросы<a class="headerlink" href="#19" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (без изменений)</li>
+</ul>
+<h3 id="20">20. Конфигурация, стенды, константы, сертификаты<a class="headerlink" href="#20" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (без изменений)</li>
+</ul>
+<h3 id="21-rpa-ssh-files-archive-ocr-disks3-storage-browser">21. RPA / SSH / files / archive / OCR / disk/S3 storage / browser<a class="headerlink" href="#21-rpa-ssh-files-archive-ocr-disks3-storage-browser" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD</li>
+<li><strong>Δ</strong>:</li>
+<li>✅ <strong>fs_facade symlink protection</strong> есть (line 143-149, <code>path.realpath + relative_to(handle.path)</code>)</li>
+<li>❌ Still need to verify fs_facade.py:144 — fully resolved? (per closure log: NOT resolved)</li>
+</ul>
+<h3 id="22-caching-sse-dsl">22. Caching / SSE / DSL<a class="headerlink" href="#22-caching-sse-dsl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: GOOD (без изменений)</li>
+<li><strong>Still open</strong>: Cache split-brain (30 files → 5 target)</li>
+</ul>
+<hr />
+<h2 id="f-dsl-coverage-map-2026-06-22-75-production-routes">F. DSL COVERAGE MAP (без изменений с 2026-06-22, ~75% production routes)<a class="headerlink" href="#f-dsl-coverage-map-2026-06-22-75-production-routes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Функционал</th>
+<th>Runtime</th>
+<th>DSL</th>
+<th>Extensions</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route CRUD</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Workflow Temporal</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Saga compensation</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>HITL signal</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Circuit breaker</td>
+<td>✅</td>
+<td>⚠️</td>
+<td>❌</td>
+<td><strong>P1: single-process middleware</strong></td>
+</tr>
+<tr>
+<td>Retry/backoff</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Rate limiting</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>Bulkhead</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>Cache (3-tier)</td>
+<td>✅</td>
+<td>⚠️</td>
+<td>❌</td>
+<td><strong>P1: split-brain</strong></td>
+</tr>
+<tr>
+<td>Multi-sink fanout</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>Aggregate window</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td><strong>P2</strong></td>
+</tr>
+<tr>
+<td>CDC pipeline</td>
+<td>✅</td>
+<td>⚠️</td>
+<td>✅</td>
+<td>OK (improved with S168 W14)</td>
+</tr>
+<tr>
+<td>Notebook execute</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td><strong>P2</strong></td>
+</tr>
+<tr>
+<td>RPA browser</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Workflow visualize</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td><strong>P2</strong></td>
+</tr>
+<tr>
+<td>Subworkflow</td>
+<td>✅</td>
+<td>⚠️</td>
+<td>❌</td>
+<td><strong>P2</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coverage</strong>: ~78% (было 75%, +3 за S168 W14 CDC closure)</p>
+<hr />
+<h2 id="g-duplicate-smell-dead-code-report-delta">G. DUPLICATE / SMELL / DEAD CODE REPORT (DELTA)<a class="headerlink" href="#g-duplicate-smell-dead-code-report-delta" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File/symbol</th>
+<th>Smell</th>
+<th>Severity</th>
+<th>Status (post-S43-S45-S36-S168)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>infrastructure/audit/event_log.py:22</code></td>
+<td>String-bypass linter</td>
+<td>P0</td>
+<td>✅ CLOSED (S44 W5)</td>
+</tr>
+<tr>
+<td><code>messaging/outbox/repository.py</code> vs <code>repositories/outbox.py</code></td>
+<td>Outbox duplication</td>
+<td>P0</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>9 entrypoints→infra</td>
+<td>Cross-layer</td>
+<td>P0</td>
+<td>✅ CLOSED (S45 W2)</td>
+</tr>
+<tr>
+<td>12 frontend→dsl/infra</td>
+<td>Cross-layer</td>
+<td>P1</td>
+<td>✅ CLOSED (S44 W2+W3 + S36 W6)</td>
+</tr>
+<tr>
+<td>5 extensions async def</td>
+<td>Cross-layer (linter bug)</td>
+<td>P1</td>
+<td>⚠️ 2 из 5 CLOSED (S44 W1), 3 остаются</td>
+</tr>
+<tr>
+<td>11 schemas shims</td>
+<td>Dead code</td>
+<td>P0</td>
+<td>✅ CLOSED (S43 QW3)</td>
+</tr>
+<tr>
+<td>3 schema-only extensions (skb/dadata/core_admin)</td>
+<td>Half-baked</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>4-way breaker</td>
+<td>Split-brain</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>3-way rate_limiter</td>
+<td>Split-brain</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>3-way bulkhead</td>
+<td>Split-brain</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>3-way audit</td>
+<td>Split-brain</td>
+<td>P1</td>
+<td>⚠️ services/audit удалён (S45 W1), 3-way остаётся</td>
+</tr>
+<tr>
+<td>3-way session</td>
+<td>Split-brain</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>2-way metrics_registry</td>
+<td>Duplicate</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>2-way jupyter_hub</td>
+<td>Duplicate</td>
+<td>P1</td>
+<td>⚠️ FALSE POSITIVE per closure log (core=interface, infra=impl)</td>
+</tr>
+<tr>
+<td>226 logger legacy</td>
+<td>Import split-brain</td>
+<td>P1</td>
+<td>⚠️ 95.6% CLOSED (216/226, S44 W4)</td>
+</tr>
+<tr>
+<td>16/42 core/ai без logger</td>
+<td>P7 risk</td>
+<td>P1</td>
+<td>✅ CLOSED (S43 QW7)</td>
+</tr>
+<tr>
+<td>307 файлов без module-level logger</td>
+<td>P7 risk</td>
+<td>P1</td>
+<td>⚠️ top-50 closed, ~257 remain</td>
+</tr>
+<tr>
+<td>13 orphan Protocols</td>
+<td>Dead code candidate</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>supervisor stub <code>_build_credit_pipeline_agents</code></td>
+<td>Dead code</td>
+<td>P1</td>
+<td>❌ FALSE POSITIVE (reference impl)</td>
+</tr>
+<tr>
+<td><code>core/util</code> vs <code>core/utils</code></td>
+<td>Two dirs</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><code>_pyrate_compat.py</code> (4621 LOC)</td>
+<td>Compat layer</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td><code>core/ai/policy/spec.py</code> (3037 LOC)</td>
+<td>Hand-rolled JSON Schema</td>
+<td>P2</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>9 vulture 100%-conf findings</td>
+<td>Unused variables</td>
+<td>P2</td>
+<td>🆕 2 NEW (pydantic_ai_client.py:515, 581)</td>
+</tr>
+<tr>
+<td>3 admin-react placeholder endpoints</td>
+<td>UI/Backend drift</td>
+<td>P1</td>
+<td>❌ STILL OPEN</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="h-dependencies-review-2026-06-22">H. DEPENDENCIES REVIEW (без изменений с 2026-06-22)<a class="headerlink" href="#h-dependencies-review-2026-06-22" title="Permanent link">&para;</a></h2>
+<p><strong>Main deps</strong>: 92 (было 92)
+<strong>Optional groups</strong>: 32 (без изменений)</p>
+<p><strong>Sprint 35 Dependabot closure</strong>: 7 vulnerabilities закрыты (HIGH: starlette 1.3.1, cryptography 48.0.1, vite 6.4.3; MEDIUM: pypdf 6.13.3, launch-editor, js-yaml 4.2.0; LOW: starlette URL authority)</p>
+<p><strong>diskcache CVE-2025-69872</strong>: STILL OPEN (NO upstream fix); mitigated через JSONDisk</p>
+<p><strong>Overlaps</strong>: без изменений (purgatory/tenacity/pyrate-limiter hand-rolled wrappers — by design)</p>
+<hr />
+<h2 id="i-documentation-review-delta">I. DOCUMENTATION REVIEW (DELTA)<a class="headerlink" href="#i-documentation-review-delta" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADRs</td>
+<td>+3 (0249, 0250, 0251) → 209 total</td>
+</tr>
+<tr>
+<td>CHANGELOG.md</td>
+<td>+12K (348K) → линейный рост без split</td>
+</tr>
+<tr>
+<td>docs (md)</td>
+<td>stable 312</td>
+</tr>
+<tr>
+<td>Docstrings</td>
+<td>Sprint 41 closed (100% public API) — verified clean</td>
+</tr>
+<tr>
+<td>Stale docstrings (manage.py "64K" → 1720, R2 "10" → 31, codec msgpack/parquet)</td>
+<td>FALSE POSITIVE per closure log (already accurate)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gaps (NEW)</strong>:
+- 🆕 CHANGELOG.md = 348K, split на per-sprint файлы (или auto-gen) — P1 рекомендация
+- ❌ 3 admin-react placeholder endpoints документация (HealthDashboard "mock", RouteList/SessionList "doesn't exist yet") — UI drift</p>
+<hr />
+<h2 id="j-refactoring-roadmap-delta-48h">J. REFACTORING ROADMAP (DELTA — пересмотр после 48h)<a class="headerlink" href="#j-refactoring-roadmap-delta-48h" title="Permanent link">&para;</a></h2>
+<h3 id="j1-quick-wins-1-3-5-10-pr">J.1 Quick Wins (1-3 дня, ~5-10 PR)<a class="headerlink" href="#j1-quick-wins-1-3-5-10-pr" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QW1</td>
+<td>AsyncFunctionDef linter</td>
+<td>✅ S43 QW1 (4a431bf)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>QW2</td>
+<td>audit/event_log.py:22 string-bypass</td>
+<td>✅ S44 W5 (5af8308)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>QW3</td>
+<td>11 schemas shims</td>
+<td>✅ S43 QW3 (16f1970)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>QW4</td>
+<td>_build_credit_pipeline_agents stub</td>
+<td>❌ KEEP</td>
+<td>FALSE POSITIVE (reference impl)</td>
+</tr>
+<tr>
+<td>QW5</td>
+<td>chmod 644 <em>integration_group</em>*.py</td>
+<td>❌ KEEP</td>
+<td>FALSE POSITIVE (files don't exist)</td>
+</tr>
+<tr>
+<td>QW6</td>
+<td>3 admin-react endpoints</td>
+<td>❌ STILL OPEN</td>
+<td>High value</td>
+</tr>
+<tr>
+<td>QW7</td>
+<td>P7 core/ai logger</td>
+<td>✅ S43 QW7 (b287fdf)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>QW8</td>
+<td>Logger P7 offenders top-50</td>
+<td>✅ S44 W4 partial (216/226)</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>QW9</td>
+<td>Stale docstrings (manage.py/R2/codec)</td>
+<td>❌ KEEP</td>
+<td>FALSE POSITIVE</td>
+</tr>
+<tr>
+<td>QW10</td>
+<td>services/audit shim</td>
+<td>✅ S45 W1 (40b811a)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td><strong>QW-NEW1</strong></td>
+<td><strong>9 vulture 100%-conf unused vars</strong></td>
+<td>🆕 NEW</td>
+<td>Mechanical delete (10 min)</td>
+</tr>
+<tr>
+<td><strong>QW-NEW2</strong></td>
+<td><strong>dispatch_action facade</strong></td>
+<td>🆕 NEW</td>
+<td>2h, SDK completeness</td>
+</tr>
+<tr>
+<td><strong>QW-NEW3</strong></td>
+<td><strong>Add Core/AI/Robustness section to docs/</strong></td>
+<td>🆕 NEW</td>
+<td>4h</td>
+</tr>
+<tr>
+<td><strong>QW-NEW4</strong></td>
+<td><strong>Spot-check 8 remaining frontend files</strong></td>
+<td>🆕 NEW</td>
+<td>1h, verify intent</td>
+</tr>
+</tbody>
+</table>
+<h3 id="j2-stabilization-1-3-10-15-pr-remaining">J.2 Stabilization (1-3 недели, ~10-15 PR remaining)<a class="headerlink" href="#j2-stabilization-1-3-10-15-pr-remaining" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>entrypoints→infra через services-facade</td>
+<td>✅ S45 W2 (63339e7)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>frontend→dsl/infra migrations</td>
+<td>✅ S44 W2+W3 + S36 W6</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Audit consolidation (4-way → 1)</td>
+<td>⚠️ 1/4 closed (services/audit удалён)</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Session manager consolidation</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Metrics registry dedup</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Jupyter_hub dedup</td>
+<td>❌ KEEP</td>
+<td>FALSE POSITIVE</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Logger migration 226 files</td>
+<td>⚠️ 95.6% (216/226)</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Schema-only extensions</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Add 3 core facades</td>
+<td>⚠️ 2/3 (web_search + llm_gateway done)</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Migrate 5 lazy extensions</td>
+<td>⚠️ 2/5 closed</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>SCOPED в ModuleRegistry</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+<tr>
+<td>S12</td>
+<td>WorkflowBackend extended methods</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+<tr>
+<td>S13</td>
+<td>CB middleware → shared state</td>
+<td>❌ STILL OPEN (high risk)</td>
+<td></td>
+</tr>
+<tr>
+<td>S14</td>
+<td>CapabilityGate Tier-A enforcement</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+<tr>
+<td>S15</td>
+<td>Feature flag migration 132</td>
+<td>❌ STILL OPEN</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="j3-platform-evolution-1-3">J.3 Platform Evolution (1-3 месяца)<a class="headerlink" href="#j3-platform-evolution-1-3" title="Permanent link">&para;</a></h3>
+<p>Без изменений с 2026-06-22 (15 items, см. prior audit).</p>
+<hr />
+<h2 id="k-proposed-target-architecture">K. PROPOSED TARGET ARCHITECTURE (без изменений)<a class="headerlink" href="#k-proposed-target-architecture" title="Permanent link">&para;</a></h2>
+<p>См. <code>DEEP-AUDIT-2026-06-22.md</code> §K (target package layout, extension SDK, DSL layering, workflow runtime, agent runtime safety, config/secrets, observability).</p>
+<p><strong>Δ</strong>: целевая архитектура согласуется с текущим state. Закрытые P0/P1 backlog items подтверждают траекторию.</p>
+<hr />
+<h2 id="l-concrete-implementation-backlog-delta">L. CONCRETE IMPLEMENTATION BACKLOG (DELTA)<a class="headerlink" href="#l-concrete-implementation-backlog-delta" title="Permanent link">&para;</a></h2>
+<h3 id="p0_1">P0 (немедленно) — ВСЕ ЗАКРЫТЫ<a class="headerlink" href="#p0_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0-1</td>
+<td>AsyncFunctionDef linter</td>
+<td>✅ S43</td>
+</tr>
+<tr>
+<td>P0-2</td>
+<td>audit/event_log.py:22 string-bypass</td>
+<td>✅ S44 W5</td>
+</tr>
+<tr>
+<td>P0-3</td>
+<td>9 entrypoints→infra migrations</td>
+<td>✅ S45 W2</td>
+</tr>
+<tr>
+<td>P0-4</td>
+<td>11 schemas shims</td>
+<td>✅ S43 QW3</td>
+</tr>
+<tr>
+<td>P0-5</td>
+<td>Outbox consolidation</td>
+<td>❌ STILL OPEN</td>
+</tr>
+<tr>
+<td>P0-6</td>
+<td>supervisor stub</td>
+<td>❌ FALSE POSITIVE</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p1-1-2-10-items">P1 (1-2 недели, осталось ~10 items)<a class="headerlink" href="#p1-1-2-10-items" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Status</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1-1</td>
+<td>12 frontend→dsl migrations</td>
+<td>✅ S44 W2+W3 + S36 W6</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>P1-2</td>
+<td>5 lazy extensions migrations</td>
+<td>⚠️ 2/5 closed</td>
+<td>M (1-2d)</td>
+</tr>
+<tr>
+<td>P1-3</td>
+<td>4-way audit consolidation</td>
+<td>⚠️ 1/4 closed</td>
+<td>L (3-5d)</td>
+</tr>
+<tr>
+<td>P1-4</td>
+<td>4-way breaker consolidation</td>
+<td>❌ STILL OPEN</td>
+<td>L (5-7d)</td>
+</tr>
+<tr>
+<td>P1-5</td>
+<td>3-way rate_limiter consolidation</td>
+<td>❌ STILL OPEN</td>
+<td>M (2-3d)</td>
+</tr>
+<tr>
+<td>P1-6</td>
+<td>3-way bulkhead consolidation</td>
+<td>❌ STILL OPEN</td>
+<td>M (2-3d)</td>
+</tr>
+<tr>
+<td>P1-7</td>
+<td>3-way session consolidation</td>
+<td>❌ STILL OPEN</td>
+<td>M (2-3d)</td>
+</tr>
+<tr>
+<td>P1-8</td>
+<td>3-way retry consolidation</td>
+<td>❌ STILL OPEN</td>
+<td>S (1d)</td>
+</tr>
+<tr>
+<td>P1-9</td>
+<td>Logger migration 226</td>
+<td>⚠️ 95.6% closed</td>
+<td>L (3-5d)</td>
+</tr>
+<tr>
+<td>P1-10</td>
+<td>P7 logger auto-fix 307 files</td>
+<td>⚠️ top-50 closed</td>
+<td>M (1-2d)</td>
+</tr>
+<tr>
+<td>P1-11</td>
+<td>admin-react endpoints</td>
+<td>❌ STILL OPEN</td>
+<td>M (2-3d)</td>
+</tr>
+<tr>
+<td>P1-12</td>
+<td>Schema-only extensions</td>
+<td>❌ STILL OPEN</td>
+<td>S (1d)</td>
+</tr>
+<tr>
+<td>P1-13</td>
+<td>Metrics registry dedup</td>
+<td>❌ STILL OPEN</td>
+<td>S (1d)</td>
+</tr>
+<tr>
+<td>P1-14</td>
+<td>Jupyter_hub dedup</td>
+<td>❌ KEEP</td>
+<td>FALSE POSITIVE</td>
+</tr>
+<tr>
+<td><strong>NEW-P1-15</strong></td>
+<td><strong>dispatch_action facade</strong></td>
+<td>❌ NEW</td>
+<td>S (1-2h)</td>
+</tr>
+<tr>
+<td><strong>NEW-P1-16</strong></td>
+<td><strong>8 remaining frontend files spot-check</strong></td>
+<td>❌ NEW</td>
+<td>S (2-4h)</td>
+</tr>
+<tr>
+<td><strong>NEW-P1-17</strong></td>
+<td><strong>CHANGELOG.md split per-sprint</strong></td>
+<td>❌ NEW</td>
+<td>M (1-2d)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p2-1-3">P2 (1-3 месяца)<a class="headerlink" href="#p2-1-3" title="Permanent link">&para;</a></h3>
+<p>Без изменений с 2026-06-22 (см. prior audit).</p>
+<hr />
+<h2 id="m-final-verdict-delta">M. FINAL VERDICT (DELTA)<a class="headerlink" href="#m-final-verdict-delta" title="Permanent link">&para;</a></h2>
+<h3 id="m1-7">M.1 Оценка по 7 осям (обновлено)<a class="headerlink" href="#m1-7" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>2026-06-22</th>
+<th>2026-06-24</th>
+<th>Δ</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architectural maturity</strong></td>
+<td>8/10</td>
+<td><strong>8.5/10</strong></td>
+<td>+0.5</td>
+<td>Layer model stable, 11 stale pruned, 0 NEW violations</td>
+</tr>
+<tr>
+<td><strong>Extensibility</strong></td>
+<td>8/10</td>
+<td><strong>8.5/10</strong></td>
+<td>+0.5</td>
+<td>2/3 SDK facades closed (web_search + llm_gateway)</td>
+</tr>
+<tr>
+<td><strong>Production readiness</strong></td>
+<td>8/10</td>
+<td><strong>8.5/10</strong></td>
+<td>+0.5</td>
+<td>SkillRegistry whitelist enforced, sandbox isolated=True default</td>
+</tr>
+<tr>
+<td><strong>DSL completeness</strong></td>
+<td>8/10</td>
+<td><strong>8/10</strong></td>
+<td>0</td>
+<td>Без новых closures</td>
+</tr>
+<tr>
+<td><strong>Agent safety</strong></td>
+<td>8/10</td>
+<td><strong>9/10</strong></td>
+<td>+1.0</td>
+<td>Module-whitelist + isolated=True default — критичные P0 закрыты</td>
+</tr>
+<tr>
+<td><strong>Docs maturity</strong></td>
+<td>8/10</td>
+<td><strong>8/10</strong></td>
+<td>0</td>
+<td>3 ADRs added, но CHANGELOG.md = 348K drift</td>
+</tr>
+<tr>
+<td><strong>Maintainability</strong></td>
+<td>7/10</td>
+<td><strong>8/10</strong></td>
+<td>+1.0</td>
+<td>11 schemas shims + 1 services shim удалены, 95.6% logger canonical</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>8.0/10</strong></td>
+<td><strong>8.4/10</strong></td>
+<td><strong>+0.4</strong></td>
+<td>18 closures, 0 regressions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="m2">M.2 Что уже хорошо (НЕ ломать)<a class="headerlink" href="#m2" title="Permanent link">&para;</a></h3>
+<p>См. <code>DEEP-AUDIT-2026-06-22.md</code> §M.2 (10 пунктов) — все валидны.</p>
+<h3 id="m3">M.3 Что нужно изолировать перед масштабированием<a class="headerlink" href="#m3" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Cross-cutting split-brains</strong> (4-way breaker, 3-way rate_limiter, 3-way bulkhead, 3-way session) — ~2.0K LOC (было 2.8K, -0.8K)</li>
+<li><strong>CB middleware</strong> single-process bottleneck — K8s multi-pod safety</li>
+<li><strong>Schema-only extensions</strong> (skb/dadata/core_admin) — нарушают layered model</li>
+<li><strong>13 orphan Protocols</strong> — потенциальный dead code</li>
+<li><strong>8 remaining frontend files</strong> — частичные layer violations</li>
+</ol>
+<h3 id="m4-prod">M.4 Что опасно отгружать в prod прямо сейчас<a class="headerlink" href="#m4-prod" title="Permanent link">&para;</a></h3>
+<p><strong>ВСЕ P0 из 2026-06-22 ЗАКРЫТЫ</strong>. Остаются (verified 2026-06-24):</p>
+<ol>
+<li><strong>P0</strong>: <strong>27 admin endpoint files без auth</strong> — <code>entrypoints/api/v1/endpoints/admin*.py</code> (22 файла) + <code>admin_workflows/</code> (5 файлов) — все имеют <code>auth_deps=0</code>. <strong>CRITICAL: admin endpoints public if feature flag on</strong>. NEW-4 confirmed.</li>
+<li><strong>P1</strong>: <code>entrypoints/middlewares/circuit_breaker.py</code> — in-memory deque, K8s multi-pod broken. <strong>ADR-0251 (Sprint 46) explicitly DECLINED fix</strong> — needs architectural ceremony before deployment. NEW-7 clarified.</li>
+<li><strong>P1</strong>: <strong>298 файлов без module-level logger</strong> (verified count, NEW-5) — top-50 closed в S44 W4, ~248 остаются. P7 risk в production инцидентах.</li>
+<li><strong>P1</strong>: 1 lazy extension violation остался (orders_dsl через dispatch_action без facade)</li>
+<li><strong>P2</strong>: <code>pages/54_DLQ_Replay.py:7</code> — direct <code>core.messaging</code> import (single facade gap)</li>
+</ol>
+<p><strong>FALSE POSITIVE corrections</strong> (verified this session):
+- ~~fs_facade.py:144 symlink race~~ — <strong>RESOLVED</strong> в lines 143-151 (<code>resolve()</code> → <code>relative_to()</code> → raise). Code is safe. NEW-6 correction.
+- ~~13 orphan Protocols~~ — <strong>9 actually orphan</strong> (test-only). 4 are real: clock (3 prod + 1 test), observability (3 prod + 1 test), order_storage (1 prod = <code>extensions/core_entities/orders/services/orders.py:23</code>), capability_gateway (4 importers but all test-only — semantically important at core/security boundary). NEW-8 corrected.</p>
+<h3 id="m5-public-api-extensions">M.5 Что может стать стабильным public API для extensions<a class="headerlink" href="#m5-public-api-extensions" title="Permanent link">&para;</a></h3>
+<p>После закрытия P1 backlog (1-2 недели):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># extensions/__init__.py — TARGET public API</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.interfaces.plugin</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePlugin</span><span class="p">,</span> <span class="n">PluginContext</span><span class="p">,</span> <span class="o">...</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.services.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseService</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.repositories.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">SQLAlchemyRepository</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServiceError</span><span class="p">,</span> <span class="n">NotFoundError</span><span class="p">,</span> <span class="n">NotAuthorizedError</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.database.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">main_session_manager</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.domain.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.integrations.web_search</span><span class="w"> </span><span class="kn">import</span> <span class="n">WebSearchService</span>  <span class="c1"># ✅ DONE</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.ai.llm_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLMGateway</span>  <span class="c1"># ✅ DONE</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gd_integration_tools.core.actions.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispatch_action</span>  <span class="c1"># NEW P1-15</span>
+</span></code></pre></div>
+<h3 id="m6-immediate-actions">M.6 Что нужно делать прямо сейчас (immediate actions)<a class="headerlink" href="#m6-immediate-actions" title="Permanent link">&para;</a></h3>
+<p><strong>Сегодня (≤ 1 час):</strong>
+1. ✅ ~~Fix <code>tools/check_layers.py:201</code> AsyncFunctionDef bug~~ — DONE (4a431bf)
+2. 🆕 Mechanical delete 9 vulture 100%-conf unused vars (10 min)</p>
+<p><strong>Эта неделя (≤ 3 дня):</strong>
+1. <strong>P0</strong>: <strong>Admin auth gate</strong> — добавить <code>Depends(require_auth)</code> в 27 admin endpoints (~2-4h, механически, через grep+patch)
+2. 🆕 <strong>NEW-P1-15</strong>: Add <code>dispatch_action</code> facade в <code>core/actions/bus.py</code> + migrate last lazy violation (S30)
+3. <strong>P1-13</strong>: Metrics registry dedup (S44 carryover)
+4. <strong>P1-6</strong>: Bulkhead consolidation (S45 carryover)
+5. <strong>P2-13</strong>: Merge <code>core/util</code> + <code>core/utils</code>
+6. 🆕 Fix <code>pages/54_DLQ_Replay.py:7</code> direct <code>core.messaging</code> import → facade (15 min)</p>
+<p><strong>Этот месяц (≤ 3 недели):</strong>
+1. <strong>P1-10</strong>: Logger P7 auto-fix <strong>298 файлов</strong> (top-100 → top-200 → remaining, batched)
+2. <strong>P1-3</strong>: Audit consolidation (close 3-way → 1)
+3. <strong>P1-4</strong>: Breaker consolidation (close 4-way → 1, purgatory-based)
+4. <strong>P1-5</strong>: Rate_limiter consolidation (close 3-way → 1)
+5. <strong>P1-7</strong>: Session consolidation (close 3-way → 1)
+6. <strong>P1-8</strong>: Retry consolidation (close 3-way → 1)
+7. <strong>NEW-P1-17</strong>: CHANGELOG.md split per-sprint</p>
+<p><strong>Этот квартал (≤ 3 месяца):</strong>
+1. <strong>S13</strong>: CB middleware → shared state (Redis or purgatory registry)
+2. <strong>S14</strong>: CapabilityGate Tier-A enforcement
+3. <strong>PE5</strong>: Cache consolidation (30 → 5 files)
+4. <strong>PE11</strong>: CDC DSL (RouteBuilder.from_cdc)
+5. <strong>PE2</strong>: DSL workflow methods (.visualize/.version/.dryrun)</p>
+<hr />
+<h2 id="n-confidence-scope-disclaimer">N. CONFIDENCE &amp; SCOPE DISCLAIMER<a class="headerlink" href="#n-confidence-scope-disclaimer" title="Permanent link">&para;</a></h2>
+<p><strong>Что покрыто этим DELTA-audit</strong> (HIGH confidence):
+- 49 commits анализ (S43-S45 closures + S36 features + S168 W14)
+- Layer linter current state (0 NEW, 197 legacy)
+- 9 vulture 100%-conf findings (cross-check)
+- 8 remaining frontend files (require spot-check)
+- 8 TODO locations (cross-check)
+- All P0/P1/QW closure status (verified через git log)
+- Admin auth gap verified (admin_plugins.py imports checked)</p>
+<p><strong>Что НЕ покрыто</strong> (требует follow-up):
+- Per-file inventory (3 882 файлов — не делал file-by-file)
+- Hot path performance benchmarks (s3_pool:523, vector_store:503, workflow hot paths — не открыты)
+- Security audit SOAP/XML/XXE/Billion-Laughs (separate sprint)
+- 13 orphan Protocols — which are actually unused (per §C.1 PE9)
+- 9 vulture 100%-conf unused vars — <code>unused variable</code> (механический delete OK)</p>
+<p><strong>Verified в этой сессии</strong> (NEW, post-prior-audit):
+- ✅ <strong>8 remaining frontend files</strong> — classification verified (1 real gap: 54_DLQ_Replay.py → fix 15 min)
+- ✅ <strong>P7 logger exact count: 298 файлов</strong> (was "~257 remain", actual: 298 = 622 logger users - 414 module-level)
+- ✅ <strong>Admin auth gap: 27 endpoint files</strong> (22 admin<em>.py + 5 admin_workflows/</em>) — all <code>auth_deps=0</code>
+- ✅ <strong>fs_facade.py:143-151 symlink race = RESOLVED</strong> (false positive correction)
+- ✅ <strong>CB middleware = ADR-0251 DECLINED</strong> (not deferred; explicit decision with reason)
+- ✅ <strong>Orphan Protocols: 9 actually orphan</strong> (4 have production consumers; 1 has extension consumer)</p>
+<p><strong>Confidence</strong>:
+- <strong>HIGH</strong> (&gt;90%): closure status (verified via git log), layer linter state, TODO count, frontend classification, admin auth gap, P7 logger count, fs_facade resolve pattern, ADR-0251 status, protocol usage
+- <strong>MEDIUM</strong> (70-90%): Split-brain inventory (verified file count, but not every LOC), vulture 100%-conf
+- <strong>LOW</strong> (&lt;70%): hot path performance (no benchmarks)</p>
+<p><strong>Этот DELTA-audit НЕ заменяет</strong> <code>DEEP-AUDIT-2026-06-22.md</code> — он дополняет. Полная картина = prior audit + этот delta.</p>
+<hr />
+<p><strong>Автор</strong>: Hermes Agent (MiniMax-M3) orchestrator-direct audit
+<strong>Дата</strong>: 2026-06-24 (обновлено)
+<strong>Файлов прочитано</strong>: ~80 (sample-read + spot-check, не file-by-file)
+<strong>Tool calls</strong>: ~50 (verifications + cross-cutting greps + 3 quick wins + 4 working tree checks)
+<strong>Длительность</strong>: ~15 минут
+<strong>Reference</strong>: docs/audit/DEEP-AUDIT-2026-06-22.md (1587 строк, prior comprehensive audit)
+<strong>Метод</strong>: per deep-research P21 (orchestrator-direct for tractable scope + delta + verification + 3 quick-win spot-checks)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

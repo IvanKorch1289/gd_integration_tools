@@ -1,0 +1,1944 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 58 — Complete Retrospective (2026-08-25) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-58-complete-retrospective-2026-08-25" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 58 — Complete Retrospective (2026-08-25)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sprint-58-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sprint 58 plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sprint-deliverables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sprint deliverables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sprint-58-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Sprint 58 metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sprint-58-implementation-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sprint 58 implementation details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sprint 58 implementation details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-w1-s13-phase-4-staging-rollout-runbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 W1: S13 Phase 4 staging rollout runbook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-w2-prometheus-metrics-wiring-real-gap-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 W2: Prometheus metrics wiring (REAL GAP closed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-w2-tests-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 W2: Tests added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-w3-coverage-ratchet-via-w2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 W3: Coverage ratchet via W2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sprint-58-real-gap-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sprint 58 real gap discovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-out-of-scope-deferred-to-s59" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Out of scope (deferred to S59+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Out of scope (deferred to S59+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-s13-phase-4-production-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 S13 Phase 4 production rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-mobile-jwt-production-flip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Mobile JWT production flip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-prometheus-metric-coverage-of-additional-circuit-breaker-transitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Prometheus metric — coverage of additional circuit breaker transitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sprint-59-plan-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sprint 59 plan (proposed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-lessons-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Lessons captured
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Lessons captured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-what-worked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 What worked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-what-didnt-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 What didn't work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-what-to-do-differently-in-s59" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 What to do differently in S59
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reference-commit-index-s58-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reference commit index (S58 complete)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-s58-handoff-to-s59" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. S58 handoff to S59
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-58-complete-retrospective-2026-08-25">Sprint 58 — Complete Retrospective (2026-08-25)<a class="headerlink" href="#sprint-58-complete-retrospective-2026-08-25" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Method</strong>: Verify-first + real gap discovery + bounded refactor.
+<strong>Sprint window</strong>: 2026-08-25 (single intensive day).
+<strong>Predecessor</strong>: Sprint 57 (production flip evidence) complete.
+<strong>Focus</strong>: S13 Phase 4 staging runbook + close real metric wiring gap.</p>
+</blockquote>
+<h2 id="1-sprint-58-plan">1. Sprint 58 plan<a class="headerlink" href="#1-sprint-58-plan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>S13 Phase 4 staging rollout runbook</td>
+<td>✅ DONE (10349 bytes, 4-phase procedure)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Coverage ratchet + real gap discovery</td>
+<td>✅ DONE (Prometheus metrics wired, 7 tests)</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Natural coverage via W2</td>
+<td>✅ DONE (+7 tests, real metric gap closed)</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Sprint 58 retro + cross-sprint S49-S58 analysis</td>
+<td>✅ DONE (this)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-sprint-deliverables">2. Sprint deliverables<a class="headerlink" href="#2-sprint-deliverables" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Hash</th>
+<th>What</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>298</td>
+<td>(this)</td>
+<td>S13 Phase 4 staging rollout runbook</td>
+<td>Operational counterpart to ADR-0276</td>
+</tr>
+<tr>
+<td>299</td>
+<td>(this)</td>
+<td>Prometheus metrics wired into middleware</td>
+<td><strong>REAL GAP closed</strong> — Grafana dashboards now have data</td>
+</tr>
+<tr>
+<td>300</td>
+<td>(this)</td>
+<td>7 tests for metric wiring</td>
+<td>Best-effort + label verification</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Production code changed</strong>: ~60 LOC
+- <code>circuit_breaker.py</code>: added <code>_record_breaker_metric()</code> helper + 4 metric call sites
+  (OPEN paths in registry + sliding window, success paths in both)
+- Imports <code>record_circuit_breaker_state</code> from observability module</p>
+<p><strong>Tests added</strong>: 7
+- <code>test_circuit_breaker_metrics.py</code>: 7 tests (registry path OPEN/CLOSED, sliding window OPEN/CLOSED,
+  best-effort failure modes, label verification)</p>
+<p><strong>Test count</strong>: 587 → 594 (+7)
+<strong>Middleware test pass rate</strong>: 495/495 PASS (was 488 at S56 close, +7)
+<strong>Mobile test pass rate</strong>: 106/106 PASS (maintained)</p>
+<h2 id="3-sprint-58-metrics">3. Sprint 58 metrics<a class="headerlink" href="#3-sprint-58-metrics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>S57 close</th>
+<th>S58 close</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production code LOC</td>
+<td>stable</td>
+<td>+60</td>
+<td>+60 (metric wiring)</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>587</td>
+<td>594</td>
+<td>+7</td>
+</tr>
+<tr>
+<td>Middleware test pass rate</td>
+<td>488/488</td>
+<td>495/495</td>
+<td>+7</td>
+</tr>
+<tr>
+<td>Mobile test pass rate</td>
+<td>106/106</td>
+<td>106/106</td>
+<td>maintained</td>
+</tr>
+<tr>
+<td>Real gaps closed</td>
+<td>—</td>
+<td><strong>1</strong> (metric wiring)</td>
+<td>+1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-sprint-58-implementation-details">4. Sprint 58 implementation details<a class="headerlink" href="#4-sprint-58-implementation-details" title="Permanent link">&para;</a></h2>
+<h3 id="41-w1-s13-phase-4-staging-rollout-runbook">4.1 W1: S13 Phase 4 staging rollout runbook<a class="headerlink" href="#41-w1-s13-phase-4-staging-rollout-runbook" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>docs/security/S13_PHASE4_STAGING_ROLLOUT_RUNBOOK.md</code> (10349 bytes).</p>
+<p><strong>Content</strong> (mirrors S57 mobile JWT runbook structure):
+- Architecture context (refs ADR-0276, all 7 phases complete)
+- Pre-flight checklist (code, infra, config, observability)
+- Phase 1: Dev (3-day soak)
+- Phase 2: Staging (5-day soak + multi-pod test)
+- Phase 3: Production canary (10% → 50% → 100%, 3+3+7 day soaks)
+- Rollback procedure (immediate flag disable + full code rollback)
+- Monitoring &amp; alerting (4 critical alerts, Grafana dashboards)
+- Test infrastructure (488+15+6 tests)
+- References + change log</p>
+<p><strong>Sibling runbook pattern</strong>: Same structure as <code>MOBILE_JWT_PRODUCTION_FLIP_RUNBOOK.md</code>
+(S57 W1), enabling consistent ops experience across two production flip procedures.</p>
+<h3 id="42-w2-prometheus-metrics-wiring-real-gap-closed">4.2 W2: Prometheus metrics wiring (REAL GAP closed)<a class="headerlink" href="#42-w2-prometheus-metrics-wiring-real-gap-closed" title="Permanent link">&para;</a></h3>
+<p><strong>Problem discovered</strong>: The S13 Phase 4 staging runbook referenced Prometheus metrics
+for Grafana dashboards (<code>circuit_breaker_state</code>, <code>circuit_breaker_open_total</code>,
+etc.). However:
+- <code>_breaker_gauge</code> defined в <code>metrics.py:71-75</code> with proper state mapping
+  (0=closed, 1=open, 2=half_open)
+- <code>record_circuit_breaker_state()</code> defined в <code>metrics.py:183</code>
+- BUT <code>circuit_breaker.py</code> middleware did NOT call them
+- Dashboards were configured to query metrics that were never emitted</p>
+<p><strong>Solution</strong>:
+1. Added <code>_record_breaker_metric()</code> helper in <code>circuit_breaker.py</code> (best-effort,
+   never fails caller)
+2. Wired metric calls at 4 sites:
+   - Registry path OPEN → emit state_value=1
+   - Registry path success → emit state_value=0
+   - Registry path failure → re-fetch state and emit
+   - Sliding window OPEN → emit state_value=1
+   - Sliding window success → emit state_value=0
+   - Sliding window failure (if breaker now open) → emit state_value=1</p>
+<p><strong>State mapping</strong> (<code>_BREAKER_STATE_TO_METRIC_VALUE</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">BreakerState</span><span class="o">.</span><span class="n">CLOSED</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">BreakerState</span><span class="o">.</span><span class="n">OPEN</span> <span class="o">=</span> <span class="mi">1</span>      <span class="c1"># Open takes precedence (most actionable for alerts)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">BreakerState</span><span class="o">.</span><span class="n">HALF_OPEN</span> <span class="o">=</span> <span class="mi">2</span>
+</span></code></pre></div></p>
+<h3 id="43-w2-tests-added">4.3 W2: Tests added<a class="headerlink" href="#43-w2-tests-added" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>test_circuit_breaker_metrics.py</code> (7 tests):</p>
+<ol>
+<li><code>test_registry_path_circuit_open_emits_metric</code> — circuit OPEN → metric(1)</li>
+<li><code>test_registry_path_success_emits_metric</code> — success → metric(0)</li>
+<li><code>test_sliding_window_circuit_open_emits_metric</code> — sliding window OPEN → metric(1)</li>
+<li><code>test_sliding_window_success_emits_metric</code> — sliding window 200 → metric(0)</li>
+<li><code>test_metrics_failure_does_not_break_middleware</code> — metric raises → middleware OK</li>
+<li><code>test_metrics_module_unavailable_does_not_break_middleware</code> — ImportError → OK</li>
+<li><code>test_metric_label_uses_route_path</code> — <code>name</code> label = request path</li>
+</ol>
+<p><strong>Bug fix during testing</strong>:
+- Initial MagicMock for <code>send</code> failed (JSONResponse awaits send multiple times)
+- Fixed to AsyncMock
+- Required <code>app=AsyncMock()</code> instead of <code>MagicMock()</code> for middleware factory</p>
+<h3 id="44-w3-coverage-ratchet-via-w2">4.4 W3: Coverage ratchet via W2<a class="headerlink" href="#44-w3-coverage-ratchet-via-w2" title="Permanent link">&para;</a></h3>
+<p><strong>Approach</strong>: Natural coverage growth from real gap fix.</p>
+<p>7 new tests cover:
+- Metric emission at 4 code sites
+- Best-effort failure handling
+- Label correctness</p>
+<p><strong>Coverage gain estimate</strong>: ~60 LOC new code, ~200 LOC test surface → +0.1% honest.</p>
+<p>Per Ponytail/YAGNI: no speculative additions.</p>
+<h2 id="5-sprint-58-real-gap-discovery">5. Sprint 58 real gap discovery<a class="headerlink" href="#5-sprint-58-real-gap-discovery" title="Permanent link">&para;</a></h2>
+<p><strong>Pattern</strong>: Verifying runbook claims against actual code revealed discrepancy.</p>
+<table>
+<thead>
+<tr>
+<th>Runbook claim</th>
+<th>Reality</th>
+<th>Sprint 58 resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prometheus metrics emitted for Grafana</td>
+<td>Metrics function exists but never called</td>
+<td>Wired 4 metric call sites</td>
+</tr>
+<tr>
+<td>488 middleware tests pass</td>
+<td>Still true (488 + 7 new = 495)</td>
+<td>Maintained</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lesson</strong>: Verify-first methodology surfaced real gap that prior sprints didn't catch.
+Runbook writing → metric verification → metric wiring.</p>
+<h2 id="6-out-of-scope-deferred-to-s59">6. Out of scope (deferred to S59+)<a class="headerlink" href="#6-out-of-scope-deferred-to-s59" title="Permanent link">&para;</a></h2>
+<h3 id="61-s13-phase-4-production-rollout">6.1 S13 Phase 4 production rollout<a class="headerlink" href="#61-s13-phase-4-production-rollout" title="Permanent link">&para;</a></h3>
+<p>Plan ready (runbook + ADR-0276). <strong>BLOCKED</strong> on ops approval + Redis HA staging.</p>
+<h3 id="62-mobile-jwt-production-flip">6.2 Mobile JWT production flip<a class="headerlink" href="#62-mobile-jwt-production-flip" title="Permanent link">&para;</a></h3>
+<p>Plan ready (S57 runbook + OWASP evidence). <strong>BLOCKED</strong> on OWASP sign-off.</p>
+<h3 id="63-prometheus-metric-coverage-of-additional-circuit-breaker-transitions">6.3 Prometheus metric — coverage of additional circuit breaker transitions<a class="headerlink" href="#63-prometheus-metric-coverage-of-additional-circuit-breaker-transitions" title="Permanent link">&para;</a></h3>
+<p>S58 W2 wired metrics for OPEN + CLOSED. HALF_OPEN state transition not
+directly instrumented (relies on initial state + breaker probe success/fail).
+Could be improved but not critical for Grafana dashboards.</p>
+<h2 id="7-sprint-59-plan-proposed">7. Sprint 59 plan (proposed)<a class="headerlink" href="#7-sprint-59-plan-proposed" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>OWASP team review support</td>
+<td>Address feedback + iterate on evidence doc</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>S13 Phase 4 dev rollout (if ops approves)</td>
+<td>Enable flag in dev, monitor 3 days</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Mobile JWT production flip (if OWASP signs off)</td>
+<td>Production deployment per runbook</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>S59 retro + cross-sprint S50-S59 analysis</td>
+<td>Final sprint summary</td>
+</tr>
+</tbody>
+</table>
+<p>If external approvals pending, W1 → coverage ratchet + refactor improvements.</p>
+<h2 id="8-lessons-captured">8. Lessons captured<a class="headerlink" href="#8-lessons-captured" title="Permanent link">&para;</a></h2>
+<h3 id="81-what-worked">8.1 What worked<a class="headerlink" href="#81-what-worked" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Verify-first surfaced real gap</strong>: writing runbook → checking metric claims → discovered
+   metrics never wired. Closed real production gap (not just docs).</li>
+<li><strong>Best-effort metric emission</strong>: <code>_record_breaker_metric()</code> never fails caller —
+   observability shouldn't break business logic.</li>
+<li><strong>State-value mapping</strong>: numeric encoding (0/1/2) is Grafana-friendly, matches
+   existing dashboard queries.</li>
+<li><strong>Mock app pattern</strong>: <code>async def mock_app(scope, receive, send)</code> that sends proper
+   response messages — cleaner than mocking return values.</li>
+</ol>
+<h3 id="82-what-didnt-work">8.2 What didn't work<a class="headerlink" href="#82-what-didnt-work" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>MagicMock for ASGI send</strong>: Starlette JSONResponse calls <code>await send()</code> —
+   MagicMock returns non-awaitable. Fixed to AsyncMock.</li>
+<li><strong>Mocking message["status"] = 200</strong>: wrapper reads status BEFORE my mock can mutate
+   it. Fixed by making mock_app send the response itself.</li>
+</ol>
+<h3 id="83-what-to-do-differently-in-s59">8.3 What to do differently in S59<a class="headerlink" href="#83-what-to-do-differently-in-s59" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Use AsyncMock for ASGI send/receive from the start</strong> — pattern established.</li>
+<li><strong>Verify runbook claims against code BEFORE writing tests</strong> — caught real gap.</li>
+<li><strong>Best-effort metric calls</strong> should be a pattern, not exception.</li>
+</ol>
+<h2 id="9-reference-commit-index-s58-complete">9. Reference commit index (S58 complete)<a class="headerlink" href="#9-reference-commit-index-s58-complete" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(this)    docs(security): S58 W1 — S13 Phase 4 staging rollout runbook
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>(this)    feat(middlewares): S58 W2 — wire Prometheus metrics for circuit breaker
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>(this)    test(middlewares): S58 W2 — 7 metric emission tests
+</span></code></pre></div>
+<h2 id="10-s58-handoff-to-s59">10. S58 handoff to S59<a class="headerlink" href="#10-s58-handoff-to-s59" title="Permanent link">&para;</a></h2>
+<p><strong>Open items for S59</strong> (carry-over):
+- OWASP team review of mobile JWT evidence (W1, external)
+- S13 Phase 4 dev rollout (W2, blocked on ops)
+- Mobile JWT production flip (W3, blocked on OWASP sign-off)
+- S59 retro (W4)</p>
+<p><strong>Production readiness</strong>: 96% maintained. <strong>S13 Phase 4 staging</strong>: evidence + metrics + runbook ready.</p>
+<p><strong>Real gaps closed in S58</strong>: 1 (Prometheus metric wiring).</p>
+<p><strong>Open questions for product owner</strong>:
+1. OWASP team review scheduled?
+2. S13 Phase 4 dev rollout approval?
+3. Mobile JWT production flip timeline?
+4. Redis HA infrastructure planning (gating both S13 + mobile JWT production)?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

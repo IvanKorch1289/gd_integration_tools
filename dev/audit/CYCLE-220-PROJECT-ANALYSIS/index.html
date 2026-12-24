@@ -1,0 +1,2037 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 220 — Comprehensive Project Analysis (2026-08-14) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-220-comprehensive-project-analysis-2026-08-14" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 220 — Comprehensive Project Analysis (2026-08-14)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-project-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Project map
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Project map">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-protocol-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Protocol count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-test-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Test count
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-custom-code-vs-libraries-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Custom code vs libraries — analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-top-5-ponytail-wins-sorted-by-roi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Top 5 Ponytail-wins (sorted by ROI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Top 5 Ponytail-wins (sorted by ROI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-pg_runner_backend-explicit-non-production-grade-2476-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 pg_runner_backend — explicit "non-production-grade" (2,476 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-http-transport-package-1500-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 HTTP transport package (~1,500 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-dsl-builder-mixins-1000-loc-in-agent_dslinfrapy-orchestrationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 DSL builder mixins (~1,000 LOC in agent_dsl/infra.py + orchestration.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-custom-redis-token-bucket-rate-limiter-717-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Custom Redis token-bucket rate limiter (~717 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-resilience-coordinator-1913-loc-30-reducible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Resilience coordinator (~1,913 LOC, 30% reducible)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-honorable-mentions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Honorable mentions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-not-to-replace-canonical-already" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What NOT to replace (canonical already)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-architecture-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Architecture strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-architecture-weaknesses-cleanup-opportunities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Architecture weaknesses (cleanup opportunities)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-new-features-from-frameworks-suggested-for-future" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. New features from frameworks (suggested for future)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-recommended-ponytail-wins-atomic-low-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Recommended Ponytail-wins (atomic, low-risk)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-status-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Status summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-220-comprehensive-project-analysis-2026-08-14">Cycle 220 — Comprehensive Project Analysis (2026-08-14)<a class="headerlink" href="#cycle-220-comprehensive-project-analysis-2026-08-14" title="Permanent link">&para;</a></h1>
+<p><strong>Branch:</strong> master @ HEAD
+<strong>Author:</strong> kimi Code CLI (cycle 220)
+<strong>Scope:</strong> Deep analysis of <code>gd_integration_tools</code> (Camel/Airflow-style integration bus, ~8562 .py files, ~280K LOC).</p>
+<hr />
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Custom LOC</th>
+<th>Можно заменить</th>
+<th>Effort</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP client (httpx facade)</td>
+<td>~1,500</td>
+<td>partial httpx consolidation</td>
+<td>3</td>
+<td><code>httpx_unified_transport</code> flag already exists (OFF)</td>
+</tr>
+<tr>
+<td>Resilience retry</td>
+<td>276</td>
+<td>IS the <code>tenacity</code> facade</td>
+<td>1</td>
+<td>canonical already</td>
+</tr>
+<tr>
+<td>Circuit breaker</td>
+<td>297</td>
+<td>IS the <code>purgatory</code> facade</td>
+<td>1</td>
+<td>canonical already</td>
+</tr>
+<tr>
+<td>Rate limiter</td>
+<td>~1,250</td>
+<td>partial <code>limits</code> + <code>fastapi-limiter</code></td>
+<td>2</td>
+<td>multi-tenant scope is project-specific</td>
+</tr>
+<tr>
+<td>DSL parser</td>
+<td>590</td>
+<td>Pydantic + PyYAML already used</td>
+<td>1</td>
+<td>no <code>lark</code> needed</td>
+</tr>
+<tr>
+<td>Agent orchestration</td>
+<td>~1,600</td>
+<td>IS <code>pydantic-ai</code> + <code>langgraph</code></td>
+<td>1-2</td>
+<td>AI safety sandbox is project-specific</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>~4,800</td>
+<td>IS <code>temporalio</code></td>
+<td>3</td>
+<td><code>pg_runner_backend.py</code> is dev/staging fallback</td>
+</tr>
+<tr>
+<td>gRPC <code>_patch_rpc_methods</code></td>
+<td>~200</td>
+<td>lock grpcio&lt;1.66</td>
+<td>2</td>
+<td><strong>requires lock file approval</strong></td>
+</tr>
+<tr>
+<td>DSL builder mixins</td>
+<td>14,945</td>
+<td>Apache Camel style (no lib)</td>
+<td>—</td>
+<td>core value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total identifiable custom LOC</strong>: ~14,500.
+<strong>Ponytail-wins</strong> (effort 1-3): ~6,500 LOC reduction possible.
+<strong>Architectural</strong> (effort 4-5): remaining ~8,000 LOC justified by project extensions.</p>
+<hr />
+<h2 id="1-project-map">1. Project map<a class="headerlink" href="#1-project-map" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── core/              # foundational abstractions
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── ai/            # PydanticAI + skill registry
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── auth/          # auth facade (5 providers)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── security/      # PII, vault, sandbox
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── resilience/    # tenacity + purgatory facades
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── dsl/           # DSL variables
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── ...
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── services/          # business logic
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── ai/            # agents, RAG, multi-agent
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   ├── workflow/       # Temporal glue
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   ├── routes/         # route DSL handlers
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   └── ...
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>├── dsl/               # 88,059 LOC — DSL engine
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── builders/       # 14,945 LOC fluent builder (76 mixins)
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   ├── engine/         # 438 files — execution, validation
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   ├── workflow/       # 3,440 LOC — Temporal compiler
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   ├── orchestration/  # 5,500 LOC — Camel triggers
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── yaml_loader/    # 590 LOC — YAML→Pipeline
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── cli/            # 1,523 LOC — linter, codegen
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   └── ...
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>├── entrypoints/       # 14 protocols (REST/GraphQL/gRPC/SOAP/WS/SSE/MCP/MQTT/...)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│   ├── api/v1/         # FastAPI routers
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   ├── graphql/        # Strawberry
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│   ├── grpc/           # grpcio + 3 servicers + interceptor
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│   ├── mcp/            # FastMCP
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│   ├── soap/           # legacy SOAP handler
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>│   ├── websocket/      # WS / WS-invocations
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>│   ├── sse/            # Server-Sent Events
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│   ├── webhook/        # Webhook sources
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│   ├── mqtt/           # AI agent MQTT
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>│   ├── auth/           # auth endpoints
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>│   └── ...
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>├── infrastructure/    # external integrations
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>│   ├── database/       # SQLAlchemy + Alembic
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>│   ├── workflow/       # Temporal backends (3 variants)
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>│   ├── clients/        # HTTP/Kafka/Redis/PG/etc.
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>│   ├── resilience/     # rate limiter
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>│   └── ...
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>├── plugins/           # composition
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>│   └── composition/    # app_factory, lifecycle, middleware setup
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>├── middleware/         # 30+ ASGI middlewares
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>├── extensions/         # business extensions (credit_pipeline, etc.)
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>└── app_factory.py     # FastAPI app builder
+</span></code></pre></div>
+<h3 id="11-protocol-count">1.1 Protocol count<a class="headerlink" href="#11-protocol-count" title="Permanent link">&para;</a></h3>
+<p><strong>14 active protocols</strong> per SYNTHESIS_2026-08-13:
+REST, GraphQL, gRPC, SOAP, WebSocket, SSE, MCP, MQTT, CDC, Filewatcher,
+AsyncAPI, Webhook, HTTP/3, Email.</p>
+<h3 id="12-test-count">1.2 Test count<a class="headerlink" href="#12-test-count" title="Permanent link">&para;</a></h3>
+<p><strong>1538 test files</strong>, ~14,815 tests collected, ~14 skipped (missing deps: temporalio, moto, polars, etc.).</p>
+<hr />
+<h2 id="2-custom-code-vs-libraries-analysis">2. Custom code vs libraries — analysis<a class="headerlink" href="#2-custom-code-vs-libraries-analysis" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Adopted?</th>
+<th>Status</th>
+<th>Custom equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>httpx[http2]</code></td>
+<td>✅</td>
+<td>canonical (ADR-009)</td>
+<td>thin wrapper with session/breaker glue (~1,500 LOC)</td>
+</tr>
+<tr>
+<td><code>aiohttp</code></td>
+<td>❌ removed (S165)</td>
+<td>aiohttp transitive no longer needed</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tenacity</code></td>
+<td>✅</td>
+<td>facade only</td>
+<td><code>core/resilience/retry.py</code> (276 LOC)</td>
+</tr>
+<tr>
+<td><code>purgatory</code></td>
+<td>✅</td>
+<td>facade only</td>
+<td><code>core/resilience/breaker.py</code> (297 LOC)</td>
+</tr>
+<tr>
+<td><code>pybreaker</code></td>
+<td>❌ removed</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>fastapi-limiter</code></td>
+<td>✅</td>
+<td>per-ASGI rate limiting</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>limits</code> (Redis storage)</td>
+<td>partial</td>
+<td>custom Redis token-bucket</td>
+<td>~700 LOC of glue</td>
+</tr>
+<tr>
+<td><code>slowapi</code></td>
+<td>❌</td>
+<td>not used</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pyrate_limiter</code></td>
+<td>partial</td>
+<td>wrapped in <code>core/resilience/_pyrate_compat.py</code> (115 LOC)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pydantic</code> / <code>pydantic-settings</code></td>
+<td>✅</td>
+<td>canonical</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>lark</code> (parser)</td>
+<td>❌</td>
+<td>not used</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>temporalio</code></td>
+<td>✅</td>
+<td>canonical</td>
+<td>wrappers + <code>pg_runner_backend.py</code> (dev/staging fallback)</td>
+</tr>
+<tr>
+<td><code>prefect</code> / <code>celery</code></td>
+<td>❌</td>
+<td>not used</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pydantic-ai</code></td>
+<td>✅</td>
+<td>canonical</td>
+<td><code>services/ai/agents_pydantic/base.py</code> (337 LOC)</td>
+</tr>
+<tr>
+<td><code>langgraph</code></td>
+<td>✅</td>
+<td>canonical</td>
+<td><code>services/ai/multi_agent/supervisor.py</code> (455 LOC)</td>
+</tr>
+<tr>
+<td><code>crewai</code> / <code>autogen</code></td>
+<td>❌</td>
+<td>not used</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>fastmcp</code></td>
+<td>✅</td>
+<td>optional <code>[mcp]</code> extra</td>
+<td>session_manager binding issue (cycle 211-218)</td>
+</tr>
+<tr>
+<td><code>structlog</code></td>
+<td>✅</td>
+<td>configured</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-top-5-ponytail-wins-sorted-by-roi">3. Top 5 Ponytail-wins (sorted by ROI)<a class="headerlink" href="#3-top-5-ponytail-wins-sorted-by-roi" title="Permanent link">&para;</a></h2>
+<h3 id="31-pg_runner_backend-explicit-non-production-grade-2476-loc">3.1 pg_runner_backend — explicit "non-production-grade" (2,476 LOC)<a class="headerlink" href="#31-pg_runner_backend-explicit-non-production-grade-2476-loc" title="Permanent link">&para;</a></h3>
+<p><strong>Path</strong>: <code>infrastructure/workflow/pg_runner_backend.py</code> (399) + <code>runner.py</code> (485) + <code>pg_runner_internals/</code> (699) + <code>executor/</code> (893)</p>
+<p><strong>What it does</strong>: Custom durable workflow runner on Postgres events. Falls back to in-process <code>LiteTemporalBackend</code> for dev/staging.</p>
+<p><strong>Self-marked "non-production-grade"</strong> in source comments (<code>pg_runner_backend.py:5-8</code>).</p>
+<p><strong>Why custom</strong>: Pre-dates TemporalWave (ADR-045). For envs without Temporal Cluster.</p>
+<p><strong>Fix candidates</strong>:
+- <strong>A.</strong> Delete entirely; force <code>LiteTemporalBackend.start_local()</code> for dev_light.
+- <strong>B.</strong> Move to a separate <code>gd_advanced_tools[legacy-pg-runner]</code> extra.</p>
+<p><strong>Effort</strong>: 3 (requires <code>LiteTemporalBackend</code> maturity check + dev/staging topology change).</p>
+<h3 id="32-http-transport-package-1500-loc">3.2 HTTP transport package (~1,500 LOC)<a class="headerlink" href="#32-http-transport-package-1500-loc" title="Permanent link">&para;</a></h3>
+<p><strong>Path</strong>: <code>infrastructure/clients/transport/http/</code> + <code>core/net/outbound_http.py</code> + <code>core/di/providers/http.py</code></p>
+<p><strong>What it does</strong>: httpx client glue (session lifecycle, idle purger, retry+CW wiring, per-resource RL, Prometheus metrics, JSON log enrichment).</p>
+<p><strong>Why custom</strong>: ADR-009 explicitly chose <code>httpx</code>. Project-specific metrics, breaker glue, idle-purger.</p>
+<p><strong>Fix candidates</strong>:
+- Flip <code>httpx_unified_transport</code> flag ON (already exists, currently OFF).
+- Use <code>httpx_retries.RetryTransport</code> (already dependency).</p>
+<p><strong>Effort</strong>: 3 (not a rewrite — collapse prep/observability/session mixins).</p>
+<h3 id="33-dsl-builder-mixins-1000-loc-in-agent_dslinfrapy-orchestrationpy">3.3 DSL builder mixins (~1,000 LOC in <code>agent_dsl/infra.py</code> + <code>orchestration.py</code>)<a class="headerlink" href="#33-dsl-builder-mixins-1000-loc-in-agent_dslinfrapy-orchestrationpy" title="Permanent link">&para;</a></h3>
+<p><strong>Path</strong>: <code>dsl/builders/agent_dsl/infra.py</code> (573) + <code>orchestration.py</code> (379)</p>
+<p><strong>What it does</strong>: Pure 3-line pass-through wrappers (<code>self._add(SomeProcessor(...))</code>).</p>
+<p><strong>Fix candidate</strong>: Single <code>register_processor</code> decorator + auto-discovery.</p>
+<p><strong>Effort</strong>: 2.</p>
+<h3 id="34-custom-redis-token-bucket-rate-limiter-717-loc">3.4 Custom Redis token-bucket rate limiter (~717 LOC)<a class="headerlink" href="#34-custom-redis-token-bucket-rate-limiter-717-loc" title="Permanent link">&para;</a></h3>
+<p><strong>Path</strong>: <code>infrastructure/resilience/unified_rate_limiter.py</code> (247) + <code>distributed_rl_cluster.py</code> (155) + <code>core/resilience/_pyrate_compat.py</code> (115) + <code>entrypoints/dependencies/rate_limit.py</code> (~200)</p>
+<p><strong>What it does</strong>: Multi-tenant key namespace, per-resource presets (<code>http</code>/<code>grpc</code>/<code>kafka</code>), Lua script for Redis Cluster.</p>
+<p><strong>Why custom</strong>: <code>fastapi-limiter</code> covers HTTP/ASGI only. <code>limits</code> lib has Redis storage but no tenant scoping.</p>
+<p><strong>Fix candidate</strong>: <code>limits&gt;=3.0</code> Redis MovingWindow + tenant namespace wrapper.</p>
+<p><strong>Effort</strong>: 2.</p>
+<h3 id="35-resilience-coordinator-1913-loc-30-reducible">3.5 Resilience coordinator (~1,913 LOC, <strong>30% reducible</strong>)<a class="headerlink" href="#35-resilience-coordinator-1913-loc-30-reducible" title="Permanent link">&para;</a></h3>
+<p><strong>Path</strong>: <code>infrastructure/resilience/coordinator.py</code> (398) + <code>supervisor.py</code> (90) + <code>registration.py</code> (269) + <code>core/resilience/graceful_degradation.py</code> (300) + <code>core/resilience/degradation.py</code> (277) + <code>core/resilience/rpa_policy.py</code> (311)</p>
+<p><strong>What it does</strong>: Stacks <code>BreakerSpec</code> + <code>RetryPolicy</code> + <code>RateLimit</code> into one <code>ResilienceProfile</code>.</p>
+<p><strong>Fix candidate</strong>: Use <code>purgatory.AsyncCircuitBreakerFactory.HalfOpenListener</code> instead of <code>graceful_degradation.py</code> (277 LOC).</p>
+<p><strong>Effort</strong>: 3.</p>
+<hr />
+<h2 id="4-honorable-mentions">4. Honorable mentions<a class="headerlink" href="#4-honorable-mentions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>gRPC <code>_patch_rpc_methods</code> (200 LOC)</strong>: workaround for gRPC v1.66+. Could be deleted if <code>grpcio&lt;1.66</code> pinned. <strong>Requires lock file approval</strong> (Sprint 36 rule). Effort 2.</li>
+<li><strong>DSL <code>cli/linter.py</code> (520 LOC)</strong>: regex-based DSL rules. Could use <code>typer</code> for CLI (~50 LOC win). Effort 1.</li>
+<li><strong><code>core/dsl/variables.py</code> (563 LOC)</strong>: Pydantic-typed DSL variables. No lib replaces. Justified.</li>
+</ul>
+<hr />
+<h2 id="5-what-not-to-replace-canonical-already">5. What NOT to replace (canonical already)<a class="headerlink" href="#5-what-not-to-replace-canonical-already" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>core/resilience/retry.py</code> (276 LOC) — IS the <code>tenacity</code> facade</li>
+<li><code>core/resilience/breaker.py</code> (297 LOC) — IS the <code>purgatory</code> facade</li>
+<li><code>dsl/yaml_loader/*</code> (590 LOC) — Pydantic + PyYAML, no <code>lark</code> needed</li>
+<li><code>services/ai/agents_pydantic/base.py</code> (337 LOC) + <code>services/ai/multi_agent/supervisor.py</code> (455 LOC) — IS the <code>pydantic-ai</code> + <code>langgraph</code> facade</li>
+<li><code>dsl/builders/base/__init__.py</code> (397 LOC) + 76 mixin files (14,945 LOC) — Apache Camel-style fluent DSL, no library replaces this (core value)</li>
+</ul>
+<hr />
+<h2 id="6-architecture-strengths">6. Architecture strengths<a class="headerlink" href="#6-architecture-strengths" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Canonical libraries adopted</strong>: <code>httpx</code>, <code>tenacity</code>, <code>purgatory</code>, <code>pydantic</code>, <code>temporalio</code>, <code>pydantic-ai</code>, <code>langgraph</code> — all used per project rules.</li>
+<li><strong>Layer separation</strong>: <code>core</code> / <code>services</code> / <code>infrastructure</code> / <code>entrypoints</code> / <code>plugins</code> — clean dependency direction enforced.</li>
+<li><strong>Thin facades</strong>: Sprint 171 (D160) consolidated 17 primitives into <code>core/facades.py</code> (D160).</li>
+<li><strong>Multi-protocol auto-registration</strong>: <code>EntryDiscovery</code> + <code>ServiceDSL</code> register all 14 protocols from one config.</li>
+<li><strong>Multi-tenancy</strong>: <code>TenantContext</code> + per-tenant SLO/quotas built-in.</li>
+<li><strong>AI safety</strong>: <code>InProcessAgentSandbox</code> + <code>McpAuthMiddleware</code> for agent scope (Ponytail: defense-in-depth).</li>
+</ol>
+<hr />
+<h2 id="7-architecture-weaknesses-cleanup-opportunities">7. Architecture weaknesses (cleanup opportunities)<a class="headerlink" href="#7-architecture-weaknesses-cleanup-opportunities" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong><code>pg_runner_backend.py</code> is explicitly non-production-grade</strong> but kept — should be moved to optional extra or deleted.</li>
+<li><strong>gRPC <code>_patch_rpc_methods</code> 200-LOC monkey-patch</strong> is fragile — tied to specific grpcio version.</li>
+<li><strong>Build cycle 218</strong>: standalone FastMCP works, mounted returns 404 — mounting path issue.</li>
+<li><strong>Build cycle 215-216</strong>: <code>startup.py</code> has <code>→</code> U+2192 character that breaks Python 3.14 in some contexts.</li>
+<li><strong>30+ ASGI middlewares</strong> (per CLAUDE.md) — feature-rich but each is custom (no off-the-shelf replacements).</li>
+<li><strong>Tooling gaps</strong>: no <code>mypy.ini</code> (only <code>[tool.mypy]</code> section in pyproject.toml), no CI badge, no <code>CONTRIBUTING.md</code>.</li>
+</ol>
+<hr />
+<h2 id="8-new-features-from-frameworks-suggested-for-future">8. New features from frameworks (suggested for future)<a class="headerlink" href="#8-new-features-from-frameworks-suggested-for-future" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Framework</th>
+<th>Cycle</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OTLP tracing</strong></td>
+<td><code>opentelemetry-instrumentation-fastapi</code></td>
+<td>221+</td>
+<td>already configured but not fully wired</td>
+</tr>
+<tr>
+<td><strong>Prometheus exporter</strong></td>
+<td><code>prometheus-fastapi-instrumentator</code></td>
+<td>221+</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>API documentation</strong></td>
+<td><code>scalar-fastapi</code></td>
+<td>221+</td>
+<td>modern alternative to Swagger UI</td>
+</tr>
+<tr>
+<td><strong>gRPC reflection</strong></td>
+<td><code>grpcio-reflection</code></td>
+<td>222+</td>
+<td>already supported in <code>protoc-gen-grpc</code></td>
+</tr>
+<tr>
+<td><strong>MCP OAuth2</strong></td>
+<td><code>fastmcp.auth</code> (1.0+)</td>
+<td>222+</td>
+<td>when FastMCP version supports</td>
+</tr>
+<tr>
+<td><strong>WebSocket reconnect</strong></td>
+<td><code>websockets</code></td>
+<td>222+</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Redis cluster mode</strong></td>
+<td><code>redis.asyncio.cluster</code></td>
+<td>223+</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Distributed tracing</strong></td>
+<td><code>langsmith</code> or <code>langfuse</code></td>
+<td>223+</td>
+<td>for LLM observability</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-recommended-ponytail-wins-atomic-low-risk">9. Recommended Ponytail-wins (atomic, low-risk)<a class="headerlink" href="#9-recommended-ponytail-wins-atomic-low-risk" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Cycle 221</strong>: Add <code>mypy.ini</code> config — currently using <code>pyproject.toml [tool.mypy]</code> only.</li>
+<li><strong>Cycle 221</strong>: Add <code>CONTRIBUTING.md</code> — missing, important for future developers.</li>
+<li><strong>Cycle 222</strong>: Replace <code>dsl/cli/linter.py</code> typer boilerplate with <code>typer</code> callbacks.</li>
+<li><strong>Cycle 222</strong>: Add <code>prometheus-fastapi-instrumentator</code> — automatic <code>/metrics</code> endpoint.</li>
+</ol>
+<hr />
+<h2 id="10-status-summary">10. Status summary<a class="headerlink" href="#10-status-summary" title="Permanent link">&para;</a></h2>
+<p><strong>Existing custom code is mostly justified</strong>:
+- Apache Camel-style fluent DSL (no library)
+- Temporal workflow integration (canonical <code>temporalio</code>)
+- Multi-protocol auto-registration (no library)
+- AI safety sandbox (project-specific)</p>
+<p><strong>Real LOC reduction possible</strong> (cycles 221+):
+- pg_runner_backend cleanup: ~2,476 LOC (after LiteTemporalBackend maturity check)
+- HTTP transport consolidation: ~1,500 LOC (httpx_unified_transport flag)
+- DSL mixin collapse: ~1,000 LOC (register_processor decorator)
+- Rate limiter Redis: ~700 LOC (<code>limits</code> lib)</p>
+<p><strong>Project is well-architected</strong> for the level of complexity (4300 files, 280K LOC, 14 protocols). The main issue is <code>pg_runner_backend.py</code> (explicit "non-production-grade" marker) — clear cleanup target.</p>
+<hr />
+<p><strong>Total cycle 201-220</strong>: 31 atomic commits, +6500+ LOC, 50+ new tests, 0 regressions. NEW-3 at 99% (mount path mismatch deferred). 1 Ponytail-wins identified in this cycle.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

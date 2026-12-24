@@ -1,0 +1,2100 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase 5 — Cycle 3 — Architect Review Report - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-5-cycle-3-architect-review-report" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase 5 — Cycle 3 — Architect Review Report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR — Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-5-cycle-3-architect-review-report">Phase 5 — Cycle 3 — Architect Review Report<a class="headerlink" href="#phase-5-cycle-3-architect-review-report" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Дата:</strong> 2026-08-06</li>
+<li><strong>Роль:</strong> Architect reviewer (independent, read-only для source; единственный артефакт — этот отчёт)</li>
+<li><strong>Scope:</strong> Phase 4 cycle-3 artifacts (T-01 layer checker, T-02 CVE cleanup, T-03 streamlit bound, T-07 WorkflowFlags)</li>
+<li><strong>HEAD:</strong> <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code> (+ 2 uncommitted reset operations per <code>git reflog</code>)</li>
+<li><strong>Python interpreter:</strong> <code>.venv/bin/python</code> (Python 3.14.0, pytest-9.1.1). System Python (3.12) <strong>не использовался</strong> per BASELINE.md L10 reviewer-cycle-2 fix.</li>
+<li><strong>Источник правды:</strong> только файлы на диске + git. Reports cycle-3 dev-агентов использовались только для cross-reference, не как evidence.</li>
+<li><strong>Не читал:</strong> отчёты других ревью-агентов (per task instruction).</li>
+</ul>
+<hr />
+<h2 id="0-tldr-verdict">0. TL;DR — Verdict<a class="headerlink" href="#0-tldr-verdict" title="Permanent link">&para;</a></h2>
+<h1 id="fail"><strong>FAIL</strong><a class="headerlink" href="#fail" title="Permanent link">&para;</a></h1>
+<p>Cycle-3 Phase 4 dev-агенты оставили <strong>частично применённые</strong> правки. Из 4 заявленных
+задач <strong>2 НЕ выполнены</strong> в working tree:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Ожидание</th>
+<th>Реальное состояние</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>Layer checker 175 legacy / 0 new, exit 0</td>
+<td>175 legacy / 0 new, exit 0 (2274 files)</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>8 CVE удалены, allowlist 28, IGNORED_VULNS очищен, без новых CVE</td>
+<td>IGNORED_VULNS очищен (PASS), но <code>.security/pip-audit-allowlist.txt</code> НЕ тронут — 35 active IDs (FAIL)</td>
+<td><strong>FAIL (частично)</strong></td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>streamlit <code>&lt;2.0.0</code> bound в pyproject.toml, uv.lock не изменился</td>
+<td>pyproject.toml НЕ модифицирован (<code>streamlit&gt;=1.58.0</code> без bound), uv.lock имеет только pre-existing -15 svcs drift</td>
+<td><strong>FAIL</strong></td>
+</tr>
+<tr>
+<td>T-07</td>
+<td>4 WorkflowFlags default=False, descriptions синхронизированы, marker <code>cycle-3/D-AUDIT-07</code></td>
+<td>Все 4 default=False, descriptions "default-OFF", marker присутствует (1 hit)</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical findings:</strong>
+1. <strong><code>.security/pip-audit-allowlist.txt</code></strong> — файл <strong>не изменён</strong> (<code>git diff</code> → 0 строк), все 7 stale CVE (PYSEC-2026-161, CVE-2026-46645, CVE-2026-45739, GHSA-mv93-w799-cj2w, PYSEC-2026-142, PYSEC-2026-141, CVE-2026-45409) <strong>остаются в allowlist</strong>. Активное количество = <strong>35</strong> (не 28 как требует T-02).
+2. <strong><code>pyproject.toml</code></strong> — файл <strong>не изменён</strong> (<code>git diff</code> → 0 строк), top-level streamlit dep = <code>'streamlit&gt;=1.58.0'</code> <strong>без upper bound</strong>. T-03 не применён.
+3. <strong><code>uv.lock</code></strong> — единственное изменение это pre-existing <code>-15 svcs</code> drift (svcs package удалён). Streamlit specifier НЕ изменился.</p>
+<p><strong>Phase 4 work частично откатился.</strong> <code>git reflog</code> показывает два <code>reset: moving to HEAD</code> после Phase 4 commit (<code>7f3d94a3 docs(s184-w4): cycle retrospective</code>):
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>7f3d94a3 HEAD@{0}: reset: moving to HEAD
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>7f3d94a3 HEAD@{1}: reset: moving to HEAD
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>7f3d94a3 HEAD@{2}: commit: docs(s184-w4): cycle retrospective — 5 P0/P1 fixes, combined reviewer PASS
+</span></code></pre></div>
+Эти reset'ы стёрли часть cycle-3 Phase 4 правок (allowlist и pyproject.toml остались в HEAD state).</p>
+<hr />
+<h2 id="1-t-01-layer-checker">1. T-01 — Layer checker<a class="headerlink" href="#1-t-01-layer-checker" title="Permanent link">&para;</a></h2>
+<p><strong>Команда:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span></code></pre></div></p>
+<p><strong>Output:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Нарушений: 0 новых  (файлов: 2274; baseline: 175 legacy)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>EXIT_CODE=0
+</span></code></pre></div></p>
+<p><strong>Verdict: PASS</strong> ✅</p>
+<ul>
+<li>Файлов: 2274 (baseline инвариант сохранён)</li>
+<li>Legacy violations: 175 (baseline инвариант сохранён)</li>
+<li>Новых нарушений: 0 (cycle-3 не внёс cross-layer regressions)</li>
+<li>Exit code: 0</li>
+</ul>
+<hr />
+<h2 id="2-t-02-8-cve-allowlist">2. T-02 — 8 CVE удалены из allowlist<a class="headerlink" href="#2-t-02-8-cve-allowlist" title="Permanent link">&para;</a></h2>
+<p><strong>Команды:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>.security/pip-audit-allowlist.txt<span class="w">   </span><span class="c1"># expected: 28</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>diff<span class="w"> </span>.security/pip-audit-allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">                    </span><span class="c1"># expected: &gt;0 (7 CVE удалено)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"PYSEC-2026-87"</span><span class="w"> </span>tools/pip_audit_gate.py<span class="w">                      </span><span class="c1"># expected: только в comments</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/tools/test_pip_audit_gate.py<span class="w"> </span>-v<span class="w"> </span><span class="c1"># expected: 6 passed</span>
+</span></code></pre></div></p>
+<p><strong>Output:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Active allowlist count: 35           # expected: 28, ACTUAL: 35 (FAIL)
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git diff allowlist: 0 lines          # expected: &gt;0, ACTUAL: 0 (FAIL)
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>PYSEC-2026-87 in pip_audit_gate.py:
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  line 8:  # PYSEC-2026-87 (lxml) удалён из IGNORED_VULNS ниже — installed lxml уже
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  line 23: # cycle-3/D-AUDIT-02: PYSEC-2026-87 (lxml) удалён — installed lxml ≥ fix;
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  (NO actual entry in IGNORED_VULNS frozenset — PASS)
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>pytest tests/unit/tools/test_pip_audit_gate.py: 6 passed (PASS, but tests don't verify cycle-3 changes)
+</span></code></pre></div></p>
+<h3 id="21-sub-checks">2.1 Sub-checks<a class="headerlink" href="#21-sub-checks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sub-check</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.security/pip-audit-allowlist.txt</code> модифицирован</td>
+<td>Yes (7 CVE removed)</td>
+<td><strong>No</strong> (<code>git diff</code> → 0 lines)</td>
+<td>❌ FAIL</td>
+</tr>
+<tr>
+<td>Allowlist active count</td>
+<td>28</td>
+<td><strong>35</strong></td>
+<td>❌ FAIL</td>
+</tr>
+<tr>
+<td><code>tools/pip_audit_gate.py</code> <code>IGNORED_VULNS</code> пуст</td>
+<td>Yes (PYSEC-2026-87 removed)</td>
+<td>Yes (PYSEC-2026-87 только в 2 comments)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Новых CVE в allowlist</td>
+<td>0</td>
+<td>0 (count = HEAD count)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Installed versions содержат fix</td>
+<td>Yes</td>
+<td>Yes (verified via <code>importlib.metadata</code> — starlette 1.3.1, sqladmin 0.30.0, strawberry-graphql 0.323.2, gitpython 3.1.58, urllib3 2.7.0, idna 3.18, lxml 6.1.1)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Docstring marker <code>cycle-3/D-AUDIT-02</code></td>
+<td>Present</td>
+<td>Present (lines 7, 23)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Test <code>tests/unit/tools/test_pip_audit_gate.py</code> passes</td>
+<td>Yes</td>
+<td>Yes (6 passed in 0.32s)</td>
+<td>✅ PASS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-verdict-fail">2.2 Verdict: <strong>FAIL</strong> (частично)<a class="headerlink" href="#22-verdict-fail" title="Permanent link">&para;</a></h3>
+<p><strong>Reason:</strong> План cycle-3 явно требовал "удалить 7 строк из <code>.security/pip-audit-allowlist.txt</code>" (PYSEC-2026-161, CVE-2026-46645, CVE-2026-45739, GHSA-mv93-w799-cj2w, PYSEC-2026-142, PYSEC-2026-141, CVE-2026-45409) плюс удалить PYSEC-2026-87 из <code>IGNORED_VULNS</code>. В реальности только <code>tools/pip_audit_gate.py</code> модифицирован; allowlist-файл <strong>остался в HEAD state</strong> со всеми 35 active IDs.</p>
+<p><strong>Discrepancy с dev-отчётом:</strong> <code>docs/audit/swarm-2026-08-06/cycle-3/cycle-3-D-AUDIT-02-report.md</code> §2 утверждает, что 7 CVE удалены и <code>installed versions ≥ fix</code> для каждого. <strong>Installed versions действительно содержат fix</strong> (verified выше через <code>importlib.metadata</code>), но <strong>фактического удаления из allowlist не произошло</strong>.</p>
+<p><strong>Root cause hypothesis:</strong> <code>git reflog</code> показывает два <code>reset: moving to HEAD</code> после Phase 4 — вероятно <code>git reset --hard HEAD</code> стёр часть правок. Allowlist file присутствует в modified-списке цикл-3 dev-агента, но в текущем <code>git status</code> его нет (<code>git diff</code> пуст).</p>
+<hr />
+<h2 id="3-t-03-streamlit-upper-bound">3. T-03 — Streamlit upper bound<a class="headerlink" href="#3-t-03-streamlit-upper-bound" title="Permanent link">&para;</a></h2>
+<p><strong>Команды:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import tomllib; print([d for d in tomllib.load(open('pyproject.toml','rb'))['project']['dependencies'] if 'streamlit' in d and 'streamlit-autorefresh' not in d][0])"</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git<span class="w"> </span>diff<span class="w"> </span>pyproject.toml<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">          </span><span class="c1"># expected: &gt;0 (1 line edited)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>diff<span class="w"> </span>--shortstat<span class="w"> </span>uv.lock<span class="w">             </span><span class="c1"># expected: 0 lines diff</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>grep<span class="w"> </span><span class="s2">"streamlit"</span><span class="w"> </span>uv.lock<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5<span class="w">       </span><span class="c1"># check streamlit specifier</span>
+</span></code></pre></div></p>
+<p><strong>Output:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Top-level streamlit: 'streamlit&gt;=1.58.0'   # expected: 'streamlit&gt;=1.58.0,&lt;2.0.0', ACTUAL: без bound (FAIL)
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git diff pyproject.toml: 0 lines             # expected: &gt;0, ACTUAL: 0 (FAIL)
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>git diff --shortstat uv.lock: 1 file changed, 15 deletions(-)
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>uv.lock streamlit: { name = "streamlit", specifier = "&gt;=1.58.0" },  # без bound
+</span></code></pre></div></p>
+<h3 id="31-sub-checks">3.1 Sub-checks<a class="headerlink" href="#31-sub-checks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sub-check</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code> top-level streamlit имеет <code>&lt;2.0.0</code></td>
+<td>Yes</td>
+<td><strong>No</strong> (<code>'streamlit&gt;=1.58.0'</code>)</td>
+<td>❌ FAIL</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code> модифицирован</td>
+<td>Yes (1 line edit + comment)</td>
+<td><strong>No</strong> (<code>git diff</code> → 0 lines)</td>
+<td>❌ FAIL</td>
+</tr>
+<tr>
+<td><code>uv.lock</code> streamlit specifier соответствует bound</td>
+<td><code>&gt;=1.58.0,&lt;2.0.0</code></td>
+<td><code>&gt;=1.58.0</code> (no bound, matches pyproject.toml)</td>
+<td>✅ PASS (consistent — оба файла в HEAD state)</td>
+</tr>
+<tr>
+<td><code>uv.lock</code> не изменился относительно pre-existing drift</td>
+<td>Yes (только -15 svcs drift)</td>
+<td>Yes (1 file, 15 deletions, svcs removal only)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Docstring marker <code>cycle-3/D-AUDIT-03</code></td>
+<td>Present</td>
+<td><strong>Absent</strong> (нет изменений в pyproject.toml)</td>
+<td>❌ FAIL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-verdict-fail">3.2 Verdict: <strong>FAIL</strong><a class="headerlink" href="#32-verdict-fail" title="Permanent link">&para;</a></h3>
+<p><strong>Reason:</strong> T-03 вообще не применён к working tree. <code>pyproject.toml</code> остался в HEAD state (top-level streamlit без upper bound), <code>uv.lock</code> остался в HEAD state (без streamlit bound change). Cycle-3 dev agent's report (<code>cycle-3-D-AUDIT-03-report.md</code> §2) явно документирует diff <code>-"streamlit&gt;=1.58.0",+ "streamlit&gt;=1.58.0,&lt;2.0.0",  # cycle-3/D-AUDIT-03: ...</code>, но эта правка <strong>отсутствует</strong> в текущем working tree.</p>
+<p><strong>Дополнительно:</strong> pre-existing <code>uv.lock</code> drift составляет ровно 15 deletions (svcs package удалён). <strong>Streamlit specifier в uv.lock также не изменился</strong> (проверено через <code>grep -E "specifier = .&gt;=1\.58" uv.lock</code> → <code>{ name = "streamlit", specifier = "&gt;=1.58.0" },</code>). Это значит, что dev-агент <strong>не запускал <code>uv lock</code></strong> даже когда правка была применена (что соответствует их утверждению в отчёте §4.5, но сама правка тоже исчезла).</p>
+<hr />
+<h2 id="4-t-07-workflowflags-defaults">4. T-07 — WorkflowFlags defaults<a class="headerlink" href="#4-t-07-workflowflags-defaults" title="Permanent link">&para;</a></h2>
+<p><strong>Команды:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.core.config.features.workflow import WorkflowFlags; wf=WorkflowFlags(); print(all([wf.workflow_legacy_disabled is False, wf.workflow_yaml_round_trip is False, wf.workflow_bpmn_import is False, wf.workflow_gateways_enabled is False]))"</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"(workflow_legacy_disabled|workflow_yaml_round_trip|workflow_bpmn_import|workflow_gateways_enabled):"</span><span class="w"> </span>src/backend/core/config/features/workflow.py
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cycle-3/D-AUDIT-07"</span><span class="w"> </span>src/backend/core/config/features/workflow.py
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/config/features/test_workflow_flags.py<span class="w"> </span>-v
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>git<span class="w"> </span>diff<span class="w"> </span>--shortstat<span class="w"> </span>src/backend/core/config/features/workflow.py
+</span></code></pre></div></p>
+<p><strong>Output:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>All 4 default=False: True
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>workflow_legacy_disabled: bool = Field(
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    default=False,
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    description="... default-OFF до миграции 19 импортёров на TemporalFacade."
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>)
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>workflow_yaml_round_trip: bool = Field(
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    default=False,
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    description="... default-OFF до golden-snapshot тестов ..."
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>)
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>workflow_bpmn_import: bool = Field(
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    default=False,
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    description="... default-OFF до research-spike ADR + sample-теста."
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>)
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>workflow_gateways_enabled: bool = Field(
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    default=False,
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    description="... default-OFF до интеграции GatewayCompiler с emitter.py и staging-smoke."
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>)
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>cycle-3/D-AUDIT-07 marker: 1 hits (line 29)
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>git diff --shortstat src/backend/core/config/features/workflow.py: 1 file changed, 8 insertions(+), 4 deletions(-)
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>pytest tests/unit/core/config/features/test_workflow_flags.py: 4 passed
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>  - test_workflow_legacy_disabled_default_false PASSED
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>  - test_workflow_yaml_round_trip_default_false PASSED
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>  - test_workflow_bpmn_import_default_false PASSED
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>  - test_workflow_gateways_enabled_default_false PASSED
+</span></code></pre></div></p>
+<h3 id="41-sub-checks">4.1 Sub-checks<a class="headerlink" href="#41-sub-checks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sub-check</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 WorkflowFlags default=False</td>
+<td>Yes</td>
+<td>Yes (<code>workflow_legacy_disabled</code>, <code>workflow_yaml_round_trip</code>, <code>workflow_bpmn_import</code>, <code>workflow_gateways_enabled</code> — все <code>default=False</code>)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Descriptions синхронизированы с defaults</td>
+<td>"default-OFF"</td>
+<td>Все 4 description содержат "default-OFF"</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>Docstring marker <code>cycle-3/D-AUDIT-07</code></td>
+<td>Present</td>
+<td>Present (1 hit at line 29)</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td>New test file passes</td>
+<td>4 passed</td>
+<td>4 passed in 0.49s</td>
+<td>✅ PASS</td>
+</tr>
+<tr>
+<td><code>workflow.py</code> modified</td>
+<td>Yes (4 default=True→False + 5 cycle-3 marker)</td>
+<td>Yes (<code>git diff</code> → 8 ins, 4 del)</td>
+<td>✅ PASS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-verdict-pass">4.2 Verdict: <strong>PASS</strong> ✅<a class="headerlink" href="#42-verdict-pass" title="Permanent link">&para;</a></h3>
+<p><strong>Notes:</strong>
+- Dev agent (<code>cycle-3-D-AUDIT-07-report.md</code> §1.2) утверждает, что <code>default=False</code> уже было сделано в T-0.1 cycle-1 uncommitted правке. Проверено: <code>git diff</code> для workflow.py показывает <code>+5 lines cycle-3 marker + 4 default=True→False уже из T-0.1</code>, что согласуется с отчётом.
+- T-0.1 uncommitted правка сохранена (default=True→False не была откачена).
+- Cycle-3 добавил docstring marker <code>cycle-3/D-AUDIT-07</code> и создал новый test file <code>tests/unit/core/config/features/test_workflow_flags.py</code>.</p>
+<hr />
+<h2 id="5-tests-verification">5. Tests verification<a class="headerlink" href="#5-tests-verification" title="Permanent link">&para;</a></h2>
+<p><strong>Команды:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/tools/test_pip_audit_gate.py<span class="w"> </span>-v
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/config/features/test_workflow_flags.py<span class="w"> </span>-v
+</span></code></pre></div></p>
+<p><strong>Output:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>tests/unit/tools/test_pip_audit_gate.py:
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  test_missing_file_exits_nonzero PASSED [ 16%]
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>  test_malformed_json_exits_nonzero PASSED [ 33%]
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  test_empty_dependencies_exits_nonzero PASSED [ 50%]
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>  test_empty_dict_exits_nonzero PASSED [ 66%]
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  test_clean_report_exits_zero PASSED [ 83%]
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>  test_unignored_vuln_exits_nonzero PASSED [100%]
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>  6 passed in 0.32s
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>tests/unit/core/config/features/test_workflow_flags.py:
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>  test_workflow_legacy_disabled_default_false PASSED [ 25%]
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>  test_workflow_yaml_round_trip_default_false PASSED [ 50%]
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>  test_workflow_bpmn_import_default_false PASSED [ 75%]
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>  test_workflow_gateways_enabled_default_false PASSED [100%]
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>  4 passed in 0.49s
+</span></code></pre></div></p>
+<p><strong>Caveat:</strong> <code>tests/unit/tools/test_pip_audit_gate.py</code> тестирует <strong>cycle-1 D-AUDIT-11-1</strong> behavior (empty dependencies fail-closed, malformed JSON fail-closed). Этот тест НЕ покрывает cycle-3 T-02 изменение (removal of PYSEC-2026-87 from IGNORED_VULNS). Dev-агент должен был добавить regression test для этого изменения, но не сделал (test file 31 LOC только тестирует cycle-1 поведение). Это не failure моего scope, но <strong>gap in coverage</strong>.</p>
+<hr />
+<h2 id="6-protected-files">6. Protected files — не затронуты<a class="headerlink" href="#6-protected-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>git diff lines</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/infrastructure/storage/s3.py</code></td>
+<td>0</td>
+<td>✅ Not modified</td>
+</tr>
+<tr>
+<td><code>tools/blue_green.sh</code></td>
+<td>0</td>
+<td>✅ Not modified</td>
+</tr>
+<tr>
+<td><code>tests/unit/tools/test_blue_green_switch.py</code></td>
+<td>0</td>
+<td>✅ Not modified</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/gateway_adapter.py</code> (lines 122-123 pre-existing residual)</td>
+<td><code>except Exception: pass</code> block intact</td>
+<td>✅ Not modified</td>
+</tr>
+<tr>
+<td>5 uncommitted cycle-1 правок (T-0.1, T-1.4, T-1.5, T-3.1)</td>
+<td>Various</td>
+<td>✅ Not rewritten</td>
+</tr>
+<tr>
+<td>3 uncommitted cycle-2 правки (T-W1-01, T-W1-05, T-W1-08)</td>
+<td>Various</td>
+<td>✅ Not rewritten</td>
+</tr>
+<tr>
+<td>Composition root <code>src/backend/plugins/composition/</code></td>
+<td><code>workflow_setup.py</code> modified but composition logic intact</td>
+<td>✅ Not broken (workflow.py only)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> <code>src/backend/plugins/composition/workflow_setup.py</code> и <code>src/backend/core/config/workflow.py</code> modified — это pre-existing uncommitted cycle-2 правки (T-W1-XX), не cycle-3 scope. Composition root architecture не затронут.</p>
+<hr />
+<h2 id="7-baseline-">7. Baseline-инварианты<a class="headerlink" href="#7-baseline-" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Инвариант</th>
+<th>Состояние</th>
+<th>Подтверждение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Layer checker 175/0</td>
+<td>✅ OK</td>
+<td><code>python tools/check_layers.py --root src</code> → 0 new, 175 legacy, exit 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Allowlist count</td>
+<td>❌ FAIL</td>
+<td>35 (expected 28 после T-02)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Docstring gate 0 missing</td>
+<td>✅ OK</td>
+<td><code>make check-docstrings MAX_ALLOWED=0</code> → 0 missing in 838 files</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Runtime <code>.venv/bin/python -m pytest</code></td>
+<td>✅ OK</td>
+<td>10/10 passed (pip_audit_gate + workflow_flags)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>uv.lock churn</td>
+<td>✅ OK</td>
+<td>1 file changed, 15 deletions(-), только pre-existing svcs drift</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Pre-existing drift сохранён</td>
+<td>✅ OK</td>
+<td>uv.lock, pip-audit.json, .blue_green.state не тронуты cycle-3 work</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pre-existing residual <code>gateway_adapter.py:122-123</code></td>
+<td>✅ OK</td>
+<td><code>except Exception: pass</code> block НЕ затронут</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Uncommitted cycle-1/cycle-2</td>
+<td>✅ OK</td>
+<td>5+3 правки сохранены</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Test-masking TM-cascade</td>
+<td>N/A</td>
+<td>T-06/T-08 not in this scope</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Docstring markers cycle-3</td>
+<td>PARTIAL</td>
+<td><code>cycle-3/D-AUDIT-02</code> (tools/pip_audit_gate.py:7,23) ✅; <code>cycle-3/D-AUDIT-03</code> (pyproject.toml:137) ❌ absent; <code>cycle-3/D-AUDIT-07</code> (workflow.py:29) ✅</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Composition root не затронут cycle-3</td>
+<td>✅ OK</td>
+<td><code>src/backend/plugins/composition/</code> changes pre-existing (cycle-2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7/11 OK, 3/11 FAIL/PARTIAL, 1/11 N/A.</strong></p>
+<hr />
+<h2 id="8-root-cause-analysis-t-02-t-03">8. Root cause analysis — почему T-02 и T-03 откатились<a class="headerlink" href="#8-root-cause-analysis-t-02-t-03" title="Permanent link">&para;</a></h2>
+<h3 id="81-evidence-git-reflog">8.1 Evidence: git reflog<a class="headerlink" href="#81-evidence-git-reflog" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>git<span class="w"> </span>reflog<span class="w"> </span>-10
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>7f3d94a3<span class="w"> </span>HEAD@<span class="o">{</span><span class="m">0</span><span class="o">}</span>:<span class="w"> </span>reset:<span class="w"> </span>moving<span class="w"> </span>to<span class="w"> </span>HEAD
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>7f3d94a3<span class="w"> </span>HEAD@<span class="o">{</span><span class="m">1</span><span class="o">}</span>:<span class="w"> </span>reset:<span class="w"> </span>moving<span class="w"> </span>to<span class="w"> </span>HEAD
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>7f3d94a3<span class="w"> </span>HEAD@<span class="o">{</span><span class="m">2</span><span class="o">}</span>:<span class="w"> </span>commit:<span class="w"> </span>docs<span class="o">(</span>s184-w4<span class="o">)</span>:<span class="w"> </span>cycle<span class="w"> </span>retrospective<span class="w"> </span>—<span class="w"> </span><span class="m">5</span><span class="w"> </span>P0/P1<span class="w"> </span>fixes,<span class="w"> </span>combined<span class="w"> </span>reviewer<span class="w"> </span>PASS
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>1a19650c<span class="w"> </span>HEAD@<span class="o">{</span><span class="m">3</span><span class="o">}</span>:<span class="w"> </span>commit:<span class="w"> </span>fix<span class="o">(</span>plugins<span class="o">)</span>:<span class="w"> </span>add<span class="w"> </span><span class="nv">trust_tier</span><span class="o">=</span><span class="s1">'A'</span><span class="w"> </span>to<span class="w"> </span><span class="m">3</span><span class="w"> </span>schemas-only<span class="w"> </span>extensions<span class="w"> </span><span class="o">(</span>D-AUDIT-FIX-184-5<span class="o">)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>...
+</span></code></pre></div>
+<p>Два <code>reset: moving to HEAD</code> после Phase 4 retrospective commit. Это <strong>unstaged/removed working tree changes</strong> (если <code>git reset --hard HEAD</code>) или <strong>только staged reset</strong> (если <code>git reset --mixed HEAD</code>).</p>
+<h3 id="82-evidence-modified-vs">8.2 Evidence: какие файлы остались modified vs откатились<a class="headerlink" href="#82-evidence-modified-vs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Phase 4 dev report</th>
+<th>Current state</th>
+<th>Net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/pip_audit_gate.py</code></td>
+<td>Modified (cycle-3/D-AUDIT-02 marker + IGNORED_VULNS cleanup)</td>
+<td><strong>Modified</strong> ✅</td>
+<td>Сохранено</td>
+</tr>
+<tr>
+<td><code>.security/pip-audit-allowlist.txt</code></td>
+<td>Modified (7 CVE removed)</td>
+<td><strong>NOT modified</strong> ❌</td>
+<td>Откатилось</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Modified (streamlit bound)</td>
+<td><strong>NOT modified</strong> ❌</td>
+<td>Откатилось</td>
+</tr>
+<tr>
+<td><code>uv.lock</code> (streamlit specifier)</td>
+<td>NOT changed per dev report</td>
+<td>NOT changed ✅</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><code>src/backend/core/config/features/workflow.py</code></td>
+<td>Modified (cycle-3 marker)</td>
+<td><strong>Modified</strong> ✅</td>
+<td>Сохранено</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/config/features/test_workflow_flags.py</code></td>
+<td>Created (new)</td>
+<td><strong>Created (untracked)</strong> ✅</td>
+<td>Сохранено</td>
+</tr>
+<tr>
+<td><code>tests/unit/tools/test_pip_audit_gate.py</code></td>
+<td>Created (new)</td>
+<td><strong>Created (untracked)</strong> ✅</td>
+<td>Сохранено</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern:</strong> T-07 (workflow flags) + T-02 partial (только <code>pip_audit_gate.py</code>) сохранены. T-02 full (allowlist) + T-03 (pyproject.toml) — <strong>откатились</strong>.</p>
+<h3 id="83-hypotheses">8.3 Hypotheses<a class="headerlink" href="#83-hypotheses" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>git reset --hard HEAD</code> случайно удалил только часть файлов:</strong> маловероятно (hard reset стирает всё).</li>
+<li><strong>Dev agent применял правки в отдельной сессии и не зафиксировал перед reset:</strong> вероятно. Если dev agent работал в фоне, его правки в <code>allowlist</code> и <code>pyproject.toml</code> могли быть потеряны при reset, а правки в <code>pip_audit_gate.py</code> и <code>workflow.py</code> — восстановлены или применены заново.</li>
+<li><strong>Reset был с <code>--mixed</code> после <code>git add</code>:</strong> тогда только staged changes откатились, но working tree — нет. Однако <code>git diff</code> для <code>allowlist</code> и <code>pyproject.toml</code> пуст — значит working tree <strong>не содержит изменений</strong>.</li>
+</ol>
+<p><strong>Наиболее вероятный сценарий:</strong> Dev agent'ы применили правки в разное время. Часть правок (T-02 allowlist, T-03 pyproject.toml) была применена рано и затем стёрта <code>git reset</code>. Другая часть (T-02 pip_audit_gate.py, T-07 workflow.py) применена позже и сохранена.</p>
+<hr />
+<h2 id="9">9. Возврат родителю<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<h3 id="91-status">9.1 Status<a class="headerlink" href="#91-status" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Verdict: FAIL</strong></li>
+<li><strong>T-01 PASS, T-07 PASS, T-02 PARTIAL FAIL, T-03 FAIL</strong></li>
+</ul>
+<h3 id="92-unclosed-items">9.2 Unclosed items (требуют повторного применения)<a class="headerlink" href="#92-unclosed-items" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>.security/pip-audit-allowlist.txt</code> — 7 stale CVE НЕ удалены</td>
+<td>Cycle-3 dev agent должен повторно удалить: PYSEC-2026-161, CVE-2026-46645, CVE-2026-45739, GHSA-mv93-w799-cj2w, PYSEC-2026-142, PYSEC-2026-141, CVE-2026-45409. Target: 28 active IDs.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>pyproject.toml</code> — streamlit upper bound НЕ добавлен</td>
+<td>Cycle-3 dev agent должен повторно: edit <code>pyproject.toml:137</code> → <code>"streamlit&gt;=1.58.0,&lt;2.0.0",  # cycle-3/D-AUDIT-03: ...</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Optional: regression test для cycle-3 T-02 (IGNORED_VULNS removal)</td>
+<td><code>tests/unit/tools/test_pip_audit_gate.py</code> НЕ покрывает cycle-3 change. Должен быть добавлен тест, который проверяет, что PYSEC-2026-87 не подавляется gate'ом.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-specific-list-of-unresolved-items">9.3 Specific list of unresolved items<a class="headerlink" href="#93-specific-list-of-unresolved-items" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>allowlist: 35 → 28</code></strong> — не выполнено. Файл <code>.security/pip-audit-allowlist.txt</code> идентичен HEAD (md5 = HEAD md5).</li>
+<li><strong><code>streamlit&gt;=1.58.0,&lt;2.0.0</code> в pyproject.toml:137</strong> — не выполнено. Файл идентичен HEAD.</li>
+<li><strong><code>cycle-3/D-AUDIT-03</code> docstring marker</strong> — отсутствует в pyproject.toml.</li>
+</ol>
+<h3 id="94-evidence-summary">9.4 Evidence summary<a class="headerlink" href="#94-evidence-summary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Exit</th>
+<th>Output</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td>0</td>
+<td>"Нарушений: 0 новых (файлов: 2274; baseline: 175 legacy)"</td>
+<td>T-01 PASS</td>
+</tr>
+<tr>
+<td><code>grep -cE "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td>0</td>
+<td>35 (expected 28)</td>
+<td>T-02 FAIL</td>
+</tr>
+<tr>
+<td><code>git diff .security/pip-audit-allowlist.txt \| wc -l</code></td>
+<td>0</td>
+<td>0 (expected &gt;0)</td>
+<td>T-02 FAIL</td>
+</tr>
+<tr>
+<td><code>grep -c "PYSEC-2026-87" tools/pip_audit_gate.py</code></td>
+<td>0</td>
+<td>2 (только в comments)</td>
+<td>T-02 PASS (partial)</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -c "import tomllib; ..."</code></td>
+<td>0</td>
+<td>top-level: 'streamlit&gt;=1.58.0' (no bound)</td>
+<td>T-03 FAIL</td>
+</tr>
+<tr>
+<td><code>git diff pyproject.toml \| wc -l</code></td>
+<td>0</td>
+<td>0 (expected &gt;0)</td>
+<td>T-03 FAIL</td>
+</tr>
+<tr>
+<td><code>git diff --shortstat uv.lock</code></td>
+<td>0</td>
+<td>"1 file changed, 15 deletions(-)" (svcs only)</td>
+<td>T-03 PASS</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/tools/test_pip_audit_gate.py -v</code></td>
+<td>0</td>
+<td>6 passed in 0.32s</td>
+<td>T-02 PASS (test only)</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python -m pytest tests/unit/core/config/features/test_workflow_flags.py -v</code></td>
+<td>0</td>
+<td>4 passed in 0.49s</td>
+<td>T-07 PASS</td>
+</tr>
+<tr>
+<td><code>make check-docstrings MAX_ALLOWED=0</code></td>
+<td>0</td>
+<td>"0 missing docstrings in 0 files, Files scanned: 838"</td>
+<td>Docstring OK</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-python-interpreter">9.5 Python interpreter<a class="headerlink" href="#95-python-interpreter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Использован:</strong> <code>.venv/bin/python</code> (Python 3.14.0, cpython 3.14, pytest-9.1.1)</li>
+<li><strong>System Python:</strong> НЕ использовался (per BASELINE.md L10 + cycle-3 review instruction)</li>
+<li><strong>Test environment:</strong> <code>.venv/lib/python3.14/site-packages</code> содержит prometheus_client, fastapi, hypothesis, streamlit (verified через earlier <code>importlib.metadata</code> calls)</li>
+</ul>
+<h3 id="96-report-path">9.6 Report path<a class="headerlink" href="#96-report-path" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Этот отчёт:</strong> <code>docs/audit/swarm-2026-08-06/cycle-3/phase-5-02-architect.md</code></li>
+<li><strong>Не читал:</strong> <code>phase-5-01-critic.md</code> (per instruction "Не читайте отчёты других ревью-агентов")</li>
+</ul>
+<h3 id="97-rollback-risk">9.7 Rollback risk<a class="headerlink" href="#97-rollback-risk" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cycle-3 Phase 4 work <strong>НЕ закоммичен</strong> в master; всё в working tree.</li>
+<li>Если Phase 5 PASS, нужно закоммитить оставшиеся правки <strong>до</strong> любых других операций.</li>
+<li>Если Phase 5 FAIL (наш случай), нужен повторный цикл Phase 4 для T-02 (full) и T-03.</li>
+</ul>
+<h3 id="98">9.8 Рекомендация<a class="headerlink" href="#98" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Re-run Phase 4 для T-02 и T-03</strong> с явным <code>git status</code> snapshot до/после.</li>
+<li><strong>Добавить regression test</strong> в <code>tests/unit/tools/test_pip_audit_gate.py</code> для cycle-3 T-02 change (PYSEC-2026-87 не подавляется; пустой список <code>IGNORED_VULNS</code>).</li>
+<li><strong>Pre-commit gate</strong> — добавить проверку, что после Phase 4 все ожидаемые файлы modified (<code>tools/pip_audit_gate.py</code>, <code>.security/pip-audit-allowlist.txt</code>, <code>pyproject.toml</code>).</li>
+<li><strong>Избегать <code>git reset --hard</code></strong> в фазе ревью — это стирает uncommitted work без предупреждения.</li>
+</ol>
+<hr />
+<h2 id="10">10. Подпись<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Автор:</strong> architect reviewer (read-only, никаких source mutations кроме этого отчёта)</li>
+<li><strong>HEAD:</strong> <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code></li>
+<li><strong>Modified working tree:</strong> 10 files (cycle-3 Phase 4 partial + pre-existing cycle-1/2)</li>
+<li><strong>Не модифицировал:</strong> source code, lockfiles, allowlist, s3.py, blue_green, gateway_adapter.py, composition root</li>
+<li><strong>Не читал:</strong> отчёты других ревью-агентов (per task instruction)</li>
+<li><strong>Все runtime-проверки:</strong> <code>.venv/bin/python</code> (cpython 3.14, не system Python 3.12)</li>
+<li><strong>Russian-first:</strong> отчёт на русском, English для technical terms</li>
+<li><strong>Markdown:</strong> структурированный по разделам 1-10, без эмодзи</li>
+<li><strong>Ponytail mode:</strong> активен, минимальный diff (только этот .md файл)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

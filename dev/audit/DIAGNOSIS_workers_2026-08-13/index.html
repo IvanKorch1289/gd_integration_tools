@@ -1,0 +1,1952 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>DIAGNOSIS — workflow workers unhealthy, 2026-08-13 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#diagnosis-workflow-workers-unhealthy-2026-08-13" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DIAGNOSIS — workflow workers unhealthy, 2026-08-13
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr-root-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR — Root cause
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#container-state-at-1924z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container state at 19:24Z
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worker-logs-confirmed-dns-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker logs — confirmed DNS failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whats-main-code-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's 'main' — code trace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-host-the-worker-actually-tries-to-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What host the worker actually tries to resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-is-postgres-actually-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (a) Is postgres actually running?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-killed-postgres-disk-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What killed postgres — disk full
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-what-is-main-not-a-service-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (b) What is "main"? — Not a service name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-does-worker-config-reference-main-as-db_host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (c) Does worker config reference "main" as DB_HOST?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-is-worker-supposed-to-talk-to-postgres-service-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (d) Is worker supposed to talk to postgres (service name)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-worker-env-inspect-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (e) Worker env inspect (full)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-sibling-comparison-gd-app-light-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (f) Sibling comparison — gd-app-light container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-disk-current-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host disk — current state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-fix-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal-fix proposal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Minimal-fix proposal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-option-a-full-restart-with-proper-depends_on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended: Option A (full restart with proper depends_on)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rejected-option-b-rename-db_host-env-to-postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected — Option B (rename DB_HOST env to "postgres")
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rejected-option-c-network-alias-main-postgres-alias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected — Option C (network alias "main" → postgres alias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regression-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regression risk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions-follow-ups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions / follow-ups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tldr-for-parent-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR for parent agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="diagnosis-workflow-workers-unhealthy-2026-08-13">DIAGNOSIS — workflow workers unhealthy, 2026-08-13<a class="headerlink" href="#diagnosis-workflow-workers-unhealthy-2026-08-13" title="Permanent link">&para;</a></h1>
+<p><strong>Author:</strong> WORKER_DIAGNOSIS subagent
+<strong>Branch:</strong> master @ bc147a92
+<strong>Affected containers:</strong> <code>compose-workflow-worker-{1..4}</code>
+<strong>Method:</strong> docker inspect, log reading, env comparison vs working sibling</p>
+<hr />
+<h2 id="tldr-root-cause">TL;DR — Root cause<a class="headerlink" href="#tldr-root-cause" title="Permanent link">&para;</a></h2>
+<p><strong>The workers are NOT misconfigured to talk to a host called <code>main</code>.</strong> The
+string <code>'main'</code> in the error message is the <strong>db_name</strong> (logical identifier)
+inside <code>session_manager</code>, NOT the hostname. The hostname the worker actually
+uses IS <code>postgres</code> (from env <code>DB_HOST=postgres</code>). The real failure is:</p>
+<blockquote>
+<p><strong><code>compose-postgres-1</code> died at 15:44:12Z due to "No space left on device",
+and never came back up. The 4 workflow workers are stuck in their restart
+loop because <code>DB_HOST=postgres</code> resolves to a non-existent container
+→ <code>socket.gaierror: [Errno -3] Temporary failure in name resolution</code> every
+30s in the backup-polling loop.</strong></p>
+</blockquote>
+<p>The error log looks confusing because <code>'main'</code> is interpolated as the
+session-manager's <code>db_name</code> argument:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/infrastructure/database/session_manager.py:78:
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    message=f"Failed to create database session for '{self.db_name}'"
+</span></code></pre></div>
+<p>…so the log says <code>Failed to create database session for 'main'</code> even though
+<code>'main'</code> is the <strong>database label</strong>, not the host. The host that failed to
+resolve is the upstream DNS lookup of <code>DB_HOST=postgres</code>.</p>
+<hr />
+<h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
+<h3 id="container-state-at-1924z">Container state at 19:24Z<a class="headerlink" href="#container-state-at-1924z" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Names}}\t{{.Status}}'</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>gd-app-light<span class="w">                       </span>Up<span class="w"> </span><span class="m">18</span><span class="w"> </span>seconds<span class="w"> </span><span class="o">(</span>health:<span class="w"> </span>starting<span class="o">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>compose-workflow-worker-4<span class="w">          </span>Up<span class="w"> </span><span class="m">22</span><span class="w"> </span>minutes<span class="w"> </span><span class="o">(</span>unhealthy<span class="o">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>compose-workflow-worker-2<span class="w">          </span>Up<span class="w"> </span><span class="m">22</span><span class="w"> </span>minutes<span class="w"> </span><span class="o">(</span>unhealthy<span class="o">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>compose-workflow-worker-3<span class="w">          </span>Up<span class="w"> </span><span class="m">22</span><span class="w"> </span>minutes<span class="w"> </span><span class="o">(</span>unhealthy<span class="o">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>compose-workflow-worker-1<span class="w">          </span>Up<span class="w"> </span><span class="m">22</span><span class="w"> </span>minutes<span class="w"> </span><span class="o">(</span>unhealthy<span class="o">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>compose-postgres-1<span class="w">                 </span>Exited<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="w"> </span><span class="m">40</span><span class="w"> </span>minutes<span class="w"> </span>ago
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>compose-redis-1<span class="w">                    </span>Exited<span class="w"> </span><span class="o">(</span><span class="m">137</span><span class="o">)</span><span class="w"> </span><span class="m">40</span><span class="w"> </span>minutes<span class="w"> </span>ago
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>compose-migration-runner-1<span class="w">         </span>Exited<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>About<span class="w"> </span>an<span class="w"> </span>hour<span class="w"> </span>ago
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>compose-clamav-1<span class="w">                   </span>Up<span class="w"> </span><span class="m">17</span><span class="w"> </span>minutes<span class="w"> </span><span class="o">(</span>healthy<span class="o">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>gd-rabbit<span class="w">                          </span>Exited<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="m">34</span><span class="w"> </span>minutes<span class="w"> </span>ago
+</span></code></pre></div>
+<p><strong>postgres + redis: DEAD. Workers + clamav: alive but unhealthy.</strong></p>
+<h3 id="worker-logs-confirmed-dns-failure">Worker logs — confirmed DNS failure<a class="headerlink" href="#worker-logs-confirmed-dns-failure" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ sudo docker logs compose-workflow-worker-1 --tail 80
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>...
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>2026-08-13 16:16:00,628 ERROR workflow.runner: backup poll error:
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    Failed to create database session for 'main'
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>... traceback ...
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>File "/usr/local/lib/python3.14/asyncio/base_events.py", line 1516, in _ensure_resolved
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    return await loop.getaddrinfo(host, port, ...)
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>File "/usr/local/lib/python3.14/socket.py", line 989, in getaddrinfo
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    for res in _socket.getaddrinfo(host, port, ...):
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>socket.gaierror: [Errno -3] Temporary failure in name resolution
+</span></code></pre></div>
+<h3 id="whats-main-code-trace">What's <code>'main'</code> — code trace<a class="headerlink" href="#whats-main-code-trace" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># src/backend/infrastructure/database/session_manager.py:44-48</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">session_maker</span><span class="p">:</span> <span class="n">async_sessionmaker</span><span class="p">[</span><span class="n">AsyncSession</span><span class="p">],</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">db_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"main"</span><span class="p">,</span>   <span class="c1"># &lt;-- DEFAULT VALUE 'main'</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">):</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">session_maker</span> <span class="o">=</span> <span class="n">session_maker</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># src/backend/infrastructure/database/session_manager.py:162-164</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_main_session_manager</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">DatabaseSessionManager</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="sd">"""Lazy singleton ``DatabaseSessionManager`` для main-БД (Wave 6.1)."""</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">return</span> <span class="n">DatabaseSessionManager</span><span class="p">(</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="n">session_maker</span><span class="o">=</span><span class="n">get_db_initializer</span><span class="p">()</span><span class="o">.</span><span class="n">async_session_maker</span><span class="p">,</span> <span class="n">db_name</span><span class="o">=</span><span class="s2">"main"</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># src/backend/infrastructure/database/session_manager.py:77-79</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">raise</span> <span class="n">DatabaseError</span><span class="p">(</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Failed to create database session for '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">db_name</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span></code></pre></div>
+<p>So <code>'main'</code> = logical DB label. <strong>NOT</strong> a hostname.</p>
+<h3 id="what-host-the-worker-actually-tries-to-resolve">What host the worker actually tries to resolve<a class="headerlink" href="#what-host-the-worker-actually-tries-to-resolve" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>inspect<span class="w"> </span>compose-workflow-worker-1<span class="w"> </span>--format<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="s1">'{{range .Config.Env}}{{println .}}{{end}}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s2">"HOST|DB|REDIS|POSTGRES"</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nv">DB_HOST</span><span class="o">=</span>postgres<span class="w">                  </span><span class="c1"># ← hostname resolution target</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nv">DB_NAME</span><span class="o">=</span>gd_integration<span class="w">           </span><span class="c1"># ← database NAME (not 'main')</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nv">DB_USERNAME</span><span class="o">=</span>postgres
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nv">REDIS_PASSWORD</span><span class="o">=</span>admin
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nv">DB_PASSWORD</span><span class="o">=</span>postgres
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nv">DATABASE_HOST</span><span class="o">=</span>postgres
+</span></code></pre></div>
+<p><code>DB_HOST=postgres</code> (compose service name) — that's the hostname the worker
+attempts to resolve via DNS. The compose network would resolve <code>postgres</code> to
+<code>compose-postgres-1</code>'s IP, <strong>if postgres were running</strong>. It's not.</p>
+<h3 id="a-is-postgres-actually-running">(a) Is postgres actually running?<a class="headerlink" href="#a-is-postgres-actually-running" title="Permanent link">&para;</a></h3>
+<p><strong>No.</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>postgres
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>compose-postgres-1<span class="w">  </span>Exited<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="w"> </span><span class="m">40</span><span class="w"> </span>minutes<span class="w"> </span>ago
+</span></code></pre></div>
+<p>The compose-postgres-1 container exited <strong>40 minutes before the worker logs</strong>
+(16:16:00Z worker error vs 15:44:12Z postgres death — 32 minutes gap). The
+workers have been trying to talk to it ever since, and dns is broken.</p>
+<h3 id="what-killed-postgres-disk-full">What killed postgres — disk full<a class="headerlink" href="#what-killed-postgres-disk-full" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>logs<span class="w"> </span>compose-postgres-1<span class="w"> </span>--tail<span class="w"> </span><span class="m">50</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>...
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:12.560<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span>LOG:<span class="w"> </span>background<span class="w"> </span>worker
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="s2">"logical replication launcher"</span><span class="w"> </span><span class="o">(</span>PID<span class="w"> </span><span class="m">33</span><span class="o">)</span><span class="w"> </span>exited<span class="w"> </span>with<span class="w"> </span><span class="nb">exit</span><span class="w"> </span>code<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:12.664<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">28</span><span class="o">]</span><span class="w"> </span>LOG:<span class="w"> </span>shutting<span class="w"> </span>down
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:12.678<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">28</span><span class="o">]</span><span class="w"> </span>LOG:<span class="w"> </span>checkpoint<span class="w"> </span>starting:<span class="w"> </span>shutdown<span class="w"> </span>immediate
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:12.697<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">28</span><span class="o">]</span><span class="w"> </span>PANIC:
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span>could<span class="w"> </span>not<span class="w"> </span>write<span class="w"> </span>to<span class="w"> </span>file<span class="w"> </span><span class="s2">"pg_logical/replorigin_checkpoint.tmp"</span>:
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span>No<span class="w"> </span>space<span class="w"> </span>left<span class="w"> </span>on<span class="w"> </span>device
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:13.196<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span>LOG:<span class="w"> </span>checkpointer<span class="w"> </span>process<span class="w"> </span><span class="o">(</span>PID<span class="w"> </span><span class="m">28</span><span class="o">)</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span>was<span class="w"> </span>terminated<span class="w"> </span>by<span class="w"> </span>signal<span class="w"> </span><span class="m">6</span>:<span class="w"> </span>Aborted
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:13.196<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span>LOG:<span class="w"> </span>abnormal<span class="w"> </span>database<span class="w"> </span>system<span class="w"> </span>shutdown
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="m">2026</span>-08-13<span class="w"> </span><span class="m">15</span>:44:13.227<span class="w"> </span>UTC<span class="w"> </span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span>LOG:<span class="w"> </span>database<span class="w"> </span>system<span class="w"> </span>is<span class="w"> </span>shut<span class="w"> </span>down
+</span></code></pre></div>
+<p>Same root cause for redis:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>1:signal-handler (1786635852) Received SIGTERM scheduling shutdown...
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>1:M 13 Aug 2026 15:44:12.523 * User requested shutdown...
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>1:M 13 Aug 2026 15:44:12.529 * Saving the final RDB snapshot before exiting.
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>1:M 13 Aug 2026 15:44:12.550 #
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    Write error while saving DB to the disk(fflush): No space left on device
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>1:M 13 Aug 2026 15:44:12.550 # Error trying to save the DB, can't exit.
+</span></code></pre></div>
+<h3 id="b-what-is-main-not-a-service-name">(b) What is "main"? — Not a service name<a class="headerlink" href="#b-what-is-main-not-a-service-name" title="Permanent link">&para;</a></h3>
+<p>Grep for "main" across all compose files: <strong>no service named <code>main</code></strong> is
+defined in <code>docker-compose.yml</code> or <code>docker-compose.light.yml</code>. There IS no
+compose service <code>main</code>. <code>main</code> only appears as <code>db_name="main"</code> in
+session_manager code (above).</p>
+<h3 id="c-does-worker-config-reference-main-as-db_host">(c) Does worker config reference "main" as DB_HOST?<a class="headerlink" href="#c-does-worker-config-reference-main-as-db_host" title="Permanent link">&para;</a></h3>
+<p><strong>No.</strong> Verified above: <code>DB_HOST=postgres</code>, <code>DATABASE_HOST=postgres</code> — both
+correct.</p>
+<h3 id="d-is-worker-supposed-to-talk-to-postgres-service-name">(d) Is worker supposed to talk to <code>postgres</code> (service name)?<a class="headerlink" href="#d-is-worker-supposed-to-talk-to-postgres-service-name" title="Permanent link">&para;</a></h3>
+<p><strong>Yes.</strong> <code>ops/compose/docker-compose.yml:64-72</code>:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">workflow-worker</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">environment</span><span class="p p-Indicator">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">      </span><span class="nt">APP_PROFILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span><span class="w">         </span><span class="c1"># compose service-name</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">      </span><span class="nt">WORKFLOW_WORKER_EXECUTOR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${WORKFLOW_WORKER_EXECUTOR:-dsl}</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">      </span><span class="nt">SHUTDOWN_GRACE_SECONDS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${SHUTDOWN_GRACE_SECONDS:-30}</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">      </span><span class="nt">postgres</span><span class="p">:</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">      </span><span class="nt">redis</span><span class="p">:</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">      </span><span class="nt">migration-runner</span><span class="p">:</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_completed_successfully</span>
+</span></code></pre></div>
+<p><code>depends_on: postgres.condition: service_healthy</code> — workers are wired to
+postgres. Correct.</p>
+<h3 id="e-worker-env-inspect-full">(e) Worker env inspect (full)<a class="headerlink" href="#e-worker-env-inspect-full" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>inspect<span class="w"> </span>compose-workflow-worker-1<span class="w"> </span>--format<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="s1">'{{range .Config.Env}}{{println .}}{{end}}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-50
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nv">APP_PROFILE</span><span class="o">=</span>dev
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nv">APP_SERVER</span><span class="o">=</span>granian
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nv">APP_WORKERS</span><span class="o">=</span><span class="m">1</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nv">APP_PROFILE</span><span class="o">=</span>dev
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nv">DATABASE_HOST</span><span class="o">=</span>postgres<span class="w">      </span><span class="c1"># matches DB_HOST</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nv">DB_HOST</span><span class="o">=</span>postgres<span class="w">            </span><span class="c1"># ← primary resolution target</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="nv">REDIS_PASSWORD</span><span class="o">=</span>admin
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nv">DB_NAME</span><span class="o">=</span>gd_integration
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nv">DB_USERNAME</span><span class="o">=</span>postgres
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nv">DB_PASSWORD</span><span class="o">=</span>postgres
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="nv">DATA_DIR</span><span class="o">=</span>/app/.run/data
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="nv">APP_PORT</span><span class="o">=</span><span class="m">8000</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="nv">APP_HOST</span><span class="o">=</span><span class="m">0</span>.0.0.0
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>...
+</span></code></pre></div>
+<p>No reference to "main" anywhere. The error message <code>'main'</code> is purely the
+in-code db_name label passed to <code>DatabaseSessionManager(db_name="main")</code>.</p>
+<h3 id="f-sibling-comparison-gd-app-light-container">(f) Sibling comparison — gd-app-light container<a class="headerlink" href="#f-sibling-comparison-gd-app-light-container" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>inspect<span class="w"> </span>gd-app-light<span class="w"> </span>--format<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="s1">'{{range .Config.Env}}{{println .}}{{end}}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s2">"HOST|DB|REDIS|POSTGRES"</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nv">APP_PROFILE</span><span class="o">=</span>dev_light<span class="w">       </span><span class="c1"># ← KEY DIFFERENCE</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nv">REDIS_PASSWORD</span><span class="o">=</span>admin
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nv">DB_PASSWORD</span><span class="o">=</span>postgres
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nv">DB_NAME</span><span class="o">=</span>gd_integration
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nv">DB_USERNAME</span><span class="o">=</span>postgres
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="nv">DATABASE_HOST</span><span class="o">=</span>postgres
+</span></code></pre></div>
+<p><code>gd-app-light</code> runs <code>APP_PROFILE=dev_light</code> → SQLite/in-memory fallback,
+doesn't need postgres. It was reachable for the first 60s after start
+(2026-08-13T16:17:57Z), then stuck in disk-sleep (see
+FUNCTIONAL_BASELINE_2026-08-13.md for details — separate issue).</p>
+<p>The workers run <code>APP_PROFILE=dev</code> (full stack) → they hard-depend on
+postgres. Without postgres, they cannot proceed.</p>
+<h3 id="host-disk-current-state">Host disk — current state<a class="headerlink" href="#host-disk-current-state" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Filesystem<span class="w">      </span>Size<span class="w">  </span>Used<span class="w"> </span>Avail<span class="w"> </span>Use%<span class="w"> </span>Mounted<span class="w"> </span>on
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>/dev/sda2<span class="w">        </span>218G<span class="w">  </span>173G<span class="w">   </span>36G<span class="w">  </span><span class="m">84</span>%<span class="w"> </span>/
+</span></code></pre></div>
+<p><strong>36 GB free</strong> now. The disk-full event at 15:44Z was transient — likely
+host overcommit during a heavy build or external copy. Should be safe to
+restart postgres now.</p>
+<hr />
+<h2 id="minimal-fix-proposal">Minimal-fix proposal<a class="headerlink" href="#minimal-fix-proposal" title="Permanent link">&para;</a></h2>
+<h3 id="recommended-option-a-full-restart-with-proper-depends_on">Recommended: <strong>Option A</strong> (full restart with proper depends_on)<a class="headerlink" href="#recommended-option-a-full-restart-with-proper-depends_on" title="Permanent link">&para;</a></h3>
+<p>Bring the data plane back, restart workers. This is fastest and matches
+production behavior.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># 1. Verify disk has free space (currently 36G free — OK)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>/dev/sda2<span class="w">        </span>218G<span class="w">  </span>173G<span class="w">   </span>36G<span class="w">  </span><span class="m">84</span>%<span class="w"> </span>/
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># 2. Start postgres + redis (compose-managed, correct depends_on wiring)</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>ops/compose/docker-compose.yml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>redis
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1"># 3. Wait for postgres healthy</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>inspect<span class="w"> </span>compose-postgres-1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span>--format<span class="w"> </span><span class="s1">'{{.State.Health.Status}}'</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c1"># should become "healthy" within ~10s</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="c1"># 4. Run migrations (one-shot)</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>ops/compose/docker-compose.yml<span class="w"> </span>up<span class="w"> </span>migration-runner
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="c1"># compose-migration-runner-1 already exited successfully;</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="c1"># it will rerun idempotently</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="c1"># 5. Restart workers so they reconnect</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>ops/compose/docker-compose.yml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>workflow-worker
+</span></code></pre></div>
+<p>Expected: workers reconnect to live <code>postgres</code> → DNS resolves →
+backup-poll starts picking up workflow instances → healthcheck flips to healthy.</p>
+<p><strong>Estimated downtime: 2-3 minutes</strong> (postgres boot + migration + 4 worker reboots).</p>
+<h3 id="rejected-option-b-rename-db_host-env-to-postgres">Rejected — Option B (rename DB_HOST env to "postgres")<a class="headerlink" href="#rejected-option-b-rename-db_host-env-to-postgres" title="Permanent link">&para;</a></h3>
+<p>No change needed. <code>DB_HOST=postgres</code> is already correct; the issue is the
+target container being down.</p>
+<h3 id="rejected-option-c-network-alias-main-postgres-alias">Rejected — Option C (network alias "main" → postgres alias)<a class="headerlink" href="#rejected-option-c-network-alias-main-postgres-alias" title="Permanent link">&para;</a></h3>
+<p>Adds complexity (custom networks, deprecated <code>links:</code>-style shims). Real
+problem is the missing container, not DNS naming.</p>
+<hr />
+<h2 id="regression-risk">Regression risk<a class="headerlink" href="#regression-risk" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Severity</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Postgres data dir corruption from PANIC shutdown</td>
+<td><strong>LOW</strong></td>
+<td>Logical replication tmp file is replay-safe; standard postgres recovery will replay WAL on next boot</td>
+</tr>
+<tr>
+<td>Workers stuck mid-poll cancel queue</td>
+<td><strong>LOW</strong></td>
+<td>Workers use try_lock + 30s backup poll; restart cycle is self-healing</td>
+</tr>
+<tr>
+<td>Migration-runner re-runs <code>alembic upgrade head</code></td>
+<td><strong>LOW</strong></td>
+<td><code>|| true</code> makes it idempotent; DATABASE HEAD tag is checked</td>
+</tr>
+<tr>
+<td>Disk-fills-again during pg recovery</td>
+<td><strong>MEDIUM</strong></td>
+<td>36G free, but watch <code>df -h</code> during the restart; pause if free &lt; 5G</td>
+</tr>
+<tr>
+<td>Past workflows in <code>pending</code>/<code>running</code> state</td>
+<td><strong>MEDIUM</strong></td>
+<td>Workflow state is event-sourced (<code>workflow_instances</code> table); replay-on-restart is the design</td>
+</tr>
+<tr>
+<td>Workflow EventStore leakage</td>
+<td><strong>LOW</strong></td>
+<td><code>WorkflowEventStore</code> uses session_manager — same restart will reconnect cleanly</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="open-questions-follow-ups">Open questions / follow-ups<a class="headerlink" href="#open-questions-follow-ups" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>What filled the disk?</strong> 36G free now but was 0 at 15:44Z. Investigate
+   <code>du -sh /var/lib/docker/overlay2 /var/log /tmp</code> after restart.</li>
+<li><strong>Should there be a disk-pressure alert?</strong> pg + redis both died <strong>without
+   any monitoring firing</strong> the worker unhealthy state until postgres was
+   already gone. Consider IOWait / disk-usage probe in <code>compose-clamav</code>
+   neighbors or k8s preStop hook.</li>
+<li><strong>Migration-runner is <code>Exited (0)</code> already</strong> — does <code>alembic upgrade
+   head</code> need re-running? Check via:
+   <code>sudo docker logs compose-migration-runner-1 --tail 20</code></li>
+<li><strong>The "main" string issue</strong> — consider renaming <code>db_name="main"</code> default
+   to something less misleading (e.g., <code>db_name="primary"</code>) so future log
+   messages don't include "main" where people expect a hostname. Trivial
+   Ponytail refactor.</li>
+</ol>
+<hr />
+<h2 id="tldr-for-parent-agent">TL;DR for parent agent<a class="headerlink" href="#tldr-for-parent-agent" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Hostname config is correct</strong> (<code>DB_HOST=postgres</code>).</li>
+<li><strong>"main" in the error is NOT a hostname</strong> — it's <code>db_name</code> label in
+  session_manager code.</li>
+<li><strong>Real cause: postgres+redis were killed by disk-full at 15:44:12Z</strong>,
+  never restarted.</li>
+<li><strong>Workers are correctly waiting for postgres</strong> that doesn't exist.</li>
+<li><strong>Fix: restart postgres+redis+migration-runner+workers</strong> (Option A above).
+  Disk has 36G free now, should succeed.</li>
+<li><strong>No code change needed.</strong></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

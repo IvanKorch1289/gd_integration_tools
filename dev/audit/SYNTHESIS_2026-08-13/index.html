@@ -1,0 +1,2181 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>SYNTHESIS — Аудит 2026-08-13 (Sprint 171+ / cycles 82-188) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#synthesis-2026-08-13-sprint-171-cycles-82-188" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SYNTHESIS — Аудит 2026-08-13 (Sprint 171+ / cycles 82-188)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-analyst-fact-check-functional-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Расхождение между Analyst (промпт) и реальностью (Fact-check + Functional Baseline)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Расхождение между Analyst (промпт) и реальностью (Fact-check + Functional Baseline)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Существенные расхождения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Что промпт подтвердил правильно
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-live-2026-08-13-1643-utc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Текущее состояние инфраструктуры (live, 2026-08-13 16:43 UTC)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Текущее состояние инфраструктуры (live, 2026-08-13 16:43 UTC)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-docker-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Docker-контейнеры
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Диск хоста
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-light-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Light-стек доступность
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Сводный вердикт по 5 архитектурным задачам промпта
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Сводный вердикт по 5 архитектурным задачам промпта">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дополнительные находки (вне промпта)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-4-spec-protocol-action-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Функциональное покрытие (Этап 4 spec — protocol × action × status)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Функциональное покрытие (Этап 4 spec — protocol × action × status)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-12-35-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Заявленная матрица "12+ протоколов × 35+ actions"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Сводка по статусам
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Блокеры (требуется решение пользователя)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Блокеры (требуется решение пользователя)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-87-27-gb-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Блокер #1: Диск переполнен (87%, 27 GB free)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-granian-workers-disk-sleep-postgres-enospc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Блокер #2: Granian workers в disk-sleep после postgres ENOSPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-dev_light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Блокер #3: Бизнес-маршруты не замонтированы в dev_light
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-grpc-server-light-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Блокер #4: gRPC server не стартует в light-стеке
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-stack-repair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Что МОЖНО делать прямо сейчас (без stack repair)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Рекомендуемый план (Этап 2) после решения блокеров
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Артефакты
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="synthesis-2026-08-13-sprint-171-cycles-82-188">SYNTHESIS — Аудит 2026-08-13 (Sprint 171+ / cycles 82-188)<a class="headerlink" href="#synthesis-2026-08-13-sprint-171-cycles-82-188" title="Permanent link">&para;</a></h1>
+<p><strong>Автор</strong>: parent agent (Kimi Code CLI, swarm mode)
+<strong>HEAD</strong>: <code>afd9c0ff</code> (<code>fix(grpc): wrap Stub.__init__ to add request_streaming</code>, cycle 188)
+<strong>Базовый момент промпта</strong>: <code>d60f84f</code> (cycles 82-177, по данным пользователя)
+<strong>Актуальный HEAD промпта</strong>: <code>bc147a92</code> (cycles 82-182) → текущий HEAD продвинулся ещё на 8 коммитов
+<strong>Время анализа</strong>: 2026-08-13 16:43 UTC
+<strong>Тулчейн</strong>: <code>sudo docker</code>, <code>curl</code>, <code>python .venv</code>, без модификации кода</p>
+<hr />
+<h2 id="1-analyst-fact-check-functional-baseline">1. Расхождение между Analyst (промпт) и реальностью (Fact-check + Functional Baseline)<a class="headerlink" href="#1-analyst-fact-check-functional-baseline" title="Permanent link">&para;</a></h2>
+<h3 id="11">1.1 Существенные расхождения<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Утверждение промпта</th>
+<th>Реальность (HEAD = <code>afd9c0ff</code>)</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"96 коммитов cycles 82-177, накопительный счётчик 2094"</td>
+<td>+8 коммитов за последние часы: <code>c5cdedb7</code>...<code>afd9c0ff</code> (cycles 183-188), в основном gRPC fix-цепочка</td>
+<td><code>git log --oneline bc147a92..HEAD</code></td>
+</tr>
+<tr>
+<td>"Проверены только 9 публичных health/meta-эндпоинтов"</td>
+<td>Устарело: cycles 178-182 расширили покрытие до 17 endpoints / 14 протоколов (см. <code>docs/audit/swarm-2026-08-06/cycle-79/PROTOCOL-TESTING-CYCLES-181-182.md</code>)</td>
+<td>subagent FUNCTIONAL_BASELINE</td>
+</tr>
+<tr>
+<td>"gRPC упал с 500 из-за <code>GZipMiddleware</code> + <code>BaseHTTPMiddleware</code> конфликта"</td>
+<td>Частично устарело: HTTP-уровень починен cycle 176 (<code>21d2d125</code>), но <strong>gRPC servicers имели отдельный баг</strong> <code>request_streaming</code> attribute — починен cycle 188 (<code>afd9c0ff</code>)</td>
+<td>FACTCHECK §доп.находки</td>
+</tr>
+<tr>
+<td>"Все эндпоинты возвращают 200 OK"</td>
+<td><strong>Не подтверждается прямо сейчас</strong>: <code>gd-app-light</code> в restart-loop, granian workers в <code>State: D</code> (disk sleep), все HTTP-вызовы кроме <code>/health</code> (однократно) → <code>curl 56 Recv failure</code></td>
+<td>FUNCTIONAL_BASELINE §CRITICAL</td>
+</tr>
+<tr>
+<td>"workflow-workers активны и polling Temporal"</td>
+<td><strong>Не подтверждается</strong>: все 4 worker'а unhealthy; <code>compose-postgres-1</code> и <code>compose-redis-1</code> мертвы с 15:44 UTC (PANIC ENOSPC)</td>
+<td>DIAGNOSIS_workers §TL;DR</td>
+</tr>
+<tr>
+<td>"<code>make up-light</code> / <code>make down-light</code> — стандартные таргеты"</td>
+<td><strong>Не существуют</strong>: текущий Makefile содержит только <code>new-middleware</code> и <code>help</code> (115 строк). Промпт ссылается на команды, которых нет</td>
+<td><code>Makefile</code> (115 строк)</td>
+</tr>
+<tr>
+<td>"ВСЕ 14 протоколов технически работают в стеке"</td>
+<td><strong>Не подтверждается</strong>: прямо сейчас ВСЕ 14 протоколов либо BLOCKED (HTTP reset), либо FAILED (gRPC), либо NOT MOUNTED (бизнес-маршруты в dev_light, <code>routes_total: 0</code>)</td>
+<td>FUNCTIONAL_BASELINE §Coverage table</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12">1.2 Что промпт подтвердил правильно<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Цикл 82-177 действительно влит (есть в git log)</li>
+<li>CDC PostgreSQL logical — действительно реализован (проверено в FACTCHECK)</li>
+<li><code>pg_runner_backend.replay()</code> — действительно документированный <code>NotImplementedError</code> (FACTCHECK подтверждает)</li>
+<li>RouteBuilder docstring синхронизирован с кодом (76 mixins)</li>
+<li>RateLimiter 4-слойная иерархия — задокументирована и валидна</li>
+<li>Проблема <code>frontend → backend</code> layer violations (31 файл) — реальна</li>
+<li>Расхождение 172 vs 167 — реально: 172 wc-l минус 5 header-комментов = 167 entries</li>
+<li><code>docs/AUTOAPI.md</code> — реально stale (sphinx-эра)</li>
+</ul>
+<hr />
+<h2 id="2-live-2026-08-13-1643-utc">2. Текущее состояние инфраструктуры (live, 2026-08-13 16:43 UTC)<a class="headerlink" href="#2-live-2026-08-13-1643-utc" title="Permanent link">&para;</a></h2>
+<h3 id="21-docker-">2.1 Docker-контейнеры<a class="headerlink" href="#21-docker-" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>NAME                          STATUS
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>gd-app-light                  Up 16 seconds (health: starting)      ← RESTART-LOOP
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>compose-migration-runner-1    Exited (0) 2 hours ago
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>gd-rabbit                     Exited (0) 59 minutes ago
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>compose-workflow-worker-4     Up 41 minutes (unhealthy)              ← DNS FAIL
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>compose-workflow-worker-2     Up 41 minutes (unhealthy)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>compose-workflow-worker-3     Up 41 minutes (unhealthy)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>compose-workflow-worker-1     Up 41 minutes (unhealthy)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>compose-postgres-1            Exited (1) 59 minutes ago             ← PANIC ENOSPC
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>compose-redis-1               Exited (137) 59 minutes ago           ← SIGKILL
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>compose-clamav-1              Up 41 minutes (healthy)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>tarantool-cache               Restarting (1) 17 seconds ago         ← CRASH LOOP
+</span></code></pre></div>
+<h3 id="22">2.2 Диск хоста<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/dev/sda2   218G  180G  27G  87% /
+</span></code></pre></div>
+<p><strong>27 GB свободно</strong> — postgres ENOSPC риск рецидива ВЫСОКИЙ.</p>
+<h3 id="23-light-">2.3 Light-стек доступность<a class="headerlink" href="#23-light-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>/health</code> → 000 (нет ответа) — granian workers в <code>State: D</code></li>
+<li>Временные окна (10-30 сек каждые ~90 сек после restart) когда отвечает <code>/health</code> 200, <code>/openapi.json</code> 200 (451 KB, 410 paths), <code>/api/v1/admin/system-info</code> 200 (<code>actions_count:130, routes_total:0</code>)</li>
+<li>gRPC: <strong>сервер НЕ стартует</strong> в light-контейнере — <code>unix:///tmp/order_service.sock</code> отсутствует; в <code>grpc_server/__init__.py:61</code> Image был собран с битой ссылкой <code>FileStreamServiceServicer</code> (между коммитами <code>c5cdedb7</code> и <code>3003491f</code>)</li>
+<li>Бизнес-маршруты (<code>/api/v1/orders.list</code> и т.п.) — <strong>не замонтированы</strong> в <code>dev_light</code> (<code>routes_total: 0</code>); для их тестирования нужен <code>dev</code> profile или ручная регистрация плагинов</li>
+</ul>
+<hr />
+<h2 id="3-5">3. Сводный вердикт по 5 архитектурным задачам промпта<a class="headerlink" href="#3-5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Задача</th>
+<th>Вердикт FACTCHECK</th>
+<th>Готовность к Этапу 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RouteBuilder god-class (76 mixins)</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> + runtime MRO = 77 (off-by-1)</td>
+<td>✅ МОЖНО — задача корректна, scope ясен</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Frontend layer violations (31 файл)</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong>, facade <code>core/api/__init__.py</code> существует, но <strong>используется 0 frontend-файлами</strong></td>
+<td>✅ МОЖНО — facade готов, миграция импортов = механическая работа</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Расхождение 172 vs 167</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> (172 wc-l = 167 entries + 5 комментов)</td>
+<td>❌ НЕ ЗАДАЧА — это не баг, это правильно (allowlist включает комментарии)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>docs/AUTOAPI.md</code> stale (sphinx)</td>
+<td><strong>ПОДТВЕРЖДЕНО</strong> — реально не используется после B2 (mkdocs migration, <code>7499f0a</code>)</td>
+<td>✅ МОЖНО — Ponytail cleanup: удалить <code>docs/autoapi/*.rst</code> + обновить <code>AUTOAPI.md</code> под mkdocs</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RateLimiter "дублирование"</td>
+<td><strong>ОТКЛОНЕНО промптом</strong> — задокументированная 4-слойная иерархия, не баг</td>
+<td>❌ НЕ РЕФАКТОРИТЬ — намеренная архитектура</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">Дополнительные находки (вне промпта)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Находка</th>
+<th>Источник</th>
+<th>Готовность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>AsyncAPI 404 — <code>/asyncapi</code> в auth-exclude, mount в <code>/api/v1/asyncapi.{yaml,json}</code></td>
+<td>FACTCHECK</td>
+<td>✅ уже частично решено в <code>05dfde2b</code> (cycle 186-187)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>gRPC servicer <code>request_streaming</code> баг — <code>OrderService*</code> НЕ в <code>_parent_class_method_map</code></td>
+<td>FACTCHECK</td>
+<td>⚠️ cycle 188 (<code>afd9c0ff</code>) починил Stub, но OrderService всё ещё не покрыт</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>core/api/__init__.py</code> facade существует, но используется 0 frontend-файлами</td>
+<td>FACTCHECK</td>
+<td>✅ кандидат на задачу 2 (миграция импортов)</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>compose-postgres-1</code> упал с ENOSPC PANIC 15:44 UTC, рецидив возможен (диск 87%)</td>
+<td>DIAGNOSIS_workers</td>
+<td>⚠️ требует решения пользователя</td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>tarantool-cache</code> в crash-loop</td>
+<td>DIAGNOSIS_workers</td>
+<td>⚠️ не критично для workflow, но требует внимания</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Granian fork workers в <code>State: D</code> (disk sleep) после postgres ENOSPC</td>
+<td>FUNCTIONAL_BASELINE</td>
+<td>⚠️ связано с (D) — рецидив ENOSPC может повторить зависание</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-4-spec-protocol-action-status">4. Функциональное покрытие (Этап 4 spec — protocol × action × status)<a class="headerlink" href="#4-4-spec-protocol-action-status" title="Permanent link">&para;</a></h2>
+<h3 id="41-12-35-actions">4.1 Заявленная матрица "12+ протоколов × 35+ actions"<a class="headerlink" href="#41-12-35-actions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Протокол</th>
+<th>Endpoint/команда</th>
+<th>Статус сейчас</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REST + OpenAPI</td>
+<td><code>GET /openapi.json</code></td>
+<td><strong>PASS</strong> (transient)</td>
+<td>HTTP 200, 451687 bytes, 410 paths</td>
+</tr>
+<tr>
+<td>1a</td>
+<td>REST + admin</td>
+<td><code>GET /api/v1/admin/system-info</code> (с API_KEY)</td>
+<td><strong>PASS</strong> (transient)</td>
+<td><code>{"actions_count":130,"routes_total":0,...}</code></td>
+</tr>
+<tr>
+<td>1b</td>
+<td>REST + business</td>
+<td><code>GET /api/v1/orders.list</code></td>
+<td><strong>NOT MOUNTED</strong></td>
+<td><code>routes_total:0</code> в dev_light; требуется <code>dev</code> profile</td>
+</tr>
+<tr>
+<td>1c</td>
+<td>REST + business</td>
+<td><code>GET /api/v1/users.list</code></td>
+<td><strong>NOT MOUNTED</strong></td>
+<td>то же</td>
+</tr>
+<tr>
+<td>1d</td>
+<td>REST + business</td>
+<td><code>GET /api/v1/files.list</code></td>
+<td><strong>NOT MOUNTED</strong></td>
+<td>то же</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GraphQL</td>
+<td><code>POST /graphql</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset (container restart-loop)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>gRPC</td>
+<td><code>unix:///tmp/order_service.sock</code></td>
+<td><strong>FAILED</strong></td>
+<td>Socket не создан; image собран с битой ссылкой; починено в HEAD, но image не пересобран</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SOAP</td>
+<td><code>GET /soap?wsdl</code>, <code>POST /soap/invoke</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+<tr>
+<td>5</td>
+<td>WebSocket</td>
+<td><code>GET /ws/invocations</code> (upgrade)</td>
+<td><strong>NOT TESTED</strong></td>
+<td>Требует стабильного HTTP upgrade — невозможно в текущем состоянии</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SSE</td>
+<td><code>GET /events</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MCP</td>
+<td><code>POST /mcp</code> JSON-RPC</td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Webhook</td>
+<td><code>POST /webhooks/inbound/{event}</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CDC</td>
+<td><code>POST /api/v1/cdc/subscriptions</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Filewatcher</td>
+<td><code>GET /api/v1/watchers/</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Email (IMAP)</td>
+<td>background asyncio poller</td>
+<td><strong>N/A</strong></td>
+<td>Не HTTP-маршрут, а фоновый сервис (<code>imap_monitor.py</code>)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>AMQP/RabbitMQ</td>
+<td><code>POST /stream/rabbit/*</code></td>
+<td><strong>NOT TESTED</strong></td>
+<td>broker <code>gd-rabbit Exited (0) 59 min ago</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Redis Streams</td>
+<td><code>POST /stream/redis/*</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset; redis-контейнер мёртв</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MQTT</td>
+<td>port 1883 / <code>/api/v1/mqtt</code></td>
+<td><strong>NOT TESTED</strong></td>
+<td>broker не поднят в текущем compose</td>
+</tr>
+<tr>
+<td>15</td>
+<td>DSL pipeline</td>
+<td><code>extensions/core_entities/orders/</code></td>
+<td><strong>NOT DEPLOYED</strong></td>
+<td>routes_total=0; нужен <code>dev</code> profile</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Workflow e2e (Temporal)</td>
+<td>start workflow instance</td>
+<td><strong>BLOCKED</strong></td>
+<td>workers unhealthy, postgres мёртв</td>
+</tr>
+<tr>
+<td>17</td>
+<td>AI/RAG</td>
+<td><code>ai.chat</code>, <code>rag.ingest</code>, <code>rag.search</code></td>
+<td><strong>BLOCKED</strong></td>
+<td>HTTP reset</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2 Сводка по статусам<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Статус</th>
+<th>Кол-во</th>
+<th>Доля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PASS</td>
+<td>2</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>PASS (transient)</td>
+<td>1</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>BLOCKED</td>
+<td>7</td>
+<td>41%</td>
+</tr>
+<tr>
+<td>FAILED</td>
+<td>1</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>NOT MOUNTED</td>
+<td>3</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>NOT TESTED</td>
+<td>2</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>N/A</td>
+<td>1</td>
+<td>6%</td>
+</tr>
+<tr>
+<td><strong>ИТОГО</strong></td>
+<td><strong>17</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Заключение</strong>: текущее состояние НЕ позволяет заявить "готово к функциональной проверке бизнес-логики". Подтверждена только работоспособность metadata/admin-уровня.</p>
+<hr />
+<h2 id="5">5. Блокеры (требуется решение пользователя)<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="1-87-27-gb-free">Блокер #1: Диск переполнен (87%, 27 GB free)<a class="headerlink" href="#1-87-27-gb-free" title="Permanent link">&para;</a></h3>
+<p>postgres+redis уже упали с ENOSPC PANIC. <strong>Рецидив ВЫСОК</strong> при следующем <code>docker compose up postgres</code>.</p>
+<p><strong>Варианты</strong>:
+- A. Очистить overlay: <code>sudo docker system prune -af --volumes</code> (потеря orphan volumes)
+- B. Расширить диск (если физически возможно)
+- C. Перенести postgres+redis на named volumes с явным размером
+- D. Снизить логирование/retention в postgres</p>
+<p><strong>Рекомендация</strong>: A как быстрый фикс, C как долгосрочный.</p>
+<h3 id="2-granian-workers-disk-sleep-postgres-enospc">Блокер #2: Granian workers в disk-sleep после postgres ENOSPC<a class="headerlink" href="#2-granian-workers-disk-sleep-postgres-enospc" title="Permanent link">&para;</a></h3>
+<p><code>gd-app-light</code> циклит restart каждые ~90 сек, granian fork workers уходят в <code>State: D</code>.</p>
+<p><strong>Гипотеза</strong>: workers были fork'нуты во время host-disk-full event и не восстановились после recovery диска.</p>
+<p><strong>Варианты</strong>:
+- A. Hard restart: <code>sudo docker restart gd-app-light</code>
+- B. Rebuild image: <code>sudo docker build -f ops/compose/Dockerfile -t gd-integration-tools:light .</code>
+- C. Down + Up: <code>sudo docker compose -f ops/compose/docker-compose.light.yml down &amp;&amp; up -d</code></p>
+<p><strong>Рекомендация</strong>: A — низкий риск, без ребилда.</p>
+<h3 id="3-dev_light">Блокер #3: Бизнес-маршруты не замонтированы в dev_light<a class="headerlink" href="#3-dev_light" title="Permanent link">&para;</a></h3>
+<p><code>routes_total: 0</code> — <code>/api/v1/orders.list</code> и др. <strong>никогда не появятся</strong> в текущем compose.</p>
+<p><strong>Варианты</strong>:
+- A. Использовать полный <code>docker-compose.yml</code> (postgres+redis+app+worker) вместо <code>light.yml</code>
+- B. Вручную зарегистрировать <code>extensions/core_entities/*</code> в <code>dev_light</code>
+- C. Создать новый профиль <code>dev_business</code> в <code>config_profiles/</code></p>
+<p><strong>Рекомендация</strong>: A — самый простой, но требует (1) поднять postgres+redis (Блокер #1) и (2) увеличить ресурсы контейнера.</p>
+<h3 id="4-grpc-server-light-">Блокер #4: gRPC server не стартует в light-стеке<a class="headerlink" href="#4-grpc-server-light-" title="Permanent link">&para;</a></h3>
+<p>Image был собран с багом, исправленным в <code>3003491f</code> (cycle 183-5). HEAD содержит фикс, но image не пересобран.</p>
+<p><strong>Решение</strong>: после rebuild image (Блокер #2B) gRPC должен подняться.</p>
+<hr />
+<h2 id="6-stack-repair">6. Что МОЖНО делать прямо сейчас (без stack repair)<a class="headerlink" href="#6-stack-repair" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Тип</th>
+<th>Безопасно?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RouteBuilder god-class декомпозиция (задача 1)</td>
+<td>Code refactor</td>
+<td>✅ Да, тесты не зависят от docker</td>
+</tr>
+<tr>
+<td>Frontend → facade миграция (задача 2)</td>
+<td>Code refactor</td>
+<td>✅ Да, чисто рефакторинг импортов</td>
+</tr>
+<tr>
+<td>AUTOAPI.md cleanup (задача 4)</td>
+<td>Doc</td>
+<td>✅ Да, Ponytail-кандидат</td>
+</tr>
+<tr>
+<td>Fact-check открытых вопросов (gRPC OrderService patch)</td>
+<td>Investigation</td>
+<td>✅ Да, read-only</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Тип</th>
+<th>НЕ безопасно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RateLimiter рефакторинг (задача 5)</td>
+<td>Code refactor</td>
+<td>❌ Промпт сам отметил как "намеренное" — не трогать</td>
+</tr>
+<tr>
+<td>Layer violations allowlist shrink</td>
+<td>Tool change</td>
+<td>⚠️ Спорно — каждое удаление = снять исключение, требует анализ каждого из 167</td>
+</tr>
+<tr>
+<td>Docker rebuild / compose restart</td>
+<td>Infra</td>
+<td>⚠️ Требует решение пользователя (Блокеры #1-#4)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-2">7. Рекомендуемый план (Этап 2) после решения блокеров<a class="headerlink" href="#7-2" title="Permanent link">&para;</a></h2>
+<p>Если пользователь решит чинить стек:</p>
+<p><strong>Шаг 0 (опц.)</strong>: <code>sudo docker system prune -af --volumes</code> → освободить диск
+<strong>Шаг 1</strong>: Поднять postgres+redis: <code>sudo docker compose -f ops/compose/docker-compose.yml up -d postgres redis</code>
+<strong>Шаг 2</strong>: Hard restart gd-app-light: <code>sudo docker restart gd-app-light</code>
+<strong>Шаг 3</strong>: Rebuild light image (если Шаг 2 не помог): <code>sudo docker build -f ops/compose/Dockerfile -t gd-integration-tools:light .</code>
+<strong>Шаг 4</strong>: Подождать healthy (healthcheck timeout 30s, retries 3)
+<strong>Шаг 5</strong>: Повторить Functional Baseline → должны появиться PASS по всем 17 протоколам</p>
+<p><strong>После восстановления стека — атомарные задачи Этапа 2</strong>:
+- 2.1: RouteBuilder декомпозиция (76 mixins → 6-8 Protocol-based композиций)
+- 2.2: Frontend → <code>core/api</code> facade миграция (31 файл)
+- 2.3: AUTOAPI.md + <code>docs/autoapi/*.rst</code> cleanup
+- 2.4: gRPC <code>OrderService*</code> patch (продолжение cycle 188)</p>
+<p><strong>Этап 3 (после каждой)</strong>: regression — повторный Functional Baseline прогон только затронутых протоколов.</p>
+<p><strong>Этап 4</strong>: финальный отчёт по методологии FINAL-REPORT-*.md с заполненной protocol × action таблицей.</p>
+<hr />
+<h2 id="8">8. Артефакты<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/audit/FUNCTIONAL_BASELINE_2026-08-13.md</code> (487 строк, 18 KB)</li>
+<li><code>docs/audit/FACTCHECK_2026-08-13.md</code> (441 строка, 20 KB)</li>
+<li><code>docs/audit/DIAGNOSIS_workers_2026-08-13.md</code> (343 строки, 12 KB)</li>
+<li><code>docs/audit/SYNTHESIS_2026-08-13.md</code> (этот документ)</li>
+</ul>
+<p><strong>Subagent ID</strong>: agent-0 (FUNCTIONAL_BASELINE), agent-1 (FACTCHECK), agent-2 (WORKER_DIAGNOSIS)</p>
+<p><strong>HEAD</strong>: <code>afd9c0ff</code> (8 коммитов после <code>bc147a92</code>, в основном gRPC fix-цепочка cycles 183-188)</p>
+<p><strong>Состояние промпта</strong>: 7 из 8 утверждений промпта <strong>ЧАСТИЧНО УСТАРЕЛИ</strong> по сравнению с реальным HEAD; 1 утверждение (Frontend violations) полностью валидно; 1 ("make up-light") относится к несуществующему Makefile-таргету.</p>
+<hr />
+<p><strong>Автор</strong>: parent agent, 2026-08-13 16:45 UTC
+<strong>Следующее действие</strong>: требуется решение пользователя по 4 блокерам (§5) перед продолжением Этапа 2.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

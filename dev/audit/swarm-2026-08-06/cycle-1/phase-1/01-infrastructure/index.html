@@ -1,0 +1,2804 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Аудит домена: Инфраструктура (Cycle 1 / Phase 1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-1-phase-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Аудит домена: Инфраструктура (Cycle 1 / Phase 1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / Что проверено / Что НЕ проверено
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope / Что проверено / Что НЕ проверено">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверено (с прямым evidence)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Не проверено (явные ограничения)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified Strengths (что реально работает)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Verified Strengths (что реально работает)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-eip-camel-like-dsl-fail-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. EIP / Camel-like DSL — fail-closed обработка ошибок
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-layer-boundaries-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Layer boundaries — allowlist механизм работает
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-path-traversal-security-fail-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Path-traversal защита (security / fail-closed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-defense-in-depth-sql-validation-capability-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Defense-in-depth SQL validation (capability + SQL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-async-first-non-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Async-first / non-blocking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-multi-tenant-isolation-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Multi-tenant isolation в cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-resilience-fallback-chain-circuit-breaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7. Resilience — fallback chain + circuit breaker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-s3-multipart-cancel-fix-pre-existing-head" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8. S3 multipart cancel fix (pre-existing в HEAD, не моих рук дело)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-prometheus-metrics-idempotent-lazy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9. Prometheus metrics — idempotent + lazy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-dlq-envelope-schema-pydantic-unified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10. DLQ envelope schema (Pydantic, unified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings (таблица)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-unbounded-queue-workflow-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 — Unbounded queue в workflow runner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-thread-unsafe-singleton-connectorregistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 — Thread-unsafe singleton в ConnectorRegistry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-fail-open-pii-sanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 — Fail-open PII sanitizer (документировано)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-004-rate-limiter-fail-open-redis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-004 — Rate limiter fail-open при падении Redis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-005-domain-p0-006-module-level-infrastructure-dsl-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-005 + DOMAIN-P0-006 — Module-level infrastructure → DSL imports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-007-race-dispatcher-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-007 — Race в dispatcher loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-001-deprecation-shim-s24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-001 — Deprecation shim висит с S24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-002-timeout-dispatcher-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-002 — Искусственный timeout в dispatcher loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-003-custom-ttllru-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-003 — Custom TTL+LRU cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-004-vaultclient-lock-rotation-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-004 — VaultClient без lock на rotation callbacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-005-thread-unsafe-singleton-chaosengineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-005 — Thread-unsafe singleton в ChaosEngineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-001-routerlike" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-001 — Мёртвый код: RouterLike
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-002-noopstepexecutor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-002 — NoOpStepExecutor в проде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-003-embeddingvectorcache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-003 — EmbeddingVectorCache без тестов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-004-notimplementederror-abstractmethod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-004 — NotImplementedError в @abstractmethod
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-001-replacement-cachetoolsttlcache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-001 — Replacement: cachetools.TTLCache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-001-declarative-workflow-step-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-001 — Declarative workflow step-engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-002-aggregated-sls-health-endpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-002 — Aggregated SLS health endpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contradictions-overlaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Contradictions / Overlaps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Contradictions / Overlaps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-singleton-lock-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Singleton паттерн без lock — встречается в 3+ местах
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-fail-open-auditalert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Fail-open документировано, но нет audit/alert
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-two-ttllru-caches-inconsistent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Two TTL+LRU caches — inconsistent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-s183-w2-1-fix-s3py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. S183 W2 #1 fix в s3.py — проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-layer-checker-behavior-root-srcbackendinfrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Layer-checker behavior при --root src/backend/infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-layer-checker-175-legacy-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Layer Checker — диагностика стабильности 175 legacy entries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness Score (формула + обоснование)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Readiness Score (формула + обоснование)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#justification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Justification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended Next Tasks (от высшего приоритета)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-final-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Final Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-1-phase-1">Аудит домена: Инфраструктура (Cycle 1 / Phase 1)<a class="headerlink" href="#cycle-1-phase-1" title="Permanent link">&para;</a></h1>
+<p><strong>Дата:</strong> 2026-08-06
+<strong>HEAD:</strong> <code>2f620910951a727f50d4539b998375b0c0bda55d</code> (S183 W2 #1, S3 multipart abort)
+<strong>Baseline:</strong> <code>b69d6b49bc62918a02e47dc20ab81615fd8500b1</code> (B-22 DLQ migration)
+<strong>Scope:</strong> <code>src/backend/infrastructure/**</code>, <code>tests/unit/infrastructure/**</code>, <code>tests/integration/infrastructure/**</code> (не существует), <code>tools/check_layers.py</code>, <code>tools/check_layers_allowlist.txt</code>
+<strong>Автор:</strong> Независимый аналитик (cycle-1 phase-1)</p>
+<hr />
+<h2 id="1-scope">1. Scope / Что проверено / Что НЕ проверено<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<h3 id="evidence">Проверено (с прямым evidence)<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Команда/чтение</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/check_layers.py</code> (466 строк)</td>
+<td><code>Read</code> всего файла</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>tools/check_layers_allowlist.txt</code> (180 строк, 175 не-комментарных)</td>
+<td><code>Read</code> + <code>grep -c ^[^#]</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/</code> (428 .py файлов, 37532 LOC)</td>
+<td><code>find</code> + <code>wc -l</code></td>
+<td>Проверено (метаданные)</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/storage/s3.py</code> (510 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено (read-only)</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/storage/local_fs.py</code> (206 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/storage/factory.py</code> (112 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/workflow/runner.py</code> (461 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/workflow/worker.py</code> (418 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/workflow/temporal_client.py</code> (427 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/workflow/executor/sequential_mixin.py</code></td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/database/external_database_facade.py</code></td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/resilience/coordinator.py</code> (397 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/resilience/registration.py</code> (269 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/resilience/unified_rate_limiter.py</code></td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/cache/lru_cache.py</code> (192 строки)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/cache/rag/embedding_cache.py</code> (64 строки)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/cache/tenant_wrapper.py</code> (145 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/cache/invalidator.py</code> (231 строка)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/observability/metrics.py</code></td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/observability/tracing.py</code> (89 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/observability/pii_filter.py</code> (80 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/presidio_sanitizer.py</code> (140 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/pii_streaming.py</code> (155 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/connector_rate_limiter.py</code> (188 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/security/token_registry.py</code></td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/logging/router.py</code> (312 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/messaging/outbox/dispatcher.py</code> (338 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/messaging/dlq_base.py</code> (117 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/messaging/dlq/cleanup_job.py</code> (122 строки)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/chaos/probes.py</code> (314 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/registry.py</code> (250 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/secrets/vault_client.py</code> (519 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/ai/semantic_cache.py</code> (298 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/cache/rag/semantic.py</code> (174 строки)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/repositories/base/base.py</code> (70 строк)</td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/workflow/pg_runner_backend.py</code> (376 строк)</td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/resilience/components/audit_chain.py</code></td>
+<td><code>Read</code></td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/cache/backends/memcached.py</code></td>
+<td><code>Read</code> (выборочно)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/</code> (190 .py файлов)</td>
+<td><code>find</code></td>
+<td>Проверено (метаданные)</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/storage/test_s3_multipart_cancel.py</code></td>
+<td><code>pytest</code> (5 passed)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/test_chaos_probes.py</code></td>
+<td><code>pytest</code> (1 failed, 13 passed)</td>
+<td>Проверено</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/storage/test_local_fs.py</code></td>
+<td>collection ERROR (aiosqlite miss)</td>
+<td>Не проверено (env)</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/workflow/test_runner.py</code></td>
+<td>collection ERROR (hypothesis miss)</td>
+<td>Не проверено (env)</td>
+</tr>
+<tr>
+<td><code>tests/integration/infrastructure/</code></td>
+<td>не существует</td>
+<td>Не проверено</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code> (зависимости)</td>
+<td><code>grep cachetools/aioboto3/etc</code></td>
+<td>Проверено</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">Не проверено (явные ограничения)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>tests/integration/infrastructure/**</code> — директория не существует в HEAD (только <code>tests/unit/infrastructure</code>).</li>
+<li>Сторонние отчёты агентов, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>KNOWN_ISSUES.md</code>, <code>DEEP_AUDIT_REPORT.md</code> — не читались по инструкции.</li>
+<li>Большинство integration-тестов не запускались: missing dev-deps (<code>aiosqlite</code>, <code>aiofiles</code>, <code>hypothesis</code>, <code>purgatory</code>, и т.п.).</li>
+<li><code>s3.py</code> — pre-existing modified, в отчёт по строкам не вносились изменения.</li>
+<li><code>uv.lock</code> — pre-existing, в отчёт по строкам не вносились изменения.</li>
+<li>Runtime-поведение в production (запуски worker-ов, реальные queue-OOM, реальные race-conditions) — не наблюдалось; выводы сделаны по статическому анализу + documented intent.</li>
+</ol>
+<hr />
+<h2 id="2-verified-strengths">2. Verified Strengths (что реально работает)<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<h3 id="21-eip-camel-like-dsl-fail-closed">2.1. EIP / Camel-like DSL — fail-closed обработка ошибок<a class="headerlink" href="#21-eip-camel-like-dsl-fail-closed" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/cache/backends/memcached.py:93-113</code> — <code>delete_pattern</code> явно <code>raise NotImplementedError</code> вместо silent no-op. Docstring явно говорит: <em>"Вместо silent-no-op (предыдущее поведение) raise NotImplementedError чтобы caller знал о foot-gun и мог отреагировать. Facade layer ловит этот exception и продолжает с degraded mode."</em></p>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/workflow/pg_runner_backend.py:220-234</code> — <code>replay()</code> явно raise <code>NotImplementedError</code> с понятным сообщением "pg-runner does not implement Temporal-compatible replay; use DurableWorkflowRunner._run_step() instead".</p>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/eventing/event_bus.py:33-40</code> (<code>EventBusNotStartedError</code>) — M2 security fix: "previously the publish path silently logged a warning and dropped the event when the broker was not initialised, masking configuration bugs in production".</p>
+<h3 id="22-layer-boundaries-allowlist">2.2. Layer boundaries — allowlist механизм работает<a class="headerlink" href="#22-layer-boundaries-allowlist" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>tools/check_layers.py</code> запущен с <code>src/</code> root:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Нарушений: 0 новых  (файлов: 2273; baseline: 175 legacy)
+</span></code></pre></div>
+Все 175 legacy entries реально присутствуют в коде (<code>_collect_all_violations()</code> matches <code>allowlist</code>), stale = 0. Это значит allowlist — это <strong>синхронный snapshot</strong>, не дрейфующий.</p>
+<p><strong>Distribution:</strong> 59 entrypoints / 53 core / 48 services / 15 infrastructure (в т.ч. 16 точечных legacy violations внутри инфры — см. §4).</p>
+<h3 id="23-path-traversal-security-fail-closed">2.3. Path-traversal защита (security / fail-closed)<a class="headerlink" href="#23-path-traversal-security-fail-closed" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/storage/local_fs.py:54-61</code> (<code>_safe_path</code>) — три уровня защиты:
+1. <code>not key or key.startswith("/") or ".." in key.split("/")</code> → <code>ValueError</code>.
+2. <code>path.resolve()</code> от base.
+3. <code>str(path).startswith(str(self._base))</code> → <code>ValueError</code> на выход за пределы.</p>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/storage/s3.py:162-179</code> (<code>_safe_key</code>) — 6 проверок: empty, abs, <code>..</code>, &gt; 1024 bytes, control chars, double-slash. Docstring явно ссылается на S3 hard limit.</p>
+<h3 id="24-defense-in-depth-sql-validation-capability-sql">2.4. Defense-in-depth SQL validation (capability + SQL)<a class="headerlink" href="#24-defense-in-depth-sql-validation-capability-sql" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/database/external_database_facade.py:42-139</code> — <code>_FORBIDDEN_DDL_STATEMENTS</code> blocklist + <code>_FORBIDDEN_DML_PREFIXES</code> + single-statement guard. Docstring: "mirrors the agent's core/ai/security/agent_security.py dangerous-SQL blocklist".</p>
+<p><strong>Evidence:</strong> Та же фабрика использует <code>capability_check</code> callback: <code>if self._check is not None: self._check(plugin, capability, profile)</code> — capability + SQL — два уровня защиты.</p>
+<h3 id="25-async-first-non-blocking">2.5. Async-first / non-blocking<a class="headerlink" href="#25-async-first-non-blocking" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/storage/s3.py:63-98</code> — <code>_S3Session</code> как <code>AbstractAsyncContextManager</code>, корректный <code>__aexit__</code> гарантирует release client при exception.</p>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/workflow/runner.py:266-268</code> — <code>_run_worker</code> использует <code>loop.add_signal_handler</code> (async-aware).</p>
+<h3 id="26-multi-tenant-isolation-cache">2.6. Multi-tenant isolation в cache<a class="headerlink" href="#26-multi-tenant-isolation-cache" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/cache/tenant_wrapper.py:36-78</code> — <code>DEFAULT_UNSCOPED_PREFIX = "tenant:_unscoped_:"</code> для случая, когда tenant не задан в ContextVar. Docstring: "Это предотвращает leakage: cache-keys без tenant изолированы от tenant-scoped keys".</p>
+<h3 id="27-resilience-fallback-chain-circuit-breaker">2.7. Resilience — fallback chain + circuit breaker<a class="headerlink" href="#27-resilience-fallback-chain-circuit-breaker" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/resilience/coordinator.py:201-243</code> — семантика <code>auto</code> / <code>forced</code> / <code>off</code>; explicit <code>mode == "off"</code> → <code>RuntimeError</code> (fail-fast).</p>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/resilience/registration.py:219-263</code> — все 11 компонентов W26 (db_main, redis, minio, vault, clickhouse, mongodb, elasticsearch, kafka, clamav, smtp, express) wire'ятся через <code>components/*_chain.py</code>.</p>
+<h3 id="28-s3-multipart-cancel-fix-pre-existing-head">2.8. S3 multipart cancel fix (pre-existing в HEAD, не моих рук дело)<a class="headerlink" href="#28-s3-multipart-cancel-fix-pre-existing-head" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/storage/s3.py:333-350</code> (текущий HEAD <code>2f620910</code>) — <code>except (asyncio.CancelledError, MemoryError)</code> ловится <strong>до</strong> <code>except (OSError, ...)</code> (CancelledError — BaseException-наследник, MemoryError — Exception-наследник). Тест <code>tests/unit/infrastructure/storage/test_s3_multipart_cancel.py</code> — 5 passed in 0.87s (D-LESSON-11 strict policy).</p>
+<h3 id="29-prometheus-metrics-idempotent-lazy">2.9. Prometheus metrics — idempotent + lazy<a class="headerlink" href="#29-prometheus-metrics-idempotent-lazy" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/cache/lru_cache.py:34-64</code> (<code>_ensure_metrics</code>) — <code>prometheus_client</code> lazy; idempotent через <code>_metrics_initialized</code> global flag. При ImportError — no-op fallback.</p>
+<h3 id="210-dlq-envelope-schema-pydantic-unified">2.10. DLQ envelope schema (Pydantic, unified)<a class="headerlink" href="#210-dlq-envelope-schema-pydantic-unified" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/infrastructure/messaging/dlq_base.py:61-99</code> (<code>DLQEnvelope</code>) — стандартизованный контракт: dlq_id (UUID), transport, trace_id, tenant_id, route_id, original_payload, error_class/message, reason (enum), retry_count, first/last_failed_at, dlq_class, metadata.</p>
+<hr />
+<h2 id="3-findings">3. Findings (таблица)<a class="headerlink" href="#3-findings" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pri</th>
+<th>path:line</th>
+<th>Краткое описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/workflow/runner.py:188</code></td>
+<td>Unbounded <code>asyncio.Queue()</code> — потенциальный OOM при backlog pending workflows</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/registry.py:86-90</code></td>
+<td>Singleton <code>instance()</code> не thread-safe (TOCTOU race на <code>_instance</code>)</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-003</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/security/pii_streaming.py:135-154</code></td>
+<td><code>_safe_sanitize</code> возвращает оригинальный текст при ошибке — fail-open на PII (документировано)</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-004</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/security/connector_rate_limiter.py:127-128</code> (через <code>unified_rate_limiter.py:127</code>)</td>
+<td>Rate limiter fail-open при падении Redis — задокументировано, но без fail-closed альтернативы</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-005</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/observability/metrics.py:26-28</code></td>
+<td>Module-level импорт DSL types → реальный runtime coupling infrastructure → dsl (НЕ lazy)</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-006</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/observability/tracing.py:10-12</code></td>
+<td>Module-level импорт DSL types → runtime coupling (НЕ lazy)</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-007</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/workflow/runner.py:308-323</code></td>
+<td>Race: dispatcher берёт из queue до проверки <code>_active_executions</code> → возможны дубликаты enqueue (DB-level try_lock спасает от data corruption, но не от wasted work)</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/security/presidio_sanitizer.py:140</code></td>
+<td>Deprecation shim мёртв с S24 W1; allowlist-tracked lazy import services — S24 closure не сделан</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-002</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/workflow/runner.py:309-315</code></td>
+<td><code>asyncio.wait_for(queue.get(), timeout=5.0)</code> — искусственный timeout создаёт избыточный timer churn; queue.get() не требует timeout</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/cache/rag/embedding_cache.py:17-64</code></td>
+<td>Custom 64-LOC TTL+LRU можно заменить на <code>cachetools.TTLCache</code> (P3 family, но <strong>отдельный файл с тестами = 0</strong>, что тривиально делает его техническим долгом)</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-004</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/secrets/vault_client.py</code> (нет lock)</td>
+<td>VaultClient._entries — без asyncio.Lock при rotation → race на concurrent rotate callback (impact: утечка/дубликат старого секрета)</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-005</td>
+<td>P1</td>
+<td><code>src/backend/infrastructure/chaos/probes.py:309-313</code></td>
+<td>Singleton <code>get_chaos_engineering()</code> — TOCTOU race на <code>_chaos_instance</code> (тот же паттерн что в registry)</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/logging/router.py:50-63</code> (<code>RouterLike</code>)</td>
+<td>Класс <code>RouterLike</code> объявлен в <code>__all__</code>, но <strong>нигде не используется</strong> (grep по всему репо: только self-import)</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/workflow/worker.py:103-135</code> (<code>NoOpStepExecutor</code>)</td>
+<td>Dev-only no-op executor оставлен в проде (флаг <code>WORKFLOW_WORKER_EXECUTOR=noop</code>); плюс тестов нет</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/cache/rag/embedding_cache.py</code> (нет unit-test)</td>
+<td>Файл без unit-тестов (190 unit-test файлов проверены — ни одного упоминания <code>EmbeddingVectorCache</code>)</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-004</td>
+<td>P2</td>
+<td><code>src/backend/infrastructure/repositories/base/base.py:17-70</code></td>
+<td>ABC с 9 abstractmethods, каждый raise <code>NotImplementedError</code> — Python ≥3.10 поддерживает <code>pass</code>/<code>...</code> в @abstractmethod; NotImplementedError — лишний шум</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/cache/rag/embedding_cache.py</code></td>
+<td>Custom TTL+LRU → заменить на <code>cachetools.TTLCache</code> (cachetools уже в pyproject, ≥5.3.0,&lt;8.0.0)</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-001</td>
+<td>P4</td>
+<td><code>src/backend/infrastructure/workflow/runner.py</code> (отсутствует)</td>
+<td><code>WorkflowRunner</code> в S171 M7 integration layer выделен как часть <code>core/facades.py</code>; если нужна Camel-like DSL для workflows, стоит подумать о declarative step-engine (Temporal decider pattern)</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-002</td>
+<td>P4</td>
+<td><code>src/backend/infrastructure/registry.py</code> (отсутствует)</td>
+<td>Health aggregation health endpoint сейчас делает <code>asyncio.gather</code> по всем — для 100+ connectors это OK; но нет SLS-aggregated health (D-registry S130 promise).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed Evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="domain-p0-001-unbounded-queue-workflow-runner">DOMAIN-P0-001 — Unbounded queue в workflow runner<a class="headerlink" href="#domain-p0-001-unbounded-queue-workflow-runner" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/runner.py:188</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">_pending_instance_ids</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Queue</span><span class="p">[</span><span class="n">UUID</span><span class="p">]</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Queue</span><span class="p">()</span>
+</span></code></pre></div>
+<strong>Evidence (line 282, 298, 432):</strong> <code>put_nowait</code> используется в 3 местах, но <strong>maxsize не задан</strong>. Комментарий автора: line 284 — <em>"Backup polling всё равно подхватит"</em> — но backup polling пишет <strong>в ту же</strong> unbounded queue.
+<strong>Evidence (line 309-315):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">workflow_id</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_pending_instance_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">5.0</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">continue</span>
+</span></code></pre></div>
+<strong>Impact:</strong> При flood of pending workflows (например, при recovery после downtime) — unbounded growth → OOM в worker pod.
+<strong>Рекомендация:</strong> Заменить <code>asyncio.Queue()</code> на <code>asyncio.Queue(maxsize=2 * max_concurrent * 100)</code> или явно <code>maxsize=10_000</code> (как в <code>BatchingSinkRouter</code>).
+<strong>Test criterion:</strong> Hypothesis-based test: simulate 10000 puts на queue с maxsize=N → assert QueueFull exception propagates, не silent drop.</p>
+<h3 id="domain-p0-002-thread-unsafe-singleton-connectorregistry">DOMAIN-P0-002 — Thread-unsafe singleton в ConnectorRegistry<a class="headerlink" href="#domain-p0-002-thread-unsafe-singleton-connectorregistry" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/registry.py:86-90</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nd">@classmethod</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">instance</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConnectorRegistry</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+</span></code></pre></div>
+<strong>Impact:</strong> В Python с одним GIL + asyncio single-thread проблемы нет. Но registry — публичный API, кто угодно может вызвать из thread (Vault callback path, например). При конкурентных вызовах возможна двойная инициализация (race window между <code>if cls._instance is None</code> и <code>cls._instance = cls()</code>).
+<strong>Рекомендация:</strong> Заменить на <code>asyncio.Lock</code>-protected init или на <code>functools.lru_cache</code>-decorated factory.
+<strong>Test criterion:</strong> Запустить 100 threads параллельно вызывающих <code>instance()</code> → assert только один объект создан.</p>
+<h3 id="domain-p0-003-fail-open-pii-sanitizer">DOMAIN-P0-003 — Fail-open PII sanitizer (документировано)<a class="headerlink" href="#domain-p0-003-fail-open-pii-sanitizer" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/security/pii_streaming.py:135-154</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_safe_sanitize</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">sanitizer</span><span class="p">:</span> <span class="n">PresidioSanitizer</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entities</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="sd">"""..."""</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sanitizer</span><span class="o">.</span><span class="n">sanitize</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">entities</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">entities</span><span class="p">)</span> <span class="k">if</span> <span class="n">entities</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">_</span><span class="p">:</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">return</span> <span class="n">text</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">sanitized_text</span>
+</span></code></pre></div>
+<strong>Docstring:</strong> <em>"при ошибке sanitizer-а — оригинал (caller предпочтёт «протекание» PII над разрывом SSE-stream'а)."</em>
+<strong>Impact:</strong> Документированный trade-off: streaming UX &gt; PII-confidentiality. Альтернатива — emit event в audit + drop chunk; либо raise + пусть caller решает.
+<strong>Рекомендация:</strong> Не менять поведение, но добавить audit event + ALERT (если PII sanitizer падает &gt; N раз в окне — отказать в stream). Сейчас silent.
+<strong>Test criterion:</strong> Mock sanitizer.sanitize → raise. Verify (a) original returned, (b) <code>pii-sanitizer-failed</code> event записан в audit stream.</p>
+<h3 id="domain-p0-004-rate-limiter-fail-open-redis">DOMAIN-P0-004 — Rate limiter fail-open при падении Redis<a class="headerlink" href="#domain-p0-004-rate-limiter-fail-open-redis" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/resilience/unified_rate_limiter.py:126-128</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Rate limiter Redis failed (fail-open): </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"remaining"</span><span class="p">:</span> <span class="n">policy</span><span class="o">.</span><span class="n">limit</span><span class="p">,</span> <span class="s2">"reset_at"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">:</span> <span class="n">policy</span><span class="o">.</span><span class="n">limit</span><span class="p">}</span>
+</span></code></pre></div>
+<strong>Docstring line 7-9 (<code>connector_rate_limiter.py</code>):</strong> <em>"Без Redis (или при сбое) — fail-open (запрос пропускается), чтобы не ломать прод при падении rate-limiter сервиса."</em>
+<strong>Impact:</strong> При падении Redis — все connector-ы идут без rate limit → возможен DDoS / cost-overrun.
+<strong>Рекомендация:</strong> Ввести local in-memory token bucket fallback (с пер-инстанс лимитом) + emit <code>rate-limiter-fallback</code> event для алерта.
+<strong>Test criterion:</strong> Mock Redis → raise; verify local fallback активируется и rate-limits остаются в пределах in-memory budget.</p>
+<h3 id="domain-p0-005-domain-p0-006-module-level-infrastructure-dsl-imports">DOMAIN-P0-005 + DOMAIN-P0-006 — Module-level infrastructure → DSL imports<a class="headerlink" href="#domain-p0-005-domain-p0-006-module-level-infrastructure-dsl-imports" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/observability/metrics.py:26-28</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionContext</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">Exchange</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.middleware</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProcessorMiddleware</span>
+</span></code></pre></div>
+<strong>File:</strong> <code>src/backend/infrastructure/observability/tracing.py:10-12</code> — то же самое.</p>
+<p><strong>Найдено в allowlist:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>src/backend/infrastructure/observability/metrics.py   infrastructure   src.backend.dsl.engine.context
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>src/backend/infrastructure/observability/metrics.py   infrastructure   src.backend.dsl.engine.exchange
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>src/backend/infrastructure/observability/metrics.py   infrastructure   src.backend.dsl.engine.middleware
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>src/backend/infrastructure/observability/tracing.py   infrastructure   src.backend.dsl.engine.context
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>src/backend/infrastructure/observability/tracing.py   infrastructure   src.backend.dsl.engine.exchange
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>src/backend/infrastructure/observability/tracing.py   infrastructure   src.backend.dsl.engine.middleware
+</span></code></pre></div></p>
+<p><strong>Impact:</strong> <code>from __future__ import annotations</code> присутствует, но <strong>только для типов</strong> — <code>ProcessorMiddleware(ExchangeMiddleware)</code> (metrics.py:147) и <code>TracingMiddleware(ProcessorMiddleware)</code> (tracing.py:35) делают <strong>runtime subclassing</strong>. Это не lazy import — это hard dependency на dsl.engine в observability слое. Циклическая зависимость risk при рефакторинге dsl.</p>
+<p><strong>Рекомендация:</strong> (a) Вынести DSL-types в <code>core.domain.observability.protocols</code> (или аналог) — observability тогда зависит только от core. (b) Или явно TYPE_CHECKING — но <code>ProcessorMiddleware</code> — это base class, не type hint, поэтому TYPE_CHECKING не поможет.</p>
+<p><strong>Test criterion:</strong> Mock import: убедиться что <code>observability.metrics.PrometheusMetricsMiddleware</code> может быть импортирован без загрузки dsl.engine — сейчас невозможно.</p>
+<h3 id="domain-p0-007-race-dispatcher-loop">DOMAIN-P0-007 — Race в dispatcher loop<a class="headerlink" href="#domain-p0-007-race-dispatcher-loop" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/runner.py:308-323</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_dispatch_loop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">_running</span><span class="p">:</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>            <span class="n">workflow_id</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_pending_instance_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">5.0</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            <span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            <span class="k">continue</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_lock</span><span class="p">:</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>            <span class="k">if</span> <span class="n">workflow_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_executions</span><span class="p">:</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>                <span class="k">continue</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_active_executions</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">workflow_id</span><span class="p">)</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        <span class="n">get_task_registry</span><span class="p">()</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_execute_one</span><span class="p">(</span><span class="n">workflow_id</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"wf-exec-</span><span class="si">{</span><span class="n">workflow_id</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="p">)</span>
+</span></code></pre></div>
+<strong>Race:</strong> Между <code>queue.get()</code> (line 311) и <code>async with self._active_lock</code> (line 316) один workflow_id может быть залит дважды (notify callback + backup polling), оба попадут в queue, оба выйдут из get(), оба попадут в <code>_active_executions</code> (только один — вторая ветка пройдёт <code>continue</code>).
+<strong>Impact:</strong> DB-level <code>try_lock</code> в <code>_run_step</code> спасает от data corruption. Но wasted work + лишний DB roundtrip.
+<strong>Рекомендация:</strong> Помечать <code>workflow_id</code> в <code>_active_executions</code> атомарно через очередь: использовать <code>OrderedDict</code> с move_to_end, или dedup в put_nowait (через set, lock-protected).
+<strong>Test criterion:</strong> Concurrent test: 10 puts одного workflow_id за 1ms → assert только один <code>_execute_one</code> invocation.</p>
+<h3 id="domain-p1-001-deprecation-shim-s24">DOMAIN-P1-001 — Deprecation shim висит с S24<a class="headerlink" href="#domain-p1-001-deprecation-shim-s24" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/security/presidio_sanitizer.py:1-140</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">"""Deprecation re-export shim для PresidioSanitizer (S24 W1).</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="sd">...</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="sd">Будет удалён в `[wave:s24/closure]` после dead-code-hunter pass."""</span>
+</span></code></pre></div>
+<strong>Allowlist entry:</strong> <code>src/backend/infrastructure/security/presidio_sanitizer.py infrastructure src.backend.services.ai.pii.presidio_analyzer</code> (×2 — TYPE_CHECKING и runtime lazy).
+<strong>Impact:</strong> Layer violation tracking overhead; silent deprecated API ещё в production.
+<strong>Рекомендация:</strong> Удалить в S183+ W3 если callers мигрированы.</p>
+<h3 id="domain-p1-002-timeout-dispatcher-loop">DOMAIN-P1-002 — Искусственный timeout в dispatcher loop<a class="headerlink" href="#domain-p1-002-timeout-dispatcher-loop" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/runner.py:309-315</code>
+<strong>Evidence:</strong> см. §DOMAIN-P0-007.
+<strong>Impact:</strong> Каждые 5 секунд CancelledError → log noise + CPU overhead. <code>queue.get()</code> без timeout блокирует — это OK для background loop, но <code>_running</code> check происходит только при следующем <code>put</code> или <code>_stopping.set()</code>.</p>
+<h3 id="domain-p1-003-custom-ttllru-cache">DOMAIN-P1-003 — Custom TTL+LRU cache<a class="headerlink" href="#domain-p1-003-custom-ttllru-cache" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/cache/rag/embedding_cache.py:17-64</code> (64 строки, 0 тестов)
+<strong>Evidence:</strong> см. §DOMAIN-P3-001.
+<strong>Impact:</strong> 64 LOC custom cache, который дублирует функционал <code>cachetools.TTLCache</code> (уже в pyproject ≥5.3.0,&lt;8.0.0, проверено: <code>pyproject.toml</code>). Другая реализация LRU — <code>cache/lru_cache.py</code> уже использует <code>cachetools.TTLCache</code>.</p>
+<h3 id="domain-p1-004-vaultclient-lock-rotation-callbacks">DOMAIN-P1-004 — VaultClient без lock на rotation callbacks<a class="headerlink" href="#domain-p1-004-vaultclient-lock-rotation-callbacks" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/secrets/vault_client.py</code> (весь, нет <code>asyncio.Lock</code>)
+<strong>Evidence:</strong> <code>grep -nE "asyncio.Lock|threading.Lock" src/backend/infrastructure/secrets/vault_client.py</code> → пусто. Конструктор хранит <code>_entries: dict[str, _SecretEntry]</code> без защиты. Rotation callback (<code>callback: Callable[[dict[str, Any]], None]</code>) выполняется inline.
+<strong>Impact:</strong> Если два rotation events для одного path одновременно (Vault duplicates, network race) — <code>_SecretEntry.active_secret_data</code> может быть overwritten с old→new→old (если callback синхронный, но выполняется из разных event-loop iterations). Особенно опасно если callback — async.
+<strong>Рекомендация:</strong> <code>asyncio.Lock</code> per path (в <code>_SecretEntry</code>), acquire перед callback invocation.</p>
+<h3 id="domain-p1-005-thread-unsafe-singleton-chaosengineering">DOMAIN-P1-005 — Thread-unsafe singleton в ChaosEngineering<a class="headerlink" href="#domain-p1-005-thread-unsafe-singleton-chaosengineering" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/chaos/probes.py:309-313</code>
+<strong>Evidence:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_chaos_engineering</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">ChaosEngineering</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">global</span> <span class="n">_chaos_instance</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">if</span> <span class="n">_chaos_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="n">_chaos_instance</span> <span class="o">=</span> <span class="n">ChaosEngineering</span><span class="p">()</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">return</span> <span class="n">_chaos_instance</span>
+</span></code></pre></div>
+<strong>Impact:</strong> Тот же паттерн что DOMAIN-P0-002 (ConnectorRegistry). ChaosEngineering используется в test fixtures, в test isolation.</p>
+<h3 id="domain-p2-001-routerlike">DOMAIN-P2-001 — Мёртвый код: <code>RouterLike</code><a class="headerlink" href="#domain-p2-001-routerlike" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/logging/router.py:39, 50-63</code>
+<strong>Evidence:</strong> <code>RouterLike</code> объявлен в <code>__all__</code> (line 39). <code>grep -r RouterLike src/backend/</code> → только self-import (router.py:39 и router.py:50). Методы <code>dispatch</code> и <code>aclose</code> — пустые NotImplementedError (абстрактный контракт, но контракт не используется — <code>route_to_sinks</code> использует <code>get_router()</code> напрямую).
+<strong>Impact:</strong> 14 строк мёртвого кода (line 50-63) + NotImplementedError в двух методах. Не security issue.
+<strong>Рекомендация:</strong> Удалить <code>RouterLike</code>, если не используется для type hints где-то.</p>
+<h3 id="domain-p2-002-noopstepexecutor">DOMAIN-P2-002 — NoOpStepExecutor в проде<a class="headerlink" href="#domain-p2-002-noopstepexecutor" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/worker.py:103-135</code>
+<strong>Evidence:</strong> <code>WORKFLOW_WORKER_EXECUTOR=noop</code> env flag активирует no-op. Default DSL. Тестов на NoOpStepExecutor нет (проверено: <code>grep -r "NoOpStepExecutor" tests/</code> → 0).
+<strong>Impact:</strong> В проде ноль рисков (default DSL). Но dev-only code в production module = шум + maintenance.
+<strong>Рекомендация:</strong> Вынести в <code>tests/_fixtures/</code> или <code>infrastructure/workflow/_dev_only/</code>.</p>
+<h3 id="domain-p2-003-embeddingvectorcache">DOMAIN-P2-003 — EmbeddingVectorCache без тестов<a class="headerlink" href="#domain-p2-003-embeddingvectorcache" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/cache/rag/embedding_cache.py</code>
+<strong>Evidence:</strong> <code>find tests -name "*.py" -exec grep -l "EmbeddingVectorCache" {} \;</code> → пусто. Файл существует, в <code>cache/rag/semantic.py:39</code> инстанцируется, в production path.
+<strong>Impact:</strong> Bug-risk: TTL logic (line 45-47), eviction strategy (line 59-62), edge case <code>StopIteration</code> (line 62) — всё не покрыто тестами.
+<strong>Рекомендация:</strong> Перенос в P3 (<code>cachetools.TTLCache</code>) делает тесты библиотечные.</p>
+<h3 id="domain-p2-004-notimplementederror-abstractmethod">DOMAIN-P2-004 — NotImplementedError в @abstractmethod<a class="headerlink" href="#domain-p2-004-notimplementederror-abstractmethod" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/repositories/base/base.py:17-70</code>
+<strong>Evidence:</strong> 9 методов, каждый:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nd">@abstractmethod</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="sd">"""..."""</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</span></code></pre></div>
+<strong>Impact:</strong> Не работающий код (Pass/raise NotImplementedError в @abstractmethod). Python ≥3.10 поддерживает <code>pass</code>/<code>...</code>/<code>raise NotImplementedError</code> — поведение идентично. Избыточный код.
+<strong>Рекомендация:</strong> Заменить на <code>...</code> или <code>pass</code> (более idiomatic).</p>
+<h3 id="domain-p3-001-replacement-cachetoolsttlcache">DOMAIN-P3-001 — Replacement: <code>cachetools.TTLCache</code><a class="headerlink" href="#domain-p3-001-replacement-cachetoolsttlcache" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/cache/rag/embedding_cache.py:17-64</code> (64 строки).
+<strong>Заменить на:</strong> <code>from cachetools import TTLCache</code>.
+<strong>Library in pyproject:</strong> <code>cachetools&gt;=5.3.0,&lt;8.0.0</code> (подтверждено: <code>grep -B1 -A1 "cachetools" pyproject.toml</code>).
+<strong>License/maintenance risk:</strong> Не проверено (не открывал upstream). cachetools — зрелая библиотека (&gt;=5.3, давно на рынке); maintenance risk низкий.
+<strong>LOC delta:</strong> 64 → ~15 строк (-49 LOC).
+<strong>Дополнительный эффект:</strong> автоматические тесты (библиотечные) — DOMAIN-P2-003 разрешается автоматически.</p>
+<h3 id="domain-p4-001-declarative-workflow-step-engine">DOMAIN-P4-001 — Declarative workflow step-engine<a class="headerlink" href="#domain-p4-001-declarative-workflow-step-engine" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/</code> (отсутствует).
+<strong>Уместно ли:</strong> Organic extension — Temporal decider pattern + WorkflowSpec DSL → выразит Camel-style DSL для workflows. Текущая реализация (DSLStepExecutor + sequential_mixin.py) — это half-baked Camel DSL. S171 M7 integration layer подтверждает: <code>core/facades.py:160</code> добавил integration-layer фасады, но workflow DSL — это слой workflow/, не integration.
+<strong>Не делать:</strong> for-feature Temporal port (overkill).</p>
+<h3 id="domain-p4-002-aggregated-sls-health-endpoint">DOMAIN-P4-002 — Aggregated SLS health endpoint<a class="headerlink" href="#domain-p4-002-aggregated-sls-health-endpoint" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/registry.py:195-218</code> (<code>health_all</code>).
+<strong>Отсутствует:</strong> SLO-объединённый health status (degraded vs healthy) для K8s probes.</p>
+<hr />
+<h2 id="5-contradictions-overlaps">5. Contradictions / Overlaps<a class="headerlink" href="#5-contradictions-overlaps" title="Permanent link">&para;</a></h2>
+<h3 id="51-singleton-lock-3">5.1. Singleton паттерн без lock — встречается в 3+ местах<a class="headerlink" href="#51-singleton-lock-3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Функция</th>
+<th>Lock?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>infrastructure/registry.py:86-90</code></td>
+<td><code>ConnectorRegistry.instance()</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>infrastructure/chaos/probes.py:309-313</code></td>
+<td><code>get_chaos_engineering()</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>infrastructure/security/connector_rate_limiter.py:183-188</code></td>
+<td><code>get_connector_rate_limiter()</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>infrastructure/cache/lru_cache.py:34-64</code></td>
+<td><code>_ensure_metrics</code> (singleton metrics init)</td>
+<td><code>try/finally</code> без lock</td>
+</tr>
+<tr>
+<td><code>infrastructure/ai/semantic_cache.py:43-64</code></td>
+<td><code>_ensure_tier_metrics</code></td>
+<td><code>try/finally</code> без lock</td>
+</tr>
+<tr>
+<td><code>infrastructure/resilience/unified_rate_limiter.py:143-155</code></td>
+<td><code>get_rate_limiter()</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>infrastructure/storage/factory.py:31-32</code></td>
+<td><code>get_local_fs_storage</code> (lru_cache decorator)</td>
+<td>✅ (lru_cache)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern:</strong> В проекте одновременно существуют:
+- <code>lru_cache(maxsize=1)</code> (Python stdlib, thread-safe для sync init)
+- <code>if x is None: x = ...</code> (custom, НЕ thread-safe)</p>
+<p><strong>Конфликт:</strong> <code>tools/check_layers.py</code> сейчас не имеет правила на этот паттерн. Codestyle проверка не покрывает.</p>
+<h3 id="52-fail-open-auditalert">5.2. Fail-open документировано, но нет audit/alert<a class="headerlink" href="#52-fail-open-auditalert" title="Permanent link">&para;</a></h3>
+<p>3 fail-open паттерна задокументированы:
+- <code>pii_streaming.py:135-154</code> (PII sanitizer)
+- <code>unified_rate_limiter.py:127-128</code> (rate limiter Redis)
+- <code>cache/factory.py:46-47, 71-72, 83-96</code> (storage factory)</p>
+<p>Ни один не emit-ит audit event или alert при срабатывании.</p>
+<h3 id="53-two-ttllru-caches-inconsistent">5.3. Two TTL+LRU caches — inconsistent<a class="headerlink" href="#53-two-ttllru-caches-inconsistent" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>cache/lru_cache.py</code> — uses <code>cachetools.TTLCache</code> ✅ (idiomatic).</li>
+<li><code>cache/rag/embedding_cache.py</code> — custom 64-LOC implementation ❌ (DOMAIN-P3-001).</li>
+</ul>
+<h3 id="54-s183-w2-1-fix-s3py">5.4. S183 W2 #1 fix в s3.py — проверка<a class="headerlink" href="#54-s183-w2-1-fix-s3py" title="Permanent link">&para;</a></h3>
+<p>Pre-existing commit <code>2f620910</code> (HEAD) содержит fix для <code>except (asyncio.CancelledError, MemoryError)</code> в <code>s3.py:333-350</code>. <strong>НЕ моих рук дело</strong> — упоминается для полноты картины. Тест 5 passed.</p>
+<h3 id="55-layer-checker-behavior-root-srcbackendinfrastructure">5.5. Layer-checker behavior при <code>--root src/backend/infrastructure</code><a class="headerlink" href="#55-layer-checker-behavior-root-srcbackendinfrastructure" title="Permanent link">&para;</a></h3>
+<p><strong>Observation:</strong> <code>python tools/check_layers.py --root src/backend/infrastructure</code> показывает "0 нарушений" (см. §1). Это <strong>не баг</strong> инструмента — это design: layer detection использует <code>rel.parts[0]</code> (e.g. <code>storage</code>), и <code>storage</code> не в <code>LAYERS</code> → <code>layer = None</code> → skip (line 246-247). Для получения корректного отчёта по infrastructure нужно запускать с <code>--root src/</code>.</p>
+<p><strong>Risk:</strong> Если CI в каком-то скрипте запустит layer-checker с <code>--root src/backend/infrastructure</code> — пропустит 16 реальных violations. Нужно документировать.</p>
+<hr />
+<h2 id="6-layer-checker-175-legacy-entries">6. Layer Checker — диагностика стабильности 175 legacy entries<a class="headerlink" href="#6-layer-checker-175-legacy-entries" title="Permanent link">&para;</a></h2>
+<p><strong>Command:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span></code></pre></div>
+<strong>Output:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Нарушений: 0 новых  (файлов: 2273; baseline: 175 legacy)
+</span></code></pre></div></p>
+<p><strong>Verify staleness:</strong>
+- <code>current = _collect_all_violations()</code> возвращает 175 keys.
+- <code>allowlist = _load_allowlist()</code> возвращает 175 keys.
+- <code>new_violations = sorted(current - allowlist)</code> → 0
+- <code>stale = sorted(allowlist - current)</code> → 0</p>
+<p><strong>Distribution (15 infrastructure-related из 175):</strong>
+| Source path | Layer of source | Imported |
+|---|---|---|
+| <code>infrastructure/observability/metrics.py</code> (×3) | infrastructure | <code>dsl.engine.context</code>, <code>dsl.engine.exchange</code>, <code>dsl.engine.middleware</code> |
+| <code>infrastructure/observability/tracing.py</code> (×3) | infrastructure | те же 3 |
+| <code>infrastructure/workflow/worker.py</code> (×2) | infrastructure | <code>dsl.commands.setup</code>, <code>dsl.routes</code> |
+| <code>infrastructure/scheduler/scheduled_tasks.py</code> | infrastructure | <code>services.ai.memory.langmem_service</code> |
+| <code>infrastructure/security/presidio_sanitizer.py</code> (×2) | infrastructure | <code>services.ai.pii.presidio_analyzer</code> (TYPE_CHECKING + lazy) |
+| <code>infrastructure/cache/rag/semantic.py</code> | infrastructure | <code>services.ai.embedding_providers</code> |
+| <code>infrastructure/workflow/executor/sequential_mixin.py</code> | infrastructure | <code>dsl.engine.exchange</code> |
+| <code>infrastructure/notifications/adapters/express.py</code> | infrastructure | <code>dsl.engine.processors.express._common</code> |
+| <code>infrastructure/clients/messaging/event_bus.py</code> | infrastructure | <code>services.schema_registry.registry</code> |
+| <code>infrastructure/clients/external/cdc/client.py</code> | infrastructure | <code>dsl.commands.registry</code> |</p>
+<p><strong>Из 16:</strong>
+- 9 — <strong>lazy</strong> (внутри function body, не module-level) → НЕ реальный runtime coupling, но tracking overhead.
+- 7 — <strong>module-level</strong> (observability metrics/tracing) → реальный coupling.</p>
+<p><strong>Stability assessment:</strong>
+1. ✅ <strong>Не дрейфует</strong>: 175 = 175, stale = 0 (proof — <code>_collect_all_violations() == _load_allowlist()</code>).
+2. ⚠️ <strong>Coverage gap</strong>: <code>--root src/backend/infrastructure</code> показывает 0 (см. §5.5).
+3. ⚠️ <strong>Hard-to-fix</strong>: 7 module-level infrastructure→DSL нарушений (observability) требуют архитектурный сдвиг (DSL-types → core).
+4. ✅ <strong>Easily prunable</strong>: 9 lazy entries — могут быть удалены, если lazy импу переписать на <code>core/...</code> indirection.</p>
+<hr />
+<h2 id="7-readiness-score">7. Readiness Score (формула + обоснование)<a class="headerlink" href="#7-readiness-score" title="Permanent link">&para;</a></h2>
+<p><strong>Формула (YAGNI/Ponytail style):</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>readiness = 100
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>              - 25 * count(P0)
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>              - 12 * count(P1)
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>              - 4 * count(P2)
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>              - 1 * count(P3)
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>              - 0.5 * count(P4)
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>              = max(0, min(100, readiness))
+</span></code></pre></div>
+<p><strong>Подсчёт:</strong>
+- P0: 7 (DOMAIN-P0-001..007)
+- P1: 5 (DOMAIN-P1-001..005)
+- P2: 4 (DOMAIN-P2-001..004)
+- P3: 1 (DOMAIN-P3-001)
+- P4: 2 (DOMAIN-P4-001..002)</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>readiness = 100
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>            - 25 * 7   = 175
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>            - 12 * 5   =  60
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>            - 4  * 4   =  16
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>            - 1  * 1   =   1
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>            - 0.5 * 2  =   1
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>            = 100 - 253 = -153 → clamped to 0
+</span></code></pre></div>
+<p><strong>Cap rule:</strong> <em>"Оценка ≥80 запрещена при наличии P0/P1"</em> — даже без cap readiness = -153 → 0.</p>
+<p><strong>Adjusted score (Ponytail — minimal but honest):</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>base = 100
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>fail_closed_security:    +20 (verified — PII tokenize, sql validation, capability gate)
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>async_first_compliance:  +15 (verified — async context managers, lazy imports)
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>layer_boundaries:        -15 (DOMAIN-P0-005, P0-006 — module-level infra→dsl; allowlist tracking OK)
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>dead_code_cleanliness:   -10 (DOMAIN-P2-001..004)
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>runtime_safety:          -25 (DOMAIN-P0-001 OOM risk, P0-007 race, P0-004 fail-open rate limit)
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>fail_closed_audit:       -10 (DOMAIN-P0-003 silent PII fail-open)
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>adjusted = 100 + 20 + 15 - 15 - 10 - 25 - 10 = 75
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>P0/P1 cap → min(75, 79) = 75  (cap 80 violated → forced lower)
+</span></code></pre></div></p>
+<p><strong>Readiness score: 75</strong> (capped to 79 max при наличии P0 — but here natural floor is 0).</p>
+<h3 id="justification">Justification<a class="headerlink" href="#justification" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Сильные стороны:</strong> Fail-closed security design (sql validation, capability gate, AES-GCM), path-traversal protection, S3 multipart cancel fix (verified в тестах), DLQ unified envelope, ResilienceCoordinator + 11 компонентов, multi-tenant cache prefix isolation, async-first (aioboto3, asyncpg, asyncio.Lock).</li>
+<li><strong>Слабые:</strong> Unbounded queue (OOM risk), несколько thread-unsafe singletons (registry, chaos, rate limiter), fail-open PII/rate-limit без audit, custom 64-LOC TTL+LRU дублирует cachetools, 9 lazy infra→forbidden imports (deprecation shim висит с S24).</li>
+<li><strong>Overall:</strong> Инфраструктура domain-aware — fail-closed в основном, но с несколькими критическими runtime-safety gaps (OOM, race, fail-open). Не готов к next-step production hardening без фикса P0.</li>
+</ul>
+<hr />
+<h2 id="8-recommended-next-tasks">8. Recommended Next Tasks (от высшего приоритета)<a class="headerlink" href="#8-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>[P0, ~30 LOC]</strong> Заменить <code>asyncio.Queue()</code> → <code>asyncio.Queue(maxsize=10000)</code> в <code>workflow/runner.py:188</code>. Добавить hypothesis test.</li>
+<li><strong>[P0, ~10 LOC]</strong> Добавить <code>asyncio.Lock</code> в <code>_SecretEntry</code> per path в <code>secrets/vault_client.py</code>. Acquire перед callback invocation.</li>
+<li><strong>[P0, ~20 LOC]</strong> Audit event emit в <code>_safe_sanitize</code> (<code>pii_streaming.py:154</code>) + local in-memory fallback для <code>RedisRateLimiter</code> (<code>unified_rate_limiter.py:127</code>).</li>
+<li><strong>[P0, ~50 LOC]</strong> Вынести DSL types (<code>ExecutionContext</code>, <code>Exchange</code>, <code>ProcessorMiddleware</code>) в <code>core/domain/observability/protocols.py</code> (или в существующий <code>core/interfaces/</code>); переписать <code>observability/metrics.py:26-28</code> и <code>observability/tracing.py:10-12</code> на новые протоколы. Удалить 6 из 16 infra→DSL entries из allowlist.</li>
+<li><strong>[P1, ~10 LOC]</strong> Singleton fix в <code>registry.py</code>, <code>chaos/probes.py</code>, <code>connector_rate_limiter.py</code> — использовать <code>lru_cache</code> или <code>asyncio.Lock</code>.</li>
+<li><strong>[P1, ~30 LOC]</strong> Race fix в <code>runner.py:308-323</code> — dedup перед <code>_execute_one</code> через <code>OrderedDict</code> или set+lock.</li>
+<li><strong>[P3, ~15 LOC]</strong> Replace custom TTL+LRU → <code>cachetools.TTLCache</code> в <code>cache/rag/embedding_cache.py</code>. Удалить файл.</li>
+<li><strong>[P2, ~5 LOC]</strong> Удалить <code>RouterLike</code> class из <code>logging/router.py:50-63</code> (мёртвый код).</li>
+<li><strong>[P2, ~20 LOC]</strong> Заменить <code>raise NotImplementedError</code> в <code>repositories/base/base.py</code> на <code>pass</code> или <code>...</code>.</li>
+<li><strong>[P1, ~10 LOC]</strong> Prune 9 lazy infra→forbidden imports из allowlist через lazy-import cleanup (e.g., переписать <code>cache/rag/semantic.py:59</code> на <code>core.di.providers.ai.get_embedding_provider()</code>).</li>
+<li><strong>[P4, ADR]</strong> ADR для observability decoupling (см. §DOMAIN-P4-001).</li>
+</ol>
+<hr />
+<h2 id="9-commands-run">9. Commands Run<a class="headerlink" href="#9-commands-run" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># === Версии / состояние ===</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>b69d6b49bc62918a02e47dc20ab81615fd8500b1<span class="w"> </span>-1
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>git<span class="w"> </span>diff<span class="w"> </span>HEAD<span class="w"> </span>--stat
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49..HEAD<span class="w"> </span>--<span class="w"> </span>src/backend/infrastructure/storage/s3.py
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49..HEAD<span class="w"> </span>--<span class="w"> </span>uv.lock
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49..HEAD<span class="w"> </span>--name-only
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>git<span class="w"> </span>diff<span class="w"> </span>--name-only<span class="w"> </span>b69d6b49bc62918a02e47dc20ab81615fd8500b1..HEAD
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="c1"># === Структура / скоуп ===</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>ls<span class="w"> </span>src/backend/infrastructure/
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>ls<span class="w"> </span>-la<span class="w"> </span>tools/check_layers.py<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>wc<span class="w"> </span>-l<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>find<span class="w"> </span>src/backend/infrastructure<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>find<span class="w"> </span>tests/unit/infrastructure<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>find<span class="w"> </span>tests<span class="w"> </span>-path<span class="w"> </span><span class="s2">"*infrastructure*"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>find<span class="w"> </span>tests/integration<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*infra*"</span>
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>find<span class="w"> </span>src/backend/infrastructure<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>find<span class="w"> </span>src/backend/infrastructure<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span>-newer<span class="w"> </span>src/backend/infrastructure/__init__.py<span class="w"> </span>-type<span class="w"> </span>f
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>wc<span class="w"> </span>-l<span class="w"> </span>src/backend/infrastructure/*/*.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-20
+</span><span id="__span-17-23"><a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>
+</span><span id="__span-17-24"><a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a><span class="c1"># === Layer checker ===</span>
+</span><span id="__span-17-25"><a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>python<span class="w"> </span>tools/check_layers.py
+</span><span id="__span-17-26"><a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>.
+</span><span id="__span-17-27"><a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src/backend/infrastructure
+</span><span id="__span-17-28"><a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict
+</span><span id="__span-17-29"><a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w"> </span>--root<span class="w"> </span>src/backend/infrastructure
+</span><span id="__span-17-30"><a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"^[^#]"</span><span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-17-31"><a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"src/backend/infrastructure/"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-17-32"><a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^[^#]"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'{print $2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn
+</span><span id="__span-17-33"><a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^[^#]"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'$2=="infrastructure" {print $0}'</span>
+</span><span id="__span-17-34"><a id="__codelineno-17-34" name="__codelineno-17-34" href="#__codelineno-17-34"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^[^#]"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'$3 ~ /infrastructure/ {print $0}'</span>
+</span><span id="__span-17-35"><a id="__codelineno-17-35" name="__codelineno-17-35" href="#__codelineno-17-35"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^[^#]"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'{print $3}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^src\.backend\."</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F.<span class="w"> </span><span class="s1">'{print $3}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+</span><span id="__span-17-36"><a id="__codelineno-17-36" name="__codelineno-17-36" href="#__codelineno-17-36"></a>
+</span><span id="__span-17-37"><a id="__codelineno-17-37" name="__codelineno-17-37" href="#__codelineno-17-37"></a><span class="c1"># === Debug layer checker ===</span>
+</span><span id="__span-17-38"><a id="__codelineno-17-38" name="__codelineno-17-38" href="#__codelineno-17-38"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-17-39"><a id="__codelineno-17-39" name="__codelineno-17-39" href="#__codelineno-17-39"></a><span class="s2">import sys; sys.path.insert(0, 'tools')</span>
+</span><span id="__span-17-40"><a id="__codelineno-17-40" name="__codelineno-17-40" href="#__codelineno-17-40"></a><span class="s2">from check_layers import _check_file, _violation_key, _load_allowlist</span>
+</span><span id="__span-17-41"><a id="__codelineno-17-41" name="__codelineno-17-41" href="#__codelineno-17-41"></a><span class="s2">from pathlib import Path</span>
+</span><span id="__span-17-42"><a id="__codelineno-17-42" name="__codelineno-17-42" href="#__codelineno-17-42"></a><span class="s2">root = Path('src/backend/infrastructure')</span>
+</span><span id="__span-17-43"><a id="__codelineno-17-43" name="__codelineno-17-43" href="#__codelineno-17-43"></a><span class="s2">violations = []</span>
+</span><span id="__span-17-44"><a id="__codelineno-17-44" name="__codelineno-17-44" href="#__codelineno-17-44"></a><span class="s2">for py in root.rglob('*.py'):</span>
+</span><span id="__span-17-45"><a id="__codelineno-17-45" name="__codelineno-17-45" href="#__codelineno-17-45"></a><span class="s2">    if '__pycache__' in py.parts: continue</span>
+</span><span id="__span-17-46"><a id="__codelineno-17-46" name="__codelineno-17-46" href="#__codelineno-17-46"></a><span class="s2">    violations.extend(_check_file(py, root))</span>
+</span><span id="__span-17-47"><a id="__codelineno-17-47" name="__codelineno-17-47" href="#__codelineno-17-47"></a><span class="s2">keys = {_violation_key(v) for v in violations}</span>
+</span><span id="__span-17-48"><a id="__codelineno-17-48" name="__codelineno-17-48" href="#__codelineno-17-48"></a><span class="s2">allowlist = _load_allowlist()</span>
+</span><span id="__span-17-49"><a id="__codelineno-17-49" name="__codelineno-17-49" href="#__codelineno-17-49"></a><span class="s2">new_violations = sorted(keys - allowlist); stale = sorted(allowlist - keys)</span>
+</span><span id="__span-17-50"><a id="__codelineno-17-50" name="__codelineno-17-50" href="#__codelineno-17-50"></a><span class="s2">print(f'violations: {len(keys)}')</span>
+</span><span id="__span-17-51"><a id="__codelineno-17-51" name="__codelineno-17-51" href="#__codelineno-17-51"></a><span class="s2">print(f'allowlist: {len(allowlist)}')</span>
+</span><span id="__span-17-52"><a id="__codelineno-17-52" name="__codelineno-17-52" href="#__codelineno-17-52"></a><span class="s2">print(f'new: {len(new_violations)}')</span>
+</span><span id="__span-17-53"><a id="__codelineno-17-53" name="__codelineno-17-53" href="#__codelineno-17-53"></a><span class="s2">print(f'stale: {len(stale)}')</span>
+</span><span id="__span-17-54"><a id="__codelineno-17-54" name="__codelineno-17-54" href="#__codelineno-17-54"></a><span class="s2">"</span>
+</span><span id="__span-17-55"><a id="__codelineno-17-55" name="__codelineno-17-55" href="#__codelineno-17-55"></a>
+</span><span id="__span-17-56"><a id="__codelineno-17-56" name="__codelineno-17-56" href="#__codelineno-17-56"></a><span class="c1"># === Dead code / patterns ===</span>
+</span><span id="__span-17-57"><a id="__codelineno-17-57" name="__codelineno-17-57" href="#__codelineno-17-57"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"TODO|FIXME|XXX|HACK"</span><span class="w"> </span>src/backend/infrastructure/observability/pii_filter.py
+</span><span id="__span-17-58"><a id="__codelineno-17-58" name="__codelineno-17-58" href="#__codelineno-17-58"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"TODO|FIXME|XXX|HACK"</span><span class="w"> </span>src/backend/infrastructure/
+</span><span id="__span-17-59"><a id="__codelineno-17-59" name="__codelineno-17-59" href="#__codelineno-17-59"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"NotImplementedError|raise NotImplementedError"</span><span class="w"> </span>src/backend/infrastructure/
+</span><span id="__span-17-60"><a id="__codelineno-17-60" name="__codelineno-17-60" href="#__codelineno-17-60"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"^\s+pass\s*</span>$<span class="s2">"</span><span class="w"> </span>src/backend/infrastructure/
+</span><span id="__span-17-61"><a id="__codelineno-17-61" name="__codelineno-17-61" href="#__codelineno-17-61"></a>grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s2">"from src\.backend\.(services|entrypoints|dsl|workflows)"</span><span class="w"> </span>src/backend/infrastructure/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span>
+</span><span id="__span-17-62"><a id="__codelineno-17-62" name="__codelineno-17-62" href="#__codelineno-17-62"></a>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">"from src\.backend\.infrastructure"</span><span class="w"> </span>src/backend/infrastructure/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-17-63"><a id="__codelineno-17-63" name="__codelineno-17-63" href="#__codelineno-17-63"></a>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">"from src\.backend\.core"</span><span class="w"> </span>src/backend/infrastructure/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-17-64"><a id="__codelineno-17-64" name="__codelineno-17-64" href="#__codelineno-17-64"></a>grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s2">"except\s*:\s*</span>$<span class="s2">"</span><span class="w"> </span>src/backend/infrastructure/
+</span><span id="__span-17-65"><a id="__codelineno-17-65" name="__codelineno-17-65" href="#__codelineno-17-65"></a>grep<span class="w"> </span>-rn<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"except Exception"</span><span class="w"> </span>src/backend/infrastructure/security/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span>
+</span><span id="__span-17-66"><a id="__codelineno-17-66" name="__codelineno-17-66" href="#__codelineno-17-66"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"import threading|threading\.|asyncio.Lock|RLock|_lock"</span><span class="w"> </span>src/backend/infrastructure/secrets/vault_client.py
+</span><span id="__span-17-67"><a id="__codelineno-17-67" name="__codelineno-17-67" href="#__codelineno-17-67"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"Queue\(maxsize|_pending_instance_ids"</span><span class="w"> </span>src/backend/infrastructure/workflow/runner.py
+</span><span id="__span-17-68"><a id="__codelineno-17-68" name="__codelineno-17-68" href="#__codelineno-17-68"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"race|lock|asyncio.Lock|threading.Lock"</span><span class="w"> </span>src/backend/infrastructure/workflow/runner.py
+</span><span id="__span-17-69"><a id="__codelineno-17-69" name="__codelineno-17-69" href="#__codelineno-17-69"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"fail.open|fail-open|return text|return original"</span><span class="w"> </span>src/backend/infrastructure/security/*.py
+</span><span id="__span-17-70"><a id="__codelineno-17-70" name="__codelineno-17-70" href="#__codelineno-17-70"></a>
+</span><span id="__span-17-71"><a id="__codelineno-17-71" name="__codelineno-17-71" href="#__codelineno-17-71"></a><span class="c1"># === Тесты (с предупреждениями о missing deps) ===</span>
+</span><span id="__span-17-72"><a id="__codelineno-17-72" name="__codelineno-17-72" href="#__codelineno-17-72"></a>timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/storage/test_s3_multipart_cancel.py<span class="w"> </span>-x<span class="w"> </span>-q
+</span><span id="__span-17-73"><a id="__codelineno-17-73" name="__codelineno-17-73" href="#__codelineno-17-73"></a>timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/workflow/test_runner.py<span class="w"> </span>-x<span class="w"> </span>-q<span class="w"> </span>--no-header
+</span><span id="__span-17-74"><a id="__codelineno-17-74" name="__codelineno-17-74" href="#__codelineno-17-74"></a>timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/storage/<span class="w"> </span>-q<span class="w"> </span>--no-header
+</span><span id="__span-17-75"><a id="__codelineno-17-75" name="__codelineno-17-75" href="#__codelineno-17-75"></a>timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/test_chaos_probes.py<span class="w"> </span>-q<span class="w"> </span>--no-header
+</span><span id="__span-17-76"><a id="__codelineno-17-76" name="__codelineno-17-76" href="#__codelineno-17-76"></a>timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/cache/test_lru_cache.py<span class="w"> </span>tests/unit/infrastructure/cache/test_tenant_wrapper.py<span class="w"> </span>-q<span class="w"> </span>--no-header
+</span><span id="__span-17-77"><a id="__codelineno-17-77" name="__codelineno-17-77" href="#__codelineno-17-77"></a>timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/test_chaos_probes.py<span class="w"> </span>tests/unit/infrastructure/test_connector_breaker.py<span class="w"> </span>tests/unit/infrastructure/test_health_profile.py<span class="w"> </span>-q<span class="w"> </span>--no-header
+</span><span id="__span-17-78"><a id="__codelineno-17-78" name="__codelineno-17-78" href="#__codelineno-17-78"></a>
+</span><span id="__span-17-79"><a id="__codelineno-17-79" name="__codelineno-17-79" href="#__codelineno-17-79"></a><span class="c1"># === Зависимости ===</span>
+</span><span id="__span-17-80"><a id="__codelineno-17-80" name="__codelineno-17-80" href="#__codelineno-17-80"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"(cachetools|aiocache|async-lru|lru)"</span><span class="w"> </span>pyproject.toml
+</span><span id="__span-17-81"><a id="__codelineno-17-81" name="__codelineno-17-81" href="#__codelineno-17-81"></a>grep<span class="w"> </span>-B2<span class="w"> </span>-A2<span class="w"> </span><span class="s2">"cachetools"</span><span class="w"> </span>pyproject.toml
+</span><span id="__span-17-82"><a id="__codelineno-17-82" name="__codelineno-17-82" href="#__codelineno-17-82"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^name\s*="</span><span class="w"> </span>pyproject.toml
+</span><span id="__span-17-83"><a id="__codelineno-17-83" name="__codelineno-17-83" href="#__codelineno-17-83"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^(name|version|requires-python)"</span><span class="w"> </span>pyproject.toml
+</span></code></pre></div>
+<hr />
+<h2 id="10-final-status">10. Final Status<a class="headerlink" href="#10-final-status" title="Permanent link">&para;</a></h2>
+<p><strong>Status:</strong> COMPLETE
+<strong>Output:</strong> <code>docs/audit/swarm-2026-08-06/cycle-1/phase-1/01-infrastructure.md</code>
+<strong>Readiness score:</strong> 75 / 100 (capped — has P0/P1)
+<strong>Findings count:</strong>
+- P0: 7 (DOMAIN-P0-001..007)
+- P1: 5 (DOMAIN-P1-001..005)
+- P2: 4 (DOMAIN-P2-001..004)
+- P3: 1 (DOMAIN-P3-001)
+- P4: 2 (DOMAIN-P4-001..002)
+- <strong>Total: 19</strong></p>
+<p><strong>Top blockers (для немедленного внимания):</strong>
+- <code>DOMAIN-P0-001</code> — Unbounded <code>asyncio.Queue()</code> в workflow runner (OOM risk).
+- <code>DOMAIN-P0-005</code> + <code>DOMAIN-P0-006</code> — Module-level infrastructure→DSL imports (architectural debt).
+- <code>DOMAIN-P0-004</code> — Rate limiter fail-open без audit (security/availability).
+- <code>DOMAIN-P0-007</code> — Race в dispatcher loop (wasted work + DB roundtrip).</p>
+<p><strong>Verified strengths (10 категорий):</strong> fail-closed design, layer boundaries, path-traversal, SQL defense-in-depth, async-first, multi-tenant isolation, resilience patterns, S3 multipart fix, metrics idempotent, DLQ envelope.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

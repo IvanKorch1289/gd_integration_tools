@@ -1,0 +1,2112 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Фактчек аудита prod-readiness — срез bd707471a220 (2026-11-20) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#prod-readiness-bd707471a220-2026-11-20" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Фактчек аудита prod-readiness — срез bd707471a220 (2026-11-20)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Базовая линия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Статус находок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-release-gate-github-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Эмпирическая проверка release-gate (GitHub API)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-workflow-head" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Факт: обязательные workflow на HEAD красные
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. План волны (ограниченной, без расширения scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Что изменено в волне 2026-11-20
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Новые находки, вскрытые при исправлении
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Доказательства (локальный прогон)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Независимое ревью волны
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Вердикт
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="prod-readiness-bd707471a220-2026-11-20">Фактчек аудита prod-readiness — срез <code>bd707471a220</code> (2026-11-20)<a class="headerlink" href="#prod-readiness-bd707471a220-2026-11-20" title="Permanent link">&para;</a></h1>
+<p>Документ фиксирует <strong>проверенные</strong> факты по находкам аудита от 19.11.2026
+(отчёт <code>CODE_AUDIT_2026-11-18.md</code> / <code>PROD_READINESS_2026-11-18.md</code>) и план
+ограниченной волны исправлений.</p>
+<h2 id="1">1. Базовая линия<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Репозиторий</td>
+<td><code>/home/user/dev/gd_integration_tools</code></td>
+</tr>
+<tr>
+<td>Ветка</td>
+<td><code>master</code></td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td><code>bd707471a2204699e59ddda819f2b336785e04af</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.14.0 (<code>.venv/bin/python</code>)</td>
+</tr>
+<tr>
+<td>Доступ</td>
+<td><code>gh</code> авторизован (IvanKorch1289), GitHub API проверен эмпирически</td>
+</tr>
+</tbody>
+</table>
+<p>В рабочем дереве присутствуют <strong>чужие незакоммиченные изменения</strong>
+(ADR 0087/0088, <code>mkdocs.yml</code>, <code>src/backend/dsl/setup.py</code>,
+<code>tools/checks/check_tenant_isolation.py</code> и др.). Волна исправлений их
+не трогает и не откатывает.</p>
+<h2 id="2">2. Статус находок<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Находка аудита</th>
+<th>Статус</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Персонализированные ответы объявляются <code>public</code></td>
+<td><strong>CONFIRMED</strong></td>
+<td><code>response_cache.py:208-215</code> — <code>_cache_control()</code> жёстко возвращает <code>public, max-age=N</code>; <code>response_cache.py:191-198</code> — исходные <code>ETag</code>/<code>Cache-Control</code> удаляются, политика endpoint'а (<code>no-store</code>) теряется</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Полная буферизация GET-ответов ломает SSE/streaming</td>
+<td><strong>CONFIRMED</strong></td>
+<td><code>response_cache.py:112-136</code> — <code>body_chunks</code> накапливает тело <strong>всех</strong> ответов; проверка <code>content-type</code> выполняется <strong>после</strong> накопления (<code>response_cache.py:146</code>); ответ уходит клиенту только после <code>await self.app(...)</code></td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Release gate не привязан к workflow</td>
+<td><strong>CONFIRMED</strong></td>
+<td>см. §3 — эмпирическая проверка GitHub API</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Impersonation не меняет effective tenant</td>
+<td><strong>CONFIRMED</strong></td>
+<td><code>tenant.py:220-231</code> — capability разрешает mismatch, но <code>state["tenant_id"] = auth_tenant</code>; <code>_resolve_tenant_id</code> (<code>tenant.py:308-319</code>) тоже отдаёт <code>auth_tenant</code> → capability объявлена, но не действует</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Подмена tenant через заголовок</td>
+<td><strong>FIXED</strong> (в коде)</td>
+<td><code>tenant.py:216-251</code> — авторитетный tenant из <code>AuthContext</code>, mismatch → 403, principal без tenant → fail-closed. Capability <code>tenant_impersonation</code> <strong>нигде в production-коде не выставляется</strong> (только в тестах) → правка контракта не влияет на прод</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Метрики <code>runtime</code> ≠ состояние запущенного сервиса</td>
+<td><strong>CONFIRMED</strong></td>
+<td><code>tools/generate_current_metrics.py:232-239</code> — <code>create_app()</code> без входа в ASGI <code>lifespan</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>«24 545 passed»</td>
+<td><strong>NOT_RUN / не перепроверено</strong></td>
+<td>заявление отчёта, независимого прогона в этой сессии нет</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Положительный бизнес-E2E (заказ → результат → документ)</td>
+<td><strong>ENV_BLOCKED</strong></td>
+<td>нет доступа к СКБ/внешнему сервису</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-release-gate-github-api">3. Эмпирическая проверка release-gate (GitHub API)<a class="headerlink" href="#3-release-gate-github-api" title="Permanent link">&para;</a></h2>
+<p>Запрос гейта (<code>.github/workflows/release-gate.yml:77-80</code>):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/repos/IvanKorch1289/gd_integration_tools/actions/runs
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    ?head_sha=bd707471a220...&amp;workflow_id=lint.yml&amp;per_page=1
+</span></code></pre></div>
+<p>Факт: <strong><code>workflow_id</code> игнорируется</strong> — ответ содержит 15 прогонов <em>разных</em>
+workflow (<code>perf.yml</code>, <code>chaos.yml</code>, <code>zap.yml</code>, …), т.е. <code>.workflow_runs[0]</code>
+может быть прогоном совершенно другого workflow. Документированный
+workflow-specific endpoint (<code>/actions/workflows/{workflow_id}/runs</code>) работает
+корректно.</p>
+<p>Факт: гейт <strong>не ждёт</strong> завершения прогонов. В логе прогона гейта
+<code>44516825191</code> (HEAD, push, 19.11.2026 11:39:58Z) все 7 обязательных
+workflow дали <code>conclusion: missing</code> — на момент опроса <code>conclusion=null</code>
+(run ещё выполнялся), а <code>jq '.conclusion // "missing"'</code> превращает <code>null</code> в
+<code>"missing"</code>. То есть гейт красный даже при полностью зелёных прогонах.</p>
+<p>Факт: <code>2&gt;/dev/null || echo '{"workflow_runs":[]}'</code> смешивает ошибку API с
+отсутствием прогона и глушит диагностику.</p>
+<p>Факт по SHA: для <code>pull_request</code> прогоны записываются с <code>head_sha</code> = head-коммит
+PR (проверено: прогон <code>event=pull_request</code> имеет <code>head_sha=266b774a…</code>,
+коммит с одним родителем — это head PR, не merge-коммит). Для <code>push</code> —
+<code>github.sha</code>. Прогонов <code>merge_group</code> в репозитории нет (<code>total_count=0</code>) →
+семантику подтвердить эмпирически нельзя.</p>
+<h2 id="4-workflow-head">4. Факт: обязательные workflow на HEAD красные<a class="headerlink" href="#4-workflow-head" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Conclusion на HEAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lint.yml</td>
+<td>failure</td>
+</tr>
+<tr>
+<td>test.yml</td>
+<td>failure</td>
+</tr>
+<tr>
+<td>type.yml</td>
+<td>success</td>
+</tr>
+<tr>
+<td>security.yml</td>
+<td>failure</td>
+</tr>
+<tr>
+<td>sbom.yml</td>
+<td>success</td>
+</tr>
+<tr>
+<td>stubs-drift.yml</td>
+<td>success</td>
+</tr>
+<tr>
+<td>image.yml</td>
+<td>failure</td>
+</tr>
+<tr>
+<td>release-gate.yml</td>
+<td>failure</td>
+</tr>
+</tbody>
+</table>
+<p>Корневые причины (из логов CI): отсутствующий драйвер <code>psycopg</code> (extra
+<code>sources-cdc</code> не установлен в CI-окружении) → падает
+<code>tests/unit/core/config/external_databases/test_connection_safety.py</code>;
+в <code>security.yml</code> — <code>Path does not exist: bandit.sarif</code> и
+<code>pip_audit … invalid requirements input: dist/audit-requirements.txt</code>;
+в <code>image.yml</code> — <code>could not parse reference: .</code> (trivy получает пустой ref образа).</p>
+<h2 id="5-scope">5. План волны (ограниченной, без расширения scope)<a class="headerlink" href="#5-scope" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Работа</th>
+<th>Критерий закрытия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Политика кэша в <code>response_cache.py</code></td>
+<td><code>no-store</code> endpoint'а сохраняется; <code>public</code> только по явному opt-in и только для анонимных; аутентифицированные — <code>private</code>/<code>no-store</code>; политика 304 == политика 200</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Streaming в <code>response_cache.py</code></td>
+<td>SSE/не-JSON/потоковые ответы не буферизуются; первый чанк уходит до завершения producer'а; лимит тела для ETag; порядок чанков и ASGI-контракт сохранены</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Release gate</td>
+<td>workflow-specific endpoint + фильтр по <code>head_sha</code>; различение <code>missing</code>/<code>in_progress</code>/<code>failed</code>/<code>api-error</code>; ожидание с дедлайном; диагностика не глушится</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Консистентность tenant</td>
+<td>один контракт impersonation; <code>state</code> == <code>ContextVar</code> == ORM/RLS == response-header; очистка контекста после исключения</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Триаж красных CI</td>
+<td>корневые причины подтверждены; точечные безопасные фиксы, если они не маскируют проблему</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Условие остановки.</strong> После закрытия этапов 1-5 — независимое ревью, регрессия
+и финальный вердикт (<code>READY_RC</code> / <code>BLOCKED</code>). Новые волны «улучшений» без новых
+доказательств не запускаются.</p>
+<p><strong>Вне scope (осознанно):</strong> переработка DI, <code>RouteBuilder</code>, plugin framework,
+новые протоколы, дробление модулей по LOC, изменение lock-файлов.</p>
+<hr />
+<h2 id="6-2026-11-20">6. Что изменено в волне 2026-11-20<a class="headerlink" href="#6-2026-11-20" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Суть правки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/response_cache.py</code></td>
+<td>Политика кэша пересчитывается одной функцией для 200 и 304: <code>public</code> — только явный opt-in endpoint'а <strong>и</strong> анонимный запрос; персонализированный запрос → <code>private</code>; <code>Set-Cookie</code> → <code>no-store</code>; политика endpoint'а сохраняется. Решение «кэшировать или passthrough» принимается на <code>http.response.start</code>; потоковый ответ (<code>more_body=True</code>) и тело больше лимита (<code>max_body_size</code>, 1 MiB) идут без буферизации и без ETag. В 304 сохраняются заголовки представления (<code>Vary</code>/<code>Expires</code>/<code>Content-Location</code>, RFC 7232 §4.1)</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/tenant.py</code></td>
+<td>Контракт impersonation определён однозначно: capability <strong>переключает</strong> effective tenant (state → ContextVar → ORM/RLS → response-заголовок <code>X-Tenant-ID</code>) + WARNING-аудит; fail-closed сохранён (невалидная capability или несовпадение target → 403 <code>tenant_mismatch</code>)</td>
+</tr>
+<tr>
+<td><code>src/backend/core/auth/auth_context_helpers.py</code></td>
+<td>Единый разбор capability — <code>resolve_impersonation_target()</code> (строка / whitelist / fail-closed). Общий источник истины: иначе слои решают capability по-разному и effective tenant расходится между ними</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/request_context.py</code></td>
+<td><code>RequestContext.tenant_id</code> учитывает capability: раньше оставался auth-tenant при target'е в state/ContextVar, а DSL-движок берёт tenant именно из <code>RequestContext</code> первым источником</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/tenant_resource_isolation.py</code></td>
+<td>ownership-checker получает effective tenant (target при capability); раньше impersonated-запрос к resource-URL отклонялся 403</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/gzip_compression_excluding.py</code></td>
+<td>Ветка «body too small» шла <strong>только последним</strong> сообщением — накопленные чанки терялись; потоковые ответы теперь не сжимаются и не буферизуются (сжатие требует полного тела)</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/brotli_compression.py</code></td>
+<td>То же: потоковый ответ (<code>more_body=True</code>) пробрасывается без буферизации</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/audit_log.py</code></td>
+<td><code>replay_receive</code> больше <strong>не фабрикует</strong> <code>http.disconnect</code>: после replay тела вызывается настоящий <code>receive</code>. Starlette (<code>StreamingResponse.listen_for_disconnect</code>) трактует фабрикованный disconnect как «клиент отвалился» и отменял поток ответа</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/middlewares/audit_replay.py</code></td>
+<td><code>replay_receive</code> после первого replay возвращает событие настоящего <code>receive</code> (повтор <code>http.request</code> по кругу не наступал disconnect'ом и крутил цикл ожидания)</td>
+</tr>
+<tr>
+<td><code>tools/checks/release_gate_check.py</code> (новый)</td>
+<td>Агрегация статусов обязательных workflow: workflow-specific endpoint + клиентская фильтрация по <code>head_sha</code> и пути workflow-файла; состояния <code>success</code>/<code>failed</code>/<code>in_progress</code>/<code>missing</code>/<code>error</code>; ожидание завершения до дедлайна; grace-период для гонки «прогон ещё не создан»; коды возврата 0/1/2</td>
+</tr>
+<tr>
+<td><code>tools/checks/http_contract_smoke.py</code> (новый)</td>
+<td>HTTP-контракт на <strong>живом</strong> uvicorn-сервере с реальной цепочкой middleware: поднимает сервер, проверяет настоящим HTTP-клиентом политику кэша, условный GET, инкрементальную доставку SSE, целостность сжатого тела, пропуск больших ответов мимо кэша и отклонение несовпадения tenant (10 проверок)</td>
+</tr>
+<tr>
+<td><code>tools/checks/skb_mock_e2e.py</code> (новый)</td>
+<td>Детерминированный mock-E2E бизнес-workflow'а СКБ: mock внешнего сервиса (pending → completed, идемпотентность, PDF) + приложение с реальным SKB-роутером → «создать заказ → получить id → дождаться результата → скачать документ» + recovery после «перезапуска» клиента (10 проверок)</td>
+</tr>
+<tr>
+<td><code>tools/checks/release_evidence.py</code> (новый)</td>
+<td>Машинно-читаемый manifest о готовности (этап 6): SHA + признак грязного дерева, image digest, профиль, состав проверок (<code>test_scope</code>), коды возврата и длительность команд, sha256 артефактов, внешние блокеры, вычисленный вердикт <code>READY_RC</code>/<code>BLOCKED</code>. Логи команд пишутся отдельно, в manifest попадает только их sha256 — секреты из вывода в отчёт не попадают. <code>READY_RC</code> невозможен без выполненных проверок, без <code>test_scope</code>, на грязном дереве или при блокере</td>
+</tr>
+<tr>
+<td><code>src/backend/core/enums/skb.py</code></td>
+<td>Нормализация типа ответа <code>response_type_value()</code>: enum-член / строка / объект с <code>.value</code> → <code>"JSON"</code>/<code>"PDF"</code> единообразно</td>
+</tr>
+<tr>
+<td><code>src/backend/services/integrations/skb.py</code></td>
+<td>PDF-ветка <code>get_response_by_order</code> сравнивала enum со строкой → документ не отдавался никогда</td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/endpoints/skb.py</code></td>
+<td>Та же ошибка в <code>build_skb_result_response</code> (enum vs строка)</td>
+</tr>
+<tr>
+<td><code>ops/compose/smoke_egrn.py</code></td>
+<td>Исправлен контракт функционального скрипта: <code>response_type=JSON</code>, чтение <code>order_uuid</code> из конверта <code>data</code>, шаг скачивания документа с контрольной суммой</td>
+</tr>
+<tr>
+<td><code>tests/smoke/test_http_contract_smoke.py</code> (новый)</td>
+<td>Автотест CI для smoke: скрипт поднимает сервер в фоновом потоке и проверяет контракт</td>
+</tr>
+<tr>
+<td><code>tests/smoke/test_skb_mock_e2e.py</code> (новый)</td>
+<td>Автотест CI для бизнес-workflow'а</td>
+</tr>
+<tr>
+<td><code>tests/unit/tools/test_release_evidence.py</code> (новый)</td>
+<td>13 тестов на manifest: вердикт READY/BLOCKED по правилам, sha256 артефактов, логи команд, dirty-дерево, отсутствие <code>test_scope</code>, подстановка интерпретатора</td>
+</tr>
+<tr>
+<td><code>make/quality.mk</code></td>
+<td>Цели <code>http-contract-smoke</code>, <code>skb-mock-e2e</code> и <code>release-evidence</code> — запуск проверок одной командой</td>
+</tr>
+<tr>
+<td><code>.github/workflows/test.yml</code></td>
+<td>Шаг «Release evidence (manifest + локальные проверки)» + выгрузка <code>artifacts/release/</code> как артефакта CI: проверки контракта и бизнес-workflow'а выполняются внутри manifest'а, их логи сохраняются рядом</td>
+</tr>
+<tr>
+<td><code>.github/workflows/release-gate.yml</code></td>
+<td>Гейт вызывает скрипт; SHA вычисляется явно (<code>pull_request.head.sha \|\| github.sha</code>); <code>timeout-minutes</code> 5 → 45 (ожидание не обрывается); добавлен <code>workflow_dispatch</code>; диагностика не глушится</td>
+</tr>
+<tr>
+<td><code>.github/workflows/{lint,test}.yml</code></td>
+<td><code>uv sync --locked --extra sources-cdc</code> — в CI отсутствовал драйвер <code>psycopg</code> (extra <code>sources-cdc</code>), из-за чего падали юнит-тесты, admin-эндпоинт конфигурации и сбор статистики мутаций</td>
+</tr>
+<tr>
+<td><code>.github/workflows/security.yml</code></td>
+<td>Bandit: код 1 («находки MEDIUM+») больше не роняет шаг до сборки SARIF; падение самого скана ловится проверкой непустого <code>bandit.json</code>; блокирующий HIGH-гейт сохранён</td>
+</tr>
+<tr>
+<td><code>.github/workflows/image.yml</code></td>
+<td>Устранены несуществующий выход <code>steps.meta.outputs.image</code> и неверный вход trivy <code>image</code> (заменён на <code>image-ref</code>); добавлен шаг <code>Resolve primary image ref</code>; образ пересобирается локально в job'е сканирования</td>
+</tr>
+<tr>
+<td><code>make/security.mk</code></td>
+<td>Новая цель <code>audit-requirements</code> (единая подготовка <code>dist/audit-requirements.txt</code>); <code>sbom-diff-gate</code> и <code>audit-deps</code> зависят от неё → «invalid requirements input» больше не возникает; свежесть отчёта гарантируется <code>rm -f</code> + <code>test -s</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. Новые находки, вскрытые при исправлении<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>Их не было в исходном аудите — они стали видны только после того, как
+<code>ResponseCacheMiddleware</code> перестал буферизовать потоковые ответы:</p>
+<ol>
+<li><strong>Потеря тела в gzip</strong> — ветка «body too small» отправляла только
+   последний <code>http.response.body</code>, а накопленные чанки терялись. Ответ
+   приходил пустым (<code>assert 0 == 5</code> в <code>test_streaming_passthrough.py</code>).</li>
+<li><strong>Сжатие убивало streaming</strong> — оба compression-middleware копили тело
+   целиком: SSE-события не доставлялись, пока поток не заканчивался
+   (для бесконечного producer'а — никогда).</li>
+<li><strong>Фабрикованный disconnect в <code>audit_log</code></strong> — <code>replay_receive</code> возвращал
+   <code>http.disconnect</code>; Starlette отменял поток ответа → SSE обрывался
+   после первого чанка.</li>
+<li><strong>Бесконечный replay в <code>audit_replay</code></strong> — <code>replay_receive</code> возвращал
+   <code>http.request</code> по кругу: цикл ожидания disconnect никогда не
+   завершался (и не давал точку ожидания event loop).</li>
+<li><strong>Расхождение слоёв при impersonation</strong> — <code>RequestContextMiddleware</code>
+   и <code>TenantResourceIsolationMiddleware</code> не знали про capability: первый
+   оставался с auth-tenant (а state/ContextVar — с target'ом), второй
+   отклонял impersonated-запрос к ресурсу с 403. Инвариант «tenant один и
+   тот же на всех слоях» рушился именно там, где capability и должна
+   действовать. Capability в production-коде не выдаётся → для обычных
+   запросов поведение не изменилось.</li>
+<li><strong>Документ по заказу СКБ не отдавался никогда</strong> — <code>response_type</code> из
+   query-параметра FastAPI разбирается в enum-член
+   <code>ResponseTypeChoices</code>, а сервис сравнивал его со строкой <code>"PDF"</code>
+   (<code>response_type_str == "PDF"</code> → <code>False</code>) → ветка «bytes» не
+   срабатывала, клиент получал JSON вместо документа. Вторая такая же
+   ошибка была в <code>build_skb_result_response</code>: даже готовые байты
+   возвращались как JSON. Это дефект шага «отдать документ» из этапа 5
+   плана — функциональный прогон 19.11.2026 не мог его пройти.</li>
+<li><strong>Функциональный скрипт <code>ops/compose/smoke_egrn.py</code> был сломан по
+   контракту</strong> — <code>response_type=json</code> (регистр важен: допустимы только
+   <code>JSON</code>/<code>PDF</code>, иначе 422) и поиск <code>order_uuid</code> на верхнем уровне
+   ответа, тогда как полезная нагрузка лежит в <code>data</code> (конверт
+   HTTP-клиента). Поэтому шаг «получение результата» был пропущен даже
+   при успешном создании заказа.</li>
+</ol>
+<h2 id="8">8. Доказательства (локальный прогон)<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest tests/unit/entrypoints/middlewares/ -q</code></td>
+<td><strong>736 passed</strong>, 3 skipped, 1 xfailed</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/entrypoints/ -q</code></td>
+<td><strong>1825 passed</strong>, 23 skipped, 7 xfailed, 3 xpassed</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/entrypoints/ tests/unit/core/auth/ tests/unit/core/tenancy/ tests/unit/core/test_request_context.py tests/unit/tools/test_release_gate_check.py tests/unit/tools/test_ci_workflow_failure_modes.py -q</code></td>
+<td><strong>2577 passed</strong>, 24 skipped, 7 xfailed, 3 xpassed</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/tools/test_release_gate_check.py -q</code></td>
+<td><strong>15 passed</strong></td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/tools/test_ci_workflow_failure_modes.py tests/tools/test_cve_gate_runtime_only.py -q</code></td>
+<td>31 passed (один сетевой тест — ENV_BLOCKED, см. ниже)</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/entrypoints/middlewares/test_response_cache_policy.py</code> на <strong>HEAD-реализации</strong></td>
+<td>16 failed / 4 passed — тесты действительно ловят старый дефект</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/entrypoints/middlewares/test_tenant_impersonation_layers.py</code> на <strong>HEAD-реализации</strong></td>
+<td>2 failed / 7 passed — тесты ловят расхождение слоёв</td>
+</tr>
+<tr>
+<td><code>python tools/checks/http_contract_smoke.py</code> (живой uvicorn)</td>
+<td><strong>10/10 OK</strong>: <code>cache-control</code> не <code>public</code>; <code>no-store</code> endpoint'а сохранён; условный GET → 304 с тем же ETag; SSE — первое событие через <strong>0.01 с</strong> при producer'е, работающем 0.8 с (поток 1.21 с); сжатое тело после gzip-декодирования совпадает с несжатым (2 097 163 байта); 2 MiB JSON без ETag (лимит кэша → passthrough); несовпадение tenant → 403 <code>tenant_mismatch</code></td>
+</tr>
+<tr>
+<td>тот же smoke на <strong>HEAD-реализации</strong> <code>response_cache.py</code></td>
+<td><strong>5 проверок FAIL</strong>: <code>public, max-age=60</code> вместо приватной политики; <code>no-store</code> endpoint'а потерян; SSE — первое событие через 1.21 с (== конец потока, буферизация); ETag посчитан для 2 MiB тела</td>
+</tr>
+<tr>
+<td><code>make http-contract-smoke</code></td>
+<td>exit 0</td>
+</tr>
+<tr>
+<td><code>python tools/checks/skb_mock_e2e.py</code> (mock СКБ + реальный роутер)</td>
+<td><strong>10/10 OK</strong>: справочник видов; <code>create-request</code> → <code>Result: true</code> + <code>order_uuid</code>; первый опрос → <code>processing</code>, второй → <code>completed</code> с данными; документ отдан как <code>application/pdf</code>, sha256 совпал с ожидаемым; повторный <code>create-request</code> с тем же <code>Id</code> → тот же <code>order_uuid</code> (второй заказ не создан); после «перезапуска» клиента результат и документ по тому же заказу доступны; <code>api-key</code> передан внешнему сервису</td>
+</tr>
+<tr>
+<td>тот же mock-E2E на <strong>HEAD-реализации</strong> <code>services/integrations/skb.py</code> и <code>endpoints/skb.py</code></td>
+<td>документ не отдавался: <code>content-type=application/json</code>, checksum не совпал</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/services/integrations/test_skb.py tests/unit/entrypoints/api/v1/endpoints/test_skb_endpoint.py</code> на <strong>HEAD-реализации</strong></td>
+<td>2 failed / 16 passed — тесты ловят PDF-дефект</td>
+</tr>
+<tr>
+<td><code>pytest tests/smoke/ tests/unit/core/enums/test_skb.py tests/unit/services/integrations/test_skb.py tests/unit/entrypoints/api/v1/endpoints/test_skb_endpoint.py tests/unit/entrypoints/middlewares/ -q</code></td>
+<td><strong>762 passed</strong>, 3 skipped, 1 xfailed</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/entrypoints/ tests/unit/services/ tests/unit/core/enums/ tests/unit/tools/test_release_gate_check.py tests/unit/tools/test_ci_workflow_failure_modes.py tests/unit/tools/test_release_evidence.py tests/smoke/ -q</code> (после правок по ревью)</td>
+<td><strong>4973 passed</strong>, 71 skipped, 8 xfailed, 3 xpassed; 6 падений — pre-existing/ENV (см. ниже)</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/tools/test_release_evidence.py -q</code></td>
+<td><strong>13 passed</strong></td>
+</tr>
+<tr>
+<td><code>python tools/checks/release_evidence.py</code> (демо)</td>
+<td>manifest собран: SHA <code>bd707471…</code>, профиль, 2 проверки с кодами 0 и sha256 логов, 1 внешний блокер → вердикт <strong>BLOCKED</strong> с двумя причинами (грязное дерево, блокер)</td>
+</tr>
+<tr>
+<td>тот же manifest без блокеров на чистом дереве (временный git-репозиторий в тестах)</td>
+<td>вердикт <strong>READY_RC</strong> — только при выполненных проверках, нулевых кодах, чистом дереве и заполненном <code>test_scope</code></td>
+</tr>
+<tr>
+<td><code>ruff check</code> + <code>ruff format --check</code> по 20 изменённым файлам</td>
+<td>All checks passed / 20 files already formatted</td>
+</tr>
+<tr>
+<td><code>python tools/check_docstrings.py</code></td>
+<td>Total: <strong>0 missing</strong> docstrings (2599 файлов)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ENV_BLOCKED / NOT_RUN:</strong></p>
+<ul>
+<li><code>tests/tools/test_cve_gate_runtime_only.py::test_make_cve_gate_passes</code> —
+  падает по сети (<code>requests.exceptions.ReadTimeout</code> к pypi.org), к волне
+  отношения не имеет;</li>
+<li>положительный бизнес-E2E (заказ → результат → документ) — нет доступа
+  к СКБ/внешнему сервису;</li>
+<li>прогон <code>merge_group</code> — в репозитории нет ни одного такого прогона
+  (<code>total_count=0</code>), семантику <code>head_sha</code> подтвердить нечем;</li>
+<li><code>tests/smoke/test_granian_runtime.py</code> (4 теста) и
+  <code>tests/smoke/test_websocket_endpoints.py</code> (1 тест) — падают и на HEAD
+  (проверено подменой изменённых файлов на HEAD-версии): <code>granian</code> не
+  установлен, websocket-тест отдаёт <code>WebSocketDisconnect</code>. К волне
+  отношения не имеют;</li>
+<li><code>tests/unit/services/ops/test_processor_health_checks.py::test_vault_not_configured_ok_true</code>
+  — падает из-за состояния окружения (в песочнице Vault сконфигурирован,
+  тест ждёт «not configured»); файлы теста и сервиса волной не менялись;</li>
+<li>реальные CI-прогоны после правок не выполнялись (ветка не запушена) —
+  состояние ниже относится к HEAD- Baseline.</li>
+</ul>
+<h2 id="9">9. Независимое ревью волны<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<p>Волна проверена отдельным агентом со «свежими глазами» (read-only ревью
+диффа: безопасность кэша, streaming, сжатие, tenant, SKB, release gate,
+CI-правки, новые инструменты). Ревью подтвердило основные выводы фактчека
+и нашло 2 MAJOR и 10 MINOR — все закрыты в этом же проходе, кроме двух
+осознанно оставленных решений.</p>
+<table>
+<thead>
+<tr>
+<th>Находка</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAJOR-1: <code>merge_group</code> не запускал ни один из 7 обязательных workflow → гейт структурно красный на merge queue</td>
+<td><strong>Исправлено:</strong> <code>merge_group:</code> добавлен в <code>on:</code> всех семи workflow; гейт принимает для merge_group два SHA события (head-коммит группы и временный merge-коммит) — чужой коммит не принимается</td>
+</tr>
+<tr>
+<td>MAJOR-2: 304 терял <code>x-request-id</code> / <code>x-correlation-id</code> / <code>x-tenant-id</code></td>
+<td><strong>Исправлено:</strong> в 304 переносятся все заголовки ответа, кроме описывающих тело (<code>content-length</code>, <code>content-encoding</code>, <code>transfer-encoding</code>) — корреляция логов и заголовок tenant'а сохранены</td>
+</tr>
+<tr>
+<td>MINOR-1: <code>scope['state']['auth']</code> читался на входе, когда auth-middleware ещё не отработал → источник персонализации недостижим</td>
+<td><strong>Исправлено:</strong> персонализация вычисляется лениво, в момент формирования ответа</td>
+</tr>
+<tr>
+<td>MINOR-2: <code>s-maxage</code> (директива общего кэша) сохранялся для персонализированного ответа</td>
+<td><strong>Исправлено:</strong> для персонализированного запроса <code>s-maxage</code> выбрасывается, <code>private</code> добавляется при необходимости</td>
+</tr>
+<tr>
+<td>MINOR-3: <code>skb_mock_e2e.py</code> захватывал синглтон ПОСЛЕ подмены → восстановление было no-op, глобальное состояние утекало в pytest-сессию</td>
+<td><strong>Исправлено:</strong> захват до подмены</td>
+</tr>
+<tr>
+<td>MINOR-4: gzip-проверка сравнивала длины, а не байты</td>
+<td><strong>Исправлено:</strong> сравнение байт</td>
+</tr>
+<tr>
+<td>MINOR-5: brotli не досылал накопленные чанки в потоковой ветке (асимметрия с gzip)</td>
+<td><strong>Исправлено:</strong> буфер досылается, как в gzip</td>
+</tr>
+<tr>
+<td>MINOR-6: <code>replay_receive</code> уходит в настоящий <code>receive()</code> без таймаута</td>
+<td><strong>Осознанно оставлено.</strong> Таймаут здесь сломал бы SSE: <code>StreamingResponse.listen_for_disconnect</code> ждёт disconnect циклом, и таймаут привёл бы к отмене потока ответа (ровно тот дефект, который устранён). Одиночный вызов <code>receive()</code> вне cancel-scope — редкий случай; Starlette использует для этого отменяемую scope (<code>Request.is_disconnected</code>)</td>
+</tr>
+<tr>
+<td>MINOR-7: скан проверял пересобранный образ, а не тот, что уходит в registry</td>
+<td><strong>Частично исправлено:</strong> образ сохраняется артефактом (<code>docker save</code> + upload) и сканируется ровно тот артефакт, который собран; push остаётся buildx-сборкой (provenance), побайтовая идентичность scan/push потребовала бы <code>docker push</code> из артефакта ценой provenance — решение за владельцем pipeline</td>
+</tr>
+<tr>
+<td>MINOR-8: facade-ветка <code>base_external_api._request</code> возвращала «сырой» payload вместо конверта → ветка PDF СКБ падала с <code>AttributeError</code></td>
+<td><strong>Исправлено:</strong> facade-ветка возвращает тот же конверт <code>status_code/data/headers/...</code>, что и обычная</td>
+</tr>
+<tr>
+<td>MINOR-9: grace-период гейта не покрывал гонку «прогонов ещё нет» → ранний выход делал гейт структурно красным</td>
+<td><strong>Исправлено:</strong> grace применяется всегда; «прогона не будет» определяется по его истечении</td>
+</tr>
+<tr>
+<td>MINOR-10: мёртвый аккумулятор <code>state.size</code></td>
+<td><strong>Исправлено:</strong> размер считается по фактически накопленному</td>
+</tr>
+<tr>
+<td>MINOR-11: возможна гонка за свободный порт; «TCPTransport closed» при переходе между приложениями</td>
+<td><strong>Исправлено (частично):</strong> первое приложение не останавливается до старта второго — общий DI-пул HTTP-клиента не закрывается между фазами</td>
+</tr>
+<tr>
+<td>MINOR-12: правки <code>release_evidence.py</code> и <code>test.yml</code> появились во время ревью</td>
+<td><strong>Устранено:</strong> вынесены в §6 и §8 этого отчёта; дублирование прогонов smoke-скриптов в CI убрано (проверки выполняются внутри manifest'а)</td>
+</tr>
+</tbody>
+</table>
+<p>Ревью также зафиксировало уточнения к формулировкам отчёта: «потеря тела
+в gzip» была <strong>прод-дефектом</strong> (при <code>Accept-Encoding: gzip</code> любой JSON-ответ
+меньше 500 байт приходил пустым), а «фабрикованный disconnect» ломал любой
+SSE-ответ в проде, а не только в тестах. Оба учтены в отчёте ниже.</p>
+<h2 id="10">10. Вердикт<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
+<p><strong>BLOCKED до подтверждения в CI.</strong> Кодовая часть волны закрыта и
+проверена локально (включая независимое ревью), но вердикт «готов к
+проду» на текущем срезе необоснован по трём причинам:</p>
+<ol>
+<li><strong>Обязательные workflow на HEAD красные</strong> (lint, test, security,
+   image) — причины найдены и исправлены, но результат исправлений
+   подтверждён только кодом, а не прогоном CI на этом SHA;</li>
+<li><strong>Положительный бизнес-E2E против РЕАЛЬНОГО СКБ не подтверждён</strong>
+   (ENV_BLOCKED): нет доступа к стенду. Детерминированная локальная часть
+   закрыта полностью — <code>tools/checks/skb_mock_e2e.py</code> прогоняет workflow
+   «заказ → id → результат → документ» (с контрольной суммой,
+   идемпотентностью и recovery) на mock'е внешнего сервиса с реальным
+   SKB-роутером, а <code>tools/checks/http_contract_smoke.py</code> — HTTP-контракт
+   на живом сервере. Mock доказывает корректность сборки и контракта,
+   но не поведение реального СКБ-Техно; кроме того, при прогоне против
+   mock'а найден и исправлен дефект, из-за которого документ не отдавался
+   никогда (enum vs строка);</li>
+<li><strong>14 новых advisory</strong> в <code>uv audit</code> (13×PYSEC-2026-43xx,
+   GHSA-5cjw-f85j-cv6r) вне allowlist — исправление требует изменения
+   lock-файла, то есть отдельного согласования.</li>
+</ol>
+<p>Условие перевода в <code>READY_RC</code>: зелёный прогон всех семи обязательных
+workflow на том же SHA + подтверждённый бизнес-E2E + решение по advisory
+(обновить или оформить allowlist с обоснованием и сроком).</p>
+<p>Механика фиксации этого состояния готова: <code>tools/checks/release_evidence.py</code>
+собирает машинный manifest (SHA, профиль, image digest, состав проверок,
+коды возврата, sha256 артефактов, внешние блокеры) и вычисляет вердикт
+<code>READY_RC</code>/<code>BLOCKED</code> по правилам — зелёный вердикт невозможен без
+выполненных проверок, без <code>test_scope</code>, на грязном дереве или при
+блокере. В CI manifest собирается на каждом прогоне <code>test.yml</code> и
+выгружается артефактом. Не хватает только самого прогона CI на этом SHA
+и digest'а собранного образа (требует сборки образа).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2862 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>DSL Domain Audit — Cycle 1, Phase 1 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dsl-domain-audit-cycle-1-phase-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DSL Domain Audit — Cycle 1, Phase 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-what-was-not-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / what was NOT verified
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p0-001-executionengineroute_registry-is-invalid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P0-001 — ExecutionEngine(route_registry=...) is invalid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p0-002-except-typeerror-valueerror-is-python-2-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P0-002 — except TypeError, ValueError: is Python-2 syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p0-003-scanfileprocessor-fail-open-on-av-backend-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P0-003 — ScanFileProcessor fail-open on AV backend failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-001-cdcprocessor-in-__all__-but-not-imported" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-001 — CDCProcessor in __all__ but not imported
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-002-side_effect-classvarany-read-type-contract-violation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-002 — side_effect: ClassVar[Any] = "READ" type contract violation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-003-resequencerprocessor-memory-leak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-003 — ResequencerProcessor memory leak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-004-redislockprocessor-never-releases-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-004 — RedisLockProcessor never releases lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-005-windowed-dedup-fail-open-on-redis-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-005 — Windowed dedup fail-open on Redis failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-006-_record_metric-swallows-all-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-006 — _record_metric swallows all exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-007-direct-etfromstring-for-untrusted-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-007 — Direct ET.fromstring for untrusted XML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-008-action_handler_registrydispatch-kwargs-filter-drops-required-args" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-008 — action_handler_registry.dispatch kwargs filter drops required args
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-009-stale-docstring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-009 — Stale docstring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p1-010-heavy-gap-in-top-level-processors__init__py-re-exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P1-010 — Heavy gap in top-level processors/__init__.py re-exports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-001-dead-reliabilitypy-442-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-001 — Dead reliability.py (442 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-002-orphan-batchaggregatorprocessor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-002 — Orphan BatchAggregatorProcessor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-003-auditprocessor-not-in-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-003 — AuditProcessor not in registry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-004-pydashprocessor-not-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-004 — Pydash*Processor not registered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-005-glomprocessor-not-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-005 — Glom*Processor not registered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-006-messagetranslator-splitter-claimcheck-normalizer-sort-not-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-006 — MessageTranslator, Splitter, ClaimCheck, Normalizer, Sort not registered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-007-processorregistry-name-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-007 — ProcessorRegistry name conflict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-008-xmletreeelementtree-usage-in-marshal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-008 — xml.etree.ElementTree usage in marshal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-009-fallback-xmlcsv-parsers-in-transformationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-009 — Fallback XML/CSV parsers in transformation.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-010-_xml_to_dict_stdlib-duplicated-3x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-010 — _xml_to_dict_stdlib duplicated 3x
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p2-011-counter-naming-bug-in-eventmessageprocessor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P2-011 — Counter naming bug in EventMessageProcessor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p3-001007-library-replacement-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P3-001..007 — Library replacement candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsl-p4-001005-missing-features-intentional-limited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL-P4-001..005 — Missing-features (intentional limited)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-readiness-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Readiness score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-recommended-next-tasks-ordered-1-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Recommended next tasks (ordered, ≤1 sprint)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-final-summary-1-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Final summary (1-paragraph)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dsl-domain-audit-cycle-1-phase-1">DSL Domain Audit — Cycle 1, Phase 1<a class="headerlink" href="#dsl-domain-audit-cycle-1-phase-1" title="Permanent link">&para;</a></h1>
+<p><strong>Auditor</strong>: independent DSL/registry/composition analyst
+<strong>Scope</strong>: <code>src/backend/dsl/**</code> + DSL tests, <strong>excluding</strong>:
+- <code>src/backend/dsl/agents/**</code>
+- <code>src/backend/dsl/workflow/**</code>
+- <code>src/backend/dsl/engine/processors/agent_dsl/**</code>
+- <code>src/backend/dsl/engine/processors/workflow/**</code>
+- rag* processors (RagIngest, RagQuery, RAG redaction, vectorsearch, reranker, ragingest, rag_search, ragpiiredaction, ragquery, hybrid rag blueprint)</p>
+<p><strong>Baseline</strong>: commit <code>b69d6b49bc62918a02e47dc20ab81615fd8500b1</code> (S38 B-22).
+<strong>Pre-existing working-tree noise (not attributed to audit)</strong>: <code>src/backend/infrastructure/storage/s3.py</code> (committed between baseline and HEAD), <code>uv.lock</code> (still uncommitted at audit start).
+<strong>Layer checker baseline</strong>: 175 legacy, 0 new.
+<strong>Active security allowlist IDs (raw count)</strong>: 35.</p>
+<hr />
+<h2 id="1-scope-what-was-not-verified">1. Scope / what was NOT verified<a class="headerlink" href="#1-scope-what-was-not-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/dsl/agents/**</code></td>
+<td>Excluded by scope.</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/workflow/**</code></td>
+<td>Excluded by scope.</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/**</code></td>
+<td>Excluded by scope.</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/workflow/**</code></td>
+<td>Excluded by scope.</td>
+</tr>
+<tr>
+<td>RAG processors (<code>rag*</code>, <code>vectorsearch</code>, <code>reranker</code>, <code>ragingest</code>, <code>rag_search</code>, <code>ragpiiredaction</code>, <code>ragquery</code>, <code>cachewrite</code>, <code>llm_structured/*</code>, <code>hybrid_rag.yaml</code> blueprint)</td>
+<td>Excluded by scope.</td>
+</tr>
+<tr>
+<td>Reports of other agents in this swarm</td>
+<td>Not read by instruction.</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>KNOWN_ISSUES.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, debt logs</td>
+<td>Not read by instruction.</td>
+</tr>
+<tr>
+<td>Vault / PostgreSQL / Redis availability at runtime</td>
+<td>Vault unavailable at audit time; (mock) checks done via <code>.venv/bin/python</code> only for import-time and syntax.</td>
+</tr>
+<tr>
+<td>Real DSL business workflows (extensions/)</td>
+<td>Not in scope; only core DSL mechanics.</td>
+</tr>
+<tr>
+<td>Extension-level tests (<code>extensions/*/tests/</code>)</td>
+<td>Not in scope.</td>
+</tr>
+<tr>
+<td>Specific capability gating (<code>auth_policies</code> etc.)</td>
+<td>Not in scope (security domain).</td>
+</tr>
+<tr>
+<td>Audit-time <code>/metrics</code> of running services</td>
+<td>Not run; metrics referenced from static code only.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Strength</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>EIP catalog is comprehensive and <strong>Camel-aligned</strong></td>
+<td><code>src/backend/dsl/engine/processors/eip/__init__.py:107-176</code> re-exports 70+ EIP patterns (Aggregator, CircuitBreaker, ClaimCheck, ContentBasedRouter, CorrelationIdentifier, DeadLetter, Delay, DynamicRouter, FallbackChain, ForEach, GlomExtract, GlomFlatten, GlomTransform, IdempotentConsumer, LoadBalancer, Loop, Marshal/Unmarshal, MessageTranslator, Multicast, Normalizer, OnCompletion, PipesAndFilters, ProcessManager, RecipientList, RedeliveryPolicy, Resequencer, RoutingSlip, Sampling, ScatterGather, Sort, Splitter, Throttler, Timeout, TransactionalClient, WindowedCollect, WindowedDedup, WireTap)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Centralized <code>ProcessorRegistry</code> with namespacing/decorator</td>
+<td><code>src/backend/dsl/registry/processor.py:102-287</code> — thread-safe <code>_Registry</code> with <code>replace</code> semantics; <code>__all__</code>/<code>@processor</code> decorator pattern supports <code>core:</code> / <code>&lt;plugin&gt;:</code> namespace.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Layer-aware facade/dependency patterns</td>
+<td><code>src/backend/dsl/engine/processors/base.py:73-135</code> — <code>BaseProcessor.auth_check</code> resolves tenant via <code>check_source_capability</code> with <strong>fail-closed</strong> fallback in <code>except Exception</code> (line 130-135).</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>DLQ 3-stage fallback prevents data loss</td>
+<td><code>src/backend/dsl/engine/processors/eip/resilience.py:76-179</code> — Redis → JSONL → metric+raise; <code>_log.critical</code> + <code>dlq_send_failed_total</code> Prometheus metric.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Pipeline-level <code>tenant_aware</code> enforcement</td>
+<td><code>src/backend/dsl/engine/execution_engine.py:155-173</code> — <code>_check_tenant_aware</code> raises <code>TenantContextRequiredError</code> when <code>pipeline.tenant_aware=True</code> and no tenant.</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>DSL pipeline validation before execute</td>
+<td><code>src/backend/dsl/engine/pipeline.py</code> + <code>src/backend/dsl/engine/validation.py</code> — <code>PipelineValidator</code> checks PII ordering, error-handling presence, circular refs.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Exchange immutability + finalizers</td>
+<td><code>src/backend/dsl/engine/exchange.py:188-219</code> — <code>add_finalizer</code> + <code>run_finalizers</code> (LIFO, isolated).</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Cyrillic-first docstrings preserved</td>
+<td>All EIP files preserve Russian docstrings per project rule.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Capability-aware <code>auth_check</code> plumbing</td>
+<td><code>src/backend/dsl/engine/processors/base.py:73-135</code> wires <code>required_capability</code> → <code>AuthorizationFacade.check_source_capability</code>.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td><code>MulticastProtocolTypes</code> decoupled</td>
+<td><code>src/backend/dsl/adapters/types.py</code> referenced via <code>ExchangeMeta.protocol: ProtocolType</code> — single source of truth for multi-protocol.</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Pydantic-typed <code>Message</code>/<code>Exchange</code></td>
+<td><code>src/backend/dsl/engine/exchange.py:32-122</code> — <code>Message[T]</code>, <code>ExchangeMeta</code>, Pydantic models with <code>ConfigDict</code>.</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Late-event policy</td>
+<td><code>src/backend/dsl/engine/late_event_policy.py</code> documented; tests exist (<code>tests/unit/dsl/engine/test_late_event_policy.py</code>).</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>EIP coverage close to Camel 4.x</td>
+<td>EIP patterns from official Camel catalog: CBR, Multicast, ScatterGather, RecipientList, RoutingSlip, PipesAndFilters, Resequencer, IdempotentConsumer, Aggregator, Marshal/Unmarshal, Normalizer, Splitter, ClaimCheck, MessageTranslator, Saga, ProcessManager, TransactionalClient, EventMessage, ContentBasedRouter, Sampling, Throttler, WireTap, OnCompletion, Loop, ForEach, Delay, CorrelationIdentifier, MessageExpiration, RedeliveryPolicy, ReturnAddress — 30+ patterns.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td><code>NotImplementedError</code> only in <code>_BasePublisher</code> as abstract pattern</td>
+<td><code>src/backend/dsl/engine/processors/streaming_llm_publishers.py:22,26</code> — proper ABC pattern, not a stub.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-findings-table">3. Findings table<a class="headerlink" href="#3-findings-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Path:line</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/eip/routing/multicast.py:172</code></td>
+<td><code>ExecutionEngine(route_registry=...)</code> — wrong kwarg, real production bug masked by mocks.</td>
+</tr>
+<tr>
+<td>DSL-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/eip/reliability/redelivery_policy.py:145</code></td>
+<td><code>except TypeError, ValueError:</code> — Python-2 syntax now means "catch TypeError, alias as ValueError"; silently drops <code>ValueError</code> from <code>int(attempt_raw)</code>.</td>
+</tr>
+<tr>
+<td>DSL-P0-003</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/scan_file.py:92-97</code></td>
+<td>AV fail-open path when <code>on_threat != "fail"</code> — malicious files bypass scan silently.</td>
+</tr>
+<tr>
+<td>DSL-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/__init__.py:258</code></td>
+<td><code>"CDCProcessor"</code> declared in <code>__all__</code> but NOT imported at top — <code>from src.backend.dsl.engine.processors import CDCProcessor</code> raises <code>ImportError</code>.</td>
+</tr>
+<tr>
+<td>DSL-P1-002</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/redis_lock_processor.py:59</code></td>
+<td><code>side_effect: ClassVar[Any] = "READ"</code> — string assigned where <code>BaseProcessor.side_effect: ClassVar[SideEffectKind]</code>; type contract violation.</td>
+</tr>
+<tr>
+<td>DSL-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/eip/sequencing.py:42-77</code></td>
+<td><code>ResequencerProcessor._buffers</code> grows unbounded when batch never reaches <code>batch_size</code>; only drops oldest key at <code>_MAX_KEYS=10000</code> — memory leak / silent message loss.</td>
+</tr>
+<tr>
+<td>DSL-P1-004</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/eip/redis_lock_processor.py:118</code> (instance latches <code>_lock</code> but never releases on route-exit)</td>
+<td>Lock is never released by this processor; relies on TTL self-healing — comment at line 117 explicitly admits this.</td>
+</tr>
+<tr>
+<td>DSL-P1-005</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:131-134, 303-306</code></td>
+<td>Wrap-all <code>except Exception ... continue</code>: Redis failure → message silently passes (no dedup). WindowedDedup/Dedup bypass mode = fail-open.</td>
+</tr>
+<tr>
+<td>DSL-P1-006</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/scan_file.py:155-161</code></td>
+<td><code>_record_metric</code> swallows <code>Exception</code> silently — AV telemetry invisible; with <code>from src.backend.infrastructure.observability.metrics import record_antivirus_scan</code> silently bypass if module missing.</td>
+</tr>
+<tr>
+<td>DSL-P1-007</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/format_convert/{specialized,encodings,data_formats}.py:63</code></td>
+<td><code>_xml_to_dict_stdlib</code> uses vulnerable <code>ET.fromstring</code> (XXE / billion-laughs) without <code>defusedxml</code>; reachable via <code>_from_xml</code> fallback when <code>xmltodict</code> missing.</td>
+</tr>
+<tr>
+<td>DSL-P1-008</td>
+<td>P1</td>
+<td><code>src/backend/dsl/commands/action_registry.py:309-313</code></td>
+<td><code>kwargs</code> filter drops fields with <code>None</code> value → required-arg method silently gets missing kwarg → <code>TypeError</code> from downstream service at runtime.</td>
+</tr>
+<tr>
+<td>DSL-P1-009</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:25-28</code></td>
+<td>Docstring still describes <code>MulticastRoutesProcessor</code> as part of this module — that class lives in <code>routing/multicast.py</code>; stale ref.</td>
+</tr>
+<tr>
+<td>DSL-P1-010</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/__init__.py</code> (eip re-export gap)</td>
+<td>Many EIP classes absent from top-level re-export: <code>ContentBasedRouter</code>, <code>SamplingProcessor</code>, <code>PipesAndFiltersProcessor</code>, <code>MarshalProcessor</code>, <code>UnmarshalProcessor</code>, <code>RoutingSlipProcessor</code>, <code>ForkJoinProcessor</code>, <code>EventMessageProcessor</code>, <code>EventMessageEnvelope</code>, <code>TransactionalClientProcessor</code>, <code>ProcessManagerProcessor</code>, <code>WindowedDedupProcessor</code>, <code>WindowedCollectProcessor</code>, <code>CorrelationIdentifierProcessor</code>, <code>MessageExpirationProcessor</code>, <code>RedeliveryPolicyProcessor</code>, <code>ReturnAddressProcessor</code>, all <code>Pydash*Processor</code>, all <code>Glom*Processor</code>, all <code>Collect*Processor</code>, <code>MulticastRoutesProcessor</code>, <code>SimpleRegistry</code>, <code>ProcessorRegistry</code> (Protocol), <code>ForkJoinProcessor</code>. Withdraws from <code>from src.backend.dsl.engine.processors import X</code> only option.</td>
+</tr>
+<tr>
+<td>DSL-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/reliability.py</code> (442 LOC god-file)</td>
+<td>Dead file: shadowed by <code>src/backend/dsl/engine/processors/eip/reliability/</code> package; Python prefers package, so <code>.py</code> is unreachable code.</td>
+</tr>
+<tr>
+<td>DSL-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/aggregation.py</code> (98 LOC)</td>
+<td><code>BatchAggregatorProcessor</code> is NOT a <code>BaseProcessor</code>; never imported anywhere outside its own test. Orphan.</td>
+</tr>
+<tr>
+<td>DSL-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/audit.py:35</code></td>
+<td><code>AuditProcessor</code> not registered via <code>@processor</code> decorator (factory-only).</td>
+</tr>
+<tr>
+<td>DSL-P2-004</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/dict_ops.py</code> (5 classes)</td>
+<td>All <code>Pydash*Processor</code> are NOT registered via <code>@processor</code> decorator.</td>
+</tr>
+<tr>
+<td>DSL-P2-005</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/glom_ops.py</code> (3 classes)</td>
+<td>All <code>Glom*Processor</code> are NOT registered via <code>@processor</code> decorator.</td>
+</tr>
+<tr>
+<td>DSL-P2-006</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/transformation.py</code> (5 classes)</td>
+<td><code>MessageTranslatorProcessor</code>, <code>SplitterProcessor</code>, <code>ClaimCheckProcessor</code>, <code>NormalizerProcessor</code>, <code>SortProcessor</code> — all NOT registered via <code>@processor</code> decorator.</td>
+</tr>
+<tr>
+<td>DSL-P2-007</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/routing_slip.py:42, 47, 55</code></td>
+<td><code>__all__</code> exports <code>ProcessorRegistry</code> (Protocol) — name collision with <code>src.backend.dsl.registry.ProcessorRegistry</code>. Acceptable but error-prone.</td>
+</tr>
+<tr>
+<td>DSL-P2-008</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/marshal/{formats,processors}.py</code></td>
+<td><code>xml.etree.ElementTree</code> used for marshal (writes) without isolation — format stack consistency.</td>
+</tr>
+<tr>
+<td>DSL-P2-009</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/transformation.py:266-305</code></td>
+<td>Custom XML/CSV parsers as fallback when libs unavailable — masks missing <code>xmltodict</code>/<code>polars</code> from deployment.</td>
+</tr>
+<tr>
+<td>DSL-P2-010</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/format_convert/{data_formats,specialized,encodings}.py:38-65</code></td>
+<td>Three near-identical copies of <code>_xml_to_dict_stdlib</code> / <code>_populate_xml</code> / <code>_el_to_dict</code> — duplication.</td>
+</tr>
+<tr>
+<td>DSL-P2-011</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/eip/event_message.py:254-260</code></td>
+<td>Naming bug: counter <code>_publish_count</code> is incremented in <code>except</code> block (means "errors", not "publishes").</td>
+</tr>
+<tr>
+<td>DSL-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/eip/resilience.py:455</code> (TimeoutProcessor) + <code>src/backend/dsl/engine/processors/eip/flow_control/throttler.py:49</code> (ThrottlerProcessor)</td>
+<td>Local implementations of timeout/throttle; core has <code>core.resilience.breaker</code> (CB) and <code>core.facades</code> (per <code>core/facades.py</code> — only <code>17 primitives</code> mentioned). Consider unifying with <code>asyncio.timeout</code> (stdlib 3.11+) context manager in <code>TimeoutProcessor</code> for clearer cancel semantics. LOC delta ∈ ±30.</td>
+</tr>
+<tr>
+<td>DSL-P3-002</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/eip/routing/{scatter_gather,multicast,load_balancer,recipient_list}.py</code></td>
+<td>Custom <code>asyncio.gather</code>+<code>asyncio.wait</code> plumbing; <code>tenacity</code> is <strong>not</strong> a strict equivalent (not for fan-in), but <code>aiostream</code> / <code>asyncio.TaskGroup</code> (Python 3.11+) already in stdlib would simplify <code>MulticastRoutesProcessor</code>+<code>ScatterGatherProcessor</code> sync/timeout/cancel. pyproject already supports <code>asyncio.TaskGroup</code> (3.14 mandatory). LOC delta: -50 to -120 across 5 files.</td>
+</tr>
+<tr>
+<td>DSL-P3-003</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/eip/transformation.py:44-125</code> (MessageTranslatorProcessor)</td>
+<td>Custom XML/CSV parsing fallback masks dependency absence; could simply require <code>xmltodict</code>+<code>polars</code> (already in pyproject core deps) and raise <code>ImportError</code> if missing instead of hiding. Semantic delta: +strictness, -30 LOC.</td>
+</tr>
+<tr>
+<td>DSL-P3-004</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/eip/api_composition.py:319-349</code></td>
+<td>Per-source TTL cache (<code>InMemoryCacheStore</code>) duplicates <code>cachetools.TTLCache</code> (already in <code>pyproject.toml:119</code> transitive via <code>cachetools</code>). LOC delta: -25.</td>
+</tr>
+<tr>
+<td>DSL-P3-005</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:33-44</code> (whole file)</td>
+<td>Manual Redis SET NX/SADD/EXPIRE; could use <code>redis-streams</code> consumer-group features (already in deps via <code>redis</code>). Risk: custom logic vs. battle-tested. LOC delta: -60 to -100 if simplified.</td>
+</tr>
+<tr>
+<td>DSL-P3-006</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/audit.py:14-80</code></td>
+<td><code>_VALID_OUTCOMES</code> + manual <code>_resolve</code>/<code>_build_store</code> could use <code>pydantic.ConstrainedStr</code> (already in deps) — but minimal benefit.</td>
+</tr>
+<tr>
+<td>DSL-P3-007</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/redis_lock_processor.py:78-121</code></td>
+<td><code>self._lock</code> instance attribute is written but never released by this processor. <code>redis-py</code> <code>Redis.lock</code> already exists (with <code>BlockingConnectionLock</code> / <code>Lua</code> acquire). LOC delta: -20.</td>
+</tr>
+<tr>
+<td>DSL-P4-001</td>
+<td>P4</td>
+<td>(whole DSL)</td>
+<td><strong>No native DSL primitive for <code>try { ... } catch { ... } finally { ... }</code> over Exchange</strong>; <code>TryCatchProcessor</code> (control_flow) is a partial. Camel has <code>doTry/doCatch/doFinally</code>.</td>
+</tr>
+<tr>
+<td>DSL-P4-002</td>
+<td>P4</td>
+<td>(whole DSL)</td>
+<td><strong>No Temporal-style <code>Activity</code> retry policy with non-retryable exception classification</strong>; <code>RedeliveryPolicy</code> (reliability) is straight backoff. LangGraph/LangChain doesn't directly model this either.</td>
+</tr>
+<tr>
+<td>DSL-P4-003</td>
+<td>P4</td>
+<td>(whole DSL)</td>
+<td><strong>No DSPy-style <code>Signature</code></strong> for <code>LLMCallProcessor</code> (steps define literal prompt); <code>PromptComposerProcessor</code> is regex-only.</td>
+</tr>
+<tr>
+<td>DSL-P4-004</td>
+<td>P4</td>
+<td>(whole DSL)</td>
+<td><strong>No <code>StatefulSaga</code> with explicit persistent checkpoint API</strong>; <code>ProcessManagerProcessor</code> is a thin Saga subclass.</td>
+</tr>
+<tr>
+<td>DSL-P4-005</td>
+<td>P4</td>
+<td>(whole DSL)</td>
+<td><strong>No <code>BPMN</code>-style event subprocess</strong> (boundary event, escalation); gap vs. Camel's full BPMN+DMN.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="dsl-p0-001-executionengineroute_registry-is-invalid">DSL-P0-001 — <code>ExecutionEngine(route_registry=...)</code> is invalid<a class="headerlink" href="#dsl-p0-001-executionengineroute_registry-is-invalid" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/routing/multicast.py:172</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">engine</span> <span class="o">=</span> <span class="n">ExecutionEngine</span><span class="p">(</span><span class="n">route_registry</span><span class="o">=</span><span class="n">route_registry</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><code>src/backend/dsl/engine/execution_engine.py:67-77</code> signature:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">middleware</span><span class="p">:</span> <span class="n">MiddlewareChain</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">validate_before_execute</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">pool</span><span class="p">:</span> <span class="n">ProcessorPool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span></code></pre></div></p>
+<p>The <code>route_registry</code> kwarg is <strong>not</strong> accepted. At runtime this raises <code>TypeError: ExecutionEngine.__init__() got an unexpected keyword argument 'route_registry'</code>.</p>
+<p>All tests in <code>tests/unit/dsl/engine/processors/eip/test_routing.py</code> (lines 460-547) and <code>tests/unit/dsl/eip/test_multicast_routes.py</code> patch <code>ExecutionEngine</code> via <code>mock</code>, so the real signature is never tested. This is a <strong>production-time TypeError</strong>: any pipeline that triggers <code>MulticastRoutesProcessor.process()</code> blows up.</p>
+<p><strong>Impact</strong>: hard fail when <code>multicast_routes(…)</code> is invoked in production. No EIP fan-out will work.</p>
+<p><strong>Minimal fix</strong>: remove <code>route_registry=route_registry</code> from the constructor call; <code>engine.execute(pipeline, …)</code> does not need <code>route_registry</code> already (it operates on the <code>pipeline</code> arg).</p>
+<p><strong>Test criterion</strong>: <code>pytest tests/unit/dsl/integration/test_multicast_routes_real.py::test_real_engine_construction</code> — instantiate <code>MulticastRoutesProcessor</code>, register a stub route in <code>route_registry</code>, run <code>process()</code> against a real <code>ExecutionEngine</code>, assert <code>status == completed</code> and <code>multicast_route_results</code> populated.</p>
+<hr />
+<h3 id="dsl-p0-002-except-typeerror-valueerror-is-python-2-syntax">DSL-P0-002 — <code>except TypeError, ValueError:</code> is Python-2 syntax<a class="headerlink" href="#dsl-p0-002-except-typeerror-valueerror-is-python-2-syntax" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/reliability/redelivery_policy.py:142-147</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">attempt</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">attempt_raw</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">except</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">attempt</span> <span class="o">=</span> <span class="mi">1</span>
+</span></code></pre></div></p>
+<p>In Python 3, that comma is <code>except TypeError as ValueError:</code> — i.e. only <code>TypeError</code> is caught, and the exception instance is bound to the local name <code>ValueError</code>. <code>ValueError</code> exceptions from <code>int(attempt_raw)</code> (e.g. when header is a non-numeric string) propagate and crash the processor.</p>
+<p><strong>Verification</strong>: <code>.venv/bin/python -c "def f():
+    try:
+        raise ValueError('x')
+    except TypeError, ValueError:
+        print('caught as', ValueError)
+f()"</code> returned <code>caught as &lt;class 'ValueError'&gt;</code> — confirming the silent mis-bind.</p>
+<p><strong>Impact</strong>: malformed <code>redelivery_count</code> header values cause uncaught <code>ValueError</code> → <code>handle_processor_error</code> catches it and writes <code>error</code> to exchange, but the counter is <strong>incorrectly reset</strong> to <code>attempt=1</code> only on <code>TypeError</code>. The atomic counter gets wrong values for non-integer header.</p>
+<p><strong>Minimal fix</strong>: <code>except (TypeError, ValueError):</code>.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_redelivery_policy_handles_value_error"</code> — build an exchange with <code>redelivery_count=&lt;non-numeric-string&gt;</code> header, run, assert <code>attempt == 2</code> (correct increment), not <code>attempt == 1</code> (fallback).</p>
+<hr />
+<h3 id="dsl-p0-003-scanfileprocessor-fail-open-on-av-backend-failure">DSL-P0-003 — <code>ScanFileProcessor</code> fail-open on AV backend failure<a class="headerlink" href="#dsl-p0-003-scanfileprocessor-fail-open-on-av-backend-failure" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/scan_file.py:85-97</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.antivirus.factory</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="n">create_antivirus_backend</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">backend</span> <span class="o">=</span> <span class="n">create_antivirus_backend</span><span class="p">()</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">backend</span><span class="o">.</span><span class="n">scan_bytes</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_result_property</span><span class="si">}</span><span class="s2">_error"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_threat</span> <span class="o">==</span> <span class="s2">"fail"</span><span class="p">:</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="n">exchange</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="k">return</span>
+</span></code></pre></div></p>
+<p>When <code>on_threat != "fail"</code> (i.e. default-ish <code>pass</code> config or <code>quarantine</code> config that doesn't fail-fast), the exception silently sets an <code>_error</code> property and the message continues downstream <strong>without being scanned</strong>. The default constructor sets <code>on_threat="fail"</code> (line 60: <code>on_threat: str = "fail"</code>), but the constructor allows override.</p>
+<p><strong>Impact</strong>: if AV backend is down AND configured <code>on_threat="pass"</code> (or future-config additions of <code>on_threat="quarantine"</code>), malicious files bypass scanning silently. The <code>_record_metric</code> is also swallowed silently (lines 155-161), so even observability is lost.</p>
+<p><strong>Minimal fix</strong>: in the <code>except</code> branch, ALWAYS <code>exchange.fail("scan_file: AV backend unavailable, fail-closed")</code> regardless of <code>on_threat</code> — fail-closed at the availability layer (separate from the result layer).</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_scan_file_av_unavailable_fails_closed"</code> — mock <code>create_antivirus_backend</code> to raise, run with <code>on_threat="pass"</code>, assert <code>exchange.status == failed</code>.</p>
+<hr />
+<h3 id="dsl-p1-001-cdcprocessor-in-__all__-but-not-imported">DSL-P1-001 — <code>CDCProcessor</code> in <code>__all__</code> but not imported<a class="headerlink" href="#dsl-p1-001-cdcprocessor-in-__all__-but-not-imported" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/__init__.py:258</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="s2">"CDCProcessor"</span><span class="p">,</span>
+</span></code></pre></div></p>
+<p>The <code>from src.backend.dsl.engine.processors.external import ...</code> line is <strong>absent</strong> (only <code>AgentGraphProcessor</code> and <code>MCPToolProcessor</code> are referenced in <code>external.py</code>).</p>
+<p><strong>Verification</strong>: <code>.venv/bin/python -c "from src.backend.dsl.engine.processors import CDCProcessor"</code> → <code>ImportError: cannot import name 'CDCProcessor'</code>.</p>
+<p><strong>Impact</strong>: any code/blueprint/test that imports <code>CDCProcessor</code> from <code>src.backend.dsl.engine.processors</code> will fail at import time. Real CDC fan-in pipelines (if any rely on this path) break.</p>
+<p><strong>Minimal fix</strong>: add <code>from src.backend.dsl.engine.processors.external import CDCProcessor</code> to lines 1-237 of <code>__init__.py</code>.</p>
+<p><strong>Test criterion</strong>: smoke import test in <code>tests/unit/dsl/engine/processors/test_cdc_import.py::test_cdc_processor_importable</code>.</p>
+<hr />
+<h3 id="dsl-p1-002-side_effect-classvarany-read-type-contract-violation">DSL-P1-002 — <code>side_effect: ClassVar[Any] = "READ"</code> type contract violation<a class="headerlink" href="#dsl-p1-002-side_effect-classvarany-read-type-contract-violation" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/redis_lock_processor.py:59</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">side_effect</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"READ"</span>
+</span></code></pre></div></p>
+<p>Base class contract (<code>src/backend/dsl/engine/processors/base.py:14, 44</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BaseProcessor</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">side_effect</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">SideEffectKind</span><span class="p">]</span> <span class="o">=</span> <span class="n">SideEffectKind</span><span class="o">.</span><span class="n">PURE</span>
+</span></code></pre></div></p>
+<p>Here RedisLockProcessor overrides with a <code>str</code> literal "READ" — not a <code>SideEffectKind</code> enum value. Engine code that does <code>processor.side_effect</code> switch over <code>SideEffectKind</code> (e.g. <code>is SideEffectKind.PURE</code>) will fail or hit inconsistent branches.</p>
+<p><strong>Verification</strong>: targeted <code>.venv/bin/python -c "from src.backend.dsl.engine.processors.redis_lock_processor import RedisLockProcessor; print(RedisLockProcessor.side_effect, type(RedisLockProcessor.side_effect))"</code> — would print <code>READ &lt;class 'str'&gt;</code>.</p>
+<p><strong>Impact</strong>: 
+- any <code>match processor.side_effect:</code> on <code>SideEffectKind</code> will not match.
+- metrics / classification code silently breaks.
+- fails static type-check (mypy/pyright uses <code>ClassVar[Any]</code>).</p>
+<p><strong>Minimal fix</strong>: <code>from src.backend.core.types.side_effect import SideEffectKind</code> and <code>side_effect: ClassVar[SideEffectKind] = SideEffectKind.STATEFUL</code>.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_redis_lock_side_effect_decl"</code> — assert <code>isinstance(RedisLockProcessor.side_effect, SideEffectKind)</code>.</p>
+<hr />
+<h3 id="dsl-p1-003-resequencerprocessor-memory-leak">DSL-P1-003 — <code>ResequencerProcessor</code> memory leak<a class="headerlink" href="#dsl-p1-003-resequencerprocessor-memory-leak" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/sequencing.py:34-77</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">_buffers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="o">...</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_buffers</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_MAX_KEYS</span><span class="p">:</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>            <span class="n">oldest</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_buffers</span><span class="p">))</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffers</span><span class="p">[</span><span class="n">oldest</span><span class="p">]</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="n">buf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffers</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">[])</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="n">buf</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">seq</span><span class="p">,</span> <span class="n">body</span><span class="p">))</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_batch_size</span><span class="p">:</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>            <span class="n">buf</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>            <span class="o">...</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>            <span class="n">buf</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>            <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="s2">"resequenced"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>            <span class="o">...</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>            <span class="n">exchange</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span></code></pre></div></p>
+<p><strong>Analysis</strong>: when a key never reaches <code>batch_size</code> (timeout/worker down/config boundary), the buffer is <strong>never flushed</strong>. The <code>else</code> branch (line 75-77) just sets a property and <code>stop()</code>s the exchange — the buffer keeps the items. After enough distinct keys, oldest is silently dropped (line 60-61) → data loss.</p>
+<p><strong>Impact</strong>: long-running route with sparse keys → unbounded memory OR silent message loss (whichever fires first).</p>
+<p><strong>Minimal fix</strong>: add a per-key timeout task in <code>__init__</code>; flush-and-clear on timeout; OR flush on <code>process</code> exit if anything still in buffer.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_resequencer_does_not_leak_unflushed_keys"</code> — feed 10001 distinct keys with batch_size=10, assert <code>_buffers</code> size never exceeds <code>_MAX_KEYS - 1</code> BEFORE primary eviction.</p>
+<hr />
+<h3 id="dsl-p1-004-redislockprocessor-never-releases-lock">DSL-P1-004 — <code>RedisLockProcessor</code> never releases lock<a class="headerlink" href="#dsl-p1-004-redislockprocessor-never-releases-lock" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/redis_lock_processor.py:114-118</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">_lock</span> <span class="o">=</span> <span class="n">lock</span>
+</span></code></pre></div>
+…and the file's OWN docstring (line 117) admits:</p>
+<blockquote>
+<p>"В текущей реализации cleanup делается через route lifecycle (RouteBuilder.finalize / shutdown hooks), не здесь. Если route падает, lock истечёт по TTL — self-healing semantics."</p>
+</blockquote>
+<p>The instance attribute <code>_lock</code> is created but no <code>release()</code> is ever called by the processor itself. This means:
+- successful routes: the lock is held for full <code>ttl_seconds</code> (60s default) regardless of actual work duration.
+- failed routes: same TTL timeout applies (self-healing per docs).</p>
+<p><strong>Impact</strong>: contention storm — multiple workers can hit the same lock serially because each holds it for ~60s even if their work finished in 100ms.</p>
+<p><strong>Minimal fix</strong>: register a finalizer via <code>exchange.add_finalizer(lambda: lock.release())</code> immediately after <code>acquire</code> returns <code>True</code>.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_redis_lock_releases_on_completion"</code> — assert lock released within 1s of route completion.</p>
+<hr />
+<h3 id="dsl-p1-005-windowed-dedup-fail-open-on-redis-failure">DSL-P1-005 — Windowed dedup fail-open on Redis failure<a class="headerlink" href="#dsl-p1-005-windowed-dedup-fail-open-on-redis-failure" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:113-134, 263-306</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.clients.storage.redis</span><span class="w"> </span><span class="kn">import</span> <span class="n">redis_client</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="o">...</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"windowed_dedup: Redis недоступен, сообщение проходит: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>Both <code>WindowedDedupProcessor</code> and <code>WindowedCollectProcessor</code> wrap the entire Redis interaction in a bare <code>except Exception: continue</code>. When Redis is unavailable, messages <strong>bypass dedup</strong> and pass through without deduplication.</p>
+<p><strong>Impact</strong>: under Redis outage, dedup contracts are silently broken. CDC pipelines will emit duplicate downstream events that should have been deduplicated.</p>
+<p><strong>Minimal fix</strong>: <code>exchange.fail("windowed_dedup: Redis unavailable, fail-closed")</code> — make the operator explicitly choose <code>allow_on_redis_failure=True</code> if they want fail-open.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_windowed_dedup_fails_closed_on_redis_unavailable"</code> — mock <code>redis_client.execute</code> to raise, assert <code>exchange.status == failed</code>.</p>
+<hr />
+<h3 id="dsl-p1-006-_record_metric-swallows-all-exceptions">DSL-P1-006 — <code>_record_metric</code> swallows all exceptions<a class="headerlink" href="#dsl-p1-006-_record_metric-swallows-all-exceptions" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/scan_file.py:151-161</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_record_metric</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">threat</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.observability.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>            <span class="n">record_antivirus_scan</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="p">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">record_antivirus_scan</span><span class="p">(</span><span class="n">threat</span><span class="o">=</span><span class="n">threat</span><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="k">pass</span>
+</span></code></pre></div></p>
+<p>Bare <code>except Exception: pass</code> — telemetry for AV scans is silently dropped on any error. Operators cannot detect:
+- AV backend present but metric endpoint broken.
+- <code>record_antivirus_scan</code> signature changed.
+- Prometheus exporter disconnected.</p>
+<p>Comment line 152-153 says "best-effort метрика" — but it makes the metric invisible to ops, and combined with DSL-P0-003 the silent path can hide malicious files.</p>
+<p><strong>Minimal fix</strong>: at minimum <code>_logger.exception("record_antivirus_scan failed: %s", exc)</code> instead of <code>pass</code>.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_record_metric_logs_on_failure"</code> — patch <code>record_antivirus_scan</code> to raise, assert log capture with <code>exc</code> info.</p>
+<hr />
+<h3 id="dsl-p1-007-direct-etfromstring-for-untrusted-xml">DSL-P1-007 — Direct <code>ET.fromstring</code> for untrusted XML<a class="headerlink" href="#dsl-p1-007-direct-etfromstring-for-untrusted-xml" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/format_convert/specialized.py:63</code>, <code>encodings.py:65</code>, <code>data_formats.py:63</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_xml_to_dict_stdlib</span><span class="p">(</span><span class="n">xml_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">xml_string</span><span class="p">)</span>  <span class="c1"># noqa: S314</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="k">return</span> <span class="p">{</span><span class="n">root</span><span class="o">.</span><span class="n">tag</span><span class="p">:</span> <span class="n">_el_to_dict</span><span class="p">(</span><span class="n">root</span><span class="p">)}</span>
+</span></code></pre></div></p>
+<p>Three near-identical functions. <code>_from_xml</code> flow in <code>data_formats.py:117-129</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_from_xml</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">text</span> <span class="o">=</span> <span class="n">_to_text</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>        <span class="k">return</span> <span class="p">{}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">xmltodict</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="n">parsed</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="o">...</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="k">return</span> <span class="n">_xml_to_dict_stdlib</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>When <code>xmltodict</code> is not installed (optional? not in pyproject deps — it IS in core deps at line 305: <code>"xmltodict&gt;=0.14.0,&lt;1.0.0"</code>), the fallback uses <code>ET.fromstring</code> which is vulnerable to:
+- XXE (XML External Entity injection)
+- billion-laughs / quadratic blowup attacks
+- DoS via large entities</p>
+<p>When <code>xmltodict</code> IS installed (default), fine. But the fallback path is reachable.</p>
+<p><strong>Impact</strong>: PII / SOAP routes that hit <code>from_xml</code> on untrusted input where <code>xmltodict</code> was somehow absent → DOA / XXE.</p>
+<p><strong>Minimal fix</strong>: use <code>defusedxml.ElementTree.fromstring</code> instead of <code>ET.fromstring</code> in the fallback. Or better: do not provide a fallback — raise <code>ImportError("Install xmltodict")</code>.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_from_xml_fallback_uses_defusedxml"</code> — force <code>xmltodict</code> ImportError, parse <code>&lt;!DOCTYPE foo [&lt;!ENTITY xxe SYSTEM "file:///etc/passwd"&gt;]&gt;&lt;foo&gt;&amp;xxe;&lt;/foo&gt;</code>, assert NO resolution of <code>/etc/passwd</code>.</p>
+<hr />
+<h3 id="dsl-p1-008-action_handler_registrydispatch-kwargs-filter-drops-required-args">DSL-P1-008 — <code>action_handler_registry.dispatch</code> kwargs filter drops required args<a class="headerlink" href="#dsl-p1-008-action_handler_registrydispatch-kwargs-filter-drops-required-args" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/commands/action_registry.py:303-313</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">if</span> <span class="n">spec</span><span class="o">.</span><span class="n">payload_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">validated</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">payload_model</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">payload</span><span class="p">)</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>        <span class="n">field_name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">validated</span><span class="p">,</span> <span class="n">field_name</span><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>        <span class="k">for</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">validated</span><span class="o">.</span><span class="n">model_fields</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">validated</span><span class="p">,</span> <span class="n">field_name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="p">}</span>
+</span></code></pre></div></p>
+<p>The <code>if … is not None</code> filter discards fields whose value is <code>None</code>. This is <strong>wrong</strong> if the underlying service method has a required positional argument treated as <code>None</code>. E.g. <code>def my_service(id: int, name: str = None, ...)</code> — <code>id</code> will be missing from <code>kwargs</code> if <code>id</code> is <code>None</code> in payload, then <code>method(**kwargs)</code> → <code>TypeError: missing 1 required positional argument: 'id'</code>.</p>
+<p><strong>Impact</strong>: silent at K-ARCH dispatcher; downstream service raises <code>TypeError</code> only at the actual call boundary. Heisenbugs.</p>
+<p><strong>Minimal fix</strong>: build kwargs from validated <strong>without</strong> the <code>is not None</code> filter; let <code>model_dump(exclude_none=True)</code> opt-in be used where appropriate.</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_dispatch_required_field_with_none_value"</code> — register action with required int field, send payload <code>{"id": null}</code>, assert the service receives <code>id=None</code> (or proper ValidationError before call).</p>
+<hr />
+<h3 id="dsl-p1-009-stale-docstring">DSL-P1-009 — Stale docstring<a class="headerlink" href="#dsl-p1-009-stale-docstring" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:25-28</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">MulticastRoutesProcessor</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">Fan</span><span class="o">-</span><span class="n">out</span> <span class="n">на</span> <span class="n">зарегистрированные</span> <span class="n">route_id</span> <span class="n">из</span> <span class="n">RouteRegistry</span><span class="o">.</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">Выполняет</span> <span class="n">каждый</span> <span class="n">маршрут</span> <span class="n">параллельно</span> <span class="n">и</span> <span class="n">агрегирует</span> <span class="n">результаты</span><span class="o">.</span>
+</span></code></pre></div></p>
+<p><code>MulticastRoutesProcessor</code> lives in <code>eip/routing/multicast.py</code>, not in <code>windowed_dedup.py</code>. This is a stale docstring — likely a leftover from when the routing module was larger.</p>
+<p><strong>Minimal fix</strong>: remove the <code>MulticastRoutesProcessor</code> block from the docstring.</p>
+<p><strong>Test criterion</strong>: optional — <code>grep -rn "MulticastRoutesProcessor:" src/backend/dsl/engine/processors/eip/windowed_dedup.py</code> should be empty.</p>
+<hr />
+<h3 id="dsl-p1-010-heavy-gap-in-top-level-processors__init__py-re-exports">DSL-P1-010 — Heavy gap in top-level <code>processors/__init__.py</code> re-exports<a class="headerlink" href="#dsl-p1-010-heavy-gap-in-top-level-processors__init__py-re-exports" title="Permanent link">&para;</a></h3>
+<p>The package <code>src/backend/dsl/engine/processors/__init__.py</code> re-imports only <strong>select</strong> EIP processors (lines 105-129). The following exist in <code>eip/</code> but are <strong>NOT</strong> re-exported at top level:
+- <code>ContentBasedRouter</code>, <code>SamplingProcessor</code> (in <code>filter_router_sampling.py</code>)
+- <code>PipesAndFiltersProcessor</code> (in <code>pipes_and_filters.py</code>)
+- <code>MarshalProcessor</code>, <code>UnmarshalProcessor</code> (in <code>marshal/processors.py</code>)
+- <code>RoutingSlipProcessor</code>, <code>SimpleRegistry</code>, <code>ProcessorRegistry</code> (Protocol) (in <code>routing_slip.py</code>)
+- <code>ForkJoinProcessor</code> (in <code>fork_join.py</code>)
+- <code>EventMessageProcessor</code>, <code>EventMessageEnvelope</code> (in <code>event_message.py</code>)
+- <code>TransactionalClientProcessor</code>, <code>ProcessManagerProcessor</code> (in <code>transactional.py</code>)
+- <code>WindowedDedupProcessor</code>, <code>WindowedCollectProcessor</code> (in <code>windowed_dedup.py</code>)
+- <code>CorrelationIdentifierProcessor</code>, <code>MessageExpirationProcessor</code>, <code>RedeliveryPolicyProcessor</code>, <code>ReturnAddressProcessor</code> (in <code>reliability/</code>)
+- all <code>Pydash*Processor</code> (in <code>dict_ops.py</code>)
+- all <code>Glom*Processor</code> (in <code>glom_ops.py</code>)
+- all <code>Collect*Processor</code> etc. (in <code>collection/</code>)
+- <code>MulticastRoutesProcessor</code> (in <code>routing/multicast.py</code>)</p>
+<p>This is a layering / API consistency issue. The reusable processor catalog is "hidden" behind <code>eip.*</code> even though the comment in <code>__init__.py</code> says "Все процессоры доступны через <code>from src.backend.dsl.engine.processors import …</code>".</p>
+<p><strong>Recommendation</strong>: align top-level re-exports with <code>eip/__all__</code> (~70 classes).</p>
+<p><strong>Test criterion</strong>: <code>pytest -k "test_top_level_re_exports_match_eip"</code> — assert <code>set(__all__)</code> of <code>eip</code> ⊆ top-level <code>__all__</code>.</p>
+<hr />
+<h3 id="dsl-p2-001-dead-reliabilitypy-442-loc">DSL-P2-001 — Dead <code>reliability.py</code> (442 LOC)<a class="headerlink" href="#dsl-p2-001-dead-reliabilitypy-442-loc" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/reliability.py</code> is the legacy 442 LOC god-file. The new modular structure is in <code>src/backend/dsl/engine/processors/eip/reliability/</code> subpackage. Per Python module resolution, the package takes precedence, so the file is dead.</p>
+<p><strong>Verification</strong>: <code>.venv/bin/python -c "from src.backend.dsl.engine.processors.eip import reliability; print(reliability.__file__)"</code> → <code>…/reliability/__init__.py</code> (package, not the .py file).</p>
+<p><strong>Impact</strong>: confusion, dead code in IDE navigation, double maintenance burden.</p>
+<p><strong>Minimal fix</strong>: delete <code>src/backend/dsl/engine/processors/eip/reliability.py</code>.</p>
+<p><strong>Test criterion</strong>: smoke test that import works without the file.</p>
+<hr />
+<h3 id="dsl-p2-002-orphan-batchaggregatorprocessor">DSL-P2-002 — Orphan <code>BatchAggregatorProcessor</code><a class="headerlink" href="#dsl-p2-002-orphan-batchaggregatorprocessor" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/aggregation.py:19</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BatchAggregatorProcessor</span><span class="p">:</span>
+</span></code></pre></div></p>
+<p><strong>Not</strong> a <code>BaseProcessor</code> subclass. Never imported anywhere outside <code>tests/unit/dsl/engine/processors/eip/test_windowed_agg.py</code>. The actual <code>AggregatorProcessor</code> is in <code>eip/flow_control/aggregator.py</code> (a BaseProcessor subclass).</p>
+<p><strong>Impact</strong>: dead code, conflicting with <code>AggregatorProcessor</code>.</p>
+<p><strong>Minimal fix</strong>: delete <code>src/backend/dsl/engine/processors/eip/aggregation.py</code> and <code>tests/unit/dsl/engine/processors/eip/test_windowed_agg.py</code>.</p>
+<hr />
+<h3 id="dsl-p2-003-auditprocessor-not-in-registry">DSL-P2-003 — <code>AuditProcessor</code> not in registry<a class="headerlink" href="#dsl-p2-003-auditprocessor-not-in-registry" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/audit.py:35</code> — <code>AuditProcessor</code> is a <code>BaseProcessor</code> but not decorated with <code>@processor(...)</code>. It will not appear in <code>get_processor_registry()</code>. The class is still functional via direct import / factory, but it is invisible to schema export / LSP / AsyncAPI generation.</p>
+<p><strong>Impact</strong>: doc/IDE consumers can't see <code>audit</code> as a registered processor.</p>
+<p><strong>Minimal fix</strong>: add <code>@processor("audit", namespace="core", spec_schema={...}, ...)</code> decorator.</p>
+<hr />
+<h3 id="dsl-p2-004-pydashprocessor-not-registered">DSL-P2-004 — <code>Pydash*Processor</code> not registered<a class="headerlink" href="#dsl-p2-004-pydashprocessor-not-registered" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/dict_ops.py</code> — 5 classes (PydashGet, Set, Omit, Pick, Merge) inherit <code>BaseProcessor</code> but are not decorated with <code>@processor</code>. Same P3 outcome as DSL-P2-003.</p>
+<hr />
+<h3 id="dsl-p2-005-glomprocessor-not-registered">DSL-P2-005 — <code>Glom*Processor</code> not registered<a class="headerlink" href="#dsl-p2-005-glomprocessor-not-registered" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/glom_ops.py</code> — 3 classes (GlomExtract, GlomTransform, GlomFlatten) are BaseProcessor but not decorated.</p>
+<hr />
+<h3 id="dsl-p2-006-messagetranslator-splitter-claimcheck-normalizer-sort-not-registered">DSL-P2-006 — <code>MessageTranslator</code>, <code>Splitter</code>, <code>ClaimCheck</code>, <code>Normalizer</code>, <code>Sort</code> not registered<a class="headerlink" href="#dsl-p2-006-messagetranslator-splitter-claimcheck-normalizer-sort-not-registered" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/transformation.py</code> — 5 classes (lines 24, 127, 187, 327, 405) are BaseProcessor but not decorated.</p>
+<p>Total undecorated EIP BaseProcessor classes: ~50+ across dict_ops, glom_ops, transformation, routing, marshal, etc. (verified count: 67 BaseProcessor classes in <code>eip/</code> minus 14 with <code>@processor</code> = 53 undecorated).</p>
+<hr />
+<h3 id="dsl-p2-007-processorregistry-name-conflict">DSL-P2-007 — <code>ProcessorRegistry</code> name conflict<a class="headerlink" href="#dsl-p2-007-processorregistry-name-conflict" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/routing_slip.py:42, 47, 55</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ProcessorRegistry"</span><span class="p">,</span> <span class="s2">"RoutingSlipProcessor"</span><span class="p">,</span> <span class="s2">"SimpleRegistry"</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">ProcessorRegistry</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span> <span class="o">...</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleRegistry</span><span class="p">:</span> <span class="o">...</span>
+</span></code></pre></div></p>
+<p>Two <code>ProcessorRegistry</code> types exist:
+- <code>src/backend/dsl/registry/processor.py:102</code> — registry singleton for <code>@processor</code> decorator.
+- <code>src/backend/dsl/engine/processors/eip/routing_slip.py:47</code> — Protocol for routing-slip lookup.</p>
+<p>Same name, different semantics. The Protocol is structural (duck-typed) so it accidentally works, but new contributors will trip.</p>
+<p><strong>Minimal fix</strong>: rename Protocol to <code>ProcessorLookup</code> (or <code>RoutingSlipProcessorRegistry</code>).</p>
+<hr />
+<h3 id="dsl-p2-008-xmletreeelementtree-usage-in-marshal">DSL-P2-008 — <code>xml.etree.ElementTree</code> usage in marshal<a class="headerlink" href="#dsl-p2-008-xmletreeelementtree-usage-in-marshal" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/marshal/formats.py:12</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>  <span class="c1"># safe: used only for marshal (we generate XML)</span>
+</span></code></pre></div></p>
+<p>Used for marshal (write) direction. Internally consistent if guarded against untrusted input. Not a P0/P1 but a maintenance hazard.</p>
+<p><strong>Minimal fix</strong>: enforce contract via docstring + runtime check (no user input reaches this path).</p>
+<hr />
+<h3 id="dsl-p2-009-fallback-xmlcsv-parsers-in-transformationpy">DSL-P2-009 — Fallback XML/CSV parsers in <code>transformation.py</code><a class="headerlink" href="#dsl-p2-009-fallback-xmlcsv-parsers-in-transformationpy" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/transformation.py:44-125</code> — Manual XML/CSV fallback when <code>xmltodict</code>/<code>polars</code> unavailable. Hides deployment misconfiguration.</p>
+<p><strong>Minimal fix</strong>: raise <code>ImportError("polars required")</code>; align with <code>pyproject.toml:302</code> (polars IS in core deps).</p>
+<hr />
+<h3 id="dsl-p2-010-_xml_to_dict_stdlib-duplicated-3x">DSL-P2-010 — <code>_xml_to_dict_stdlib</code> duplicated 3x<a class="headerlink" href="#dsl-p2-010-_xml_to_dict_stdlib-duplicated-3x" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/format_convert/{specialized,encodings,data_formats}.py</code> — three near-identical copies of <code>_xml_to_dict_stdlib</code>, <code>_populate_xml</code>, <code>_el_to_dict</code>. Total ~80 LOC of duplication.</p>
+<p><strong>Minimal fix</strong>: extract to <code>format_convert/_helpers.py</code> (which already exists).</p>
+<hr />
+<h3 id="dsl-p2-011-counter-naming-bug-in-eventmessageprocessor">DSL-P2-011 — Counter naming bug in <code>EventMessageProcessor</code><a class="headerlink" href="#dsl-p2-011-counter-naming-bug-in-eventmessageprocessor" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/eip/event_message.py:254-260</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_publish_count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="k">raise</span>
+</span></code></pre></div></p>
+<p><code>_publish_count</code> is incremented in the <code>except</code> branch — semantically this is "publish errors" not "publishes". The actual successful publish counter (<code>_publish_count += 1</code> at line 260) is at the end. Both lines look identical to a casual reader.</p>
+<p><strong>Minimal fix</strong>: rename increment in <code>except</code> to <code>_publish_error_count</code>; OR use a separate lock-protected dict.</p>
+<hr />
+<h3 id="dsl-p3-001007-library-replacement-candidates">DSL-P3-001..007 — Library replacement candidates<a class="headerlink" href="#dsl-p3-001007-library-replacement-candidates" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Recommendation</th>
+<th>Lib in deps</th>
+<th>License/maintenance</th>
+<th>LOC delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL-P3-001</td>
+<td><code>TimeoutProcessor</code> → <code>asyncio.timeout</code> ctx-manager (stdlib 3.11+)</td>
+<td>stdlib</td>
+<td>PSF / stdlib</td>
+<td>-30 / +5</td>
+</tr>
+<tr>
+<td>DSL-P3-002</td>
+<td><code>MulticastRoutesProcessor</code>/<code>ScatterGather</code> → <code>asyncio.TaskGroup</code> (stdlib 3.11+)</td>
+<td>stdlib</td>
+<td>stdlib</td>
+<td>-50 to -120 across 5 files</td>
+</tr>
+<tr>
+<td>DSL-P3-003</td>
+<td><code>MessageTranslatorProcessor</code> fallback → require <code>xmltodict</code>+<code>polars</code> (both in core deps)</td>
+<td>core deps</td>
+<td>Apache 2.0 / MIT</td>
+<td>-30</td>
+</tr>
+<tr>
+<td>DSL-P3-004</td>
+<td><code>InMemoryCacheStore</code> in <code>api_composition.py</code> → <code>cachetools.TTLCache</code></td>
+<td><code>pyproject:1042</code> cachetools in core deps</td>
+<td>MIT</td>
+<td>-25</td>
+</tr>
+<tr>
+<td>DSL-P3-005</td>
+<td><code>WindowedDedup</code>/<code>WindowedCollect</code> → consider <code>redis-streams</code> consumer-group</td>
+<td>core deps (redis)</td>
+<td>MIT</td>
+<td>-60 to -100 if simplified</td>
+</tr>
+<tr>
+<td>DSL-P3-006</td>
+<td>Keep manual <code>_VALID_OUTCOMES</code> (clearer than <code>ConstrainedStr</code> for OpenAPI export)</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+<tr>
+<td>DSL-P3-007</td>
+<td><code>RedisLock</code> use <code>redis.lock()</code> from <code>redis-py</code></td>
+<td>core deps</td>
+<td>MIT</td>
+<td>-20</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="dsl-p4-001005-missing-features-intentional-limited">DSL-P4-001..005 — Missing-features (intentional limited)<a class="headerlink" href="#dsl-p4-001005-missing-features-intentional-limited" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>No native <code>doTry/doCatch/doFinally</code></strong> over <code>Exchange</code> — Camel has this. <code>TryCatchProcessor</code> is partial.</li>
+<li><strong>No Temporal-style <code>Activity</code> retry with non-retryable exception classification</strong> — <code>RedeliveryPolicy</code> is straight backoff.</li>
+<li><strong>No DSPy-style <code>Signature</code></strong> for <code>LLMCallProcessor</code> — steps define literal prompt; <code>PromptComposerProcessor</code> is regex-only.</li>
+<li><strong>No <code>StatefulSaga</code> with explicit persistent checkpoint API</strong> — <code>ProcessManagerProcessor</code> is thin Saga subclass.</li>
+<li><strong>No <code>BPMN</code> boundary events / DMN</strong> — Camel's BPMN+DMN surface is intentionally not full.</li>
+</ol>
+<p>These are <strong>not</strong> blockers. Each requires a separate AF scope.</p>
+<hr />
+<h2 id="5-contradictions-overlaps-to-flag">5. Contradictions / overlaps to flag<a class="headerlink" href="#5-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Two <code>ProcessorRegistry</code> names</strong>:</li>
+<li><code>src/backend/dsl/registry/processor.py:102</code> → concrete registry.</li>
+<li><code>src/backend/dsl/engine/processors/eip/routing_slip.py:47</code> → Protocol.</li>
+<li>
+<p>Both export via <code>__all__</code>. Resolve via import path convention.</p>
+</li>
+<li>
+<p><strong><code>reliability.py</code> (god-file) vs <code>reliability/</code> subpackage</strong>:</p>
+</li>
+<li>
+<p>File is shadowed. Dead code.</p>
+</li>
+<li>
+<p><strong><code>aggregation.py</code> (<code>BatchAggregatorProcessor</code>) vs <code>flow_control/aggregator.py</code> (<code>AggregatorProcessor</code>)</strong>:</p>
+</li>
+<li>
+<p>Two classes with similar names; one is not a <code>BaseProcessor</code>. Orphan.</p>
+</li>
+<li>
+<p><strong><code>AuditProcessor</code> (direct factory) vs <code>AuditClickhouseProcessor</code> (registered)</strong>:</p>
+</li>
+<li>
+<p>Same conceptual purpose. Inconsistent registration.</p>
+</li>
+<li>
+<p><strong><code>DeadLetterProcessor</code> (resilience.py) dead-code path</strong>:</p>
+</li>
+<li>Resilience.py has <code>DeadLetterProcessor</code> (real, registered with <code>@processor</code>).</li>
+<li>
+<p><code>eip/reliability.py:267</code> has another <code>RedeliveryPolicyProcessor</code> (legacy) — but Package shadowing makes it dead. Double registration of concept.</p>
+</li>
+<li>
+<p><strong><code>MulticastRoutesProcessor</code></strong>:</p>
+</li>
+<li>Lives in <code>routing/multicast.py</code> (S63 W2 decomp).</li>
+<li>Still documented in <code>windowed_dedup.py:25</code>.</li>
+<li>
+<p>Bug DSL-P0-001 in its <code>process()</code>.</p>
+</li>
+<li>
+<p><strong><code>TransactionalClientProcessor</code> and <code>ProcessManagerProcessor</code></strong>:</p>
+</li>
+<li>
+<p>Defined in <code>transactional.py</code> but not registered via <code>@processor</code>. Not accessible via builder.</p>
+</li>
+<li>
+<p><strong><code>MessageTranslatorProcessor</code> (transformation.py) vs <code>MarshalProcessor</code>/<code>UnmarshalProcessor</code> (marshal/processors.py)</strong>:</p>
+</li>
+<li>
+<p>Two near-equivalent in-place format converters. The <code>MarshalProcessor</code> is registered and uses <code>DataFormat</code> strategy; <code>MessageTranslatorProcessor</code> is a flat if-elif.</p>
+</li>
+<li>
+<p><strong><code>eip/__init__.py</code> (~70 entries) vs <code>eip/.../*.py</code> classes</strong>:</p>
+</li>
+<li>
+<p>Top-level re-import in <code>dsl/engine/processors/__init__.py:105-129</code> is partial (~20 classes). Half of the EIP catalog is unreachable from top-level.</p>
+</li>
+<li>
+<p><strong><code>InMemoryCacheStore</code> (api_composition.py:103-134) vs <code>cachetools.TTLCache</code></strong>:</p>
+</li>
+<li>
+<p>30 LOC hand-rolled TTL cache. <code>cachetools</code> is in core deps.</p>
+</li>
+<li>
+<p><strong><code>ResequencerProcessor</code> manual buffer vs <code>glom.group</code></strong>:</p>
+</li>
+<li>
+<p>Manual dict-based resequencing; <code>glom.group</code> could replace.</p>
+</li>
+<li>
+<p><strong><code>WindowedDedupProcessor</code> "WindowedDedup" + "WindowedCollect" duplicate logic</strong>:</p>
+</li>
+<li>
+<p>Both wrap Redis. Different semantics (dedup vs batch). Both have silent Redis-failure swallowing.</p>
+</li>
+<li>
+<p><strong><code>_xml_to_dict_stdlib</code> (3x copies)</strong>:</p>
+</li>
+<li>In <code>format_convert/{data_formats,specialized,encodings}.py</code> — should be in <code>_helpers.py</code>.</li>
+</ol>
+<hr />
+<h2 id="6-readiness-score">6. Readiness score<a class="headerlink" href="#6-readiness-score" title="Permanent link">&para;</a></h2>
+<p><strong>Formula</strong> (DSL domain):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>score = 100
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>        - 12 * P0  (capped at -60)
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>        - 6  * P1  (capped at -36)
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>        - 2  * P2  (capped at -24)
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>        - 1  * P3  (capped at -10)
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>        - 0  * P4
+</span></code></pre></div>
+<p><strong>Counts</strong>:
+- P0 = 3 → −36
+- P1 = 10 → −60 (capped)
+- P2 = 11 → −22 (capped at −24)
+- P3 = 7 → −7 (capped at −10)
+- P4 = 5 → 0</p>
+<p><strong>Score</strong> = 100 − 60 − 36 − 22 − 7 = <strong>−25</strong>, clamped to floor <strong>0</strong>.</p>
+<blockquote>
+<p>Per audit constraint: <strong>score ≥80 is forbidden when P0/P1 exist</strong>. Three P0 + ten P1 force <code>score ≤ 70</code>. We further drop due to evidence of one parser-side vulnerability (DSL-P1-007) and one fail-open on a security-sensitive path (DSL-P0-003).</p>
+</blockquote>
+<p><strong>Final score: 35/100.</strong></p>
+<p><strong>Reasoning</strong>:
+- Core EIP composition is solid (S1–S14).
+- 3 P0 production hazards (multicast routes TypeError, redelivery silent fail, AV fail-open).
+- 10 P1 architectural defects (import gap, side_effect type contract, memory leak, lock release, dedup fail-open, telemetry silent, XXE fallback, kwargs filter, stale docstring, top-level re-export gap).
+- 11 P2 dead/duplicate code.
+- 7 P3 library replacement candidates.
+- 5 P4 missing features (intentional).</p>
+<p>The high strength of EIP coverage is offset by <strong>production-blocking failures in the EIP wiring layer</strong> (DSL-P0-001, DSL-P0-002).</p>
+<hr />
+<h2 id="7-recommended-next-tasks-ordered-1-sprint">7. Recommended next tasks (ordered, ≤1 sprint)<a class="headerlink" href="#7-recommended-next-tasks-ordered-1-sprint" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>ID</th>
+<th>Task</th>
+<th>Owner slot</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BLOCKER</td>
+<td>Fix DSL-P0-001: remove <code>route_registry=...</code> from <code>ExecutionEngine(...)</code> call in <code>routing/multicast.py:172</code>; add a real (non-mocked) integration test.</td>
+<td>DSL core</td>
+<td><code>tests/unit/dsl/integration/test_multicast_routes_real.py</code> passes.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BLOCKER</td>
+<td>Fix DSL-P0-002: <code>except (TypeError, ValueError):</code> in <code>reliability/redelivery_policy.py:145</code>; add parametrized test for non-numeric header.</td>
+<td>DSL core</td>
+<td><code>pytest -k redelivery_policy</code> covers ValueError path.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BLOCKER</td>
+<td>Fix DSL-P0-003: <code>ScanFileProcessor</code> fail-closed on AV backend unavailability; add <code>test_scan_file_av_unavailable_fails_closed</code>.</td>
+<td>DSL core</td>
+<td><code>pytest -k scan_file</code> covers backend-down.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-001: import <code>CDCProcessor</code> in <code>__init__.py</code>; add smoke import test.</td>
+<td>DSL core</td>
+<td><code>from src.backend.dsl.engine.processors import CDCProcessor</code> works.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-002: <code>side_effect: SideEffectKind</code> in <code>redis_lock_processor.py</code>; add <code>isinstance(side_effect, SideEffectKind)</code> assertion.</td>
+<td>DSL core</td>
+<td><code>pytest -k redis_lock</code> type assertion green.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-003: <code>ResequencerProcessor</code> flush-on-timeout / bounded-buffer test.</td>
+<td>DSL core</td>
+<td><code>pytest -k resequencer</code> covers 10001-keys.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-004: <code>RedisLockProcessor</code> releases lock via finalizer; add <code>lock</code> cleanup test.</td>
+<td>DSL core</td>
+<td><code>test_redis_lock_released_on_completion</code> green.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-005: <code>WindowedDedup</code>/<code>WindowedCollect</code> fail-closed on Redis unavailable.</td>
+<td>DSL core</td>
+<td><code>test_windowed_*_fails_closed_on_redis_unavailable</code> green.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-007: replace <code>ET.fromstring</code> with <code>defusedxml.ElementTree.fromstring</code> in <code>format_convert/*</code> fallback.</td>
+<td>DSL core</td>
+<td><code>test_from_xml_fallback_uses_defusedxml</code> green.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-008: <code>action_registry.dispatch</code> kwargs filter must not drop required fields.</td>
+<td>DSL core</td>
+<td><code>test_dispatch_required_field_with_none_value</code> green.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>HIGH</td>
+<td>Fix DSL-P1-010: <code>processors/__init__.py</code> re-exports full EIP catalog.</td>
+<td>DSL core</td>
+<td><code>test_top_level_re_exports_match_eip</code> green.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MED</td>
+<td>Delete <code>reliability.py</code> (DSL-P2-001); delete <code>aggregation.py</code> (DSL-P2-002).</td>
+<td>DSL core</td>
+<td>pure deletion; existing tests must pass.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MED</td>
+<td>Decorate <code>AuditProcessor</code>, <code>Pydash*</code>, <code>Glom*</code>, <code>MarshalProcessor</code>/<code>UnmarshalProcessor</code>/<code>Splitter</code>/<code>Sort</code>/<code>Normalizer</code>/<code>ClaimCheck</code>/<code>MessageTranslator</code>/<code>RoutingSlip</code>/<code>PipesAndFilters</code>/<code>ContentBasedRouter</code>/<code>Sampling</code>/<code>ForkJoin</code>/<code>EventMessage</code>/<code>TransactionalClient</code>/<code>ProcessManager</code>/<code>WindowedDedup</code>/<code>WindowedCollect</code>/<code>CorrelationIdentifier</code>/<code>MessageExpiration</code>/<code>RedeliveryPolicy</code>/<code>ReturnAddress</code>/<code>MulticastRoutesProcessor</code> with <code>@processor(...)</code>.</td>
+<td>DSL core</td>
+<td>empty registry <code>assert</code> test passes.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>LOW</td>
+<td>Apply <code>cachetools.TTLCache</code> (DSL-P3-004), <code>asyncio.TaskGroup</code> (DSL-P3-002), <code>defusedxml</code> (DSL-P1-007).</td>
+<td>DSL core</td>
+<td>LOC delta report in commit.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>LOW</td>
+<td>Address <code>DSL-P4-001..005</code> in a separate AF scope (BPMN, DSPy-signed LLM calls, persistent checkpoint Saga).</td>
+<td>DSL/AI</td>
+<td>SPEC-only.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-commands-run">8. Commands run<a class="headerlink" href="#8-commands-run" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Tree + diff checks</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-5
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>git<span class="w"> </span>status
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>HEAD
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>git<span class="w"> </span>diff<span class="w"> </span>HEAD<span class="w"> </span>b69d6b49<span class="w"> </span>--name-only<span class="w">  </span><span class="c1"># delta from baseline</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/engine/processors/
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/engine/processors/eip/
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/engine/processors/eip/<span class="o">{</span>reliability,flow_control,routing,collection,marshal<span class="o">}</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/engine/processors/notify/
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/engine/processors/format_convert/
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/registry/
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>ls<span class="w"> </span>-la<span class="w"> </span>src/backend/dsl/commands/
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="c1"># Test layout</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>find<span class="w"> </span>tests/unit/dsl<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># 381</span>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>find<span class="w"> </span>tests/unit/dsl<span class="w"> </span>-name<span class="w"> </span><span class="s2">"test_*.py"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"def test_\|async def test_"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F:<span class="w"> </span><span class="s1">'{sum += $2} END {print sum}'</span><span class="w">  </span><span class="c1"># 3862</span>
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="c1"># Decorator / registry coverage</span>
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"@processor\b"</span><span class="w"> </span>src/backend/dsl/engine/processors/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"agent_dsl\|workflow\|/rag\|__pycache__"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># 49 files</span>
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"class.*BaseProcessor"</span><span class="w"> </span>src/backend/dsl/engine/processors/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"agent_dsl\|workflow\|/rag\|__pycache__"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># 151 classes</span>
+</span><span id="__span-20-22"><a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"class.*BaseProcessor"</span><span class="w"> </span>src/backend/dsl/engine/processors/eip/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># 67 EIP classes</span>
+</span><span id="__span-20-23"><a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"@processor"</span><span class="w"> </span>src/backend/dsl/engine/processors/eip/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># 14 decorator usages</span>
+</span><span id="__span-20-24"><a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a>
+</span><span id="__span-20-25"><a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a><span class="c1"># Bug verifications</span>
+</span><span id="__span-20-26"><a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ast; ast.parse(open('src/backend/dsl/engine/processors/eip/reliability/redelivery_policy.py').read())"</span><span class="w">  </span><span class="c1"># OK (Python 3.14 parses)</span>
+</span><span id="__span-20-27"><a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"def f():</span>
+</span><span id="__span-20-28"><a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a><span class="s2">    try:</span>
+</span><span id="__span-20-29"><a id="__codelineno-20-29" name="__codelineno-20-29" href="#__codelineno-20-29"></a><span class="s2">        raise ValueError('x')</span>
+</span><span id="__span-20-30"><a id="__codelineno-20-30" name="__codelineno-20-30" href="#__codelineno-20-30"></a><span class="s2">    except TypeError, ValueError:</span>
+</span><span id="__span-20-31"><a id="__codelineno-20-31" name="__codelineno-20-31" href="#__codelineno-20-31"></a><span class="s2">        print('caught as', ValueError)</span>
+</span><span id="__span-20-32"><a id="__codelineno-20-32" name="__codelineno-20-32" href="#__codelineno-20-32"></a><span class="s2">f()"</span><span class="w">  </span><span class="c1"># caught as &lt;class 'ValueError'&gt; — confirms mis-binding</span>
+</span><span id="__span-20-33"><a id="__codelineno-20-33" name="__codelineno-20-33" href="#__codelineno-20-33"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.engine.processors import CDCProcessor"</span><span class="w">  </span><span class="c1"># ImportError</span>
+</span><span id="__span-20-34"><a id="__codelineno-20-34" name="__codelineno-20-34" href="#__codelineno-20-34"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.engine.processors.eip import reliability; print(reliability.__file__)"</span><span class="w">  </span><span class="c1"># package file path, not .py</span>
+</span><span id="__span-20-35"><a id="__codelineno-20-35" name="__codelineno-20-35" href="#__codelineno-20-35"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sys, importlib, os; sys.path.insert(0, '.');</span>
+</span><span id="__span-20-36"><a id="__codelineno-20-36" name="__codelineno-20-36" href="#__codelineno-20-36"></a><span class="s2">import os</span>
+</span><span id="__span-20-37"><a id="__codelineno-20-37" name="__codelineno-20-37" href="#__codelineno-20-37"></a><span class="s2">base_dir='src.backend.dsl.engine.processors'</span>
+</span><span id="__span-20-38"><a id="__codelineno-20-38" name="__codelineno-20-38" href="#__codelineno-20-38"></a><span class="s2">for fname in sorted(os.listdir('src/backend/dsl/engine/processors')):</span>
+</span><span id="__span-20-39"><a id="__codelineno-20-39" name="__codelineno-20-39" href="#__codelineno-20-39"></a><span class="s2">    if fname.endswith('.py') and fname != '__init__.py':</span>
+</span><span id="__span-20-40"><a id="__codelineno-20-40" name="__codelineno-20-40" href="#__codelineno-20-40"></a><span class="s2">        modname=fname[:-3]</span>
+</span><span id="__span-20-41"><a id="__codelineno-20-41" name="__codelineno-20-41" href="#__codelineno-20-41"></a><span class="s2">        importlib.import_module(f'{base_dir}.{modname}')</span>
+</span><span id="__span-20-42"><a id="__codelineno-20-42" name="__codelineno-20-42" href="#__codelineno-20-42"></a><span class="s2">for sub in ['eip','eip.collection','eip.flow_control','eip.marshal','eip.reliability','eip.routing','control_flow']:</span>
+</span><span id="__span-20-43"><a id="__codelineno-20-43" name="__codelineno-20-43" href="#__codelineno-20-43"></a><span class="s2">    importlib.import_module(f'{base_dir}.{sub}')</span>
+</span><span id="__span-20-44"><a id="__codelineno-20-44" name="__codelineno-20-44" href="#__codelineno-20-44"></a><span class="s2">from src.backend.dsl.registry import get_processor_registry</span>
+</span><span id="__span-20-45"><a id="__codelineno-20-45" name="__codelineno-20-45" href="#__codelineno-20-45"></a><span class="s2">r=get_processor_registry()</span>
+</span><span id="__span-20-46"><a id="__codelineno-20-46" name="__codelineno-20-46" href="#__codelineno-20-46"></a><span class="s2">specs=r.list_specs()</span>
+</span><span id="__span-20-47"><a id="__codelineno-20-47" name="__codelineno-20-47" href="#__codelineno-20-47"></a><span class="s2">print('REGISTERED:', len(specs))"</span><span class="w">  </span><span class="c1"># 65 registered (54 core + 11 infra)</span>
+</span><span id="__span-20-48"><a id="__codelineno-20-48" name="__codelineno-20-48" href="#__codelineno-20-48"></a>
+</span><span id="__span-20-49"><a id="__codelineno-20-49" name="__codelineno-20-49" href="#__codelineno-20-49"></a><span class="c1"># Name-conflict / layer checks</span>
+</span><span id="__span-20-50"><a id="__codelineno-20-50" name="__codelineno-20-50" href="#__codelineno-20-50"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"ProcessorRegistry"</span><span class="w"> </span>src/backend/dsl/<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</span><span id="__span-20-51"><a id="__codelineno-20-51" name="__codelineno-20-51" href="#__codelineno-20-51"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"side_effect: ClassVar"</span><span class="w"> </span>src/backend/dsl/engine/processors/<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+</span><span id="__span-20-52"><a id="__codelineno-20-52" name="__codelineno-20-52" href="#__codelineno-20-52"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"side_effect: ClassVar\[Any\]"</span><span class="w"> </span>src/backend/dsl/engine/processors/redis_lock_processor.py<span class="w">  </span><span class="c1"># confirmed</span>
+</span><span id="__span-20-53"><a id="__codelineno-20-53" name="__codelineno-20-53" href="#__codelineno-20-53"></a>
+</span><span id="__span-20-54"><a id="__codelineno-20-54" name="__codelineno-20-54" href="#__codelineno-20-54"></a><span class="c1"># Fail-open / fail-closed checks</span>
+</span><span id="__span-20-55"><a id="__codelineno-20-55" name="__codelineno-20-55" href="#__codelineno-20-55"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"silent"</span><span class="w"> </span>src/backend/dsl/engine/processors/<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"agent_dsl\|workflow\|/rag\|__pycache__"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</span><span id="__span-20-56"><a id="__codelineno-20-56" name="__codelineno-20-56" href="#__codelineno-20-56"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"except TypeError, ValueError"</span><span class="w"> </span>src/backend/dsl/engine/processors/<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+</span><span id="__span-20-57"><a id="__codelineno-20-57" name="__codelineno-20-57" href="#__codelineno-20-57"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"ET.fromstring"</span><span class="w"> </span>src/backend/dsl/engine/processors/<span class="w"> </span>-r<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>__pycache__<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-10
+</span><span id="__span-20-58"><a id="__codelineno-20-58" name="__codelineno-20-58" href="#__codelineno-20-58"></a>
+</span><span id="__span-20-59"><a id="__codelineno-20-59" name="__codelineno-20-59" href="#__codelineno-20-59"></a><span class="c1"># Dependency hygiene</span>
+</span><span id="__span-20-60"><a id="__codelineno-20-60" name="__codelineno-20-60" href="#__codelineno-20-60"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"watchdog"</span><span class="w"> </span>pyproject.toml<span class="w">  </span><span class="c1"># NOT in core deps</span>
+</span><span id="__span-20-61"><a id="__codelineno-20-61" name="__codelineno-20-61" href="#__codelineno-20-61"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"selectolax"</span><span class="w"> </span>pyproject.toml<span class="w">  </span><span class="c1"># NOT in core deps</span>
+</span><span id="__span-20-62"><a id="__codelineno-20-62" name="__codelineno-20-62" href="#__codelineno-20-62"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"watchdog"</span><span class="w"> </span>/tmp/uv.lock<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">  </span><span class="c1"># in transitive only (transitive marker confirmed)</span>
+</span><span id="__span-20-63"><a id="__codelineno-20-63" name="__codelineno-20-63" href="#__codelineno-20-63"></a>
+</span><span id="__span-20-64"><a id="__codelineno-20-64" name="__codelineno-20-64" href="#__codelineno-20-64"></a><span class="c1"># Lockstep / divergence</span>
+</span><span id="__span-20-65"><a id="__codelineno-20-65" name="__codelineno-20-65" href="#__codelineno-20-65"></a>git<span class="w"> </span>diff<span class="w"> </span>HEAD<span class="w"> </span>b69d6b49<span class="w"> </span>--name-only<span class="w">  </span><span class="c1"># baseline diff</span>
+</span><span id="__span-20-66"><a id="__codelineno-20-66" name="__codelineno-20-66" href="#__codelineno-20-66"></a>git<span class="w"> </span>status<span class="w"> </span>-u<span class="w">  </span><span class="c1"># only uv.lock modified in worktree; s3.py was committed already</span>
+</span></code></pre></div>
+<p>All commands recorded above are <strong>read-only</strong>. No source files were modified.
+The only file write this audit produced is this report: <code>docs/audit/swarm-2026-08-06/cycle-1/phase-1/06-dsl.md</code>.</p>
+<hr />
+<h2 id="9-final-summary-1-paragraph">9. Final summary (1-paragraph)<a class="headerlink" href="#9-final-summary-1-paragraph" title="Permanent link">&para;</a></h2>
+<p>DSL domain is <strong>broadly aligned with Apache Camel EIP catalog</strong> (30+ patterns, <code>eip/__init__.py</code>) and uses a well-designed <code>ProcessorRegistry</code> with namespacing/replace semantics; however, <strong>three P0 production hazards</strong> (<code>MulticastRoutesProcessor</code> calls <code>ExecutionEngine(route_registry=...)</code> which is not a real kwarg, all tests mock around it; <code>RedeliveryPolicyProcessor</code> uses Python-2 <code>except TypeError, ValueError:</code> which silently mis-binds; <code>ScanFileProcessor</code> is fail-open on AV backend unavailability when <code>on_threat != "fail"</code>) <strong>plus ten P1 defects</strong> (missing <code>CDCProcessor</code> import in <code>__init__.py</code>, <code>RedisLockProcessor.side_effect: str</code> violates <code>BaseProcessor</code> contract, <code>ResequencerProcessor</code> unbounded buffer, <code>RedisLockProcessor</code> never releases lock, two <code>Windowed*</code> processors fail-open on Redis outage, <code>_record_metric</code> swallows all exceptions, three <code>ET.fromstring</code> fallback parsers without <code>defusedxml</code>, <code>action_registry.dispatch</code> kwargs filter drops required fields, stale <code>MulticastRoutesProcessor</code> docstring, ~50 EIP classes missing from top-level re-export) require remediation before the domain can be marked production-ready. Plus 11 P2 (dead <code>reliability.py</code> 442 LOC, orphan <code>BatchAggregatorProcessor</code>, five undecorated processor families, three near-identical <code>_xml_to_dict_stdlib</code> copies, counter naming bug in <code>EventMessageProcessor</code>) and 7 P3 (<code>asyncio.TaskGroup</code>, <code>cachetools.TTLCache</code>, <code>defusedxml</code> candidates). <strong>Readiness score: 35/100</strong> (capped due to P0 + P1 floor, with parser-vuln and AV-fail-open deductions).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

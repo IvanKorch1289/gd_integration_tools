@@ -1,0 +1,1858 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 6 / D-AUDIT-601 — SAML impersonation fix (SECURITY-P0-001) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-6-d-audit-601-saml-impersonation-fix-security-p0-001" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 6 / D-AUDIT-601 — SAML impersonation fix (SECURITY-P0-001)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Подход
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-reproduction-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Reproduction (до fix'а)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Fix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow после fix'а
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verification-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verification (после fix'а)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-diff-stat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Diff stat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-output-venvbinpython" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Тестовый output (.venv/bin/python)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Тестовый output (.venv/bin/python)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regression-suite-auth-security-middleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regression suite (auth + security + middleware)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preflight-exit-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preflight exit code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-per-task-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Что НЕ затронуто (per task constraints)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-honest-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Honest verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-6-d-audit-601-saml-impersonation-fix-security-p0-001">Cycle 6 / D-AUDIT-601 — SAML impersonation fix (SECURITY-P0-001)<a class="headerlink" href="#cycle-6-d-audit-601-saml-impersonation-fix-security-p0-001" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>Cycle:</strong> 6 — focused implementation phase
+<strong>Task ID:</strong> T-C6-01-SAML-IMP
+<strong>Plan ref:</strong> cycle-4 phase-1/02-security.md <code>SECURITY-P0-001</code>
+<strong>Docstring marker:</strong> <code>cycle-6/D-AUDIT-601</code></p>
+<hr />
+<h2 id="1">1. Подход<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Cycle-4 audit (см. <code>cycle-4/phase-1/02-security.md</code> § SECURITY-P0-001) обнаружил
+fail-OPEN CVE в <code>core/auth/auth_selector.py:_verify_saml</code> (lines 147-167):
+любой cookie <code>saml_session=&lt;anything&gt;</code> или header <code>X-SAML-Session-ID=&lt;anything&gt;</code>
+принимался как валидный principal, что давало <strong>impersonation через подделку
+cookie</strong> через <code>AuthRequiredMiddleware</code>.</p>
+<p>В соответствии с заданием выбран <strong>option (b)</strong> — fail-CLOSED через явный
+<code>logger.error</code> + <code>raise NotImplementedError("SAML verification not yet wired;
+use JWT instead")</code>. Pattern согласован с cycle-5 T-C5-02 (D-AUDIT-502
+SECURITY-P0-002 fix), где <code>validate_sql</code> также переведён в
+explicit-fail-closed при policy_override. Минимальные изменения: 1 файл
+modified, 3 файла added, +23/-7 LOC.</p>
+<hr />
+<h2 id="2-reproduction-fix">2. Reproduction (до fix'а)<a class="headerlink" href="#2-reproduction-fix" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">$</span> <span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncMock</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.middlewares.auth_required</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthRequiredMiddleware</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fake_receive</span><span class="p">():</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">return</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span><span class="s1">'http.request'</span><span class="p">,</span><span class="s1">'body'</span><span class="p">:</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span><span class="s1">'more_body'</span><span class="p">:</span><span class="kc">False</span><span class="p">}</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fake_send</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span> <span class="k">pass</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">scope</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span><span class="s1">'http'</span><span class="p">,</span><span class="s1">'method'</span><span class="p">:</span><span class="s1">'GET'</span><span class="p">,</span><span class="s1">'path'</span><span class="p">:</span><span class="s1">'/api/v1/protected'</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>             <span class="s1">'headers'</span><span class="p">:[(</span><span class="sa">b</span><span class="s1">'cookie'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'saml_session=ATTACKER_FAKE_SESSION_ID'</span><span class="p">)],</span> <span class="s1">'state'</span><span class="p">:{}}</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">mw</span> <span class="o">=</span> <span class="n">AuthRequiredMiddleware</span><span class="p">(</span><span class="n">app</span><span class="o">=</span><span class="n">AsyncMock</span><span class="p">())</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">await</span> <span class="n">mw</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="n">fake_receive</span><span class="p">(),</span> <span class="n">fake_send</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">auth</span> <span class="o">=</span> <span class="n">scope</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'state'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'auth'</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'auth principal:'</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="s1">'principal'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">auth</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'auth method:'</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="s1">'method'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">auth</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="s2">"</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># → auth principal: ATTACKER_FAKE_SESSION_ID</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="c1"># → auth method: AuthMethod.SAML</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="c1"># CVE-IMPERSONATION CONFIRMED</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3-fix">3. Fix<a class="headerlink" href="#3-fix" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/core/auth/auth_selector.py</code> lines 147-167 → fail-CLOSED:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_verify_saml</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AuthContext</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Проверка SAML session (V15 S6) — FAIL-CLOSED.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="sd">    ...</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="sd">    cycle-6/D-AUDIT-601 (SECURITY-P0-001): ранее эта функция принимала</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="sd">    ЛЮБОЕ значение ``saml_session`` cookie / ``X-SAML-Session-ID``</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="sd">    header как валидный principal — CVE-уровень impersonation через</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="sd">    подделку cookie (``auth_selector.py:147-167``). Теперь — fail-CLOSED:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="sd">    явный ``logger.error`` + ``NotImplementedError`` (``verify_request``</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="sd">    оборачивает verifier в ``try/except`` и при исключении движется к</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="sd">    следующему методу, либо возвращает ``None`` если SAML единственный;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="sd">    middleware/``require_auth`` трактует это как 401). Production usage:</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="sd">    extensions должны настраивать ``SamlBackend`` напрямую через</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="sd">    ``core/auth/saml_backend.py`` + ``AuthRequiredMiddleware`` с custom</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="sd">    verifier или переходить на ``AuthMethod.JWT`` до полной реализации</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="sd">    SP-side session store (cycle-6/D-AUDIT-601 follow-up).</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="sd">    """</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">session_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">cookies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"saml_session"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        <span class="s2">"X-SAML-Session-ID"</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="p">)</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">session_id</span><span class="p">:</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="c1"># cycle-6/D-AUDIT-601: SAML verification not yet wired in</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="c1"># core/auth/auth_selector.py — reject unvalidated session_id</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    <span class="c1"># to prevent impersonation (CVE).</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="s2">"SAML verification not wired in core auth_selector "</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>        <span class="s2">"(cycle-6/D-AUDIT-601 SECURITY-P0-001); rejecting unvalidated "</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>        <span class="s2">"session_id to prevent impersonation. Use JWT or wire "</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>        <span class="s2">"SamlBackend via core/auth/saml_backend.py."</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    <span class="p">)</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"SAML verification not yet wired; use JWT instead"</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="flow-fix">Flow после fix'а<a class="headerlink" href="#flow-fix" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Anon client → <code>Cookie: saml_session=ATTACKER</code> → <code>AuthRequiredMiddleware</code>.</li>
+<li>Middleware вызывает <code>verify_request(request, methods=[..., SAML, ...])</code>.</li>
+<li><code>verify_request</code> перебирает verifiers; для SAML вызывает <code>_verify_saml</code>.</li>
+<li><code>_verify_saml</code> логирует <code>logger.error("SAML verification not wired...")</code> +
+   raises <code>NotImplementedError("SAML verification not yet wired; use JWT instead")</code>.</li>
+<li><code>verify_request</code> ловит exception в <code>try/except</code> (line 258-260) → logs warning
+   "verify_request: AuthMethod.SAML raised: ..." → move-on (для комбинированных
+   methods) или return None (если SAML — единственный accepted method).</li>
+<li>Middleware получает <code>None</code> → sends 401 JSON через <code>send</code>-wrapper (cycle 43
+   pure ASGI, no-raise).</li>
+</ol>
+<hr />
+<h2 id="4-verification-fix">4. Verification (после fix'а)<a class="headerlink" href="#4-verification-fix" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="err">$</span> <span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncMock</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.entrypoints.middlewares.auth_required</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthRequiredMiddleware</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fake_receive</span><span class="p">():</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">return</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span><span class="s1">'http.request'</span><span class="p">,</span><span class="s1">'body'</span><span class="p">:</span><span class="sa">b</span><span class="s1">''</span><span class="p">,</span><span class="s1">'more_body'</span><span class="p">:</span><span class="kc">False</span><span class="p">}</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fake_send</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span> <span class="k">pass</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># Test 1: fake SAML cookie</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">scope</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span><span class="s1">'http'</span><span class="p">,</span><span class="s1">'method'</span><span class="p">:</span><span class="s1">'GET'</span><span class="p">,</span><span class="s1">'path'</span><span class="p">:</span><span class="s1">'/api/v1/protected'</span><span class="p">,</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>             <span class="s1">'headers'</span><span class="p">:[(</span><span class="sa">b</span><span class="s1">'cookie'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'saml_session=ATTACKER'</span><span class="p">)],</span> <span class="s1">'state'</span><span class="p">:{}}</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">mw</span> <span class="o">=</span> <span class="n">AuthRequiredMiddleware</span><span class="p">(</span><span class="n">app</span><span class="o">=</span><span class="n">AsyncMock</span><span class="p">())</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">await</span> <span class="n">mw</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="n">fake_receive</span><span class="p">(),</span> <span class="n">fake_send</span><span class="p">)</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">auth</span> <span class="o">=</span> <span class="n">scope</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'state'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'auth'</span><span class="p">)</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Test 1 (fake cookie):  '</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="s1">'principal'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">auth</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="c1"># Test 2: fake X-SAML-Session-ID header</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">scope2</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span><span class="s1">'http'</span><span class="p">,</span><span class="s1">'method'</span><span class="p">:</span><span class="s1">'GET'</span><span class="p">,</span><span class="s1">'path'</span><span class="p">:</span><span class="s1">'/api/v1/protected'</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>              <span class="s1">'headers'</span><span class="p">:[(</span><span class="sa">b</span><span class="s1">'x-saml-session-id'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'ATTACKER_HEADER'</span><span class="p">)],</span> <span class="s1">'state'</span><span class="p">:{}}</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">await</span> <span class="n">mw</span><span class="p">(</span><span class="n">scope2</span><span class="p">,</span> <span class="n">fake_receive</span><span class="p">(),</span> <span class="n">fake_send</span><span class="p">)</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">auth2</span> <span class="o">=</span> <span class="n">scope2</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'state'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'auth'</span><span class="p">)</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Test 2 (fake header):  '</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">auth2</span><span class="p">,</span> <span class="s1">'principal'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">auth2</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="c1"># Test 3: no credentials</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="n">scope3</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span><span class="s1">'http'</span><span class="p">,</span><span class="s1">'method'</span><span class="p">:</span><span class="s1">'GET'</span><span class="p">,</span><span class="s1">'path'</span><span class="p">:</span><span class="s1">'/api/v1/protected'</span><span class="p">,</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>              <span class="s1">'headers'</span><span class="p">:[],</span> <span class="s1">'state'</span><span class="p">:{}}</span>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="k">await</span> <span class="n">mw</span><span class="p">(</span><span class="n">scope3</span><span class="p">,</span> <span class="n">fake_receive</span><span class="p">(),</span> <span class="n">fake_send</span><span class="p">)</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="n">auth3</span> <span class="o">=</span> <span class="n">scope3</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'state'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'auth'</span><span class="p">)</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Test 3 (no creds):     '</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">auth3</span><span class="p">,</span> <span class="s1">'principal'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">auth3</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="s2">"</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="c1"># Test 1 (fake cookie):  None  ← REJECTED</span>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="c1"># Test 2 (fake header):  None  ← REJECTED</span>
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="c1"># Test 3 (no creds):     None  ← unchanged behavior</span>
+</span></code></pre></div>
+<hr />
+<h2 id="5-diff-stat">5. Diff stat<a class="headerlink" href="#5-diff-stat" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>src/backend/core/auth/auth_selector.py | 30 +++++++++++++++++++++++-------
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>1 file changed, 23 insertions(+), 7 deletions(-)
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>NEW: tests/unit/core/auth/test_auth_selector_saml_fail_closed.py    (7 tests)
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>NEW: tests/unit/services/auth/__init__.py
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>NEW: tests/unit/services/auth/test_auth_required_saml_impersonation_blocked.py  (4 tests)
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>NEW: docs/audit/swarm-2026-08-06/cycle-6/cycle-6-D-AUDIT-601-report.md  (this file)
+</span></code></pre></div>
+<p><strong>Scope:</strong> 1 modified + 4 added files. 0 deletes. 0 layer violations.
+0 docstring missing. uv.lock НЕ тронут. s3.py / blue_green.sh /
+gateway_adapter.py:128-129 НЕ тронуты.</p>
+<hr />
+<h2 id="6-output-venvbinpython">6. Тестовый output (.venv/bin/python)<a class="headerlink" href="#6-output-venvbinpython" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ .venv/bin/python -m pytest \
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    tests/unit/core/auth/test_auth_selector_saml_fail_closed.py \
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    tests/unit/services/auth/test_auth_required_saml_impersonation_blocked.py \
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    --no-header --tb=no -p no:warnings
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>tests/unit/core/auth/test_auth_selector_saml_fail_closed.py .......      [ 63%]
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>tests/unit/services/auth/test_auth_required_saml_impersonation_blocked.py . [ 72%]
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>...                                                                      [100%]
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>============================== 11 passed in 0.58s ==============================
+</span></code></pre></div>
+<h3 id="regression-suite-auth-security-middleware">Regression suite (auth + security + middleware)<a class="headerlink" href="#regression-suite-auth-security-middleware" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ .venv/bin/python -m pytest \
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    tests/unit/core/auth/ \
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    tests/unit/services/security/ \
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    tests/unit/entrypoints/middlewares/test_auth_required_pure_asgi.py \
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    tests/unit/entrypoints/middlewares/test_api_key_dedup.py \
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    tests/unit/services/auth/ \
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    --no-header --tb=line -p no:warnings
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>========================= 1 failed, 316 passed in 6.92s =========================
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>FAILED tests/unit/core/auth/test_core_logging_codemod.py::test_auth_module_uses_core_logger[src/backend/core/auth/mtls_backend.py]
+</span></code></pre></div>
+<p><strong>1 failure</strong> — pre-existing в <code>mtls_backend.py</code> codemod (НЕ от cycle-6:
+<code>git stash</code> + <code>pytest</code> до моих правок воспроизводит ту же ошибку).
+Pre-existing residual per cycle-5 final report и cycle-4 audit (BASELINE).</p>
+<p><strong>316 passed</strong> — все остальные auth/security/middleware тесты зелёные, включая:
+- <code>tests/unit/core/auth/test_auth_selector_relocation.py</code> (6 passed)
+- <code>tests/unit/core/auth/test_saml_backend.py</code> (8 passed)
+- <code>tests/unit/core/auth/saml/test_sp_initiated.py</code> (6 passed)
+- <code>tests/unit/services/security/</code> (8 passed)
+- <code>tests/unit/entrypoints/middlewares/test_auth_required_pure_asgi.py</code> (~15 passed)</p>
+<hr />
+<h2 id="7-gates">7. Gates<a class="headerlink" href="#7-gates" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Status</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td><strong>PASS</strong></td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code> → <code>Нарушений: 0 новых (файлов: 2278; baseline: 175 legacy)</code></td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td><strong>PASS</strong></td>
+<td><code>make check-docstrings MAX_ALLOWED=0</code> → <code>Total: 0 missing docstrings in 0 files</code></td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td><strong>PASS</strong></td>
+<td><code>grep -cE "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code> → <code>27</code> (≤27)</td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td><strong>PASS</strong></td>
+<td><code>git diff uv.lock</code> → <code>-16/+1</code> (PRE-EXISTING concurrent work, не от cycle-6)</td>
+</tr>
+<tr>
+<td>s3.py untouched</td>
+<td><strong>PASS</strong></td>
+<td><code>git status --short -- src/backend/infrastructure/storage/s3.py</code> → пусто</td>
+</tr>
+<tr>
+<td>blue_green untouched</td>
+<td><strong>PASS</strong></td>
+<td><code>git status --short -- tools/blue_green.sh tests/unit/tools/test_blue_green_switch.py</code> → пусто</td>
+</tr>
+<tr>
+<td>gateway_adapter:128-129 untouched</td>
+<td><strong>PASS</strong></td>
+<td><code>git status --short -- src/backend/services/ai/gateway_adapter.py</code> → пусто</td>
+</tr>
+<tr>
+<td>preflight</td>
+<td><strong>PRE-EXISTING FAIL</strong></td>
+<td><code>working tree 40 entries (pre-existing concurrent work: providers/ai.py, admin_cron.py, agent_memory.py и др. modified + cycle-4/cycle-5 docs untracked)</code> + <code>uv.lock churn 45 lines (pre-existing -16/+1 от concurrent work)</code>. <strong>Heads-up</strong>: не от cycle-6 правок.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="preflight-exit-code">preflight exit code<a class="headerlink" href="#preflight-exit-code" title="Permanent link">&para;</a></h3>
+<p><code>bash tools/cycle-1-preflight.sh</code> exit = <strong>1</strong> (PRE-EXISTING state).</p>
+<p>Из 5 проверок preflight:
+- ✅ layer checker — 0 new, 175 legacy
+- ✅ allowlist active IDs — 27
+- ✅ docstring gate — 0 missing
+- ❌ working tree — 40 entries (PRE-EXISTING concurrent work)
+- ❌ uv.lock churn — 45 lines (PRE-EXISTING concurrent work, <code>-16/+1</code>)
+- ✅ s3.py untouched — не modified</p>
+<p><strong>Подтверждение pre-existing</strong>: <code>git stash</code> (с моими правками) + re-run preflight
+на чистом HEAD = те же 2 FAIL (working tree 19 entries, uv.lock -16/+1).</p>
+<hr />
+<h2 id="8-per-task-constraints">8. Что НЕ затронуто (per task constraints)<a class="headerlink" href="#8-per-task-constraints" title="Permanent link">&para;</a></h2>
+<ul>
+<li>❌ <code>uv.lock</code> — не тронут (churn -16/+1 pre-existing)</li>
+<li>❌ <code>.security/pip-audit-allowlist.txt</code> — не тронут (27 active CVE)</li>
+<li>❌ <code>src/backend/infrastructure/storage/s3.py</code> — не тронут</li>
+<li>❌ <code>tools/blue_green.sh</code> — не тронут</li>
+<li>❌ <code>tests/unit/tools/test_blue_green_switch.py</code> — не тронут</li>
+<li>❌ <code>src/backend/services/ai/gateway_adapter.py:128-129</code> — не тронут
+  (residual <code>except Exception: pass</code> сохранён per task instruction)</li>
+<li>❌ cycle 1+2+3+4+5 правки — не переписаны:</li>
+<li>T-1.1 composition root — untouched</li>
+<li>T-1.5 policy_mixin dual signature — untouched</li>
+<li>T-1.5 gateway_adapter AIGatewayProductionWiringError — untouched</li>
+<li>T-W1-01 AuthValidate fail-closed — untouched</li>
+<li>T-W1-01 AuthenticationProviderUnavailableError — untouched</li>
+<li>T-3.1 _InMemoryJwtBlacklist TTLCache — untouched</li>
+<li>T-C5-02 validate_sql NotImplementedError — untouched
+    (<code>services/agent_security/facade.py:121+</code>)</li>
+<li>cycle-1 auth_selector shim → deprecation — untouched
+    (<code>entrypoints/api/dependencies/auth_selector.py</code>)</li>
+<li>❌ Pre-existing <code>except Exception</code> без concrete handling — НЕ удалены
+  (residual в <code>gateway_adapter.py:128-129</code> per task instruction; cycle-5 DLQ
+  pattern в <code>_dlq_helper.py</code> сохранён).</li>
+</ul>
+<hr />
+<h2 id="9-honest-verdict">9. Honest verdict<a class="headerlink" href="#9-honest-verdict" title="Permanent link">&para;</a></h2>
+<p>Минимальный fix (1 файл modified + 3 файла added, +23/-7 LOC) закрывает
+<strong>CVE-уровневую fail-OPEN уязвимость</strong> SAML impersonation. Pattern согласован
+с cycle-5 (T-C5-02 SECURITY-P0-002 <code>validate_sql</code> → explicit NotImplementedError)
+и минимизирует blast radius:</p>
+<ol>
+<li>SAML-routes в extensions получат 401 (deny) — fail-CLOSED.</li>
+<li>JWT-routes и другие verifier'ы продолжают работать (verify_request
+   catch'ит NotImplementedError в try/except и move-on).</li>
+<li>Production observability: <code>logger.error</code> эмитит structured marker
+   <code>cycle-6/D-AUDIT-601 SECURITY-P0-001</code> для SOC dashboard.</li>
+<li>Follow-up задокументирован в docstring: extensions должны либо перейти
+   на <code>AuthMethod.JWT</code>, либо wire <code>SamlBackend</code> напрямую через
+   <code>core/auth/saml_backend.py</code> + <code>AuthRequiredMiddleware</code> с custom verifier
+   до полной реализации SP-side session store.</li>
+</ol>
+<p><strong>Не достигнуто</strong> (organic, вне scope atomic-fix):
+- Полная реализация SP-side session store (Redis/in-memory) с TTL +
+  per-request revocation (cycle-4 P4-002).
+- <code>AuthMethod.OIDC</code> (cycle-4 P4-001, separate organic feature).</p>
+<p><strong>Score impact</strong>: cycle-4 readiness 02-security = 0/100. С закрытием ещё
+2 P0 (SECURITY-P0-001 здесь + SECURITY-P0-002 в cycle-5) score uplift
+сохраняется cap'ом (P0 в security остаётся: SECURITY-P0-003 defusedxml,
+SECURITY-P1-001 AIGatewayProductionWiringError dead path, SECURITY-P1-002
+sync _casbin_check dead path). Score остаётся ≤ 79 до закрытия всех P0.</p>
+<hr />
+<p><em>Cycle-6 D-AUDIT-601 report. HEAD: <code>4b5831e4</code> (cycle-5 final) + cycle-6
+minimal diff. 11 new tests, 1 file modified, 0 layer/docstring/allowlist/
+uv.lock violations introduced.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

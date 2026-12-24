@@ -1,0 +1,1748 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>T-3.1 · cycle-1/P3-01 — replace custom TTL+LRU with cachetools.TTLCache - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#t-31-cycle-1p3-01-replace-custom-ttllru-with-cachetoolsttlcache" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              T-3.1 · cycle-1/P3-01 — replace custom TTL+LRU with cachetools.TTLCache
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что изменилось
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Что изменилось">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-srcbackendinfrastructurecacheragembedding_cachepy-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. src/backend/infrastructure/cache/rag/embedding_cache.py (rewrite)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-testsunitinfrastructurecacheragtest_embedding_cachepy-new-10-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. tests/unit/infrastructure/cache/rag/test_embedding_cache.py (new, 10 tests)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-testsunitinfrastructurecacherag__init__py-new-empty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. tests/unit/infrastructure/cache/rag/__init__.py (new, empty)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-preflight-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Preflight status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-diff-stat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Diff stat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-compatibility-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Совместимость (compatibility risk)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Out of scope (не сделано)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Rollback
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="t-31-cycle-1p3-01-replace-custom-ttllru-with-cachetoolsttlcache">T-3.1 · cycle-1/P3-01 — replace custom TTL+LRU with <code>cachetools.TTLCache</code><a class="headerlink" href="#t-31-cycle-1p3-01-replace-custom-ttllru-with-cachetoolsttlcache" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-06
+<strong>Task:</strong> T-3.1 (cycle 1, Phase 3, Wave 3)
+<strong>Plan ref:</strong> <code>docs/audit/swarm-2026-08-06/cycle-1/PHASE-3-PLAN.md</code> §4
+<strong>Finding:</strong> <code>infra:DOMAIN-P3-001</code> (<code>src/backend/infrastructure/cache/rag/embedding_cache.py:17-64</code>)
+<strong>Status:</strong> COMPLETE</p>
+<h2 id="1">1. Что изменилось<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h3 id="11-srcbackendinfrastructurecacheragembedding_cachepy-rewrite">1.1. <code>src/backend/infrastructure/cache/rag/embedding_cache.py</code> (rewrite)<a class="headerlink" href="#11-srcbackendinfrastructurecacheragembedding_cachepy-rewrite" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Было:</strong> 64 LOC, custom <code>dict[str, tuple[list[float], float]]</code> + ручной LRU через
+  <code>next(iter(self._store))</code> + <code>time.monotonic()</code> TTL.</li>
+<li><strong>Стало:</strong> ~50 LOC, <code>cachetools.TTLCache(maxsize=..., ttl=...)</code> + <code>asyncio.Lock</code>.</li>
+<li><code>TTLCache</code> сам делает TTL-eviction (через <code>__getitem__</code> raises <code>KeyError</code> на
+  expired + auto-remove) и LRU-eviction (через <code>popitem(last=False)</code> при <code>set</code>).</li>
+<li>Async API сохранён: <code>get(query)</code> / <code>set(query, vector)</code>, оба корутины.</li>
+<li><code>asyncio.Lock</code> обязателен, т.к. <code>cachetools.TTLCache</code> НЕ thread-safe и НЕ
+  async-safe (per <code>cachetools</code> design, см. §"Caveats" в cachetools docs).</li>
+<li>sha256 key сохранён (<code>_key()</code> staticmethod).</li>
+<li>Параметры <code>ttl_seconds</code>, <code>maxsize</code> сохранены (default 300.0 / 1024).</li>
+<li><code>__all__</code> сохранён.</li>
+</ul>
+<h3 id="12-testsunitinfrastructurecacheragtest_embedding_cachepy-new-10-tests">1.2. <code>tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code> (new, 10 tests)<a class="headerlink" href="#12-testsunitinfrastructurecacheragtest_embedding_cachepy-new-10-tests" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>test_get_missing_returns_none</code></li>
+<li><code>test_set_and_get_roundtrip</code></li>
+<li><code>test_get_returns_copy_not_reference</code></li>
+<li><code>test_ttl_expiration_evicts_entry</code> — TTL=0.05s + <code>asyncio.sleep(0.1)</code></li>
+<li><code>test_lru_eviction_when_maxsize_exceeded</code> — maxsize=2, insert 3</li>
+<li><code>test_maxsize_overflow_does_not_grow_unbounded</code> — maxsize=3, insert 13</li>
+<li><code>test_lru_access_promotes_to_most_recent</code> — get() обновляет recency</li>
+<li><code>test_concurrent_set_get_does_not_corrupt</code> — 4 параллельных writer+reader</li>
+<li><code>test_key_is_sha256_hex</code> — verify 64-char hex</li>
+<li><code>test_defaults_match_baseline</code> — 300s/1024 сохранены</li>
+</ul>
+<h3 id="13-testsunitinfrastructurecacherag__init__py-new-empty">1.3. <code>tests/unit/infrastructure/cache/rag/__init__.py</code> (new, empty)<a class="headerlink" href="#13-testsunitinfrastructurecacherag__init__py-new-empty" title="Permanent link">&para;</a></h3>
+<p>— требуется pytest discovery + match sibling test dir pattern.</p>
+<h2 id="2-verification">2. Verification<a class="headerlink" href="#2-verification" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Команда</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cachetools</code> import</td>
+<td><code>grep -nE "from cachetools import" src/backend/infrastructure/cache/rag/embedding_cache.py</code></td>
+<td><strong>1 hit</strong> (line 14)</td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td><code>git diff --numstat uv.lock</code></td>
+<td><code>0 15  uv.lock</code> (unchanged from baseline)</td>
+</tr>
+<tr>
+<td>uv.lock wc -l</td>
+<td><code>git diff uv.lock | wc -l</code></td>
+<td>40 (pre-existing context+headers, 0 new lines)</td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td><code>grep -cE "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td><strong>35</strong> (no growth)</td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td><code>make check-docstrings MAX_ALLOWED=0</code></td>
+<td><strong>0 missing</strong> (838 files)</td>
+</tr>
+<tr>
+<td>Layer checker</td>
+<td><code>python tools/check_layers.py --root src</code></td>
+<td><strong>0 new / 175 legacy</strong> (no growth)</td>
+</tr>
+<tr>
+<td>s3.py untouched</td>
+<td><code>git status --short src/backend/infrastructure/storage/s3.py</code></td>
+<td>empty (untouched)</td>
+</tr>
+<tr>
+<td>Ruff</td>
+<td><code>ruff check &lt;files&gt;</code></td>
+<td>All checks passed</td>
+</tr>
+<tr>
+<td>Mypy</td>
+<td><code>mypy &lt;file&gt;</code></td>
+<td>Success: no issues found</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>pytest tests/unit/infrastructure/cache/rag/test_embedding_cache.py -v</code></td>
+<td><strong>10 passed in 0.88s</strong></td>
+</tr>
+<tr>
+<td>Regression</td>
+<td><code>pytest tests/unit/infrastructure/cache/ -v</code></td>
+<td><strong>60 passed</strong> (no regression)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-preflight-status">3. Preflight status<a class="headerlink" href="#3-preflight-status" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cycle-1 preflight (T-0.1 re-run):
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  [OK]   layer checker — 0 new, 175 legacy
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  [OK]   allowlist active IDs — 35
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  [OK]   docstring gate — 0 missing
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  [FAIL] working tree — 13 entries (разобраться)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  [FAIL] uv.lock churn — 40 lines (проверить не растёт ли)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  [OK]   s3.py untouched — не modified
+</span></code></pre></div>
+<ul>
+<li><strong>working tree 13 entries:</strong> содержит pre-existing modifications от параллельных
+  cycle-1 задач (T-1.4: <code>redelivery_policy.py</code>, <code>multicast.py</code>; T-1.5:
+  <code>policy_mixin.py</code>, <code>gateway_adapter.py</code>, <code>test_gateway_pipeline_mixin.py</code>;
+  preflight script <code>tools/cycle-1-preflight.sh</code>; cycle-1 docs; <code>pip-audit.json</code>).
+  Моя задача добавила 1 modification (<code>embedding_cache.py</code>) + 2 новых файла
+  (<code>__init__.py</code>, <code>test_embedding_cache.py</code>). <strong>Не моя responsibility</strong> —
+  фиксируется в <code>PREFLIGHT-REPORT.md</code>.</li>
+<li><strong>uv.lock 40 lines:</strong> пре-existing 15 deletions (<code>svcs</code> пакет удалён).
+  <code>git diff --numstat uv.lock</code> показывает <code>0 added, 15 removed</code> — точно
+  совпадает с baseline (T-0.1 PREFLIGHT-REPORT §1). <strong>Не растёт от моих
+  изменений</strong> — cachetools уже в core deps (<code>pyproject.toml:104</code>).</li>
+<li><strong>s3.py не тронут:</strong> OK.</li>
+</ul>
+<h2 id="4-compliance">4. Compliance<a class="headerlink" href="#4-compliance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Правило</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не править <code>uv.lock</code></td>
+<td>PASS (не тронут)</td>
+</tr>
+<tr>
+<td>Не править <code>.security/pip-audit-allowlist.txt</code></td>
+<td>PASS (35 = 35)</td>
+</tr>
+<tr>
+<td>Не удалять <code>except Exception</code> без handling</td>
+<td>N/A (нет <code>except</code> в кэше)</td>
+</tr>
+<tr>
+<td>Не переводить русские docstrings</td>
+<td>PASS (все мои docstrings на русском, оригинал сохранён)</td>
+</tr>
+<tr>
+<td>Docstring marker <code>cycle-1/P3-01</code></td>
+<td>PASS (в <code>embedding_cache.py</code> module docstring + test file docstring)</td>
+</tr>
+<tr>
+<td>Не трогать <code>s3.py</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Не делать broad <code># type: ignore</code></td>
+<td>PASS (нет type: ignore)</td>
+</tr>
+<tr>
+<td>Layer baseline ≤ 175 / 0 new</td>
+<td>PASS (175/0)</td>
+</tr>
+<tr>
+<td><code>git diff uv.lock</code> не растёт</td>
+<td>PASS (15 deletions, как baseline)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-diff-stat">5. Diff stat<a class="headerlink" href="#5-diff-stat" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a> .../infrastructure/cache/rag/embedding_cache.py    | 50 +++++++++-------------
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> 1 file changed, 20 insertions(+), 30 deletions(-)
+</span></code></pre></div>
+<p>Plus new files:
+- <code>tests/unit/infrastructure/cache/rag/__init__.py</code> (0 bytes)
+- <code>tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code> (4951 bytes, 10 tests)</p>
+<p><strong>Net source delta:</strong> -30 +20 = <strong>-10 LOC</strong> на <code>embedding_cache.py</code> (cachetools.TTLCache
+заменил custom dict + monotonic LRU).</p>
+<h2 id="6-compatibility-risk">6. Совместимость (compatibility risk)<a class="headerlink" href="#6-compatibility-risk" title="Permanent link">&para;</a></h2>
+<p><strong>Low.</strong> Async API (<code>get</code>/<code>set</code> корутины) сохранён 1-в-1. Поведение для
+callers идентично (None = miss/expired; LRU по maxsize; TTL по <code>time.monotonic</code>).
+Внутренняя механика заменена на battle-tested <code>cachetools.TTLCache</code> (MIT,
+активно поддерживается, уже в <code>pyproject.toml</code> core deps).</p>
+<p><strong>Thread-safety нюанс:</strong> <code>cachetools.TTLCache</code> НЕ thread-safe. Async-callers
+защищены <code>asyncio.Lock</code> (соответствует оригинальной архитектуре: <code>L2SemanticRagCache._embed</code>
+async → нужен <code>asyncio.Lock</code>, не <code>threading.Lock</code>). ponytail-комментарий в
+module docstring объясняет.</p>
+<h2 id="7-out-of-scope">7. Out of scope (не сделано)<a class="headerlink" href="#7-out-of-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>pyproject.toml</code> НЕ тронут (cachetools уже в core deps).</li>
+<li><code>uv.lock</code> НЕ тронут (15 deletions — pre-existing).</li>
+<li><code>.security/pip-audit-allowlist.txt</code> НЕ тронут.</li>
+<li><code>src/backend/infrastructure/storage/s3.py</code> НЕ тронут.</li>
+<li><code>src/backend/infrastructure/cache/rag/__init__.py</code> НЕ тронут (<code>EmbeddingVectorCache</code>
+  не был в <code>__all__</code> 3-tier RAG пакета до моего фикса; остаётся не-exported,
+  callers импортируют напрямую через full path).</li>
+<li><code>extensions/*</code> НЕ тронуты.</li>
+</ul>
+<h2 id="8-rollback">8. Rollback<a class="headerlink" href="#8-rollback" title="Permanent link">&para;</a></h2>
+<p>Revert коммита → custom TTL+LRU восстановлен, все тесты вернутся к старому
+поведению (manual dict + monotonic LRU). Без data-loss, без breaking changes.</p>
+<hr />
+<p><em>Dev-агент cycle 1 / T-3.1. Не читал source files за пределами scope
+(<code>embedding_cache.py</code> + новый test file + pre-existing test в <code>test_lru_cache.py</code>/<code>test_factory.py</code> для style match). Не правил uv.lock, allowlist, s3.py, layer baseline.
+Docstring marker <code>cycle-1/P3-01</code> присутствует. Все русские docstrings оставлены
+на русском.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

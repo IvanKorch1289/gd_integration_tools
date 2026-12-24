@@ -1,0 +1,1810 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0388 — Pillow 12.x: снижение риска без обновления (Pillow <13 из-за streamlit) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0388-pillow-12x-pillow-13-streamlit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0388 — Pillow 12.x: снижение риска без обновления (Pillow &lt;13 из-за streamlit)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-coreutilsimage_safetypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Единая безопасная точка загрузки — core/utils/image_safety.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Все места загрузки переведены на хелпер
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-oversize-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Тесты: oversize → понятная ошибка, а не «хира-трассировка»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Owner-задача (открытая)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0388-pillow-12x-pillow-13-streamlit">ADR-0388 — Pillow 12.x: снижение риска без обновления (Pillow &lt;13 из-за streamlit)<a class="headerlink" href="#adr-0388-pillow-12x-pillow-13-streamlit" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-29, wave 17, кластер T3 — «PILLOW 12.x: СНИЖЕНИЕ РИСКА БЕЗ ОБНОВЛЕНИЯ»)</li>
+<li>Дата: 2026-10-29</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>src/backend/core/utils/image_safety.py</code> (новый — единая безопасная точка загрузки)</li>
+<li><code>src/backend/core/utils/__init__.py</code> (ре-экспорт хелпера)</li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/imageresizeprocessor.py</code></li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/imageocrprocessor.py</code></li>
+<li><code>src/backend/services/ai/rag/multimodal/image_ingester.py</code></li>
+<li><code>src/backend/services/ai/rag/multimodal/embedders.py</code></li>
+<li><code>src/backend/services/ai/rag/multimodal/blip2_captioner.py</code></li>
+<li><code>tests/unit/core/utils/test_image_safety.py</code> (новый)</li>
+<li><code>tests/unit/dsl/engine/processors/rpa/operations/test_imageresizeprocessor.py</code></li>
+<li><code>tests/unit/dsl/engine/processors/rpa/operations/test_imageocrprocessor.py</code></li>
+<li><code>tests/unit/services/ai/rag/multimodal/test_embedders.py</code></li>
+<li><code>tests/unit/services/ai/rag/multimodal/test_image_ingester.py</code></li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0385 (A5 — пин Pillow возвращён с обоснованием: <code>streamlit</code> требует <code>pillow&lt;13</code>)</li>
+<li>ADR-0374 (CVE-обновления RPA-зависимостей, allowlist advisory)</li>
+<li>ADR-0290 (<code>pip-audit</code> allowlist — временная мера)</li>
+<li>ADR-0367 (hardening RPA-процессоров: файловый доступ и инъекции)</li>
+<li><strong>Вне зоны (нужны чужие файлы)</strong>:</li>
+<li><code>pyproject.toml</code>, <code>uv.lock</code> — снятие пина невозможно до обновления <code>streamlit</code>
+    (см. owner-задачу T3-O1 ниже);</li>
+<li><code>docs/adr/INDEX.md</code> — по условию кластера не редактируется;</li>
+<li><code>src/backend/infrastructure/**</code> — Pillow там не импортируется (проверено grep по
+    <code>from PIL|import PIL|Image.open</code> — совпадений в слое нет), правок не потребовалось;</li>
+<li><code>.security/uv-audit-allowlist.txt</code> — 59 advisory-ID Pillow остаются до
+    обновления Pillow; чистка — часть owner-задачи T3-O1.</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>Pillow</code> зафиксирован в <code>uv.lock</code> на <strong>12.3.0</strong> (<code>rpa</code>, <code>rpa-windows</code>,
+<code>multimodal-rag</code>). В allowlist <code>.security/uv-audit-allowlist.txt</code> — <strong>59
+advisory-ID</strong> (41 GHSA + 18 PYSEC), из них <strong>5 CRIT</strong>; все они закрыты в
+Pillow 13.0.0.</p>
+<p>Обновиться нельзя: <code>streamlit</code> — <strong>core-зависимость</strong> (<code>streamlit&gt;=1.58.0,&lt;2.0.0</code>,
+locked 1.63.0) требует <code>pillow&gt;=7.1.0,&lt;13</code>. Резолвер <code>uv lock</code> на снятом пине
+даёт прямой отказ (ADR-0385):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>streamlit&gt;=1.59.0,&lt;=1.59.2 depend on pillow&gt;=7.1.0,&lt;13
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>streamlit&gt;=1.64.0,&lt;=1.66.0 depend on pillow&gt;=7.1.0,&lt;13
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>→ your project's requirements are unsatisfiable
+</span></code></pre></div>
+<p>Пин <code>pillow&lt;13.0.0</code> возвращён с обоснованием — это осознанно принятый риск.
+Большинство CVE Pillow 12.x лежат <strong>в разборе изображений</strong>, поэтому кластер
+T3 закрывает не «бумажный» риск, а <strong>экспозицию в коде</strong>: сейчас все пять
+мест, где читаются пользовательские изображения, вызывают <code>Image.open</code> без
+каких-либо ограничений:</p>
+<table>
+<thead>
+<tr>
+<th>Место</th>
+<th>Что читается</th>
+<th>Экспозиция до правки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rpa/operations/imageresizeprocessor.py</code></td>
+<td>body пользователя</td>
+<td>oversize → декодирование в RAM; битый файл → трассировка PIL внутри шага</td>
+</tr>
+<tr>
+<td><code>rpa/operations/imageocrprocessor.py</code></td>
+<td>body пользователя</td>
+<td>то же + tesseract на «мусорных» кадрах</td>
+</tr>
+<tr>
+<td><code>services/ai/rag/multimodal/image_ingester.py</code></td>
+<td>файл/bytes из RAG-источника</td>
+<td>то же, но ошибка глушилась в <code>warnings</code></td>
+</tr>
+<tr>
+<td><code>services/ai/rag/multimodal/embedders.py</code></td>
+<td>bytes в CLIP-embedder</td>
+<td>то же, ошибка доходила как <code>ValueError</code> с текстом PIL</td>
+</tr>
+<tr>
+<td><code>services/ai/rag/multimodal/blip2_captioner.py</code></td>
+<td>bytes в VLM-captioner</td>
+<td>то же</td>
+</tr>
+</tbody>
+</table>
+<p>Остаточные <strong>CVE-классы</strong> (категории, покрываемые и не покрываемые нашими
+мерами):</p>
+<ol>
+<li><strong>CWE-400 (DoS / resource exhaustion)</strong> — decompression bomb, исчерпание
+   памяти/CPU. <strong>Снижается</strong>: лимит числа пикселей + отказ до декодирования.</li>
+<li><strong>CWE-787 / CWE-125 (out-of-bounds write/read, heap overflow)</strong> в
+   декодерах форматов. <strong>Остаётся</strong> (лечится только Pillow 13): экспозиция
+   снижена allowlist'ом форматов и лимитом размера.</li>
+<li><strong>CWE-190 (целочисленное переполнение)</strong> в расчёте размеров буферов.
+   <strong>Частично</strong>: лимит пикселей ограничивает размер выделяемых буферов.</li>
+<li><strong>CWE-416 / CWE-476 (use-after-free, NULL-deref)</strong> в редких ветках
+   декодеров. <strong>Остаётся</strong>: это дефекты самого Pillow.</li>
+<li><strong>CWE-20 (невалидный ввод: обрезанные/битые файлы)</strong>. <strong>Частично</strong>:
+   fail-closed с понятной доменной ошибкой вместо необработанного исключения
+   из середины декодера.</li>
+</ol>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-coreutilsimage_safetypy">1. Единая безопасная точка загрузки — <code>core/utils/image_safety.py</code><a class="headerlink" href="#1-coreutilsimage_safetypy" title="Permanent link">&para;</a></h3>
+<p>Новый модуль в слое <code>core</code> (доступен <code>dsl</code>/<code>services</code>/<code>infrastructure</code> без
+новых межслойных нарушений):</p>
+<ul>
+<li><code>MAX_IMAGE_PIXELS = 50_000_000</code> — лимит числа пикселей одного изображения
+  (≈7000×7000). Хелпер синхронизирует <code>PIL.Image.MAX_IMAGE_PIXELS</code> с этим
+  значением, поэтому встроенная защита Pillow срабатывает на нашем пороге, а
+  не на дефолтном (89 478 485).</li>
+<li><code>ALLOWED_IMAGE_FORMATS</code> — allowlist растровых форматов
+  (<code>PNG</code>, <code>JPEG</code>, <code>GIF</code>, <code>BMP</code>, <code>WEBP</code>, <code>TIFF</code>). SVG и прочие «обёртки»
+  (<code>PDF</code>, <code>ICO</code>, <code>PSD</code>, <code>PPM</code>, …) отклоняются: векторные форматы и
+  контейнеры не нужны для resize/OCR/RAG и расширяют поверхность атаки
+  разбора.</li>
+<li><code>open_image(data)</code> — context manager: <code>Image.open</code> → перехват
+  <code>DecompressionBombError</code> <strong>и</strong> <code>DecompressionBombWarning</code> (warning
+  превращается в ошибку через <code>warnings.simplefilter("error", ...)</code>) →
+  проверка формата → проверка <code>width * height</code> → выдача изображения.</li>
+<li><code>UnsafeImageError(ValueError)</code> — доменная ошибка с понятным текстом
+  («image rejected: image too large (…; limit 50000000 pixels)»,
+  «image rejected: unsupported image format 'PPM' (allowed: …)»,
+  «image rejected: unsupported or corrupted image file»). Наследование от
+  <code>ValueError</code> сохраняет совместимость с кодом, который ловил <code>ValueError</code>.</li>
+<li>Ресурсы: файл и изображение закрываются гарантированно (<code>finally</code> в
+  context manager'е) — раньше это обеспечивал <code>with Image.open(...)</code> в каждом
+  из пяти мест (Sprint 83 W3, fix FD-leak).</li>
+<li>Pillow — опциональная зависимость (extras <code>rpa</code> / <code>multimodal-rag</code>), импорт
+  ленивый: <code>ImportError</code> пробрасывается как раньше, «Pillow not installed»
+  остаётся отдельным сообщением шага.</li>
+</ul>
+<h3 id="2">2. Все места загрузки переведены на хелпер<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Изменение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imageresizeprocessor.py</code></td>
+<td><code>Image.open</code> → <code>open_image</code>; <code>UnsafeImageError</code> → <code>exchange.fail(str(exc))</code> (понятная ошибка шага); <code>ImportError</code> → <code>exchange.fail("Pillow not installed: …")</code></td>
+</tr>
+<tr>
+<td><code>imageocrprocessor.py</code></td>
+<td>то же; <code>import pytesseract</code> вынесен в отдельный <code>try</code> (сообщение «pytesseract not installed»); <code>TesseractNotFoundError</code> обрабатывается раньше <code>ImportError</code></td>
+</tr>
+<tr>
+<td><code>image_ingester.py</code></td>
+<td><code>Image.open</code> → <code>open_image</code>; <code>UnsafeImageError</code> → warning <code>image_rejected: …</code> в <code>metadata["warnings"]</code>, ingestion <strong>не падает</strong> (остальные <code>ChunkDoc</code> доходят до потребителя)</td>
+</tr>
+<tr>
+<td><code>embedders.py</code></td>
+<td><code>Image.open</code> → <code>open_image</code>; <code>UnsafeImageError</code> пробрасывается как есть (наследник <code>ValueError</code>), <code>ImportError</code> → <code>LazyImportError</code> (прежний контракт)</td>
+</tr>
+<tr>
+<td><code>blip2_captioner.py</code></td>
+<td><code>Image.open</code> → <code>open_image</code>; <code>ImportError</code> → прежний <code>RuntimeError</code> («BLIP2 requires Pillow — install [multimodal-rag] extra»)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-oversize-">3. Тесты: oversize → понятная ошибка, а не «хира-трассировка»<a class="headerlink" href="#3-oversize-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tests/unit/core/utils/test_image_safety.py</code> (новый, 11 тестов): валидный PNG;
+  oversize (100M и 400M пикселей) → <code>UnsafeImageError</code> с «too large» и лимитом;
+  SVG → отказ; PPM (формат вне allowlist'а) → отказ; мусорные байты → отказ;
+  синхронизация <code>PIL.Image.MAX_IMAGE_PIXELS</code>; закрытие изображения (в т.ч. при
+  исключении в теле <code>with</code>).</li>
+<li><code>test_imageresizeprocessor.py</code> / <code>test_imageocrprocessor.py</code>: oversize, SVG и
+  формат вне allowlist'а → <code>exchange.fail(...)</code> с текстом ошибки, <code>set_out</code> не
+  вызывается.</li>
+<li><code>test_embedders.py</code>: mock <code>PIL</code> переведён на <strong>верный контракт</strong> (формат,
+  размеры, классы <code>DecompressionBomb*</code>) — иначе безопасная проверка формата
+  отвергала бы мок; добавлен тест на oversize → <code>UnsafeImageError</code>.</li>
+<li><code>test_image_ingester.py</code>: oversize → warning <code>image_rejected</code> в metadata,
+  <code>ChunkDoc</code> создан.</li>
+</ul>
+<p>Oversize-изображения в тестах — это PNG <strong>только с заголовком</strong> (IHDR/IDAT/
+IEND, пиксели не декодируются): Pillow читает размер на этапе <code>Image.open</code>,
+поэтому тесты не создают гигабайтные буферы.</p>
+<h3 id="4-owner-">4. Owner-задача (открытая)<a class="headerlink" href="#4-owner-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>T3-O1 — обновить <code>streamlit</code>, разрешающий <code>pillow&gt;=13</code>, затем снять пин.</strong>
+  Владелец: команда frontend/platform (в ADR-0385 зафиксировано 95
+  frontend-импортов <code>streamlit</code> — миграция вне зоны кластера T3).
+  Порядок: (1) обновить <code>streamlit</code> до версии с <code>pillow&lt;14</code>/без верхней
+  границы; (2) снять <code>pillow&lt;13.0.0</code> в трёх местах <code>pyproject.toml</code>
+  (<code>rpa</code>, <code>rpa-windows</code>, <code>multimodal-rag</code>) и поднять до <code>&gt;=13.0.0</code>; (3)
+  <code>uv lock</code>; (4) удалить 59 advisory-ID Pillow из
+  <code>.security/uv-audit-allowlist.txt</code>; (5) пересмотреть allowlist форматов
+  (после 13.0.0 часть парсерных CVE закрыта — ограничение можно ослабить).
+  Критерий приёмки: <code>uv lock</code> без <code>pillow&lt;13</code>; <code>uv audit --frozen</code> не содержит
+  pillow; <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> → 41; <code>tools/check_docstrings.py src
+  --max-allowed 0</code> → exit 0.</li>
+<li><strong>T3-O2 (опционально)</strong> — если обновление <code>streamlit</code> невозможно в
+  разумный срок: вынести <code>MAX_IMAGE_PIXELS</code> и allowlist форматов в
+  настройки профиля (модель в <code>core/config</code>) — только вместе с T3-O1, иначе
+  появится второй источник правды.</li>
+</ul>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Обновить Pillow до 13.0.0.</strong> Отклонено: <code>streamlit</code> (core) требует
+   <code>pillow&lt;13</code> — lock-файл неразрешим (ADR-0385, проверено <code>uv lock</code>).</li>
+<li><strong>Только задокументировать риск</strong> (ADR без правок кода). Отклонено: задача
+   кластера — снизить экспозицию в коде; документирование без ограничений не
+   снижает риск DoS.</li>
+<li><strong>Лимит по размеру файла (<code>len(data)</code>).</strong> Отклонено: не ограничивает
+   «картинку-бомбу» (сжатый PNG в десятки КБ → сотни МБ пикселей) — нужен
+   лимит по числу пикселей.</li>
+<li><strong>Только глобальный <code>Image.MAX_IMAGE_PIXELS</code>, без allowlist форматов.</strong>
+   Отклонено: SVG/«обёртки» остались бы доступны (Pillow их и не читает, но
+   другие форматы — PPM/ICO/TIFF-контейнеры — дают лишние векторы парсинга).</li>
+<li><strong>Свой <code>Image.open</code>-обёрткой в каждом из пяти мест.</strong> Отклонено: политика
+   разъехалась бы по коду; единый хелпер в <code>core</code> — единственная точка правды.</li>
+<li><strong>Вынести лимит в конфиг (<code>settings.*</code>).</strong> Отклонено: лимит — политика
+   безопасности, а не эксплуатируемая настройка; новый config-ключ обязан
+   жить в модели <code>Settings</code> (правило «ключи только из моделей»), что потянуло
+   бы миграцию профилей без выигрыша в безопасности.</li>
+<li><strong>Внешняя зависимость-обёртка (<code>pillow-safe</code> и т.п.).</strong> Отклонено: новые
+   зависимости запрещены, а лимит пикселей/allowlist — это ~40 строк кода.</li>
+<li><strong>Проверка размера после декодирования (<code>img.load()</code>).</strong> Отклонено: к этому
+   моменту буфер уже выделен — DoS не предотвращён. Проверка выполняется по
+   заголовку, до декодирования.</li>
+</ol>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong></li>
+<li>единая точка загрузки изображений — новая функция не может обойти
+    лимиты «случайно» (все 5 мест переведены);</li>
+<li>oversize-изображение отклоняется <strong>до</strong> декодирования (экономит RAM/CPU
+    и закрывает CWE-400-класс);</li>
+<li>ошибка шага — односрочная понятная строка (<code>exchange.fail(...)</code>), а не
+    traceback Pillow с внутренностями <code>_decompression_bomb_check</code>;</li>
+<li>SVG и неподдерживаемые форматы отклоняются явно (allowlist);</li>
+<li>RAG-ингест не теряет документы: отклонённое изображение даёт warning в
+    metadata вместо падения пайплайна.</li>
+<li><strong>Негативные / breaking:</strong></li>
+<li>изображения вне allowlist'а (PPM, ICO, XBM, WMF, …) теперь отклоняются —
+    если такой формат использовался в RPA-маршрутах, шаг завершится
+    <code>exchange.fail</code>; список поддерживаемых форматов: PNG, JPEG, GIF, BMP,
+    WEBP, TIFF;</li>
+<li><code>PIL.Image.MAX_IMAGE_PIXELS</code> теперь равен 50M во всём процессе после
+    первого вызова хелпера — код, полагавшийся на дефолт Pillow (89M),
+    получит более ранний отказ;</li>
+<li>сообщение об отсутствии <code>pytesseract</code> разделено на два («pytesseract not
+    installed» / «Pillow not installed») — текст ошибки изменился;</li>
+<li><code>CLIPEmbedder</code> для невалидного изображения бросает <code>UnsafeImageError</code>
+    (подкласс <code>ValueError</code>) вместо прежнего <code>ValueError</code> с текстом PIL.</li>
+<li><strong>Не выполнено (вне зоны):</strong></li>
+<li>T3-O1 — снятие пина Pillow (блокер <code>streamlit</code>, чужой пин и lock-файл);</li>
+<li>T3-O2 — вынос лимита в настройки профиля (следует за T3-O1);</li>
+<li><code>PIL.Image.MAX_IMAGE_PIXELS</code> — глобальная настройка процесса: при
+    потоковой загрузке изображений <code>warnings.catch_warnings</code> меняет глобальное
+    состояние warnings на время <code>Image.open</code> (потолок: конкурентный поток
+    может сбросить фильтр). Основная проверка (счёт пикселей) от этого не
+    зависит — она выполняется всегда.</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>tests/unit/core/utils/test_image_safety.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>tests/unit/dsl/engine/processors/rpa/operations/test_imageresizeprocessor.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>tests/unit/dsl/engine/processors/rpa/operations/test_imageocrprocessor.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span>tests/unit/services/ai/rag/multimodal/<span class="w"> </span>-q
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>src/backend/core/utils/image_safety.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span>src/backend/dsl/engine/processors/rpa/operations/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span>src/backend/services/ai/rag/multimodal/<span class="w"> </span>tests/unit/core/utils/test_image_safety.py
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">      </span><span class="c1"># 0</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">             </span><span class="c1"># 41 (без новых)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>src<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span></code></pre></div>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0385</strong> (A5) — пин Pillow и блокер <code>streamlit</code>: этот ADR не отменяет
+  пин, а снижает экспозицию до обновления; owner-задача T3-O1 — прямое
+  продолжение A5.</li>
+<li><strong>ADR-0374</strong> — обновления RPA-зависимостей и allowlist advisory: 59
+  advisory-ID Pillow живут в том же allowlist'е.</li>
+<li><strong>ADR-0290</strong> — <code>pip-audit</code> allowlist как временная мера: допустимая
+  стратегия «принять с риском + снизить экспозицию», а не «закрыть пин».</li>
+<li><strong>ADR-0367</strong> — hardening RPA-процессоров: fail-closed на понятной ошибке
+  вместо трассировки — тот же приём для изображений.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

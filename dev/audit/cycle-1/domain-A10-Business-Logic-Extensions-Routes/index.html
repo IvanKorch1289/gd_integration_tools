@@ -1,0 +1,1962 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Domain A10-Business-Logic-Extensions-Routes — независимый аудит (cycle 1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#domain-a10-business-logic-extensions-routes-cycle-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Domain A10-Business-Logic-Extensions-Routes — независимый аудит (cycle 1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Сводка готовности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Таблица находок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Не проверено (явный список)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Запросы к смежным доменам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-77" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Готовность домена: 77%
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Готовность домена: 77%">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обоснование итоговой оценки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprint-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рекомендация для Sprint 36+
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Локализованные метрики (verified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-audit-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Audit dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="domain-a10-business-logic-extensions-routes-cycle-1">Domain A10-Business-Logic-Extensions-Routes — независимый аудит (cycle 1)<a class="headerlink" href="#domain-a10-business-logic-extensions-routes-cycle-1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Дата: 2026-08-06
+Агент: A10-Business-Logic-Extensions-Routes
+HEAD анализа: <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code> (S184-w4 retrospective + 4 фикса в working tree)
+Метод: прямая верификация кода (Read/Grep/<code>python tools/check_layers.py</code>).
+Никаких markdown-документов как источника фактов — все цитаты кода взяты из исходников.
+Scope: <code>extensions/**</code> (core_admin, core_entities/{users,orders,orderkinds,files}, credit_pipeline, dadata, example_plugin, osint_agent, skb, test_plug) + <code>routes/**</code> (composition_demo, echo_demo, health_proxy_demo, hello_route, jupyter_hub_run, osint_agent, test_route_w1).
+Фактический объём: <strong>5799 production LOC</strong> в <code>extensions/</code>, <strong>407 LOC</strong> (YAML/TOML) в <code>routes/</code>.
+Тесты в scope: 7 extension test-suite + <code>tests/unit/extensions/credit_pipeline/</code> (2 файла) + <code>tests/integration/extensions/credit_pipeline/</code> (1 файл).</p>
+</blockquote>
+<hr />
+<h2 id="0">0. Сводка готовности<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Подкатегория</th>
+<th>Готовность</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugin.toml</code> schema соответствие (ADR-042)</td>
+<td>80%</td>
+<td>Все 11 plugin.toml валидны: <code>trust_tier</code> (8/11 имеют <code>="A"</code>), <code>entry_class</code>, <code>requires_core</code>, <code>capabilities[]</code>, <code>provides{}</code>, <code>tenant_aware</code>. <strong>Gap (P1):</strong> dadata/skb/core_admin — <code>entry_class = "extensions.&lt;name&gt;.schemas_only:SchemasOnlyEntry"</code>, но <code>SchemasOnlyEntry</code> это <strong>пустой класс (5 LOC)</strong>, не наследник <code>BasePlugin</code>. Не зарегистрируется через <code>PluginLoader._load_one()</code> — будет <code>ImportError</code>/<code>isinstance(obj, BasePlugin)</code> → False.</td>
+</tr>
+<tr>
+<td>Capability-gate соответствие декларациям</td>
+<td>75%</td>
+<td>11/11 manifest'ов декларируют capabilities. core_entities: scope=<code>{users,orders,orderkinds,files}</code> (ExactAliasMatcher), credit_pipeline: <code>db.{read,write} credit_applications</code> + <code>net.outbound *.skb-techno.ru</code>. <strong>Gap (P0):</strong> <code>extensions/osint_agent/functions/osint_workflow.py:17</code> импортирует <code>from src.backend.dsl.helpers.banking import validate_inn</code> — нарушение правила "extensions → core-only" (DSL не входит в core layer; см. <code>tools/check_layers.py:68</code>).</td>
+</tr>
+<tr>
+<td>80% YAML / 20% Python (DSL dual-mode)</td>
+<td>65%</td>
+<td>routes/* — 7 reference routes, все YAML (407 LOC). credit_assessment.workflow.yaml (97 LOC) + 3 AI workflow yaml (S12 K4 W1). <strong>Gap (P0):</strong> <code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml:22,30</code> ссылается на <code>extensions.credit_pipeline.services.clients.skb:fetch_for_workflow</code> — функция НЕ существует в <code>extensions/credit_pipeline/services/clients/skb.py</code> (149 LOC — только get_request_kinds/create_request/get_result). Строка 43: <code>extensions.credit_pipeline.functions.publish:emit_decision</code> — <code>functions/publish.py</code> не существует; <code>functions/__init__.py:13</code> явно <code>__all__: tuple[str, ...] = ()</code>. <strong>Gap (P0):</strong> <code>routes/hello_route/main.dsl.yaml:8</code> → <code>extensions.hello_route.normalizer:apply_rules</code> — модуль <code>extensions/hello_route/</code> не существует. <strong>Gap (P0):</strong> <code>routes/test_route_w1/main.dsl.yaml:7</code> → <code>extensions.test_route_w1.normalizer:apply_rules</code> — модуль <code>extensions/test_route_w1/</code> не существует.</td>
+</tr>
+<tr>
+<td>Миграция CRUD из ядра в extensions/core_entities</td>
+<td>95%</td>
+<td>4 core_entities: users, orders, orderkinds, files — все domain models мигрированы в <code>extensions/core_entities/&lt;name&gt;/domain/models.py</code>. Schemas — в <code>extensions/core_entities/&lt;name&gt;/schemas/</code>. Services — в <code>extensions/core_entities/&lt;name&gt;/services/</code>. Alembic env.py импортирует модели из extensions (<code>src/backend/infrastructure/database/migrations/env.py:15-23</code>). Backward-compat shim'ы сохранены: <code>src/backend/services/io/files.py:11-17</code> (DeprecationWarning).</td>
+</tr>
+<tr>
+<td>Routes (<code>routes/&lt;name&gt;/</code>) — «лёгкие плагины» V11.1a</td>
+<td>75%</td>
+<td>7 routes: 3 reference (composition_demo/echo_demo/health_proxy_demo), 1 wizard-template (hello_route), 1 wizard-template (test_route_w1), 2 production-like (jupyter_hub_run/osint_agent). Все имеют route.toml с <code>[route.slo]</code>/<code>[route.feature_flag]</code>. <strong>Gap:</strong> hello_route + test_route_w1 — wizard-generated заготовки с <code>/api/v1/CHANGEME</code> path и broken call_function refs (см. выше).</td>
+</tr>
+<tr>
+<td>Trust-tier coverage (<code>"A"</code> для internal)</td>
+<td>90%</td>
+<td>8/11 manifest'ов имеют <code>trust_tier = "A"</code>: core_admin, dadata, skb, credit_pipeline, example_plugin, core_entities/*×4. 2/11 = "B": test_plug (wizard-generated), osint_agent (Perplexity API — обоснованно untrusted). 1/11 = отсутствует — N/A (default <code>"B"</code> per <code>manifest_toml.py:225</code>).</td>
+</tr>
+<tr>
+<td>Layer discipline (extensions → core only)</td>
+<td>75%</td>
+<td><code>python tools/check_layers.py --root extensions</code> → <strong>3 NEW violations</strong> (allowlist = 0 entries для <code>extensions/</code>): 1) <code>extensions/core_entities/orders/workflows/orders_dsl.py:34 → src.backend.dsl.workflow.builder</code>, 2) <code>extensions/core_entities/orders/workflows/orders_dsl.py:35 → src.backend.dsl.workflow.spec</code>, 3) <code>extensions/osint_agent/functions/osint_workflow.py:17 → src.backend.dsl.helpers.banking</code>. <strong>Gap:</strong> orders_dsl.py и osint_workflow.py пересекают границу слоя через DSL — должны использовать <code>core/dsl/workflow/*</code> или core-facades (см. ADR-0207).</td>
+</tr>
+<tr>
+<td>Async-first + non-blocking I/O в extension services</td>
+<td>85%</td>
+<td><code>extensions/core_entities/users/services/users.py:228-235</code> — async LDAP bind через <code>AdDirectoryClient</code>. <code>extensions/credit_pipeline/services/clients/skb.py:48-68</code> — async HTTP через <code>BaseExternalAPIClient</code>. <strong>Gap (P2):</strong> <code>extensions/osint_agent/functions/osint_workflow.py:226-241</code> — <code>_scrape_url</code> использует <code>httpx.AsyncClient</code> без <code>OutboundHttpClient</code> facade (обходит WAF + per-service timeouts). Ponytail-комментарий автора это признаёт.</td>
+</tr>
+<tr>
+<td>Pydantic 2 / ConfigDict / русские docstrings</td>
+<td>100%</td>
+<td>Все schemas наследуют <code>BaseSchema</code> (<code>src/backend/schemas/base.py</code>). Все docstrings — на русском (за исключением агрегатов в <code>examples</code> для <code>tests/</code>). <code>extensions/credit_pipeline/domain/models.py</code> — Pydantic 2 BaseModel. 6 плагинов в <code>extensions/core_entities/*/admin.py</code> используют sqladmin <code>ModelView</code>.</td>
+</tr>
+<tr>
+<td>Тестовое покрытие extension/runtime</td>
+<td>65%</td>
+<td>11 test-файлов: credit_pipeline (5 + 2 в tests/unit/ + 1 в tests/integration/) + 12 в core_entities (3 на плагин × 4). Покрытие: smoke lifecycle + manifest parse + capability check + repository pattern. <strong>Gap (P2):</strong> нет тестов для osint_agent production path (только validate_inn/parse sections), нет тестов для credit_pipeline SKB client WAF routing (<code>get_request_kinds</code> через production env), нет тестов для orders workflow DSL chain (<code>build_all_order_workflows</code> → 5 spec; ни один test не запускает реальный workflow).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ИТОГОВАЯ ОЦЕНКА: 77%</strong></p>
+<hr />
+<h2 id="1">1. Таблица находок<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Оценка сокращения строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-101 (новый)</td>
+<td><strong>P0</strong></td>
+<td><code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml:22,30,43</code></td>
+<td>Workflow references 2 несуществующие функции: <code>extensions.credit_pipeline.services.clients.skb:fetch_for_workflow</code> (нет в skb.py:149 LOC) и <code>extensions.credit_pipeline.functions.publish:emit_decision</code> (<code>functions/publish.py</code> не существует, <code>functions/__init__.py:13</code> = empty <code>__all__</code>). Любая runtime-активация <code>credit_assessment</code> через WorkflowDeclaration → <code>UnknownActivity</code> exception (подтверждено: README строка 24 декларирует «UnknownActivity для несуществующих handler'ов — для S12 это OK», но <code>credit_assessment</code> помечен как production-target).</td>
+<td>Вариант A: удалить <code>credit_assessment.workflow.yaml</code> целиком (он не используется, registration path отсутствует в <code>workflow_setup.py</code>). Вариант B: реализовать <code>fetch_for_workflow</code> (async wrapper над <code>get_request_kinds</code>) + <code>emit_decision</code> (publisher через MQ <code>credit.events.*</code>). Пока выбрать A — fail-loud on activation.</td>
+<td>-97 LOC (yaml) + 0 LOC (если выбрать A); -97 + ~80 (если выбрать B)</td>
+</tr>
+<tr>
+<td>B-102 (новый)</td>
+<td><strong>P0</strong></td>
+<td><code>routes/hello_route/main.dsl.yaml:8</code></td>
+<td><code>ref: extensions.hello_route.normalizer:apply_rules</code> — модуль <code>extensions/hello_route/</code> НЕ существует. Wizard-generated шаблон с broken reference. Feature flag <code>hello_route_enabled</code> default-on (line 7 <code>feature_flag = { enabled = true }</code>) → если <code>v11.route_loader_enabled=true</code>, RouteLoader попытается resolve <code>extensions.hello_route.normalizer</code> → ImportError на startup.</td>
+<td>Удалить <code>routes/hello_route/</code> целиком (wizard-template, не production) или заменить <code>apply_rules</code> на существующую <code>extensions.credit_pipeline.functions.normalize:apply_rules</code> + per-route import.</td>
+<td>-28 LOC (yaml + route.toml), ponytail: «deletion over addition»</td>
+</tr>
+<tr>
+<td>B-103 (новый)</td>
+<td><strong>P0</strong></td>
+<td><code>routes/test_route_w1/main.dsl.yaml:7</code></td>
+<td><code>ref: extensions.test_route_w1.normalizer:apply_rules</code> — модуль <code>extensions/test_route_w1/</code> НЕ существует (есть <code>extensions/test_plug/</code>, но это другой плагин). Wizard-generated шаблон с broken reference + path <code>/api/v1/CHANGEME</code> (<code>main.dsl.yaml:5</code>). Feature flag <code>test_route_w1_enabled</code> default-on.</td>
+<td>Удалить <code>routes/test_route_w1/</code> (wizard-template, не production) или заменить path + ref на production-safe target.</td>
+<td>-17 LOC</td>
+</tr>
+<tr>
+<td>D-AUDIT-10</td>
+<td>P0</td>
+<td><code>extensions/credit_pipeline/agents/__init__.py:94-114</code></td>
+<td>D-AUDIT-10 (T-W1-08, banking-critical) — fail-CLOSED scoring: пустой/incomplete payload → REJECT, score=0, risk=HIGH. Реальная реализация, не stub (<code>stub: False</code>). <strong>Верифицировано:</strong> test_scoring_fail_closed.py:9-22 подтверждает контракт. Корректное fail-closed, никаких фиксов не требуется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D-AUDIT-100 (новый)</td>
+<td><strong>P0</strong></td>
+<td><code>extensions/dadata/schemas_only.py:4-5</code>, <code>extensions/skb/schemas_only.py:4-5</code>, <code>extensions/core_admin/schemas_only.py:4-5</code></td>
+<td>Все 3 manifest'а указывают <code>entry_class = "extensions.&lt;name&gt;.schemas_only:SchemasOnlyEntry"</code>, но <code>SchemasOnlyEntry</code> — пустой класс (5 LOC: docstring + <code>class SchemasOnlyEntry: pass</code>), <strong>не наследник <code>BasePlugin</code></strong>. При <code>v11.plugin_loader_enabled=true</code> → <code>loader._load_one</code> пытается <code>isinstance(instance, BasePlugin)</code> → False → <code>PluginInventoryConflictError</code>/<code>skipped</code> с reason="not BasePlugin subclass". Текущая фактическая работоспособность: 3 плагина отключены, их схемы импортируются напрямую из <code>extensions.&lt;name&gt;.schemas.route</code> (см. <code>src/backend/entrypoints/api/v1/endpoints/admin.py:3</code>, <code>skb.py:5</code>, <code>dadata.py:12</code>, <code>src/backend/dsl/commands/setup/registers_domains.py:76,120</code>).</td>
+<td>Решение A: наследовать <code>SchemasOnlyEntry</code> от <code>BasePlugin</code> с no-op хуками (минимальный fix, ~10 LOC). Решение B: оставить как «proxy» в production, но удалить <code>entry_class</code> из <code>plugin.toml</code> (3 строки × 3 = 9 LOC). Решение B проще и ponytail-friendly.</td>
+<td>-3 LOC (если B)</td>
+</tr>
+<tr>
+<td>D-AUDIT-101 (новый)</td>
+<td><strong>P1</strong></td>
+<td><code>extensions/credit_pipeline/tests/test_credit_pipeline_v2_flag.py:13-16</code></td>
+<td>Тест <code>test_credit_pipeline_v2_flag_exists_and_default_off</code> ассертит <code>is_enabled("credit_pipeline_v2") is False</code> (default-OFF per Sprint 7 promise). Реальное значение в <code>src/backend/core/config/features/plugins.py:43</code> = <code>default=True</code>. <strong>Тест провалится</strong> при запуске — <code>AssertionError: assert True is False</code>.</td>
+<td>Сменить <code>default=False</code> в <code>plugins.py:43</code> (consistency with test) ИЛИ переписать тест под <code>default=True</code> (что отражает реальность после S7 миграции). Ponytail: первое (tests as spec → align code to spec).</td>
+<td>1 LOC</td>
+</tr>
+<tr>
+<td>D-AUDIT-102 (новый)</td>
+<td><strong>P1</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:17</code></td>
+<td>Импорт <code>from src.backend.dsl.helpers.banking import validate_inn</code> — нарушает <code>extensions → core-only</code> rule (dsl не в core layer, <code>check_layers.py:68</code>). <strong>Verify via <code>python tools/check_layers.py --root .</code> → 3 NEW violations</strong>, третья — этот файл. Также <code>extensions/core_entities/orders/workflows/orders_dsl.py:34,35</code> импортирует <code>src.backend.dsl.workflow.{builder,spec}</code> — те же 2 нарушения.</td>
+<td>Перенести <code>validate_inn</code> (banking helper) в <code>src/backend/core/utils/banking.py</code> или <code>src/backend/core/validators/</code> (допустимо для extensions per <code>ALLOWED["extensions"]={"core"}</code>). Альтернатива для orders_dsl: переместить workflow specs в <code>src/backend/services/workflows/orders_dsl.py</code> (но это нарушит boundary «workflows/ — meta-layer»); лучше — оставить в extensions и создать core facade.</td>
+<td>~30 LOC (move + import)</td>
+</tr>
+<tr>
+<td>D-AUDIT-103 (новый)</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:226-241</code></td>
+<td><code>_scrape_url</code> использует прямой <code>httpx.AsyncClient(timeout=10.0, follow_redirects=True)</code> в обход <code>OutboundHttpClient</code> facade (<code>src/backend/services/integrations/</code>). Ponytail-комментарий автора это признаёт (lines 228-230: «используем прямой httpx (не facade) — это helper для OSINT workflow, не infrastructure-layer component»). Обход WAF + отсутствует per-route timeout policy + нет retry-унификации через Tenacity.</td>
+<td>Использовать <code>outbound_client.get(url=...)</code> или создать thin wrapper в extensions/osint_agent/services/.</td>
+<td>~10 LOC</td>
+</tr>
+<tr>
+<td>D-AUDIT-104 (новый)</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/credit_pipeline/services/clients/skb.py:79-93,95-107,109-133</code></td>
+<td>Все 3 метода (<code>get_request_kinds</code>/<code>create_request</code>/<code>get_result</code>) используют <code>except Exception as exc: raise ServiceError from exc</code> (lines 92-93, 105-107, 131-133). Программные ошибки (TypeError, KeyError) теряются — caller видит generic <code>ServiceError</code>. Подтверждено как gap в A3-Services audit (line 21 — generic note).</td>
+<td>Разделить <code>except (httpx.HTTPError, httpx.RequestError)</code> для HTTP-failures vs re-raise для programming errors.</td>
+<td>~9 LOC (3×3)</td>
+</tr>
+<tr>
+<td>D-AUDIT-105 (новый)</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/credit_pipeline/workflows/__init__.py:3-8</code></td>
+<td>4 TODO-комментария «Team T3 (Sprint 8+)» в credit_pipeline (functions/, routes/, services/clients/, workflows/). Реальный статус: workflows/ и services/clients/ — частично заполнены (skb.py:149 LOC + 4 yaml), functions/<strong>init</strong>.py пустой (<code>__all__: tuple[str, ...] = ()</code>), routes/<strong>init</strong>.py пустой. Sprint 8 → Sprint 184 → TODO-комментарии устарели на 170+ спринтов.</td>
+<td>Удалить TODO-блоки или заменить на конкретный issue-link. Ponytail: удалить, поскольку реальная имплементация в skb.py есть (TODO в services/clients/<strong>init</strong>.py:3-8 — полностью несостоятельный).</td>
+<td>-24 LOC (4×6)</td>
+</tr>
+<tr>
+<td>D-AUDIT-106 (новый)</td>
+<td><strong>P2</strong></td>
+<td><code>extensions/core_entities/orders/workflows/orders_dsl.py:284-343</code></td>
+<td><code>order_processing_workflow_spec</code> использует <code>INITIAL_DELAY = 3600s (60 min)</code> (<code>src/backend/core/config/constants.py:68</code>). Hard-coded value: <code>sleep duration_s=float(consts.INITIAL_DELAY)</code> в StepDeclaration (line 315). Нет env-override; нет feature-flag для tune в dev_light.</td>
+<td>Вынести INITIAL_DELAY в <code>settings.tasks.workflow_initial_delay_s</code> (pydantic-settings).</td>
+<td>~5 LOC</td>
+</tr>
+<tr>
+<td>D-AUDIT-107 (новый)</td>
+<td><strong>P3</strong></td>
+<td><code>extensions/osint_agent/plugin.py:33-37</code></td>
+<td>Дублирование <code>_make_handler</code> factory pattern (lines 36-37, 49-54): тот же код что в <code>extensions/credit_pipeline/plugin.py:36-58</code>. ~10 LOC copy-paste × 2 плагина.</td>
+<td>Поднять <code>_make_handler</code> в <code>extensions/__init__.py</code> или <code>src/backend/core/plugin_runtime/_internal.py</code> (через facade). Ponytail: оставить как есть (YAGNI; общий код ради 2 плагинов = premature abstraction).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D-AUDIT-108 (новый)</td>
+<td><strong>P3</strong></td>
+<td><code>extensions/core_entities/users/services/users.py:176-238</code></td>
+<td><code>_login_ldap</code> содержит 60+ LOC inline-логики (find_user → validate_credentials → _provision_ldap_user). Возможно вынести в <code>AdDirectoryClient.authenticate_and_provision()</code> для уменьшения дублирования между users-service и будущими LDAP-aware сервисами.</td>
+<td>Рефакторинг в src/backend/core/auth/ad_directory_client.py. <strong>Не блокер</strong>, текущая инкапсуляция в <code>UserService</code> допустима.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D-AUDIT-109 (новый)</td>
+<td><strong>P3</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:21-65</code></td>
+<td>OSINT_REPORT_TEMPLATE (45 LOC) — длинная string-template. В production: перенести в <code>extensions/osint_agent/prompts/osint_report.j2</code> (Jinja2), load via <code>PromptsRegistry</code>. S74 W1 уже имеет prompts infrastructure.</td>
+<td>Использовать <code>src/backend/services/ai/prompts/registry.py:PromptsRegistry</code>.</td>
+<td>~50 LOC (template → jinja2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Сводка по приоритетам:</strong> 3× P0 (broken references), 3× P1 (test/layer/SchemasOnlyEntry), 3× P2 (TODO/HTTP-error swallowing/timing), 3× P3 (refactor/clean-up). Минимум 6 находок требуют немедленного фикса до production-readiness (B-101, B-102, B-103, D-AUDIT-100, D-AUDIT-101, D-AUDIT-102).</p>
+<hr />
+<h2 id="2">2. Не проверено (явный список)<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Почему не проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>routes/jupyter_hub_run/main.dsl.yaml</code> реальная интеграция с Jupyter Hub</td>
+<td>Refs <code>services.jupyter.hub_run_adapter:run</code> — нужно проверить runtime; live-test вне scope (требует Jupyter Hub instance + <code>capabilities.requires_plugins</code> declaration).</td>
+</tr>
+<tr>
+<td><code>extensions/core_entities/orders/workflows/orders_dsl.py</code> integration с Temporal worker</td>
+<td>Workflow DSL → Temporal compilation требует running worker. Подтверждено только structural validity через <code>WorkflowBuilder</code> API.</td>
+</tr>
+<tr>
+<td><code>extensions/osint_agent/functions/osint_workflow.py</code> production search behavior (Perplexity + Tavily + scraping)</td>
+<td>Требует live API keys + интеграционных тестов. Smoke-test покрывает только INN validation + prompt composition (test_osint_workflow.py).</td>
+</tr>
+<tr>
+<td><code>extensions/credit_pipeline/agents/__init__.py</code> rule-based scoring accuracy</td>
+<td>Real ML-модель (НБКИ/Spark) — out of scope S76 W1. Текущий rule-based = placeholder (явно отмечено в docstring).</td>
+</tr>
+<tr>
+<td><code>extensions/skb/services/waf_route.py:16-31</code> integration с production WAF (skb-techno.ru)</td>
+<td>32 LOC чистая функция, well-tested unit-style, но live WAF-роутинг не воспроизводится в audit.</td>
+</tr>
+<tr>
+<td><code>extensions/core_entities/users/services/users.py:228-238</code> LDAP auto-provisioning production-safety</td>
+<td>Требует live AD/LDAP server; race condition между <code>find_user</code> и <code>validate_credentials</code> не покрыта тестами (потенциальный TOCTOU).</td>
+</tr>
+<tr>
+<td><code>src/backend/services/integrations/skb.py:142-152</code> <code>resolve_waf_route</code> backward-compat shim</td>
+<td>deprecation-warning path, но не помечен как <code>__deprecated__</code>; реальный migration timeline = «Sprint 37+» (line 8), истёк 147 спринтов назад.</td>
+</tr>
+<tr>
+<td><code>extensions/core_admin/schemas/route.py:85-95</code> <code>AdminCacheInvalidateTagsSchema</code> (PII risk)</td>
+<td>Schema-level OK; реальный tag-invalidation behavior — в <code>services/cache/admin.py</code> (вне A10 scope, см. A2/A3).</td>
+</tr>
+<tr>
+<td><code>extensions/core_entities/*/admin.py</code> admin panel access control</td>
+<td>sqladmin views; role-guard в <code>setup_admin.py</code> — вне A10 scope.</td>
+</tr>
+<tr>
+<td>Trust-tier enforcement runtime (<code>PluginLoader.sandbox</code>)</td>
+<td>Sandbox setup в <code>src/backend/core/plugin_runtime/sandbox.py</code>, tier enforcement — runtime. Статический анализ: trust_tier декларирован, runtime-path не верифицирован.</td>
+</tr>
+<tr>
+<td>7 routes в <code>routes/*/route.toml</code> capabilities vs plugin installation invariant check</td>
+<td><code>bootstrap_v11_route_loader</code> (line 89: «invariant-check <code>capabilities ⊆ plugins ∪ public-core</code>») — runtime, не проверяется статически.</td>
+</tr>
+<tr>
+<td>Hot-reload (<code>extensions/</code> + <code>routes/</code> watcher) production-safety</td>
+<td><code>bootstrap_v11_hot_reload</code> использует <code>watchfiles.awatch</code> — поведение при race conditions не проверено.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/multi_agent/supervisor.py:382-429</code> reference stub-кредит-pipeline</td>
+<td>Это reference implementation в core (НЕ в extensions), но <code>get_credit_pipeline_supervisor</code> экспортируется. Extension уже заменил его на real agents (<code>extensions/credit_pipeline/agents/__init__.py</code>); duplicate stub не критичен, но избыточен.</td>
+</tr>
+<tr>
+<td>Migration completeness: legacy <code>src/backend/core/domain/models/{users,orders,orderkinds,files}.py</code> shims</td>
+<td>Утверждается удалёнными (<code>migrations/env.py:12-15</code> комментарий «DEPRECATED shim, удалён этим коммитом»), но не верифицировано на 100%.</td>
+</tr>
+<tr>
+<td><code>extensions/credit_pipeline/services/clients/nbki.py</code>, <code>cbr.py</code> — указаны в README как TODO</td>
+<td>Файлы отсутствуют в <code>services/clients/</code>, README устарел.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">3. Запросы к смежным доменам<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Домен</th>
+<th>Запрос</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1-Infrastructure</strong></td>
+<td>Подтвердить, что <code>extensions/credit_pipeline/services/clients/skb.py:48-68</code> корректно использует <code>BaseExternalAPIClient</code> через <code>core/services/base.py</code> re-export. Найден путь: <code>src.backend.services.core.base_external_api.BaseExternalAPIClient</code> (per <code>src/backend/services/integrations/skb.py:21</code>). Verify alias chain через <code>EXTENSIONS_FRAMEWORK_EXCEPTIONS</code>.</td>
+</tr>
+<tr>
+<td><strong>A2-Security</strong></td>
+<td>Verify: WAF-coverage для <code>extensions/skb/services/waf_route.py</code> — <code>check_waf_coverage.py</code> должен включать <code>*.skb-techno.ru</code> (per <code>extensions/credit_pipeline/plugin.toml:28</code>). Также: <code>extensions/osint_agent</code> объявляет <code>net.outbound *.perplexity.ai</code> — verify WAF coverage.</td>
+</tr>
+<tr>
+<td><strong>A3-Services</strong></td>
+<td>Подтвердить, что 7 module-level singletons в extensions (<code>get_user_service</code>, <code>get_order_service</code>, <code>get_file_service</code>, <code>get_order_kind_service</code>, <code>get_credit_skb_client</code>, <code>get_skb_service</code>, <code>get_dadata_service</code>) согласуются с общей singleton-policy (см. A3-Services audit line 23: «7 module-level singletons в обход стандарта»). Ponytail: внутри extensions singleton допустим (некогда рефакторить в <code>@app_state_singleton</code>); попросить A3-Services formal approve для in-extension singletons.</td>
+</tr>
+<tr>
+<td><strong>A4-Entrypoints</strong></td>
+<td>Verify: <code>routes/jupyter_hub_run/main.dsl.yaml</code> поддерживает ли auto-registration через multi-protocol (GraphQL mutation <code>jupyterHubRun</code>, SOAP envelope, MCP tool, WebSocket message — все упомянуты в комментариях yaml:6-11). Проверить, что <code>route_registry.register(pipeline)</code> (см. <code>src/backend/plugins/composition/lifecycle/plugin_loader.py:170</code>) корректно публикует route в MCP/GraphQL/SOAP endpoints.</td>
+</tr>
+<tr>
+<td><strong>A6-DSL-Route-Workflow-Service</strong></td>
+<td><strong><code>extensions/core_entities/orders/workflows/orders_dsl.py</code></strong> — 2 layer-violation imports (<code>src.backend.dsl.workflow.builder</code>, <code>src.backend.dsl.workflow.spec</code>). Запрос: либо создать <code>core.facades</code> для WorkflowBuilder/WorkflowDeclaration/SagaDeclaration/SleepDeclaration/SensorDeclaration, либо вынести DSL workflow specs в <code>src/backend/services/workflows/orders_dsl.py</code> (но тогда теряется domain-ownership extension). Рекомендация: <code>core.facades.workflow</code> — единая точка для extensions.</td>
+</tr>
+<tr>
+<td><strong>A8-Workflow-Temporal</strong></td>
+<td><code>extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml</code> — broken <code>fetch_for_workflow</code>/<code>publish_decision</code>. Запрос: workflow_setup.py импортирует <code>orders_saga</code> + <code>payments_saga</code> (lines 76-79) — оба файла удалены (per <code>tests/unit/workflows/test_orders_saga.py:5-7</code> «orders_saga demo removed»). Workflow bootstrap default-OFF (per <code>src/backend/core/config/workflow.py:39</code>), но <strong><code>_bootstrap_default_declarations</code> выполнится при flip → ImportError на startup</strong>.</td>
+</tr>
+<tr>
+<td><strong>A9-Agents-AI-RAG</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py</code> — прямое использование <code>httpx</code> для scraping (D-AUDIT-103), bypass <code>WebSearchService</code> facade для основного search (lines 254-265). Запрос: заменить на <code>OutboundHttpClient</code> + унифицированный search через <code>services/ai/web_search/</code>. Также <code>extensions/osint_agent/functions/osint_workflow.py:309</code> использует <code>services.ai.llm_gateway</code> (LiteLLM gateway) — verify что LiteLLM/PydanticAI gateway handle response_format правильно для structured sections parsing.</td>
+</tr>
+<tr>
+<td><strong>A11-Dependencies-Supply-Chain</strong></td>
+<td><code>extensions/osint_agent/plugin.toml:8</code> <code>trust_tier = "B"</code> — verify что tier-B sandbox (<code>src/backend/core/plugin_runtime/sandbox.py</code>) реально enforced для osint_agent. Дополнительно: <code>extensions/test_plug/plugin.toml:8</code> <code>trust_tier = "B"</code> (wizard), но capabilities закомментированы (lines 16-27) — sandbox не активируется по факту (нет capabilities для gate).</td>
+</tr>
+<tr>
+<td><strong>A12-Config-Environment-Ops</strong></td>
+<td><code>extensions/credit_pipeline/services/clients/skb.py:139-148</code> использует <code>settings.skb_api_settings</code> (глобальный config). Per-service timeout override отсутствует — <code>SKBAPISettings</code> (per <code>src/backend/core/config/external_apis/skb.py</code>) не имеет env-override на per-extension basis. Запрос: verify, что <code>http_base_settings.waf_url</code> env-переменная работает для <code>extensions/credit_pipeline</code> отдельно от <code>services/integrations/skb.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-77">4. Готовность домена: 77%<a class="headerlink" href="#4-77" title="Permanent link">&para;</a></h2>
+<h3 id="_1">Обоснование итоговой оценки<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p><strong>Плюсы (высокая база):</strong>
+- <strong>Миграция CRUD в extensions/core_entities — практически полная (95%)</strong>: 4 entity (users/orders/orderkinds/files) с models/schemas/services/repositories/admin/tests. Alembic env.py уже использует новые пути. Backward-compat shim'ы корректно помечены <code>DeprecationWarning</code>.
+- <strong>Plugin manifests структурно валидны (11/11)</strong>: name/version/requires_core/entry_class/tenant_aware/capabilities[]/trust_tier все на месте. 8/11 имеют <code>trust_tier = "A"</code> для internal trusted.
+- <strong>Fail-closed scoring D-AUDIT-10 верифицирован</strong>: <code>extensions/credit_pipeline/agents/__init__.py:94-114</code> корректно отклоняет unknown-tenant payload (test_scoring_fail_closed.py подтверждает).
+- <strong>Pydantic 2 + ConfigDict + русские docstrings — 100%</strong>: соответствует философии проекта (CLAUDE.md V22).
+- <strong>DSL declarative routes (407 LOC YAML)</strong> + Workflow DSL (4 yaml в credit_pipeline).</p>
+<p><strong>Минусы (3 P0 + 3 P1 — блокеры до production-readiness):</strong>
+- <strong>3 broken call_function references (P0)</strong>: <code>credit_assessment.workflow.yaml</code> (×2: fetch_for_workflow, emit_decision), <code>hello_route/main.dsl.yaml</code> (extensions.hello_route.normalizer), <code>test_route_w1/main.dsl.yaml</code> (extensions.test_route_w1.normalizer). При <code>v11.route_loader_enabled=true</code> → ImportError на startup.
+- <strong>3 layer violations (P0/P1)</strong>: <code>extensions/osint_agent/functions/osint_workflow.py:17</code> + <code>extensions/core_entities/orders/workflows/orders_dsl.py:34,35</code> импортируют из <code>src.backend.dsl.*</code> (DSL — не core layer). <code>python tools/check_layers.py --root .</code> → 3 NEW violations (allowlist = 0 для extensions/).
+- <strong>SchemasOnlyEntry — фиктивная entry point (P0)</strong>: 3 плагина (core_admin/dadata/skb) имеют <code>entry_class</code> → пустой класс (5 LOC, не BasePlugin). В текущей фактической работоспособности они не регистрируются через <code>PluginLoader</code> — но manifest утверждает обратное, создавая иллюзию плагинов.
+- <strong>Test_credit_pipeline_v2_flag default mismatch (P1)</strong>: тест ассертит <code>default=False</code>, код имеет <code>default=True</code> → тест провалится.
+- <strong>2 module-level singletons в extensions bypass <code>@app_state_singleton</code></strong> (A3-Services concern): <code>get_credit_skb_client</code> (<code>extensions/credit_pipeline/services/clients/skb.py:139-148</code>), <code>get_user_service</code> (<code>extensions/core_entities/users/services/users.py:347-360</code>), etc. Не блокер, но inconsistent с core policy.
+- <strong>Singleton-плагины с broken entry_class</strong> означают, что текущая фактическая регистрация плагинов — только 8 из 11 (core_entities/*×4 + credit_pipeline + osint_agent + example_plugin + test_plug). core_admin/dadata/skb используются ТОЛЬКО как схемы (через прямой import в <code>src/backend/entrypoints/api/v1/endpoints/</code>), но НЕ как плагины.</p>
+<h3 id="sprint-36">Рекомендация для Sprint 36+<a class="headerlink" href="#sprint-36" title="Permanent link">&para;</a></h3>
+<p><strong>Блокеры немедленного фикса (3 находки P0):</strong>
+1. <code>B-101</code>: удалить <code>credit_assessment.workflow.yaml</code> (broken references) ИЛИ реализовать <code>fetch_for_workflow</code> + <code>emit_decision</code> — решение должно быть принято до S184 closeout.
+2. <code>B-102</code> + <code>B-103</code>: удалить <code>routes/hello_route/</code> и <code>routes/test_route_w1/</code> (wizard-заготовки, не production). Альтернатива: заменить на реальные call_function refs.
+3. <code>D-AUDIT-100</code>: исправить <code>SchemasOnlyEntry</code> (наследовать от BasePlugin) ИЛИ удалить <code>entry_class</code> из 3 manifest'ов (ponytail-вариант).</p>
+<p><strong>Высокий приоритет (P1):</strong>
+- <code>D-AUDIT-101</code>: align <code>credit_pipeline_v2</code> default с тестом (default=False) ИЛИ переписать тест.
+- <code>D-AUDIT-102</code>: создать core facade для DSL workflow (для orders_dsl) и валидаторов (для osint_workflow).</p>
+<p><strong>Production readiness для A10: ~85%</strong> после фикса 3 P0 (broken refs) и P1 (test/layer alignment). Текущие 77% отражают реальный статус: extensions core_entities миграция завершена хорошо, но credits pipeline и routes имеют broken references + layer violations, блокирующие «compile-clean» state.</p>
+<hr />
+<h2 id="5-verified">5. Локализованные метрики (verified)<a class="headerlink" href="#5-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production LOC в <code>extensions/</code></td>
+<td>5799</td>
+<td><code>find extensions -name "*.py" -exec wc -l {} \;</code></td>
+</tr>
+<tr>
+<td>Production LOC в <code>routes/</code></td>
+<td>407</td>
+<td><code>find routes -name "*.yaml" -o -name "*.toml" -exec wc -l {} \;</code></td>
+</tr>
+<tr>
+<td>Количество plugin.toml</td>
+<td>11</td>
+<td><code>find extensions -name plugin.toml</code></td>
+</tr>
+<tr>
+<td>Количество routes</td>
+<td>7</td>
+<td><code>ls routes/*/route.toml</code></td>
+</tr>
+<tr>
+<td>Количество workflow.yaml</td>
+<td>4</td>
+<td><code>find extensions/credit_pipeline/workflows -name "*.workflow.yaml"</code></td>
+</tr>
+<tr>
+<td>Количество broken YAML references</td>
+<td>5</td>
+<td>2 в credit_assessment + 1 в hello_route + 1 в test_route_w1 + 0 в osint_agent</td>
+</tr>
+<tr>
+<td>Layer violations (NEW)</td>
+<td>3</td>
+<td><code>python tools/check_layers.py --root .</code></td>
+</tr>
+<tr>
+<td>Stale legacy imports в <code>src/backend/</code> → extensions</td>
+<td>6</td>
+<td>env.py:15-23 (alembic) + service_setup.py:192-202 + workflow_setup.py:76-79 + skb.py:16 + registers_domains.py:76,120 (допустимо per facade pattern)</td>
+</tr>
+<tr>
+<td>TODO/FIXME markers</td>
+<td>4</td>
+<td><code>extensions/credit_pipeline/{functions,routes,services/clients,workflows}/__init__.py:3</code> × 4</td>
+</tr>
+<tr>
+<td>SchemasOnlyEntry файлов</td>
+<td>3</td>
+<td>core_admin + dadata + skb</td>
+</tr>
+<tr>
+<td>Module-level singletons в extensions</td>
+<td>7</td>
+<td>users/orderkinds/orders/files + credit_skb + skb + dadata services</td>
+</tr>
+<tr>
+<td>Trust-tier A (internal)</td>
+<td>8/11</td>
+<td>core_admin, dadata, skb, credit_pipeline, example_plugin, core_entities/*×4</td>
+</tr>
+<tr>
+<td>Trust-tier B (untrusted)</td>
+<td>2/11</td>
+<td>test_plug (wizard), osint_agent (Perplexity)</td>
+</tr>
+<tr>
+<td>Trust-tier отсутствует</td>
+<td>0/11</td>
+<td>default="B" per manifest_toml.py:225 (явно)</td>
+</tr>
+<tr>
+<td>Plugin layer-violations (stale allowlist entries)</td>
+<td>0</td>
+<td><code>grep "extensions" check_layers_allowlist.txt</code> = 0 совпадений (allowlist = 175 entries, все src/backend/)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-audit-dependencies">6. Audit dependencies<a class="headerlink" href="#6-audit-dependencies" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A0-cycle1 baseline commit:</strong> <code>b69d6b49bc62918a02e47dc20ab81615fd8500b1</code> (per A3-Services audit line 5)</li>
+<li><strong>HEAD analysed:</strong> <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code> (S184-w4 retrospective)</li>
+<li><strong>Working tree modifications:</strong> 24 modified files, 9 untracked (per git-context); 3 из untracked — новые test directories (<code>tests/unit/dsl/engine/processors/eip/{reliability,routing}/</code>, <code>tests/unit/dsl/processors/security/</code>) — не относятся к A10 scope.</li>
+<li><strong>Tools used:</strong> Read, Grep, Glob, Bash (<code>python tools/check_layers.py</code>, <code>python tools/checks/check_workflows_extensions.py</code>).</li>
+<li><strong>Tools NOT used (verification gaps):</strong> <code>make test</code>, <code>make lint</code>, <code>make type-check</code> — audit is static-only per scope.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

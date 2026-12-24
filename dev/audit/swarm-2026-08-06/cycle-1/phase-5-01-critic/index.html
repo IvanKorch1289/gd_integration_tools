@@ -1,0 +1,2133 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase 5 · Critic Review — cycle-1/B-04, B-05, P3-01 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-5-critic-review-cycle-1b-04-b-05-p3-01" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase 5 · Critic Review — cycle-1/B-04, B-05, P3-01
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR — Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Методология проверки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-04-dsl-multicast-typeerror-python-2-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B-04 — DSL Multicast TypeError + Python-2 syntax
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B-04 — DSL Multicast TypeError + Python-2 syntax">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что проверил
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdict-b-04-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdict B-04: PASS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-05-aigateway-capability-typeerror-bare-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B-05 — AIGateway capability TypeError + bare fallback
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B-05 — AIGateway capability TypeError + bare fallback">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что проверил
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-commands-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification commands + exit codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-existing-failures-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-existing failures verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint-checks_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint-e-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint (e) — конкретный FAIL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdict-b-05-fail-on-constraint-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdict B-05: FAIL (on constraint e)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p3-01-replace-custom-ttllru-with-cachetoolsttlcache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-01 — replace custom TTL+LRU with cachetools.TTLCache
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P3-01 — replace custom TTL+LRU with cachetools.TTLCache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что проверил
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-commands-exit-codes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification commands + exit codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint-checks_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdict-p3-01-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdict P3-01: PASS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cross-cutting-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-cutting evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cross-cutting evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diff-stat-modified-files-scope-phase-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diff stat (modified files в scope Phase 4):
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-not-in-phase-4-scope-modified-working-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files NOT in Phase 4 scope (но modified в working tree):
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified-per-task-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files НЕ modified (per task constraints):
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concrete-fail-items-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concrete FAIL items list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-verdict-parent-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary verdict для parent agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-5-critic-review-cycle-1b-04-b-05-p3-01">Phase 5 · Critic Review — cycle-1/B-04, B-05, P3-01<a class="headerlink" href="#phase-5-critic-review-cycle-1b-04-b-05-p3-01" title="Permanent link">&para;</a></h1>
+<p><strong>Дата:</strong> 2026-08-06
+<strong>Reviewer:</strong> phase-5-01-critic (independent, read-only)
+<strong>Scope:</strong> <code>cycle-1-B-04-report.md</code>, <code>cycle-1-B-05-report.md</code>, <code>cycle-1-P3-01-report.md</code> + diffs vs HEAD + tests + actual source code.
+<strong>Output:</strong> <code>docs/audit/swarm-2026-08-06/cycle-1/phase-5-01-critic.md</code>
+<strong>Method:</strong> Не доверяю developer-отчётам — проверяю артефакты (diff+тесты) против реального кода в <code>.venv/bin/python -m pytest</code> / <code>git diff HEAD</code> / <code>grep</code>.</p>
+<hr />
+<h2 id="tldr-verdict">TL;DR — Verdict<a class="headerlink" href="#tldr-verdict" title="Permanent link">&para;</a></h2>
+<p><strong>VERDICT: PASS with one documented FAIL on constraint (e)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) no hidden TODO/FIXME/pass/NotImplemented introduced</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>(b) tests cover the actual fix rather than mocking the path</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>(c) fallback branches removed or explicitly justified</td>
+<td><strong>PASS</strong> (с pre-existing justification)</td>
+</tr>
+<tr>
+<td>(d) docstring marker <code>cycle-1/B-04</code>, <code>cycle-1/B-05</code>, <code>cycle-1/P3-01</code> в русских docstrings без translation</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>(e) no <code>except Exception: pass</code> left</td>
+<td><strong>FAIL</strong> — pre-existing <code>except Exception: pass</code> в <code>gateway_adapter.py:128-129</code> НЕ удалён</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Все 3 dev-отчёта (B-04, B-05, P3-01) grounded в реальном коде</strong>, кроме одного конкретного пункта: pre-existing <code>except Exception: pass</code> оставлен в <code>gateway_adapter.py:128-129</code> (dev явно justified в §6 B-05, но constraint (e) строже).</p>
+<hr />
+<h2 id="_1">Методология проверки<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Прочитал все 3 dev-отчёта (<code>cycle-1-B-04-report.md</code>, <code>cycle-1-B-05-report.md</code>, <code>cycle-1-P3-01-report.md</code>).</li>
+<li>Прочитал реальные исходные файлы (modified по dev-отчётам) целиком.</li>
+<li>Прочитал реальные test-файлы целиком.</li>
+<li>Сравнил <code>git diff HEAD</code> против заявленных изменений.</li>
+<li>Прогнал pytest с <code>.venv/bin/python</code> (Python 3.14.0) на каждом из 3 task-scope'ов.</li>
+<li>Прогнал <code>make check-docstrings MAX_ALLOWED=0</code> — gate PASS.</li>
+<li>Прогнал <code>ruff check</code> на всех модифицированных source/test файлах — PASS.</li>
+<li>Grep по <code>TODO/FIXME/HACK/NotImplemented/pass</code> и <code>except Exception: pass</code> во всех модифицированных файлах.</li>
+</ol>
+<hr />
+<h2 id="b-04-dsl-multicast-typeerror-python-2-syntax">B-04 — DSL Multicast TypeError + Python-2 syntax<a class="headerlink" href="#b-04-dsl-multicast-typeerror-python-2-syntax" title="Permanent link">&para;</a></h2>
+<h3 id="_2">Что проверил<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p><strong>Источник бага:</strong>
+- <code>multicast.py:172</code> — <code>ExecutionEngine(route_registry=route_registry)</code> → TypeError.
+- <code>redelivery_policy.py:145</code> — Python-2 <code>except TypeError, ValueError:</code> → SyntaxError.</p>
+<p><strong>Реальный код после фикса (verified):</strong></p>
+<p><code>src/backend/dsl/engine/processors/eip/routing/multicast.py:172-176</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># cycle-1/B-04: ExecutionEngine.__init__ принимает только</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># (middleware, validate_before_execute, pool); ``route_registry`` —</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># module-level lookup, не kwarg. Конструктор без аргументов</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># использует default MiddlewareChain + ProcessorPool.</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">engine</span> <span class="o">=</span> <span class="n">ExecutionEngine</span><span class="p">()</span>
+</span></code></pre></div></p>
+<p><code>src/backend/dsl/engine/processors/eip/reliability/redelivery_policy.py:143-148</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">attempt</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">attempt_raw</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># cycle-1/B-04: Python-3 syntax; Py2 ``except TypeError, ValueError``</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># — SyntaxError на 3.14 (фикс переоткрытия парсинга `attempt_raw`).</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">attempt</span> <span class="o">=</span> <span class="mi">1</span>
+</span></code></pre></div></p>
+<p><strong>Verification commands + exit codes:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/eip/routing/test_multicast.py \
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>                    tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py -v
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>============================== 15 passed in 3.28s ==============================
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>exit: 0
+</span></code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>.venv/bin/python -c "import ast; ast.parse(open('src/backend/dsl/engine/processors/eip/reliability/redelivery_policy.py').read())"
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>exit: 0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>.venv/bin/python -c "import src.backend.dsl.engine.processors.eip.routing.multicast"
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>exit: 0
+</span></code></pre></div>
+<h3 id="constraint-checks">Constraint checks<a class="headerlink" href="#constraint-checks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>(a) TODO/FIXME/HACK/NotImplemented introduced</th>
+<th>PASS — <code>grep -nE "TODO|FIXME|XXX|HACK|NotImplemented" multicast.py redelivery_policy.py</code> → 0 hits.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b) tests cover actual fix, not mock the path</td>
+<td><strong>PASS</strong> — тесты <code>test_multicast.py</code> собирают <strong>реальный</strong> <code>RouteRegistry</code> + <strong>реальные</strong> <code>Pipeline</code> (line 61-74 <code>_build_registry_with_routes</code>), патчат только module-level <code>route_registry</code> lookup (line 118 <code>patch("src.backend.dsl.commands.registry.route_registry", registry)</code>); <code>ExecutionEngine()</code> создаётся без mock (line 98). Тесты <code>test_redelivery_policy.py</code> напрямую инстанцируют <code>RedeliveryPolicyProcessor</code> (line 46, 75, 91, 101) и проверяют реальное поведение через <code>process()</code>.</td>
+</tr>
+<tr>
+<td>(c) fallback branches removed/justified</td>
+<td><strong>PASS</strong> — никаких new fallback branches не введено.</td>
+</tr>
+<tr>
+<td>(d) docstring marker <code>cycle-1/B-04</code> в русских docstrings без translation</td>
+<td><strong>PASS</strong> — markers at <code>multicast.py:172</code> (comment в коде), <code>redelivery_policy.py:145</code> (comment в коде); тестовые файлы <code>test_multicast.py:1,16,80</code> и <code>test_redelivery_policy.py:1,15,71,87</code> содержат маркер в русских docstrings. Все docstrings остались на русском.</td>
+</tr>
+<tr>
+<td>(e) no <code>except Exception: pass</code></td>
+<td><strong>PASS</strong> — <code>multicast.py:62,193</code> и <code>redelivery_policy.py</code> — нет bare <code>except Exception: pass</code> ни introduced, ни pre-existing в scope B-04.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verdict-b-04-pass">Verdict B-04: PASS<a class="headerlink" href="#verdict-b-04-pass" title="Permanent link">&para;</a></h3>
+<p>All 5 constraints satisfied. Source diff (10 LOC: 5 ins + 1 del в <code>multicast.py</code>, 3 ins + 1 del в <code>redelivery_policy.py</code>) совпадает с реальным кодом. Tests (15: 6+9) реально покрывают фикс.</p>
+<hr />
+<h2 id="b-05-aigateway-capability-typeerror-bare-fallback">B-05 — AIGateway capability TypeError + bare fallback<a class="headerlink" href="#b-05-aigateway-capability-typeerror-bare-fallback" title="Permanent link">&para;</a></h2>
+<h3 id="_3">Что проверил<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><strong>Источник бага:</strong>
+- <code>policy_mixin.py:100</code> — <code>check(capability)</code> 1-arg вызов, canonical signature <code>check(plugin, capability, scope)</code>.
+- <code>gateway_adapter.py:125-130</code> — silent bare <code>AIGateway()</code> fallback при broken composition-root DI.</p>
+<p><strong>Реальный код после фикса (verified):</strong></p>
+<p><code>src/backend/core/ai/gateway_pipeline_mixin/policy_mixin.py:84-150</code> (excerpt):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_check_capability</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">AIRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Шаг 2: CapabilityGate intercept.</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="sd">    cycle-1/B-05: dual-signature duck-typing — canonical</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="sd">    :meth:`CapabilityFacade.check` (3-arg: ``plugin, capability, scope``)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="sd">    ...</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="sd">    """</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_capability_gate</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="k">return</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">capability</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"ai.invoke.</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">workflow_id</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">check</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_capability_gate</span><span class="p">,</span> <span class="s2">"check"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="k">if</span> <span class="n">check</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="k">return</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="c1"># cycle-1/B-05: duck-type signature; canonical 3-arg form is</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="c1"># ``check(plugin, capability, scope)`` (per CapabilityFacade).</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>        <span class="n">params</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">check</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="o">...</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="n">positional</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="n">plugin</span> <span class="o">=</span> <span class="s2">"core"</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    <span class="n">scope</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"workflow:</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">workflow_id</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="n">use_three_arg</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">positional</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        <span class="k">if</span> <span class="n">use_three_arg</span><span class="p">:</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>            <span class="n">result</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="n">plugin</span><span class="p">,</span> <span class="n">capability</span><span class="p">,</span> <span class="n">scope</span><span class="p">)</span>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>            <span class="n">result</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="n">capability</span><span class="p">)</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>        <span class="c1"># cycle-1/B-05: signature lied or C-extension rejects 3-arg;</span>
+</span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>        <span class="c1"># fallback на legacy 1-arg form.</span>
+</span><span id="__span-5-33"><a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-5-34"><a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-5-35"><a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>            <span class="n">result</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="n">capability</span><span class="p">)</span>
+</span><span id="__span-5-36"><a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>        <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-5-37"><a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-5-38"><a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a>            <span class="k">return</span>
+</span><span id="__span-5-39"><a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-5-40"><a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a>        <span class="k">if</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isawaitable</span><span class="p">(</span><span class="n">result</span><span class="p">):</span>
+</span><span id="__span-5-41"><a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a>            <span class="k">await</span> <span class="n">result</span>
+</span><span id="__span-5-42"><a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>                          <span class="c1"># PRE-EXISTING</span>
+</span><span id="__span-5-43"><a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>                              <span class="c1"># — has concrete handling</span>
+</span></code></pre></div></p>
+<p><code>src/backend/services/ai/gateway_adapter.py:131-142</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.providers.ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ai_gateway_provider</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">return</span> <span class="n">get_ai_gateway_provider</span><span class="p">()</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.ai.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">AIGatewayProductionWiringError</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="s2">"AIGateway composition-root DI lookup failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"component"</span><span class="p">:</span> <span class="s2">"gateway_adapter"</span><span class="p">,</span> <span class="s2">"lookup"</span><span class="p">:</span> <span class="s2">"get_ai_gateway_provider"</span><span class="p">},</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="p">)</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="k">raise</span> <span class="n">AIGatewayProductionWiringError</span><span class="p">(</span><span class="n">missing</span><span class="o">=</span><span class="p">(</span><span class="s2">"ai_gateway"</span><span class="p">,))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span></code></pre></div></p>
+<h3 id="verification-commands-exit-codes">Verification commands + exit codes<a class="headerlink" href="#verification-commands-exit-codes" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/python -m pytest tests/unit/core/ai/test_gateway_pipeline_mixin.py -k check_capability -v
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>======================= 7 passed, 46 deselected in 0.24s ======================
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>exit: 0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.venv/bin/python -m pytest tests/unit/services/ai/test_gateway_adapter.py -v
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>============================== 9 passed in 0.33s ==============================
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>exit: 0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/eip/routing/test_multicast.py \
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>                    tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py \
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>                    tests/unit/services/ai/test_gateway_adapter.py \
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>                    tests/unit/infrastructure/cache/rag/test_embedding_cache.py --tb=no -q
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>================================== 34 passed in 2.00s ==============================
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>exit: 0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>grep -nE "return\s+AIGateway\(\)" src/backend/services/ai/gateway_adapter.py
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>exit: 1   (no hits — bare AIGateway() fallback УДАЛЁН, как заявлено)
+</span></code></pre></div>
+<h3 id="pre-existing-failures-verification">Pre-existing failures verification<a class="headerlink" href="#pre-existing-failures-verification" title="Permanent link">&para;</a></h3>
+<p>5 failures в <code>test_gateway_pipeline_mixin.py</code> при full test run:
+- <code>test_resolve_policy_none_in_soft_mode_returns_none</code> — <code>ai_policy_enforce=True</code> в test env (verified).
+- <code>test_input_sanitizers_no_sanitizer_returns_prompt</code> — spacy model <code>ru_core_news_lg</code> не установлен (verified на clean HEAD через <code>git stash</code>: same failure).
+- <code>test_render_prompt_over_limit_truncates_with_tiktoken</code> — same spacy issue.
+- <code>test_render_prompt_over_limit_fallback_no_tiktoken</code> — same spacy issue.
+- <code>test_output_sanitizers_no_sanitizer_passthrough</code> — same spacy issue.</p>
+<p><strong>Confirmed pre-existing</strong>, NOT introduced B-05. Совпадает с заявлением в §7 B-05 отчёта.</p>
+<h3 id="constraint-checks_1">Constraint checks<a class="headerlink" href="#constraint-checks_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>(a) TODO/FIXME/HACK/NotImplemented introduced</th>
+<th><strong>PASS</strong> — 0 hits в <code>policy_mixin.py</code> и <code>gateway_adapter.py</code>.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b) tests cover actual fix</td>
+<td><strong>PASS</strong> — новые tests используют <strong>реальные</strong> классы <code>_Real3ArgGate</code> (test_gateway_pipeline_mixin.py:296), <code>_Real1ArgGate</code> (line 320), <code>_VariadicGate</code> (line 350), не MagicMock для новых 3-arg/1-arg fallback tests. Для adapter — <code>monkeypatch.setattr</code> подменяет <code>get_app_ref</code> и <code>get_ai_gateway_provider</code> (test_gateway_adapter.py:214,220), вызывает реальный <code>get_ai_gateway()</code> (line 225).</td>
+</tr>
+<tr>
+<td>(c) fallback branches removed/justified</td>
+<td><strong>PASS</strong> — bare <code>return AIGateway()</code> УДАЛЁН (verified: 0 hits в grep). Pre-existing <code>except Exception: pass</code> для <code>app.state</code> lookup явно justified в B-05 §6 ("оставлен pre-existing (вне scope)").</td>
+</tr>
+<tr>
+<td>(d) docstring marker <code>cycle-1/B-05</code> в русских docstrings</td>
+<td><strong>PASS</strong> — markers в <code>policy_mixin.py:87</code> (docstring <code>_check_capability</code>), <code>policy_mixin.py:108,134</code> (комментарии в коде), <code>gateway_adapter.py:103</code> (docstring <code>get_ai_gateway</code> — на русском). Тесты: <code>test_gateway_pipeline_mixin.py:289,318,342</code>, <code>test_gateway_adapter.py:201,232,253</code> — все в русских docstrings.</td>
+</tr>
+<tr>
+<td>(e) no <code>except Exception: pass</code> left</td>
+<td><strong>FAIL</strong> — см. детали ниже.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="constraint-e-fail">Constraint (e) — конкретный FAIL<a class="headerlink" href="#constraint-e-fail" title="Permanent link">&para;</a></h3>
+<p><strong>Location:</strong> <code>src/backend/services/ai/gateway_adapter.py:128-129</code></p>
+<p><strong>Verification:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">grep</span> <span class="o">-</span><span class="n">nE</span> <span class="s2">"except\s+Exception\s*(?:as\s+\w+\s*)?:\s*</span><span class="se">\n</span><span class="s2">\s*pass"</span> \
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>     <span class="n">src</span><span class="o">/</span><span class="n">backend</span><span class="o">/</span><span class="n">services</span><span class="o">/</span><span class="n">ai</span><span class="o">/</span><span class="n">gateway_adapter</span><span class="o">.</span><span class="n">py</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">src</span><span class="o">/</span><span class="n">backend</span><span class="o">/</span><span class="n">services</span><span class="o">/</span><span class="n">ai</span><span class="o">/</span><span class="n">gateway_adapter</span><span class="o">.</span><span class="n">py</span><span class="p">:</span><span class="mi">128</span><span class="p">:</span>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">src</span><span class="o">/</span><span class="n">backend</span><span class="o">/</span><span class="n">services</span><span class="o">/</span><span class="n">ai</span><span class="o">/</span><span class="n">gateway_adapter</span><span class="o">.</span><span class="n">py</span><span class="p">:</span><span class="mi">129</span><span class="p">:</span>        <span class="k">pass</span>
+</span></code></pre></div></p>
+<p><strong>Context (lines 120-129):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.app_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_app_ref</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">app</span> <span class="o">=</span> <span class="n">get_app_ref</span><span class="p">()</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        <span class="n">gateway</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="s2">"ai_gateway"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="k">if</span> <span class="n">gateway</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>            <span class="k">return</span> <span class="n">gateway</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>                 <span class="c1"># ← STILL PASS</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="k">pass</span>
+</span></code></pre></div></p>
+<p><strong>Pre-existing verification (через <code>git show HEAD:src/backend/services/ai/gateway_adapter.py</code>):</strong>
+- HEAD lines 119-125 (pre-fix): точно такой же <code>except Exception: pass</code> блок для <code>app.state.ai_gateway</code> lookup.
+- <strong>Confirmed pre-existing</strong>, NOT introduced by B-05.</p>
+<p><strong>Dev justification (B-05 §6):</strong></p>
+<blockquote>
+<p>"<code>except Exception: pass</code> блоки не удалены без concrete handling — в <code>gateway_adapter.py:114-123</code> оставлен pre-existing (вне scope)"</p>
+</blockquote>
+<p><strong>Conflict with constraint (e):</strong>
+- Constraint (c) позволяет оставить fallback branch <strong>если explicitly justified</strong> → dev provided justification.
+- Constraint (e) формулировка: "no <code>except Exception: pass</code> left" — <strong>строгое</strong> (без слова "introduced" как в (a)).
+- Литературное чтение: 1 блок <code>except Exception: pass</code> всё ещё present в modified file → <strong>FAIL на (e)</strong>.</p>
+<p><strong>Concrete risk:</strong> <code>app.state.ai_gateway</code> lookup молча проглатывает <strong>любое исключение</strong> (<code>ImportError</code>, <code>AttributeError</code>, <code>RuntimeError</code>). Это silent fail-open path при broken DI — security concern, особенно учитывая что B-05 fix убирает аналогичный silent path ниже (для <code>get_ai_gateway_provider</code>).</p>
+<p><strong>Рекомендация:</strong> заменить <code>except Exception: pass</code> на конкретные исключения:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"app.state.ai_gateway lookup skipped: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="verdict-b-05-fail-on-constraint-e">Verdict B-05: FAIL (on constraint e)<a class="headerlink" href="#verdict-b-05-fail-on-constraint-e" title="Permanent link">&para;</a></h3>
+<p>Сам по себе fix правильный: dual-signature duck-typing с proper 3-arg form + TypeError safety net + logger.error; bare <code>AIGateway()</code> fallback удалён с <code>logger.error</code> + <code>raise AIGatewayProductionWiringError</code>. Тесты реальные, docstring markers в русских docstrings, no TODO/FIXME introduced.</p>
+<p><strong>Однако</strong>: pre-existing <code>except Exception: pass</code> (lines 128-129) — это FAIL на constraint (e) "no <code>except Exception: pass</code> left". Dev justified в §6 (pre-existing, out of scope), но constraint (e) строже — буквальный запрет.</p>
+<hr />
+<h2 id="p3-01-replace-custom-ttllru-with-cachetoolsttlcache">P3-01 — replace custom TTL+LRU with <code>cachetools.TTLCache</code><a class="headerlink" href="#p3-01-replace-custom-ttllru-with-cachetoolsttlcache" title="Permanent link">&para;</a></h2>
+<h3 id="_4">Что проверил<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><strong>Источник бага:</strong>
+- <code>embedding_cache.py</code> — custom dict + manual LRU через <code>next(iter(self._store))</code> + <code>time.monotonic()</code> TTL.
+- 64 LOC → заменено на <code>cachetools.TTLCache</code> (уже в core deps).</p>
+<p><strong>Реальный код после фикса (verified) — <code>src/backend/infrastructure/cache/rag/embedding_cache.py</code> целиком (54 LOC):</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="sd">"""In-process TTL+LRU cache for embedding vectors (Sprint 86, cycle-1/P3-01).</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="sd">...</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="sd">"""</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">cachetools</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTLCache</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"EmbeddingVectorCache"</span><span class="p">,)</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">EmbeddingVectorCache</span><span class="p">:</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">    </span><span class="sd">"""Async-safe in-process cache for query → embedding vector with TTL+LRU."""</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ttl_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">300.0</span><span class="p">,</span> <span class="n">maxsize</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>        <span class="c1"># ponytail: TTLCache сам делает TTL-eviction (через __getitem__) + LRU.</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span> <span class="n">TTLCache</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">TTLCache</span><span class="p">(</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>            <span class="n">maxsize</span><span class="o">=</span><span class="n">maxsize</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="n">ttl_seconds</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="p">)</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>    <span class="nd">@staticmethod</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_key</span><span class="p">(</span><span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>        <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">query</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>        <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>            <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a>                <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>            <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>                <span class="k">return</span> <span class="kc">None</span>
+</span><span id="__span-14-31"><a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>
+</span><span id="__span-14-32"><a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">vector</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-14-33"><a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>        <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+</span><span id="__span-14-34"><a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a>        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+</span><span id="__span-14-35"><a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">vector</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="verification-commands-exit-codes_1">Verification commands + exit codes<a class="headerlink" href="#verification-commands-exit-codes_1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>.venv/bin/python -m pytest tests/unit/infrastructure/cache/rag/test_embedding_cache.py -v
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>============================== 10 passed in 0.96s ==============================
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>exit: 0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>grep -nE "from cachetools import" src/backend/infrastructure/cache/rag/embedding_cache.py
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>src/backend/infrastructure/cache/rag/embedding_cache.py:14:from cachetools import TTLCache
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>exit: 0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>git diff --numstat uv.lock
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>0   15  uv.lock        # 15 deletions — pre-existing (per PREFLIGHT-REPORT.md §1)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>grep -cE "^CVE-|^GHSA-|^PYSEC-" .security/pip-audit-allowlist.txt
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>35                     # no growth — 35 → 35 (per B-05 report §6 compliance table)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git status --short src/backend/infrastructure/storage/s3.py
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>                        # empty — s3.py НЕ modified
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>make check-docstrings MAX_ALLOWED=0
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>Total: 0 missing docstrings in 0 files
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>Files scanned: 838
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>docstring policy OK
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>exit: 0
+</span></code></pre></div>
+<h3 id="constraint-checks_2">Constraint checks<a class="headerlink" href="#constraint-checks_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>(a) TODO/FIXME/HACK/NotImplemented introduced</th>
+<th><strong>PASS</strong> — 0 hits в <code>embedding_cache.py</code>.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b) tests cover actual fix</td>
+<td><strong>PASS</strong> — тесты <code>test_embedding_cache.py</code> используют <strong>реальный</strong> <code>EmbeddingVectorCache</code> (не мок): 10 tests (TTL expiration line 46, LRU eviction line 56, maxsize overflow line 68, concurrent access line 98).</td>
+</tr>
+<tr>
+<td>(c) fallback branches removed/justified</td>
+<td><strong>PASS</strong> — <code>try/except KeyError</code> в <code>get()</code> имеет concrete handling (<code>return None</code>); <code>try/except StopIteration</code> (в старом коде) удалён вместе с заменой на TTLCache.</td>
+</tr>
+<tr>
+<td>(d) docstring marker <code>cycle-1/P3-01</code> в русских docstrings</td>
+<td><strong>PASS</strong> — marker at <code>embedding_cache.py:1</code> (module docstring на русском: "...заменили custom dict + <code>time.monotonic()</code> + ручной LRU на <code>cachetools.TTLCache</code>..."). Тест файл <code>test_embedding_cache.py:1</code> содержит маркер в docstring.</td>
+</tr>
+<tr>
+<td>(e) no <code>except Exception: pass</code></td>
+<td><strong>PASS</strong> — <code>grep</code> показывает 0 hits в <code>embedding_cache.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verdict-p3-01-pass">Verdict P3-01: PASS<a class="headerlink" href="#verdict-p3-01-pass" title="Permanent link">&para;</a></h3>
+<p>Все 5 constraints satisfied. Source diff (50 lines: 20 ins, 30 del) — реальный rewrite на <code>cachetools.TTLCache</code>. Tests (10) реальные, не мокают. Docstring marker в русском module docstring. uv.lock НЕ растёт. s3.py untouched. allowlist 35 = 35.</p>
+<hr />
+<h2 id="cross-cutting-evidence">Cross-cutting evidence<a class="headerlink" href="#cross-cutting-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="diff-stat-modified-files-scope-phase-4">Diff stat (modified files в scope Phase 4):<a class="headerlink" href="#diff-stat-modified-files-scope-phase-4" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>src/backend/dsl/engine/processors/eip/reliability/redelivery_policy.py | 4 +++-
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>src/backend/dsl/engine/processors/eip/routing/multicast.py              | 6 +++++-
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>src/backend/core/ai/gateway_pipeline_mixin/policy_mixin.py              | 54 ++-
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>src/backend/services/ai/gateway_adapter.py                             | 32 +-
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>src/backend/infrastructure/cache/rag/embedding_cache.py                 | 50 +-
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>tests/unit/dsl/engine/processors/eip/routing/test_multicast.py          | (new, 226 lines)
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>tests/unit/dsl/engine/processors/eip/reliability/test_redelivery_policy.py | (new, 167 lines)
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>tests/unit/core/ai/test_gateway_pipeline_mixin.py                       | 89 new (3 new tests)
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>tests/unit/services/ai/test_gateway_adapter.py                          | 76 new (3 new tests)
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>tests/unit/infrastructure/cache/rag/__init__.py                         | (new, 0 bytes)
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>tests/unit/infrastructure/cache/rag/test_embedding_cache.py             | (new, 132 lines)
+</span></code></pre></div>
+<h3 id="files-not-in-phase-4-scope-modified-working-tree">Files NOT in Phase 4 scope (но modified в working tree):<a class="headerlink" href="#files-not-in-phase-4-scope-modified-working-tree" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>tests/unit/tools/test_blue_green_switch.py | 410 +++++++++++++--------
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>tools/blue_green.sh                         |  29 +-
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>uv.lock                                    |  15 deletions
+</span></code></pre></div>
+<p>Эти изменения НЕ относятся к B-04/B-05/P3-01 (это <code>D-AUDIT-C-W3.6</code>, Sprint 183 W3 / <code>D-LESSON-11</code>). Verified pre-existing modifications, НЕ introduced текущими cycle-1 задачами. <strong>Вне scope моего review.</strong></p>
+<h3 id="files-modified-per-task-constraints">Files НЕ modified (per task constraints):<a class="headerlink" href="#files-modified-per-task-constraints" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>src/backend/infrastructure/storage/s3.py                 — UNTOUCHED ✓
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>.security/pip-audit-allowlist.txt                        — UNTOUCHED ✓ (35 → 35)
+</span></code></pre></div>
+<hr />
+<h2 id="concrete-fail-items-list">Concrete FAIL items list<a class="headerlink" href="#concrete-fail-items-list" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>File</th>
+<th>Line(s)</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>except Exception: pass</code> block остался (constraint (e) violated)</td>
+<td><code>src/backend/services/ai/gateway_adapter.py</code></td>
+<td>128-129</td>
+<td><strong>MEDIUM</strong> — pre-existing, dev justified в §6, но constraint (e) запрещает literally</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> Dev explicitly justified this в B-05 §6 ("pre-existing, вне scope"). Если constraint (e) интерпретируется как "no NEW <code>except Exception: pass</code> introduced" (parallel с constraint (a) про TODO/FIXME), то FAIL снимается. Если literal — остаётся FAIL.</p>
+<p><strong>Recommendation:</strong> Заменить на конкретные исключения:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"app.state.ai_gateway lookup skipped: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span></code></pre></div>
+Это устранит FAIL и закроет silent fail-open path при broken DI (особенно в dev/staging где guard отключён).</p>
+<hr />
+<h2 id="summary-verdict-parent-agent">Summary verdict для parent agent<a class="headerlink" href="#summary-verdict-parent-agent" title="Permanent link">&para;</a></h2>
+<p><strong>VERDICT: PASS with one documented FAIL on (e).</strong></p>
+<p>3 dev-отчёта (B-04, B-05, P3-01) <strong>grounded в реальном коде</strong>:
+- B-04: 15 tests pass, no hidden markers, real Engine/Pipeline used, docstring markers в русских docstrings.
+- B-05: 7 check_capability + 9 gateway_adapter tests pass (4 pre-existing failures в test_gateway_pipeline_mixin.py confirmed not introduced), real classes для новых tests, docstring markers в русских docstrings, bare <code>return AIGateway()</code> удалён.
+- P3-01: 10 tests pass, real <code>EmbeddingVectorCache</code> used, cachetools.TTLCache import verified, docstring marker в русском module docstring, uv.lock/allowlist/s3.py untouched.</p>
+<p><strong>Один concrete FAIL</strong>: pre-existing <code>except Exception: pass</code> в <code>gateway_adapter.py:128-129</code> — нарушает literal interpretation constraint (e). Pre-existing, dev justified, но constraint строже.</p>
+<p><strong>Дополнительные observations (НЕ FAIL):</strong>
+- 5 pre-existing test failures в <code>test_gateway_pipeline_mixin.py</code> (spacy model missing + feature_flag env state) — НЕ introduced, но блокируют full test run. Dev documented в §7.
+- Pre-existing modifications в <code>tests/unit/tools/test_blue_green_switch.py</code> + <code>tools/blue_green.sh</code> (S183 W3) — вне scope моего review.
+- Diff stat mismatch: B-04 report claims "8 source-изменений (4+4)" but actual diff is 4+6=10 changed lines. Cosmetic counting difference, не critical.</p>
+<p><strong>Verdict для downstream reviewers:</strong> B-04 и P3-01 можно считать closed. B-05 — closed после замены <code>except Exception: pass</code> на конкретные исключения (5-минутный fix, ~3 LOC).</p>
+<p><strong>Report path:</strong> <code>/home/user/dev/gd_integration_tools/docs/audit/swarm-2026-08-06/cycle-1/phase-5-01-critic.md</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

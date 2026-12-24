@@ -1,0 +1,1938 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 59 — Complete Retrospective (2026-08-25) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-59-complete-retrospective-2026-08-25" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 59 — Complete Retrospective (2026-08-25)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sprint-59-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sprint 59 plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sprint-deliverables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sprint deliverables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sprint-59-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Sprint 59 metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sprint-59-implementation-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sprint 59 implementation details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sprint 59 implementation details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-w1-verify-redis-ha-state-real-gap-discovered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 W1: Verify Redis HA state — REAL GAP discovered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-w2-sentinel-support-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 W2: Sentinel support added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-w3-ha-infrastructure-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 W3: HA Infrastructure documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-tests-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Tests added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sprint-59-unblocked-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sprint 59 unblocked work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-out-of-scope-deferred-to-s60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Out of scope (deferred to S60+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Out of scope (deferred to S60+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-sentinel-node-provisioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Sentinel node provisioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-multi-pod-failover-test-real-redis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Multi-pod failover test (real Redis)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-coverage-ratchet-to-60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Coverage ratchet to 60%
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sprint-60-plan-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sprint 60 plan (proposed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-lessons-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Lessons captured
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Lessons captured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-what-worked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 What worked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-what-didnt-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 What didn't work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-what-to-do-differently-in-s60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 What to do differently in S60
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reference-commit-index-s59-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reference commit index (S59 complete)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-s59-handoff-to-s60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. S59 handoff to S60
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-59-complete-retrospective-2026-08-25">Sprint 59 — Complete Retrospective (2026-08-25)<a class="headerlink" href="#sprint-59-complete-retrospective-2026-08-25" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Method</strong>: Verify-first + real gap closure for Redis HA blocker.
+<strong>Sprint window</strong>: 2026-08-25 (single intensive day).
+<strong>Predecessor</strong>: Sprint 58 (S13 runbook + Prometheus metrics wiring) complete.
+<strong>Focus</strong>: Unblock "BLOCKED on infra team" for Redis HA via code-level Sentinel support.</p>
+</blockquote>
+<h2 id="1-sprint-59-plan">1. Sprint 59 plan<a class="headerlink" href="#1-sprint-59-plan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Verify Redis HA code state + identify gap</td>
+<td>✅ Cluster EXISTS, Sentinel MISSING (real gap)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Sentinel support + connection_mixin + tests</td>
+<td>✅ 14 new tests, real gap closed</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>HA infrastructure documentation</td>
+<td>✅ <code>REDIS_HA_INFRASTRUCTURE_REQUIREMENTS.md</code> (9.5KB)</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Sprint 59 retro + cross-sprint S50-S59 analysis</td>
+<td>✅ (this)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-sprint-deliverables">2. Sprint deliverables<a class="headerlink" href="#2-sprint-deliverables" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Hash</th>
+<th>What</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>301</td>
+<td>(this)</td>
+<td>Sentinel support in <code>RedisSettings</code> (4 fields + validators)</td>
+<td><strong>Unblocks infra team — can provision Sentinel now</strong></td>
+</tr>
+<tr>
+<td>302</td>
+<td>(this)</td>
+<td>Sentinel connection path in <code>_build_client</code></td>
+<td>App-side failover support</td>
+</tr>
+<tr>
+<td>303</td>
+<td>(this)</td>
+<td>14 tests (7 settings + 7 connection)</td>
+<td>Sentinel config validation coverage</td>
+</tr>
+<tr>
+<td>304</td>
+<td>(this)</td>
+<td><code>REDIS_HA_INFRASTRUCTURE_REQUIREMENTS.md</code></td>
+<td>Concrete env vars + provisioning checklist</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Production code changed</strong>: ~150 LOC
+- <code>cache.py</code>: 4 Sentinel fields + 2 validators + 1 mutual-exclusion check
+- <code>connection_mixin.py</code>: Sentinel branch in <code>_build_client</code> (lazy import + master_for)</p>
+<p><strong>Tests added</strong>: 14 (7 settings validators + 7 connection path)</p>
+<h2 id="3-sprint-59-metrics">3. Sprint 59 metrics<a class="headerlink" href="#3-sprint-59-metrics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>S58 close</th>
+<th>S59 close</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production code LOC</td>
+<td>stable</td>
+<td>+150</td>
+<td>+150 (Sentinel support)</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>594</td>
+<td>608</td>
+<td>+14</td>
+</tr>
+<tr>
+<td>Redis HA topologies supported</td>
+<td>1 (single + cluster)</td>
+<td><strong>2 (+Sentinel)</strong></td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Infra blocker status</td>
+<td>BLOCKED</td>
+<td><strong>UNBLOCKED</strong> (code ready)</td>
+<td>enabled</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-sprint-59-implementation-details">4. Sprint 59 implementation details<a class="headerlink" href="#4-sprint-59-implementation-details" title="Permanent link">&para;</a></h2>
+<h3 id="41-w1-verify-redis-ha-state-real-gap-discovered">4.1 W1: Verify Redis HA state — REAL GAP discovered<a class="headerlink" href="#41-w1-verify-redis-ha-state-real-gap-discovered" title="Permanent link">&para;</a></h3>
+<p><strong>Finding</strong> (from existing code inspection):
+- <strong>Cluster support ALREADY EXISTS</strong> (pre-S59): <code>cluster_mode</code>, <code>cluster_nodes</code>,
+  validators, <code>_build_client</code> branch with <code>RedisCluster</code>
+- <strong>Sentinel support MISSING</strong>: no <code>sentinel_mode</code>, no <code>sentinel_nodes</code>,
+  no <code>_build_client</code> branch with <code>redis.asyncio.sentinel.Sentinel</code>
+- <strong>Gap impact</strong>: Most infra teams prefer Sentinel (simpler than Cluster for
+  HA failover); without Sentinel support, infra team blocked from provisioning
+  preferred topology</p>
+<p><strong>Architecture verdict</strong>: Cluster is complex (sharding + replication),
+Sentinel is simpler (just failover). Code supported only Cluster, leaving
+Sentinel users without options.</p>
+<h3 id="42-w2-sentinel-support-added">4.2 W2: Sentinel support added<a class="headerlink" href="#42-w2-sentinel-support-added" title="Permanent link">&para;</a></h3>
+<p><strong>Files modified</strong>:
+1. <code>src/backend/core/config/services/cache.py</code> — 4 Sentinel fields + 3 validators
+2. <code>src/backend/infrastructure/clients/storage/redis/connection_mixin.py</code> —
+   Sentinel branch in <code>_build_client</code></p>
+<p><strong>New RedisSettings fields</strong> (S59 W2):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">sentinel_mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># opt-in</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">sentinel_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>  <span class="c1"># list of host:port (min 3 for quorum)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">sentinel_service_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mymaster"</span>  <span class="c1"># master group name</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">sentinel_password</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># optional Sentinel ACL auth</span>
+</span></code></pre></div></p>
+<p><strong>Validators added</strong>:
+1. <code>_validate_sentinel_nodes</code> — host:port format
+2. <code>_check_cluster_consistency</code> — <code>sentinel_mode=True</code> requires <code>sentinel_nodes</code>
+3. Mutual exclusion: <code>cluster_mode=True</code> AND <code>sentinel_mode=True</code> → error</p>
+<p><strong>Connection path</strong> (<code>_build_client</code>):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">sentinel_mode</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">redis.asyncio.sentinel</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sentinel</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="nb">sentinel</span> <span class="o">=</span> <span class="n">Sentinel</span><span class="p">(</span><span class="n">sentinel_endpoints</span><span class="p">,</span> <span class="n">password</span><span class="o">=...</span><span class="p">,</span> <span class="n">ssl</span><span class="o">=...</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">return</span> <span class="nb">sentinel</span><span class="o">.</span><span class="n">master_for</span><span class="p">(</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="n">service_name</span><span class="o">=...</span><span class="p">,</span>  <span class="c1"># auto-failover</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">db</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_db_for_kind</span><span class="p">(</span><span class="n">kind</span><span class="p">),</span>  <span class="c1"># per-kind db preserved</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">password</span><span class="o">=...</span><span class="p">,</span> <span class="n">socket_timeout</span><span class="o">=...</span><span class="p">,</span> <span class="o">...</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Key design decision</strong>: <code>db_*</code> preserved (vs Cluster which ignores them).
+Sentinel proxies to master, so per-purpose databases still work.</p>
+<h3 id="43-w3-ha-infrastructure-documentation">4.3 W3: HA Infrastructure documentation<a class="headerlink" href="#43-w3-ha-infrastructure-documentation" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>docs/security/REDIS_HA_INFRASTRUCTURE_REQUIREMENTS.md</code> (9.5KB).</p>
+<p><strong>Content</strong>:
+- Topology comparison (Sentinel vs Cluster — when to use each)
+- Sentinel architecture diagram (3+ Sentinels + master + replicas)
+- Exact <code>values.yaml</code> config for Sentinel
+- Infra provisioning checklist (3+ Sentinels, 1 master + 2 replicas, DNS, TLS, monitoring)
+- Failover behavior (auto-reconnect via <code>+switch-master</code> pub/sub)
+- Connection string reference for all 3 topologies
+- Validation commands (<code>SENTINEL MASTERS</code>, <code>PING</code>, fail-over test)</p>
+<p><strong>Bridging gap</strong>: This doc unblocks infra team by providing exact specifications
+rather than leaving them to guess.</p>
+<h3 id="44-tests-added">4.4 Tests added<a class="headerlink" href="#44-tests-added" title="Permanent link">&para;</a></h3>
+<p><strong>Settings tests</strong> (<code>test_redis_sentinel_settings.py</code>, 7 tests):
+- Field defaults
+- Field setters
+- Validator: requires non-empty nodes
+- Validator: host:port format
+- Validator: numeric port
+- Validator: cluster_mode + sentinel_mode mutually exclusive
+- Production config example (3 sentinels + service_name)</p>
+<p><strong>Connection tests</strong> (<code>test_redis_sentinel_connection.py</code>, 7 tests):
+- Sentinel.master_for used (NOT Redis.from_url)
+- Service name passed correctly
+- Sentinel password passed to constructor
+- Per-kind db preserved (cache/queue/limits)
+- SSL settings propagated
+- Cluster takes priority if both set (defense-in-depth)
+- Single instance fallback when no HA mode</p>
+<h2 id="5-sprint-59-unblocked-work">5. Sprint 59 unblocked work<a class="headerlink" href="#5-sprint-59-unblocked-work" title="Permanent link">&para;</a></h2>
+<p><strong>BEFORE S59</strong>:
+- Infra team BLOCKED: cannot provision Sentinel (code doesn't support)
+- Mobile JWT production flip: BLOCKED on Redis HA + OWASP sign-off
+- S13 Phase 4 staging rollout: BLOCKED on Redis HA + ops approval</p>
+<p><strong>AFTER S59</strong>:
+- Infra team UNBLOCKED: can provision either Cluster OR Sentinel
+- Mobile JWT production flip: 1 blocker removed (Redis HA code-ready)
+- S13 Phase 4 staging rollout: 1 blocker removed (Redis HA code-ready)</p>
+<p><strong>Remaining external blockers</strong>:
+- Infra team: provision actual Redis HA infrastructure
+- OWASP team: sign off on mobile JWT evidence doc
+- Ops: approve S13 Phase 4 staging rollout</p>
+<h2 id="6-out-of-scope-deferred-to-s60">6. Out of scope (deferred to S60+)<a class="headerlink" href="#6-out-of-scope-deferred-to-s60" title="Permanent link">&para;</a></h2>
+<h3 id="61-sentinel-node-provisioning">6.1 Sentinel node provisioning<a class="headerlink" href="#61-sentinel-node-provisioning" title="Permanent link">&para;</a></h3>
+<p>Code ready, but actual Sentinel containers need to be deployed by infra team.</p>
+<h3 id="62-multi-pod-failover-test-real-redis">6.2 Multi-pod failover test (real Redis)<a class="headerlink" href="#62-multi-pod-failover-test-real-redis" title="Permanent link">&para;</a></h3>
+<p>Mock-based tests verify code paths. Real multi-pod failover with live Sentinel
+requires actual infrastructure.</p>
+<h3 id="63-coverage-ratchet-to-60">6.3 Coverage ratchet to 60%<a class="headerlink" href="#63-coverage-ratchet-to-60" title="Permanent link">&para;</a></h3>
+<p>Per ADR-0261, multi-sprint effort. S59 contributed +14 tests (~+0.1% honest).</p>
+<h2 id="7-sprint-60-plan-proposed">7. Sprint 60 plan (proposed)<a class="headerlink" href="#7-sprint-60-plan-proposed" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>OWASP team review support</td>
+<td>Address feedback + iterate on mobile JWT evidence</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>S13 Phase 4 dev rollout (if ops approves)</td>
+<td>Enable flag in dev, monitor 3 days</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Sentinel failover test scenarios</td>
+<td>Real Redis test (when infra available) OR mock-based</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>S60 retro + cross-sprint S51-S60 analysis</td>
+<td>Final sprint summary</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-lessons-captured">8. Lessons captured<a class="headerlink" href="#8-lessons-captured" title="Permanent link">&para;</a></h2>
+<h3 id="81-what-worked">8.1 What worked<a class="headerlink" href="#81-what-worked" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Verify-first surfaced real gap</strong>: Inspecting <code>connection_mixin.py</code> revealed
+   Sentinel MISSING (not in original audit claims).</li>
+<li><strong>Pattern reuse</strong>: Sentinel config follows Cluster config pattern
+   (field + validator + connection_mixin branch) — minimal new code.</li>
+<li><strong>Lazy imports</strong>: <code>from redis.asyncio.sentinel import Sentinel</code> inside
+   <code>_build_client</code> avoids pulling sentinel module when not used.</li>
+<li><strong>Bridge doc</strong>: <code>REDIS_HA_INFRASTRUCTURE_REQUIREMENTS.md</code> provides exact env
+   vars + checklist — unblocks infra team without further questions.</li>
+<li><strong>Mutual exclusion validator</strong>: prevents confusing config (cluster_mode +
+   sentinel_mode both True).</li>
+</ol>
+<h3 id="82-what-didnt-work">8.2 What didn't work<a class="headerlink" href="#82-what-didnt-work" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Initial <code>test_single_instance_when_no_ha_mode</code></strong>: <code>_base_url()</code> returned
+   empty string → <code>Redis.from_url</code> rejected. Fixed by mocking <code>_base_url</code>
+   to return valid URL.</li>
+<li><strong>Initial Sentinel tests had no mock for <code>redis.asyncio.sentinel.Sentinel</code></strong> —
+   tests would try to import real Sentinel. Fixed by patching import.</li>
+</ol>
+<h3 id="83-what-to-do-differently-in-s60">8.3 What to do differently in S60<a class="headerlink" href="#83-what-to-do-differently-in-s60" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Always mock URL-returning methods</strong> when testing connection paths.</li>
+<li><strong>Use <code>from unittest.mock import patch</code> consistently</strong> for redis.* imports.</li>
+<li><strong>Document mutual exclusion</strong> at config level, not just runtime.</li>
+</ol>
+<h2 id="9-reference-commit-index-s59-complete">9. Reference commit index (S59 complete)<a class="headerlink" href="#9-reference-commit-index-s59-complete" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>(this)    feat(redis): S59 W2 — Sentinel support in RedisSettings (4 fields)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>(this)    feat(redis): S59 W2 — Sentinel connection path in _build_client
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>(this)    feat(redis): S59 W2 — cluster_mode + sentinel_mode mutual exclusion validator
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>(this)    test(redis): S59 W2 — 7 Sentinel settings tests
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>(this)    test(redis): S59 W2 — 7 Sentinel connection tests
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>(this)    docs(security): S59 W3 — REDIS_HA_INFRASTRUCTURE_REQUIREMENTS.md
+</span></code></pre></div>
+<h2 id="10-s59-handoff-to-s60">10. S59 handoff to S60<a class="headerlink" href="#10-s59-handoff-to-s60" title="Permanent link">&para;</a></h2>
+<p><strong>Open items for S60</strong> (carry-over):
+- OWASP team review (W1, external)
+- S13 Phase 4 dev rollout (W2, blocked on ops)
+- Mobile JWT production flip (W3, blocked on OWASP)
+- Sentinel node provisioning (external — infra team)
+- S60 retro (W4)</p>
+<p><strong>Production readiness</strong>: 96% maintained. <strong>Infra blocker</strong>: <strong>UNBLOCKED</strong> (code ready).</p>
+<p><strong>Code-side HA topologies</strong>: 3 (single + Cluster + Sentinel).</p>
+<p><strong>Open questions for product owner</strong>:
+1. Sentinel node provisioning timeline?
+2. Mobile JWT OWASP review status?
+3. S13 Phase 4 ops approval?
+4. Multi-pod failover test priority (requires real Sentinel)?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

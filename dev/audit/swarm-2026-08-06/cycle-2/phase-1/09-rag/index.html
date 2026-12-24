@@ -1,0 +1,2557 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>09-rag.md — RAG-домен, Cycle 2 Phase 1 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#09-ragmd-rag-cycle-2-phase-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              09-rag.md — RAG-домен, Cycle 2 Phase 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / что проверено
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope / что проверено">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backend-srcbackendservicesai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend (src/backend/services/ai/**)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-config-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core / config / infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entry-points-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry points / DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reference-e2e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference E2E
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тесты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tools-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools / baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что НЕ проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверенные команды
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths (что реально работает корректно)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Verified strengths (что реально работает корректно)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-tenant-isolation-post-filter-contextvar-rag-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Tenant isolation — POST-FILTER + ContextVar (RAG-домен)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-three-tier-rag-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Three-tier RAG cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-retrieval-strategies-embedding-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Retrieval strategies + embedding provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-pii-redaction-retrieval-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 PII redaction retrieval-side
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-e2e-coverage-multimodal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 E2E coverage (multimodal)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-multimodal-tenant-isolation-b-11-fix-cycle-37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Multimodal tenant isolation (B-11 fix, cycle 37)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-facade-isolated-rag-cache-pydantic-settings-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Facade-isolated RAG cache + pydantic-settings config
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Findings table (P0..P4)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка по приоритетам
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rag-p0-001-pii-fail-open-single-doc-api-path-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P0-001 — PII fail-open на single-doc API path (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p0-002-ragcacheprewarmer-ragquery-residual-runtime-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P0-002 — RagCachePrewarmer вызывает несуществующий rag.query() (RESIDUAL, runtime-verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p0-003-pii-fail-open-_maybe_mask_pii-sanitizer-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P0-003 — PII fail-open в _maybe_mask_pii при сбое sanitizer (NEW)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p0-004-phantom-fill_cache-new-rag-p0-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P0-004 — Phantom fill_cache параметр (NEW, часть RAG-P0-002)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p1-001-tenant-isolation-middleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P1-001 — Tenant isolation зависит только от middleware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p1-002-dead-production-path-multimodalpipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P1-002 — Dead production path MultimodalPipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p2-001-ragcacheprewarmer-dead-production-code-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P2-001 — RagCachePrewarmer dead production code (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p2-002-style-defect-augmentmixin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P2-002 — Style defect в AugmentMixin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p3-001-hybridragsearch-token-overlap-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P3-001 — HybridRAGSearch token-overlap fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-p4-001-text-rag-e2e-residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-P4-001 — text-RAG E2E отсутствует (RESIDUAL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-1-residuals-verified-mutated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle-1 residuals (verified / mutated)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Cycle-1 residuals (verified / mutated)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#residual-verified-cycle-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RESIDUAL (verified в cycle 2 — баг не закрыт)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#residual-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RESIDUAL (частично проверено, не полностью в scope этого аудита)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scope-cycle-1-rag-cross-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        НЕ в scope cycle 1 RAG-домена (потенциальные cross-domain)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-violations-growth-cycle-1-claim-173-cycle-2-180-contradiction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer violations growth (cycle-1 claim 173 → cycle-2 180) — CONTRADICTION
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score 0–100
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Readiness score 0–100">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формула
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обоснование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итог
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-owner-sign-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Owner / sign-off
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="09-ragmd-rag-cycle-2-phase-1">09-rag.md — RAG-домен, Cycle 2 Phase 1<a class="headerlink" href="#09-ragmd-rag-cycle-2-phase-1" title="Permanent link">&para;</a></h1>
+<p><strong>Дата:</strong> 2026-08-06
+<strong>HEAD:</strong> <code>ca5bff93</code> (cycle-2 baseline; +15 над cycle-1 <code>b69d6b49</code>).
+<strong>Working tree:</strong> 5 uncommitted source правок cycle 1 Phase 4 + pre-existing drift — НЕ относятся к рою cycle 2 (см. <code>BASELINE.md</code>).</p>
+<hr />
+<h2 id="1-scope">1. Scope / что проверено<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p><strong>Прочитано / проверено read-only</strong> (только в границах scope задачи):</p>
+<h3 id="backend-srcbackendservicesai">Backend (src/backend/services/ai/**)<a class="headerlink" href="#backend-srcbackendservicesai" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/rag_cache_prewarmer.py</code> (110 LOC)</li>
+<li><code>services/ai/rag_ingest_service.py</code> (252 LOC)</li>
+<li><code>services/ai/rag_ingest_store.py</code> (283 LOC)</li>
+<li><code>services/ai/rag_query_stats.py</code> (102 LOC)</li>
+<li><code>services/ai/rag_types.py</code> (83 LOC)</li>
+<li><code>services/ai/rag_augment.py</code> (133 LOC)</li>
+<li><code>services/ai/rag_service/__init__.py</code> (88 LOC) + 5 mixins (search/ingest/augment/collection/_protocol/state — 717 LOC суммарно)</li>
+<li><code>services/ai/rag/{dense,hybrid,hyde_retriever,multi_query_retriever,strategy_selector,classifier,docs_indexer,project_docs,lineage}.py</code></li>
+<li><code>services/ai/rag/multimodal/{service,pipeline,_legacy,_tenant,blip2_captioner,whisper_stt,image_ingester,pdf_ingester,embedders,protocols,types,__init__}.py</code></li>
+<li><code>services/ai/eval/{ragas_evaluator,inspect_runner}.py</code></li>
+<li><code>services/ai/eval/suites/{context_recall,hallucination_check,instruction_following,knowledge_qa,multi_turn_coherence,safety_classifier,tool_use}.py</code></li>
+<li><code>services/ai/hybrid_rag.py</code> (221 LOC)</li>
+</ul>
+<h3 id="core-config-infrastructure">Core / config / infrastructure<a class="headerlink" href="#core-config-infrastructure" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>core/cache/rag.py</code> (15 LOC facade)</li>
+<li><code>core/config/rag.py</code> (189 LOC)</li>
+<li><code>core/config/features/ai_rag.py</code> (380 LOC, 29 flags)</li>
+<li><code>infrastructure/cache/rag/{exact,semantic,retrieval,invalidation,metrics,three_tier,embedding_cache}.py</code></li>
+</ul>
+<h3 id="entry-points-dsl">Entry points / DSL<a class="headerlink" href="#entry-points-dsl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>entrypoints/api/v1/endpoints/rag.py</code> (463 LOC)</li>
+<li><code>entrypoints/api/v1/endpoints/rag_ingest.py</code> (138 LOC)</li>
+<li><code>entrypoints/api/v1/endpoints/rag_cache_admin.py</code> (78 LOC)</li>
+<li><code>entrypoints/api/v1/endpoints/admin_rag.py</code> (63 LOC)</li>
+<li><code>dsl/engine/processors/ai/{ragquery_processor,ragpiiredaction_processor,ragingest_processor,rag_search,vectorsearch_processor}.py</code></li>
+</ul>
+<h3 id="reference-e2e">Reference E2E<a class="headerlink" href="#reference-e2e" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tests/e2e/test_multimodal_rag_e2e.py</code> (434 LOC; <strong>3 e2e-теста</strong>: <code>test_image_caption_pipeline_e2e</code>, <code>test_audio_transcript_pipeline_e2e</code>, <code>test_public_api_exports_complete</code>)</li>
+</ul>
+<h3 id="_1">Тесты<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tests/unit/services/ai/{test_rag_tenant_isolation,test_rag_pii_mask,test_rag_cache_prewarm,test_rag_embedding_version,test_rag_source_attribution,test_rag_citations,test_rag_ingest_service,test_rag_ingest_store,test_rag_augment,test_ai_agent_rag}.py</code></li>
+<li><code>tests/unit/services/ai/rag/{test_classifier,test_dense_retriever,test_docs_indexer,test_hybrid_retriever,test_hyde_retriever,test_multi_query_retriever,test_multimodal}.py</code></li>
+<li><code>tests/unit/services/ai/rag/multimodal/{test_tenant_isolation_cycle37,test_service,test_multimodal_pipeline,test_image_ingester,test_pdf_ingester,test_whisper_stt,test_blip2_captioner,test_embedders}.py</code></li>
+<li><code>tests/unit/services/ai/eval/{test_ragas_evaluator,suites/test_hallucination_check}.py</code></li>
+<li><code>tests/unit/cache/rag/{test_three_tier_lookup_order,test_three_tier_integration,test_l1_exact,test_l3_tenant_isolation,test_invalidation_publishes,test_metrics_version_label}.py</code></li>
+<li><code>tests/unit/infrastructure/cache/rag/test_embedding_cache.py</code></li>
+<li><code>tests/unit/api/test_rag_cache_admin.py</code></li>
+<li><code>tests/unit/entrypoints/api/v1/endpoints/test_rag_endpoint_pii.py</code> (7 xfail strict=True)</li>
+<li><code>tests/unit/dsl/engine/processors/{test_rag_pii_redaction,ai/test_ragpiiredaction_processor,test_ragingest_processor,test_documents,ai/test_vectorsearch_processor}.py</code></li>
+<li><code>tests/unit/dsl/round_trip/test_ai_processors.py</code></li>
+</ul>
+<h3 id="tools-baseline">Tools / baseline<a class="headerlink" href="#tools-baseline" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>python tools/check_layers.py --root src</code> → exit 0; "Нарушений: 0 новых (файлов: 2273; baseline: 175 legacy)"</li>
+<li><code>wc -l tools/check_layers_allowlist.txt</code> → 180 (5 строк <code>#</code>-комментариев + 175 src-записей)</li>
+<li><code>grep -c "^src" tools/check_layers_allowlist.txt</code> → <strong>175</strong> (авторitative baseline)</li>
+<li><code>grep -cE "^CVE-|^GHSA-|^PYSEC-" .security/pip-audit-allowlist.txt</code> → <strong>35</strong> (active IDs)</li>
+</ul>
+<h2 id="_2">Что НЕ проверено<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Не читал cycle-1 отчёты (<code>docs/audit/swarm-2026-08-06/cycle-1/**</code>), <code>BASELINE.md</code> cycle-1, <code>PHASE-2-SUMMARY.md</code>/<code>PHASE-3-PLAN.md</code> cycle-1, <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code>. Единственный использованный цикл-2 референс — <code>docs/audit/swarm-2026-08-06/cycle-2/BASELINE.md</code> (по явному разрешению задачи).</li>
+<li>Не валидировал работоспособность реальных Qdrant / Redis / Qdrant-аналогов в продакшене (только unit-уровень).</li>
+<li>Не воспроизводил отдельные RAG-стратегии (HyDE / MultiQuery / AdaptiveStrategySelector с реальным LLM-классификатором) — покрыто только mock-тестами.</li>
+<li>Не проводил perf-bench / latency замеры (rag_prewarmer_latency, ThreeTierRagCache hit-rate).</li>
+<li>Не проверял multimodal RAG с реальными BLIP2/Whisper моделями (≈8 GB весов) — тесты только stub.</li>
+<li>Не анализировал <code>extensions/**</code> (бизнес-логика; явно за рамками scope).</li>
+<li>Не выполнял <code>make lint / type-check / test</code> — ограничился targeted pytest-прогонами.</li>
+<li>Не выполнял <code>git commit / push / mutation</code> — только read-only.</li>
+</ul>
+<h2 id="_3">Проверенные команды<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Scope / baseline</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src<span class="w">             </span><span class="c1"># exit 0; 175 legacy / 0 new</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>wc<span class="w"> </span>-l<span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">              </span><span class="c1"># 180</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"^src"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">     </span><span class="c1"># 175</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>.security/pip-audit-allowlist.txt<span class="w">  </span><span class="c1"># 35</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>git<span class="w"> </span>log<span class="w"> </span>--since<span class="o">=</span><span class="s2">"2026-07-01"</span><span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49<span class="w"> </span>ca5bff93<span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">   </span><span class="c1"># пусто</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49<span class="w"> </span>HEAD<span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">       </span><span class="c1"># пусто</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Проверка наличия .query() метода в RAGService</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.rag_service import RAGService; import inspect; \</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="s2">  print([m for m in dir(RAGService) if not m.startswith('_')])"</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># Реальное воспроизведение RAG-P0-002 (RagCachePrewarmer с реальным RAGService)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="s2">import asyncio</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="s2">from unittest.mock import MagicMock, AsyncMock</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="s2">from src.backend.services.ai.rag_service import RAGService</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="s2">from src.backend.services.ai.rag_cache_prewarmer import RagCachePrewarmer</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="s2">from src.backend.services.ai.rag_query_stats import RagQueryStatsCollector</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="s2">async def main():</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="s2">    stats = RagQueryStatsCollector()</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="s2">    await stats.record('t1', 'q1')</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="s2">    await stats.record('t1', 'q2')</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="s2">    store_mock = MagicMock(); embedder_mock = MagicMock()</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="s2">    embedder_mock.embed = AsyncMock(return_value=[[0.1]*16])</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="s2">    store_mock.query = AsyncMock(return_value=[])</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="s2">    rag = RAGService(store=store_mock, embedder=embedder_mock, cache=None)</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="s2">    prewarmer = RagCachePrewarmer(rag_service=rag, stats_collector=stats, top_n=10, throttle_ms=0)</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="s2">    loaded = await prewarmer.prewarm_tenant('t1')</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="s2">    print(f'Loaded: {loaded}, Store query calls: {store_mock.query.await_count}')</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="s2">asyncio.run(main())</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="s2">"</span><span class="w">   </span><span class="c1"># → Loaded: 0, Store query calls: 0</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="c1"># Подтверждение эквивалентности _resolve_effective_tenant_id (две копии)</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="s2">from src.backend.services.ai.rag.multimodal._tenant import _resolve_effective_tenant_id as m</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="s2">from src.backend.services.ai.rag_service.search_mixin import _resolve_effective_tenant_id as s</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="s2">import inspect</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="s2">src_m = inspect.getsource(m).split('def _resolve')[1].split('return ctx.tenant_id')[1].strip()</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="s2">src_s = inspect.getsource(s).split('def _resolve')[1].split('return ctx.tenant_id')[1].strip()</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="s2">print('Multimodal impl identical:', src_m == src_s)"</span><span class="w">   </span><span class="c1"># → True</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="c1"># Прогон критичных unit-тестов</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">  </span>tests/unit/services/ai/test_rag_pii_mask.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">  </span>tests/unit/entrypoints/api/v1/endpoints/test_rag_endpoint_pii.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">  </span>tests/unit/services/ai/test_rag_tenant_isolation.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">  </span>tests/unit/services/ai/test_rag_cache_prewarm.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">  </span>tests/unit/services/ai/eval/test_ragas_evaluator.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">  </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="c1"># → 37 passed, 7 xfailed (test_rag_endpoint_pii — forward-looking TDD для RAG-P0-001)</span>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/cache/rag/<span class="w"> </span>tests/unit/infrastructure/cache/rag/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="w">  </span>tests/unit/services/ai/test_rag_source_attribution.py<span class="w"> </span>tests/unit/services/ai/test_rag_embedding_version.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w">  </span>tests/unit/services/ai/test_rag_citations.py<span class="w"> </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="c1"># → 100% passed (source attribution, embedding version, three-tier cache, LRU embedding)</span>
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/rag/<span class="w"> </span>tests/unit/services/ai/rag/multimodal/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">  </span>tests/unit/services/ai/test_ai_agent_rag.py<span class="w"> </span>tests/unit/services/ai/test_rag_augment.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">  </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="c1"># → 129 passed, 8 skipped (skipped: M13.3 R3 partial, deferred to M14)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths (что реально работает корректно)<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<h3 id="21-tenant-isolation-post-filter-contextvar-rag-">2.1 Tenant isolation — POST-FILTER + ContextVar (RAG-домен)<a class="headerlink" href="#21-tenant-isolation-post-filter-contextvar-rag-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/rag_service/search_mixin.py:14-89</code> реализует <code>_resolve_effective_tenant_id</code> (резолв из kwarg/ContextVar/legacy passthrough), <code>_build_where</code> (compound namespace+tenant), <code>_filter_chunks_by_tenant</code> (defence-in-depth post-filter).</li>
+<li><code>search_mixin.py:199-225</code> — <code>SearchMixin.search</code> фильтрует на 3 уровнях: (1) cache <code>tenant=</code> ключ, (2) vector store <code>where</code> clause, (3) post-filter на результатах стора.</li>
+<li><code>search_mixin.py:215-217</code> — fall-through в vector store если cache вернул только чужие chunks (защита от silent-leak пустого ответа).</li>
+<li>20/20 тестов в <code>test_rag_tenant_isolation.py</code> PASSED (включая cross-tenant E2E, cache-hit post-filter, naive store simulation).</li>
+</ul>
+<h3 id="22-three-tier-rag-cache">2.2 Three-tier RAG cache<a class="headerlink" href="#22-three-tier-rag-cache" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>infrastructure/cache/rag/three_tier.py</code> — корректный lookup-order (L1 → L2 → L3), graceful degradation, bus-based invalidation.</li>
+<li><code>infrastructure/cache/rag/l1.py</code> (Redis-prefix <code>rag:l1:</code>), <code>l2.py</code> (Qdrant cosine ≥ 0.92), <code>l3.py</code> (<code>rag:l3:v2:</code> с sentinel <code>_unscoped_</code>/<code>_global_</code>) — все три tier'а tenant-aware.</li>
+<li><code>metrics.py</code> — <code>rag_cache_hits_total</code> / <code>rag_cache_misses_total</code> с label <code>version</code> (Sprint 2.1, отличает legacy vs v2 prefix).</li>
+<li>26 тестов: <code>test_three_tier_lookup_order</code>, <code>test_three_tier_integration</code>, <code>test_l1_exact</code>, <code>test_l3_tenant_isolation</code>, <code>test_invalidation_publishes</code>, <code>test_metrics_version_label</code> — все passed.</li>
+</ul>
+<h3 id="23-retrieval-strategies-embedding-provenance">2.3 Retrieval strategies + embedding provenance<a class="headerlink" href="#23-retrieval-strategies-embedding-provenance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/rag/{dense,hybrid,hyde_retriever,multi_query_retriever,strategy_selector}.py</code> — независимые retriever'ы с graceful fallback на dense-only.</li>
+<li><code>services/ai/rag/strategy_selector.py:47-72</code> — heuristic fallback если LLM-классификатор недоступен.</li>
+<li><code>search_mixin.py:92-120</code> — <code>_filter_by_embedding_version</code> (Block 3.5 ADR-0074) — пропускает chunks с mismatched embedding_model в strict mode.</li>
+<li><code>search_mixin.py:123-145</code> — <code>_format_context_with_sources</code> с priority metadata.source &gt; filename &gt; doc_id &gt; id (Block 3.3).</li>
+</ul>
+<h3 id="24-pii-redaction-retrieval-side">2.4 PII redaction retrieval-side<a class="headerlink" href="#24-pii-redaction-retrieval-side" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/pii/retrieval_masker.py</code> — feature-flag <code>PRESIDIO_PII_ENABLED</code> маршрутизирует на PresidioSanitizerAdapter или legacy regex.</li>
+<li><code>dsl/engine/processors/ai/ragpiiredaction_processor.py</code> — DSL-процессор с mask <code>documents[*].content</code> + <code>citations[*].content</code> + <code>prompt</code>.</li>
+<li><code>dsl/engine/processors/ai/ragingest_processor.py:65-80</code> — DSL-ingest маршрутизирует через <code>_maybe_mask_pii</code> (PII-mask на ingest path).</li>
+</ul>
+<h3 id="25-e2e-coverage-multimodal">2.5 E2E coverage (multimodal)<a class="headerlink" href="#25-e2e-coverage-multimodal" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tests/e2e/test_multimodal_rag_e2e.py</code> — реальные ImageIngester + MultimodalRAGService + in-memory <code>_collections</code>; stubs только для BLIP2/Whisper/LiteLLM. Три теста: image caption pipeline, audio transcript pipeline, public API exports.</li>
+</ul>
+<h3 id="26-multimodal-tenant-isolation-b-11-fix-cycle-37">2.6 Multimodal tenant isolation (B-11 fix, cycle 37)<a class="headerlink" href="#26-multimodal-tenant-isolation-b-11-fix-cycle-37" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>multimodal/service.py:236</code> + <code>multimodal/_legacy.py:268</code> + <code>multimodal/pipeline.py:150</code> — все три пути поиска используют <code>_resolve_effective_tenant_id</code> + post-filter по <code>metadata.tenant_id</code>.</li>
+<li>11/11 тестов в <code>test_tenant_isolation_cycle37.py</code> PASSED.</li>
+</ul>
+<h3 id="27-facade-isolated-rag-cache-pydantic-settings-config">2.7 Facade-isolated RAG cache + pydantic-settings config<a class="headerlink" href="#27-facade-isolated-rag-cache-pydantic-settings-config" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>core/cache/rag.py</code> (15 LOC) — capability-checked facade через <code>infrastructure_locator.get_three_tier_rag_cache_class</code>.</li>
+<li><code>core/config/rag.py</code> + <code>core/config/features/ai_rag.py</code> — pydantic-settings с YAML profiles (env_prefix <code>RAG_</code> / <code>FEATURE_</code>), hot-reload (проверено через <code>monitor_settings_hot_reload</code>).</li>
+</ul>
+<hr />
+<h2 id="3-findings-table-p0p4">3. Findings table (P0..P4)<a class="headerlink" href="#3-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>Path:line</th>
+<th>Status</th>
+<th>Краткое описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAG-P0-001</strong></td>
+<td><strong>P0</strong></td>
+<td><code>entrypoints/api/v1/endpoints/rag.py:212, 332</code></td>
+<td><strong>RESIDUAL</strong> (verified)</td>
+<td><code>/ingest</code> + <code>/upload</code> напрямую вызывают <code>RAGService.ingest</code> минуя <code>RagIngestService</code> — PII НЕ маскируется при <code>pii_mask_on_ingest=True</code> на single-doc API. 7 xfail strict=True тестов (<code>test_rag_endpoint_pii.py</code>) подтверждают статус "не закрыто".</td>
+</tr>
+<tr>
+<td><strong>RAG-P0-002</strong></td>
+<td><strong>P0</strong></td>
+<td><code>services/ai/rag_cache_prewarmer.py:69</code></td>
+<td><strong>RESIDUAL</strong> (verified в runtime)</td>
+<td><code>prewarm_tenant</code> вызывает <code>await self._rag.query(query, fill_cache=True, tenant_id=tenant_id)</code> — у <code>RAGService</code> НЕТ метода <code>.query()</code> (public API: <code>search/augment/augment_prompt/augment_prompt_with_citations/ingest/delete/...</code>). <code>except Exception: continue</code> глушит <code>AttributeError</code> → silent no-op. <strong>Воспроизведено в runtime</strong>: <code>Loaded: 0, Store query calls: 0</code> с реальным <code>RAGService</code>.</td>
+</tr>
+<tr>
+<td><strong>RAG-P0-003</strong></td>
+<td><strong>P0</strong></td>
+<td><code>services/ai/rag_ingest_service.py:224-226</code></td>
+<td><strong>NEW</strong></td>
+<td><code>RagIngestService._maybe_mask_pii</code> — при исключении sanitizer возвращает <strong>raw текст без маскировки</strong> (<code>return content_text, {"pii_masked": False, "pii_mask_error": str(exc)}</code>). Это fail-open для PII: ingest продолжается с unmasked PII в Qdrant. Документировано как "graceful degradation"; тест <code>test_ingest_graceful_on_sanitizer_failure</code> <strong>закрепляет fail-open поведение</strong>.</td>
+</tr>
+<tr>
+<td><strong>RAG-P0-004</strong></td>
+<td><strong>P0</strong></td>
+<td><code>services/ai/rag_cache_prewarmer.py:69</code></td>
+<td><strong>NEW</strong> (часть RAG-P0-002)</td>
+<td>Атрибут <code>fill_cache=True</code> не существует ни в одном публичном методе <code>RAGService</code> (<code>search/augment_*</code> не принимают <code>fill_cache</code>). Глушится <code>TypeError</code> через тот же <code>except Exception</code>.</td>
+</tr>
+<tr>
+<td><strong>RAG-P1-001</strong></td>
+<td><strong>P1</strong></td>
+<td><code>entrypoints/api/v1/endpoints/rag.py:222, 237</code></td>
+<td><strong>NEW</strong></td>
+<td><code>POST /search</code> + <code>POST /augment</code> вызывают <code>get_rag_service().search(...)</code> / <code>.augment_prompt_with_citations(...)</code> <strong>без <code>tenant_id</code> kwarg</strong> — tenant isolation зависит от <code>TenantContext</code> ContextVar. Defence-in-depth через endpoint-level kwarg отсутствует. Защищено только если tenant-middleware строго обязателен для всех RAG endpoints (требует cross-domain проверки auth-middleware; вне scope этого аудита).</td>
+</tr>
+<tr>
+<td><strong>RAG-P1-002</strong></td>
+<td><strong>P1</strong></td>
+<td><code>services/ai/rag/multimodal/pipeline.py:50-175</code></td>
+<td><strong>NEW</strong></td>
+<td><code>MultimodalPipeline</code> (175 LOC) — orchestrator с <code>ingest/query</code> для cross-modal. <strong>Используется только в тестах</strong> (<code>test_multimodal_pipeline.py</code>, <code>test_tenant_isolation_cycle37.py</code>); в production коде ни одного вызова. Dead production path.</td>
+</tr>
+<tr>
+<td><strong>RAG-P2-001</strong></td>
+<td><strong>P2</strong></td>
+<td><code>services/ai/rag_cache_prewarmer.py</code> (весь файл, 110 LOC)</td>
+<td><strong>RESIDUAL</strong> (verified)</td>
+<td>Dead production path — см. RAG-P0-002. Метрики <code>rag_prewarm_loaded_total{tenant}</code> / <code>rag_prewarm_duration_seconds{tenant}</code> создаются (<code>rag_cache_prewarmer.py:31-39</code>), но никогда не инкрементируются (loaded=0 во всех путях). Метрики — мусор в Prometheus.</td>
+</tr>
+<tr>
+<td><strong>RAG-P2-002</strong></td>
+<td><strong>P2</strong></td>
+<td><code>services/ai/rag_service/augment_mixin.py:16-19</code></td>
+<td><strong>NEW</strong></td>
+<td><code>AugmentMixin</code> имеет <code>pass</code> и docstring-комментарий <strong>вне</strong> class body, <strong>между</strong> определением класса и <code>__slots__</code>. Минимальный style defect (mypy не ругается, но избыточный шум).</td>
+</tr>
+<tr>
+<td><strong>RAG-P3-001</strong></td>
+<td><strong>P3</strong></td>
+<td><code>services/ai/hybrid_rag.py:196-210</code></td>
+<td><strong>NEW</strong></td>
+<td>Token-overlap fallback при недоступности BGE FlagReranker: ручная эвристика <code>len(doc_tokens &amp; query_tokens) / len(query_tokens)</code>. Уже есть <code>rank_bm25</code> в deps (см. <code>hybrid_retriever.py</code>) — можно использовать его же как fallback вместо изобретения собственной меры. Экономия ≈13 LOC; библиотека <code>rank_bm25&gt;=0.2.2</code> уже в <code>pyproject.toml</code>.</td>
+</tr>
+<tr>
+<td><strong>RAG-P4-001</strong></td>
+<td><strong>P4</strong></td>
+<td><code>tests/e2e/test_text_rag_e2e.py</code> (НЕ СУЩЕСТВУЕТ)</td>
+<td><strong>RESIDUAL</strong> (verified)</td>
+<td>Text-RAG E2E (ingest → chunking → embedding → retrieval → rerank → LLM) <strong>по-прежнему отсутствует</strong>. В <code>tests/e2e/</code> только <code>test_action_six_protocols.py</code> и <code>test_multimodal_rag_e2e.py</code>. <code>RAGService.augment_prompt</code> строит prompt-string, но без реального LLM-вызова.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">Сводка по приоритетам<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>P0:</strong> 4 (RAG-P0-001, RAG-P0-002, RAG-P0-003, RAG-P0-004) — два из них подтверждены реальным runtime-воспроизведением.</li>
+<li><strong>P1:</strong> 2 (RAG-P1-001, RAG-P1-002).</li>
+<li><strong>P2:</strong> 2 (RAG-P2-001, RAG-P2-002).</li>
+<li><strong>P3:</strong> 1 (RAG-P3-001).</li>
+<li><strong>P4:</strong> 1 (RAG-P4-001).</li>
+</ul>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="rag-p0-001-pii-fail-open-single-doc-api-path-residual">RAG-P0-001 — PII fail-open на single-doc API path (RESIDUAL)<a class="headerlink" href="#rag-p0-001-pii-fail-open-single-doc-api-path-residual" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence (cycle-2 verification):</strong>
+- <code>entrypoints/api/v1/endpoints/rag.py:211-215</code> (<code>_RAGFacade.ingest</code>):
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">ingest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">content</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">_check_enabled</span><span class="p">()</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">doc_id</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_rag_service</span><span class="p">()</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="n">namespace</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="k">return</span> <span class="n">IngestResponse</span><span class="p">(</span><span class="n">doc_id</span><span class="o">=</span><span class="n">doc_id</span><span class="p">)</span>
+</span></code></pre></div>
+  Прямой вызов <code>RAGService.ingest</code> без <code>_maybe_mask_pii</code>. В <code>RagIngestService._run</code> (<code>rag_ingest_service.py:108-147</code>) PII-mask применяется; в facade — нет.
+- <code>entrypoints/api/v1/endpoints/rag.py:289-342</code> (<code>_RAGFacade.upload</code>) — аналогично вызывает <code>rag.ingest(content=text, metadata=meta, namespace=namespace)</code> без <code>_maybe_mask_pii</code>.
+- <code>tests/unit/entrypoints/api/v1/endpoints/test_rag_endpoint_pii.py</code> содержит <strong>7 xfail strict=True</strong> тестов с маркером <code>_XFAIL_RAG_PII</code>. Все 7 — <code>XFAIL</code> (тесты ожидают фикса, который не сделан).
+- <code>tests/unit/dsl/engine/processors/test_rag_pii_redaction.py</code> — покрывает только retrieval-side <code>RagPIIRedactionProcessor</code> (output side), <strong>не</strong> ingest-side facade.</p>
+<p><strong>Impact:</strong>
+- При <code>rag_ingest_settings.pii_mask_on_ingest=True</code> single-doc endpoint пишет raw PII в Qdrant минуя canonical bulk-ingest PII-pipeline. В банковском домене это критично (152-ФЗ, ИНН/СНИЛС/паспорт клиентов в документах).</p>
+<p><strong>Минимальная рекомендация:</strong>
+1. Добавить <code>RagIngestService.ingest_text(content, namespace, metadata)</code> — аналог bulk-<code>_run</code> для single-doc.
+2. Заменить в facade <code>get_rag_service().ingest(...)</code> на <code>get_rag_ingest_service().ingest_text(...)</code>.
+3. Удалить xfail-маркер из <code>test_rag_endpoint_pii.py</code> (strict=True потребует зелёных тестов).</p>
+<p><strong>Test-критерий:</strong> 7 xfail тестов в <code>test_rag_endpoint_pii.py</code> становятся PASS.</p>
+<hr />
+<h3 id="rag-p0-002-ragcacheprewarmer-ragquery-residual-runtime-verified">RAG-P0-002 — RagCachePrewarmer вызывает несуществующий <code>rag.query()</code> (RESIDUAL, runtime-verified)<a class="headerlink" href="#rag-p0-002-ragcacheprewarmer-ragquery-residual-runtime-verified" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence (cycle-2 verification):</strong>
+- <code>services/ai/rag_cache_prewarmer.py:61-79</code> (<code>prewarm_tenant</code>):
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">for</span> <span class="n">query</span><span class="p">,</span> <span class="n">_count</span> <span class="ow">in</span> <span class="n">top</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rag</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">fill_cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rag</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="k">continue</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"rag_prewarm.query_failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">continue</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">loaded</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_throttle</span><span class="p">)</span>
+</span></code></pre></div>
+- <code>RAGService</code> public API (через <code>dir()</code>): <code>augment, augment_prompt, augment_prompt_with_citations, chunk_text, count, delete, delete_collection, get_collection_stats, ingest, search</code>. <strong>Нет <code>.query()</code>.</strong>
+- Runtime repro (см. "Проверенные команды"): <code>Loaded: 0, Store query calls: 0</code> — vector store ни разу не вызван.
+- <code>tests/unit/services/ai/test_rag_cache_prewarm.py:50, 67</code> — мокают <code>rag.query = AsyncMock(...)</code> поэтому unit-тесты "зелёные" (маскируют баг).
+- <code>services/ai/rag_query_stats.py:21-102</code> — собирает статистику, но downstream-консьюмер (<code>prewarm_tenant</code>) не работает, поэтому <code>rag:query_count:*</code> ZSET-ключи растут в Redis без эффекта.</p>
+<p><strong>Impact:</strong>
+- Production: prewarm в <code>startup</code> TaskRegistry — silent no-op. Метрики <code>rag_prewarm_loaded_total{tenant}</code> и <code>rag_prewarm_duration_seconds{tenant}</code> остаются <code>0</code>.
+- Redis ZSET <code>rag:query_count:{tenant}</code> + HASH <code>rag:query_count:query:{tenant}</code> (30-дневный TTL) — мёртвая нагрузка.
+- L2 semantic cache прогревается ровно так же, как без prewarm'а (только first-call набивка).</p>
+<p><strong>Минимальная рекомендация:</strong>
+1. Заменить <code>self._rag.query(...)</code> на <code>self._rag.augment(query, system_prompt="", fill_cache=False, tenant_id=tenant_id)</code> или напрямую <code>self._rag.search(query, top_k=5, tenant_id=tenant_id)</code> + ручное наполнение L3.
+2. Убрать параметр <code>fill_cache</code> (не существует в API).
+3. Добавить integration-тест с реальным <code>RAGService</code> + InMemoryVectorStore (не mock) — гарантия что prewarm реально греет cache.</p>
+<p><strong>Test-критерий:</strong> <code>test_rag_cache_prewarm.py</code> дополнить тестом с реальным <code>RAGService(store=InMemoryVectorStore(), embedder=FakeEmbedder)</code> — <code>loaded == len(top_queries)</code> и vector store.query.await_count &gt; 0.</p>
+<hr />
+<h3 id="rag-p0-003-pii-fail-open-_maybe_mask_pii-sanitizer-new">RAG-P0-003 — PII fail-open в <code>_maybe_mask_pii</code> при сбое sanitizer (NEW)<a class="headerlink" href="#rag-p0-003-pii-fail-open-_maybe_mask_pii-sanitizer-new" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+- <code>services/ai/rag_ingest_service.py:213-226</code>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">sanitizer</span> <span class="o">=</span> <span class="n">get_ai_sanitizer_provider</span><span class="p">()</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">sanitizer</span><span class="o">.</span><span class="n">sanitize_text</span><span class="p">(</span><span class="n">content_text</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">masker_version</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">sanitizer</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">sanitized_text</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pii_masked"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"pii_masker_version"</span><span class="p">:</span> <span class="n">masker_version</span><span class="p">}</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"rag_ingest_pii_mask_failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="k">return</span> <span class="n">content_text</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pii_masked"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"pii_mask_error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)}</span>
+</span></code></pre></div>
+  При исключении (DI provider отсутствует / Presidio crash / network error) — возвращается <strong>оригинальный</strong> <code>content_text</code>, который пишется в <code>rag.ingest</code> без маскировки.
+- <code>tests/unit/services/ai/test_rag_pii_mask.py:114-138</code> (<code>test_ingest_graceful_on_sanitizer_failure</code>) явно закрепляет fail-open: assert <code>metadata["pii_masked"] is False</code> и <code>pii_mask_error</code> есть, но ingest <strong>продолжается</strong> с raw text.</p>
+<p><strong>Impact:</strong>
+- В банковском домене при сбое sanitizer в проде (Presidio timeout, dependency outage) все новые документы попадают в RAG с raw PII (ИНН, СНИЛС, паспорт). Тест <code>test_ingest_graceful_on_sanitizer_failure</code> документирует поведение как "graceful", но для security/PII это fail-open.</p>
+<p><strong>Минимальная рекомендация:</strong>
+1. Для bulk-ingest: при сбое sanitizer — fail-loud (raise) или fail-closed (reject doc, return error, без записи в Qdrant).
+2. Альтернатива: marker <code>pii_mask_failed=True</code> в metadata + отдельный DLQ для retry с circuit-breaker.
+3. Зафиксировать политику в <code>docs/rag/RAG_GUIDE.md</code> (не существует; см. RAG-P4-001).
+4. Изменить тест <code>test_ingest_graceful_on_sanitizer_failure</code> под новый контракт.</p>
+<p><strong>Test-критерий:</strong> при <code>_maybe_mask_pii</code> exception → <code>rag.ingest</code> НЕ вызывается / возникает structured exception, доступная через <code>service._store.get(task_id)["errors"]</code>.</p>
+<hr />
+<h3 id="rag-p0-004-phantom-fill_cache-new-rag-p0-002">RAG-P0-004 — Phantom <code>fill_cache</code> параметр (NEW, часть RAG-P0-002)<a class="headerlink" href="#rag-p0-004-phantom-fill_cache-new-rag-p0-002" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> см. RAG-P0-002 (<code>rag_cache_prewarmer.py:69</code>). <code>fill_cache=True</code> — нет ни в одном сигнатуре <code>RAGService.{search,augment,augment_prompt,augment_prompt_with_citations}</code> (проверено через <code>inspect.signature</code>). Глушится <code>TypeError</code> через <code>except TypeError → fallback</code> (строка 70-75), но fallback тоже вызывает <code>.query(...)</code> → снова AttributeError → caught <code>except Exception</code>.</p>
+<hr />
+<h3 id="rag-p1-001-tenant-isolation-middleware">RAG-P1-001 — Tenant isolation зависит только от middleware<a class="headerlink" href="#rag-p1-001-tenant-isolation-middleware" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+- <code>entrypoints/api/v1/endpoints/rag.py:222, 237</code>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">hits</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_rag_service</span><span class="p">()</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="n">top_k</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="n">namespace</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_rag_service</span><span class="p">()</span><span class="o">.</span><span class="n">augment_prompt_with_citations</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span></code></pre></div>
+  Оба вызова без <code>tenant_id=</code>. Tenant isolation работает только если upstream middleware установил <code>TenantContext</code> ContextVar.
+- <code>tests/unit/services/ai/test_rag_tenant_isolation.py:194-208</code> (<code>test_search_no_context_legacy_passthrough</code>) подтверждает: без <code>tenant_scope</code> и без explicit → <code>where=None</code> → возврат всех chunks. Если endpoint вызывается с misconfigured middleware — silent leak.</p>
+<p><strong>Impact:</strong> defence-in-depth gap. Полагается только на глобальный auth-middleware. Проверка вне scope (auth-domain).</p>
+<p><strong>Минимальная рекомендация:</strong> добавить <code>tenant_id</code> query-param в SearchRequest/AugmentRequest + явный kwarg в вызов <code>get_rag_service().search(..., tenant_id=request.tenant_id)</code>. Параметр <code>tenant_id</code> уже есть в SearchMixin.search signature.</p>
+<hr />
+<h3 id="rag-p1-002-dead-production-path-multimodalpipeline">RAG-P1-002 — Dead production path <code>MultimodalPipeline</code><a class="headerlink" href="#rag-p1-002-dead-production-path-multimodalpipeline" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+- <code>grep -rn "MultimodalPipeline" src/</code> показывает определение (<code>rag/multimodal/pipeline.py:50</code>) и 4 использования в тестах. В production-коде (services/, entrypoints/, dsl/) — <strong>0 вызовов</strong>.
+- <code>multimodal/service.py</code> имеет собственные <code>ingest_document/search</code>, которые покрывают use-cases.</p>
+<p><strong>Impact:</strong> 175 LOC dead code. <code>multimodal/pipeline.py</code> тестируется изолированно, но production-path не используется. Если кто-то в extensions начнёт использовать <code>MultimodalPipeline</code> — будут расхождения с <code>service.MultimodalRAGService</code>.</p>
+<p><strong>Минимальная рекомендация:</strong> либо (a) задокументировать как canonical orchestrator и перевести <code>MultimodalRAGService</code> на использование <code>MultimodalPipeline</code> (Ponytail-минимум), либо (b) удалить модуль (175 LOC экономии). Подтверждено: <code>_legacy.py</code> (MultimodalRAGService v1, 289 LOC) тоже только-в-тестах — ещё один dead path.</p>
+<hr />
+<h3 id="rag-p2-001-ragcacheprewarmer-dead-production-code-residual">RAG-P2-001 — RagCachePrewarmer dead production code (RESIDUAL)<a class="headerlink" href="#rag-p2-001-ragcacheprewarmer-dead-production-code-residual" title="Permanent link">&para;</a></h3>
+<p>См. RAG-P0-002. Метрики (строки 31-39) регистрируются в Prometheus, но <code>loaded=0</code> всегда → обе метрики де-факто мертвы.</p>
+<hr />
+<h3 id="rag-p2-002-style-defect-augmentmixin">RAG-P2-002 — Style defect в AugmentMixin<a class="headerlink" href="#rag-p2-002-style-defect-augmentmixin" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>services/ai/rag_service/augment_mixin.py:16-19</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">AugmentMixin</span><span class="p">(</span><span class="n">_RAGServiceProtocol</span><span class="p">):</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Метод AugmentMixin (см. signature)."""</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">pass</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="sd">"""prompt augmentation (3 augment variants) для RAGService. S64 W4 extraction."""</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span></code></pre></div>
+<code>pass</code> идёт ПОСЛЕ docstring, а второй docstring — string statement (no-op). Странный артефакт при рефакторе. Не влияет на функциональность, но сигнализирует о нетщательном редактировании.</p>
+<hr />
+<h3 id="rag-p3-001-hybridragsearch-token-overlap-fallback">RAG-P3-001 — HybridRAGSearch token-overlap fallback<a class="headerlink" href="#rag-p3-001-hybridragsearch-token-overlap-fallback" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>services/ai/hybrid_rag.py:196-210</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Fallback: token-overlap</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">query_lower</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">query_tokens</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">query_lower</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">if</span> <span class="n">t</span><span class="p">}</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">_score</span><span class="p">(</span><span class="n">doc</span><span class="p">):</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"document"</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">doc_tokens</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">if</span> <span class="n">t</span><span class="p">}</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">doc_tokens</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">query_tokens</span><span class="p">:</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">return</span> <span class="mf">0.0</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc_tokens</span> <span class="o">&amp;</span> <span class="n">query_tokens</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">query_tokens</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+</span></code></pre></div>
+Библиотека <code>rank_bm25&gt;=0.2.2</code> уже в <code>pyproject.toml</code> (подтверждено в <code>services/ai/rag/hybrid_retriever.py:62-72</code>). BGE FlagReranker при недоступности — fallback на ту же rank_bm25 (уже ленивый import выше). Можно устранить ручную token-overlap эвристику и переиспользовать <code>_ensure_bm25</code> (≈13 LOC). Ponytail-минимум.</p>
+<hr />
+<h3 id="rag-p4-001-text-rag-e2e-residual">RAG-P4-001 — text-RAG E2E отсутствует (RESIDUAL)<a class="headerlink" href="#rag-p4-001-text-rag-e2e-residual" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+- <code>ls tests/e2e/</code> → только <code>test_action_six_protocols.py</code> + <code>test_multimodal_rag_e2e.py</code>. Text-RAG E2E <strong>отсутствует</strong>.
+- <code>services/ai/rag_service/augment_mixin.py:AugmentMixin.augment_prompt</code> строит <code>prompt</code> строку, но <strong>не</strong> вызывает LLM. Цепочка <code>RAGService.augment_prompt → llm_call → response</code> не покрыта end-to-end.
+- <code>git log --all --grep "text.*RAG.*e2e"</code> — 0 commit'ов про text-RAG e2e (только multimodal cycle 33).</p>
+<p><strong>Impact:</strong> нет automated validation, что text-RAG path работает end-to-end с реальным (или stubbed) LLM в production-like сценарии.</p>
+<p><strong>Минимальная рекомендация:</strong> создать <code>tests/e2e/test_text_rag_e2e.py</code> по шаблону <code>test_multimodal_rag_e2e.py</code>: реальные <code>RAGService(store=InMemoryVectorStore(), embedder=StubEmbedder)</code> + stub LiteLLM (как в multimodal), <code>text → augment → llm_call → assertions</code>.</p>
+<hr />
+<h2 id="5-cycle-1-residuals-verified-mutated">5. Cycle-1 residuals (verified / mutated)<a class="headerlink" href="#5-cycle-1-residuals-verified-mutated" title="Permanent link">&para;</a></h2>
+<h3 id="residual-verified-cycle-2">RESIDUAL (verified в cycle 2 — баг не закрыт)<a class="headerlink" href="#residual-verified-cycle-2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>RAG-P0-001</strong> — PII fail-open на single-doc API path. <strong>Verified:</strong> 7 xfail тестов остались xfail, facade по-прежнему вызывает <code>RAGService.ingest</code> напрямую.</li>
+<li><strong>RAG-P0-002</strong> — RagCachePrewarmer silent no-op. <strong>Verified:</strong> runtime reproduction показал <code>Loaded: 0</code> с реальным RAGService (не только с mock).</li>
+<li><strong>RAG-P2-003</strong> — Dead production path <code>rag_cache_prewarmer.py</code>. <strong>Verified:</strong> см. RAG-P0-002.</li>
+<li><strong>RAG-P4-001</strong> — text-RAG E2E test отсутствует. <strong>Verified:</strong> <code>ls tests/e2e/</code> — нет text-rag файла.</li>
+</ul>
+<h3 id="residual-scope">RESIDUAL (частично проверено, не полностью в scope этого аудита)<a class="headerlink" href="#residual-scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>RAG-P4-002</strong> (<code>RAGService.augment_prompt</code> LLM integration). Косвенно подтверждено: <code>augment_prompt</code> возвращает только prompt string (см. <code>augment_mixin.py:23-66</code>), без LLM-вызова. LLM-интеграция делается в DSL через <code>llmcall_processor</code>. E2E coverage отсутствует (см. RAG-P4-001).</li>
+<li><strong>RAG-P4-003</strong> (<code>artifacts/ragas/</code> empty). Не проверялось в этом аудите (filesystem listing вне scope).</li>
+</ul>
+<h3 id="scope-cycle-1-rag-cross-domain">НЕ в scope cycle 1 RAG-домена (потенциальные cross-domain)<a class="headerlink" href="#scope-cycle-1-rag-cross-domain" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>infra:DOMAIN-P0-003</code> (PII fail-open в <code>infrastructure/security/pii_streaming.py</code>) — упомянут в cycle-1 как связанный с <code>rag:RAG-P0-001</code>. Не проверено в этом аудите (вне scope).</li>
+<li><code>services:DOMAIN-P0-001</code> (admin fail-open) — вне scope.</li>
+</ul>
+<h3 id="layer-violations-growth-cycle-1-claim-173-cycle-2-180-contradiction">Layer violations growth (cycle-1 claim 173 → cycle-2 180) — CONTRADICTION<a class="headerlink" href="#layer-violations-growth-cycle-1-claim-173-cycle-2-180-contradiction" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>cycle-1 claim:</strong> 173 layer-violations.</li>
+<li><strong>cycle-2 baseline claim:</strong> 175 layer-violations (<code>docs/audit/swarm-2026-08-06/cycle-2/BASELINE.md:7</code>).</li>
+<li><strong>Текущая задача claim:</strong> "рост 173→180".</li>
+<li><strong>Actual evidence (cycle 2):</strong></li>
+<li><code>python tools/check_layers.py --root src</code> → "Нарушений: 0 новых (файлов: 2273; baseline: 175 legacy)" (exit 0).</li>
+<li><code>wc -l tools/check_layers_allowlist.txt</code> → 180 (5 строк — <code>#</code> comments, 175 src entries).</li>
+<li><code>grep -c "^src" tools/check_layers_allowlist.txt</code> → <strong>175</strong> (authoritative).</li>
+<li><code>git diff b69d6b49 ca5bff93 -- tools/check_layers_allowlist.txt</code> → <strong>пусто</strong> (allowlist НЕ изменён между cycle-1 baseline и cycle-2 baseline).</li>
+<li><code>git diff b69d6b49 HEAD -- tools/check_layers_allowlist.txt</code> → <strong>пусто</strong> (allowlist НЕ изменён от cycle-1 baseline до HEAD).</li>
+<li><code>git show b69d6b49:tools/check_layers_allowlist.txt | grep -c "^src"</code> → <strong>175</strong> (уже было 175 в cycle-1 baseline).</li>
+<li><strong>Вывод:</strong> "173→180" — claim основан на неверном счёте (<code>wc -l</code> вместо <code>grep -c "^src"</code>). Реальное количество layer-violations: <strong>175</strong> (стабильно от cycle-1 baseline). <strong>Рост = 0</strong>.</li>
+</ul>
+<hr />
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Layer-violations count contradiction:</strong> cycle-1 BASELINE.md заявляет "175 legacy" (см. cycle-2 BASELINE.md:7), cycle-2 BASELINE.md пишет тоже "175 legacy", но в постановке задачи упомянуто "173→180". Реальное число через <code>grep -c "^src"</code> = <strong>175</strong> (allowlist file не менялся между b69d6b49 и HEAD). Помечено как <strong>CONTRADICTION</strong>.</li>
+<li><strong>Метрики RagCachePrewarmer</strong> (<code>rag_prewarm_loaded_total{tenant}</code>, <code>rag_prewarm_duration_seconds{tenant}</code>) регистрируются в Prometheus, но <code>loaded=0</code> всегда (см. RAG-P0-002) → метрики создают иллюзию работы системы. Рекомендация: либо починить prewarmer (→ RAG-P0-002), либо удалить регистрацию метрик.</li>
+<li><strong><code>fill_cache</code> parameter ghost</strong> (RAG-P0-004): параметр упомянут в комментарии <code>rag_cache_prewarmer.py:71</code> ("Если RAG-сервис не поддерживает fill_cache — fallback...") — но fallback всё равно вызывает <code>.query()</code>, который тоже не существует. Вложенный try/except маскирует оба бага.</li>
+<li><strong>Cycle-1 deferred text-RAG E2E (RAG-P4-001):</strong> в <code>docs/audit/swarm-2026-08-06/cycle-1/PHASE-2-SUMMARY.md:611</code> помечен как "Plan (medium) — обязательно для RAG sign-off". Cycle 2 не закрыл (verified через <code>ls tests/e2e/</code>).</li>
+<li><strong><code>_resolve_effective_tenant_id</code> duplication</strong> (задача требует проверить): <strong>подтверждена</strong> — две реализации в <code>rag_service/search_mixin.py:14-35</code> и <code>rag/multimodal/_tenant.py:25-37</code>. Байт-код тела функции <strong>идентичен</strong> (<code>Multimodal impl identical: True</code> через <code>inspect.getsource</code>). Ponytail обосновывает дубликат (~20-LOC модуль), но это <strong>P3</strong> (consolidation), не P0/P1.</li>
+<li><strong><code>MultimodalPipeline</code> dead path vs <code>MultimodalRAGService</code> active path:</strong> <code>MultimodalPipeline</code> определён (175 LOC) и тестируется, но ни разу не используется в production. <code>MultimodalRAGService</code> (active) имеет собственные <code>ingest_document/search</code>. Cross-contamination risk для будущих расширений.</li>
+<li><strong><code>_legacy.py</code> (289 LOC)</strong> — старая scaffold-версия <code>MultimodalRAGService</code>, наследуется новой <code>MultimodalRAGService</code>. Поскольку это dead path для тестов, его лучше вынести в <code>tests/_fixtures/</code>, чтобы не путать production callers (out of scope, но flag).</li>
+</ol>
+<hr />
+<h2 id="7-readiness-score-0100">7. Readiness score 0–100<a class="headerlink" href="#7-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Формула<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>readiness = 100
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  - 25 * (P0_count &gt; 0)         # fail-open / security блокируют sign-off
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  - 10 * (P1_count &gt; 0)         # layer / architecture
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  - 2  * (P2_count)
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  - 1  * (P3_count)
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  - 1  * (P4_count)
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  + verified_strengths_bonus
+</span></code></pre></div>
+<p>P0=4, P1=2, P2=2, P3=1, P4=1.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>raw = 100 - 25*1 - 10*1 - 2*2 - 1*1 - 1*1
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    = 100 - 25 - 10 - 4 - 1 - 1
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    = 59
+</span></code></pre></div>
+<h3 id="_6">Обоснование<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><strong>Verified strengths (положительные факторы):</strong>
+- Tenant isolation полностью покрыт тестами (20/20 passed), ContextVar + post-filter + cache-key tenant.
+- Three-tier cache работает корректно (L1/L2/L3 tenant-aware, 26 тестов passed).
+- Multimodal E2E существует и покрывает реальный pipeline (real ImageIngester + stubs для ML).
+- Retrieval strategies (dense/hybrid/hyde/multi_query/adaptive) — независимые retriever'ы с graceful fallback.
+- Embedding provenance + version filter (Block 3.5 ADR-0074) реализован и тестируется.
+- RagPIIRedactionProcessor на retrieval side работает корректно.</p>
+<p><strong>Critical block (P0 — <code>&gt;=80</code> запрещён по правилам задачи):</strong>
+- <strong>RAG-P0-001 (RESIDUAL):</strong> PII bypass на single-doc API. 7 xfail strict=True тестов требуют фикса; в банковском домене это блокирует sign-off.
+- <strong>RAG-P0-002 (RESIDUAL, runtime-verified):</strong> RagCachePrewarmer — silent no-op в production. Подтверждено реальным выполнением (<code>Loaded: 0</code>).
+- <strong>RAG-P0-003 (NEW):</strong> <code>_maybe_mask_pii</code> fail-open при сбое sanitizer — банковский 152-ФЗ риск.
+- <strong>RAG-P0-004 (NEW):</strong> phantom <code>fill_cache</code> параметр.</p>
+<p><strong>Эти 4 P0 в комбинации не позволяют production sign-off.</strong></p>
+<h3 id="_7">Итог<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>readiness = 59 / 100
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>блокирующие P0: 4
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>блокирующие P1: 2
+</span></code></pre></div>
+<p><strong>Ограничение задачи: ≥80 запрещён при наличии P0/P1.</strong> Оценка 59 ниже порога и ОТРАЖАЕТ реальное состояние (P0 RESIDUAL).</p>
+<hr />
+<h2 id="8-recommended-next-tasks">8. Recommended next tasks<a class="headerlink" href="#8-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>RAG-P0-001 (P0)</strong> — добавить <code>RagIngestService.ingest_text</code> + перевести facade (<code>entrypoints/api/v1/endpoints/rag.py:212, 332</code>) на <code>get_rag_ingest_service().ingest_text</code>. Снять xfail-маркер с 7 тестов. Owner: K1 Security. Effort: M.</li>
+<li><strong>RAG-P0-002 (P0)</strong> — заменить <code>self._rag.query(query, fill_cache=True, tenant_id=...)</code> на <code>self._rag.augment(...)</code> или <code>self._rag.search(...)</code> + manual <code>cache.store_answer</code>. Убрать <code>fill_cache</code>. Добавить integration-тест с реальным <code>RAGService + InMemoryVectorStore</code>. Owner: K4 AI/Data. Effort: S.</li>
+<li><strong>RAG-P0-003 (P0)</strong> — выбрать fail-loud или fail-closed политику для <code>_maybe_mask_pii</code> exception. Переписать <code>test_ingest_graceful_on_sanitizer_failure</code> под новый контракт. Owner: K1 Security. Effort: S.</li>
+<li><strong>RAG-P0-004 (P0)</strong> — удалить параметр <code>fill_cache</code> (см. RAG-P0-002). Effort: тривиальный (S, в рамках задачи #2).</li>
+<li><strong>RAG-P1-001 (P1)</strong> — добавить <code>tenant_id</code> query-param в <code>SearchRequest</code>/<code>AugmentRequest</code> + явный kwarg. Defense-in-depth. Effort: S.</li>
+<li><strong>RAG-P1-002 (P1)</strong> — принять решение: (a) задокументировать <code>MultimodalPipeline</code> как canonical и перевести <code>MultimodalRAGService</code> на его использование, или (b) удалить модуль (175 LOC). Owner: K4 AI/Data. Effort: M.</li>
+<li><strong>RAG-P2-001 (P2)</strong> — после починки RAG-P0-002 пересмотреть необходимость файла. Если оставлен — добавить <code>__main__</code> smoke для production validation. Effort: S.</li>
+<li><strong>RAG-P2-002 (P2)</strong> — удалить лишние <code>pass</code> + duplicate docstring в <code>augment_mixin.py:16-19</code>. Effort: тривиальный.</li>
+<li><strong>RAG-P3-001 (P3)</strong> — переиспользовать <code>rank_bm25</code> как fallback (вместо ручной token-overlap). Effort: S.</li>
+<li><strong>RAG-P4-001 (P4)</strong> — создать <code>tests/e2e/test_text_rag_e2e.py</code> по шаблону <code>test_multimodal_rag_e2e.py</code>. Owner: K4 AI/Data. Effort: M.</li>
+</ol>
+<hr />
+<h2 id="9-commands-run">9. Commands run<a class="headerlink" href="#9-commands-run" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Scope и baseline</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>/home/user/dev/gd_integration_tools/docs/audit/swarm-2026-08-06/cycle-2/
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src<span class="w">                                     </span><span class="c1"># exit 0; 175 legacy / 0 new</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>wc<span class="w"> </span>-l<span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">                                      </span><span class="c1"># 180</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"^src"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">                             </span><span class="c1"># 175</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49<span class="w"> </span>ca5bff93<span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">              </span><span class="c1"># пусто</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>git<span class="w"> </span>diff<span class="w"> </span>b69d6b49<span class="w"> </span>HEAD<span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt<span class="w">                  </span><span class="c1"># пусто</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>.security/pip-audit-allowlist.txt<span class="w">           </span><span class="c1"># 35</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># Размножение / проверка фичей</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"RAGService\|RagQuery\|RagIngest\|RagCachePrewarmer"</span><span class="w"> </span>src/backend/services/ai/<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-30
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"_resolve_effective_tenant_id"</span><span class="w"> </span>src/backend/<span class="w">                         </span><span class="c1"># 4 импорта + 4 определения</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"fill_cache"</span><span class="w"> </span>src/backend/<span class="w">                                          </span><span class="c1"># только в rag_cache_prewarmer.py (1 file)</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="c1"># Тесты</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_pii_mask.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">  </span>tests/unit/entrypoints/api/v1/endpoints/test_rag_endpoint_pii.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">  </span>tests/unit/services/ai/test_rag_tenant_isolation.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">  </span>tests/unit/services/ai/test_rag_cache_prewarm.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">  </span>tests/unit/services/ai/eval/test_ragas_evaluator.py<span class="w"> </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="c1"># → 37 passed, 7 xfailed (RAG endpoint PII forward-looking)</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/cache/rag/<span class="w"> </span>tests/unit/infrastructure/cache/rag/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">  </span>tests/unit/services/ai/test_rag_source_attribution.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="w">  </span>tests/unit/services/ai/test_rag_embedding_version.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">  </span>tests/unit/services/ai/test_rag_citations.py<span class="w"> </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="c1"># → 100% passed</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/rag/<span class="w"> </span>tests/unit/services/ai/rag/multimodal/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="w">  </span>tests/unit/services/ai/test_ai_agent_rag.py<span class="w"> </span>tests/unit/services/ai/test_rag_augment.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="w">  </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="c1"># → 129 passed, 8 skipped (M13.3 R3 partial, deferred to M14)</span>
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/api/test_rag_cache_admin.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="w">  </span>tests/unit/services/ai/rag/multimodal/test_tenant_isolation_cycle37.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-36"><a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a><span class="w">  </span>tests/unit/services/ai/rag/multimodal/test_service.py<span class="w"> </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-10-37"><a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a><span class="c1"># → 22 passed</span>
+</span><span id="__span-10-38"><a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>
+</span><span id="__span-10-39"><a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/eval/<span class="w"> </span>tests/unit/dsl/engine/processors/ai/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-40"><a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="w">  </span>tests/unit/dsl/round_trip/test_ai_processors.py<span class="w"> </span>-v<span class="w"> </span>--no-header
+</span><span id="__span-10-41"><a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a><span class="c1"># → 131 passed</span>
+</span><span id="__span-10-42"><a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a>
+</span><span id="__span-10-43"><a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a><span class="c1"># Runtime verification (RAG-P0-002)</span>
+</span><span id="__span-10-44"><a id="__codelineno-10-44" name="__codelineno-10-44" href="#__codelineno-10-44"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-10-45"><a id="__codelineno-10-45" name="__codelineno-10-45" href="#__codelineno-10-45"></a><span class="s2">import asyncio</span>
+</span><span id="__span-10-46"><a id="__codelineno-10-46" name="__codelineno-10-46" href="#__codelineno-10-46"></a><span class="s2">from unittest.mock import MagicMock, AsyncMock</span>
+</span><span id="__span-10-47"><a id="__codelineno-10-47" name="__codelineno-10-47" href="#__codelineno-10-47"></a><span class="s2">from src.backend.services.ai.rag_service import RAGService</span>
+</span><span id="__span-10-48"><a id="__codelineno-10-48" name="__codelineno-10-48" href="#__codelineno-10-48"></a><span class="s2">from src.backend.services.ai.rag_cache_prewarmer import RagCachePrewarmer</span>
+</span><span id="__span-10-49"><a id="__codelineno-10-49" name="__codelineno-10-49" href="#__codelineno-10-49"></a><span class="s2">from src.backend.services.ai.rag_query_stats import RagQueryStatsCollector</span>
+</span><span id="__span-10-50"><a id="__codelineno-10-50" name="__codelineno-10-50" href="#__codelineno-10-50"></a><span class="s2">async def main():</span>
+</span><span id="__span-10-51"><a id="__codelineno-10-51" name="__codelineno-10-51" href="#__codelineno-10-51"></a><span class="s2">    stats = RagQueryStatsCollector()</span>
+</span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52" href="#__codelineno-10-52"></a><span class="s2">    await stats.record('t1', 'q1')</span>
+</span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53" href="#__codelineno-10-53"></a><span class="s2">    await stats.record('t1', 'q2')</span>
+</span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54" href="#__codelineno-10-54"></a><span class="s2">    store_mock = MagicMock(); embedder_mock = MagicMock()</span>
+</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55" href="#__codelineno-10-55"></a><span class="s2">    embedder_mock.embed = AsyncMock(return_value=[[0.1]*16])</span>
+</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56" href="#__codelineno-10-56"></a><span class="s2">    store_mock.query = AsyncMock(return_value=[])</span>
+</span><span id="__span-10-57"><a id="__codelineno-10-57" name="__codelineno-10-57" href="#__codelineno-10-57"></a><span class="s2">    rag = RAGService(store=store_mock, embedder=embedder_mock, cache=None)</span>
+</span><span id="__span-10-58"><a id="__codelineno-10-58" name="__codelineno-10-58" href="#__codelineno-10-58"></a><span class="s2">    prewarmer = RagCachePrewarmer(rag_service=rag, stats_collector=stats, top_n=10, throttle_ms=0)</span>
+</span><span id="__span-10-59"><a id="__codelineno-10-59" name="__codelineno-10-59" href="#__codelineno-10-59"></a><span class="s2">    loaded = await prewarmer.prewarm_tenant('t1')</span>
+</span><span id="__span-10-60"><a id="__codelineno-10-60" name="__codelineno-10-60" href="#__codelineno-10-60"></a><span class="s2">    print(f'Loaded: {loaded}, Store query calls: {store_mock.query.await_count}')</span>
+</span><span id="__span-10-61"><a id="__codelineno-10-61" name="__codelineno-10-61" href="#__codelineno-10-61"></a><span class="s2">asyncio.run(main())"</span>
+</span><span id="__span-10-62"><a id="__codelineno-10-62" name="__codelineno-10-62" href="#__codelineno-10-62"></a><span class="c1"># → Loaded: 0, Store query calls: 0  (CONFIRMED RAG-P0-002 runtime behavior)</span>
+</span><span id="__span-10-63"><a id="__codelineno-10-63" name="__codelineno-10-63" href="#__codelineno-10-63"></a>
+</span><span id="__span-10-64"><a id="__codelineno-10-64" name="__codelineno-10-64" href="#__codelineno-10-64"></a><span class="c1"># Дубликат verify</span>
+</span><span id="__span-10-65"><a id="__codelineno-10-65" name="__codelineno-10-65" href="#__codelineno-10-65"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-10-66"><a id="__codelineno-10-66" name="__codelineno-10-66" href="#__codelineno-10-66"></a><span class="s2">from src.backend.services.ai.rag.multimodal._tenant import _resolve_effective_tenant_id as m</span>
+</span><span id="__span-10-67"><a id="__codelineno-10-67" name="__codelineno-10-67" href="#__codelineno-10-67"></a><span class="s2">from src.backend.services.ai.rag_service.search_mixin import _resolve_effective_tenant_id as s</span>
+</span><span id="__span-10-68"><a id="__codelineno-10-68" name="__codelineno-10-68" href="#__codelineno-10-68"></a><span class="s2">import inspect</span>
+</span><span id="__span-10-69"><a id="__codelineno-10-69" name="__codelineno-10-69" href="#__codelineno-10-69"></a><span class="s2">src_m = inspect.getsource(m).split('def _resolve')[1].split('return ctx.tenant_id')[1].strip()</span>
+</span><span id="__span-10-70"><a id="__codelineno-10-70" name="__codelineno-10-70" href="#__codelineno-10-70"></a><span class="s2">src_s = inspect.getsource(s).split('def _resolve')[1].split('return ctx.tenant_id')[1].strip()</span>
+</span><span id="__span-10-71"><a id="__codelineno-10-71" name="__codelineno-10-71" href="#__codelineno-10-71"></a><span class="s2">print('Multimodal impl identical:', src_m == src_s)"</span>
+</span><span id="__span-10-72"><a id="__codelineno-10-72" name="__codelineno-10-72" href="#__codelineno-10-72"></a><span class="c1"># → True  (CONFIRMED P3 duplicate — identical implementations, only docstrings differ)</span>
+</span><span id="__span-10-73"><a id="__codelineno-10-73" name="__codelineno-10-73" href="#__codelineno-10-73"></a>
+</span><span id="__span-10-74"><a id="__codelineno-10-74" name="__codelineno-10-74" href="#__codelineno-10-74"></a><span class="c1"># Public methods на RAGService</span>
+</span><span id="__span-10-75"><a id="__codelineno-10-75" name="__codelineno-10-75" href="#__codelineno-10-75"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-10-76"><a id="__codelineno-10-76" name="__codelineno-10-76" href="#__codelineno-10-76"></a><span class="s2">from src.backend.services.ai.rag_service import RAGService</span>
+</span><span id="__span-10-77"><a id="__codelineno-10-77" name="__codelineno-10-77" href="#__codelineno-10-77"></a><span class="s2">import inspect</span>
+</span><span id="__span-10-78"><a id="__codelineno-10-78" name="__codelineno-10-78" href="#__codelineno-10-78"></a><span class="s2">print([m for m in dir(RAGService) if not m.startswith('_') and callable(getattr(RAGService, m, None))])"</span>
+</span><span id="__span-10-79"><a id="__codelineno-10-79" name="__codelineno-10-79" href="#__codelineno-10-79"></a><span class="c1"># → ['augment', 'augment_prompt', 'augment_prompt_with_citations', 'chunk_text', 'count', 'delete',</span>
+</span><span id="__span-10-80"><a id="__codelineno-10-80" name="__codelineno-10-80" href="#__codelineno-10-80"></a><span class="c1">#    'delete_collection', 'get_collection_stats', 'ingest', 'search']</span>
+</span><span id="__span-10-81"><a id="__codelineno-10-81" name="__codelineno-10-81" href="#__codelineno-10-81"></a><span class="c1"># (НЕТ .query() — confirmed RAG-P0-002)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="10-owner-sign-off">10. Owner / sign-off<a class="headerlink" href="#10-owner-sign-off" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Количество P0</strong></td>
+<td>4 (RAG-P0-001 RESIDUAL, RAG-P0-002 RESIDUAL runtime-verified, RAG-P0-003 NEW, RAG-P0-004 NEW)</td>
+</tr>
+<tr>
+<td><strong>Количество P1</strong></td>
+<td>2 (RAG-P1-001, RAG-P1-002)</td>
+</tr>
+<tr>
+<td><strong>Количество P2</strong></td>
+<td>2 (RAG-P2-001 RESIDUAL, RAG-P2-002 NEW)</td>
+</tr>
+<tr>
+<td><strong>Количество P3</strong></td>
+<td>1 (RAG-P3-001 NEW)</td>
+</tr>
+<tr>
+<td><strong>Количество P4</strong></td>
+<td>1 (RAG-P4-001 RESIDUAL)</td>
+</tr>
+<tr>
+<td><strong>Critical block (P0)</strong></td>
+<td>2 из 4 verified в runtime (RAG-P0-001 facade code path; RAG-P0-002 reproduction with real RAGService)</td>
+</tr>
+<tr>
+<td><strong>Layer-violations actual</strong></td>
+<td>175 (стабильно); claim "173→180" — based on <code>wc -l</code> ≠ <code>grep -c "^src"</code> (CONTRADICTION, не баг)</td>
+</tr>
+<tr>
+<td><strong>Блокирующие blocker IDs</strong></td>
+<td>RAG-P0-001, RAG-P0-002, RAG-P0-003, RAG-P0-004</td>
+</tr>
+<tr>
+<td><strong>Readiness score</strong></td>
+<td><strong>59 / 100</strong> (≥80 запрещён по правилам задачи при наличии P0/P1)</td>
+</tr>
+<tr>
+<td><strong>Cycle-2 Phase 1 рекомендация</strong></td>
+<td>НЕ готов к sign-off; требуется фикс 4 P0 + 2 P1</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1734 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0126 — Sprint 52 closure: ai_rpa.py W3 + validator.py + loader_v11.py god-file decomp + TD-010 closure (5+1 commits, 5/5 substantive) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0126-sprint-52-closure-ai_rpapy-w3-validatorpy-loader_v11py-god-file-decomp-td-010-closure-51-commits-55-substantive" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0126 — Sprint 52 closure: ai_rpa.py W3 + validator.py + loader_v11.py god-file decomp + TD-010 closure (5+1 commits, 5/5 substantive)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-52-deliverables-5-commits-55-substantive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 52 deliverables (5 commits, 5/5 substantive)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решения
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решения">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#w1-ai_rpapy-w3-final-23-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1: ai_rpa.py W3 — final 23 methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w2-validatorpy-decomp-new-pattern-_helperspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2: validator.py decomp — new pattern: _helpers.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w3-loader_v11py-decomp-stateful-class-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3: loader_v11.py decomp — stateful class challenge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w4-td-010-closure-stale-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4: TD-010 closure (stale documentation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-gates-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality gates (final)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tech-debt-closure-s49-s52-cumulative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tech-debt closure (S49-S52 cumulative)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outstanding-s53-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outstanding (S53+ candidates)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#patterns-established-cumulative-s49-s52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patterns established (cumulative S49-S52)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0126-sprint-52-closure-ai_rpapy-w3-validatorpy-loader_v11py-god-file-decomp-td-010-closure-51-commits-55-substantive">ADR-0126 — Sprint 52 closure: ai_rpa.py W3 + validator.py + loader_v11.py god-file decomp + TD-010 closure (5+1 commits, 5/5 substantive)<a class="headerlink" href="#adr-0126-sprint-52-closure-ai_rpapy-w3-validatorpy-loader_v11py-god-file-decomp-td-010-closure-51-commits-55-substantive" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (Sprint 52 W5, 2026-06-10)</li>
+<li>Связано с: 41fdce35+a5a17864 (W1), 9bdc0fc6 (W2), ba49541a (W3), 4533ba41 (W4), ADR-0125 (S51 W5 closure).</li>
+<li>Параллельная работа: sibling commits <code>f3c7105e</code> (JupyterHub settings + async client, TD-024) и <code>5435e976</code> (Python 2-style except mass-fix) выполнены в S52 timeframe.</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Sprint 52 = continuation of god-file backlog closure (S49-S51 series).
+Pre-flight verify-claims: top remaining god-files в src/backend (после S51):
+1. <code>ai_rpa.py</code> (S51 W1+W2 WIP, 23 methods remaining) → W1 S52
+2. <code>validator.py</code> 760 → W2 S52
+3. <code>loader_v11.py</code> 724 → W3 S52
+4. TD-010 stale (setup_page helper) → W4 S52
+5. Closure → W5 S52</p>
+<p>5 substantive waves, 5/5.</p>
+<h2 id="sprint-52-deliverables-5-commits-55-substantive">Sprint 52 deliverables (5 commits, 5/5 substantive)<a class="headerlink" href="#sprint-52-deliverables-5-commits-55-substantive" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Commit</th>
+<th>Source</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>ai_rpa.py W3: 23 remaining methods → TextOpsMixin(5) + SystemOpsMixin(7) + BankingScriptsMixin(11)</td>
+<td><code>41fdce35</code> + <code>a5a17864</code> (fixup)</td>
+<td>S51 W1+W2 carryover</td>
+<td>✅ 61/61 methods fully decomposed, MRO 6-level</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>validator.py 760 → ConfigValidator 14 <em>check</em>* methods + 2 public → SecurityChecksMixin(6) + APIDocsChecksMixin(3) + InfrastructureChecksMixin(5) + _helpers</td>
+<td><code>9bdc0fc6</code></td>
+<td>new top-1 god-file</td>
+<td>✅ ConfigValidator fully decomposed, MRO 4-level, _helpers pattern established</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>loader_v11.py 724 → PluginLoaderV11 14 methods → DiscoveryMixin(2) + LoadingMixin(5) + ValidationMixin(2) + 5 public</td>
+<td><code>ba49541a</code></td>
+<td>new top-2 god-file</td>
+<td>✅ PluginLoaderV11 fully decomposed, MRO 4-level, state attrs via class-level annotations</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>TD-010 closure: documentation update (stale entry, superseded by <code>setup_page()</code> helper)</td>
+<td><code>4533ba41</code></td>
+<td>S50 re-scope</td>
+<td>✅ 1 line, TD-010 marked stale (no code change needed)</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>closure (CHANGELOG + ADR-0126 + INDEX regen)</td>
+<td>(this commit)</td>
+<td>S52 W5</td>
+<td>✅ this commit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">Решения<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="w1-ai_rpapy-w3-final-23-methods">W1: ai_rpa.py W3 — final 23 methods<a class="headerlink" href="#w1-ai_rpapy-w3-final-23-methods" title="Permanent link">&para;</a></h3>
+<p>3 new mixin files (all в S52 W1):
+- <code>text_ops.py</code> (99 LOC): regex, render_template, hash, encrypt, decrypt
+- <code>system_ops.py</code> (140 LOC): shell, email, citrix, terminal_3270, appium_mobile, email_driven, keystroke_replay
+- <code>banking_scripts.py</code> (211 LOC): kyc_aml_verify, antifraud_score, credit_scoring_rag, customer_chatbot, appeal_ai, tx_categorize, findoc_ocr_llm (7 banking) + script_python, script_node, script_ruby, script_shell (4 scripting)</p>
+<p><strong>Final MRO chain (6-level):</strong> <code>AIRPAMixin → BankingScriptsMixin → SystemOpsMixin → TextOpsMixin → RPAMixin → AILlMMixin → object</code>.</p>
+<p><strong>ai_rpa.py decomp COMPLETE</strong> (61/61 methods, 3 waves: S51 W1+W2, S52 W1).</p>
+<h3 id="w2-validatorpy-decomp-new-pattern-_helperspy">W2: validator.py decomp — new pattern: _helpers.py<a class="headerlink" href="#w2-validatorpy-decomp-new-pattern-_helperspy" title="Permanent link">&para;</a></h3>
+<p>4-file structure:
+- <code>_helpers.py</code> (49 LOC): PRODUCTION_ENV, JWT_SECRET_MIN_LENGTH, ConfigSeverity, ConfigViolation (dataclass), ProductionConfigError, _FEATURE_FLAG_DEPENDENCIES, _FEATURE_FLAG_DEPENDENCIES_CRITICAL, _FEATURE_FLAG_DEPENDENCIES_STRICT_AUTOMAP
+- <code>security_checks.py</code> (229 LOC): waf_strict_prod, waf_strict_allow_empty, clamav_fail_open, vault_disabled, cors_credentials, jwt_secret
+- <code>api_docs_checks.py</code> (100 LOC): swagger_in_prod, redoc_in_prod, admin_without_ips
+- <code>infrastructure_checks.py</code> (246 LOC): debug_mode, database_host, redis_host_required, redis_host_localhost, feature_flag_dependency
+- <code>__init__.py</code> (148 LOC): ConfigValidator (validate, _is_prod) + validate_startup_config + MRO</p>
+<p><strong>MRO chain:</strong> <code>ConfigValidator → SecurityChecksMixin → APIDocsChecksMixin → InfrastructureChecksMixin → object</code> (4-level).</p>
+<p><strong>New pattern:</strong> <code>_helpers.py</code> для shared definitions (constants + helper classes) — avoids circular import between mixin ↔ <strong>init</strong>.py. Future god-files with inline shared definitions should use this pattern.</p>
+<h3 id="w3-loader_v11py-decomp-stateful-class-challenge">W3: loader_v11.py decomp — stateful class challenge<a class="headerlink" href="#w3-loader_v11py-decomp-stateful-class-challenge" title="Permanent link">&para;</a></h3>
+<p>PluginLoaderV11 has 11 state attrs (set в <code>__init__</code>). Challenge: mixin methods access <code>self._gate</code>, <code>self._loaded</code>, etc. — mypy needs hints.</p>
+<p>4-file structure:
+- <code>discovery.py</code> (180 LOC): _topo_sort_non_blocked, _reorder_manifest_paths
+- <code>loading.py</code> (484 LOC): _load_one, _instantiate, _plugin_page_prefix, _mount_frontend_pages, _unmount_frontend_pages
+- <code>validation.py</code> (135 LOC): _check_inventory_collisions, _record_owners
+- <code>__init__.py</code> (212 LOC): PluginLoaderV11 (<code>__init__</code> + <code>loaded</code>/<code>successful</code> properties + <code>discover_and_load</code> 77 LOC + <code>shutdown_all</code>) + state attr class-level annotations + MRO</p>
+<p><strong>MRO chain:</strong> <code>PluginLoaderV11 → DiscoveryMixin → LoadingMixin → ValidationMixin → object</code> (4-level).</p>
+<p><strong>S52 W3 patterns established:</strong>
+1. State attrs declared as class-level annotations on the root class (per S49 W3 lesson)
+2. State attrs declared on mixins (as <code>Callable[..., None]</code> for method calls)
+3. Re-exports in <code>__init__.py</code> for backward compat (LoadedPluginV11, PluginInventoryConflictError)
+4. Re-define <code>_logger = get_logger(...)</code> in <code>__init__.py</code> (idempotent)
+5. @property decorators extracted by including <code>item.lineno - 1</code> line
+6. Single-line <code>__all__ = (...)</code> block: skip line if it ends with <code>)</code> (was bug в S51 W3 script)</p>
+<h3 id="w4-td-010-closure-stale-documentation">W4: TD-010 closure (stale documentation)<a class="headerlink" href="#w4-td-010-closure-stale-documentation" title="Permanent link">&para;</a></h3>
+<p>Per S50 W1 re-scope: "TD-010 — 14 pages без st.set_page_config, 69 files affected, batch add needed".</p>
+<p><strong>Verify-claims finding:</strong> all 69 affected streamlit pages use <code>setup_page("Title", ":icon:")</code> helper (introduced in Sprint 12 K3 W2), which internally calls <code>st.set_page_config(page_title=..., page_icon=..., layout="wide", initial_sidebar_state="expanded")</code>. <strong>Helper is the standard pattern</strong>, replaces 5-line boilerplate, called from every page.</p>
+<p><strong>TD-010 entry stale</strong> — superseded by helper. Action: documentation update (mark closed) instead of code change.</p>
+<h2 id="quality-gates-final">Quality gates (final)<a class="headerlink" href="#quality-gates-final" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>mypy</strong>: 1558 source files clean (S52 changes: +3 from W1 mixins, +4 from W2 mixins + _helpers, +3 from W3 mixins = 10 new files)</li>
+<li><strong>ruff</strong>: 0 errors on S52 changes</li>
+<li><strong>ADRs</strong>: 75 → 76 (S52 W5 this ADR)</li>
+<li><strong>TECH_DEBT entries closed:</strong> TD-010 (S52 W4, stale)</li>
+<li><strong>TD-003 + TD-001 + TD-007 + TD-009 (S50/S51) + TD-010 (S52) = 5 TDs closed за 3 sprints</strong></li>
+</ul>
+<h2 id="tech-debt-closure-s49-s52-cumulative">Tech-debt closure (S49-S52 cumulative)<a class="headerlink" href="#tech-debt-closure-s49-s52-cumulative" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>God-files fully decomposed</th>
+<th>God-files partial</th>
+<th>TDs closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S49</td>
+<td>31_DSL_Visual_Editor.py 1267→616, actions.py 986→353+669</td>
+<td>—</td>
+<td>TD-009</td>
+</tr>
+<tr>
+<td>S50</td>
+<td>transport.py 475→58+489, ai_banking.py 828→6 files, rpa.py 823→4 files</td>
+<td>—</td>
+<td>TD-001, TD-007</td>
+</tr>
+<tr>
+<td>S51</td>
+<td>agent_dsl.py 771→3 files</td>
+<td>ai_rpa.py 38/61 (62%)</td>
+<td>TD-003</td>
+</tr>
+<tr>
+<td>S52</td>
+<td>validator.py 760→4 files, loader_v11.py 724→4 files</td>
+<td>— (ai_rpa.py W3 closes)</td>
+<td>TD-010 (stale)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 god-files fully closed (31_DSL_Visual_Editor + actions + transport + ai_banking + rpa + agent_dsl + ai_rpa (W3) + validator + loader_v11 = 9).</strong></p>
+<h2 id="outstanding-s53-candidates">Outstanding (S53+ candidates)<a class="headerlink" href="#outstanding-s53-candidates" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Sibling-RACE outstanding</strong>: 19+ unstaged entries (feature-flags refactor, JupyterHub async client, etc.)</li>
+<li><strong>TD-002</strong> (per-module coverage): needs fresh scope (~90min full &gt;)</li>
+<li><strong>TD-006</strong> (Vite/chromadb phantom versions): low priority, re-scope if needed</li>
+<li><strong>Remaining top-5 god-files в src/backend (после S52):</strong> все top-N closed. Next layer: streamlit pages (e.g., 31_DSL_Visual_Editor — already at 616 LOC after S49 W2).</li>
+</ul>
+<h2 id="patterns-established-cumulative-s49-s52">Patterns established (cumulative S49-S52)<a class="headerlink" href="#patterns-established-cumulative-s49-s52" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Introduced</th>
+<th>Reused</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__init__.py</code> MRO composition</td>
+<td>S49 W3 (actions.py)</td>
+<td>S49 W3, S50 W2, S51 W1+W2, S52 W1+W2+W3</td>
+</tr>
+<tr>
+<td>Class-level <code>Callable</code> annotation для MRO cross-attr</td>
+<td>S49 W3</td>
+<td>S49 W3, S50 W2, S52 W2+W3</td>
+</tr>
+<tr>
+<td>Per-method extract (line-range slicing)</td>
+<td>S50 W2 (transport.py)</td>
+<td>S50 W2, S51 W1+W2, S52 W1+W2+W3</td>
+</tr>
+<tr>
+<td><code>_helpers.py</code> для shared definitions (avoid circular import)</td>
+<td>S52 W2 (validator)</td>
+<td>S52 W2 (foundation for future)</td>
+</tr>
+<tr>
+<td>Stateful class state attrs via class-level annotations</td>
+<td>S52 W3 (loader_v11)</td>
+<td>S52 W3</td>
+</tr>
+<tr>
+<td>Stale TD-XXX detection (helper already covers)</td>
+<td>S52 W4 (TD-010)</td>
+<td>S52 W4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5/5 substantive waves.</strong> Sprint 52 closed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1739 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint Plan — Next Cycle (Post Cycle 30) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-plan-next-cycle-post-cycle-30" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint Plan — Next Cycle (Post Cycle 30)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#current-state-verified-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current State (verified 2026-07-24)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-goals-priority-ordered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint Goals (priority-ordered)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint Goals (priority-ordered)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s1-coverage-push-high-effort-high-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S1: Coverage Push (High effort, High impact)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s2-dsl-processors-directory-split-medium-effort-medium-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S2: DSL Processors Directory Split (Medium effort, Medium impact)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s3-docstring-coverage-push-low-effort-per-file-high-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3: Docstring Coverage Push (Low effort per file, High volume)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s4-extensions-standardization-medium-effort-medium-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S4: Extensions Standardization (Medium effort, Medium impact)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s5-security-hardening-low-effort-high-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S5: Security Hardening (Low effort, High impact)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s6-routebuilder-composition-migration-high-effort-high-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S6: RouteBuilder Composition Migration (High effort, High impact)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk Assessment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#definition-of-done-per-sprint-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition of Done (per sprint item)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-plan-next-cycle-post-cycle-30">Sprint Plan — Next Cycle (Post Cycle 30)<a class="headerlink" href="#sprint-plan-next-cycle-post-cycle-30" title="Permanent link">&para;</a></h1>
+<p><strong>Date</strong>: 2026-07-24
+<strong>Previous</strong>: Cycles 25-30 (Master Prompt 24/24 closed, 82% readiness)
+<strong>Goal</strong>: Reach 90%+ domain readiness through targeted improvements</p>
+<hr />
+<h2 id="current-state-verified-2026-07-24">Current State (verified 2026-07-24)<a class="headerlink" href="#current-state-verified-2026-07-24" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Score</th>
+<th>Key Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td>91</td>
+<td>17 non-facade cross-layer imports</td>
+</tr>
+<tr>
+<td>infrastructure</td>
+<td>78</td>
+<td>DLQ coverage, 4→services direct</td>
+</tr>
+<tr>
+<td>security</td>
+<td>84</td>
+<td>OIDC, MFA, OAuth refresh</td>
+</tr>
+<tr>
+<td>auth</td>
+<td>80</td>
+<td>LDAP failure scenarios, MFA</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td>78</td>
+<td>96 flat files, method docstrings 70%</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>88</td>
+<td>Saga explicit mapping (ADR needed for full impl)</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>76</td>
+<td>Docstring coverage, LLM provider audit</td>
+</tr>
+<tr>
+<td>services</td>
+<td>80</td>
+<td>Docstring 63%→80%</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td>85</td>
+<td>Docstring 60%→80%, OpenAPI auto-validation</td>
+</tr>
+<tr>
+<td>extensions</td>
+<td>72</td>
+<td>Structure standardization, +25 tests</td>
+</tr>
+<tr>
+<td>frontend</td>
+<td>75</td>
+<td>Docstring 35-63%, Playwright E2E</td>
+</tr>
+<tr>
+<td>tests</td>
+<td>82</td>
+<td>Coverage 51%→75%, 6 pre-existing failures</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall: 82%</strong></p>
+<hr />
+<h2 id="sprint-goals-priority-ordered">Sprint Goals (priority-ordered)<a class="headerlink" href="#sprint-goals-priority-ordered" title="Permanent link">&para;</a></h2>
+<h3 id="s1-coverage-push-high-effort-high-impact">S1: Coverage Push (High effort, High impact)<a class="headerlink" href="#s1-coverage-push-high-effort-high-impact" title="Permanent link">&para;</a></h3>
+<p><strong>Goal</strong>: Coverage 51% → 65% (incremental toward 75%)</p>
+<p><strong>Tasks</strong>:
+- [ ] Write tests for critical auth paths (API key verify, JWT blacklist, MTLS handshake)
+- [ ] Write tests for capability gate enforcement (all 8 BaseProcessor subclasses)
+- [ ] Write tests for DLQ writer (Kafka/NATS/RabbitMQ — 4 transports)
+- [ ] Write tests for sink fail-closed paths (CDC/MCP/RPA/SOAP — cycle 20 fixes)
+- [ ] Write property-based tests for DSL pipeline round-trip (hypothesis)
+- [ ] Resolve 6 pre-existing test failures (missing deps: prometheus_client, purgatory)</p>
+<p><strong>Effort</strong>: 3-5 days
+<strong>Metric</strong>: <code>.baselines/coverage.json</code> → 65%+</p>
+<hr />
+<h3 id="s2-dsl-processors-directory-split-medium-effort-medium-impact">S2: DSL Processors Directory Split (Medium effort, Medium impact)<a class="headerlink" href="#s2-dsl-processors-directory-split-medium-effort-medium-impact" title="Permanent link">&para;</a></h3>
+<p><strong>Goal</strong>: Move 96 flat processors into domain subdirs (additive pattern)</p>
+<p><strong>Tasks</strong>:
+- [ ] Create <code>ai/</code> subdir (move ai_<em>.py, ai_rpa.py, ai_rlm.py)
+- [ ] Create <code>workflow/</code> subdir (move <em>_workflow</em>.py, saga_lra.py, hitl_approval.py)
+- [ ] Create <code>cdc/</code> subdir (move cdc_</em>.py)
+- [ ] Create <code>integration/</code> subdir (move integration<em>.py, external.py, web.py)
+- [ ] Create <code>streaming/</code> subdir (move streaming</em>.py)
+- [ ] Each subdir gets <code>__init__.py</code> with re-exports (additive, non-breaking)
+- [ ] Update <code>check_layers_allowlist.txt</code> if needed</p>
+<p><strong>Effort</strong>: 2-3 days
+<strong>Pattern</strong>: Established in cycle 30 (db/ subdir)</p>
+<hr />
+<h3 id="s3-docstring-coverage-push-low-effort-per-file-high-volume">S3: Docstring Coverage Push (Low effort per file, High volume)<a class="headerlink" href="#s3-docstring-coverage-push-low-effort-per-file-high-volume" title="Permanent link">&para;</a></h3>
+<p><strong>Goal</strong>: 80%+ docstring coverage across all domains</p>
+<p><strong>Tasks</strong>:
+- [ ] DSL processors: 49% → 80% (cycle 28 started, ~30 files need docstrings)
+- [ ] Services: 63% → 80% (~20 files need function docstrings)
+- [ ] Frontend: 35-63% → 80% (~40 files need docstrings)
+- [ ] Entrypoints: 60% → 80% (~15 files need function docstrings)</p>
+<p><strong>Effort</strong>: 2-3 days (can parallelize across agents)
+<strong>Tool</strong>: <code>make check-docstrings --summary</code> (already exists)</p>
+<hr />
+<h3 id="s4-extensions-standardization-medium-effort-medium-impact">S4: Extensions Standardization (Medium effort, Medium impact)<a class="headerlink" href="#s4-extensions-standardization-medium-effort-medium-impact" title="Permanent link">&para;</a></h3>
+<p><strong>Goal</strong>: All 8 extensions follow consistent structure</p>
+<p><strong>Tasks</strong>:
+- [ ] Audit each extension for <code>plugin.toml</code>, <code>services/</code>, <code>tests/</code> presence
+- [ ] Add <code>tests/</code> to 6 extensions missing test coverage
+- [ ] Standardize directory naming (<code>domain/</code> vs <code>services/</code> vs root)
+- [ ] Add <code>__init__.py</code> re-exports for each extension's public API
+- [ ] Document extension template (README or CONTRIBUTING.md)</p>
+<p><strong>Effort</strong>: 2-3 days</p>
+<hr />
+<h3 id="s5-security-hardening-low-effort-high-impact">S5: Security Hardening (Low effort, High impact)<a class="headerlink" href="#s5-security-hardening-low-effort-high-impact" title="Permanent link">&para;</a></h3>
+<p><strong>Goal</strong>: Close remaining security gaps</p>
+<p><strong>Tasks</strong>:
+- [ ] Add OAuth2 refresh token rotation
+- [ ] Add MFA (TOTP) support in auth backend
+- [ ] Add per-user auth rate limiting
+- [ ] Add OIDC discovery endpoint (or document why not needed)
+- [ ] Add WebAuthn/FIDO2 support (stretch goal)</p>
+<p><strong>Effort</strong>: 3-5 days</p>
+<hr />
+<h3 id="s6-routebuilder-composition-migration-high-effort-high-impact">S6: RouteBuilder Composition Migration (High effort, High impact)<a class="headerlink" href="#s6-routebuilder-composition-migration-high-effort-high-impact" title="Permanent link">&para;</a></h3>
+<p><strong>Goal</strong>: Begin gradual migration from mixin MRO to Protocol composition</p>
+<p><strong>Tasks</strong>:
+- [ ] Implement <code>CompositionRouteBuilder</code> alongside <code>RouteBuilder</code>
+- [ ] Migrate 1-2 extensions to use CompositionRouteBuilder
+- [ ] Add ADR documenting the composition pattern
+- [ ] Benchmark: ensure no performance regression</p>
+<p><strong>Effort</strong>: 1-2 weeks (multi-sprint)
+<strong>Prerequisite</strong>: Protocol definitions (cycle 30 P4-#4, already done)</p>
+<hr />
+<h2 id="risk-assessment">Risk Assessment<a class="headerlink" href="#risk-assessment" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Probability</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage push finds new bugs</td>
+<td>High</td>
+<td>Medium</td>
+<td>Fix as found (no backlog)</td>
+</tr>
+<tr>
+<td>DSL split breaks imports</td>
+<td>Medium</td>
+<td>High</td>
+<td>Additive pattern (re-exports)</td>
+</tr>
+<tr>
+<td>RouteBuilder migration breaks callers</td>
+<td>High</td>
+<td>Critical</td>
+<td>Parallel impl, gradual migration</td>
+</tr>
+<tr>
+<td>Extensions refactor breaks plugin loading</td>
+<td>Medium</td>
+<td>High</td>
+<td>Test each extension after change</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="definition-of-done-per-sprint-item">Definition of Done (per sprint item)<a class="headerlink" href="#definition-of-done-per-sprint-item" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Code change + unit test (both PASS)</li>
+<li><code>py_compile.compile</code> on all changed files</li>
+<li><code>make lint</code> (soft) + <code>make vulture-gate</code> (strict)</li>
+<li>CHANGELOG entry with "What we explicitly did NOT do"</li>
+<li>Conventional commit message</li>
+<li>Docstring for any new public API</li>
+</ol>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>DEEP_AUDIT_REPORT.md (2026-06-22 baseline)</li>
+<li>CHANGELOG.md (S203 section, cycles 25-30)</li>
+<li>docs/compose/reports/2026-07-23-cycle-28-domain-readiness.md (12-domain audit)</li>
+<li>docs/compose/reports/2026-07-23-cycle-29-master-prompt-coverage.md (24/24 closure)</li>
+<li>docs/adr/0249-dsl-upper-layer-imports-debt.md (layer violations ADR)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

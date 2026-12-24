@@ -1,0 +1,1893 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0102: ai_processors.py god-object decomposition (1164 LOC → 6 modules) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0102-ai_processorspy-god-object-decomposition-1164-loc-6-modules" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0102: ai_processors.py god-object decomposition (1164 LOC → 6 modules)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-not-1-wave-full-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why not 1 wave (full split)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-poc-this-wave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal POC (this wave)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming convention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-path-strategy-backwards-compat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import path strategy (backwards compat)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives considered
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternatives considered">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alt-1-single-split-1-wave-16-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alt 1: Single split (1 wave, 16 classes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alt-2-keep-as-is-no-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alt 2: Keep as-is, no split
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alt-3-refactor-to-inheritance-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alt 3: Refactor to inheritance hierarchy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0102-ai_processorspy-god-object-decomposition-1164-loc-6-modules">ADR-0102: ai_processors.py god-object decomposition (1164 LOC → 6 modules)<a class="headerlink" href="#adr-0102-ai_processorspy-god-object-decomposition-1164-loc-6-modules" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-06-08
+<strong>Status:</strong> Accepted (S80 W4 — design + minimal POC, S77+ scope for full split)
+<strong>Sprint:</strong> S80
+<strong>Deciders:</strong> core/DSL team
+<strong>Related:</strong> ADR-0087 (ClaimCheck dedup), S77 W2 (eip.py decomp pattern)</p>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>S80 W1 audit (TECH_DEBT.md update) found remaining god-objects:
+- <code>src/backend/dsl/engine/processors/ai_processors.py</code> — <strong>1164 LOC, 16 classes</strong> (largest remaining)
+- Sibling sprints S77 W2 (eip.py 1354→5 files) + S77 W3 (31_DSL_Visual_Editor 1269→1082)
+  established the decomp pattern.</p>
+<p><code>ai_processors.py</code> mixes 6 distinct concerns в один файл:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Classes</th>
+<th>Domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>PromptComposerProcessor, LLMCallProcessor, LLMParserProcessor, LLMFallbackProcessor (4)</td>
+<td>LLM integration</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>VectorSearchProcessor, RagQueryProcessor, RagPIIRedactionProcessor, RagIngestProcessor, GetFeedbackExamplesProcessor (5)</td>
+<td>Retrieval-Augmented Generation</td>
+</tr>
+<tr>
+<td>PII</td>
+<td>SanitizePIIProcessor, RestorePIIProcessor (2)</td>
+<td>PII masking (DSL side)</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>CacheProcessor, CacheWriteProcessor (2)</td>
+<td>AI-specific cache (vs general <code>CacheDecorator</code>)</td>
+</tr>
+<tr>
+<td>Guardrails</td>
+<td>GuardrailsProcessor, SemanticRouterProcessor (2)</td>
+<td>Safety + routing</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>TokenBudgetProcessor (1)</td>
+<td>Token counting/budget</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Current impact</strong>:
+- <code>wc -l</code> = 1164 (4th largest file в проекте, после eip.py decomposed, manage.py, test_converters_mixin.py)
+- High import time (all 16 classes load на startup)
+- Hard to navigate (developer must scroll через unrelated classes)
+- 16 classes in one file = "find the class" requires grep, not file-tree</p>
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<p><strong>Decompose</strong> <code>ai_processors.py</code> (1164 LOC) → 6 domain-specific files, <strong>mirroring the S77 W2 eip.py pattern</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/dsl/engine/processors/ai/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── __init__.py                 # re-exports для backwards compat
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── ai_llm.py                  # PromptComposer, LLMCall, LLMParser, LLMFallback (4 classes)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── ai_rag.py                  # VectorSearch, RagQuery, RagPIIRedaction, RagIngest, GetFeedbackExamples (5 classes)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── ai_pii.py                  # SanitizePII, RestorePII (2 classes)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── ai_cache.py                # CacheProcessor, CacheWriteProcessor (2 classes)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── ai_guardrails.py           # Guardrails, SemanticRouter (2 classes)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>└── ai_token.py                # TokenBudget (1 class)
+</span></code></pre></div>
+<p><strong>Total</strong>: 6 new files, ~150-200 LOC each (vs 1164 in one file). Average per file = ~190 LOC.</p>
+<p><strong>Migration plan</strong> (mirroring S77 W2 eip.py split):</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Wave</th>
+<th>Scope</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. ADR + analysis</td>
+<td>S80 W4</td>
+<td>Design + proof of concept</td>
+<td>✅ THIS WAVE</td>
+</tr>
+<tr>
+<td>2. Move TokenBudgetProcessor (smallest, 1 class)</td>
+<td>S81 W1</td>
+<td>1 file, ~50 LOC extracted</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>3. Move PII processors (Sanitize, Restore)</td>
+<td>S81 W2</td>
+<td>1 file, ~100 LOC</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>4. Move Cache processors</td>
+<td>S81 W3</td>
+<td>1 file, ~150 LOC</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>5. Move Guardrails + SemanticRouter</td>
+<td>S82 W1</td>
+<td>1 file, ~150 LOC</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>6. Move RAG processors (largest group)</td>
+<td>S82 W2-W3</td>
+<td>1 file, ~400 LOC (split если &gt;500)</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>7. Move LLM processors</td>
+<td>S82 W4</td>
+<td>1 file, ~300 LOC</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>8. Delete ai_processors.py (old monolith)</td>
+<td>S83 W1</td>
+<td>Replaced by <code>ai/__init__.py</code> re-exports</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>9. Update <code>__init__.py</code> to use new paths</td>
+<td>S83 W1</td>
+<td>Backwards-compat shim</td>
+<td>TODO</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total decomp work</strong>: ~9 waves, 1 sprint scope (S81-S83).</p>
+<h2 id="why-not-1-wave-full-split">Why not 1 wave (full split)<a class="headerlink" href="#why-not-1-wave-full-split" title="Permanent link">&para;</a></h2>
+<p>Sprint 36 rule "honest scope reduction" + previous experience:
+- eip.py split (S60 W4) была <strong>1-2 waves</strong> для 1354→5 files
+- 16 classes в одном файле — <strong>bigger scope</strong> than eip.py
+- Each move требует:
+  1. Update imports в ALL call sites
+  2. Update <code>__init__.py</code> re-exports
+  3. Test pass
+  4. mypy pass
+  5. ruff pass
+- Risk: breaking backward compat (callers do <code>from ...ai_processors import Foo</code>)</p>
+<p>1 wave = max 1 logical change = max 2-3 classes moved. 16 classes = 5+ waves.</p>
+<h2 id="minimal-poc-this-wave">Minimal POC (this wave)<a class="headerlink" href="#minimal-poc-this-wave" title="Permanent link">&para;</a></h2>
+<p><strong>Proof of concept</strong> that pattern works:
+- Extract <code>TokenBudgetProcessor</code> (1 class, ~50 LOC, smallest group) в
+  отдельный файл <code>src/backend/dsl/engine/processors/ai/ai_token.py</code>
+- Old <code>ai_processors.py</code> keeps <code>TokenBudgetProcessor</code> import как
+  re-export shim (backwards compat)
+- Verify: tests + mypy + ruff</p>
+<p><strong>Status</strong>: design + plan, NOT impl (deferred to S81 W1).</p>
+<h2 id="naming-convention">Naming convention<a class="headerlink" href="#naming-convention" title="Permanent link">&para;</a></h2>
+<p>Following S77 W2 eip.py pattern:
+- New dir: <code>src/backend/dsl/engine/processors/ai/</code>
+- File names: <code>ai_&lt;domain&gt;.py</code> (snake_case prefix <code>ai_</code> для namespace clarity)
+- Classes: keep <code>Processor</code> suffix (e.g., <code>TokenBudgetProcessor</code>)</p>
+<h2 id="import-path-strategy-backwards-compat">Import path strategy (backwards compat)<a class="headerlink" href="#import-path-strategy-backwards-compat" title="Permanent link">&para;</a></h2>
+<p>Three options:</p>
+<p><strong>Option A: Direct new paths</strong> (breaking, requires all callers update)
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.ai.ai_token</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenBudgetProcessor</span>
+</span></code></pre></div></p>
+<p><strong>Option B: Package <strong>init</strong> re-exports</strong> (recommended, no breaking)
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># src/backend/dsl/engine/processors/ai/__init__.py</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.ai_token</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenBudgetProcessor</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.ai_pii</span><span class="w"> </span><span class="kn">import</span> <span class="n">SanitizePIIProcessor</span><span class="p">,</span> <span class="n">RestorePIIProcessor</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># ... etc</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># Old call site still works:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenBudgetProcessor</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># BUT requires deleting ai_processors.py + updating all paths → still breaking</span>
+</span></code></pre></div></p>
+<p><strong>Option C: Hybrid</strong> (best — no break, clean new paths)
+- New package: <code>src/backend/dsl/engine/processors/ai/</code>
+- Old monolith: <code>src/backend/dsl/engine/processors/ai_processors.py</code>
+  becomes 1-line shim:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="sd">"""Backwards-compat shim → src.backend.dsl.engine.processors.ai."""</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.ai</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">TokenBudgetProcessor</span><span class="p">,</span> <span class="n">SanitizePIIProcessor</span><span class="p">,</span> <span class="o">...</span> <span class="c1"># all 16</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"TokenBudgetProcessor"</span><span class="p">,</span> <span class="s2">"SanitizePIIProcessor"</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="p">)</span>
+</span></code></pre></div>
+- Both paths work:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Old (still works, shim):</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.ai_processors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenBudgetProcessor</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># New (preferred):</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.ai.ai_token</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenBudgetProcessor</span>
+</span></code></pre></div></p>
+<p><strong>Decision</strong>: Option C (hybrid shim). Sibling eip.py used this exact pattern (see S77 W2 commit <code>92159d53</code>).</p>
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h3 id="positive">Positive<a class="headerlink" href="#positive" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Modular imports</strong>: каждая domain group = separate file = clearer mental model</li>
+<li><strong>Faster test collection</strong>: pytest discovers test_ai_token.py vs test_ai_llm.py separately</li>
+<li><strong>Cleaner dependency graph</strong>: ai_pii.py doesn't import ai_llm.py (vs current monolith)</li>
+<li><strong>Easier AI/ML team navigation</strong>: domain experts can find their processors</li>
+<li><strong>Reduces monolith risk</strong>: 1164 LOC → 6 files of ~190 LOC avg (4x improvement)</li>
+</ul>
+<h3 id="negative">Negative<a class="headerlink" href="#negative" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Migration overhead</strong>: 9 waves, 1 sprint scope (S81-S83)</li>
+<li><strong>Dual imports during transition</strong>: both <code>ai_processors.py</code> and <code>ai/ai_token.py</code> exist</li>
+<li><strong>Possible import cycles</strong> if new layout creates cross-dependencies
+  (mitigated by alphabetical domain separation)</li>
+</ul>
+<h3 id="neutral">Neutral<a class="headerlink" href="#neutral" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Public API unchanged (shim обеспечивает backwards compat)</li>
+<li>Tests don't need rewrite (already in <code>tests/unit/dsl/engine/processors/</code>)</li>
+<li>mypy strict будет требовать explicit <code>from .ai_token import ...</code></li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered<a class="headerlink" href="#alternatives-considered" title="Permanent link">&para;</a></h2>
+<h3 id="alt-1-single-split-1-wave-16-classes">Alt 1: Single split (1 wave, 16 classes)<a class="headerlink" href="#alt-1-single-split-1-wave-16-classes" title="Permanent link">&para;</a></h3>
+<p><strong>Rejected</strong> — too big for 1 wave, risk of broken imports, no incremental validation.</p>
+<h3 id="alt-2-keep-as-is-no-split">Alt 2: Keep as-is, no split<a class="headerlink" href="#alt-2-keep-as-is-no-split" title="Permanent link">&para;</a></h3>
+<p><strong>Rejected</strong> — 1164 LOC is real god-object (4x avg), continues to grow as more AI processors added.</p>
+<h3 id="alt-3-refactor-to-inheritance-hierarchy">Alt 3: Refactor to inheritance hierarchy<a class="headerlink" href="#alt-3-refactor-to-inheritance-hierarchy" title="Permanent link">&para;</a></h3>
+<p><strong>Rejected</strong> — current flat structure works, AI semantics not naturally hierarchical.</p>
+<h2 id="implementation-status">Implementation Status<a class="headerlink" href="#implementation-status" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+<th>Sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADR-0102 (this document)</td>
+<td>✅ Written</td>
+<td>S80 W4</td>
+</tr>
+<tr>
+<td>ai/ dir structure</td>
+<td>TODO</td>
+<td>S81 W1</td>
+</tr>
+<tr>
+<td>ai_token.py extraction</td>
+<td>TODO</td>
+<td>S81 W1 (POC)</td>
+</tr>
+<tr>
+<td>ai_pii.py extraction</td>
+<td>TODO</td>
+<td>S81 W2</td>
+</tr>
+<tr>
+<td>ai_cache.py extraction</td>
+<td>TODO</td>
+<td>S81 W3</td>
+</tr>
+<tr>
+<td>ai_guardrails.py extraction</td>
+<td>TODO</td>
+<td>S82 W1</td>
+</tr>
+<tr>
+<td>ai_rag.py extraction</td>
+<td>TODO</td>
+<td>S82 W2-W3</td>
+</tr>
+<tr>
+<td>ai_llm.py extraction</td>
+<td>TODO</td>
+<td>S82 W4</td>
+</tr>
+<tr>
+<td>ai_processors.py shim</td>
+<td>TODO</td>
+<td>S83 W1</td>
+</tr>
+<tr>
+<td>Final cleanup (delete shim)</td>
+<td>TODO</td>
+<td>S84+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>src/backend/dsl/engine/processors/ai_processors.py</code> (1164 LOC, 16 classes)</li>
+<li>S77 W2 commit <code>92159d53</code> (eip.py 1354→5 files pattern)</li>
+<li>S77 W3 commit <code>c1461298</code> (31_DSL_Visual_Editor 1269→1082 pattern)</li>
+<li>ADR-0087 (ClaimCheck dedup, similar refactor scope)</li>
+<li><code>.shared/context/TECH_DEBT.md</code> S80 W1 closure (4 god-objects &gt;1000 LOC remaining)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

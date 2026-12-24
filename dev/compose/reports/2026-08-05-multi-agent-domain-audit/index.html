@@ -1,0 +1,2243 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>gd_integration_tools — повторный доменный аудит (multi-agent, 05.08.2026) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gd_integration_tools-multi-agent-05082026" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gd_integration_tools — повторный доменный аудит (multi-agent, 05.08.2026)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка по доменам (TL;DR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кросс-доменные паттерны (по агрегатам)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Кросс-доменные паттерны (по агрегатам)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s171s176" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что реально УСТРАНЕНО в циклах S171–S176 (подтверждено кодом)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cross-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что РЕАЛЬНО ОТКРЫТО (cross-domain)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Глобальный приоритизированный план (для Kimi)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Глобальный приоритизированный план (для Kimi)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0-data-loss-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 — Data Loss / Reliability (немедленно)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1 — Архитектурные границы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2 — Замена кастомного кода на библиотеки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-observability-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3 — Observability / Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-dead-code-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4 — Dead code / cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification-methodology-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification methodology note
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-touched" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files touched
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-worth-promoting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings worth promoting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gd_integration_tools-multi-agent-05082026">gd_integration_tools — повторный доменный аудит (multi-agent, 05.08.2026)<a class="headerlink" href="#gd_integration_tools-multi-agent-05082026" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Метод</strong>: 11 параллельных subagent'ов с чистым контекстом, каждый читал только
+файлы своего домена без трансляции выводов из предыдущих сессий.
+Коммит на момент анализа: <code>5df9190d</code> (master), <code>pyproject.toml version = 0.20.0</code>.</p>
+<p><strong>Цель</strong>: получить честную картину состояния проекта после циклов доработки
+S171–S176, отделить реальные блокеры от устаревших находок, выставить приоритеты.</p>
+</blockquote>
+<hr />
+<h2 id="tldr">Сводка по доменам (TL;DR)<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Домен</th>
+<th>Отчёт агента</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Инфраструктура (L9)</td>
+<td>general-1</td>
+<td>OTel logs не несут trace_id; docker-compose без resource limits; ~12 из 38 pre-prod gates — no-op</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Безопасность (L8)</td>
+<td>general-2</td>
+<td>Sandbox/auth/Argon2 закрыты; CapabilityGate race; middleware ordering (DataMasking до Auth); дубль PII middleware</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Data &amp; State (L6)</td>
+<td>general-3</td>
+<td>CDC DLQ ✓; S3 multipart abort; DLQ retention без partition; Worker Versioning dead; Memcached delete_pattern silent</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Entrypoints &amp; API (L1)</td>
+<td>general-4</td>
+<td>Multi-protocol регистрация реальна; CDC/Email без explicit auth; gRPC/MQTT слабая защита; route_timeouts dead</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DSL engine (L2)</td>
+<td>general-5</td>
+<td>RouteBuilder MRO=37; <code>@processor</code> покрытие ~22%; call_function dev-bypass; Idempotency DSL↔HTTP нет общего контракта</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Workflow / Temporal</td>
+<td>general-12</td>
+<td>Scheduler DLQ не подключён к lifespan; Worker Versioning default OFF; TemporalSchedulerBackend не wired; compensation worker отсутствует</td>
+</tr>
+<tr>
+<td>7</td>
+<td>AI Agents / RAG</td>
+<td>general-7</td>
+<td>Sandbox ✓; LangMem ✓; banking processors ✓; <strong>Guardrails FAIL-OPEN</strong>, supervisor-loop вместо LLM, tool whitelist exact-match не glob</td>
+</tr>
+<tr>
+<td>8</td>
+<td>RPA</td>
+<td>general-8</td>
+<td>Cookie encryption ✓; 3-layer defense ✓; <strong>operations/<strong>init</strong>.py не re-export 7 новых процессоров</strong>, FtpUpload password в self.password</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Business Logic / Plugins</td>
+<td>general-9</td>
+<td>Capability-gate ✓; per-plugin shutdown ✓; credit_pipeline — heuristic stub; extensions coverage неполный</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Dependencies / Settings</td>
+<td>general-10</td>
+<td>Version drift; uv.lock 6 дней stale; Consul в dev-group вместо extras; <strong>10+ feature-flags default-ON при "default-OFF" описании</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Testing / Observability</td>
+<td>general-11</td>
+<td><strong>ClickHouse audit БЕЗ retry/DLQ</strong>; layer check FAIL (3 новых нарушения); start_span — NO-OP shim; polars отсутствует — test collection broken</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="-">Кросс-доменные паттерны (по агрегатам)<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<h3 id="s171s176">Что реально УСТРАНЕНО в циклах S171–S176 (подтверждено кодом)<a class="headerlink" href="#s171s176" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Подтверждение</th>
+<th>Цикл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-02</td>
+<td>CDC event loss</td>
+<td><code>cdc/client.py::_dispatch_change</code> сериализует в <code>DLQEnvelope</code> и пишет через <code>DLQWriter</code></td>
+<td>S176</td>
+</tr>
+<tr>
+<td>B-04</td>
+<td>hot_swap задевал все плагины</td>
+<td><code>PluginLoader.shutdown_one</code> + audit-event</td>
+<td>S176</td>
+</tr>
+<tr>
+<td>B-07</td>
+<td>SecurityHeaders race condition</td>
+<td>pure ASGI rewrite в <code>security_headers.py:53-110</code></td>
+<td>S176</td>
+</tr>
+<tr>
+<td>P0-1</td>
+<td>InProcessAgentSandbox</td>
+<td>dual-gate (env+feature_flag); fail-closed по умолчанию</td>
+<td>S176</td>
+</tr>
+<tr>
+<td>P0-3</td>
+<td>Module whitelist "for MVP"</td>
+<td>fail-closed через <code>call_function_whitelist_strict</code> (default ON)</td>
+<td>S176</td>
+</tr>
+<tr>
+<td>P0-6</td>
+<td>yaml.load без safe_load</td>
+<td>grep → 0 вхождений</td>
+<td>S176</td>
+</tr>
+<tr>
+<td>P0-7</td>
+<td>Symlink race в fs_facade</td>
+<td>realpath ДО/ПОСЛЕ конкатенации</td>
+<td>S176</td>
+</tr>
+<tr>
+<td>P0-8</td>
+<td>API-ключи без соли</td>
+<td>Argon2id PHC + migration script</td>
+<td>S176</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cross-domain">Что РЕАЛЬНО ОТКРЫТО (cross-domain)<a class="headerlink" href="#cross-domain" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Домен</th>
+<th>Severity</th>
+<th>Проблема</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Testing</td>
+<td>CRITICAL</td>
+<td>ClickHouse audit batch — no retry/DLQ → SOC-2 gap на любом network blip</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Testing</td>
+<td>CRITICAL</td>
+<td>Layer check FAILED (exit 1) — 3 НОВЫХ нарушения: entrypoints → <code>dsl.engine.context</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Testing</td>
+<td>HIGH</td>
+<td><code>start_span</code> — hard-coded no-op contextmanager (ADR-NEW-21 carryover)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Testing</td>
+<td>HIGH</td>
+<td>Test collection broken — <code>polars</code> отсутствует, <code>pytest --co</code> exit non-zero</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Workflow</td>
+<td>HIGH</td>
+<td>Scheduler DLQ listener не подключён к lifespan → admin endpoint всегда 503</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Workflow</td>
+<td>HIGH</td>
+<td>WorkerVersioningHelper default <code>use_versioning=False</code> → D172/S171 P0 dead code</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Workflow</td>
+<td>HIGH</td>
+<td>Compensation worker отсутствует — <code>WorkflowState.state="compensating"</code> ни разу не драйнится</td>
+</tr>
+<tr>
+<td>8</td>
+<td>AI</td>
+<td>HIGH</td>
+<td>GuardrailsProcessor FAIL-OPEN при отсутствии LAKERA_API_KEY или feature_flag OFF</td>
+</tr>
+<tr>
+<td>9</td>
+<td>AI</td>
+<td>HIGH</td>
+<td>Supervisor "LLM router" — детерминированный loop вместо LLM call</td>
+</tr>
+<tr>
+<td>10</td>
+<td>DSL</td>
+<td>HIGH</td>
+<td>RouteBuilder MRO depth = 37 (god-class)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>DSL</td>
+<td>HIGH</td>
+<td><code>@processor</code> покрытие ~22% (64/295) → JSON-Schema/AsyncAPI/LSP пустые</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Security</td>
+<td>HIGH</td>
+<td>CapabilityGate race на <code>_cache</code>/<code>_tenant_cache</code> (нет asyncio.Lock)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Security</td>
+<td>HIGH</td>
+<td>DataMaskingMiddleware @ order=580 (до Auth @ 620) → leaks JSON shape anonymous</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Data</td>
+<td>HIGH</td>
+<td>S3 multipart upload без abort на cancel/OOM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Data</td>
+<td>HIGH</td>
+<td>DLQ retention: <code>DELETE FROM dlq_events</code> без partition pruning</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Infra</td>
+<td>HIGH</td>
+<td>structlog НЕ пробрасывает trace_id/span_id из OTel</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Workflow</td>
+<td>HIGH</td>
+<td>TemporalSchedulerBackend — код есть, в SchedulerManager не подключён</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Workflow</td>
+<td>HIGH</td>
+<td><code>TemporalSchedulerBackend.list_jobs()</code> — process-local dict, теряется на рестарте</td>
+</tr>
+<tr>
+<td>19</td>
+<td>DSL</td>
+<td>MEDIUM</td>
+<td>call_function empty-whitelist → dev-bypass (strict только в ENVIRONMENT=production)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>DSL</td>
+<td>MEDIUM</td>
+<td>IdempotentConsumerProcessor (DSL) vs IdempotencyMiddleware (HTTP) — разные key-prefixes</td>
+</tr>
+<tr>
+<td>21</td>
+<td>DSL</td>
+<td>MEDIUM</td>
+<td>WorkflowBuilder 0 prod-callers (только docstring/tests) — dead DSL</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Workflow</td>
+<td>MEDIUM</td>
+<td><code>TemporalWorkerPool.shutdown()</code> sequential, не "parallel" как в docstring</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Workflow</td>
+<td>MEDIUM</td>
+<td><code>patched()</code> helper — нет prod-callers</td>
+</tr>
+<tr>
+<td>24</td>
+<td>AI</td>
+<td>MEDIUM</td>
+<td>Tool whitelist <code>tools_policy.py:73-78</code> — exact match, не glob (docstring лжёт)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>AI</td>
+<td>MEDIUM</td>
+<td>LangFuse callback НЕ wired в lifespan (lazy per-call)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>AI</td>
+<td>MEDIUM</td>
+<td>Multimodal RAG — нет E2E/integration теста (только unit с in-memory)</td>
+</tr>
+<tr>
+<td>27</td>
+<td>RPA</td>
+<td>HIGH</td>
+<td><code>rpa/operations/__init__.py</code> НЕ re-export 7 новых процессоров → backward-compat сломан</td>
+</tr>
+<tr>
+<td>28</td>
+<td>RPA</td>
+<td>MEDIUM</td>
+<td><code>windows_worker/handlers/desktop_rpa_handler.py</code> отсутствует на диске — DesktopRpaClient прибит к несуществующему sidecar</td>
+</tr>
+<tr>
+<td>29</td>
+<td>RPA</td>
+<td>MEDIUM</td>
+<td>FtpUploadProcessor — <code>self.password</code> plaintext хранится на весь lifetime</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Security</td>
+<td>MEDIUM</td>
+<td>DataMaskingMiddleware + PIIMaskingResponseMiddleware дублируют, double-mask</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Entrypoints</td>
+<td>MEDIUM</td>
+<td>CDC/Email REST routes — нет explicit <code>Depends(require_auth)</code> (defense-in-depth)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Entrypoints</td>
+<td>MEDIUM</td>
+<td>gRPC AuthInterceptor opt-in — если <code>api_key=None</code>, mTLS-only без fallback</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Entrypoints</td>
+<td>MEDIUM</td>
+<td>MQTT — нет per-message authz, только broker-level</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Entrypoints</td>
+<td>MEDIUM</td>
+<td><code>TimeoutMiddleware.route_timeouts</code> не wired (dead code на boot)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Entrypoints</td>
+<td>MEDIUM</td>
+<td><code>MiddlewareSpec.enabled_routes/disabled_routes</code> объявлены, но НЕ honored в <code>apply_to_app</code></td>
+</tr>
+<tr>
+<td>36</td>
+<td>Entrypoints</td>
+<td>MEDIUM</td>
+<td>IdempotencyMiddleware → 5xx при Redis ConnectionError (нет graceful fallback)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Infra</td>
+<td>MEDIUM</td>
+<td>docker-compose.prod.yml без <code>mem_limit/cpus</code> — runaway memory risk</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Infra</td>
+<td>MEDIUM</td>
+<td>pre_prod_check.py: 12 из 38 gates — <code>_check_warning</code> no-op</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Infra</td>
+<td>MEDIUM</td>
+<td>Coverage gate mismatch: pre-prod 50% vs CI 75%</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Data</td>
+<td>MEDIUM</td>
+<td>Kafka consumer-lag monitoring не реализован end-to-end (метрика есть, вызовов нет)</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Data</td>
+<td>MEDIUM</td>
+<td>Memcached <code>delete_pattern</code> — silent no-op (multi-tenant invalidation leak)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Data</td>
+<td>MEDIUM</td>
+<td>Vault token renew только per-call (idle &gt;7 дней → TTL expires)</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Config</td>
+<td>MEDIUM</td>
+<td>pyproject version 0.20.0 vs PLAN/AGENTS v1.0.0 claims</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Config</td>
+<td>MEDIUM</td>
+<td><code>python-consul2</code> в dev-group, должен быть <code>[consul]</code> extra</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Config</td>
+<td>MEDIUM</td>
+<td><code>prod.yml</code> не override <code>enable_swagger/enable_redoc=false</code> → validator CRITICAL на каждом prod startup</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Plugins</td>
+<td>MEDIUM</td>
+<td>credit_pipeline — DTI heuristic, не validated ML (риск mis-позиционирования)</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Plugins</td>
+<td>MEDIUM</td>
+<td>extensions coverage: тесты есть только у <code>credit_pipeline</code> и <code>core_entities/*</code>; нет у <code>dadata/core_admin/skb/example_plugin/test_plug</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kimi">Глобальный приоритизированный план (для Kimi)<a class="headerlink" href="#kimi" title="Permanent link">&para;</a></h2>
+<h3 id="p0-data-loss-reliability">P0 — Data Loss / Reliability (немедленно)<a class="headerlink" href="#p0-data-loss-reliability" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. [Testing] ClickHouseAuditService.emit_batch: добавить tenacity retry + Postgres DLQ таблицу
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   Файл: src/backend/services/audit/clickhouse_audit_service/service.py:146-158
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   Accept: 3 retry с exponential backoff → DLQ при exhausted → audit-event
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>2. [Testing] tools/check_layers.py → закрыть 3 НОВЫХ нарушения
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   Файлы: entrypoints/_action_bridge.py, graphql/schema.py, soap/soap_handler.py
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   Accept: grep "from src.backend.dsl.engine.context" в entrypoints/ → 0
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>3. [Testing] Заменить start_span no-op на реальный OTel tracer.start_as_current_span
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   Файл: src/backend/core/observability/correlation.py:119-136
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   Accept: pytest tests/unit/core/observability/ — 100% pass + integration тест с jaeger
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>4. [Testing] Добавить polars в dev-extras или skip test_dataframes.py при отсутствии
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   Accept: pytest --collect-only exit 0
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>5. [Workflow] Wire attach_scheduler_dlq() в SchedulerManager.start()
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>   Файл: src/backend/infrastructure/scheduler/scheduler_manager.py:75-97
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>   Accept: GET /admin/scheduler/dlq → 200, не 503
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>6. [Workflow] WorkerVersioningHelper — прокинуть use_versioning=True + deployment/build_id из settings
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>   Файл: src/backend/infrastructure/workflow/temporal_client.py:256-260
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>   Accept: build_worker_kwargs() возвращает deployment_config при feature_flag=temporal_worker_versioning
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>7. [Workflow] Реализовать compensation worker — drain WorkflowStateRepository.list_compensating()
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>   Accept: 1 activity handler per compensation chain + integration тест
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>8. [AI] GuardrailsProcessor — flip default на fail-closed при LAKERA_API_KEY unset
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>   Файл: src/backend/dsl/engine/processors/ai/guardrails_processor.py:74,86
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>   Accept: в prod profile отсутствие LAKERA_API_KEY → GuardrailViolationError, не silent skip
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>9. [AI] Supervisor "LLM router" — реальная LLM call через ChatOpenAI + tool-calling
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>   Файл: src/backend/services/ai/multi_agent/supervisor.py:324-331
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>   Accept: supervisor использует init_chat_model; integration тест показывает недетерминированный routing
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>10. [Security] CapabilityGate — добавить asyncio.Lock на _cache/_tenant_cache
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    Файл: src/backend/core/security/capabilities/gate/{check_mixin,cache_mixin}.py:60-67
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    Accept: concurrent grant+revoke тест показывает отсутствие race
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>11. [Security] Middleware ordering: AuthRequired(620) → DataMasking(580)→? починить LIFO семантику
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    Файл: src/backend/entrypoints/middlewares/setup_middlewares.py:191,197
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>    Accept: анонимный запрос не вызывает DataMasking парсинг body
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>12. [Data] S3 multipart upload: try/finally с abort_multipart_upload на cancel/OOM
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>    Файл: src/backend/infrastructure/storage/s3.py:262-344
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    Accept: asyncio.CancelledError + MemoryError → abort_multipart_upload вызван
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>13. [Data] DLQ retention: мигрировать dlq_events на PARTITION BY toYYYYMM(created_at)
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    Файл: src/backend/infrastructure/messaging/dlq/cleanup_job.py:75-102
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>    Accept: ALTER TABLE ... DROP PARTITION заменяет DELETE; latency cleanup &lt; 1s на 100M строк
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>14. [RPA] rpa/operations/__init__.py — re-export 7 S171 процессоров
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>    Accept: from src.backend.dsl.engine.processors.rpa.operations import FileDeleteProcessor — OK
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>15. [RPA] windows_worker/handlers/desktop_rpa_handler.py — создать stub или удалить DesktopRpaClient
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>    Accept: либо stub отдаёт 503 с явным сообщением, либо класс удалён
+</span></code></pre></div>
+<h3 id="p1">P1 — Архитектурные границы<a class="headerlink" href="#p1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>16. [DSL] RouteBuilder — декомпозиция через CompositionRouteBuilder + Protocol-based mixins
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    Файл: src/backend/dsl/builders/base/__init__.py:70-107
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    Accept: MRO depth ≤ 10; старый RouteBuilder помечен deprecated
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>17. [DSL] @processor decorator coverage: bulk-декорировать оставшиеся 230 процессоров
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    Accept: export_schemas() покрывает ≥ 95% BaseProcessor subclasses
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>18. [DSL] call_function — strict whitelist для всех env, кроме dev_light через feature-flag
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    Файл: src/backend/dsl/engine/processors/function_call.py:140-167
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    Accept: в staging пустой whitelist → PermissionError, не silent allow
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>19. [DSL] Унифицировать idempotency key-prefix/TTL в shared services/idempotency/key_strategy.py
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    Accept: HTTP и DSL используют одну key-функцию; integration тест
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>20. [DSL] Удалить или deprecate WorkflowBuilder (0 prod-callers)
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    Accept: либо docs явно говорят "use Temporal activities", либо класс удалён
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>21. [DSL] 3 layer-violations entrypoints → dsl.engine.context: вынести ExecutionContext adapter
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    Accept: tools/check_layers.py exit 0
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>22. [Workflow] TemporalSchedulerBackend — wire в SchedulerManager за feature-flag
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    Файл: src/backend/infrastructure/scheduler/scheduler_manager.py + temporal_scheduler_backend.py
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    Accept: settings.scheduler.backend="temporal" → SchedulerManager использует Temporal; APScheduler остаётся default
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>23. [Workflow] TemporalWorkerPool.shutdown() — asyncio.gather(*workers) с return_exceptions=True
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    Файл: src/backend/infrastructure/workflow/temporal_client.py:277-291
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    Accept: docstring соответствует коду; load тест показывает N-кратное ускорение
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>24. [AI] tool whitelist: реализовать glob через fnmatch либо исправить docstring
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>    Файл: src/backend/core/ai/policy/enforcer/tools_policy.py:73-78
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    Accept: whitelist=["db.*"] корректно работает
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>25. [AI] LangFuse: добавить init/flush hooks в lifespan startup/shutdown
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>    Accept: callback warmup + flush-on-shutdown
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>26. [AI] Multimodal RAG E2E тест с Qdrant + BLIP2/Whisper
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>    Accept: tests/integration/services/ai/rag/test_multimodal_qdrant_e2e.py → 100% pass
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>27. [Entrypoints] route_timeouts: wire из RouteManifest в TimeoutMiddleware на lifespan
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>    Accept: per-route timeout реально применяется
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>28. [Entrypoints] MiddlewareSpec.enabled_routes/disabled_routes: honor в apply_to_app
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>    Accept: registry.py:266 → проверяет enabled_routes/disabled_routes
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>
+</span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>29. [Entrypoints] IdempotencyMiddleware: fallback на MemoryBackend при Redis ConnectionError
+</span><span id="__span-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a>    Accept: integration тест с redis down → POST возвращает 200 (degraded mode), не 500
+</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>
+</span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>30. [Entrypoints] gRPC AuthInterceptor: refuse-to-start без api_key И без mTLS
+</span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>    Accept: production profile не стартует без auth
+</span><span id="__span-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a>
+</span><span id="__span-1-51"><a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a>31. [Entrypoints] MQTT per-message principal extraction (tenant_id in topic / JWT in payload)
+</span><span id="__span-1-52"><a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a>    Accept: broker auth + message-level authz оба активны
+</span><span id="__span-1-53"><a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a>
+</span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a>32. [Security] CapabilityGate + WAF strict=True default для HttpRequestProcessor
+</span><span id="__span-1-55"><a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a>    Файл: src/backend/dsl/engine/processors/rpa/operations/httprequestprocessor.py:75-83
+</span><span id="__span-1-56"><a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a>    Accept: waf_policy kwarg обязателен; deny-all если не задан
+</span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a>
+</span><span id="__span-1-58"><a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a>33. [Security] Удалить DataMaskingMiddleware — оставить PIIMaskingResponseMiddleware
+</span><span id="__span-1-59"><a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a>    Accept: единый middleware для PII masking; double-masking устранён
+</span><span id="__span-1-60"><a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a>
+</span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a>34. [Infra] structlog → _add_otel_trace processor с trace_id/span_id из current OTel span
+</span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a>    Файл: src/backend/infrastructure/logging/structlog_backend.py:266-279
+</span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a>    Accept: каждый log record имеет trace_id; Jaeger ↔ logs correlation работает
+</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a>
+</span><span id="__span-1-65"><a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a>35. [Infra] docker-compose.prod.yml: добавить mem_limit/cpus для каждого сервиса
+</span><span id="__span-1-66"><a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a>    Accept: 0 services без limits
+</span><span id="__span-1-67"><a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a>
+</span><span id="__span-1-68"><a id="__codelineno-1-68" name="__codelineno-1-68" href="#__codelineno-1-68"></a>36. [Infra] pre_prod_check.py: заменить _check_warning stubs на реальные проверки
+</span><span id="__span-1-69"><a id="__codelineno-1-69" name="__codelineno-1-69" href="#__codelineno-1-69"></a>    Accept: 38/38 gates — реальные blocking checks
+</span><span id="__span-1-70"><a id="__codelineno-1-70" name="__codelineno-1-70" href="#__codelineno-1-70"></a>
+</span><span id="__span-1-71"><a id="__codelineno-1-71" name="__codelineno-1-71" href="#__codelineno-1-71"></a>37. [Data] Kafka consumer-lag: periodic poller в outbox worker + Debezium consumer
+</span><span id="__span-1-72"><a id="__codelineno-1-72" name="__codelineno-1-72" href="#__codelineno-1-72"></a>    Accept: kafka_consumer_lag{topic,group,partition} gauge в Prometheus
+</span><span id="__span-1-73"><a id="__codelineno-1-73" name="__codelineno-1-73" href="#__codelineno-1-73"></a>
+</span><span id="__span-1-74"><a id="__codelineno-1-74" name="__codelineno-1-74" href="#__codelineno-1-74"></a>38. [Data] Memcached delete_pattern — assert в TenantCacheBackend.delete_pattern
+</span><span id="__span-1-75"><a id="__codelineno-1-75" name="__codelineno-1-75" href="#__codelineno-1-75"></a>    Accept: ошибка на Memcached backend + multi-tenant integration test
+</span><span id="__span-1-76"><a id="__codelineno-1-76" name="__codelineno-1-76" href="#__codelineno-1-76"></a>
+</span><span id="__span-1-77"><a id="__codelineno-1-77" name="__codelineno-1-77" href="#__codelineno-1-77"></a>39. [Data] Vault periodic token renewal в VaultClient.start() (background task)
+</span><span id="__span-1-78"><a id="__codelineno-1-78" name="__codelineno-1-78" href="#__codelineno-1-78"></a>    Accept: AppRole token не истекает при idle workload
+</span><span id="__span-1-79"><a id="__codelineno-1-79" name="__codelineno-1-79" href="#__codelineno-1-79"></a>
+</span><span id="__span-1-80"><a id="__codelineno-1-80" name="__codelineno-1-80" href="#__codelineno-1-80"></a>40. [Data] Pool auto-recovery в PoolMonitor при utilization &gt;95%
+</span><span id="__span-1-81"><a id="__codelineno-1-81" name="__codelineno-1-81" href="#__codelineno-1-81"></a>    Accept: stale connections evicted автоматически
+</span><span id="__span-1-82"><a id="__codelineno-1-82" name="__codelineno-1-82" href="#__codelineno-1-82"></a>
+</span><span id="__span-1-83"><a id="__codelineno-1-83" name="__codelineno-1-83" href="#__codelineno-1-83"></a>41. [Plugins] extensions coverage: добавить contract/registration tests для dadata/core_admin/skb/example_plugin/test_plug
+</span><span id="__span-1-84"><a id="__codelineno-1-84" name="__codelineno-1-84" href="#__codelineno-1-84"></a>    Accept: pytest tests/unit/extensions/ покрывает ≥80% extensions
+</span><span id="__span-1-85"><a id="__codelineno-1-85" name="__codelineno-1-85" href="#__codelineno-1-85"></a>
+</span><span id="__span-1-86"><a id="__codelineno-1-86" name="__codelineno-1-86" href="#__codelineno-1-86"></a>42. [Plugins] credit_pipeline — явно маркировать как heuristic/stub; запретить production use без validated model
+</span><span id="__span-1-87"><a id="__codelineno-1-87" name="__codelineno-1-87" href="#__codelineno-1-87"></a>    Accept: docstring + feature flag + runtime warning
+</span><span id="__span-1-88"><a id="__codelineno-1-88" name="__codelineno-1-88" href="#__codelineno-1-88"></a>
+</span><span id="__span-1-89"><a id="__codelineno-1-89" name="__codelineno-1-89" href="#__codelineno-1-89"></a>43. [Config] prod.yml: добавить app.enable_swagger=false, app.enable_redoc=false
+</span><span id="__span-1-90"><a id="__codelineno-1-90" name="__codelineno-1-90" href="#__codelineno-1-90"></a>    Accept: ConfigValidator на prod startup — 0 CRITICAL
+</span><span id="__span-1-91"><a id="__codelineno-1-91" name="__codelineno-1-91" href="#__codelineno-1-91"></a>
+</span><span id="__span-1-92"><a id="__codelineno-1-92" name="__codelineno-1-92" href="#__codelineno-1-92"></a>44. [Config] python-consul2 → [project.optional-dependencies].consul extra
+</span><span id="__span-1-93"><a id="__codelineno-1-93" name="__codelineno-1-93" href="#__codelineno-1-93"></a>    Accept: uv sync без --extra dev не устанавливает consul
+</span><span id="__span-1-94"><a id="__codelineno-1-94" name="__codelineno-1-94" href="#__codelineno-1-94"></a>
+</span><span id="__span-1-95"><a id="__codelineno-1-95" name="__codelineno-1-95" href="#__codelineno-1-95"></a>45. [Config] Feature-flags default-ON drift — 10+ флагов с Field(default=True) при "default-OFF" описании
+</span><span id="__span-1-96"><a id="__codelineno-1-96" name="__codelineno-1-96" href="#__codelineno-1-96"></a>    Accept: grep "default-OFF" в docstring И Field(default=True) → 0 вхождений
+</span></code></pre></div>
+<h3 id="p2">P2 — Замена кастомного кода на библиотеки<a class="headerlink" href="#p2" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>46. [Security] CapabilityGate LRU → functools.lru_cache-like wrapper (или cachetools.LRUCache)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>47. [Security] HttpRequestProcessor — оценить замену кастомного WAF на slowapi/limits
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>48. [AI] Supervisor orchestration — рассмотреть langgraph-supervisor вместо кастомного loop
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>49. [Workflow] Sandbox для workflow activities — Dapr Workflows вместо кастомной Lite backend?
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>50. [Data] RateLimiter/CircuitBreaker — pybreaker + limits если не ухудшит P95
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>51. [Infra] HTTP clients — унифицировать httpx + httpx-retries + hishel через общий фасад
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>52. [DSL] Result монада (result&gt;=0.17.0) вместо разрозненных try/except в control-flow processors
+</span></code></pre></div>
+<h3 id="p3-observability-testing">P3 — Observability / Testing<a class="headerlink" href="#p3-observability-testing" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>53. [Testing] ClickHouse audit batch — retry+DLQ (см. P0 #1)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>54. [Testing] Run chaos suite на каждом PR touching services/entrypoints
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>55. [Testing] Make bandit/gitleaks blocking в security.yml (drop continue-on-error)
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>56. [Testing] Cosign attestation в sbom.yml:64
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>57. [Testing] ruff check --fix на 396 fixable violations
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>58. [Testing] tenant_id explicit label в 17 metrics infrastructure/observability/metrics.py
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>59. [Testing] Make audit_clickhouse_enabled=True в staging+prod профилях
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>60. [Testing] Layer-check CI gate на каждый PR (не только pre-prod)
+</span></code></pre></div>
+<h3 id="p4-dead-code-cleanup">P4 — Dead code / cleanup<a class="headerlink" href="#p4-dead-code-cleanup" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>61. [DSL] Удалить dsl/engine/plugin_registry.py deprecation-shim
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>62. [DSL] DSL SchemaRegistry — либо singleton, либо удалить (vs активный ServiceSchemaRegistry)
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>63. [DSL] policy_mixin.idempotency() + control_flow.idempotent() — слияние
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>64. [Data] CDC cursor S178 fix — migration path для старых persisted cursors
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>65. [Config] [project] version 0.20.0 → 0.21.0 (sync с roadmap)
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>66. [Config] Constants.py docstring — обновить "7 re-exports" → "9 re-exports"
+</span></code></pre></div>
+<hr />
+<h2 id="verification-methodology-note">Verification methodology note<a class="headerlink" href="#verification-methodology-note" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Методологическая честность</strong>: 11 subagent'ов с чистым контекстом читали
+<strong>только файлы своего домена</strong>, не получали трансляции из предыдущих сессий.
+Каждая находка имеет конкретный file:line evidence. Объём проверенного
+кода — 4141 Python-файлов, ~324K LOC, в зависимости от домена (5-15 ключевых
+файлов на агента + смежные).</p>
+<p><strong>Что НЕ проверено в этой сессии</strong> (явные ограничения):
+- Полный прогон test suite — pytest собирает 13,609 тестов, но unit suite
+  падает на ~58% с collection errors (<code>polars</code> missing) + каскадные failures.
+  Реальный pass-rate не измерен.
+- mypy/ruff в полном окружении — единичный прогон mypy даёт 0 errors,
+  ruff — 620 violations. Не воспроизводимо без <code>uv sync</code>.
+- pre_prod_check.py — 38 gates, но ~12 — no-op stubs (<code>_check_warning</code>).
+  Реальное прохождение 38/38 не подтверждено.
+- Sandbox/Workflow/Banking — runtime поведение под нагрузкой не измерено.</p>
+<p><strong>Главный урок этой сессии</strong>: большая часть «OPEN» находок из предыдущих
+отчётов уже устранена в коде (S171–S176 циклы были эффективны по части
+security/CDC/plugins), но одновременно обнаружены новые классы проблем,
+которых не было в предыдущих обзорах: ClickHouse audit без DLQ, Workflow
+compensation worker отсутствует, multi-agent supervisor — loop вместо LLM,
+layer-check FAIL с новыми нарушениями. Документация и код расходятся —
+нужен CI-шаг, сверяющий KNOWN_ISSUES.md с реальным выводом check_layers.py/
+mypy/ruff при каждом PR.</p>
+</blockquote>
+<hr />
+<h2 id="files-touched">Files touched<a class="headerlink" href="#files-touched" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Создан: <code>docs/compose/reports/2026-08-05-multi-agent-domain-audit.md</code> (этот файл)</li>
+</ul>
+<h2 id="findings-worth-promoting">Findings worth promoting<a class="headerlink" href="#findings-worth-promoting" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Структурный паттерн "scaffold without behavior"</strong>: WorkerVersioningHelper,
+  FlagsmithProvider, OpenFeature external provider — код есть, но default
+  отключает поведение. Это класс ошибок, который audit должен явно искать.</li>
+<li><strong>Дрейф документации от кода</strong>: 6+ источников противоречивой информации о
+  состоянии проекта (KNOWN_ISSUES.md, PLAN.md, pyproject version, validator
+  defaults, feature-flags). Нужен единый source of truth + CI-сверка.</li>
+<li><strong>Middleware ordering как системная проблема</strong>: DataMasking до Auth, PII
+  duplicate, double-masking — все 3 проблемы одного класса (порядок vs
+  дублирование). Code review должен фокусироваться на ordering, не только
+  на presence.</li>
+<li><strong>Cycle 33 retro-pattern</strong>: находки помечаются "CLOSED", но код это не
+  подтверждает (CDC, SecurityHeaders, hot_swap) — затем всплывают заново.
+  Регрессионные тесты обязательны для каждого "CLOSED" пункта.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1870 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P0 user-data callsites deep-dive (cycle 158+ continuation, 2026-09-24) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#p0-user-data-callsites-deep-dive-cycle-158-continuation-2026-09-24" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P0 user-data callsites deep-dive (cycle 158+ continuation, 2026-09-24)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-per-callsite-analysis-source-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Per-callsite analysis (с source context)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Per-callsite analysis (с source context)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-srcbackenddslaudit_versioningpy151-versionmodel-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. src/backend/dsl/audit_versioning.py:151 — VersionModel lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-srcbackendentrypointsapiv1endpointshitlpy164-get-hitl-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. src/backend/entrypoints/api/v1/endpoints/hitl.py:164 — Get HITL signal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-srcbackendentrypointsapiv1endpointshitlpy185-update-hitl-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. src/backend/entrypoints/api/v1/endpoints/hitl.py:185 — Update HITL signal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-srcbackendentrypointsapiv1endpointsnotebookspy156" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. src/backend/entrypoints/api/v1/endpoints/notebooks.py:156
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-srcbackendentrypointsapiv1endpointsai_feedbackpy168" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. src/backend/entrypoints/api/v1/endpoints/ai_feedback.py:168
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-srcbackenddslengineprocessorshitl_approvalpy263" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. src/backend/dsl/engine/processors/hitl_approval.py:263
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-per-file-summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Per-file summary table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-unknown-callsites-24-calls-needs-manual-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Unknown callsites (24 calls, needs manual review)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-recommendation-per-v4-10-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Recommendation per v4 §10 P1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Recommendation per v4 §10 P1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-recommended-per-call-verification-targeted-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A (recommended): per-call verification + targeted fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-object-ownership-policy-p05-design-decision-per-v4-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Object ownership policy (P0.5 — design-decision per v4 §10)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-middleware-enforced-centralized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: Middleware-enforced (centralized)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-per-v4-6-gate-audit-for-next-cycle-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Per v4 §6 Gate audit (for next-cycle implementation)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-what-i-delivered-this-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. What I delivered this session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-what-i-not-delivered-per-v4-10-p0-deferred-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. What I NOT delivered (per v4 §10 P0 deferred scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="p0-user-data-callsites-deep-dive-cycle-158-continuation-2026-09-24">P0 user-data callsites deep-dive (cycle 158+ continuation, 2026-09-24)<a class="headerlink" href="#p0-user-data-callsites-deep-dive-cycle-158-continuation-2026-09-24" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Этот документ — investigation artifact для next-cycle P0 fix ADR.</strong>
+Per audit "Movement toward the requested end state" + v4 §6 "Перед
+доработкой сформулируй гипотезу".</p>
+</blockquote>
+<h2 id="1-background">1. Background<a class="headerlink" href="#1-background" title="Permanent link">&para;</a></h2>
+<p>Per <code>tools/classify_object_authorization.py</code> cycle 158+ measurement (после
+bug fix <code>e03561ce7</code>), реальные user-data callsites которые нужно
+закрыть ADR+implementation для P0 audit gate:</p>
+<table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total flagged (raw <code>check_object_authorization.py</code>)</td>
+<td>133</td>
+</tr>
+<tr>
+<td>After admin/auth/tests path filter</td>
+<td>123</td>
+</tr>
+<tr>
+<td>After infra-registry heuristic classifier</td>
+<td>92 (74.8%)</td>
+</tr>
+<tr>
+<td><strong>Real user-data (this investigation)</strong></td>
+<td><strong>7 (5.7%)</strong></td>
+</tr>
+<tr>
+<td>Unknown (manual review)</td>
+<td>24 (19.5%)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-per-callsite-analysis-source-context">2. Per-callsite analysis (с source context)<a class="headerlink" href="#2-per-callsite-analysis-source-context" title="Permanent link">&para;</a></h2>
+<h3 id="21-srcbackenddslaudit_versioningpy151-versionmodel-lookup">2.1. <code>src/backend/dsl/audit_versioning.py:151</code> — VersionModel lookup<a class="headerlink" href="#21-srcbackenddslaudit_versioningpy151-versionmodel-lookup" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">VersionModel</span> <span class="o">=</span> <span class="n">Versioning</span><span class="o">.</span><span class="n">_version_model_or_raise</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">return</span> <span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">session</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">VersionModel</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">entity_id</span><span class="p">,</span> <span class="n">transaction_id</span><span class="o">=</span><span class="n">transaction_id</span><span class="p">)</span>  <span class="c1"># line 151</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="o">.</span><span class="n">first</span><span class="p">()</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Pattern</strong>: <code>orm-query</code> (cycle 158+ detection).</p>
+<p><strong>Tenant context</strong>: filter has <code>transaction_id</code> (per-version control), but <strong>NO
+explicit <code>tenant_id</code> filter</strong>. Audit-versioning invariants may include
+implicit tenant scope via:
+- <code>transaction_id</code> is per-tenant (TBD verify)
+- Or <code>VersionModel</code> is global (not tenant-scoped) by design.</p>
+<p><strong>Action for next-cycle ADR</strong>: 
+1. Verify if <code>VersionModel</code> is per-tenant or global.
+2. If per-tenant — add explicit <code>tenant_id</code> filter или Pydantic join с TenantContext.
+3. If global — close finding (false positive).</p>
+<h3 id="22-srcbackendentrypointsapiv1endpointshitlpy164-get-hitl-signal">2.2. <code>src/backend/entrypoints/api/v1/endpoints/hitl.py:164</code> — Get HITL signal<a class="headerlink" href="#22-srcbackendentrypointsapiv1endpointshitlpy164-get-hitl-signal" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/</span><span class="si">{signal_id}</span><span class="s2">"</span><span class="p">,</span> <span class="n">summary</span><span class="o">=</span><span class="s2">"Get HITL signal details"</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_signal</span><span class="p">(</span><span class="n">signal_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">svc</span> <span class="o">=</span> <span class="n">_service</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">signal</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">signal_id</span><span class="p">)</span>  <span class="c1"># line 164</span>
+</span></code></pre></div>
+<p><strong>Pattern</strong>: <code>service-getter</code> (cycle 158+).</p>
+<p><strong>Tenant context</strong>: <code>svc = _service(request)</code> — <code>_service</code> likely injects
+<code>TenantContext</code> from request. Если <code>HitlService.get()</code> implementation
+filters by tenant internally, это false positive. Если НЕ, это P0 gap.</p>
+<p><strong>Action</strong>:
+1. Read <code>src/backend/services/.../hitl/service.py</code> (or где <code>_service</code> определен).
+2. Verify <code>HitlService.get(signal_id)</code> includes tenant filter.
+3. Если not — add explicit tenant filter (e.g., <code>WHERE tenant_id = current_tenant()</code>).</p>
+<h3 id="23-srcbackendentrypointsapiv1endpointshitlpy185-update-hitl-signal">2.3. <code>src/backend/entrypoints/api/v1/endpoints/hitl.py:185</code> — Update HITL signal<a class="headerlink" href="#23-srcbackendentrypointsapiv1endpointshitlpy185-update-hitl-signal" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">svc</span> <span class="o">=</span> <span class="n">_service</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">existing</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">signal_id</span><span class="p">)</span>  <span class="c1"># line 185</span>
+</span></code></pre></div>
+<p><strong>Pattern</strong>: same as 2.2 — <code>service-getter</code>.</p>
+<p><strong>Tenant context</strong>: same issue. If service layer filters by tenant, both
+164 and 185 calls are safe; else need explicit fix.</p>
+<p><strong>Note</strong>: This is a WRITE operation (existing → check before update). Higher
+risk than read-only <code>get</code> — must verify tenant ownership.</p>
+<h3 id="24-srcbackendentrypointsapiv1endpointsnotebookspy156">2.4. <code>src/backend/entrypoints/api/v1/endpoints/notebooks.py:156</code><a class="headerlink" href="#24-srcbackendentrypointsapiv1endpointsnotebookspy156" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">notebook</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_notebook_service</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">notebook_id</span><span class="p">)</span>  <span class="c1"># line 156</span>
+</span></code></pre></div>
+<p><strong>Pattern</strong>: <code>service-getter</code>.</p>
+<p><strong>Tenant context</strong>: <code>get_notebook_service()</code> — singleton or per-request?
+Notebooks (JupyterHub integration) are typically per-user. Verify
+<code>NotebookService.get()</code> filters by current_tenant.</p>
+<p><strong>Action</strong>:
+1. Read NotebookService impl.
+2. Verify tenant filter (likely exists для JupyterHub user → notebook mapping).</p>
+<h3 id="25-srcbackendentrypointsapiv1endpointsai_feedbackpy168">2.5. <code>src/backend/entrypoints/api/v1/endpoints/ai_feedback.py:168</code><a class="headerlink" href="#25-srcbackendentrypointsapiv1endpointsai_feedbackpy168" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">doc_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">"""Получить feedback-запись по doc_id."""</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">return</span> <span class="k">await</span> <span class="n">get_ai_feedback_service</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doc_id</span><span class="p">)</span>  <span class="c1"># line 168</span>
+</span></code></pre></div>
+<p><strong>Pattern</strong>: <code>service-getter</code>.</p>
+<p><strong>Tenant context</strong>: AI feedback is per-user/per-doc. <code>AIFeedbackService.get()</code>
+should filter by tenant. AI feedback уже имеет user-scoped queries.</p>
+<p><strong>Action</strong>: Verify AIFeedbackService.get() tenant scope.</p>
+<h3 id="26-srcbackenddslengineprocessorshitl_approvalpy263">2.6. <code>src/backend/dsl/engine/processors/hitl_approval.py:263</code><a class="headerlink" href="#26-srcbackenddslengineprocessorshitl_approvalpy263" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">signal</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hitl_service</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">signal_id</span><span class="p">)</span>  <span class="c1"># line 263</span>
+</span></code></pre></div>
+<p><strong>Pattern</strong>: <code>service-getter</code> (cycle 158+).</p>
+<p><strong>Tenant context</strong>: <code>self._hitl_service</code> — class attribute likely initialized
+in DSL processor. Service may или may not have tenant injection. If DSL
+processor runs in tenant scope, the service may have access to tenant
+context. If it runs in non-tenant scope (e.g., workflow orchestrator),
+gap.</p>
+<p><strong>Action</strong>: Verify DSL HITL approval processor's <code>_hitl_service</code> tenant
+injection. Likely needs explicit tenant filter.</p>
+<h2 id="3-per-file-summary-table">3. Per-file summary table<a class="headerlink" href="#3-per-file-summary-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Line</th>
+<th>Pattern</th>
+<th>Has tenant injection?</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audit_versioning.py</code></td>
+<td>151</td>
+<td>orm-query</td>
+<td>TBD</td>
+<td>conditional</td>
+</tr>
+<tr>
+<td><code>hitl.py</code></td>
+<td>164, 185</td>
+<td>service-getter</td>
+<td>TBD (svc via _service)</td>
+<td>conditional</td>
+</tr>
+<tr>
+<td><code>notebooks.py</code></td>
+<td>156</td>
+<td>service-getter</td>
+<td>TBD</td>
+<td>conditional</td>
+</tr>
+<tr>
+<td><code>ai_feedback.py</code></td>
+<td>168</td>
+<td>service-getter</td>
+<td>TBD</td>
+<td>conditional</td>
+</tr>
+<tr>
+<td><code>hitl_approval.py</code></td>
+<td>263</td>
+<td>service-getter</td>
+<td>TBD</td>
+<td>conditional</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-unknown-callsites-24-calls-needs-manual-review">4. Unknown callsites (24 calls, needs manual review)<a class="headerlink" href="#4-unknown-callsites-24-calls-needs-manual-review" title="Permanent link">&para;</a></h2>
+<p>These fell through the classifier heuristics. Likely all infra-registry
+(private collections, lock-style state) — but per audit "всегда перепроверяй",
+each should be visually confirmed:</p>
+<p>Sample unknown calls (from cycle 158+ output):
+- <code>color_map.get(identity)</code> — DSL workflow rendering, infra.
+- <code>elements.get(node_id)</code> — DSL bpmn, infra.
+- <code>templates.get(template_id)</code> — infra (compile-time constants).
+- <code>outputs.get(sid)</code> — DSL flow compilation, infra.</p>
+<p>These probably have NO tenant exposure (UI compilation artifacts),
+but should be confirmed before declaring as closed.</p>
+<h2 id="5-recommendation-per-v4-10-p1">5. Recommendation per v4 §10 P1<a class="headerlink" href="#5-recommendation-per-v4-10-p1" title="Permanent link">&para;</a></h2>
+<p>Per current evidence:</p>
+<ol>
+<li><strong>Likely 4-7 callsites are real P0 fixes</strong> (depending on service
+   impls — need to audit each).</li>
+<li><strong>Most likely 0-3 are real cross-tenant exposure</strong> if service
+   layers have tenant filters (probably common given existing
+   infrastructure).</li>
+<li><strong>24 unknown callsites</strong> likely 0 are real (mostly DSL infra).</li>
+</ol>
+<p>For next-cycle ADR scope:</p>
+<h3 id="option-a-recommended-per-call-verification-targeted-fix">Option A (recommended): per-call verification + targeted fix<a class="headerlink" href="#option-a-recommended-per-call-verification-targeted-fix" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Audit 7 service-layer implementations (<code>svc.get</code>, <code>HitlService.get</code>,
+   etc.) — verify tenant filters exist.</li>
+<li>Document each in per-fix mini-ADR (~20 lines each).</li>
+<li>For each: explicit <code>WHERE tenant_id = current_tenant()</code> или
+   equivalent guard.</li>
+</ol>
+<h3 id="option-b-object-ownership-policy-p05-design-decision-per-v4-10">Option B: Object ownership policy (P0.5 — design-decision per v4 §10)<a class="headerlink" href="#option-b-object-ownership-policy-p05-design-decision-per-v4-10" title="Permanent link">&para;</a></h3>
+<ol>
+<li>ADR for global ownership policy (Casbin vs custom class-based).</li>
+<li>Per-route declaration: required scopes/permissions.</li>
+<li>Middleware OR explicit guard per business operation.</li>
+</ol>
+<h3 id="option-c-middleware-enforced-centralized">Option C: Middleware-enforced (centralized)<a class="headerlink" href="#option-c-middleware-enforced-centralized" title="Permanent link">&para;</a></h3>
+<ol>
+<li>SQLAlchemy event listener <code>before_compile</code> injection of tenant filter.</li>
+<li>Lower per-call code change cost, higher architectural risk.</li>
+</ol>
+<h2 id="6-per-v4-6-gate-audit-for-next-cycle-implementation">6. Per v4 §6 Gate audit (for next-cycle implementation)<a class="headerlink" href="#6-per-v4-6-gate-audit-for-next-cycle-implementation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Required before fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem proof</td>
+<td>✅ THIS DOCUMENT (cycle 158+)</td>
+</tr>
+<tr>
+<td>Existing solution audit</td>
+<td>Open — need to inventory Casbin vs custom options</td>
+</tr>
+<tr>
+<td>Architecture fit</td>
+<td>Open — depends on Option A/B/C choice</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Realistic — 4-7 callsite fixes / 159 routes (2-4%) = +2-4% ownership coverage</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>Should preserve existing service contract</td>
+</tr>
+<tr>
+<td>Blast radius</td>
+<td>7 callsites if Option A; 全 routes if Option B/C</td>
+</tr>
+<tr>
+<td>Verification plan</td>
+<td>Per-callsite negative test + per-route coverage test</td>
+</tr>
+<tr>
+<td>Approval/ADR</td>
+<td>Required — significant architectural decision</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-what-i-delivered-this-session">7. What I delivered this session<a class="headerlink" href="#7-what-i-delivered-this-session" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ <code>tools/classify_object_authorization.py</code> — heuristic-based classifier.</li>
+<li>✅ 8 regression tests в <code>test_w11_p0_3_classify_object_authorization.py</code>.</li>
+<li>✅ Bug fix <code>e03561ce7</code> (svc.get service-locator pattern).</li>
+<li>✅ Per-callsite deep-dive + 24 unknown callsites inventory (THIS DOC).</li>
+<li>✅ Per-file source context для next-cycle ADR.</li>
+</ul>
+<h2 id="8-what-i-not-delivered-per-v4-10-p0-deferred-scope">8. What I NOT delivered (per v4 §10 P0 deferred scope)<a class="headerlink" href="#8-what-i-not-delivered-per-v4-10-p0-deferred-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li>❌ Object ownership policy ADR — requires design decision per Option A/B/C.</li>
+<li>❌ Per-callsite implementation — requires ADR first.</li>
+<li>❌ Middleware implementation — significantly larger architectural change.</li>
+<li>❌ Per-v4 §6 8-gate audit — needs user direction on Option choice.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

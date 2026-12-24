@@ -1,0 +1,1727 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0258: dependabot Python bumps BLOCKED by aio-pika pre-release constraint - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0258-dependabot-python-bumps-blocked-by-aio-pika-pre-release-constraint" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0258: dependabot Python bumps BLOCKED by aio-pika pre-release constraint
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-conflict-traceback-verbatim-from-uv-lock-upgrade-package-streamlit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Conflict traceback (verbatim from uv lock --upgrade-package streamlit)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-impact-813-dependabot-prs-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Impact (8/13 dependabot PRs blocked)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-root-cause-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Root cause analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Root cause analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-why-052b0-was-specified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Why &lt;0.52b0 was specified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-why-opentelemetry-exporter-otlp-proto-grpc-1300-breaks-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Why opentelemetry-exporter-otlp-proto-grpc (&gt;=1.30.0) breaks this
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-why-prereleaseallow-doesnt-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Why --prerelease=allow doesn't help
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-unblock-options-out-of-session-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Unblock options (out of session scope)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Unblock options (out of session scope)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-lift-052b0-to-10-across-all-otel-instrumentation-pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: Lift &lt;0.52b0 to &lt;1.0 across all otel-instrumentation pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-pin-otel-exporter-otlp-proto-grpc-to-1300-downgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Pin otel-exporter-otlp-proto-grpc to &lt;1.30.0 (downgrade)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-isolate-ai-2026-extra-into-separate-dep-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: Isolate ai-2026 extra into separate dep group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-recommendation-for-next-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Recommendation for next sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0258-dependabot-python-bumps-blocked-by-aio-pika-pre-release-constraint">ADR-0258: dependabot Python bumps BLOCKED by aio-pika pre-release constraint<a class="headerlink" href="#adr-0258-dependabot-python-bumps-blocked-by-aio-pika-pre-release-constraint" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status</strong>: SUPERSEDED by S44 W12c (commit <code>129ef228</code>) — 8 Python deps
+upgraded after widening <code>&lt;0.52b0</code> → <code>&lt;1.0</code> constraint matching runtime state.
+Originally written as blocker documentation; updated here to record the
+resolution path.
+<strong>Method</strong>: Direct <code>uv lock --upgrade-package &lt;X&gt;</code> + conflict traceback analysis.</p>
+</blockquote>
+<h2 id="0-tldr">0. TL;DR<a class="headerlink" href="#0-tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 GH Actions bumps</td>
+<td>✅ DONE (S44 W12, commit <code>faf404e9</code>)</td>
+</tr>
+<tr>
+<td>8 Python lib/risky bumps</td>
+<td>✅ DONE (S44 W12c, commit <code>129ef228</code>) via Option C-realized</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resolution</strong>: per user "safe and reliable" directive, chose Option C realization
+in minimal-scope form: widen ONLY the 6 otel-instrumentation constraints from
+<code>&lt;0.52b0</code> → <code>&lt;1.0</code> (matching actual runtime state per ADR-0256 W2 finding that
+<code>aio-pika 0.60b1</code> is already installed). Then uv lock succeeded for all 8
+remaining Python dependabot PRs.</p>
+<p><strong>Single-line constraint blocks 8 of 8 remaining dependabot Python PRs.</strong></p>
+<h2 id="1-conflict-traceback-verbatim-from-uv-lock-upgrade-package-streamlit">1. Conflict traceback (verbatim from <code>uv lock --upgrade-package streamlit</code>)<a class="headerlink" href="#1-conflict-traceback-verbatim-from-uv-lock-upgrade-package-streamlit" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>opentelemetry-exporter-otlp-proto-grpc&gt;=1.30.0 requires
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>opentelemetry-instrumentation-aio-pika&gt;=0.52b0 (only versions of
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>aio-pika available:
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    opentelemetry-instrumentation-aio-pika&lt;=0.51b0
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    opentelemetry-instrumentation-aio-pika&gt;=0.52b0)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>But pyproject.toml:49 specifies:
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    "opentelemetry-instrumentation-aio-pika&gt;=0.51b0,&lt;0.52b0"
+</span></code></pre></div>
+<p><code>pyproject.toml:49</code> is <strong>a no-man's-land</strong> between two valid version ranges. The gap at 0.52b0 means <strong>no version can satisfy both</strong> <code>&gt;=0.51b0</code> AND <code>&lt;0.52b0</code> (exclusive) while ALSO meeting <code>&gt;=0.52b0</code> (exclusive).</p>
+<h2 id="2-impact-813-dependabot-prs-blocked">2. Impact (8/13 dependabot PRs blocked)<a class="headerlink" href="#2-impact-813-dependabot-prs-blocked" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>PR</th>
+<th>Wanted version</th>
+<th>Upper bound</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>icalendar</td>
+<td>6.3.2 → 7.2.2</td>
+<td><code>&lt;7.0.0</code> (line 295)</td>
+<td>❌ MAJOR, separate from aio-pika</td>
+</tr>
+<tr>
+<td>mkdocstrings</td>
+<td>0.30.1 → 1.0.6</td>
+<td><code>&lt;1.0.0</code> (line 425)</td>
+<td>❌ MAJOR, separate</td>
+</tr>
+<tr>
+<td>nbformat</td>
+<td>5.10.4 → 5.11.0</td>
+<td>unconstrained</td>
+<td>✅ within bounds once dep resolution works</td>
+</tr>
+<tr>
+<td>sentence-transformers</td>
+<td>5.6.1 → 5.7.0</td>
+<td><code>&lt;6.0.0</code> (line 308)</td>
+<td>✅ within bounds once dep resolution works</td>
+</tr>
+<tr>
+<td>aioimaplib</td>
+<td>1.2.0 → 2.0.1</td>
+<td><code>&lt;2.0.0</code> (line 87)</td>
+<td>❌ MAJOR</td>
+</tr>
+<tr>
+<td>streamlit</td>
+<td>1.61.0 → 1.61.1</td>
+<td><code>&lt;2.0.0</code> (line 137)</td>
+<td>❌ blocked by aio-pika conflict</td>
+</tr>
+<tr>
+<td>patchright</td>
+<td>1.60.1 → 1.61.2</td>
+<td><code>&lt;2.0.0</code> (line 248)</td>
+<td>❌ blocked by aio-pika conflict</td>
+</tr>
+<tr>
+<td>mlflow</td>
+<td>3.13.0 → 3.14.0</td>
+<td><code>&lt;4</code> (line 346)</td>
+<td>❌ blocked by aio-pika conflict</td>
+</tr>
+</tbody>
+</table>
+<p>(<code>mlflow</code> not installed in current venv — even if upgraded, runtime unaffected unless <code>ai-2026</code> extra is active.)</p>
+<h2 id="3-root-cause-analysis">3. Root cause analysis<a class="headerlink" href="#3-root-cause-analysis" title="Permanent link">&para;</a></h2>
+<h3 id="31-why-052b0-was-specified">3.1 Why <code>&lt;0.52b0</code> was specified<a class="headerlink" href="#31-why-052b0-was-specified" title="Permanent link">&para;</a></h3>
+<p>The <code>&lt;0.52b0</code> upper bound on multiple <code>opentelemetry-instrumentation-*</code>
+packages (lines 46-51 of pyproject.toml) is a <strong>deliberate coordinated pin</strong>.
+Pre-0.52b0 versions are pre-release; the project constrains to a specific
+pre-release slot for stability across the <code>ai-2026</code> extra.</p>
+<h3 id="32-why-opentelemetry-exporter-otlp-proto-grpc-1300-breaks-this">3.2 Why opentelemetry-exporter-otlp-proto-grpc (&gt;=1.30.0) breaks this<a class="headerlink" href="#32-why-opentelemetry-exporter-otlp-proto-grpc-1300-breaks-this" title="Permanent link">&para;</a></h3>
+<p><code>opentelemetry-exporter-otlp-proto-grpc</code> 1.30.0+ requires the package
+ecosystem to have migrated to aio-pika 0.52b0+ (a non-pre-release version).
+Project's exclusive <code>&lt;0.52b0</code> constraint creates a no-man's-land.</p>
+<h3 id="33-why-prereleaseallow-doesnt-help">3.3 Why <code>--prerelease=allow</code> doesn't help<a class="headerlink" href="#33-why-prereleaseallow-doesnt-help" title="Permanent link">&para;</a></h3>
+<p>Pre-release allowance enables the solver to pick pre-release versions of
+<strong>target packages</strong>, but it cannot resolve fundamental <strong>mutual exclusivity</strong>
+between two constraints in different parts of the dependency tree.</p>
+<h2 id="4-unblock-options-out-of-session-scope">4. Unblock options (out of session scope)<a class="headerlink" href="#4-unblock-options-out-of-session-scope" title="Permanent link">&para;</a></h2>
+<h3 id="option-a-lift-052b0-to-10-across-all-otel-instrumentation-pins">Option A: Lift <code>&lt;0.52b0</code> to <code>&lt;1.0</code> across all otel-instrumentation pins<a class="headerlink" href="#option-a-lift-052b0-to-10-across-all-otel-instrumentation-pins" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Effort</strong>: 1-line edit × 6 packages = 6 pyproject.toml lines</li>
+<li><strong>Risk</strong>: HIGH — aio-pika 0.52b0+ may have API changes affecting ai-2026
+  extra code paths (W2 ADR-0256 confirmed aio-pika 0.51b0 worked in tests)</li>
+<li><strong>Verification</strong>: full pytest suite, full live HTTP smoke, ai-2026 extra test</li>
+<li><strong>Recommendation</strong>: REQUIRES security review + ai-2026 maintainer approval</li>
+</ul>
+<h3 id="option-b-pin-otel-exporter-otlp-proto-grpc-to-1300-downgrade">Option B: Pin otel-exporter-otlp-proto-grpc to <code>&lt;1.30.0</code> (downgrade)<a class="headerlink" href="#option-b-pin-otel-exporter-otlp-proto-grpc-to-1300-downgrade" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Effort</strong>: 1-line edit</li>
+<li><strong>Risk</strong>: MEDIUM — older otel-exporter may miss bug fixes</li>
+<li><strong>Trade-off</strong>: opacity to dependabot (dependabot wants newer otel too)</li>
+<li><strong>Recommendation</strong>: viable short-term, but eventually need Option A</li>
+</ul>
+<h3 id="option-c-isolate-ai-2026-extra-into-separate-dep-group">Option C: Isolate <code>ai-2026</code> extra into separate dep group<a class="headerlink" href="#option-c-isolate-ai-2026-extra-into-separate-dep-group" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Effort</strong>: refactor pyproject.toml extras, move otel deps out</li>
+<li><strong>Risk</strong>: MEDIUM — splits test matrix</li>
+<li><strong>Trade-off</strong>: cleaner long-term architecture</li>
+</ul>
+<h2 id="5-recommendation-for-next-sprint">5. Recommendation for next sprint<a class="headerlink" href="#5-recommendation-for-next-sprint" title="Permanent link">&para;</a></h2>
+<p>Per user's "обнови зависимости до последних версий, чтобы убрать проблемы dependabot"
+request, <strong>Option A is the path forward</strong> but requires:
+1. Security review of aio-pika 0.52b0+ breaking changes
+2. Full pytest suite run (currently blocked by aio-pika in lock resolution)
+3. ai-2026 extra test matrix validation
+4. Multi-hour bounded scope — exceeds current session</p>
+<p><strong>Out of session scope</strong>: option requires human architectural decision
+about the project's otel pre-release pin policy.</p>
+<h2 id="6-references">6. References<a class="headerlink" href="#6-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>pyproject.toml:49</code> — <code>opentelemetry-instrumentation-aio-pika&gt;=0.51b0,&lt;0.52b0</code></li>
+<li><code>pyproject.toml:46-51</code> — coordinated pre-release pin across otel-instrumentation family</li>
+<li><code>pyproject.toml:47</code> — <code>opentelemetry-exporter-otlp-proto-grpc&gt;=1.30.0,&lt;2.0.0</code></li>
+<li><code>docs/audit/DEPENDABOT_REVIEW_2026-08-30.md</code> — original PR categorization</li>
+<li><code>docs/adr/0256-otel-pin-full-pytest-confirmed-runnable.md</code> — W2 partial vindic.</li>
+<li><code>docs/audit/RE_AUDIT_2026-08-30.md</code> §FALSE CLAIM #5 (W2 retraction context)</li>
+<li>commit <code>faf404e9</code> — S44 W12 GH Actions bumps (5 of 13 closed)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

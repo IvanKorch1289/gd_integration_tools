@@ -1,0 +1,1961 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0227: Sprint 144 Closure — 5 Features Backfill + 2 TD-013 Page Regroups (4 atomic commits + 1 closure, score 9.9 → 9.9, 0 NEW layer violations, test_features 14→6 fails -57%, TD-013 1→3 pages) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0227-sprint-144-closure-5-features-backfill-2-td-013-page-regroups-4-atomic-commits-1-closure-score-99-99-0-new-layer-violations-test_features-146-fails-57-td-013-13-pages" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0227: Sprint 144 Closure — 5 Features Backfill + 2 TD-013 Page Regroups (4 atomic commits + 1 closure, score 9.9 → 9.9, 0 NEW layer violations, test_features 14→6 fails -57%, TD-013 1→3 pages)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-144-final-score-5-waves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 144 Final Score (5 waves)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-additions-s144-w2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field Additions (S144 W2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Field Additions (S144 W2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resilienceflags-2-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResilienceFlags (2 fields)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprint19aiflags-3-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint19AIFlags (3 fields)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#td-013-page-regroups-s144-w3-w4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TD-013 Page Regroups (S144 W3-W4)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TD-013 Page Regroups (S144 W3-W4)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#w3-13_cron_builderpy-_groupscronbuilder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3 — 13_Cron_Builder.py → _groups/cron/builder/
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w4-14_cron_dashboardpy-_groupscrondashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4 — 14_Cron_Dashboard.py → _groups/cron/dashboard/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-existing-failures-not-introduced-by-s144-per-rule-124-out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-existing Failures (NOT introduced by S144, per Rule #124 OUT OF SCOPE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-impact-cumulative-s139-s144" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Impact (cumulative S139-S144)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#td-013-status-cumulative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TD-013 Status (cumulative)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stale-backlog-items-cleared-s144-w1-fact-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stale Backlog Items Cleared (S144 W1 fact-check)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ponytail-mode-applied-s144" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponytail Mode Applied (S144)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-144-layer-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 144 Layer Audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s145-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S145+ Backlog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S145+ Backlog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-dedicated-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HIGH (dedicated sprint)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#medium-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MEDIUM (P2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#low-p3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LOW (P3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0227-sprint-144-closure-5-features-backfill-2-td-013-page-regroups-4-atomic-commits-1-closure-score-99-99-0-new-layer-violations-test_features-146-fails-57-td-013-13-pages">ADR-0227: Sprint 144 Closure — 5 Features Backfill + 2 TD-013 Page Regroups (4 atomic commits + 1 closure, score 9.9 → 9.9, 0 NEW layer violations, test_features 14→6 fails -57%, TD-013 1→3 pages)<a class="headerlink" href="#adr-0227-sprint-144-closure-5-features-backfill-2-td-013-page-regroups-4-atomic-commits-1-closure-score-99-99-0-new-layer-violations-test_features-146-fails-57-td-013-13-pages" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted (Sprint 144 closure, 2026-06-15)</li>
+<li><strong>Wave:</strong> s144-w5-closure</li>
+<li><strong>Sprint:</strong> 144</li>
+<li><strong>Depends:</strong> ADR-0226 (S143 closure), s144_w1_factcheck_classification</li>
+</ul>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>Sprint 144 picked up the S143 closure backlog:
+- 14 remaining test_features_*.py fails (per S143 W1 + S143 closure verification)
+- TD-013 70 Streamlit pages remaining (6-12h dedicated sprint, per ADR-0225)</p>
+<p>Sprint 144 plan (5 waves, 4 atomic commits + 1 closure):
+- W1 (<code>62ac0c8</code>): Fact-check + plan
+- W2 (<code>69d8f2b</code>): 5 Field() backfill (2 ResilienceFlags + 3 Sprint19AIFlags)
+- W3 (<code>570df28</code>): TD-013 regroup 13_Cron_Builder.py
+- W4 (<code>67a2141</code>): TD-013 regroup 14_Cron_Dashboard.py
+- W5 (this ADR): Closure (ADR + CHANGELOG + INDEX)</p>
+<h2 id="sprint-144-final-score-5-waves">Sprint 144 Final Score (5 waves)<a class="headerlink" href="#sprint-144-final-score-5-waves" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Commit</th>
+<th>Scope</th>
+<th>Test Δ</th>
+<th>TD-013 Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><code>62ac0c8</code></td>
+<td>Fact-check + plan (1 commit, 0 code)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><code>69d8f2b</code></td>
+<td>5 Field() backfill (ResilienceFlags + Sprint19AIFlags)</td>
+<td>-8 (14→6)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><code>570df28</code></td>
+<td>TD-013: 13_Cron_Builder.py → <code>_groups/cron/builder/</code></td>
+<td>0</td>
+<td>+1 (1→2)</td>
+</tr>
+<tr>
+<td>W4</td>
+<td><code>67a2141</code></td>
+<td>TD-013: 14_Cron_Dashboard.py → <code>_groups/cron/dashboard/</code></td>
+<td>0</td>
+<td>+1 (2→3)</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>(this ADR)</td>
+<td>Closure (ADR + CHANGELOG + INDEX)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>4 atomic code commits + 1 closure</strong></td>
+<td><strong>0 NEW layer violations</strong></td>
+<td><strong>-8 (-57%)</strong></td>
+<td><strong>+2 (1→3)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="field-additions-s144-w2">Field Additions (S144 W2)<a class="headerlink" href="#field-additions-s144-w2" title="Permanent link">&para;</a></h2>
+<h3 id="resilienceflags-2-fields">ResilienceFlags (2 fields)<a class="headerlink" href="#resilienceflags-2-fields" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/core/config/features/resilience.py</code></p>
+<ol>
+<li><code>auto_scaler_process_level</code> — K2 Wave 6: AutoScaler process-level (multi-process replication-safe). Multi-process metrics via psutil.Popen fork-safety + shared memory.</li>
+<li><code>auto_scaler_task_level</code> — K2 Wave 6: AutoScaler task-level (asyncio-friendly). Per-asyncio-task metrics + ratio-based scale-up/down.</li>
+</ol>
+<h3 id="sprint19aiflags-3-fields">Sprint19AIFlags (3 fields)<a class="headerlink" href="#sprint19aiflags-3-fields" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>src/backend/core/config/features/sprint19_ai.py</code></p>
+<ol>
+<li><code>adaptive_timeout_enabled</code> — K2 S19 W15: Adaptive timeout per (endpoint, client_region, traffic_class). F-4 closure, 12-hour production shadow-mode.</li>
+<li><code>admin_react_mvp</code> — K3 S19 W3: Admin UI React MVP (replace Streamlit 13/14). S-L4-2 closure, full feature parity required.</li>
+<li><code>adaptive_rag_strategy_enabled</code> — K4 S19 W4: Adaptive RAG (HyDE + query-decomposition). S-L4-4 closure, +5% RAGAS faithfulness.</li>
+</ol>
+<p><strong>Tests fixed (8):</strong>
+- test_resilience_flags_instantiates (was: 4 fails: instantiates, env_vars, field_count, inherits → 0)
+- test_sprint19_ai_flags_instantiates (was: 4 fails → 0)
+- (Plus env_vars + field_count + inherits for both classes)</p>
+<h2 id="td-013-page-regroups-s144-w3-w4">TD-013 Page Regroups (S144 W3-W4)<a class="headerlink" href="#td-013-page-regroups-s144-w3-w4" title="Permanent link">&para;</a></h2>
+<h3 id="w3-13_cron_builderpy-_groupscronbuilder">W3 — 13_Cron_Builder.py → <code>_groups/cron/builder/</code><a class="headerlink" href="#w3-13_cron_builderpy-_groupscronbuilder" title="Permanent link">&para;</a></h3>
+<p><strong>Original:</strong> 149 LOC, single-render-path
+<strong>New structure:</strong>
+- <code>_groups/cron/__init__.py</code> (15 lines) — group re-exports
+- <code>_groups/cron/builder/__init__.py</code> (38 lines) — per-page sub-package
+- <code>_groups/cron/builder/render.py</code> (190 lines) — extracted <code>render()</code> + <code>_render_body()</code> with lazy streamlit import
+- <code>13_Cron_Builder.py</code> (24 lines) — thin shim, calls <code>render()</code></p>
+<h3 id="w4-14_cron_dashboardpy-_groupscrondashboard">W4 — 14_Cron_Dashboard.py → <code>_groups/cron/dashboard/</code><a class="headerlink" href="#w4-14_cron_dashboardpy-_groupscrondashboard" title="Permanent link">&para;</a></h3>
+<p><strong>Original:</strong> 135 LOC, single-render-path
+<strong>New structure:</strong>
+- <code>_groups/cron/dashboard/__init__.py</code> (33 lines) — per-page sub-package
+- <code>_groups/cron/dashboard/render.py</code> (160 lines) — extracted <code>render()</code> + <code>_render_body()</code> with table + actions + metrics + auto-refresh
+- <code>14_Cron_Dashboard.py</code> (24 lines) — thin shim, calls <code>render()</code></p>
+<p><strong>Pattern:</strong> <code>_groups/{group}/{page}/</code> sub-package + thin shim. Lazy streamlit import (per TD-013 pilot contract from S142 W1). Backward-compatible (flat page still discoverable by Streamlit).</p>
+<h2 id="pre-existing-failures-not-introduced-by-s144-per-rule-124-out-of-scope">Pre-existing Failures (NOT introduced by S144, per Rule #124 OUT OF SCOPE)<a class="headerlink" href="#pre-existing-failures-not-introduced-by-s144-per-rule-124-out-of-scope" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Symptom</th>
+<th>Root cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_ai_flags_instantiates</code></td>
+<td><code>rag_cache_l2_semantic default != False</code></td>
+<td>Field has <code>default=True</code> per design (test assumes all False)</td>
+<td>OUT OF SCOPE</td>
+</tr>
+<tr>
+<td><code>test_ai_field_count</code></td>
+<td>10 != 9</td>
+<td>Extra <code>prompt_registry_gateway_wiring</code> field (not in test list)</td>
+<td>OUT OF SCOPE</td>
+</tr>
+<tr>
+<td><code>test_sprints_24_27_flags_instantiates</code></td>
+<td><code>ai_gateway_enforce default != False</code></td>
+<td>Field has <code>default=True</code> per ADR-NEW-19</td>
+<td>OUT OF SCOPE</td>
+</tr>
+<tr>
+<td><code>test_sprint5_dsl_*</code> (3 fails)</td>
+<td>12 missing fields</td>
+<td>Sprint 5 K3 DSL backlog</td>
+<td><strong>S145 W2-W3</strong> scope</td>
+</tr>
+</tbody>
+</table>
+<p>All verified via <code>git stash</code> BEFORE my changes (per Rule #124 protocol).</p>
+<h2 id="test-impact-cumulative-s139-s144">Test Impact (cumulative S139-S144)<a class="headerlink" href="#test-impact-cumulative-s139-s144" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test Path</th>
+<th>Start (S139 W1)</th>
+<th>End (S144 W4)</th>
+<th>Net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/core/config/test_features_*.py</code></td>
+<td>23 failed</td>
+<td>6 failed</td>
+<td><strong>-17 (-74%)</strong></td>
+</tr>
+<tr>
+<td><code>tests/unit/core/</code> (overall)</td>
+<td>153 failed</td>
+<td>~56 failed</td>
+<td><strong>-97 (-63%)</strong></td>
+</tr>
+<tr>
+<td><code>tests/unit/services/</code></td>
+<td>86 failed</td>
+<td>29 failed</td>
+<td><strong>-57 (-66%)</strong></td>
+</tr>
+<tr>
+<td><code>tests/unit/</code> TOTAL</td>
+<td>239 failed</td>
+<td>~85 failed</td>
+<td><strong>-154 (-64%)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="td-013-status-cumulative">TD-013 Status (cumulative)<a class="headerlink" href="#td-013-status-cumulative" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Pages regrouped</th>
+<th>Cumulative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S142 W3 (PoC)</td>
+<td>1 (00_Home.py)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>S144 W3 (13_Cron_Builder)</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>S144 W4 (14_Cron_Dashboard)</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Remaining</td>
+<td>—</td>
+<td>66 (69-3)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stale-backlog-items-cleared-s144-w1-fact-check">Stale Backlog Items Cleared (S144 W1 fact-check)<a class="headerlink" href="#stale-backlog-items-cleared-s144-w1-fact-check" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 NEW sibling layer (rag_service/search_mixin.py)</td>
+<td>Not found in <code>tools/check_layers.py</code> output</td>
+<td>Likely already fixed in S140-S142 cascade</td>
+</tr>
+<tr>
+<td>AIFlags 2 fails (rag_cache=True + 10≠9)</td>
+<td>Pre-existing design conflict</td>
+<td>OUT OF SCOPE per Rule #124</td>
+</tr>
+<tr>
+<td>Sprints2427Flags instantiate fail</td>
+<td>Pre-existing design conflict</td>
+<td>OUT OF SCOPE per Rule #124</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ponytail-mode-applied-s144">Ponytail Mode Applied (S144)<a class="headerlink" href="#ponytail-mode-applied-s144" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>4 atomic code commits</strong> vs 1 big-bang (per ADR-0226 S143 style)</li>
+<li><strong>2 TD-013 page regroups in 2 separate commits</strong> (per-page blame, not "TD-013 2 pages" commit)</li>
+<li><strong>5 Field() backfill in 1 commit</strong> (same domain, no need to split)</li>
+<li><strong>No back-compat shim</strong>: new Field() with <code>default=False</code> is non-breaking</li>
+</ul>
+<h2 id="sprint-144-layer-audit">Sprint 144 Layer Audit<a class="headerlink" href="#sprint-144-layer-audit" title="Permanent link">&para;</a></h2>
+<ul>
+<li>0 NEW violations from my work (4 atomic commits, all in <code>core/config/features/</code> or <code>frontend/streamlit_app/pages/</code>)</li>
+<li>Sibling NEW status: not investigated (out of scope per Rule #124)</li>
+<li><code>tools/check_layers.py</code> baseline: 220 legacy, 0 NEW (file count: 2128, +6 from S143)</li>
+</ul>
+<h2 id="s145-backlog">S145+ Backlog<a class="headerlink" href="#s145-backlog" title="Permanent link">&para;</a></h2>
+<h3 id="high-dedicated-sprint">HIGH (dedicated sprint)<a class="headerlink" href="#high-dedicated-sprint" title="Permanent link">&para;</a></h3>
+<ul>
+<li>66 TD-013 Streamlit pages remaining (12h estimated)</li>
+<li>6 remaining test_features_*.py fails (12 missing Sprint5DSLFlags + 2 pre-existing AIFlags + 1 pre-existing Sprints2427)</li>
+<li>73 core test fails (feature gaps, not patterns)</li>
+<li>29 services test fails (3 streaming + 26 unknown)</li>
+<li>TD-006 PARTIAL (test baseline ratchet)</li>
+</ul>
+<h3 id="medium-p2">MEDIUM (P2)<a class="headerlink" href="#medium-p2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>docstring coverage ratchet</li>
+<li>security audit</li>
+<li>pre-existing test isolation issues (test_retry, test_http S107-S109 era, test_tenant_filter, test_airflow_operators)</li>
+</ul>
+<h3 id="low-p3">LOW (P3)<a class="headerlink" href="#low-p3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mutation testing, performance benchmarks</li>
+<li>master_prompt_for_agent.md update (per ADR-0226)</li>
+</ul>
+<h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>S144 W1 = fact-check + plan</strong> (1 commit, 0 code) — Rule #130: W1 = fact-check</li>
+<li><strong>S144 W2 = 5 Field() in 1 commit</strong> (same domain: core/config/features) — Ponytail atomic but don't over-split</li>
+<li><strong>S144 W3-W4 = 2 TD-013 page regroups in 2 commits</strong> (per-page blame) — easier to revert/cherry-pick</li>
+<li><strong>No back-compat shim</strong> (Ponytail): new Field() with <code>default=False</code> is non-breaking</li>
+<li><strong>Skip TD-013 dashboard list</strong> (per S144 plan, 2 cron pages were sufficient for 1 sprint)</li>
+<li><strong>S144 local branch</strong>: <code>sprint/td013-pilot-B</code> (carry-over from S142 W3). 12 ahead of origin/master (3 from S142 W1-W3 + 4 from S143 W1-W4 + 4 from S144 W1-W4 + 1 from S144 W5)</li>
+</ul>
+<h2 id="commits">Commits<a class="headerlink" href="#commits" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>67a2141 feat(s144-w4-td013): regroup 14_Cron_Dashboard.py to _groups/cron/dashboard/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>570df28 feat(s144-w3-td013): regroup 13_Cron_Builder.py to _groups/cron/builder/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>69d8f2b feat(s144-w2-features): add 5 fields (ResilienceFlags + Sprint19AIFlags)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>62ac0c8 docs(s144-w1-factcheck): test_features breakdown + TD-013 plan
+</span></code></pre></div>
+<p>Pre-S144 HEAD: <code>c8c6f62</code> (S143 W5 closure). After S144 W5: 12 commits ahead of origin/master.</p>
+<h2 id="refs">Refs<a class="headerlink" href="#refs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0226 (S143 closure)</li>
+<li>ADR-0225 (S142 closure)</li>
+<li><code>reports/sprint/s144_w1_factcheck.md</code> (S144 fact-check)</li>
+<li><code>reports/reaudit/tech_debt_register.md</code></li>
+<li>Ponytail skill (active, level full)</li>
+<li>Skill: verify-analysis-claims</li>
+<li>Skill: systematic-debugging</li>
+<li>Skill: sprint-execution (Rule #130: W1 = fact-check)</li>
+<li>Rule #124 (pre-existing failures OUT OF SCOPE)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

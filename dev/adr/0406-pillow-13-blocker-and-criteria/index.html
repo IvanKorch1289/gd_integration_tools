@@ -1,0 +1,1880 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0406 — Pillow 13: разблокировка пина, streamlit 1.66.1 и критерии приёмки - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0406-pillow-13-streamlit-1661" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0406 — Pillow 13: разблокировка пина, streamlit 1.66.1 и критерии приёмки
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pypi-streamlit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагноз владельца: «индекс PyPI недоступен только для streamlit»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что доступно без сети: локальный кэш uv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pillow13-streamlit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Границы pillow&lt;13 по версиям streamlit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Доступный путь: полное зеркало PyPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pillow-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чувствительность кода к Pillow 13
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-streamlit-1661-core-extra-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. streamlit — пол &gt;=1.66.1 (core + extra frontend)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-pillow-13001400" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. pillow — &gt;=13.0.0,&lt;14.0.0 во всех трёх местах
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-uvlock-pypiorg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. uv.lock — канонический, собран без прямого доступа к pypi.org
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-allowlist-59-advisory-id-pillow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Allowlist аудита — 59 advisory-ID Pillow сняты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-pillow-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Адаптация кода под Pillow 13 (единственное поведенческое изменение)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Гейт, который не даёт пину вернуться
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0406-pillow-13-streamlit-1661">ADR-0406 — Pillow 13: разблокировка пина, streamlit 1.66.1 и критерии приёмки<a class="headerlink" href="#adr-0406-pillow-13-streamlit-1661" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, wave 22, кластер B2 — «PILLOW 13 / STREAMLIT»)</li>
+<li>Дата: 2026-11-02</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>pyproject.toml</code> (пины <code>pillow</code> и <code>streamlit</code>)</li>
+<li><code>uv.lock</code> (<code>pillow</code> 12.3.0 → 13.0.0, <code>streamlit</code> 1.63.0 → 1.66.1,
+    <code>docling-ibm-models</code> 4.0.2 → 4.0.4, <code>docling-parse</code> 7.22.3 → 7.24.2)</li>
+<li><code>.security/uv-audit-allowlist.txt</code> (сняты 59 advisory-ID Pillow)</li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/imageresizeprocessor.py</code></li>
+<li><code>tests/unit/test_pillow13_upgrade_gate.py</code> (новый — гейт зависимостей)</li>
+<li><code>tests/unit/dsl/engine/processors/rpa/operations/test_imageresizeprocessor.py</code></li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0385 (A5 — пин Pillow <code>&lt;13.0.0</code> и блокер <code>streamlit</code>)</li>
+<li>ADR-0388 (единая безопасная точка загрузки изображений + owner-задача T3-O1)</li>
+<li>ADR-0374 (CVE-обновления RPA-зависимостей, allowlist advisory)</li>
+<li><strong>Вне зоны (нужны чужие файлы)</strong>:</li>
+<li><code>docs/adr/INDEX.md</code> — по условию кластера не редактируется (его
+    регенерирует CI-джоб <code>adr-sync</code> при push в <code>master</code>);</li>
+<li><code>src/backend/services/ai/rag/multimodal/**</code>, <code>core/utils/image_safety.py</code> —
+    правок не потребовалось: там Pillow вызывается только через
+    <code>open_image</code> (см. «Чувствительность кода»);</li>
+<li><code>src/backend/infrastructure/**</code> — Pillow там не импортируется (проверено
+    grep по <code>from PIL|import PIL</code> — совпадений в слое нет).</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>Pillow</code> был закреплён в <code>uv.lock</code> на <strong>12.3.0</strong> (<code>pyproject.toml</code>: <code>rpa</code>,
+<code>rpa-windows</code>, <code>multimodal-rag</code> + core). В <code>.security/uv-audit-allowlist.txt</code>
+лежало <strong>59 advisory-ID</strong> Pillow (5 CRIT) — все закрыты в Pillow 13.0.0.</p>
+<p>Блокировал обновление <code>streamlit</code> — core-зависимость (<code>streamlit&gt;=1.58.0,&lt;2.0.0</code>,
+locked 1.63.0), которая требовала <code>pillow&lt;13</code>. Пин <code>pillow&lt;13.0.0</code> был
+возвращён осознанно (ADR-0385 A5, ADR-0388) как «принятый риск со снижением
+экспозиции в коде».</p>
+<h3 id="pypi-streamlit">Диагноз владельца: «индекс PyPI недоступен только для streamlit»<a class="headerlink" href="#pypi-streamlit" title="Permanent link">&para;</a></h3>
+<p>Owner-задача T3-O1 пришла с гипотезой: таймаут
+<code>https://pypi.org/simple/streamlit/</code> — проблема в конкретном пакете/зеркале,
+т.к. <code>clickhouse-connect</code> и другие пакеты резолвятся. Проверка показала
+обратное:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ uv pip install --dry-run 'streamlit&gt;=1.64'
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>error: Request failed after 3 retries in 47.4s
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  Caused by: Failed to fetch: `https://pypi.org/simple/streamlit/`
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  Caused by: client error (Connect)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  Caused by: operation timed out
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$ curl -sS -o /dev/null -w "%{http_code}\n" https://pypi.org/simple/clickhouse-connect/   # TIMEOUT/FAIL
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>$ curl -sS -o /dev/null -w "%{http_code}\n" https://files.pythonhosted.org/              # TIMEOUT/FAIL
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>$ curl -sS -o /dev/null -w "%{http_code}\n" https://github.com                           # 200
+</span></code></pre></div>
+<p><code>pypi.org</code>/<code>files.pythonhosted.org</code> (Fastly) недоступны <strong>на уровне TCP</strong> из
+этого окружения — для всех пакетов, не только для <code>streamlit</code>; <code>clickhouse-connect</code>
+«резолвится» только <strong>из локального кэша uv</strong> в offline-режиме:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ uv pip install --dry-run --offline clickhouse-connect
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Checked 1 package in 6ms
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Would make no changes
+</span></code></pre></div>
+<h3 id="uv">Что доступно без сети: локальный кэш uv<a class="headerlink" href="#uv" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ uv pip install --dry-run --offline 'streamlit&gt;=1.64'
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>× No solution found when resolving dependencies:
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  ╰─▶ Because only the following versions of streamlit are available:
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>          streamlit&lt;=1.64.0
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>          streamlit==1.65.0
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>          streamlit==1.66.0
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>          streamlit==1.66.1
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>      and streamlit&gt;=1.64.0 needs to be downloaded from a registry, ...
+</span></code></pre></div>
+<p>Кэш <code>~/.cache/uv/simple-v21/pypi/streamlit.rkyv</code> (индекс PyPI, снят 2026-10-28)
+знает про <strong>1.66.1</strong>, но wheel'а в кэше нет — скачать нельзя.</p>
+<h3 id="pillow13-streamlit">Границы <code>pillow&lt;13</code> по версиям streamlit<a class="headerlink" href="#pillow13-streamlit" title="Permanent link">&para;</a></h3>
+<p>Проверено резолвером (<code>uv pip install --dry-run</code>):</p>
+<table>
+<thead>
+<tr>
+<th>streamlit</th>
+<th>требование к pillow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.63.0 (locked)</td>
+<td><code>pillow&gt;=7.1.0,&lt;13</code></td>
+</tr>
+<tr>
+<td>1.64.0</td>
+<td><code>pillow&gt;=7.1.0,&lt;13</code></td>
+</tr>
+<tr>
+<td>1.65.0</td>
+<td><code>pillow&gt;=7.1.0,&lt;13</code></td>
+</tr>
+<tr>
+<td>1.66.0</td>
+<td><code>pillow&gt;=9.2.0,&lt;13</code></td>
+</tr>
+<tr>
+<td><strong>1.66.1</strong></td>
+<td><strong><code>pillow&gt;=9.2.0,&lt;14</code></strong> — первый, допускающий Pillow 13</td>
+</tr>
+</tbody>
+</table>
+<p>Вывод: обновление streamlit «на последнюю» само по себе <strong>не</strong> снимает пин —
+нужен ровно <strong>1.66.1+</strong>.</p>
+<h3 id="pypi">Доступный путь: полное зеркало PyPI<a class="headerlink" href="#pypi" title="Permanent link">&para;</a></h3>
+<p><code>mirrors.aliyun.com/pypi</code> доступен и отдаёт simple-index (legacy HTML) и
+PyPI JSON API. Зеркало <strong>байт-в-байт faithful</strong>: пути файлов совпадают с
+<code>files.pythonhosted.org</code> (content-addressed), sha256 идентичны:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pypi.org (из кэша uv):  https://files.pythonhosted.org/packages/1d/f2/1371707ce438ba9a43f9d24089828494ec6f9396e28cd7903aa704dd6306/pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>зеркало:                https://mirrors.aliyun.com/pypi/packages/1d/f2/1371707ce438ba9a43f9d24089828494ec6f9396e28cd7903aa704dd6306/pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d
+</span></code></pre></div>
+<h3 id="pillow-13">Чувствительность кода к Pillow 13<a class="headerlink" href="#pillow-13" title="Permanent link">&para;</a></h3>
+<p>Единственный прямой импорт Pillow в проекте — <code>core/utils/image_safety.py</code>
+(<code>from PIL import Image</code>); остальные пять мест работают через <code>open_image</code>.
+Используемый API (<code>Image.open</code>, <code>.format</code>, <code>.width/.height</code>, <code>.close()</code>,
+<code>.convert("RGB")</code>, <code>.resize(...)</code>, <code>.save(...)</code>, <code>.getexif()</code>,
+<code>Image.MAX_IMAGE_PIXELS</code>, <code>Image.DecompressionBombWarning/Error</code>,
+<code>Image.UnidentifiedImageError</code>) в Pillow 13 <strong>сохранён без изменений</strong>
+(проверено по <code>docs/releasenotes/13.0.0.rst</code> и фактическому прогону на 13.0.0).</p>
+<p>Единственное поведенческое изменение, затрагивающее проект: <strong>сохранение
+mode <code>"I"</code> (32-битный int) в PNG</strong>. Pillow 12.3.0 обрезал значения до 16 бит
+с <code>DeprecationWarning</code>; Pillow 13.0.0 это удалил → <code>OSError: cannot write
+mode I as PNG</code>. Входные форматы проекта (<code>ALLOWED_IMAGE_FORMATS</code>) включают
+<code>TIFF</code>, поэтому 32-битный TIFF — достижимый вход для RPA-шага <code>image_resize</code>.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-streamlit-1661-core-extra-frontend">1. <code>streamlit</code> — пол <code>&gt;=1.66.1</code> (core + extra <code>frontend</code>)<a class="headerlink" href="#1-streamlit-1661-core-extra-frontend" title="Permanent link">&para;</a></h3>
+<p><code>streamlit&gt;=1.58.0,&lt;2.0.0</code> → <code>streamlit&gt;=1.66.1,&lt;2.0.0</code>;
+<code>streamlit&gt;=1.30.0,&lt;2.0.0</code> (extra <code>frontend</code>) → <code>streamlit&gt;=1.66.1,&lt;2.0.0</code>.
+Ниже 1.66.1 требование <code>pillow&lt;13</code> делает <code>pillow&gt;=13</code> неразрешимым — пол
+фиксирует это в декларации, а не в резолвере.</p>
+<h3 id="2-pillow-13001400">2. <code>pillow</code> — <code>&gt;=13.0.0,&lt;14.0.0</code> во всех трёх местах<a class="headerlink" href="#2-pillow-13001400" title="Permanent link">&para;</a></h3>
+<p><code>rpa</code>, <code>rpa-windows</code>, <code>multimodal-rag</code> (Pillow — опциональная зависимость,
+в core не объявлена). Верхняя граница <code>&lt;14.0.0</code>
+оставлена осознанно: 14 — major, его breaking changes заранее не разобраны.</p>
+<h3 id="3-uvlock-pypiorg">3. <code>uv.lock</code> — канонический, собран без прямого доступа к pypi.org<a class="headerlink" href="#3-uvlock-pypiorg" title="Permanent link">&para;</a></h3>
+<p><code>uv lock</code> выполнен через зеркало (pypi.org недоступен). Результат зеркального
+lock-а <strong>нельзя коммитить</strong>: в нём URL зеркала и нет полей <code>size</code>/<code>upload-time</code>
+(legacy-HTML simple-index их не отдаёт), которые пишет canonical-lock.</p>
+<p>Собранный lock = структура решения резолвера (те же 712 пакетов, те же
+dependency-рёбра) + канонические URL <code>files.pythonhosted.org</code> + <code>size</code>/
+<code>upload-time</code> из PyPI JSON API. Проверено машинно:</p>
+<ul>
+<li>набор <code>(name, version)</code> совпадает с решением резолвера — <strong>712 = 712</strong>;</li>
+<li><code>dependencies</code> совпадают <strong>полностью</strong>;</li>
+<li>URL зеркала в файле отсутствуют;</li>
+<li>у <strong>каждого</strong> файла (<code>sdist</code>/<code>wheels</code>) есть <code>size</code> и <code>upload-time</code>;</li>
+<li>формат <code>upload-time</code> — как в исходном lock-е (усечение до миллисекунд).</li>
+</ul>
+<p><code>uv lock --check --offline</code> → <strong>exit 0</strong> (сверка с кэшем индекса pypi.org).</p>
+<p>Побочные (вынужденные) обновления в lock-е: <code>docling-ibm-models</code> 4.0.2 → 4.0.4
+и <code>docling-parse</code> 7.22.3 → 7.24.2 — обе старые версии требуют
+<code>pillow&gt;=10.0.0,&lt;13.0.0</code> и несовместимы с Pillow 13.</p>
+<h3 id="4-allowlist-59-advisory-id-pillow">4. Allowlist аудита — 59 advisory-ID Pillow сняты<a class="headerlink" href="#4-allowlist-59-advisory-id-pillow" title="Permanent link">&para;</a></h3>
+<p><code>.security/uv-audit-allowlist.txt</code>: удалены все 59 строк с комментарием
+<code># pillow 12.3.0</code> (Pillow 13.0.0 закрывает их все — список advisory-ID
+Pillow 13.0.0 приведён в <code>docs/releasenotes/13.0.0.rst</code> разделе Security).
+Остаток долга: <strong>40 advisory-ID</strong> (было 99).</p>
+<h3 id="5-pillow-13">5. Адаптация кода под Pillow 13 (единственное поведенческое изменение)<a class="headerlink" href="#5-pillow-13" title="Permanent link">&para;</a></h3>
+<p><code>imageresizeprocessor.py</code>: перед сохранением в PNG mode <code>"I"</code> конвертируется
+в <code>"I;16"</code> (16 бит на канал — ровно то, что делал Pillow 12 обрезанием).
+Без этого 32-битный TIFF падал бы <code>OSError</code> внутри шага.</p>
+<h3 id="6">6. Гейт, который не даёт пину вернуться<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p><code>tests/unit/test_pillow13_upgrade_gate.py</code> (новый, 9 тестов) — проверяет
+<strong>семантику</strong>, а не наличие строки:</p>
+<ul>
+<li>каждый объявленный спецификатор <code>pillow</code> (все extras) допускает 13.0.0 и
+  не допускает 14.0.0;</li>
+<li>нижняя граница <code>streamlit</code> — не ниже 1.66.1 (иначе резолвер может выбрать
+  версию с <code>pillow&lt;13</code>);</li>
+<li><code>uv.lock</code> закрепляет <code>pillow&gt;=13</code> и <code>streamlit&gt;=1.66.1</code>;</li>
+<li><strong>установленный</strong> <code>streamlit</code> действительно разрешает <code>pillow&gt;=13</code>
+  (проверка <code>importlib.metadata</code>, а не догадка);</li>
+<li>установлен Pillow 13.x и содержит весь используемый API;</li>
+<li><code>open_image</code> → resize → save PNG работает на текущем Pillow.</li>
+</ul>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Оставить пин <code>pillow&lt;13</code> и 59 CVE в allowlist.</strong> Отклонено: блокер
+   снят (streamlit 1.66.1 существует и доступен), дальнейшее «принятие риска»
+   не даёт новых оснований — 5 CRIT в разборе изображений закрываются
+   обновлением, а экспозиция уже снижена кодом (ADR-0388).</li>
+<li><strong>Обновить только Pillow, оставив streamlit 1.63.0.</strong> Отклонено: lock
+   неразрешим (<code>streamlit 1.63.0</code> требует <code>pillow&lt;13</code>) — это ровно тот
+   блокер, который закрывает ADR-0385.</li>
+<li><strong>Обновить streamlit «на последнюю» (1.66.1) без фиксации пола.</strong> Отклонено:
+   декларация должна сама исключать несовместимые версии, иначе следующий
+   <code>uv lock --upgrade</code> (или другая среда) вернёт пин.</li>
+<li><strong>Закоммитить lock, полученный через зеркало (URL зеркала, без
+   <code>size</code>/<code>upload-time</code>).</strong> Отклонено: lock перестаёт быть каноническим и
+   не пройдёт <code>uv lock --check</code> в среде с доступным pypi.org; в нём 7848
+   изменённых строк URL вместо 60.</li>
+<li><strong>Правка lock-а вручную без данных PyPI.</strong> Отклонено: без <code>size</code>/
+   <code>upload-time</code> и без проверки структуры решения lock не пройдёт <code>uv lock
+   --check</code> — то есть ровно тот дефект, которого задача требовала избежать.</li>
+<li><strong>Снизить верхнюю границу Pillow до <code>&gt;=13</code> (без <code>&lt;14</code>).</strong> Отклонено:
+   Pillow 14 — major без разобранных breaking changes; <code>streamlit 1.66.1</code>
+   всё равно требует <code>pillow&lt;14</code>, поэтому <code>&lt;14</code> всё равно встанет из
+   транзитивного требования — фиксируем явно.</li>
+<li><strong>Оставить <code>I</code>-mode PNG как есть (падение шага).</strong> Отклонено: 32-битный
+   TIFF — разрешённый вход, а падение с <code>OSError</code> внутри шага хуже
+   явной конвертации в <code>I;16</code>.</li>
+</ol>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong></li>
+<li>закрыты <strong>59 CVE Pillow 12.3.0, из них 5 CRIT</strong> (JFrog/GHSA-*
+    перечислены в <code>docs/releasenotes/13.0.0.rst</code>);</li>
+<li>allowlist аудита похудел на 59 ID (99 → 40);</li>
+<li>класс CWE-787/125 (heap overflow / OOB read/write в декодерах) переведён
+    из «принятого риска» в «закрыто обновлением»;</li>
+<li>пин больше не удерживается транзитивным требованием — зависимость от
+    одного пакета (<code>streamlit</code>) не блокирует security-обновления.</li>
+<li><strong>Негативные / breaking:</strong></li>
+<li><code>streamlit</code> теперь требуется <strong>&gt;= 1.66.1</strong> — более старые окружения
+    (dev-образы, pinned CI-образы) нужно пересобрать; в 95 frontend-импортов
+    streamlit (ADR-0385) изменений API не потребовалось — 1.66.1 — минорная
+    линия 1.6x;</li>
+<li><code>docling-ibm-models</code> и <code>docling-parse</code> обновлены (вынужденно, их
+    <code>pillow&lt;13</code>-пин несовместим с Pillow 13);</li>
+<li>Pillow 13 требует Python <strong>&gt;= 3.11</strong> (проект — 3.14, без изменений);</li>
+<li>32-битный int-исходник (<code>mode "I"</code>) при сохранении в PNG теперь
+    конвертируется в <code>I;16</code> (значения &gt; 65535 обрезаются — как и в Pillow 12).</li>
+<li><strong>Осталось за владельцем:</strong></li>
+<li>подтвердить lock в среде с доступным pypi.org (см. «Проверка»): команды
+    <code>uv lock --check</code> и <code>uv sync --all-extras</code> должны пройти без сети к
+    зеркалу; расхождение возможно только в метаданных <code>size</code>/<code>upload-time</code>
+    новых файлов, если они успели измениться на PyPI (файлы иммутабельны);</li>
+<li>пересмотреть allowlist форматов изображений (<code>ALLOWED_IMAGE_FORMATS</code>) —
+    часть парсерных CVE после 13.0.0 ослабляет необходимость отклонять
+    часть форматов (это отдельная задача, ADR-0388 T3-O2).</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># гейт зависимостей (был красный: 5 failed → зелёный: 9 passed)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/test_pillow13_upgrade_gate.py<span class="w"> </span>-q
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># image-тесты на Pillow 13.0.0</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/utils/test_image_safety.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span>tests/unit/dsl/engine/processors/rpa/operations/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span>tests/unit/services/ai/rag/multimodal/<span class="w"> </span>-q
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># → 222 passed</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># lock согласован с pyproject</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>uv<span class="w"> </span>lock<span class="w"> </span>--check<span class="w"> </span>--offline<span class="w">        </span><span class="c1"># exit 0 (сверка с кэшем индекса pypi.org)</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="c1"># в среде с доступным pypi.org (владелец)</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>uv<span class="w"> </span>lock<span class="w"> </span>--check<span class="w">                  </span><span class="c1"># ожидается exit 0</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras<span class="w">             </span><span class="c1"># pillow 13.0.0 + streamlit 1.66.1</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>uv<span class="w"> </span>audit<span class="w"> </span>--frozen<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>pillow<span class="w">   </span><span class="c1"># ожидается пусто</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="c1"># гейты репозитория</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>src/backend/dsl/engine/processors/rpa/operations/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span>tests/unit/test_pillow13_upgrade_gate.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span>tests/unit/dsl/engine/processors/rpa/operations/test_imageresizeprocessor.py
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">   </span><span class="c1"># 0</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">          </span><span class="c1"># 41</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>.venv/bin/python<span class="w"> </span>tools/checks/mypy_budget.py<span class="w">             </span><span class="c1"># бюджет 30</span>
+</span></code></pre></div>
+<p>Фактические результаты (2026-11-02, <code>.venv</code> с Pillow 13.0.0 / streamlit 1.66.1):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>tests/unit/test_pillow13_upgrade_gate.py            9 passed
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>image-тесты (safety + RPA + multimodal)            222 passed
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>uv lock --check --offline                          exit 0
+</span></code></pre></div>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0385</strong> (A5) — пин Pillow и блокер <code>streamlit</code>: этот ADR <strong>закрывает</strong>
+  A5 — блокер снят обновлением streamlit до 1.66.1.</li>
+<li><strong>ADR-0388</strong> — снижение экспозиции в коде (единая точка загрузки) и
+  owner-задача T3-O1: T3-O1 выполнена в объёме «обновить streamlit → снять пин
+  → прогнать image-тесты»; T3-O2 (вынос лимита в настройки) остаётся
+  отдельной задачей.</li>
+<li><strong>ADR-0374</strong> — обновления RPA-зависимостей и работа с allowlist advisory:
+  59 Pillow-ID сняты из того же allowlist'а.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

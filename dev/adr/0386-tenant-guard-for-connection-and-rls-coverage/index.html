@@ -1,0 +1,1735 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0386 — Tenant-guard для Connection.execute и RLS на всех tenant-таблицах - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0386-tenant-guard-connectionexecute-rls-tenant-" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0386 — Tenant-guard для Connection.execute и RLS на всех tenant-таблицах
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Connection — привилегированный путь, зафиксированный контрактом
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-rls-tenant-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. RLS на всех tenant-таблицах (новая миграция)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-apptenant_id-orm-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. app.tenant_id ставится там же, где ORM-фильтр
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-rls-defense-in-depth-apptenant_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RLS — defense-in-depth, приложение обязано задавать app.tenant_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0386-tenant-guard-connectionexecute-rls-tenant-">ADR-0386 — Tenant-guard для <code>Connection.execute</code> и RLS на всех tenant-таблицах<a class="headerlink" href="#adr-0386-tenant-guard-connectionexecute-rls-tenant-" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-29, wave 17, кластер T1 — «TENANT-GUARD ДЛЯ CONNECTION.execute + RLS НА ВСЕХ TENANT-ТАБЛИЦАХ»)</li>
+<li>Дата: 2026-10-29</li>
+<li><strong>Затрагивает</strong>:</li>
+<li><code>src/backend/core/tenancy/sqlalchemy_filter.py</code></li>
+<li><code>src/backend/infrastructure/database/tenant_filter.py</code> (shim → canonical)</li>
+<li><code>src/backend/infrastructure/database/migrations/versions/2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables.py</code> (новая миграция)</li>
+<li><code>tests/unit/core/tenancy/test_tenant_rls_session_scope.py</code></li>
+<li><code>tests/unit/core/tenancy/test_connection_execute_gate.py</code></li>
+<li><code>tests/unit/infrastructure/database/test_rls_all_tenant_tables.py</code></li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0383 (fail-closed guard для raw SQL на уровне ORM-сессии)</li>
+<li>ADR-0347 (tenant-изоляция на границе), ADR-0345 (ownership-семантика tenant_id)</li>
+<li>ADR-0382 / ADR-0380 (валидация SQL в DSL-процессорах)</li>
+<li><strong>Вне зоны (нужны чужие файлы)</strong>:</li>
+<li><code>src/backend/infrastructure/database/rls_listener.py</code> — ставит <code>app.tenant_id</code>
+    под feature-flag'ом <code>rls_postgres_enforce</code>; после этого ADR каноническая
+    установка живёт в ORM-фильтре (без флага). При включённом флаге SET
+    выполняется дважды (идемпотентно) — унификация вынесена за пределы
+    волны 17.</li>
+<li><code>src/backend/infrastructure/messaging/dlq/inbox_writer.py</code>,
+    <code>src/backend/services/scheduler/*</code>,
+    <code>src/backend/infrastructure/resilience/snapshot_job.py</code> — фоновые и
+    привилегированные пути вне tenant-контекста; после появления
+    tenant-скоупа (или перехода на роль с BYPASSRLS) их можно включить в
+    RLS (см. «Последствия»).</li>
+<li><code>src/backend/dsl/engine/processors/components/databasequeryprocessor.py</code> —
+    DSL-процессор «сырой SQL» намеренно обходит tenant-guard; разбор
+    (на уровне профиля БД / capability) — вне зоны wave 17.</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Свип wave 17 нашёл два связанных дефекта tenant-изоляции.</p>
+<ol>
+<li><strong>[high] <code>Connection.execute(text(...))</code> — привилегированный путь мимо
+   guard'а.</strong> Tenant-guard живёт в session-level событии <code>do_orm_execute</code>
+   (<code>core/tenancy/sqlalchemy_filter.py</code>). <code>Connection.execute(text(...))</code>
+   идёт на Core-уровень, это событие его не видит — ORM-фильтр и
+   fail-closed raw-SQL guard (ADR-0383) не применяются. Реальные вызовы в
+   <code>src/</code>: <code>infrastructure/cdc/poll_backend.py:207</code>,
+   <code>infrastructure/clients/external/cdc/strategies.py:304,327,624,640</code>,
+   <code>infrastructure/resilience/components/database_chain.py:124</code>,
+   <code>infrastructure/database/pool_warmup.py:267</code>,
+   <code>plugins/composition/setup_infra/pools.py:51</code>. Это инфраструктурные
+   пути (CDC — отдельный профиль/подписка, warmup — <code>SELECT 1</code>, chain —
+   внутренний retry-обход), не бизнес-запросы, но контракт «<code>Connection</code> —
+   привилегированный путь» нигде не был зафиксирован и не проверялся.
+   Проверка бизнес-слоя (<code>dsl/</code>, <code>services/</code>) показала три вызова:
+   <code>dsl/engine/processors/components/databasequeryprocessor.py:89</code>
+   (произвольный SQL с валидацией), <code>dsl/engine/processors/ml_inference.py:369</code>
+   (transactional outbox — таблица <code>outbox_messages</code> без <code>tenant_id</code>) и
+   <code>dsl/engine/processors/storage_ext.py:195</code> (time-series writer — таблица
+   без <code>tenant_id</code>).</li>
+<li><strong>[high] RLS — только на трёх таблицах.</strong> Миграция
+   <code>2026_05_22_1000-f2a3b4c5d6e7_s21_rls_workflow_instance.py</code> (+ S21 W8)
+   включила RLS для <code>workflow_instances</code>, <code>workflow_state</code> и
+   <code>rule_engine_rulesets</code>, тогда как колонка <code>tenant_id</code> к этому моменту
+   была у одиннадцати таблиц (<code>orders</code>, <code>users</code>, <code>files</code>, <code>dsl_snapshots</code>,
+   <code>workflow_events</code>, <code>orderkinds</code> — миграции S89/S91/S92/S101/S171;
+   <code>scheduler_run_history</code> — ADR-0346; <code>dlq_inbox</code> — FW1;
+   <code>audit_log_immutable</code> — append-only аудит). Частичное покрытие даёт
+   ложное чувство защиты: RLS как defense-in-depth работает только там,
+   где политика реально есть.</li>
+</ol>
+<p>Дополнительно: RLS-политики читают <code>current_setting('app.tenant_id', true)</code>,
+а значение выставлялось только feature-flag'ом <code>rls_postgres_enforce</code>
+(<code>infrastructure/database/rls_listener.py</code>). То есть при выключенном флаге
+включённая RLS отсекала бы все tenant-строки — приложение обязано задавать
+<code>app.tenant_id</code> всегда, а не «по флагу».</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-connection">1. <code>Connection</code> — привилегированный путь, зафиксированный контрактом<a class="headerlink" href="#1-connection" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Connection.execute(text(...))</code> разрешён <strong>только инфраструктуре</strong>.
+  Бизнес-слой (<code>src/backend/dsl/**</code>, <code>src/backend/services/**</code>) обязан
+  использовать <code>Session</code> — ORM-путь фильтруется, session-level raw SQL
+  проходит fail-closed guard'ом ADR-0383.</li>
+<li>Осознанно привилегированные callsites (перечень в этом ADR):</li>
+<li>CDC — <code>infrastructure/cdc/poll_backend.py:207</code>,
+    <code>infrastructure/clients/external/cdc/strategies.py:304,327,624,640</code>:
+    собственный профиль БД / подписка на лог транзакций, tenant-скоуп не
+    применяется;</li>
+<li><code>infrastructure/database/pool_warmup.py:267</code> и
+    <code>plugins/composition/setup_infra/pools.py:51</code> — прогрев пула, <code>SELECT 1</code>;</li>
+<li><code>infrastructure/resilience/components/database_chain.py:124</code> — внутренний
+    retry-обход (chain переподключается к БД мимо сессии).</li>
+<li>Контракт зафиксирован в docstring
+  <code>core/tenancy/sqlalchemy_filter.py</code> и проверяется гейтом
+  <code>tests/unit/core/tenancy/test_connection_execute_gate.py</code>: AST-скан
+  <code>dsl/**</code> + <code>services/**</code> ищет <code>*.execute(text(...))</code> у получателя, не
+  являющегося сессией. Найденные вызовы обязаны быть в allowlist-базе
+  гейта с обоснованием; новый неallowlisted-вызов роняет тест.</li>
+</ul>
+<h3 id="2-rls-tenant-">2. RLS на всех tenant-таблицах (новая миграция)<a class="headerlink" href="#2-rls-tenant-" title="Permanent link">&para;</a></h3>
+<p><code>2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables</code> включает RLS +
+<code>FORCE ROW LEVEL SECURITY</code> + политику для всех tenant-таблиц:
+<code>workflow_instances</code>, <code>workflow_state</code>, <code>rule_engine_rulesets</code>, <code>orders</code>,
+<code>users</code>, <code>files</code>, <code>dsl_snapshots</code>, <code>workflow_events</code>, <code>orderkinds</code>.</p>
+<ul>
+<li>Политика: <code>tenant_id = current_setting('app.tenant_id', true)</code>; для
+  nullable <code>tenant_id</code> (<code>rule_engine_rulesets</code>) — <code>tenant_id IS NULL OR ...</code>
+  (глобальные строки остаются видимыми, как в политике S21). <code>USING</code> и
+  <code>WITH CHECK</code> совпадают, поэтому глобальная строка проходит и на запись.</li>
+<li>PostgreSQL-only: на других диалектах — no-op с комментарием.</li>
+<li>Идемпотентно: <code>DO $$ ... IF EXISTS (information_schema) ... $$</code> —
+  отсутствующие в установке extension-таблицы пропускаются; legacy-политики
+  S21 (<code>tenant_isolation_wfi</code> и др.) удаляются, чтобы на таблице не
+  осталось двух политик.</li>
+<li>Осознанно <strong>вне</strong> RLS (см. <code>EXCLUDED_TABLES</code> миграции):
+  <code>audit_log_immutable</code> (append-only аудит, запись из системного контура),
+  <code>dlq_inbox</code> (фоновая запись DLQ вне tenant-контекста),
+  <code>scheduler_run_history</code> (scheduler работает вне tenant-контекста,
+  <code>tenant_id</code> опционален). Для последних двух — follow-up: связать
+  tenant-скоуп в writer'е/scheduler'е, затем включить RLS.</li>
+</ul>
+<h3 id="3-apptenant_id-orm-">3. <code>app.tenant_id</code> ставится там же, где ORM-фильтр<a class="headerlink" href="#3-apptenant_id-orm-" title="Permanent link">&para;</a></h3>
+<p>В <code>core/tenancy/sqlalchemy_filter.py</code> добавлено session-событие
+<code>after_begin</code> → <code>_set_tenant_scope_on_begin</code>: при активном tenant-контексте
+выполняется <code>SELECT set_config('app.tenant_id', :tenant_id, true)</code>
+(bind-параметр — SQL-инъекция невозможна; <code>true</code> — transaction-local,
+значение не наследуется следующей транзакцией). PostgreSQL-only; ошибка SET
+логируется warning'ом и не роняет запрос. Так RLS работает независимо от
+feature-флага <code>rls_postgres_enforce</code>.</p>
+<h3 id="4-rls-defense-in-depth-apptenant_id">4. RLS — defense-in-depth, приложение обязано задавать <code>app.tenant_id</code><a class="headerlink" href="#4-rls-defense-in-depth-apptenant_id" title="Permanent link">&para;</a></h3>
+<p>ORM-фильтр — первый рубеж, RLS — второй. Если <code>app.tenant_id</code> не задан,
+<code>current_setting('app.tenant_id', true)</code> возвращает <code>NULL</code>: strict-политики
+не пропустят ни одной строки (fail-closed), а global-политики
+(<code>tenant_id IS NULL OR ...</code>) пропустят глобальные строки. Поэтому
+<strong>приложение обязано задавать <code>app.tenant_id</code> в каждой транзакции</strong> —
+иначе tenant-скоуп не обеспечен (либо пустой результат, либо видимость
+глобальных строк).</p>
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Расширить guard на Core-уровень (<code>ConnectionEvents.before_execute</code>).</strong>
+   Отклонено: безопасная автоподстановка <code>tenant_id</code> в произвольный SQL
+   невозможна (CTE/UNION/subquery — как в ADR-0383), а fail-closed на
+   Core-уровне заблокировал бы легитимные инфраструктурные вызовы.
+   Выбрана явная привилегированность + проверяемый гейт.</li>
+<li><strong>Фасад <code>GuardedConnection</code> вместо прямого <code>Connection</code>.</strong> Отклонено:
+   один implementation — лишняя абстракция (YAGNI); инфраструктурные
+   вызовы и так единичны и перечислены.</li>
+<li><strong>Оставить RLS на трёх таблицах S21.</strong> Отклонено: частичное покрытие —
+   ложная защита; defense-in-depth либо есть, либо нет.</li>
+<li><strong>Включить RLS также для <code>dlq_inbox</code> и <code>scheduler_run_history</code>.</strong>
+   Отклонено: оба пишутся фоновым кодом вне tenant-контекста — <code>WITH
+   CHECK</code> отклонил бы tenant-tagged записи, а чтение скрыло бы per-tenant
+   строки (риск двойного исполнения тика scheduler'а). Вместо этого —
+   явное исключение с follow-up.</li>
+<li>**<code>SET LOCAL app.tenant_id = '&lt;literal&gt;'.** Отклонено: literal —
+   SQL-инъекция;</code>set_config<code>с bind-параметром безопасен и dialect-agnostic
+   (в отличие от</code>exec_driver_sql<code>с</code>%s`, который несовместим с asyncpg).</li>
+<li><strong>Выставлять <code>app.tenant_id</code> только под feature-флагом (как сейчас в
+   <code>rls_listener</code>).</strong> Отклонено: после включения RLS на всех таблицах
+   фича-флаг стал бы «рубильником» tenant-изоляции.</li>
+</ol>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> привилегированность <code>Connection</code> объявлена и проверяется
+  гейтом (новые обходы в бизнес-слое роняют CI); RLS покрывает все
+  tenant-таблицы, а не три из одиннадцати; <code>app.tenant_id</code> ставится
+  независимо от feature-флага; состав списка tenant-таблиц проверяется
+  тестом, выводящим список из миграций — новая tenant-таблица не может
+  остаться без RLS «молча».</li>
+<li><strong>Негативные / breaking:</strong> на PostgreSQL запрос к tenant-таблице вне
+  tenant-контекста возвращает 0 строк (fail-closed) — это ожидаемо, но
+  фоновые процессы обязаны работать вне tenant-скоупа только с
+  неtenant-ными таблицами; legacy-политики S21 заменены каноническими
+  (<code>tenant_isolation_&lt;table&gt;</code>) — при откате миграции они восстанавливаются;
+  на каждую транзакцию в PostgreSQL добавляется один round-trip (<code>SET</code>).</li>
+<li><strong>Привилегированные читатели:</strong> snapshot-job (PG → SQLite, реплицирует
+  <code>orderkinds</code>/<code>users</code>/<code>orders</code>) читает таблицы через Core-<code>Connection</code> вне
+  tenant-контекста — с включённой RLS он получит 0 строк вместо данных.
+  По контракту S21 такие операции (миграции, backup/snapshot) выполняются
+  ролью с <code>BYPASSRLS</code> (<code>app_migrator</code>) либо внутри tenant-скоупа. Правка
+  <code>infrastructure/resilience/snapshot_job.py</code> и его конфигурации — вне зоны
+  wave 17 (зафиксировано как follow-up).</li>
+<li><strong>Дублирование:</strong> при включённом <code>rls_postgres_enforce</code> значение
+  выставляется дважды — старым <code>rls_listener</code> и новым session-event
+  (идемпотентно, но лишний round-trip). Унификация — вне зоны wave 17.</li>
+<li><strong>Не выполнено (вне зоны):</strong> разбор DSL-процессора «сырой SQL»
+  (<code>databasequeryprocessor</code>), tenant-скоуп в DLQ-writer'е и scheduler'е,
+  унификация с <code>rls_listener</code>.</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>tests/unit/core/tenancy/test_tenant_rls_session_scope.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span>tests/unit/core/tenancy/test_connection_execute_gate.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span>tests/unit/infrastructure/database/test_rls_all_tenant_tables.py<span class="w"> </span>-q
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/tenancy<span class="w"> </span>tests/unit/infrastructure/database<span class="w"> </span>-q
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>.venv/bin/ruff<span class="w"> </span>check<span class="w"> </span>src/backend/core/tenancy/sqlalchemy_filter.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span>src/backend/infrastructure/database/tenant_filter.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span>src/backend/infrastructure/database/migrations/versions/2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables.py
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">      </span><span class="c1"># 0</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">             </span><span class="c1"># 41 (без новых)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>src<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span></code></pre></div>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-0383</strong> — базовый fail-closed guard для raw SQL: настоящий ADR
+  достраивает его до Core-уровня (контракт привилегированности + гейт) и
+  до уровня БД (RLS).</li>
+<li><strong>ADR-0347</strong> — tenant-изоляция на границе: <code>app.tenant_id</code> ставится из
+  того же tenant-контекста, что и ORM-фильтр.</li>
+<li><strong>ADR-0345</strong> — ownership-семантика <code>tenant_id</code> в <code>scheduler_run_history</code>:
+  таблица исключена из RLS до появления tenant-скоупа в scheduler'е.</li>
+<li><strong>ADR-0382 / ADR-0380</strong> — валидация SQL в DSL: привилегированные вызовы
+  в DSL допустимы только там, где SQL валидируется и таблица не является
+  tenant-таблицей.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

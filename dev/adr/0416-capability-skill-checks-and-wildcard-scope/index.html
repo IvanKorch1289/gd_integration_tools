@@ -1,0 +1,2019 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0416 — Capability-проверка скиллов, честный core-baseline и отказ от wildcard-scope - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0416-capability-core-baseline-wildcard-scope" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0416 — Capability-проверка скиллов, честный core-baseline и отказ от wildcard-scope
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-high-capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дефект 1 (high) — capability скиллов не проверялись никогда
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-medium-core-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дефект 2 (medium) — флаг core-baseline обходился
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-medium-blanket-scope-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дефект 3 (medium) — blanket-scope в baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-capability-fail-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Capability скиллов проверяются через гейт (fail-closed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-core-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Core-baseline подчиняется флагу
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-blanket-scope-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Blanket-scope в baseline убран
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline-21-capability-77" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что осталось объявленным в baseline (21 capability из 77)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Что осталось объявленным в baseline (21 capability из 77)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#baseline-56-capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исключены из baseline (56 capability)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Последствия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Позитивные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Негативные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нейтрально
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытые owner-задачи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0416-capability-core-baseline-wildcard-scope">ADR-0416 — Capability-проверка скиллов, честный core-baseline и отказ от wildcard-scope<a class="headerlink" href="#adr-0416-capability-core-baseline-wildcard-scope" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02)</li>
+<li>Автор: wave-24, кластер F1 (мультироевой аудит, волна 24)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/core/ai/skill_registry.py</code>,</li>
+<li><code>src/backend/core/security/capabilities/runtime_resolver.py</code>,</li>
+<li><code>src/backend/core/security/capabilities/core_declarations.py</code>,</li>
+<li><code>src/backend/core/security/capabilities/gate/__init__.py</code>,</li>
+<li><code>tests/unit/core/ai/test_skill_registry_capability_gate.py</code>,</li>
+<li><code>tests/unit/core/security/capabilities/test_core_baseline_scope.py</code>,</li>
+<li><code>tests/unit/core/security/capabilities/test_runtime_resolver.py</code>,</li>
+<li><code>tests/unit/services/rpa/test_core_capabilities.py</code></li>
+<li><strong>Связан с</strong>:</li>
+<li>ADR-0366 — runtime-резолвер capability-гейта (§2 — правило namespace,
+    §4 — feature-флаги rollout'а);</li>
+<li>ADR-044 — <code>CapabilityGate</code>, <code>CapabilityRef</code>, vocabulary, matchers scope'а;</li>
+<li>ADR-0078 — синтаксис декларации capability (<code>[[capabilities]] name + scope</code>);</li>
+<li>ADR-0393 / ADR-0397 — fail-closed DB-гейт и подсказки при отказе;</li>
+<li>ADR-0069 — <code>SkillRegistry</code> V11.2 (TOML-манифест skill'ов).</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Мультироевой аудит (волна 24) нашёл три дефекта в capability-контуре. Все
+три — <strong>fail-open</strong> по природе: контроль либо не выполнялся вовсе, либо
+выдавал доступ шире, чем предполагала модель.</p>
+<h3 id="1-high-capability">Дефект 1 (high) — capability скиллов не проверялись никогда<a class="headerlink" href="#1-high-capability" title="Permanent link">&para;</a></h3>
+<p><code>SkillRegistry.invoke()</code> искал символ <code>_global_capability_check</code> в
+<code>src/backend/core/plugin_runtime/sandbox.py</code>. Такого символа в проекте
+<strong>нет</strong> (проба аудита: <code>has _global_capability_check: False</code>), а блок
+проверки был обёрнут в <code>try/except ImportError</code> с <code>pass</code> — то есть
+исполнялся как no-op. <code>SkillSpec.capabilities</code>, объявленные в
+<code>plugin.toml::[[skill]]</code>, <strong>не проверялись ни разу</strong>: skill с
+недекларированной capability выполнялся как ни в чём не бывало. Это прямое
+нарушение контракта <code>core/ai/skill_registry.py</code> (docstring: «SkillRegistry
+intercepts <code>invoke()</code> и проверяет каждое имя из <code>SkillSpec.capabilities</code>
+через <code>CapabilityGate.check</code>»).</p>
+<h3 id="2-medium-core-baseline">Дефект 2 (medium) — флаг core-baseline обходился<a class="headerlink" href="#2-medium-core-baseline" title="Permanent link">&para;</a></h3>
+<p>ADR-0366 §2 определяет namespace-резолвер так: <code>route_id</code> роута → иначе
+fallback <code>"core"</code>, но <strong>только</strong> при <code>dsl_capability_core_baseline_enabled
+is True</code> <strong>и</strong> <code>capability ∈ CORE_CAPABILITIES</code>. Однако
+<code>runtime_resolver.resolve_plugin()</code> проверял ветку
+<code>gate.has_declaration(request.plugin, capability)</code> <strong>до</strong> флага, а в
+baseline-декларациях capability «core» были объявлены <strong>всегда</strong>. Итог:
+<code>resolver("core", "rpa.browser.launch")</code> → <code>allowed=True</code> при
+<code>dsl_capability_core_baseline_enabled: false</code> — то есть в prod/staging
+(где флаг выключен сознательно, «least privilege») baseline-доступ к
+capability ядра был открыт всегда.</p>
+<h3 id="3-medium-blanket-scope-baseline">Дефект 3 (medium) — blanket-scope в baseline<a class="headerlink" href="#3-medium-blanket-scope-baseline" title="Permanent link">&para;</a></h3>
+<p><code>core_capability_refs()</code> объявлял <strong>77</strong> capability со scope <code>"**"</code> сразу
+для namespace'ов <code>core</code>, <code>system</code> и <code>ai-agent</code>. Wildcard-scope означал, что
+scope-проверка была отключена: любая декларированная capability принимала
+<strong>любой</strong> запрошенный scope. Пробы аудита (все — <code>namespace = "system"</code>):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>system.check("fs.read", "/etc/shadow")                    -&gt; ALLOWED
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>system.check("net.outbound", "evil.internal.example")      -&gt; ALLOWED
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>system.check("storage.read", "tenant-a/private/secret.txt")-&gt; ALLOWED
+</span></code></pre></div>
+<p>Последствие видно в проде: <code>StorageFacade</code> создаётся в composition root с
+<code>plugin="system"</code> (<code>plugins/composition/service_setup.py:156</code>) и проверяет
+<code>storage.read</code> по <strong>ключу объекта</strong> (<code>services/storage/facade.py:197</code>) — с
+<code>scope="**"</code> проверка проходила для любого ключа, включая ключи чужого
+тенанта. То же для <code>fs.read</code> (AI-слой), <code>net.outbound</code> (хост), <code>rpa.*</code>
+(путь/цель операции).</p>
+<p>Проблема не сводится к «широкому scope»: <code>scope="**"</code> — это
+<strong>декоративная</strong> декларация. Она не ограничивает ничего и не может быть
+ограничена, потому что объявляет capability сразу для всех namespace'ов
+платформы — включая те, где вызывающий подставляет свой, произвольный
+resource.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-capability-fail-closed">1. Capability скиллов проверяются через гейт (fail-closed)<a class="headerlink" href="#1-capability-fail-closed" title="Permanent link">&para;</a></h3>
+<p><code>SkillRegistry.invoke()</code> теперь вызывает
+<code>_check_skill_capabilities(skill)</code>:</p>
+<ul>
+<li>гейт берётся из process-wide singleton <code>get_capability_gate()</code>
+  (тот же, что у <code>agent_dsl</code>, <code>CapabilityFacade</code> и <code>plugin_loader</code>);</li>
+<li><strong>namespace</strong> — плагин-владелец skill'а (<code>plugin.toml::name</code>, читается в
+  <code>from_toml_manifest</code> и хранится в <code>SkillRegistry._skill_plugins</code>);</li>
+<li><strong>capability/scope</strong> разбираются по vocabulary гейта: строка
+  <code>"db.read.orders"</code> → capability <code>db.read</code> + scope <code>orders</code> (если capability
+  известна vocabulary, scope не уточняется); неизвестное имя уходит в гейт
+  как есть и отклоняется с <code>CapabilityNotFoundError</code>;</li>
+<li><strong>недоступность гейта → DENY</strong> (<code>PermissionError</code>, «fail-closed»), а не
+  «пропустить проверку»;</li>
+<li>отказ фиксируется audit-событием <code>capability.check</code> (<code>outcome="denied"</code>,
+  в details — skill_id, capability, plugin, причина).</li>
+</ul>
+<p>Мёртвый блок с <code>_global_capability_check</code> удалён. Заодно в этом файле
+логирование переведено на <code>get_logger</code> (были прямые <code>logging.getLogger</code>
+вызовы).</p>
+<h3 id="2-core-baseline">2. Core-baseline подчиняется флагу<a class="headerlink" href="#2-core-baseline" title="Permanent link">&para;</a></h3>
+<p><code>resolve_plugin()</code> больше <strong>не</strong> отдаёт namespace <code>"core"</code> по факту
+декларации в гейте: ветка <code>has_declaration(...)</code> применяется только к
+namespace'ам, отличным от <code>"core"</code>. Fallback <code>"core"</code> достигается только
+при <code>dsl_capability_core_baseline_enabled is True</code> и
+<code>capability ∈ CORE_CAPABILITIES</code> — буквально по ADR-0366 §2.</p>
+<p>Сам baseline-grant переехал в резолвер: если namespace'ом выбран <code>"core"</code>,
+решение выдаётся самим резолвером (причина <code>core_baseline</code>), потому что
+core-baseline означает «ядро использует свою capability», а не «доступ к
+ресурсу». Tenant-атрибуция (ADR-0366 §3) при этом сохранена: запрос без
+tenant → <code>tenant_missing</code> → DENY.</p>
+<h3 id="3-blanket-scope-baseline">3. Blanket-scope в baseline убран<a class="headerlink" href="#3-blanket-scope-baseline" title="Permanent link">&para;</a></h3>
+<p><code>core_declarations.py</code> разделён на две части:</p>
+<ul>
+<li><code>CORE_CAPABILITIES</code> (77 имён) — <strong>не изменился</strong>: список отвечает на
+  вопрос «какие capability принадлежат ядру» и используется резолвером для
+  выбора fallback-namespace;</li>
+<li><code>CORE_CAPABILITY_SCOPES</code> — <strong>явные</strong> scope для capability, которые ядро
+  выдаёт самостоятельно;</li>
+<li><code>RESOURCE_SCOPED_CAPABILITIES</code> — capability, <strong>исключённые</strong> из
+  baseline: их scope задаёт вызывающий (путь, host, ключ объекта, алиас
+  БД, namespace кэша, URI секрета, путь/цель RPA-операции) и статически
+  не выражается. Их объявляет <strong>владелец ресурса</strong> — роут
+  (<code>[[route.capabilities]]</code>) или плагин (<code>[[capabilities]]</code>), как требуют
+  ADR-0078 / ADR-044.</li>
+</ul>
+<p>Wildcard <code>"**"</code> в декларациях ядра не осталось <strong>ни в одном</strong> namespace'е
+(<code>core</code>, <code>system</code>, <code>ai-agent</code>).</p>
+<h2 id="baseline-21-capability-77">Что осталось объявленным в baseline (21 capability из 77)<a class="headerlink" href="#baseline-21-capability-77" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Scope</th>
+<th>Почему такой scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent.run</code></td>
+<td><code>*</code></td>
+<td>идентификатор workflow'а (односегментный)</td>
+</tr>
+<tr>
+<td><code>ai.invoke</code></td>
+<td><code>*</code></td>
+<td>идентификатор workflow'а</td>
+</tr>
+<tr>
+<td><code>ai.memory.read</code></td>
+<td><code>*</code></td>
+<td>namespace памяти</td>
+</tr>
+<tr>
+<td><code>ai.memory.write</code></td>
+<td><code>*</code></td>
+<td>namespace памяти</td>
+</tr>
+<tr>
+<td><code>ai.tool.dispatch</code></td>
+<td><code>*</code></td>
+<td>идентификатор tool'а</td>
+</tr>
+<tr>
+<td><code>mcp.call</code></td>
+<td><code>*</code></td>
+<td>идентификатор MCP-инструмента</td>
+</tr>
+<tr>
+<td><code>skill.invoke</code></td>
+<td><code>*</code></td>
+<td>идентификатор skill'а</td>
+</tr>
+<tr>
+<td><code>pii.tokenize.reversible</code></td>
+<td><code>*</code></td>
+<td>domain-id PII (banking/hr/medical)</td>
+</tr>
+<tr>
+<td><code>pii.tokenize.reversible.agent_actions</code></td>
+<td><code>*</code></td>
+<td>domain-id PII</td>
+</tr>
+<tr>
+<td><code>pii.tokenize.reversible.agent_tools</code></td>
+<td><code>*</code></td>
+<td>domain-id PII</td>
+</tr>
+<tr>
+<td><code>web_search.perplexity.invoke</code></td>
+<td><code>*</code></td>
+<td>идентификатор провайдера</td>
+</tr>
+<tr>
+<td><code>web_search.tavily.invoke</code></td>
+<td><code>*</code></td>
+<td>идентификатор провайдера</td>
+</tr>
+<tr>
+<td><code>data.export</code></td>
+<td><code>*</code></td>
+<td>идентификатор операции/формата</td>
+</tr>
+<tr>
+<td><code>event.publish</code></td>
+<td><code>*</code></td>
+<td>идентификатор операции</td>
+</tr>
+<tr>
+<td><code>llm.stream</code></td>
+<td><code>*</code></td>
+<td>идентификатор операции</td>
+</tr>
+<tr>
+<td><code>security.waf.check</code></td>
+<td><code>*</code></td>
+<td>идентификатор операции</td>
+</tr>
+<tr>
+<td><code>workflow.convert.format</code></td>
+<td><code>*</code></td>
+<td>идентификатор формата</td>
+</tr>
+<tr>
+<td><code>workflow.subprocess.invoke</code></td>
+<td><code>*</code></td>
+<td>идентификатор операции</td>
+</tr>
+<tr>
+<td><code>fs.write</code></td>
+<td><code>workspace.*</code></td>
+<td>scope записи — <code>workspace.&lt;session_id&gt;</code> (<code>core/ai/fs_facade.py:213</code>)</td>
+</tr>
+<tr>
+<td><code>code.execute</code></td>
+<td><code>workspace.*</code></td>
+<td>scope sandbox'а — <code>workspace.&lt;session_id&gt;</code> (<code>infrastructure/ai/e2b_sandbox.py:86</code>)</td>
+</tr>
+<tr>
+<td><code>fs.read</code></td>
+<td><code>&lt;repo_root&gt;/**</code></td>
+<td>корень репозитория — та же политика, что <code>allowed_read_roots</code> у <code>AIFsFacade</code> (читать проект — можно, читать систему — нельзя)</td>
+</tr>
+</tbody>
+</table>
+<p>Односегментный glob <code>"*"</code> — соглашение проекта для «любой идентификатор
+операции» (ср. <code>routes/osint_agent/route.toml</code>: <code>ai.invoke</code> scope=<code>"*"</code>).
+Многосегментные идентификаторы (skill_id вида <code>credit.score.calculate</code>)
+требуют явной декларации владельцем — baseline их не выдаёт.</p>
+<h3 id="baseline-56-capability">Исключены из baseline (56 capability)<a class="headerlink" href="#baseline-56-capability" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>storage.read</code>, <code>storage.write</code>, <code>storage.presign</code> — scope = ключ объекта;</li>
+<li><code>net.inbound</code>, <code>net.outbound</code> — scope = endpoint/host;</li>
+<li><code>db.read</code>, <code>db.write</code>, <code>db.execute_procedure</code> — scope = алиас ресурса
+  (<code>ExactAliasMatcher</code>, точное совпадение);</li>
+<li><code>cache.read</code>, <code>cache.write</code> — scope = namespace кэша;</li>
+<li><code>secret.read</code> — scope = URI/имя секрета;</li>
+<li><code>fs.watch</code> — scope = наблюдаемый каталог;</li>
+<li><code>message.claim_check.store</code>, <code>workflow.claim_check.store</code>,
+  <code>workflow.continue_as_new.request</code> — scope = идентификатор сообщения/workflow;</li>
+<li><code>rpa.*</code> (41 capability) — scope = путь/цель операции (файл, URL,
+  селектор, команда, артефакт).</li>
+</ul>
+<p>Каждая capability из <code>CORE_CAPABILITIES</code> теперь либо объявлена в baseline с
+явным scope, либо явно отнесена к resource-scoped (инвариант проверяется
+тестом <code>test_core_capabilities_classification_is_exhaustive</code>).</p>
+<h2 id="_3">Альтернативы (отклонённые)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>(а) Оставить blanket-scope у platform-идентичностей.</strong> Отклонено: это
+  и есть дефект — scope-проверка не выполняется, а <code>StorageFacade</code> под
+  plugin <code>"system"</code> читает любой ключ.</li>
+<li><strong>(б) Сузить scope конкретными путями/хостами в самом baseline.</strong> Отклонено:
+  baseline объявляет capability сразу для трёх namespace'ов, а scope
+  вызывающих (ключ объекта, host, алиас БД) задаёт <strong>вызывающий</strong>.
+  Статический glob здесь — фикция: он не ограничивает ресурс, а лишь
+  создаёт иллюзию ограничения.</li>
+<li><strong>(в) Оставить blanket, но закрыть namespace'ы <code>system</code>/<code>ai-agent</code>.</strong>
+  Отклонено: <code>core</code> — тоже платформенная идентичность (в неё ходит
+  <code>OutboundHttpClient</code>), и в ней blanket означал бы то же самое.</li>
+<li><strong>(г) Убрать baseline целиком (пустая декларация).</strong> Отклонено: тогда
+  core-baseline (флаг <code>dsl_capability_core_baseline_enabled</code>) теряет смысл,
+  а процессоры, не объявляющие capability у роута, получают blanket-deny
+  даже при явно открытом baseline. Реализовано мягче: baseline-grant
+  переехал в резолвер и открывается <strong>явным</strong> флагом.</li>
+<li><strong>(д) Добавить отдельный feature-флаг «строгий baseline».</strong> Отклонено:
+  конфиг-лишние ключи запрещены (правило <code>tools/config_audit.py</code>), а
+  поведение «baseline выключен ⇒ доступа нет» уже выражается существующим
+  флагом <code>dsl_capability_core_baseline_enabled</code>.</li>
+<li><strong>(е) Проверять capability скилла в DSL-процессоре
+  (<code>SkillInvokeProcessor</code>), а не в реестре.</strong> Отклонено: <code>SkillRegistry</code>
+  публичен и вызывается из MCP-шлюза и LangGraph-экспорта; проверка в
+  реестре покрывает все пути вызова.</li>
+</ul>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Позитивные<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>SkillSpec.capabilities</code> из <code>plugin.toml</code> <strong>проверяются</strong> — иначе, чем
+  раньше, capability скилла не декларирована в capability-гейте.</li>
+<li>Core-baseline стал <strong>честным</strong>: он открывается ровно тогда, когда
+  владелец этого решил флагом (ADR-0366 §2), и не обходится «случайной»
+  декларацией в namespace <code>"core"</code>.</li>
+<li>Scope-проверка platform-идентичностей работает: <code>fs.read</code> за пределами
+  репозитория, <code>net.outbound</code> на чужой хост, <code>storage.read</code> на чужой ключ —
+  отказ.</li>
+<li>Единый источник правды: baseline-декларации, <code>CORE_CAPABILITIES</code> и
+  runtime-резолвер больше не противоречат друг другу.</li>
+</ul>
+<h3 id="_6">Негативные<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Capability, у которой scope задаёт вызывающий, больше не выдаётся
+  «просто так».</strong> Владелец обязан объявить её с конкретным scope в
+  <code>route.toml</code> / <code>plugin.toml</code>. Для <code>storage.*</code>, <code>cache.*</code>, <code>db.*</code>,
+  <code>net.*</code>, <code>rpa.*</code> это означает миграцию деклараций — она и была
+  целью (ADR-0393, ADR-0405).</li>
+<li><strong>Платформенные сервисы, работающие от общей идентичности</strong> (<code>system</code>,
+  <code>ai-agent</code>), теперь проходят scope-проверку по своим же декларациям
+  ядра. Там, где scope динамический (ключ объекта, host, алиас БД),
+  декларации в baseline нет — см. «Открытые owner-задачи».</li>
+<li><code>fs.read</code> в baseline привязан к корню репозитория: в окружении, где
+  корень определён иначе (контейнер, симлинк), путь читается из
+  <code>core.config.config_loader.repo_root()</code> — тот же источник, что у
+  <code>AIFsFacade.allowed_read_roots</code>.</li>
+</ul>
+<h3 id="_7">Нейтрально<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>CORE_CAPABILITIES</code> (77 имён) не изменился — изменился только состав
+  baseline-декларации (21 вместо 77).</li>
+<li>Проверка <code>required_capability</code> у DSL-процессоров (ADR-0366) не менялась:
+  изменён только выбор namespace'а и способ выдачи core-baseline.</li>
+</ul>
+<h2 id="_8">Проверка<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>tests/unit/core/ai/test_skill_registry.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>tests/unit/core/ai/test_skill_registry_capability_gate.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>tests/unit/core/security/capabilities<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>tests/unit/services/rpa/test_core_capabilities.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span>-q<span class="w"> </span>-p<span class="w"> </span>no:randomly
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># 234 passed, 1 skipped (skip — pre-existing: hot_reload не реализован)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span>src/backend/core/ai/skill_registry.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span>src/backend/core/security/capabilities/core_declarations.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span>src/backend/core/security/capabilities/runtime_resolver.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span>src/backend/core/security/capabilities/gate/__init__.py
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># All checks passed!</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>.venv/bin/python<span class="w"> </span>tools/config_audit.py<span class="w"> </span>--scope<span class="w"> </span>orphans<span class="w">   </span><span class="c1"># 0</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict<span class="w">          </span><span class="c1"># baseline 41 — новых нет</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>.venv/bin/python<span class="w"> </span>tools/checks/mypy_budget.py<span class="w">             </span><span class="c1"># OK</span>
+</span></code></pre></div>
+<p>Пробы аудита — до/после:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a># было (scope="**" в baseline)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>system.check("fs.read", "/etc/shadow")                     -&gt; ALLOWED
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>system.check("net.outbound", "evil.internal.example")       -&gt; ALLOWED
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>system.check("storage.read", "tenant-a/private/secret.txt") -&gt; ALLOWED
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>resolver("core", "rpa.browser.launch")                     -&gt; allowed=True (флаг baseline выключен)
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a># стало
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>system.check("fs.read", "/etc/shadow")                     -&gt; denied
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>system.check("net.outbound", "evil.internal.example")       -&gt; denied
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>system.check("storage.read", "tenant-a/private/secret.txt") -&gt; denied
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>resolver("core", "rpa.browser.launch")                     -&gt; denied (no_declaration)
+</span></code></pre></div>
+<h2 id="owner-">Открытые owner-задачи<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Миграция деклараций ресурсных capability.</strong> Владельцы <code>storage.*</code>,
+   <code>cache.*</code>, <code>db.*</code>, <code>net.*</code>, <code>rpa.*</code> должны объявить свои capability с
+   конкретным scope в <code>route.toml</code> / <code>plugin.toml</code> — до этого соответствующие
+   шаги получают fail-closed отказ. Сейчас в репозитории таких деклараций
+   нет ни у одного роута (<code>routes/*/route.toml</code> не используют S3/кэш/БД).</li>
+<li><strong>Identity-confusion платформенных фасадов.</strong> <code>StorageFacade</code>
+   (<code>plugin="system"</code>), <code>UnifiedCacheFacade</code> (<code>"system"</code>),
+   <code>ExternalDatabaseFacade</code> (<code>"system"</code>), <code>OutboundHttpClient</code> (<code>"core"</code>)
+   проверяют capability под <strong>общей</strong> идентичностью платформы, а не под
+   идентичностью вызывающего. Правильное решение — проверять под
+   namespace'ом вызывающего (<code>register_outbound_http_client(plugin=...)</code>
+   уже существует; host-glob'ы нужных хостов уже объявлены в <code>plugin.toml</code>
+   плагинов). Это правка в <code>services/</code>/<code>plugins/</code> — <strong>вне зоны</strong> кластера F1.</li>
+<li><strong><code>fs.read</code> и корень репозитория.</strong> Scope привязан к
+   <code>repo_root()</code>; если окружение выдаёт несколько корней (workspace +
+   репозиторий), потребуется переход на список корней.</li>
+<li><strong>Audit-событие baseline-выдачи.</strong> Резолвер эмитит
+   <code>capability.check</code> с <code>outcome="granted"</code> и <code>reason="core_baseline"</code> —
+   стоит проверить, что дашборд аудита не считает это «обходом» (событие
+   выглядит как обычный grant).</li>
+</ol>
+<h2 id="adr">Связи с другими ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0366 — runtime-резолвер и feature-флаги; §2 теперь исполняется
+  буквально, §3 (tenant-атрибуция) сохранена.</li>
+<li>ADR-044 — <code>CapabilityGate</code>, <code>CapabilityRef</code>, matchers scope'а; blanket
+  больше не является «способом объявить capability».</li>
+<li>ADR-0078 — <code>[[capabilities]] name + scope</code>: декларация владельца —
+  единственный способ выдать ресурсную capability.</li>
+<li>ADR-0393 / ADR-0397 — fail-closed и actionable-сообщения при отказе.</li>
+<li>ADR-0069 — <code>SkillRegistry</code> V11.2: контракт «capabilities проверяются при
+  invoke» теперь исполняется.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

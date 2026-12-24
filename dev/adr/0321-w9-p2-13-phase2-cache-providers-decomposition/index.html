@@ -1,0 +1,1844 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0321 — W9 P2-13 Phase 2: core/di/providers/cache.py god-module → domain split + duplicate audit - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0321-w9-p2-13-phase-2-corediproviderscachepy-god-module-domain-split-duplicate-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0321 — W9 P2-13 Phase 2: core/di/providers/cache.py god-module → domain split + duplicate audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#per-__init__py-docstring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        История (per __init__.py docstring)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-phase-2-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit дубликатов (Phase 2 discovery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия дублей (runtime bug)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cachepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кто использует cache.py напрямую
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-2a-split-proper-domains-back-compat-shim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2A: Split на proper domains + back-compat shim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2b-duplicate-resolution-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2B: Duplicate resolution strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2c-new-domain-files-if-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2C: New domain files (if needed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#back-compat-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back-compat safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тесты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связанные изменения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0321-w9-p2-13-phase-2-corediproviderscachepy-god-module-domain-split-duplicate-audit">ADR-0321 — W9 P2-13 Phase 2: <code>core/di/providers/cache.py</code> god-module → domain split + duplicate audit<a class="headerlink" href="#adr-0321-w9-p2-13-phase-2-corediproviderscachepy-god-module-domain-split-duplicate-audit" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: <strong>Accepted</strong> (cycle 153).</li>
+<li>Связано с: MINIMAX W9 (god-objects); V15 forbidden pattern «God-modules
+  (&gt;500 LOC)»; ADR-0320 (W9 P2-13 protocols split); S38 P1.2c (history);
+  M2-#11 batch 7-19 (misattributed additions).</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/core/di/providers/cache.py</code> (868 LOC, top-2 god-module после
+<code>dsl/builders/base/_protocols.py</code>) — содержит <strong>89 функций</strong> в 26 разных
+concern-категориях, хотя имя говорит только о cache.</p>
+<h3 id="per-__init__py-docstring">История (per <code>__init__.py</code> docstring)<a class="headerlink" href="#per-__init__py-docstring" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wave 6.2 (pre-split): один файл <code>providers.py</code> с 114 функциями.</li>
+<li>S38 P1.2b: <code>providers.py</code> → <code>providers/_impl.py</code> + <code>__init__.py</code> (re-exports).</li>
+<li><strong>S38 P1.2c: <code>_impl.py</code> → 6 domain files</strong> (<code>cache.py</code> 20 funcs, <code>db.py</code> 15,
+  <code>http.py</code> 31, <code>ai.py</code> 12, <code>auth.py</code> 6, <code>workflow.py</code> 30).</li>
+<li>S36-W23: + <code>storage.py</code> (3 funcs).</li>
+<li><strong>M2-#11 batch 7-19 + accelerated batches</strong> (S72-S87): НОВЫЕ providers
+  добавлялись в <code>cache.py</code> вместо proper domain files → drift до 89 funcs.</li>
+</ul>
+<h3 id="audit-phase-2-discovery">Audit дубликатов (Phase 2 discovery)<a class="headerlink" href="#audit-phase-2-discovery" title="Permanent link">&para;</a></h3>
+<p>Сравнение с другими domain-файлами обнаружило <strong>4 пары функций с ДУБЛИКАТАМИ</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th><code>cache.py</code> реализация</th>
+<th><code>domain.py</code> реализация</th>
+<th>Где правильная</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_object_storage_provider</code></td>
+<td><code>resolve_module("cache").get_object_storage()</code></td>
+<td><code>resolve_module("storage.factory").get_object_storage()</code></td>
+<td><code>storage.py</code></td>
+</tr>
+<tr>
+<td><code>get_ai_sanitizer_provider</code></td>
+<td><code>resolve_module("security.ai_sanitizer").get_ai_sanitizer</code> (no feature flag)</td>
+<td><code>feature_flags.PRESIDIO_PII_ENABLED</code> switch + <code>PresidioSanitizerAdapter</code>/<code>AIDataSanitizer</code></td>
+<td><code>ai.py</code></td>
+</tr>
+<tr>
+<td><code>get_smtp_client_provider</code></td>
+<td><code>resolve_module("...").get_smtp_client</code></td>
+<td><code>resolve_module("http").get_smtp_client</code> (HTTP домен)</td>
+<td><code>http.py</code></td>
+</tr>
+<tr>
+<td><code>get_stream_client_provider</code></td>
+<td><code>resolve_module("...").get_stream_client</code></td>
+<td><code>resolve_module("http").get_stream_client</code> (HTTP/streaming)</td>
+<td><code>http.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="runtime-bug">Последствия дублей (runtime bug)<a class="headerlink" href="#runtime-bug" title="Permanent link">&para;</a></h3>
+<p>Каждый domain-модуль имеет свой <strong><code>_overrides: dict[str, Any] = {}</code></strong> (per
+domain isolation per <code>__init__.py</code> docstring). Это означает:</p>
+<ol>
+<li><code>set_object_storage_provider(mock)</code> через <code>storage.set_object_storage_provider</code>
+   → пишет в <code>storage._overrides</code>.</li>
+<li><code>get_object_storage_provider()</code> через <code>cache.get_object_storage_provider</code>
+   → читает <code>cache._overrides</code> (пустой!) → резолвит через <code>cache</code> module →
+   возвращает РЕАЛЬНЫЙ объект вместо mock.</li>
+</ol>
+<p><strong>Test-injection broken</strong> в любом тесте, который использует import-paths
+через <code>cache</code> для функций, которые там дублируются.</p>
+<p><strong>Feature-flag bypass</strong> для <code>ai_sanitizer</code>: <code>cache.get_ai_sanitizer_provider</code>
+не проверяет <code>PRESIDIO_PII_ENABLED</code> → Presidio sanitizer НЕ активируется,
+даже если feature flag = True (для всех consumers, импортирующих через cache).</p>
+<h3 id="cachepy">Кто использует cache.py напрямую<a class="headerlink" href="#cachepy" title="Permanent link">&para;</a></h3>
+<p><code>grep -rE "from src.backend.core.di.providers.cache"</code> → <strong>142 import sites</strong>
+в <code>src/</code>, <code>tests/</code>, <code>extensions/</code>. Из них значительная часть для дубликатов:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/dsl/engine/processors/ai/sanitizepii_processor.py:103:
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    from src.backend.core.di.providers.cache import get_ai_sanitizer_provider
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                              ↑ использует WRONG impl (no Presidio)
+</span></code></pre></div>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="phase-2a-split-proper-domains-back-compat-shim">Phase 2A: Split на proper domains + back-compat shim<a class="headerlink" href="#phase-2a-split-proper-domains-back-compat-shim" title="Permanent link">&para;</a></h3>
+<p>Переместить функции из <code>cache.py</code> в правильные domain-файлы. <code>cache.py</code>
+остаётся как <strong>back-compat re-export hub</strong> (аналогично W2 P0-3 SagaLRA
+Variant A pattern — ADR-0316).</p>
+<p><strong>Target domain mapping</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Функции в cache.py</th>
+<th>Целевой домен</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cache_invalidator</code>, <code>admin_cache_storage</code>, <code>response_cache</code>, <code>rag_cache</code> (8)</td>
+<td><strong>остаются в <code>cache.py</code></strong></td>
+<td>canonical cache concerns</td>
+</tr>
+<tr>
+<td><code>redis_kv_client</code>, <code>redis_stream_client</code> (4)</td>
+<td><strong>остаются в <code>cache.py</code></strong></td>
+<td>Redis = cache backend (по W4 P1-6)</td>
+</tr>
+<tr>
+<td><code>redis_client</code> (2)</td>
+<td><strong>остаются в <code>cache.py</code></strong></td>
+<td>high-level Redis facade</td>
+</tr>
+<tr>
+<td><code>redis_lock_class</code> (2)</td>
+<td><strong>новый <code>redis.py</code></strong> или <strong>остаются</strong></td>
+<td>lock = Redis-coordination, можно в cache</td>
+</tr>
+<tr>
+<td><code>slo_tracker</code> (2)</td>
+<td><strong>новый <code>slo.py</code></strong></td>
+<td>observability/SLO concern</td>
+</tr>
+<tr>
+<td><code>health_aggregator</code> (2)</td>
+<td><strong>новый <code>health.py</code></strong></td>
+<td>ops/health concern</td>
+</tr>
+<tr>
+<td><code>signature_builder</code> (2)</td>
+<td><strong>новый <code>security.py</code></strong> или <code>auth.py</code></td>
+<td>HMAC signing = security</td>
+</tr>
+<tr>
+<td><code>httpx_client</code>, <code>http_client_typed</code>, <code>http_client_dependency</code> (6)</td>
+<td><strong>уже в <code>http.py</code></strong> — удалить дубликаты</td>
+<td>canonical HTTP</td>
+</tr>
+<tr>
+<td><code>reply_channel_class</code>, <code>sink_factory</code>, <code>*_sink_class</code> (10)</td>
+<td><strong>уже в <code>workflow.py</code></strong> — удалить дубликаты</td>
+<td>messaging/sinks = workflow</td>
+</tr>
+<tr>
+<td><code>object_storage</code> (2)</td>
+<td><strong>уже в <code>storage.py</code></strong> — удалить дубликаты</td>
+<td>canonical storage</td>
+</tr>
+<tr>
+<td><code>antivirus_*</code>, <code>record_antivirus_scan</code> (4)</td>
+<td><strong>новый <code>security.py</code></strong></td>
+<td>AV = security concern</td>
+</tr>
+<tr>
+<td><code>immutable_audit_store_class</code> (2)</td>
+<td><strong>новый <code>audit.py</code></strong> или <code>workflow.py</code></td>
+<td>audit = observability</td>
+</tr>
+<tr>
+<td><code>vault_*</code> (4)</td>
+<td><strong>уже в <code>db.py</code> или <code>auth.py</code></strong> — проверить</td>
+<td>secrets management</td>
+</tr>
+<tr>
+<td><code>telegram_bot</code>, <code>express_bot_*</code>, <code>record_express_message_sent</code> (6)</td>
+<td><strong>уже в <code>notifications.py</code></strong> — проверить</td>
+<td>messaging</td>
+</tr>
+<tr>
+<td><code>ai_sanitizer</code> (2)</td>
+<td><strong>уже в <code>ai.py</code></strong> — удалить дубликат</td>
+<td>canonical AI</td>
+</tr>
+<tr>
+<td><code>db_manager</code> (2)</td>
+<td><strong>уже в <code>db.py</code></strong> — проверить</td>
+<td>DB domain</td>
+</tr>
+<tr>
+<td><code>smtp_client</code> (2)</td>
+<td><strong>уже в <code>http.py</code></strong> — удалить дубликат</td>
+<td>HTTP/email</td>
+</tr>
+<tr>
+<td><code>stream</code>, <code>stream_client</code> (4)</td>
+<td><strong>уже в <code>http.py</code></strong> — удалить дубликаты</td>
+<td>streaming</td>
+</tr>
+<tr>
+<td><code>vector_store</code>, <code>token_registry</code> (4)</td>
+<td><strong>уже в <code>ai.py</code></strong> — проверить</td>
+<td>AI/ML</td>
+</tr>
+<tr>
+<td><code>dlq_*</code> (6)</td>
+<td><strong>уже в <code>workflow.py</code></strong> или новый <code>dlq.py</code></td>
+<td>DLQ = workflow</td>
+</tr>
+<tr>
+<td><code>workflow_factory_module</code>, <code>notifications_module</code> (4)</td>
+<td><strong>уже в <code>workflow.py</code></strong> — проверить</td>
+<td>workflow</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2b-duplicate-resolution-strategy">Phase 2B: Duplicate resolution strategy<a class="headerlink" href="#phase-2b-duplicate-resolution-strategy" title="Permanent link">&para;</a></h3>
+<p>Для каждой из 4 пар дубликатов:</p>
+<ol>
+<li><strong>Audit runtime consumers</strong>: определить какой import-path реально используется
+   в production (через <code>dsl/processors</code>, <code>services/ai/...</code> vs <code>services/...</code>).</li>
+<li><strong>Keep canonical</strong> (правильная реализация), <strong>delete wrong from cache.py</strong>.</li>
+<li><strong>Add re-export from cache.py</strong> с <code>DeprecationWarning</code> для back-compat.</li>
+</ol>
+<h3 id="phase-2c-new-domain-files-if-needed">Phase 2C: New domain files (if needed)<a class="headerlink" href="#phase-2c-new-domain-files-if-needed" title="Permanent link">&para;</a></h3>
+<p>Если домен ещё не существует (slo, health, audit, security) — создать новый
+файл с тем же pattern (<code>_overrides</code> per-domain + get/set_provider).</p>
+<h3 id="back-compat-safety">Back-compat safety<a class="headerlink" href="#back-compat-safety" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>from src.backend.core.di.providers.cache import get_X_provider</code> →
+  продолжает работать через <code>__getattr__</code> или явные re-exports.</li>
+<li><code>from src.backend.core.di.providers import get_X_provider</code> →
+  уже работает через <code>__init__.py</code> который импортирует domain файлы.</li>
+<li><strong>Critical</strong>: <code>from src.backend.core.di.providers.cache import
+  get_ai_sanitizer_provider</code> → должно указывать на <strong>canonical impl</strong>
+  в <code>ai.py</code>, не на buggy <code>cache.py</code> impl.</li>
+</ul>
+<h3 id="_3">Тесты<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><code>tests/unit/core/di/test_w9_p2_13_phase2_cache_split.py</code> (новый):
+- TestCacheCanonicalConcerns (5): cache-specific providers (cache_invalidator,
+  response_cache, rag_cache, redis_*) остаются в cache.py.
+- TestDuplicatesResolved (8): для каждой из 4 пар дубликатов — проверить
+  что cache.py version идентична canonical (или удалена).
+- TestAIFeatureFlag (3): <code>get_ai_sanitizer_provider</code> через cache.py должна
+  respect PRESIDIO_PII_ENABLED (regression test для runtime bug).
+- TestBackCompat (10): все 142 import-paths работают после split.</p>
+<h3 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>compileall -q src/backend/core/di/providers/                        → exit 0
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pytest tests/unit/core/di/                                          → все passed
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pytest tests/unit/dsl/processors/ (тесты sanitizepii_processor и др.) → passed
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ruff check --select F401,F841,F811,E9                               → All checks passed
+</span></code></pre></div>
+<h2 id="_4">Альтернативы (отклонённые)<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Touch 142 import sites</strong>: отклонено — большой diff, невозможно в одном
+   atomic commit, high risk регрессий. Back-compat re-exports безопаснее.</li>
+<li><strong>Keep cache.py as-is, добавить lint rule</strong> (no new providers in cache.py):
+   не устраняет existing дубликаты и runtime bugs.</li>
+<li><strong>Auto-rename</strong>: rename <code>cache.py</code> → <code>_legacy_cache.py</code> + alias — добавляет
+   сложность без value (back-compat через <strong>getattr</strong> достаточно).</li>
+</ol>
+<h2 id="_5">Связанные изменения<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>src/backend/core/di/providers/cache.py</code></strong> — сокращается с 868 LOC до
+  ~250 (только cache concerns + back-compat re-exports).</li>
+<li><strong><code>src/backend/core/di/providers/slo.py</code></strong> — новый (SLO tracker).</li>
+<li><strong><code>src/backend/core/di/providers/health.py</code></strong> — новый (health aggregator).</li>
+<li><strong><code>src/backend/core/di/providers/security.py</code></strong> — новый (signature_builder +
+  antivirus_*).</li>
+<li><strong><code>src/backend/core/di/providers/audit.py</code></strong> — новый (ImmutableAuditStore).</li>
+<li><strong>Phase 2B</strong>: 4 дубликата удалены из cache.py, canonical остаётся в proper
+  domain (object_storage → storage.py, ai_sanitizer → ai.py, smtp_client →
+  http.py, stream_client → http.py).</li>
+<li><strong><code>tests/unit/core/di/test_w9_p2_13_phase2_cache_split.py</code></strong> — новый.</li>
+<li><strong><code>docs/roadmap/PROGRESS_LEDGER.md</code></strong> — W9 P2-13 Phase 2 wave-memo.</li>
+</ul>
+<p>Refs: MINIMAX W9, V15 forbidden pattern «god-modules», ADR-0316 (W2 P0-3
+SagaLRA Variant A back-compat pattern), ADR-0320 (W9 P2-13 protocols split),
+S38 P1.2c (initial split), M2-#11 batch 7-19 (drift), S24 W1 (Presidio
+feature flag).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

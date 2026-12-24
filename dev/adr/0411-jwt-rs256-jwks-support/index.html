@@ -1,0 +1,1790 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0411 — RS256/JWKS: поддержка асимметричного режима JWT, генерация ключевой пары и контракт ротации (волна 23, кластер C1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0411-rs256jwks-jwt-23-c1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0411 — RS256/JWKS: поддержка асимметричного режима JWT, генерация ключевой пары и контракт ротации (волна 23, кластер C1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Режим определяется алгоритмом; режимы взаимноисключающие
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-jwks-pem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Источники ключа: JWKS или локальный PEM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-coreauthjwt_signingpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Выпуск токенов по конфигурации (core/auth/jwt_signing.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-coresecurityjwt_keyspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Генерация ключевой пары (core/security/jwt_keys.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Конфигурация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Контракт для владельца (документация)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи и инфраструктура)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0411-rs256jwks-jwt-23-c1">ADR-0411 — RS256/JWKS: поддержка асимметричного режима JWT, генерация ключевой пары и контракт ротации (волна 23, кластер C1)<a class="headerlink" href="#adr-0411-rs256jwks-jwt-23-c1" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 23, кластер C1 — RS256 + JWKS)</li>
+<li>Cycle: 182 (волна 23)</li>
+<li>Связан с:</li>
+<li>ADR-0407 (прод-значения: контракты HS256 — «секрет обязателен»; переход на RS256 объявлен owner-задачей),</li>
+<li>ADR-0371 (прод-значения, оставленные осознанно — источник owner-задач),</li>
+<li>ADR-0403 (прод-валидатор: JWT-алгоритм и AI-fallback),</li>
+<li>ADR-0385 (env-ключи с наследованием — env-имена настроек),</li>
+<li>ADR-0400/ADR-0408 (образец формата ADR волны 22)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/core/security/jwt_keys.py</code> (новый),</li>
+<li><code>src/backend/core/auth/jwt_backend_class.py</code>, <code>jwt_backend.py</code>,
+    <code>jwt_backend_helpers.py</code>, <code>jwks_cache.py</code>, <code>jwt_signing.py</code> (новый),</li>
+<li><code>src/backend/core/di/providers/auth.py</code>,</li>
+<li><code>src/backend/core/config/security.py</code>,</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/auth_login.py</code>,</li>
+<li><code>docs/config/SETTINGS_GUIDE.md</code>,</li>
+<li><code>tests/unit/core/auth/test_jwt_asymmetric_mode.py</code>,
+    <code>tests/unit/core/auth/test_jwt_provider_modes.py</code>,
+    <code>tests/unit/core/security/test_jwt_keys.py</code>,
+    <code>tests/unit/entrypoints/api/v1/test_auth_login_rs256.py</code></li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>ADR-0407 закрыл контракт «HS256 в prod допустим только при гарантированном
+секрете» и зафиксировал переход prod на RS256 как <strong>owner-задачу</strong>
+(OWNER_TASKS § 3.1): «нужна RSA-keypair + JWKS/IdP». Кодовой поддержки
+асимметричного режима в проекте фактически не было:</p>
+<ol>
+<li><strong>Выпуск токенов всегда HS256.</strong> <code>POST /auth/login</code> вызывал
+   <code>jwt_backend.encode(..., secret=...)</code> без <code>alg</code> — то есть даже при
+   <code>security.algorithm=RS256</code> выпускался HS-токен, который RS-режим
+   проверки не принимает. Переключение алгоритма ломало логин.</li>
+<li><strong>Нет источника ключа, кроме JWKS.</strong> <code>SecureSettings</code> знал только
+   <code>jwks_url</code>; локальный PEM-публичный ключ не поддерживался, хотя
+   выпуск и проверка в одном сервисе (без внешнего IdP) требуют именно
+   его. <code>JwtBackend</code> требовал <code>jwks</code> для любого асимметричного алгоритма.</li>
+<li><strong>Algorithm confusion (незакрытый вектор).</strong> DI-провайдер при заданном
+   <code>jwks_url</code> <strong>молча добавлял</strong> <code>RS256</code> в allowlist HS256-режима
+   (<code>algorithms = list({*algorithms, "RS256"})</code>). В одном backend'е
+   оказывались и HS-секрет, и публичный ключ — классическая схема подмены
+   алгоритма: злоумышленник берёт публичный ключ из JWKS и подписывает
+   HS256-токен этим ключом как HMAC-секретом.</li>
+<li><strong>Нет инструмента выпуска ключей.</strong> Нечем было выпустить RSA-пару
+   (PKCS#8/SPKI PEM) без сети и без новых зависимостей; <code>kid</code> не был
+   определён, то есть ротация ключей не была описана.</li>
+<li><strong>Нет контракта для владельца.</strong> В SETTINGS_GUIDE был только абзац
+   «переход на RS256 — owner-задача»: что задать в prod, что означает
+   смена <code>security.algorithm</code>, как ротировать и как отозвать старый <code>kid</code> —
+   не зафиксировано.</li>
+</ol>
+<p>Зависимости, доступные без изменений: <code>cryptography</code> (генерация ключей,
+PEM-форматы), <code>joserfc</code> (подпись/проверка, JWK-импорт) — обе уже в
+<code>pyproject.toml</code>.</p>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Режим определяется алгоритмом; режимы взаимноисключающие<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><code>JwtBackend</code> получил инвариант: <strong>нельзя смешивать</strong> симметричные (<code>HS*</code>) и
+асимметричные (<code>RS*</code>/<code>ES*</code>/<code>PS*</code>) алгоритмы в одном backend'е
+(<code>jwt_backend_class.py</code>, <code>__post_init__</code>). Смешение — ровно тот вектор
+algorithm confusion, который требовалось закрыть.</p>
+<ul>
+<li><code>HS*</code> → используется только <code>secret</code>; <code>jwks</code>/<code>public_key</code> не подключаются
+  (раньше <code>jwks_url</code> молча расширял allowlist — теперь нет).</li>
+<li><code>RS*</code>/<code>ES*</code> → используется <code>public_key</code> (локальный PEM) и/или <code>jwks</code>;
+  shared secret <strong>не используется</strong> — «тихого» downgrade нет.</li>
+<li>Асимметричный режим без источника ключа (<code>jwks_url</code> <strong>или</strong>
+  <code>jwt_public_key_path</code>) → backend не собирается (fail-closed, <code>ValueError</code>).</li>
+<li>Явный отказ при несоответствии алгоритма и ключа: RSA-ключ под <code>ES256</code>
+  (и наоборот) отвергается <strong>до</strong> проверки подписи
+  (<code>_assert_key_matches_alg</code>); HS-токен в RS-режиме отвергается с
+  сообщением «алгоритм не разрешён».</li>
+</ul>
+<h3 id="2-jwks-pem">2. Источники ключа: JWKS <strong>или</strong> локальный PEM<a class="headerlink" href="#2-jwks-pem" title="Permanent link">&para;</a></h3>
+<p><code>JwtBackend</code> получил поле <code>public_key</code> (статический JWK из PEM) и <code>kid</code>
+(ожидаемый <code>kid</code>; <code>None</code> — не проверяется, single-key-развёртывание).
+Приоритет: <code>public_key</code> → JWKS-резолв по <code>kid</code> из заголовка. В JWKS-режиме
+<code>kid</code> обязателен, неизвестный <code>kid</code> отвергается («Ключ <code>&lt;kid&gt;</code> не найден в
+JWKS»). <code>JwksCache</code> получил параметр <code>timeout</code> — значение
+<code>security.jwks_fetch_timeout</code> теперь действительно применяется (раньше
+было зашито <code>5.0</code>).</p>
+<h3 id="3-coreauthjwt_signingpy">3. Выпуск токенов по конфигурации (<code>core/auth/jwt_signing.py</code>)<a class="headerlink" href="#3-coreauthjwt_signingpy" title="Permanent link">&para;</a></h3>
+<p>Новая точка подписи: <code>resolve_signing_params()</code> + <code>encode_token()</code>.
+Алгоритм, ключ и <code>kid</code> берутся из <code>SecureSettings</code>; <code>POST /auth/login</code>
+вызывает её вместо ручной передачи <code>secret</code>. Явный <code>alg</code>, несовместимый по
+семейству с настроенным, приводит к ошибке («тихой» downgrade запрещён).
+В асимметричном режиме <code>kid</code> выводится детерминированно из публичного ключа,
+если <code>security.jwt_kid</code> не задан.</p>
+<h3 id="4-coresecurityjwt_keyspy">4. Генерация ключевой пары (<code>core/security/jwt_keys.py</code>)<a class="headerlink" href="#4-coresecurityjwt_keyspy" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>src.backend.core.security.jwt_keys<span class="w"> </span>generate<span class="w"> </span>--out<span class="w"> </span>&lt;dir&gt;
+</span></code></pre></div>
+<ul>
+<li>приватный ключ — PKCS#8 PEM, публичный — SPKI PEM (RFC 7468);</li>
+<li><code>kid</code> — <code>sha256</code> от DER SPKI (16 hex-символов), детерминированный;</li>
+<li><strong>идемпотентность по пути</strong>: повторный запуск с тем же <code>--out</code> не
+  перетирает ключ (перевыпуск — только <code>--force</code>), иначе ранее выпущенные
+  токены мгновенно перестали бы проверяться;</li>
+<li>права: приватный ключ <code>0600</code>, публичный и <code>jwks.json</code> — <code>0644</code>;</li>
+<li>рядом пишется <code>jwks.json</code> — готовый JWKS-документ для публикации;</li>
+<li>без сети и без новых зависимостей (<code>cryptography</code> + <code>joserfc</code>).</li>
+</ul>
+<h3 id="5">5. Конфигурация<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p><code>SecureSettings</code> получила <code>jwt_private_key_path</code>, <code>jwt_public_key_path</code>,
+<code>jwt_kid</code>; <code>algorithm</code> —Literal расширен значением <code>ES256</code>. Env-имена:
+<code>SEC_JWT_PRIVATE_KEY_PATH</code>, <code>SEC_JWT_PUBLIC_KEY_PATH</code>, <code>SEC_JWT_KID</code>.</p>
+<h3 id="6">6. Контракт для владельца (документация)<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p><code>docs/config/SETTINGS_GUIDE.md</code> → «JWT: алгоритм, ключи и режим
+(ADR-0411)»: что задать в prod (вариант A — внешний IdP с <code>jwks_url</code>;
+вариант B — собственный JWKS с PEM + <code>kid</code>), что означает смена
+<code>security.algorithm</code> (смена режима: выпуск и проверка; окно пересечения по
+TTL), процедура ротации (новый каталог → деплой новой пары → JWKS с обоими
+ключами → ожидание TTL → удаление старого <code>kid</code>) и отзыв старого <code>kid</code>.</p>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Оставить смешение HS+RS в одном backend'е.</strong> Отклонено: это и есть
+  vector algorithm confusion (публичный ключ как HMAC-секрет). Владелец,
+  которому нужно принимать и свои HS-токены, и токены IdP, поднимает
+  <strong>два</strong> backend'а явно, а не получает неявный allowlist.</li>
+<li><strong><code>jwt.PyJWKClient</code> (PyJWT).</strong> Отклонено: в проекте канонический JWT-слой
+  — <code>joserfc</code>; <code>PyJWKClient</code> тянет httpx-клиент с собственной политикой
+  таймаутов/ретраев, дублируя <code>JwksCache</code> (TTL + stale-fallback), который в
+  проекте уже есть и покрыт тестами.</li>
+<li><strong>Свой JWKS-клиент на <code>urllib</code> (fallback из ТЗ).</strong> Отклонено как
+  ненужное: <code>JwksCache</code> уже реализован и покрыт тестами (TTL, lock,
+  stale-fallback, <code>get_key</code> по <code>kid</code>).</li>
+<li><strong>Хранить приватный ключ в <code>SecureSettings</code> (inline PEM).</strong> Отклонено:
+  приватный ключ в YAML/env-конфиге — это секрет в конфиге; файл с правами
+  <code>0600</code> + путь в конфиге — стандартная схема для keypair-сервиса.</li>
+<li><strong>Генерировать ключи в рантайме при старте.</strong> Отклонено: приватный ключ
+  должен быть долгоживущим и общим между репликами; генерация на старте
+  ломает проверку токенов после рестарта/деплоя.</li>
+<li><strong>Менять <code>security.algorithm</code> только в валидаторе (кластер C2).</strong>
+  Отклонено: валидатор не может изменить поведение рантайма — режим
+  определяется кодом (<code>core/di/providers/auth.py</code> + <code>JwtBackend</code>).</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>security.algorithm=RS256</code> в prod/staging перестаёт быть «ломающей
+  настройкой»: выпуск и проверка работают, ключи генерируются утилитой,
+  контракт описан в SETTINGS_GUIDE.</li>
+<li>Algorithm confusion закрыт: смешение режимов запрещено конструктором,
+  несоответствие типа ключа и алгоритма отвергается явно.</li>
+<li><code>jwks_url</code> в HS-режиме больше не расширяет allowlist — это изменение
+  поведения для конфигураций, которые полагались на «широкий» allowlist.
+  В репозитории таких конфигураций нет (<code>config_profiles/*.yml</code> не задают
+  <code>jwks_url</code>); для внешних развёртываний изменение описано в ADR и
+  SETTINGS_GUIDE.</li>
+<li>Новых зависимостей нет: <code>cryptography</code> и <code>joserfc</code> уже были в
+  <code>pyproject.toml</code>.</li>
+<li>Линтер слоёв: новые модули — <code>core/security</code> → <code>core/security</code> и
+  <code>core/auth</code> → <code>core/security</code>/<code>core/config</code> (core → core), нарушений не
+  добавлено (baseline 41).</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/core/security/test_jwt_keys.py</code> — формат PEM (PKCS#8/SPKI),
+  детерминированный <code>kid</code>, round-trip подпись/проверка, идемпотентность
+  <code>write_keypair</code> по пути, права <code>0600</code>, JWKS-документ, CLI
+  (<code>generate --out</code>, повторный вызов, код возврата).</li>
+<li><code>tests/unit/core/auth/test_jwt_asymmetric_mode.py</code> — проверка RS256 по
+  локальному публичному ключу; JWKS-резолв по <code>kid</code> (заглушка) и отказ по
+  неизвестному <code>kid</code>; отказ по <code>kid</code>-mismatch; <strong>HS256-токен в RS256-режиме
+  отвергается</strong>; <strong>algorithm confusion (HS256-подпись публичным ключом)
+  отвергается</strong>; EC-ключ под RS256 отвергается; конструктор запрещает
+  смешение HS<em>/RS</em> и требует <code>jwks</code>/<code>public_key</code>; low-level <code>decode</code>
+  отвергает алгоритм вне allowlist.</li>
+<li><code>tests/unit/core/auth/test_jwt_provider_modes.py</code> — DI-провайдер строит
+  режим по алгоритму (secret ↔ PEM/JWKS), <code>jwks_url</code> не расширяет HS-режим,
+  симметричный секрет не попадает в асимметричный режим, отсутствие
+  источника ключа → fail-closed; выпуск RS256-токена (подпись приватным,
+  проверка публичным, <code>kid</code> в заголовке); запрет downgrade по явному <code>alg</code>;
+  контракт конфигурации (<code>SecureSettings.model_fields</code>).</li>
+<li><code>tests/unit/entrypoints/api/v1/test_auth_login_rs256.py</code> — <code>POST
+  /auth/login</code> в RS256-режиме выпускает RS256-токен с <code>kid</code> (проверяется
+  публичным ключом), в HS-режиме — HS256-токен, без приватного ключа —
+  fail-closed.</li>
+<li>Гейты: <code>ruff check</code> (по изменённым файлам) — чисто; <code>ruff format</code> — чисто
+  по моим файлам; <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> → 41 (baseline не изменился);
+  <code>tools/checks/mypy_budget.py</code> → OK; <code>tools/check_docstrings.py</code> → 0
+  missing по новым модулям.</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи и инфраструктура)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Прод-конфигурация.</strong> Владелец: безопасность/платформа. Критерии
+   приёмки: выпущена RSA-паре (<code>python -m src.backend.core.security.jwt_keys
+   generate --out /etc/gd/keys</code>), в профиле prod заданы
+   <code>security.algorithm=RS256</code>, <code>security.jwt_private_key_path</code> и
+   (<code>security.jwt_public_key_path</code> <strong>или</strong> <code>security.jwks_url</code>),
+   <code>security.jwt_kid</code>; <code>POST /auth/login</code> возвращает RS256-токен;
+   <code>manage.py validate-profile prod</code> → 0 CRITICAL.</li>
+<li><strong>Правило валидатораprod (кластер C2, <code>profile_merge.py</code> — не в зоне
+   этого ADR).</strong> Требуемое правило: в prod при асимметричном
+   <code>security.algorithm</code> (<code>RS*</code>/<code>ES*</code>) должен быть задан источник ключа для
+   проверки — <code>security.jwks_url</code> <strong>или</strong> <code>security.jwt_public_key_path</code> —
+   иначе CRITICAL (например, <code>security.jwt_asymmetric_algorithm_without_key_source</code>).
+   Симметричный <code>HS*</code> в prod остаётся под контрактом ADR-0407
+   (<code>security.jwt_symmetric_algorithm_without_secret</code>). Дополнительно
+   рекомендуется WARNING, если при <code>HS*</code> заданы <code>jwks_url</code> или
+   <code>security.jwt_*_key_path</code> (ключи игнорируются — «тихий» downgrade не
+   допускается), и CRITICAL, если <code>security.jwt_private_key_path</code> и
+   <code>security.jwt_public_key_path</code> указывают на один файл.</li>
+<li><strong>JWKS-endpoint.</strong> Владелец: эксплуатация/платформа. Критерии: JWKS
+   (собственный или IdP) доступен из контура приложения, отдаёт <code>kid</code>
+   выпущенного ключа, обновляется при ротации; stale-fallback проверен.</li>
+<li><strong>Индекс ADR.</strong> <code>docs/adr/INDEX.md</code> не редактировался в рамках этого ADR
+   (правило кластера) — индекс перегенерируется отдельной операцией
+   (<code>tools/generate_adr_index.py</code>).</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0407 — прод-значения: контракты HS256 (секрет обязателен) и
+  owner-задача перехода на RS256.</li>
+<li>ADR-0371 — прод-значения, оставленные осознанно (источник owner-задач).</li>
+<li>ADR-0403 — прод-валидатор: JWT-алгоритм и AI-fallback (образец проверок
+  для кластера C2).</li>
+<li>ADR-0385 — env-ключи с наследованием (env-имена <code>SEC_*</code>).</li>
+<li><code>docs/config/SETTINGS_GUIDE.md</code> — «JWT: алгоритм, ключи и режим
+  (ADR-0411)» и «Прод-значения: контракты (ADR-0407)».</li>
+<li><code>docs/roadmap/OWNER_TASKS.md</code> § 3.1 — «Переход prod на RS256».</li>
+<li><code>src/backend/core/security/jwt_keys.py</code> — утилита генерации ключевой пары.</li>
+<li><code>src/backend/core/auth/jwt_backend_class.py</code> — инварианты режима и
+  явный отказ при несоответствии алгоритма и ключа.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

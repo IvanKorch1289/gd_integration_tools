@@ -1,0 +1,2302 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Профиль потребления ресурсов и предложения по оптимизации (2026-11-23) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2026-11-23" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Профиль потребления ресурсов и предложения по оптимизации (2026-11-23)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Методика и воспроизводимость
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Измеренный профиль
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Измеренный профиль">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Старт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Кто платит за старт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-per-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Per-request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Крупные ответы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Образ и контейнер
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Инструменты и тесты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7. Различение «собранного» и «запущенного» приложения (реализовано)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Предложения (по убыванию эффекта)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Предложения (по убыванию эффекта)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Реализовано в этой волне
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Остальные предложения и найденный дефект
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-presidio-42-146-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1. Не импортировать Presidio на старте — 4.2 с (прод) / 14.6 с (dev)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-115-47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2. Убрать дублирующий слой образа — −1.15 ГБ (−47 %)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-pii-14-50-5-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3. Ограничить маскирование PII крупных ответов — 1.4 с → ~50 мс на 5 МБ (измерено: проблема — CPU, а не память)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-per-request-overhead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4. Сократить per-request overhead — часть реализована
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5. Починить гейт стартового времени — сейчас красный и нестабильный
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6. Память тестового прогона — измерено и частично закрыто
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-rss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7. Гейт стартового RSS — реализовано
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p8-1519" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P8. Разобрать регрессию стартового импорта конфигурации — 1.5–1.9× на модуль
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Статус гейта стартового времени
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Что сознательно не предлагаю
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Сводка ожидаемого эффекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2026-11-23">Профиль потребления ресурсов и предложения по оптимизации (2026-11-23)<a class="headerlink" href="#2026-11-23" title="Permanent link">&para;</a></h1>
+<p>Документ содержит <strong>измерения</strong>, а не оценки: каждое число получено командой,
+приведённой в разделе 1. Предложения в разделе 3 — с ожидаемым эффектом и
+критерием приёмки; ожидаемые эффекты помечены как оценка, если не подтверждены
+замером.</p>
+<p>Контекст: волна исправлений HTTP-контрактов (2026-11-20) закрыла функциональные
+дефекты; этот документ — следующий срез: <strong>сколько ресурсов приложение
+занимает и где их тратит без нужды</strong>.</p>
+<h2 id="1">1. Методика и воспроизводимость<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Как измерено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Старт приложения</td>
+<td><code>python -c "from src.backend.plugins.composition.app_factory import create_app; create_app()"</code> с замером <code>time.perf_counter()</code> и <code>resource.getrusage(RUSAGE_SELF).ru_maxrss</code></td>
+</tr>
+<tr>
+<td>Профиль старта</td>
+<td><code>cProfile</code> вокруг <code>create_app()</code>, сортировка по <code>cumulative</code></td>
+</tr>
+<tr>
+<td>Путь импорта presidio</td>
+<td>подмена <code>builtins.__import__</code> с трассировкой <code>traceback.extract_stack()</code> при первом импорте <code>presidio_analyzer</code></td>
+</tr>
+<tr>
+<td>Per-request overhead</td>
+<td><code>starlette.testclient.TestClient</code>, 300 запросов к тривиальному <code>JSONResponse</code>, сравнение «пусто» vs «полная цепочка middleware»</td>
+</tr>
+<tr>
+<td>Вклад маскирования</td>
+<td>тот же клиент, 5 МБ JSON, замер с отключением <code>data_masking</code> / <code>pii_masking_response</code> по одному</td>
+</tr>
+<tr>
+<td>Образ</td>
+<td><code>docker image inspect --format '{{.Size}}'</code>, <code>docker history</code>, <code>du</code> внутри контейнера</td>
+</tr>
+<tr>
+<td>Ограничение памяти</td>
+<td><code>docker run --memory=1g --memory-swap=1g</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ограничения измерений: в контейнере прод-образа <code>create_app()</code> не измерялся —
+настройки валидируются eagerly и требуют секретов из <code>.env</code> (читать нельзя по
+правилам проекта); поэтому для контейнера приведены отдельные замеры
+(импорт presidio, геометрия образа), а для полного старта — локальные числа с
+явной пометкой среды.</p>
+<h2 id="2">2. Измеренный профиль<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="21">2.1 Старт<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Локально (dev-venv)</th>
+<th>В прод-образе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Интерпретатор</td>
+<td>15 МБ RSS</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>import app_factory</code></td>
+<td>2.7–3.5 с, RSS 234 МБ</td>
+<td>требует секретов, не измерено</td>
+</tr>
+<tr>
+<td><code>create_app()</code></td>
+<td><strong>7.8 с</strong>, RSS <strong>1182 МБ</strong></td>
+<td>не измерено (см. ограничение)</td>
+</tr>
+<tr>
+<td><code>import presidio_analyzer</code></td>
+<td>7.2 с, RSS <strong>918 МБ</strong>, 5608 модулей</td>
+<td><strong>4.2 с, RSS 107 МБ</strong>, 1308 модулей</td>
+</tr>
+<tr>
+<td><code>APP_PROFILE=dev_light</code></td>
+<td>6.3 с, RSS 1166 МБ</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Middleware в цепочке</td>
+<td>37 (30 после отключения инфраструктурных)</td>
+<td>те же</td>
+</tr>
+<tr>
+<td>Маршрутов после <code>create_app()</code></td>
+<td>162 (132 авто-регистрацией + 16 legacy-алиасов)</td>
+<td>те же</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Разница 918 МБ против 107 МБ</strong> — это dev-only нагрузка: в dev-venv стоят
+spacy-модели и полный AI-стек (<code>torch</code> 1.15 ГБ + <code>nvidia-*</code> 3.2 ГБ +
+<code>triton</code> 0.9 ГБ = <strong>5.2 ГБ из 9.3 ГБ venv</strong>). В прод-образ их нет, поэтому
+цифра 1182 МБ — свойство dev-среды, а не прода. <strong>Но время импорта presidio
+(4.2 с) — свойство прода</strong>, и оно платится на каждом старте.</p>
+<h3 id="22">2.2 Кто платит за старт<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<p>Профиль <code>create_app()</code> (19.4 с под cProfile) даёт однозначный ответ:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>16.25 с  app_factory._configure_auto_registered_actions
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a> 15.99 с  dsl/commands/setup/orchestrator.py:register_action_handlers
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  15.95 с  dsl/commands/setup/registers_domains.py:_register_servicedsl_auto_register
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   15.95 с dsl/service_dsl.py:scan_and_register_actions
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    14.61 с services/ai/pii/recognizers/__init__.py
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>     14.59 с presidio_analyzer  ← импорт Presidio на старте
+</span></code></pre></div>
+<p>Скан <code>@register_action</code> обходит <strong>392 модуля</strong> пакета <code>src.backend.services</code> и
+регистрирует <strong>0 действий</strong> (в production-коде нет ни одного
+<code>@register_action</code>; декоратор встречается только в docstring и в одном тесте).
+Логи приложения это подтверждают: <code>Auto-registered 0 actions from @register_action
+decorators</code>.</p>
+<p>То есть ~14.6 с старта (локально) / ~4.2 с (прод-образ) тратятся на импорт
+тяжёлой зависимости, чтобы не найти ничего.</p>
+<h3 id="23-per-request">2.3 Per-request<a class="headerlink" href="#23-per-request" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Время</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Тривиальный <code>JSONResponse</code> без middleware</td>
+<td><strong>0.956 мс</strong></td>
+</tr>
+<tr>
+<td>То же через цепочку (30 middleware)</td>
+<td><strong>1.901 мс</strong></td>
+</tr>
+<tr>
+<td>Накладные расходы цепочки</td>
+<td><strong>+0.945 мс (+99 %)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Профиль 200 запросов (по <code>tottime</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Потребитель</th>
+<th>На запрос</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asgi_correlation_id</code> (2 вызова: вход+выход)</td>
+<td>0.21 мс</td>
+</tr>
+<tr>
+<td><code>pii_filter.redact</code> — <strong>33 вызова на запрос</strong></td>
+<td>0.16 мс</td>
+</tr>
+<tr>
+<td><code>tenant.send_wrapper</code></td>
+<td>0.09 мс</td>
+</tr>
+<tr>
+<td><code>logging</code></td>
+<td>0.10 мс</td>
+</tr>
+<tr>
+<td>Итого <code>re.Pattern.sub</code></td>
+<td><strong>174 подстановки на запрос</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24">2.4 Крупные ответы<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<p>Ответ 5 МБ JSON через полную цепочку:</p>
+<table>
+<thead>
+<tr>
+<th>Конфигурация</th>
+<th>Время</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Полная цепочка</td>
+<td><strong>1399 мс</strong></td>
+</tr>
+<tr>
+<td>Без <code>data_masking</code></td>
+<td>1166 мс</td>
+</tr>
+<tr>
+<td>Без <code>data_masking</code> и <code>pii_masking_response</code></td>
+<td><strong>44 мс</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>pii_masking_response</code> (фича-флаг <code>pii_response_middleware_enabled</code>, дефолт
+<strong>True</strong>) даёт ~<strong>1.12 с на 5 МБ</strong> ответа — около 225 мс на мегабайт. Рост RSS
+при этом умеренный: 183.6 → 215.2 МБ (+31 МБ на 5 МБ тела).</p>
+<h3 id="25">2.5 Образ и контейнер<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compose-app:latest</code></td>
+<td><strong>2.42 ГБ</strong></td>
+</tr>
+<tr>
+<td>Слой <code>COPY .venv</code></td>
+<td>1.15 ГБ</td>
+</tr>
+<tr>
+<td>Слой <code>RUN chmod -R 750 /app &amp;&amp; find … chmod a-s</code></td>
+<td><strong>1.15 ГБ</strong> (дубликат venv-слоя)</td>
+</tr>
+<tr>
+<td><code>/app/.venv</code> в образе</td>
+<td>1096 МБ</td>
+</tr>
+<tr>
+<td><code>nvidia</code>/<code>torch</code>/<code>triton</code> в образе</td>
+<td><strong>нет</strong> (в dev-venv 5.2 ГБ)</td>
+</tr>
+<tr>
+<td><code>mem_limit</code> light-профиля</td>
+<td>1 g / 0.5 CPU</td>
+</tr>
+<tr>
+<td><code>mem_limit</code> blue-green</td>
+<td>2 g / 1.0 CPU</td>
+</tr>
+</tbody>
+</table>
+<p><code>chmod -R</code> после <code>COPY</code> меняет метаданные <strong>каждого</strong> файла → Docker
+вынужден скопировать весь слой заново: 1.15 ГБ дубликата.</p>
+<h3 id="26">2.6 Инструменты и тесты<a class="headerlink" href="#26" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Гейт</th>
+<th>Состояние</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/checks/startup_time.py</code></td>
+<td><strong>падал</strong>: 3.8–5.4 с при лимите 3.12 с (baseline 2.40 с от 2026-10-14, помечен в самом baseline как environmental). Первый вывод — «регрессия экологическая» — <strong>оказался неверным</strong>: интерливированный замер того же модуля даёт 1.099 с на HEAD против 0.655 с на коммите базовой линии (разброс 5 пар замеров — 1.07–1.17 и 0.61–0.73). Регрессия реальна, а прежний гейт её не видел из-за абсолютных порогов, привязанных к машине</td>
+</tr>
+<tr>
+<td>Единый прогон ~5k тестов</td>
+<td><strong>SIGSEGV</strong> (exit 139) при 2.6 ГБ свободной RAM; по группам — зелёный</td>
+</tr>
+</tbody>
+</table>
+<h2 id="27">2.7. Различение «собранного» и «запущенного» приложения (реализовано)<a class="headerlink" href="#27" title="Permanent link">&para;</a></h2>
+<p>Аудит §7: метрики собирались из <code>create_app()</code>, то есть из <strong>собранного</strong>
+приложения — без ASGI lifespan. Поэтому «runtime»-числа выглядели полнее,
+чем способ их получения: плагины и загрузчик доступны только запущенному
+приложению, а <code>RouteRegistry</code> на момент <code>create_app()</code> пуст.</p>
+<p><code>tools/generate_current_metrics.py</code> теперь:</p>
+<ul>
+<li>в README-блоке (детерминированные значения, гейт <code>--check</code> не флапает)
+  разделяет «после create_app» и добавляет число манифестов плагинов в
+  <code>extensions/</code> и признак lifespan (<code>custom</code> / <code>default</code>);</li>
+<li>в режиме <code>--json</code> (диагностика, не гейт) отдаёт окруженческие метрики:
+  профиль развёртывания, число включённых фич-флагов, загрузчик плагинов и
+  измерение приложения <strong>после</strong> lifespan (в отдельном процессе с
+  жёстким таймаутом, чтобы инструмент не подвешивался);</li>
+<li>в режиме <code>--json</code> stdout — чистый JSON: вывод приложения (structlog пишет
+  в stdout) перенаправляется в stderr, иначе JSON невозможно разобрать
+  программно.</li>
+</ul>
+<p>Фактические значения в этом окружении: <code>plugin_manifests=12</code>,
+<code>plugins_loaded=n/a</code> (загрузчик появляется только после startup),
+<code>lifespan=custom</code>, <code>deployment_profile=dev</code>, фич-флагов включено 227 из
+264, а lifespan в этом окружении не поднимается (нет БД) → <code>started_app</code>
+честно отдаёт <code>started=false</code> с причиной.</p>
+<h2 id="3">3. Предложения (по убыванию эффекта)<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Статус на 2026-11-23: <strong>P1 и P2 реализованы</strong> (см. §3.1), <strong>P5 переработан</strong>
+(гейт стал машинно-независимым и вскрыл реальную регрессию → P8), P3–P4 и
+P6–P7 — предложения к решению владельца.</p>
+</blockquote>
+<h3 id="31">3.1 Реализовано в этой волне<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Предложение</th>
+<th>Было</th>
+<th>Стало</th>
+<th>Проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong> скан <code>@register_action</code> под флагом <code>FEATURE_DSL_AUTO_SCAN_ACTIONS</code> (default-OFF)</td>
+<td><code>create_app()</code> <strong>7.82 с</strong>, RSS <strong>1182 МБ</strong>, presidio загружен</td>
+<td><code>create_app()</code> <strong>5.99 с</strong>, RSS <strong>304 МБ</strong> (−74 %), presidio <strong>не импортируется</strong></td>
+<td>132 actions на месте; 4 новых теста (<code>tests/unit/dsl/test_auto_scan_flag.py</code>); dsl-регрессия 5605 passed; entrypoints 1839 passed</td>
+</tr>
+<tr>
+<td><strong>P2</strong> права на <code>COPY --chmod=750</code> вместо <code>chmod -R</code> после копирования</td>
+<td>образ <strong>2.42 ГБ</strong> (дублирующий слой 1.15 ГБ поверх venv-слоя 1.15 ГБ)</td>
+<td>образ <strong>1.23 ГБ</strong> (−49 %)</td>
+<td>реальная сборка образа + проверка запуска от <code>appuser</code> (права 750, <code>manage.py</code> работает); механизм дублирования доказан на минимальном образе (60 МБ → дубликат 60 МБ против <code>--chmod</code> без дубликата)</td>
+</tr>
+</tbody>
+</table>
+<p>Детали P1: скан обходил 392 модуля <code>src.backend.services</code> ради поиска
+<code>@register_action</code>-декораторов, которых в production-коде нет, и тянул
+<code>presidio_analyzer</code> (4.2 с в прод-образе). Флаг выключен по умолчанию;
+наблюдаемый результат (множество зарегистрированных actions) не изменился —
+это закреплено тестом на равенство при включённом и выключенном флаге.</p>
+<p>Детали P2: <code>chmod -R 750 /app</code> меняет метаданные каждого файла, поэтому
+Docker копирует предыдущий слой заново — образ раздувался вдвое. Перенос прав
+в <code>COPY --chmod=750</code> убирает дубликат; отдельным <code>RUN</code> остаётся только
+<code>chmod 750 /app</code> (один каталог) и снятие setuid-битов с системных файлов.</p>
+<h3 id="32">3.2 Остальные предложения и найденный дефект<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<h3 id="p1-presidio-42-146-dev">P1. Не импортировать Presidio на старте — 4.2 с (прод) / 14.6 с (dev)<a class="headerlink" href="#p1-presidio-42-146-dev" title="Permanent link">&para;</a></h3>
+<p><strong>Что:</strong> скан <code>@register_action</code> (392 модуля, 0 найденных действий) тянет
+<code>services.ai.pii.recognizers</code> → <code>presidio_analyzer</code>.
+<strong>Как:</strong> сделать скан opt-in (feature-флаг, дефолт off) либо сузить до пакетов,
+где декоратор реально используется; альтернатива — ленивый импорт presidio в
+<code>recognizers/_base.py</code> (требует рефакторинга базового класса: он наследует
+<code>PatternRecognizer</code>, поэтому импорт нужен на уровне класса).
+<strong>Ожидание:</strong> старт 7.8 → ~3.5 с (dev), ~4.2 → ~1 с (прод).
+<strong>Риск:</strong> авто-регистрация actions. Сейчас их 0 → регрессия не ломает
+контракт, но тест «число зарегистрированных actions» зафиксировать обязательно.
+<strong>Приёмка:</strong> <code>create_app()</code> ≤ 3 с (dev) и ≤ 2 с (прод-образ); лог сохраняет
+<code>Auto-registered N actions</code>; регрессионный тест на N.</p>
+<h3 id="p2-115-47">P2. Убрать дублирующий слой образа — −1.15 ГБ (−47 %)<a class="headerlink" href="#p2-115-47" title="Permanent link">&para;</a></h3>
+<p><strong>Что:</strong> <code>RUN chmod -R 750 /app</code> после <code>COPY</code> дублирует весь venv-слой.
+<strong>Как:</strong> перенести права в <code>COPY --chown=appuser:appuser --chmod=750</code>; очистку
+setuid-битов (<code>find … chmod a-s</code>) выполнять в apt-слое, где она не трогает
+/app.
+<strong>Ожидание:</strong> образ 2.42 → ~1.27 ГБ; быстрее pull в CI и в registry.
+<strong>Приёмка:</strong> <code>docker image inspect</code> ≤ 1.4 ГБ; приложение стартует (файл
+исполняем, права 0750).</p>
+<h3 id="p3-pii-14-50-5-cpu">P3. Ограничить маскирование PII крупных ответов — 1.4 с → ~50 мс на 5 МБ (измерено: проблема — CPU, а не память)<a class="headerlink" href="#p3-pii-14-50-5-cpu" title="Permanent link">&para;</a></h3>
+<p><strong>Уточнение по памяти (замер 2026-11-23):</strong> POST с телом 50 МБ через полную
+цепочку → пик RSS <strong>+60 МБ (1.2× тела)</strong>, а не мультипликативный рост:
+буферизация тела в <code>audit_log</code> (нужна для re-injection) и копия в
+приложении не живут одновременно. То есть ограничение P3 — про <strong>время</strong>
+маскирования, а не про память; «не хранить большие тела» здесь не даёт
+выигрыша в памяти.</p>
+<p><strong>Что:</strong> <code>pii_masking_response</code> разбирает JSON и прогоняет регулярки по всему
+телу; флаг включён по умолчанию.
+<strong>Как:</strong> (а) лимит размера тела для маскирования (по аналогии с
+<code>max_body_size</code> в <code>response_cache</code>) с passthrough для крупных ответов <strong>и
+метрикой пропущенных</strong> — иначе получим тихую дыру в защите; (б) кэш
+результата масок по ETag; (в) вынести масокирование в отдельный процесс с
+границами CPU/памяти.
+<strong>Ожидание:</strong> 5 МБ JSON — 1399 → ~50 мс (без маскирования) либо ~250 мс (с
+лимитом и кэшем).
+<strong>Риск:</strong> пропуск маскирования — security-регрессия. Поэтому вариант (а)
+допустим только вместе с метрикой и явной политикой (fail-closed vs
+fail-open) — решение за владельцем безопасности.</p>
+<h3 id="p4-per-request-overhead">P4. Сократить per-request overhead — часть реализована<a class="headerlink" href="#p4-per-request-overhead" title="Permanent link">&para;</a></h3>
+<p><strong>Что:</strong> 37 middleware удваивают latency тривиального эндпоинта.
+<strong>Сделано (быстрый путь PII-фильтра):</strong> <code>pii_filter.redact_for_observability</code>
+прогонял 6 regex'ов по каждой строке лога (33 строки и 174 прохода на
+запрос). Пять паттернов из шести требуют цифр, а подстановки цифр не вводят
+→ при отсутствии цифр эти пять проходов пропускаются. Замер в одном процессе
+с чередованием старой и новой реализации: <strong>3.058 → 2.791 мс/запрос
+(экономия 0.268 мс, −8.8 %)</strong>, семантика маскирования не изменилась
+(закреплено тестом на равенство эталонному прогону).</p>
+<p><strong>Осталось (измерено, но НЕ реализовано — и вот почему):</strong>
+* <strong>correlation-id.</strong> Профилировщик показывал 0.21 мс/запрос, но это наклад
+  <code>cProfile</code> на каждый вызов. Прямой A/B-микробенчмарк: сторонний
+  <code>asgi_correlation_id</code> — 0.0051 мс на вызов против 0.0020 мс у нативной
+  реализации, т.е. <strong>~0.006 мс/запрос (≈0.3 %)</strong> — ниже шума замера.
+  Переписывать нечего: заявленный выигрыш был артефактом профилировщика.
+* <strong>Prometheus-экспортёр</strong> (<code>starlette_exporter</code>): A/B-замер — <strong>0.206 мс/запрос
+  (6.4 %)</strong>. Это цена <code>group_paths=True</code>: без него каждый <code>/orders/&lt;id&gt;</code>
+  создаёт отдельную серию метрик (кардинальность взрывается). Отключать
+  нельзя — это защита от cardinality, а не накладной расход.
+* <strong>PII-фильтр</strong> после оптимизации: <code>re.Pattern.sub</code> в профиле — <strong>49 вызовов
+  на запрос</strong> против 174 до fast-path (×3.5 меньше); оставшиеся горячие места
+  профиля — уже издержки тестового harness'а (asyncio/anyio/сокеты), а не
+  middleware приложения.</p>
+<p><strong>Приёмка:</strong> цепочка добавляет ≤ 0.4 мс к тривиальному эндпоинту; per-request
+профиль не содержит hot-spot'ов &gt; 0.05 мс.</p>
+<h3 id="p5">P5. Починить гейт стартового времени — сейчас красный и нестабильный<a class="headerlink" href="#p5" title="Permanent link">&para;</a></h3>
+<p><strong>Что:</strong> <code>startup_time.py</code> меряет «импорт модуля», но включает старт
+интерпретатора и файловый кэш; разброс внутри одного модуля 0.6–1.3 с.
+<strong>Как:</strong> мерить только время импорта (вычесть холостой запуск интерпретатора),
+увеличить число выборок, перекалибровать baseline на текущем железе; иначе
+гейт — шум, который будут отключать.
+<strong>Приёмка:</strong> гейт зелёный на трёх прогонах подряд; разброс &lt; 15 %.</p>
+<h3 id="p6">P6. Память тестового прогона — <strong>измерено и частично закрыто</strong><a class="headerlink" href="#p6" title="Permanent link">&para;</a></h3>
+<p>Измерения (2026-11-23, <code>/usr/bin/time -v</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Прогон</th>
+<th>Пик RSS</th>
+<th>Время</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/entrypoints</code> (1839 тестов), один процесс</td>
+<td><strong>1.94 ГБ</strong></td>
+<td>53 с</td>
+</tr>
+<tr>
+<td>то же, <code>-n 2 --dist loadfile</code> (канонический режим CI)</td>
+<td><strong>2.81 ГБ</strong></td>
+<td>49 с</td>
+</tr>
+<tr>
+<td>единый прогон ~5k тестов в одном процессе</td>
+<td><strong>SIGSEGV</strong> при 2.6 ГБ свободной RAM</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>То есть ограничение реальное: уже одна группа требует ~2.8 ГБ, а моно-
+литный прогон <code>tests/unit</code> (≈20k тестов) в одном процессе на dev-box с
+4–8 ГБ RAM упал бы. Это же объясняет, почему coverage-прогон уже сделан
+по группам (ADR-0453) — обычный прогон остался монолитным.</p>
+<p><strong>Сделано:</strong> добавлен <code>tools/run_tests_grouped.sh</code> (+ make-цель
+<code>make unit-tests-grouped</code>) — те же группы, что и у coverage-раннера, но
+без coverage; каждая группа — отдельный процесс pytest, пик ограничен
+размером группы. Самая тяжёлая группа (<code>entrypoints</code>) дополнительно делится
+на подкаталоги.</p>
+<p><strong>Попутно найден и исправлен дефект изоляции тестов:</strong> в каноническом
+режиме CI (<code>-n 2</code>) файл <code>tests/unit/entrypoints/test_17_protocols_smoke.py</code>
+давал <strong>12 падений</strong>, а в однопроцессном режиме — ноль. Тест проверял
+<code>dir(package)</code> на наличие публичных символов, но символы появлялись только
+если подмодули уже импортированы другими тестами: порядок под xdist другой.
+Тест теперь обходит пакет явно (<code>pkgutil.iter_modules</code>). После правки
+группа в CI-режиме: <strong>1839 passed, 0 failed</strong> — обязательный workflow
+<code>test</code> был красным по этой, а не по psycopg-причине.</p>
+<p><strong>Переведено:</strong> <code>make unit-tests</code> теперь идёт через сгруппированный раннер
+(пик RSS ограничен размером группы вместо монолитного прогона). CI-джоб
+<code>test.yml</code> и раньше шёл группами (<code>tools/run_coverage_grouped.sh</code>), то есть
+канонический режим прогона в проекте теперь один — с ограниченной памятью.</p>
+<p><strong>Приёмка:</strong> <code>make unit-tests</code> на машине с 4 ГБ RAM завершается без падения
+ядра; пик RSS прогона ≤ 1.5 ГБ (измеряется через <code>/usr/bin/time -v</code>).</p>
+<h3 id="p7-rss">P7. Гейт стартового RSS — <strong>реализовано</strong><a class="headerlink" href="#p7-rss" title="Permanent link">&para;</a></h3>
+<p>Гейт <code>tools/checks/startup_time.py</code> теперь измеряет и время, и память:
+подпроцесс импортирует все critical-модули и печатает свой максимальный
+RSS; сравнение — по тому же baseline-коммиту (отношение), плюс абсолютный
+лимит <code>MAX_STARTUP_RSS_MB = 512</code>.</p>
+<p>Зачем именно RSS-гейт: возврат тяжёлого импорта — это прежде всего
+<strong>память</strong>, а время вторично. Именно так в строй вернулся Presidio
+(+903 МБ в dev-venv, +107 МБ в прод-образе) — и именно такой дефект
+RSS-гейт ловит автоматически.</p>
+<p>Текущее состояние (2026-11-23): время — красное (ratio 1.517, регрессия
+импорта конфигурации, см. P8), <strong>память — норма</strong> (84.7 МБ против 77.2 МБ
+на baseline, ratio 1.098). То есть регрессия P8 — чисто вычислительная,
+и это теперь видно прямо из отчёта гейта.</p>
+<h3 id="p8-1519">P8. Разобрать регрессию стартового импорта конфигурации — 1.5–1.9× на модуль<a class="headerlink" href="#p8-1519" title="Permanent link">&para;</a></h3>
+<p>Это не предложение, а <strong>найденный и локализованный дефект</strong> (P5 вскрыл его).
+Стартовый импорт конфигурации вырос с 2026-10-15 (коммит <code>24c264b54</code>) — по
+интерливированным замерам гейта:</p>
+<table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>HEAD</th>
+<th>baseline</th>
+<th>Отношение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src.backend.core.config.features</code></td>
+<td>1.149 с</td>
+<td>0.731 с</td>
+<td><strong>1.57×</strong></td>
+</tr>
+<tr>
+<td><code>src.backend.core.tenancy</code></td>
+<td>1.122 с</td>
+<td>0.598 с</td>
+<td><strong>1.88×</strong></td>
+</tr>
+<tr>
+<td><code>src.backend.dsl.registry.processor</code></td>
+<td>1.003 с</td>
+<td>0.646 с</td>
+<td><strong>1.55×</strong></td>
+</tr>
+<tr>
+<td><code>src.backend.dsl.registry.lazy_processor</code></td>
+<td>0.797 с</td>
+<td>0.613 с</td>
+<td>1.30×</td>
+</tr>
+<tr>
+<td><code>src.backend.core.messaging</code></td>
+<td>0.457 с</td>
+<td>0.485 с</td>
+<td>0.94× (без изменений)</td>
+</tr>
+<tr>
+<td><code>src.backend.services.routes.loader</code></td>
+<td>0.662 с</td>
+<td>0.704 с</td>
+<td>0.94× (без изменений)</td>
+</tr>
+</tbody>
+</table>
+<p>Выросли ровно те модули, которые тянут цепочку <code>core.config.settings</code>.
+По <code>-X importtime</code> и по замерам <strong>внутри прод-образа</strong>
+(<code>import src.backend.core.tenancy</code> → <strong>1.784 с</strong>, 478 модулей, RSS 51 МБ):</p>
+<ul>
+<li><code>src.backend.core.config.settings</code> — <strong>1.05 с</strong> в dev-окружении
+  (на baseline ≈0.48 с): он eagerly импортирует <strong>24 подмодуля конфигурации</strong>
+  (<code>ai</code>, <code>base</code>, <code>cert_store</code>, <code>clickhouse</code>, <code>database</code>, <code>dsl</code>, <code>elasticsearch</code>,
+  <code>express</code>, <code>external_apis</code>, <code>external_databases</code>, <code>http_base</code>, <code>influxdb</code>,
+  <code>lineage</code>, <code>mongo</code>, <code>plugin_loader</code>, <code>rag</code>, <code>security</code>, <code>services</code> (+11
+  подмодулей), <code>telegram</code>, <code>transport</code>, <code>vault</code>, <code>workflow</code>);</li>
+<li><code>pydantic_settings</code> — 358 мс (сторонний пакет, не наша зона);</li>
+<li>цепочка <code>pydantic_graph</code> → <code>logfire</code> → <code>rich</code> (≈110 мс) — <strong>только
+  dev-стоимость</strong>: <code>logfire</code> объявляет pydantic-плагин через entry point
+  (<code>[pydantic] logfire-plugin</code>), и pydantic подгружает его при создании
+  первой модели. В прод-образе <code>logfire</code> <strong>не установлен</strong> (проверено:
+  <code>logfire loaded in prod image: False</code>), поэтому эта ~110 мс на прод не
+  относится — аналогично «+903 МБ» из §2.1 это свойство dev-venv.</li>
+</ul>
+<p><strong>Что делать (по убыванию отдачи):</strong></p>
+<ol>
+<li><strong>Разделить <code>core.config.settings</code> на «горячие» и «холодные» блоки.</strong>
+   Сейчас любой импорт конфигурации поднимает все 24 подмодуля; приложению
+   на старте нужны единицы. Pydantic-settings это позволяет через ленивую
+   подгрузку конкретных блоков (или через раздельные модели с
+   <code>model_config</code>), но полностью ленивый <code>settings</code> невозможен: модели
+   валидируются при импорте. Начинать с блоков, которые старту не нужны
+   (influxdb, elasticsearch, lineage, telegram, cert_store).</li>
+<li><strong>Убрать <code>rich</code> из стартовой цепочки</strong> (в прод-образе он есть) — найти
+   импортёра и отложить; ожидание — десятки мс.</li>
+<li>Не трогать <code>pydantic_settings</code>: 358 мс — цена стороннего пакета.</li>
+</ol>
+<p><strong>Приёмка:</strong> отношение по каждому модулю ≤ 1.1× к коммиту <code>24c264b54</code>
+(проверяется тем же гейтом), total старта в прод-образе ≤ 1.0 с
+(сейчас 1.78 с на импорт одного модуля конфигурации).</p>
+<h3 id="33">3.3 Статус гейта стартового времени<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<p>Гейт переведён на <strong>машинно-независимое сравнение</strong>: он меряет тот же
+набор модулей на коммите baseline'а в той же среде (git worktree), причём
+замеры <strong>интерливируются</strong> — иначе дрейф нагрузки машины искажал отношение
+(наблюдалось 2.45 при отсутствии регрессии). Печатается отношение и
+покомпонентная разбивка (какой именно модуль потяжел).</p>
+<p>Текущее состояние гейта — <strong>красное и корректное</strong>: он фиксирует реальную
+регрессию стартового импорта (P8), которую прежние абсолютные пороги не
+показывали. Принять текущее состояние как новый baseline (и перестать
+фиксировать дальнейшую деградацию) — команда <code>--ratchet</code>.</p>
+<h2 id="4">4. Что сознательно не предлагаю<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Не менять DI, <code>RouteBuilder</code>, plugin framework и набор протоколов</strong> —
+  аудит 2026-11-20 прямо исключил такой рефакторинг: он не устраняет
+  функциональные дефекты и увеличивает регрессионную поверхность.</li>
+<li><strong>Не выносить маскирование «на потом» без метрики и политики</strong> (P3) —
+  тихая дыра в защите хуже медленного ответа.</li>
+<li><strong>Не удалять <code>torch</code>/<code>nvidia</code> из dev-venv</strong> (5.2 ГБ) — это dev-среда, а не
+  прод; в образ их нет. Если нужен «лёгкий» dev-образ — отдельная работа с
+  extras.</li>
+<li><strong>Не дробить модули по LOC</strong> — метрика LOC не коррелирует с потреблением.</li>
+</ul>
+<h2 id="5">5. Сводка ожидаемого эффекта<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Предложение</th>
+<th>Эффект</th>
+<th>Уверенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 (Presidio лениво) — <strong>реализовано</strong></td>
+<td>старт 7.8 → 6.0 с, RSS 1182 → 304 МБ (−74 %)</td>
+<td>высокая (замер до/после)</td>
+</tr>
+<tr>
+<td>P2 (слой chmod) — <strong>реализовано</strong></td>
+<td>образ 2.42 → 1.23 ГБ (−49 %)</td>
+<td>высокая (реальная сборка)</td>
+</tr>
+<tr>
+<td>P3 (лимит маскирования)</td>
+<td>5 МБ JSON: 1399 → 44–250 мс</td>
+<td>средняя (замер вклада; политика — решение владельца)</td>
+</tr>
+<tr>
+<td>P4 (per-request) — <strong>частично реализовано</strong></td>
+<td>быстрый путь PII-фильтра: −0.268 мс/запрос (−8.8 %), 174 → 49 regex-проходов на запрос; корреляция (0.006 мс) и Prometheus (0.206 мс) измерены и признаны непригодными к оптимизации</td>
+<td>высокая (интерливированный A/B)</td>
+</tr>
+<tr>
+<td>P5 (гейт старта)</td>
+<td>гейт стал машинно-независимым и <strong>вскрыл реальную регрессию</strong> стартового импорта (1.3–1.9× на модуль, P8)</td>
+<td>высокая (интерливированные замеры)</td>
+</tr>
+<tr>
+<td>P6 (память тестов) — <strong>частично закрыто</strong></td>
+<td>пик 2.81 ГБ на группу в CI-режиме; добавлен сгруппированный раннер (<code>make unit-tests-grouped</code>); попутно исправлен дефект изоляции, дававший 12 падений в CI-режиме</td>
+<td>высокая (измерено)</td>
+</tr>
+<tr>
+<td>P7 (гейт RSS)</td>
+<td>контроль регрессий памяти</td>
+<td>средняя</td>
+</tr>
+<tr>
+<td>Этап 6 (release evidence) — <strong>реализовано частично</strong></td>
+<td>manifest собирается в CI (test.yml) и в release.yml; в release-манифест пишутся реальные outcome'ы шагов (<code>--record</code>), digest образа резолвится из registry через <code>docker buildx imagetools inspect</code>; отдельная привязка всех workflow'ов к одному digest — не сделана (требует межworkflow-агрегации)</td>
+<td>средняя</td>
+</tr>
+<tr>
+<td>P8 (импорт конфигурации) — <strong>найдено</strong>, не предложение</td>
+<td>старт конфигурации 1.3–1.9× медленнее baseline; в прод-образе импорт одного модуля конфигурации = 1.78 с / 478 модулей; причина — eager-импорт 24 подмодулей конфигурации</td>
+<td>высокая (замер + importtime + проверка в образе)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

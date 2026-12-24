@@ -1,0 +1,2307 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Архитектура логирования (Logging Architecture) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#logging-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Архитектура логирования (Logging Architecture)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура пакетов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Структура пакетов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-vs-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Слой core/ vs infrastructure/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток события (Pipeline)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build_sinks_for_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Профили запуска (build_sinks_for_profile)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backend-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend-ы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backend-ы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structloggraylogbackend-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StructlogGraylogBackend (default)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stdlibloggingbackend-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StdlibLoggingBackend (fallback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#factory-auto-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory auto-detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coreloggingget_loggername-str-loggerprotocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core.logging.get_logger(name: str) -&gt; LoggerProtocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coreloggingconfigure_loggingbackendstructlog-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core.logging.configure_logging(backend="structlog", **settings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corelogginginit_log_sinksprofilenone-kwargs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core.logging.init_log_sinks(profile=None, **kwargs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coreloggingshutdown_log_sinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core.logging.shutdown_log_sinks()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coreloggingshutdown_logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core.logging.shutdown_logging()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coreloggingloggerprotocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core.logging.LoggerProtocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-startupshutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle: startup/shutdown
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle: startup/shutdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#startup-lifespan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup (lifespan)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shutdown-lifespan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shutdown (lifespan)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тестовое покрытие
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ci-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-cycle-160161-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Известные неконсистентности (status: cycle-160/161 audit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Известные неконсистентности (status: cycle-160/161 audit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inline-import-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline import logging антипаттерн
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loggerprotocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Не полностью реализованные методы LoggerProtocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-dependency-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional dependency gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расширение (для разработчиков)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Расширение (для разработчиков)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logsink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Добавить новый LogSink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-loki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Добавить новый backend (например, Loki)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ссылки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changelog
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="logging-architecture">Архитектура логирования (Logging Architecture)<a class="headerlink" href="#logging-architecture" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Версия документа</strong>: V1 (синхронизирована с <code>ARCHITECTURE.md</code> от 2026-10-20).
+Актуальное состояние по итогам аудита cycle-160/161.
+Связанные ADR: 0166 (S84 facade closure), 0312 (W5 P1-7 structlog default), 0325 (W6 P1-8 typer migration).</p>
+</blockquote>
+<hr />
+<h2 id="_1">Назначение<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>gd_integration_tools</code> использует <strong>единый стек структурированного логирования</strong> на базе <code>structlog</code> + Graylog (GELF). Цели:</p>
+<ol>
+<li><strong>Единая точка входа для всех логгеров</strong> — <code>from src.backend.core.logging import get_logger</code>. Никаких прямых <code>import logging</code> + <code>logging.getLogger(...)</code> в бизнес-коде (см. <code>tools/audit_stdlib_logging.py</code>).</li>
+<li><strong>Структурированные события</strong> — каждое сообщение — это JSON-словарь с фиксированным набором полей (<code>event</code>, <code>level</code>, <code>timestamp</code>, <code>logger</code>, <code>correlation_id</code>, <code>request_id</code>, <code>tenant_id</code>, …).</li>
+<li><strong>PII-redaction by default</strong> — <code>mask_pii</code> processor применяется ко всем логам, маскируя email/phone/passport/snils/inn/card.</li>
+<li><strong>Correlation/trace/tenant binding</strong> — <code>structlog.contextvars.merge_contextvars</code> + correlation injector (<code>_inject_correlation</code> в <code>structlog_backend.py</code>).</li>
+<li><strong>Ротация и агрегация</strong> — <code>SinkRouter</code> направляет каждый <code>event_dict</code> в один или несколько активных <code>LogSink</code>-ов (Console / Disk / Graylog) с fan-out через <code>asyncio.gather</code>.</li>
+<li><strong>Graceful degradation</strong> — fallback на stdlib logging, если structlog не установлен (<code>_detect_available_backend</code> в <code>factory.py</code>).</li>
+</ol>
+<hr />
+<h2 id="_2">Структура пакетов<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/core/logging/                  ← public facade (lazy re-exports)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── __init__.py                            ← get_logger, configure_logging,
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│                                             init_log_sinks, shutdown_log_sinks,
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│                                             shutdown_logging, LoggerProtocol
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>src/backend/infrastructure/logging/          ← implementation
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── __init__.py                            ← package-level re-exports
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── base.py                                ← BaseLoggerBackend, LoggerProtocol (ABC)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── factory.py                             ← _backend singleton, _detect_available_backend,
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│                                             configure_logging, get_logger,
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│                                             init_log_sinks, shutdown_log_sinks,
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│                                             shutdown_logging
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── structlog_backend.py                   ← StructlogGraylogBackend + StructlogLogger
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── stdlib_backend.py                      ← StdlibLoggingBackend + StdlibLogger
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>├── router.py                              ← SinkRouter + build_sinks_for_profile +
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│                                             route_to_sinks (structlog processor)
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├── batching_router.py                     ← BatchingSinkRouter (Wave 7.7)
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>└── backends/                              ← LogSink implementations
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    ├── console_json.py                    ← ConsoleJsonLogSink (orjson → stdout)
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    ├── disk_rotating.py                   ← DiskRotatingLogSink (RotatingFileHandler)
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    └── graylog_gelf.py                    ← GraylogGelfLogSink (UDP/TCP GELF +
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>                                             persistent connection + queue +
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>                                             circuit-breaker)
+</span></code></pre></div>
+<h3 id="core-vs-infrastructure">Слой core/ vs infrastructure/<a class="headerlink" href="#core-vs-infrastructure" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/logging/</code></td>
+<td>Public API. <strong>Единственная</strong> точка импорта для всего <code>src/backend/</code>, <code>extensions/</code>, <code>routes/</code>. Реализует lazy <code>__getattr__</code> для предотвращения import-time circular deadlock (S84 W1, ADR-001).</td>
+</tr>
+<tr>
+<td><code>core/interfaces/log_sink.py</code></td>
+<td>Контракт <code>LogSink</code> (ABC). Чистый интерфейс без I/O.</td>
+</tr>
+<tr>
+<td><code>infrastructure/logging/</code></td>
+<td>Реализация: factory, backends, router. <strong>Только <code>infrastructure/*</code> может импортировать этот пакет напрямую</strong> — остальные слои идут через facade.</td>
+</tr>
+</tbody>
+</table>
+<p>Layer boundary check — <code>tests/unit/core/test_logging_layer_check.py</code> (5 tests) гарантирует,
+что <code>core/</code>, <code>services/</code>, <code>entrypoints/</code>, <code>dsl/</code>, <code>plugins/</code> не импортируют
+<code>src.backend.infrastructure.logging.factory</code> напрямую (CI gate).</p>
+<hr />
+<h2 id="pipeline">Поток события (Pipeline)<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>┌──────────────────────────────────────────────────────────────────┐
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>│ logger = get_logger(__name__)                (core.logging facade)   │
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│ logger.info("order.created", order_id=123)                         │
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└─────────────────┬────────────────────────────────────────────────┘
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                  │
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                  ▼
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>┌──────────────────────────────────────────────────────────────────┐
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│ StructlogLogger (structlog_backend.py)                              │
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>│   .info(msg, **kwargs) → _format(msg, args, kwargs) → structlog    │
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>└─────────────────┬────────────────────────────────────────────────┘
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>                  │
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>                  ▼ structlog pipeline (config в structlog_backend.py:341)
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>┌──────────────────────────────────────────────────────────────────┐
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>│ 1. structlog.contextvars.merge_contextvars     (correlation, trace)│
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>│ 2. _inject_correlation                          (cid/rid/tid)      │
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>│ 3. structlog.stdlib.add_logger_name                               │
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>│ 4. structlog.stdlib.add_log_level                                 │
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>│ 5. structlog.stdlib.ExtraAdder()                                  │
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>│ 6. structlog.processors.TimeStamper(fmt="iso")                    │
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>│ 7. structlog.processors.StackInfoRenderer()                       │
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>│ 8. structlog.processors.format_exc_info                           │
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>│ 9. structlog.processors.UnicodeDecoder()                          │
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>│ 10. _mask_pii_lazy                             (PII redaction)     │
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>│ 11. _route_to_sinks_lazy                       (fan-out)           │
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>└─────────────────┬──────────────────────────────────────────────────────────────────┘
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>                  │
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>                  ▼ ProcessorFormatter (wrap_for_formatter)
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>┌──────────────────────────────────────────────────────────────────┐
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>│ stdlib logging handlers (Graylog GELF + console + disk-rotating)  │
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>│ Formatter: ProcessorFormatter([remove_processors_meta, renderer]) │
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>└─────────────────┬──────────────────────────────────────────────────────────────────┘
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>                  │
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>                  ▼ route_to_sinks (parallel asyncio.gather)
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>┌──────────────────────────────────────────────────────────────────┐
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>│ SinkRouter.dispatch(record) → [Sink1.write(), Sink2.write(), …]   │
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>│   • ConsoleJsonLogSink — orjson.dumps → sys.stdout                │
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>│   • DiskRotatingLogSink — RotatingFileHandler (50 MiB × 7)       │
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>│   • GraylogGelfLogSink — GELF UDP/TCP via async queue             │
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>└──────────────────────────────────────────────────────────────────┘
+</span></code></pre></div>
+<hr />
+<h2 id="build_sinks_for_profile">Профили запуска (build_sinks_for_profile)<a class="headerlink" href="#build_sinks_for_profile" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Профиль</th>
+<th>Sink-и</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dev_light</code></td>
+<td><code>ConsoleJsonLogSink</code></td>
+</tr>
+<tr>
+<td><code>dev</code></td>
+<td><code>ConsoleJsonLogSink</code>, <code>DiskRotatingLogSink</code></td>
+</tr>
+<tr>
+<td><code>staging</code> / <code>prod</code></td>
+<td><code>GraylogGelfLogSink</code>, <code>DiskRotatingLogSink</code> (с BatchingSinkRouter)</td>
+</tr>
+</tbody>
+</table>
+<p><code>BatchingSinkRouter</code> (Wave 7.7) включается автоматически для <code>staging</code>/<code>prod</code>. Очередь
+накапливает до <code>batch_size=100</code> records или <code>flush_interval_ms=200</code>, затем flush'ит
+в inner <code>SinkRouter</code> параллельно. При переполнении — <code>dropped</code> счётчик.</p>
+<hr />
+<h2 id="backend-">Backend-ы<a class="headerlink" href="#backend-" title="Permanent link">&para;</a></h2>
+<h3 id="structloggraylogbackend-default"><code>StructlogGraylogBackend</code> (default)<a class="headerlink" href="#structloggraylogbackend-default" title="Permanent link">&para;</a></h3>
+<ul>
+<li>structlog 24.4-27.0 (pyproject.toml: <code>structlog&gt;=24.4.0,&lt;27.0.0</code>).</li>
+<li>Pipeline processor-ов — 11 штук, включая lazy-imported <code>_mask_pii_lazy</code> и
+  <code>_route_to_sinks_lazy</code> (W5 P1-7 fix, ADR-0312) для устранения circular import
+  при cold-start.</li>
+<li>Per-name loggers: можно передать <code>logger_names=[...]</code> в <code>configure()</code> — для
+  каждого имени будет отдельный stdlib logger с собственными handlers
+  (<code>propagate=False</code>).</li>
+<li><code>get_logger(name)</code> кэширует <code>StructlogLogger</code> в <code>self._loggers: dict[str, StructlogLogger]</code>.</li>
+</ul>
+<h3 id="stdlibloggingbackend-fallback"><code>StdlibLoggingBackend</code> (fallback)<a class="headerlink" href="#stdlibloggingbackend-fallback" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Используется если structlog не установлен или явно выбран
+  (<code>configure_logging(backend="stdlib")</code>).</li>
+<li><code>StdlibLogger</code> оборачивает stdlib <code>logging.Logger</code> + добавляет <code>.bind(**kwargs)</code>
+  через <code>logging.LoggerAdapter</code>.</li>
+<li>Lifecycle: <code>configure()</code> помечает <code>_configured=True</code>, <code>shutdown()</code> flush'ит
+  handlers через <code>_handler.flush() + _handler.close()</code> (см.
+  <code>stdlib_backend.py:StdlibLoggingBackend.shutdown</code>).</li>
+</ul>
+<h3 id="factory-auto-detection">Factory auto-detection<a class="headerlink" href="#factory-auto-detection" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># factory.py:118</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_detect_available_backend</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="sd">"""Return available backend name (structlog if installed, stdlib otherwise)."""</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">structlog</span>  <span class="c1"># noqa: F401</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="s2">"structlog"</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">return</span> <span class="s2">"stdlib"</span>
+</span></code></pre></div>
+<p><code>_create_backend("auto")</code> → <code>_detect_available_backend()</code> → prefer structlog.
+После <code>Sprint 60 W1</code> (legacy default <code>"stdlib"</code>) исправлено на auto-detect в
+<strong>W5 P1-7 cycle 152</strong> (ADR-0312).</p>
+<hr />
+<h2 id="public-api">Public API<a class="headerlink" href="#public-api" title="Permanent link">&para;</a></h2>
+<h3 id="coreloggingget_loggername-str-loggerprotocol"><code>core.logging.get_logger(name: str) -&gt; LoggerProtocol</code><a class="headerlink" href="#coreloggingget_loggername-str-loggerprotocol" title="Permanent link">&para;</a></h3>
+<p>Возвращает логгер. Если backend не сконфигурирован — lazy auto-init:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># factory.py:get_logger()</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">if</span> <span class="n">_backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">_backend</span> <span class="o">=</span> <span class="n">_create_backend</span><span class="p">(</span><span class="n">_detect_available_backend</span><span class="p">())</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">_backend</span><span class="o">.</span><span class="n">configure</span><span class="p">()</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">return</span> <span class="n">_backend</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Поддерживает <strong>kwargs-only</strong> стиль (<code>logger.info("msg", key=val)</code>) и <strong>stdlib-style</strong>
+позиционные args (<code>logger.warning("msg %s", arg)</code>) — последнее через compat shim в
+<code>StructlogLogger._format</code> (Sprint 60 W1).</p>
+<h3 id="coreloggingconfigure_loggingbackendstructlog-settings"><code>core.logging.configure_logging(backend="structlog", **settings)</code><a class="headerlink" href="#coreloggingconfigure_loggingbackendstructlog-settings" title="Permanent link">&para;</a></h3>
+<p>Полная настройка. Параметры: <code>host</code>, <code>port</code>, <code>use_tls</code>, <code>ca_bundle</code>, <code>level</code>,
+<code>environment</code>, <code>log_file</code>, <code>log_dir</code>, <code>debug</code>, <code>logger_names</code>. Если <code>_backend</code>
+уже создан — старый shutdown'ится перед новой инициализацией.</p>
+<h3 id="corelogginginit_log_sinksprofilenone-kwargs"><code>core.logging.init_log_sinks(profile=None, **kwargs)</code><a class="headerlink" href="#corelogginginit_log_sinksprofilenone-kwargs" title="Permanent link">&para;</a></h3>
+<p>Создаёт profile-based <code>SinkRouter</code>. Идемпотентно (повторный вызов заменяет набор).
+Принимает: <code>disk_path</code>, <code>graylog_host</code>, <code>graylog_port</code>, <code>graylog_protocol</code>.</p>
+<h3 id="coreloggingshutdown_log_sinks"><code>core.logging.shutdown_log_sinks()</code><a class="headerlink" href="#coreloggingshutdown_log_sinks" title="Permanent link">&para;</a></h3>
+<p>Async! Должен вызываться в lifespan shutdown <strong>до</strong> остальной инфраструктуры.
+Дренажит <code>BatchingSinkRouter</code> (timeout 5.0s), затем flush + close всех sink-ов.</p>
+<h3 id="coreloggingshutdown_logging"><code>core.logging.shutdown_logging()</code><a class="headerlink" href="#coreloggingshutdown_logging" title="Permanent link">&para;</a></h3>
+<p>Sync. Flush + close stdlib handlers + sync-close GELF sink-ов (для
+<code>atexit</code>/signal-handler). Вызывает <code>_handler.flush() + _handler.close()</code> для
+всех handlers в <code>logging.root.handlers[:]</code>.</p>
+<h3 id="coreloggingloggerprotocol"><code>core.logging.LoggerProtocol</code><a class="headerlink" href="#coreloggingloggerprotocol" title="Permanent link">&para;</a></h3>
+<p>ABC — минимальный интерфейс для type hints. Реализуют <code>StructlogLogger</code> и
+<code>StdlibLogger</code>. Методы: <code>debug/info/warning/error/critical/exception/log/bind/isEnabledFor</code>.</p>
+<hr />
+<h2 id="lifecycle-startupshutdown">Lifecycle: startup/shutdown<a class="headerlink" href="#lifecycle-startupshutdown" title="Permanent link">&para;</a></h2>
+<h3 id="startup-lifespan">Startup (lifespan)<a class="headerlink" href="#startup-lifespan" title="Permanent link">&para;</a></h3>
+<p><strong>Cycle 161 audit (recommended)</strong>: используйте <code>init_application_logging()</code>
+для централизованной инициализации. Это новый high-level entry point (cycle
+161) который делает оба шага с правильным порядком + failure-tolerant startup.</p>
+<p><strong>Cycle 162 fix — settings являются источником истины</strong>. Все параметры
+автоматически читаются из settings если caller не передаёт явные override:</p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Default из settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td><code>settings.logging.level</code> (LogStorageSettings)</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td><code>settings.app.environment</code> (AppBaseSettings)</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td><code>get_active_profile()</code> (env <code>APP_PROFILE</code>)</td>
+</tr>
+<tr>
+<td><code>log_dir</code></td>
+<td><code>settings.logging.dir_log_name</code></td>
+</tr>
+<tr>
+<td><code>graylog_host</code></td>
+<td><code>settings.logging.host</code></td>
+</tr>
+<tr>
+<td><code>graylog_port</code></td>
+<td><code>settings.logging.port</code></td>
+</tr>
+<tr>
+<td><code>graylog_protocol</code></td>
+<td><code>"tcp"</code> если <code>settings.logging.use_tls</code> else <code>"udp"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># manage.py или create_app() lifespan (src/backend/plugins/composition/app_factory.py)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_application_logging</span> <span class="k">as</span> <span class="n">init_app_logging</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.config.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_active_profile</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">init_app_logging</span><span class="p">(</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="c1"># Все параметры автоматически из settings (use_settings=True default).</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="c1"># Можно override любой через kwargs (см. таблицу выше).</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="n">level</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">level</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="n">environment</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">environment</span><span class="p">,</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="n">profile</span><span class="o">=</span><span class="n">get_active_profile</span><span class="p">(),</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="n">log_dir</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">dir_log_name</span><span class="p">,</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="n">graylog_host</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">host</span><span class="p">,</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="n">graylog_port</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">port</span><span class="p">,</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="n">graylog_protocol</span><span class="o">=</span><span class="s2">"tcp"</span> <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">use_tls</span> <span class="k">else</span> <span class="s2">"udp"</span><span class="p">,</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="p">)</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># pragma: no cover — failure-tolerant startup</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="n">get_logger</span><span class="p">(</span><span class="s2">"app_factory"</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="s2">"init_application_logging failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">startup_logging_warning_msg</span><span class="p">,</span> <span class="n">exc</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="p">)</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="c1"># Или ещё короче — все default из settings, ничего не передавать:</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="n">init_app_logging</span><span class="p">()</span>
+</span></code></pre></div>
+<p><strong>Env variables для centralized config</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Env variable</th>
+<th>Settings field</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_PROFILE</code></td>
+<td><code>get_active_profile()</code> → <code>AppProfileChoices</code></td>
+<td>dev_light/dev/staging/prod</td>
+</tr>
+<tr>
+<td><code>LOG_LEVEL</code></td>
+<td><code>settings.logging.level</code></td>
+<td>DEBUG/INFO/WARNING/ERROR/CRITICAL</td>
+</tr>
+<tr>
+<td><code>LOG_HOST</code></td>
+<td><code>settings.logging.host</code></td>
+<td>Graylog GELF host</td>
+</tr>
+<tr>
+<td><code>LOG_PORT</code></td>
+<td><code>settings.logging.port</code></td>
+<td>Graylog GELF TCP port</td>
+</tr>
+<tr>
+<td><code>LOG_UDP_PORT</code></td>
+<td><code>settings.logging.udp_port</code></td>
+<td>Graylog GELF UDP port</td>
+</tr>
+<tr>
+<td><code>LOG_USE_TLS</code></td>
+<td><code>settings.logging.use_tls</code></td>
+<td>bool — TLS для GELF</td>
+</tr>
+<tr>
+<td><code>LOG_NAME_LOG_FILE</code></td>
+<td><code>settings.logging.name_log_file</code></td>
+<td>path для DiskRotating</td>
+</tr>
+<tr>
+<td><code>LOG_DIR_LOG_NAME</code></td>
+<td><code>settings.logging.dir_log_name</code></td>
+<td>directory для DiskRotating</td>
+</tr>
+</tbody>
+</table>
+<p>Этот вызов делает две вещи:</p>
+<ol>
+<li><code>configure_logging(backend="auto", level=..., environment=...)</code> — инициализирует
+   structlog backend (или stdlib fallback) с переданными настройками.</li>
+<li><code>init_log_sinks(profile=..., **kwargs)</code> — активирует profile-based
+   <code>SinkRouter</code>, через который fan-out в ConsoleJson / DiskRotating / GraylogGelf.</li>
+</ol>
+<p><strong>Low-level API (legacy, не рекомендуется для нового кода)</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Раздельный вызов (до cycle 161)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">configure_logging</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">await</span> <span class="n">init_log_sinks</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">AppProfileChoices</span><span class="o">.</span><span class="n">prod</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># теперь route_to_sinks processor работает (lazy в structlog pipeline)</span>
+</span></code></pre></div>
+<h3 id="shutdown-lifespan">Shutdown (lifespan)<a class="headerlink" href="#shutdown-lifespan" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># shutdown sequence (порядок важен)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">await</span> <span class="n">shutdown_log_sinks</span><span class="p">()</span>      <span class="c1"># 1) drain sinks</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">shutdown_logging</span><span class="p">()</span>               <span class="c1"># 2) flush stdlib handlers + sync-close GELF</span>
+</span></code></pre></div>
+<p><code>structlog_backend.shutdown()</code> дополнительно вызывает
+<code>GraylogGelfLogSink.close_sync()</code> для всех sink-ов в router (S60 W1 fix S-L7-3,
+GELF FD leak prevention).</p>
+<hr />
+<h2 id="_3">Тестовое покрытие<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>Назначение</th>
+<th>Файл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_logging_facade.py</code> (5)</td>
+<td>Public API facade, lazy load, backward-compat</td>
+<td><code>tests/unit/core/</code></td>
+</tr>
+<tr>
+<td><code>test_logging_layer_check.py</code> (5)</td>
+<td>Layer boundary CI guard (git grep)</td>
+<td><code>tests/unit/core/</code></td>
+</tr>
+<tr>
+<td><code>test_logging_helpers.py</code> (13)</td>
+<td><code>log_with_context</code>, <code>log_audit_event_lite</code></td>
+<td><code>tests/unit/core/observability/</code></td>
+</tr>
+<tr>
+<td><code>test_log_sinks.py</code> (13)</td>
+<td>ConsoleJson / DiskRotating / GraylogGelf + SinkRouter</td>
+<td><code>tests/unit/log_sinks/</code></td>
+</tr>
+<tr>
+<td><code>test_batching_router_smoke.py</code> (3)</td>
+<td>BatchingSinkRouter smoke</td>
+<td><code>tests/unit/log_sinks/</code></td>
+</tr>
+<tr>
+<td><code>test_pipeline_integration.py</code> (8)</td>
+<td>E2E pipeline integration</td>
+<td><code>tests/unit/log_sinks/</code></td>
+</tr>
+<tr>
+<td><code>test_s60_w1_structlog_e2e.py</code> (6)</td>
+<td>Full structlog → Graylog GELF E2E</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_s60_w1_compat_shim.py</code></td>
+<td>Sprint 60 W1 compat shim (positional args)</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_s60_w1_socket_shutdown.py</code></td>
+<td>S60 W1 socket shutdown fix (GELF FD leak)</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_exc_info_traceback.py</code></td>
+<td>format_exc_info processor (traceback в JSON)</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_pii_in_pipeline.py</code></td>
+<td>PII redaction в pipeline</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_stdlib_backend_bridge.py</code></td>
+<td>Stdlib backend bridge tests</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_structlog_logger_name.py</code></td>
+<td><code>logger.name</code> корректно возвращает имя</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+<tr>
+<td><code>test_w5_p1_7_factory_default.py</code> (8)</td>
+<td>Factory auto-detect structlog default</td>
+<td><code>tests/unit/infrastructure/logging/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого: ~95+ unit-тестов покрывают logging stack</strong>. Все проходят на текущий момент
+(проверено 2026-10-20, cycle-160/161 audit).</p>
+<hr />
+<h2 id="ci-gates">CI gates<a class="headerlink" href="#ci-gates" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong><code>tools/audit_stdlib_logging.py --ci</code></strong> — exit 1 если есть новые файлы,
+   использующие <code>import logging</code> (вне legitimate whitelist из 7 файлов).
+   Whitelist: <code>tests/unit/core/test_legitimate_stdlib_logging.py</code>.</li>
+<li><strong><code>tests/unit/core/test_logging_layer_check.py</code></strong> — <code>git grep</code> на прямые импорты
+   <code>infrastructure.logging.factory</code> в core/services/entrypoints/dsl/plugins.</li>
+<li><strong><code>tests/unit/infrastructure/logging/</code></strong> — 66 тестов на structlog + sinks + router.</li>
+<li><strong><code>tests/unit/log_sinks/</code></strong> — 24 теста на LogSink implementations.</li>
+</ol>
+<hr />
+<h2 id="status-cycle-160161-audit">Известные неконсистентности (status: cycle-160/161 audit)<a class="headerlink" href="#status-cycle-160161-audit" title="Permanent link">&para;</a></h2>
+<h3 id="inline-import-logging">Inline <code>import logging</code> антипаттерн<a class="headerlink" href="#inline-import-logging" title="Permanent link">&para;</a></h3>
+<p><code>tools/audit_stdlib_logging.py</code> обнаруживает <strong>183 файла</strong> с inline
+<code>import logging</code> + <code>logging.getLogger(__name__).debug(...)</code> в коде, который
+<strong>уже импортирует</strong> canonical facade <code>from src.backend.core.logging import get_logger</code>.</p>
+<p>Это не нарушает функциональность (оба пути дают рабочий логгер), но нарушает
+<strong>unified facade pattern</strong>:</p>
+<ul>
+<li>повторные <code>import logging</code> блокируют startup time review</li>
+<li><code>logging.getLogger(__name__)</code> создаёт <strong>отдельный</strong> stdlib-объект логгера,
+  отличающийся от того, что вернул бы <code>get_logger(__name__)</code> (другой singleton)</li>
+<li>per-call dict lookup overhead</li>
+</ul>
+<p>Миграция: <strong>постепенная</strong> (ADR-0330). Уже исправлены: <code>services/schema_registry/registry.py</code>
+(4 inline-блока → <code>logger.debug(...)</code>). Приоритет — файлы с ≥3 inline-блоками.</p>
+<h3 id="loggerprotocol">Не полностью реализованные методы <code>LoggerProtocol</code><a class="headerlink" href="#loggerprotocol" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>addFilter</code> / <code>removeFilter</code> — не в ABC. Если потребуется — расширение
+  <code>LoggerProtocol</code> в ADR.</li>
+<li><code>setLevel</code> — есть только в <code>StdlibLogger</code>, не в <code>StructlogLogger</code> (structlog
+  не имеет аналога; level задаётся в <code>configure()</code>).</li>
+</ul>
+<h3 id="optional-dependency-gap">Optional dependency gap<a class="headerlink" href="#optional-dependency-gap" title="Permanent link">&para;</a></h3>
+<p><code>graypy</code> (для stdlib graypy fallback в <code>StructlogGraylogBackend</code>) — опциональна.
+Если отсутствует, GELF отправляется только через собственные raw-socket реализации
+в <code>GraylogGelfLogSink</code> (см. <code>backends/graylog_gelf.py</code>). Не блокирует работу.</p>
+<hr />
+<h2 id="_4">Расширение (для разработчиков)<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="logsink">Добавить новый <code>LogSink</code><a class="headerlink" href="#logsink" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Создать класс в <code>src/backend/infrastructure/logging/backends/&lt;name&gt;.py</code>,
+   наследник <code>core.interfaces.log_sink.LogSink</code>.</li>
+<li>Реализовать <code>async write / flush / close</code>.</li>
+<li>Добавить в <code>build_sinks_for_profile</code> в <code>router.py:73-75</code>.</li>
+<li>Добавить экспорт в <code>backends/__init__.py</code> и <code>infrastructure/logging/__init__.py</code>.</li>
+<li>Написать unit-тесты в <code>tests/unit/log_sinks/</code>.</li>
+</ol>
+<h3 id="backend-loki">Добавить новый backend (например, Loki)<a class="headerlink" href="#backend-loki" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Создать класс в <code>src/backend/infrastructure/logging/&lt;name&gt;_backend.py</code>,
+   наследник <code>BaseLoggerBackend</code>.</li>
+<li>Реализовать <code>configure(**settings)</code> / <code>get_logger(name) -&gt; LoggerProtocol</code> /
+   <code>shutdown()</code>.</li>
+<li>Зарегистрировать в <code>factory._create_backend(name)</code>.</li>
+<li>Обновить <code>LoggerProtocol</code> если новый backend требует дополнительных методов.</li>
+</ol>
+<hr />
+<h2 id="_5">Ссылки<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ADR-001</strong> — Original core/logging facade design (S27).</li>
+<li><strong>ADR-0084</strong> — Libraries &gt; custom (structlog dependency declaration).</li>
+<li><strong>ADR-0166</strong> — Sprint 84 logging.factory Layer Violations Closure.</li>
+<li><strong>ADR-0312</strong> — W5 P1-7 structlog default circular fix.</li>
+<li><strong>ADR-0325</strong> — W6 P1-8 typer migration for <code>tools/migrate_to_structlog.py</code>.</li>
+<li><strong>Sprint 60 W1</strong> — Compat shim (<code>StructlogLogger._format</code> поддерживает
+  stdlib-style positional args).</li>
+<li><strong>Wave 2.5 (V10)</strong> — LogSink abstraction + SinkRouter + profile-based dispatch.</li>
+<li><strong>Wave 7.7</strong> — <code>BatchingSinkRouter</code> для high-RPS сценариев.</li>
+</ul>
+<hr />
+<h2 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Изменение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-06-12</td>
+<td>ADR-0166 (S84): 274 layer violations закрыты, codemod 253 files</td>
+</tr>
+<tr>
+<td>2026-09-23</td>
+<td>ADR-0312 (W5 P1-7): structlog default + circular import fix</td>
+</tr>
+<tr>
+<td>2026-10-15</td>
+<td>Re-audit 2026-10-15: console_json.py Python 2 syntax fix (43a9dbcb0)</td>
+</tr>
+<tr>
+<td>2026-10-20</td>
+<td>Cycle-160/161 audit: документ создан, schema_registry/registry.py мигрирован</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

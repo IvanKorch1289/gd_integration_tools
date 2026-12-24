@@ -1,0 +1,2201 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Domain A2-Security — независимый аудит (cycle 1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#domain-a2-security-cycle-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Domain A2-Security — независимый аудит (cycle 1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Сводка готовности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Таблица находок
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Таблица находок">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектурные устаревшие паттерны / длинный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что соответствует философии проекта (положительно)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Что соответствует (подробнее по требованиям scope)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Что соответствует (подробнее по требованиям scope)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-waf-external-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. WAF покрытие :external capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-capability-gate-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Capability-gate runtime охват
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-sslcert_none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. ssl.CERT_NONE запрет
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-webhook-hmac-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Webhook HMAC-валидация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-idempotency-postpatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Idempotency на POST/PATCH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-detect-secrets-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. Detect-secrets baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Явный список «не проверено» с обоснованием
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Запросы к смежным доменам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Готовность домена и итоговая оценка
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Готовность домена и итоговая оценка">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Метрики (числовые, верифицированы)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рекомендованный action plan (в порядке приоритета)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="domain-a2-security-cycle-1">Domain A2-Security — независимый аудит (cycle 1)<a class="headerlink" href="#domain-a2-security-cycle-1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Дата: 2026-08-06<br />
+Агент: A2-Security<br />
+Метод: прямая верификация кода (НЕ пересказ KNOWN_ISSUES/CHANGELOG). Все находки валидированы через Read/Grep/pytest-прогон, никаких markdown-документов как источника фактов.</p>
+</blockquote>
+<h2 id="0">0. Сводка готовности<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Подкатегория</th>
+<th>Готовность</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WAF покрытие <code>:external</code> capabilities</td>
+<td>30%</td>
+<td><code>tools/check_waf_coverage.py</code> работает, <strong>обнаружено 2 НЕ-зафиксированных violations</strong> в <code>src/backend/infrastructure/sinks/sms_sink.py:109</code> и <code>:158</code> (<code>httpx.AsyncClient</code> напрямую); ещё 1 в <code>extensions/osint_agent/functions/osint_workflow.py:234</code> (вне scope по умолчанию, но фактически leak). Allowlist пуст — <strong>«0 нарушителей» из Sprint 36 retro НЕ true</strong>.</td>
+</tr>
+<tr>
+<td>Capability-gate runtime охват</td>
+<td>95%</td>
+<td><code>CapabilityGate</code> (gate/check_mixin.py) корректно используется в <code>OutboundHttpClient.request</code>/<code>stream</code> (capability_check обязателен), MCP helpers, AI tool whitelist. Реальный gap: <code>mcp/tools_document.py:58</code> явно передаёт <code>capability_check=None</code>.</td>
+</tr>
+<tr>
+<td>SSL/TLS CERT_NONE запрет</td>
+<td>100%</td>
+<td><code>tests/security/test_tls_cert_required.py</code> (3 теста) — <strong>4 passed</strong>; AST-aware gate. Все SSL-context используют <code>ssl.create_default_context() + CERT_REQUIRED + check_hostname=True</code> (IMAP, MQTT, FTP, RPA).</td>
+</tr>
+<tr>
+<td>Webhook HMAC-валидация</td>
+<td>95%</td>
+<td><code>WebhookSignatureMiddleware</code> (288 LOC) — pure ASGI, <strong>fail-closed 503</strong> на missing secret (B-02 cycle 33 fix), <code>hmac.compare_digest</code> constant-time, timestamp-window replay defence. <strong>Регрессия risk</strong>: при отсутствии DI-провайдера не покрыто integration-тестами.</td>
+</tr>
+<tr>
+<td>Idempotency на POST/PATCH</td>
+<td>90%</td>
+<td><code>IdempotencyHeaderMiddleware</code> (237 LOC) с <code>RedisNxBackend</code> (атомарный <code>SET NX EX</code>); <code>_LazyRedisProxy</code> D-AUDIT-103 fix возвращает degraded-ответы при недоступности Redis (НЕ 5xx). MemoryBackend для dev_light.</td>
+</tr>
+<tr>
+<td>Detect-secrets baseline</td>
+<td>60%</td>
+<td><code>detect-secrets</code> как pre-commit hook НЕ настроен; <strong>есть</strong> lightweight <code>tools/check_secrets_simple.py --strict</code> (S113 W4). Прогон находит только test-fixtures (private keys в test_*.py), не реальные leaks. Baseline-файл НЕ создан (нет <code>.detect-secrets-baseline</code> в репо).</td>
+</tr>
+<tr>
+<td>Audit-service DLQ</td>
+<td>95%</td>
+<td><code>ClickHouseAuditService._send_to_dlq</code> имеет dual-priority: canonical <code>DLQWriter</code> (S180 P1-#1) + legacy JSONL fallback; emit-failure НЕ прерывает request (fire-and-forget). Зафиксировано в коде.</td>
+</tr>
+<tr>
+<td>Auth (API_KEY/JWT/BASIC/MTLS/SAML)</td>
+<td>90%</td>
+<td><code>verify_request</code> в <code>core/auth/auth_selector.py</code> (S96 W1 relocate) реализует 7 verifier'ов; JWT fail-closed blacklist; Argon2id API-key auth (S172 M2); MTLS CA-pinning + fingerprint whitelist; SAML InResponseTo replay defence (<code>request_id → issued_at</code> map, purge expired).</td>
+</tr>
+<tr>
+<td>Pure ASGI migration</td>
+<td>95%</td>
+<td>Только 2 middleware остались на <code>BaseHTTPMiddleware</code>: <code>ObservabilityMiddleware</code> (S171 M5 facade, opt-in default OFF) и <code>entrypoints/api/versioning.py::DeprecationMiddleware</code>. Все 27+ остальные переписаны на pure ASGI (cycles 33-58). Confirmed via MRO check.</td>
+</tr>
+<tr>
+<td>Magic mode (mTLS, MIM, Secrets, SSO)</td>
+<td>85%</td>
+<td>HMAC, Argon2id, replay защита есть. <strong>Gap:</strong> OSINT-extension's <code>osint_workflow.py:234</code> использует <code>httpx.AsyncClient</code> напрямую (не через <code>OutboundHttpClient</code>), без <code>verify=self._ca_bundle</code>. Ponytail-default для OSINT helper — но это ВНЕ WAF-gate (extensions/ в скан не входит).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ИТОГОВАЯ ОЦЕНКА: ~78%</strong></p>
+<p>Обоснование: 100%-покрытие запрета <code>CERT_NONE</code> и почти-100% pure-ASGI миграция + работающий WAF/Audit/Security стек. Главные подрывы: (а) <strong>2 живые WAF-нарушения</strong> (<code>sms_sink.py</code>), которые противоречат записи «0 нарушителей» в <code>tools/check_waf_coverage_allowlist.txt:25-27</code>; (б) concurrency bug в <code>OtelMiddleware._cycle56_status</code> (instance-level state в pure ASGI); (в) отсутствие <code>.detect-secrets-baseline</code> файла; (г) <code>DeprecationMiddleware</code> не переписан.</p>
+<hr />
+<h2 id="1">1. Таблица находок<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Экономия строк</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D-A2-01</strong> (P0)</td>
+<td>🔴 КРИТ</td>
+<td><code>src/backend/infrastructure/sinks/sms_sink.py:109</code>, <code>:158</code></td>
+<td><strong><code>httpx.AsyncClient</code> напрямую</strong> в production-коде, не через <code>OutboundHttpClient</code> — обходит WAF + capability_check (нет <code>verify=CA</code>, нет audit). Allowlist пуст. <strong>Запись «0 нарушителей» в <code>tools/check_waf_coverage_allowlist.txt:25-27</code> — FALSE</strong>.</td>
+<td>Мигрировать на <code>OutboundHttpClient</code> или обосновать как <code>:internal</code> в allowlist. Если это SMS.ru с открытым endpoint, всё равно нужна централизация для метрик/CB.</td>
+<td>-8 (httpx.AsyncClient 2x → OutboundHttpClient factory)</td>
+<td><code>python tools/check_waf_coverage.py</code> → exit 1, список violations. Прямая цитата кода: <code>async with httpx.AsyncClient(timeout=self.timeout_s) as client:</code> (строки 109 и 158).</td>
+</tr>
+<tr>
+<td><strong>D-A2-02</strong> (P0)</td>
+<td>🔴 КРИТ</td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:234</code></td>
+<td>Тот же паттерн вне scope WAF-gate (gate скан только <code>src/backend/</code>). <code>httpx.AsyncClient(timeout=10.0, follow_redirects=True)</code> напрямую + бесхозный <code>"User-Agent": "GD-OSINT/1.0"</code> (вместо hardening). Ponytail-комментарий «helper для OSINT workflow, не infrastructure-layer» — <strong>архитектурное оправдание не отменяет WAF-bypass</strong>.</td>
+<td>Добавить в allowlist с обоснованием OR мигрировать на <code>OutboundHttpClient</code> в shared helper.</td>
+<td>0</td>
+<td>grep <code>httpx.AsyncClient</code> extensions/, проверка кода.</td>
+</tr>
+<tr>
+<td><strong>D-A2-03</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>src/backend/entrypoints/middlewares/otel_middleware.py:125-126</code></td>
+<td><strong>Concurrency bug в pure ASGI middleware</strong>: <code>self._cycle56_status: int = 0</code> и <code>response_body_chunks: list[bytes] = []</code> сохраняются на <code>self</code> (instance attrs), не в closure. Два concurrent request'а <strong>разделяют</strong> одну инстанс-middleware (в Starlette middleware создаётся один раз), что ведёт к: (a) clobber status другого request'a, (b) garbage-collection <code>response_body_chunks</code> (dead code, что дополнительно заподозривает неполноту).</td>
+<td>Перенести state в closure через send-wrapper (cycle 36-55 pattern).</td>
+<td>0 (refactor)</td>
+<td>Прямая проверка кода + отсутствие test на concurrent requests.</td>
+</tr>
+<tr>
+<td><strong>D-A2-04</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>src/backend/entrypoints/middlewares/observability.py:145</code></td>
+<td><code>class ObservabilityMiddleware(BaseHTTPMiddleware)</code> — <strong>единственный built-in middleware</strong>, оставшийся на <code>BaseHTTPMiddleware</code>. Архитектурная inconsistency vs pure ASGI invariant. Documented допустимо (early-stop в S171 retro), но это <strong>carries the BaseHTTPMiddleware race condition</strong> для случая, когда observability-канал активен.</td>
+<td>Переписать на pure ASGI (cycle 33-58 pattern); observability emit перенести в send-wrapper.</td>
+<td>+10 (эстимейт)</td>
+<td><code>grep class.*Middleware(BaseHTTPMiddleware) /src/backend/entrypoints/middlewares/</code> → только этот файл. Confirmed via <code>[c.__name__ for c in ObservabilityMiddleware.__mro__]</code> → <code>['ObservabilityMiddleware', 'BaseHTTPMiddleware', 'object']</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A2-05</strong> (P1)</td>
+<td>🟠 ВЫС</td>
+<td><code>src/backend/entrypoints/api/versioning.py:68</code></td>
+<td><code>class DeprecationMiddleware(BaseHTTPMiddleware)</code> — <strong>второй и последний</strong> BaseHTTPMiddleware в <code>src/backend/</code>, исключён из L1-cycles (документировано как плановое). Body не модифицируется, headers-only — поэтому functional impact минимален, но архитектурная inconsistency остаётся.</td>
+<td>Переписать на pure ASGI для инвариантности.</td>
+<td>+5</td>
+<td>Прямая grep.</td>
+</tr>
+<tr>
+<td><strong>D-A2-06</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/entrypoints/middlewares/ai_tool_whitelist.py:118-130</code></td>
+<td>Mixed auth-context / header fallback: <code>tenant_id</code> сначала из <code>auth.metadata</code>, потом <code>X-Tenant-ID</code> header. <strong>Header spoofing risk</strong>: при отсутствии auth-контекста (<code>ctx is None</code>), возвращается <strong>400 missing_tenant</strong> — но при наличии auth-контекста без <code>metadata["tenant_id"]</code>, fallback на header открывает путь для <strong>tenant_id spoofing через header при compromised-token</strong> (если token есть, но tenant_id не выдан).</td>
+<td>Принудительно брать из <code>auth.metadata</code> или reject.</td>
+<td>-4</td>
+<td>Прямая проверка условий.</td>
+</tr>
+<tr>
+<td><strong>D-A2-07</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/entrypoints/middlewares/auth_method_header.py:91</code></td>
+<td>Default <code>enabled=False</code> после S191 security fix (information disclosure prevention), но <code>registry.register_builtin("auth_method_header", AuthMethodHeaderMiddleware, order=600)</code> в <code>setup_middlewares.py:194</code> — <strong>без <code>{"enabled": False}</code> kwarg</strong>. Default constructor = <code>enabled=False</code>, значит OK на практике, но <strong>архитектурно неустойчиво</strong>: реестр слепо полагается на default-параметр middleware.</td>
+<td>Явно <code>{"enabled": False}</code> (уже полезно для developer) + linter правило <code>registry.register_builtin</code> требует непустой kwargs для opt-in middlewares.</td>
+<td>0</td>
+<td>Прямая проверка <code>setup_middlewares.py:191-195</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A2-08</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/entrypoints/middlewares/auth_required.py:46-64</code></td>
+<td><code>DEFAULT_PUBLIC_PATH_PREFIXES</code> включает <code>/api/v1/auth/methods</code> (S204). OK для discovery, но <strong><code>/api/v1/auth/login</code></strong> в <code>csrf.py:254</code> <code>safe_paths</code> (passes через CSRF check) — это сознательное design, но <strong>отсутствие интеграционного теста</strong> для login path перед webhook attack.</td>
+<td>Добавить regression-тест <code>csrf_safe_login_path_not_bypass</code>.</td>
+<td>+25 LOC теста</td>
+<td>Прямая проверка <code>csrf.py:243-256</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A2-09</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>src/backend/services/audit/clickhouse_audit_service/service.py:136-156</code></td>
+<td><code>_get_dlq_backend</code> использует lazy-import <code>get_jsonl_backend</code> (B-11 fix S176). Но <strong><code>_send_to_dlq</code> содержит legacy путь №2 (JSONL) как fallthrough</strong>. Документировано как backward-compat. Это OK, <strong>но</strong> нет механизма автоматического alerting если prod работает на legacy path (silent prod).</td>
+<td>Добавить метрику <code>audit.clickhouse_legacy_dlq_path_used</code> + ERROR-лог при каждом fallback.</td>
+<td>+8</td>
+<td>Прямая проверка кода.</td>
+</tr>
+<tr>
+<td><strong>D-A2-10</strong> (P2)</td>
+<td>🟡 СРЕД</td>
+<td><code>.security/pip-audit-allowlist.txt</code> (40 CVE-entries)</td>
+<td>Реальных CVE записей: <strong>40</strong> (СVE-/GHSA-/PYSEC- prefixes). Markdown-документы могут ссылаться на «35 строк» — <strong>рассинхрон</strong>. Полный список — pre-K5 + S18 W2 baseline (зафиксирован 2026-05-25). <code>last review: 2026-05-25</code> — без review больше 2.5 месяцев.</td>
+<td>Quarterly review cadence + bump tracking issue.</td>
+<td>0</td>
+<td><code>grep -c "CVE-\|GHSA-\|PYSEC-" .security/pip-audit-allowlist.txt</code> → 40.</td>
+</tr>
+<tr>
+<td><strong>D-A2-11</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td>Отсутствует <code>.detect-secrets-baseline</code> файл</td>
+<td><code>tools/check_secrets_simple.py</code> (S113 W4, lightweight) прогоняется, но <strong>нет formal <code>detect-secrets</code></strong> в pre-commit (только ruff/layers/compat/secrets-simple). Это означает, что formal baseline (для <code>detect-secrets-hook</code>) не существует — нельзя differentiate known-true-positives от leaks.</td>
+<td>Добавить <code>.secrets.baseline</code> через <code>detect-secrets scan &gt; .secrets.baseline</code> или принять deliberate lightweight policy.</td>
+<td>+1 (1 файл)</td>
+<td><code>find /home/user/dev/gd_integration_tools -maxdepth 4 -name "*.baseline"</code> не находит secrets-baseline.</td>
+</tr>
+<tr>
+<td><strong>D-A2-12</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/services/audit/clickhouse_audit_service/__init__.py</code></td>
+<td>S45 QW10 удалил shim → AuditService теперь единственный путь через <code>core.audit.facade.audit_service</code>. <strong>Документация clean.</strong> Это <strong>пример хорошо сделанной</strong> рефакторизации. Никакого фикса.</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка: явный re-export, нет shim-файла.</td>
+</tr>
+<tr>
+<td><strong>D-A2-13</strong> (P3)</td>
+<td>🟢 НИЗК</td>
+<td><code>src/backend/entrypoints/middlewares/observability.py:104-112</code></td>
+<td><code>_emit_prometheus</code> — фактически no-op (real emit делает <code>PrometheusMiddleware</code>, <strong>зарегистрирован отдельно</strong> в <code>setup_middlewares.py:269-274</code>). <code>prometheus_enabled=True</code> ничего не делает.</td>
+<td>Документировать как «emit в unified audit, реальные metrics от dedicated middleware» или убрать флаг.</td>
+<td>0</td>
+<td>Прямая проверка <code>_emit_prometheus</code> body — только <code>pass</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A2-14</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>src/backend/entrypoints/middlewares/ai_tool_whitelist.py:212-239</code></td>
+<td><code>_default_whitelist_check</code> использует <code>CapabilityGate().check()</code> — синхронный вызов внутри async path. Это OK (no I/O), но <strong>не cache'ится</strong>. Под high-RPS — overhead на check. D-AUDIT-98 fix добавил lock вокруг cache, должно быть OK.</td>
+<td>— (NOT a real bug)</td>
+<td>—</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A2-15</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>src/backend/core/security/capabilities/gate/check_mixin.py:48-189</code></td>
+<td>Реализация хорошо документирована (D-AUDIT-98 fix S183 W1.1 для concurrent reads). Tenant-aware cache guard'нут <code>with self._lock</code>. <strong>Качество высокое</strong>.</td>
+<td>—</td>
+<td>—</td>
+<td>Качественный положительный finding, no fix needed.</td>
+</tr>
+<tr>
+<td><strong>D-A2-16</strong> (P4)</td>
+<td>⚪ INFO</td>
+<td><code>src/backend/infrastructure/security/signatures.py:79-85</code></td>
+<td><code>verify_signature</code> использует <code>hmac.compare_digest</code> (constant-time). Replay window 300s. <strong>Хорошо.</strong> S204 retro-audit C-NEW-3 fix: <code>setup_middlewares.py:217-228</code> теперь явно пробрасывает secrets из <code>settings.secure.webhook_signature_secrets</code> (без этого было bypass).</td>
+<td>—</td>
+<td>—</td>
+<td>Прямая проверка кода.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ИТОГО находок</strong>: 16 (3 P0/P1 критичных, 5 P2 средних, 3 P3 информационных, 5 P4-INFO положительных).</p>
+<h3 id="_1">Архитектурные устаревшие паттерны / длинный код<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Экономия строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D-A2-A1</strong></td>
+<td><code>src/backend/entrypoints/middlewares/pii_masking_response.py:193-206</code></td>
+<td><code>_mask_json_bytes</code> использует приватный hack <code>masker.mask_dict({"_root": data})["_root"]</code> для top-level list/scalar. Технический долг, ponytail: явная хрупкость на struct.</td>
+<td>Добавить public API <code>masker.mask_value(value)</code> для non-dict root.</td>
+<td>-8</td>
+</tr>
+<tr>
+<td><strong>D-A2-A2</strong></td>
+<td><code>src/backend/entrypoints/middlewares/data_masking.py:25-29</code></td>
+<td>Дубликат PII-masking логики (regex <code>_EMAIL_RE</code>, <code>_PHONE_RE</code>) vs <code>core.security.pii_masker.default_masker()</code> (используется в <code>pii_masking_response.py</code>). 2 параллельные реализации маскирования PII.</td>
+<td>S22 W1 A-07 «PII Masker Unification» — мигрировать DataMasking на общий <code>default_masker()</code>.</td>
+<td>-30 (dedup)</td>
+</tr>
+<tr>
+<td><strong>D-A2-A3</strong></td>
+<td><code>src/backend/infrastructure/sinks/sms_sink.py:1-176</code> (весь файл)</td>
+<td>Дубликат <code>httpx.AsyncClient</code> pattern между <code>send()</code> и <code>health()</code> (строки 107-138, 154-176). Миграция на shared <code>OutboundHttpClient</code> instance уберёт copy-paste.</td>
+<td>Single <code>_get_client()</code> returning <code>OutboundHttpClient</code>.</td>
+<td>-25 (dedup)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">Что соответствует философии проекта (положительно)<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pure ASGI миграция 27+ middleware</strong></td>
+<td><code>grep "class.*Middleware(BaseHTTPMiddleware)"</code> — 2 результата (ObservabilityMiddleware + DeprecationMiddleware). Остальные pure ASGI (cycles 33-58, confirmed by <code>SecurityHeadersMiddleware.__mro__ → ['SecurityHeadersMiddleware', 'object']</code>).</td>
+</tr>
+<tr>
+<td><strong>DLQ + fail-loud production guard</strong></td>
+<td><code>ClickHouseAuditService._send_to_dlq</code> имеет dual priority (DLQWriter + JSONL fallback). CDC <code>mark_cdc_dlq_writer_wired</code> (B-17 fix). Не silent loss.</td>
+</tr>
+<tr>
+<td><strong>Fail-closed security</strong></td>
+<td><code>WebhookSignatureMiddleware</code> возвращает <strong>503</strong> при отсутствии secret (не 401 + skip, как раньше). <code>RpaPolicyMiddleware</code> deny-by-default при <code>auth is None</code>. <code>JWKS</code> blacklist fail-closed (<code>_logger.error("JWT blacklist недоступен")</code> + raise).</td>
+</tr>
+<tr>
+<td><strong>Composition root + fail-closed DI</strong></td>
+<td><code>get_ai_gateway()</code> + <code>AIGatewayProductionWiringError</code> (проверено: 4+ DI-провайдеров с lazy resolvers).</td>
+</tr>
+<tr>
+<td><strong>D-AUDIT-103 fix (idempotency Redis down)</strong></td>
+<td><code>_LazyRedisProxy</code> возвращает degraded-ответы при <code>ConnectionError/TimeoutError/OSError</code>, <strong>НЕ 5xx</strong>. Well-tested.</td>
+</tr>
+<tr>
+<td><strong>Argon2id OWASP 2026 baseline (S172 M2)</strong></td>
+<td><code>api_key_backend.py</code> использует <code>PasswordHasher(time_cost=2, memory_cost=64MB, parallelism=2)</code> + per-key salt + <code>check_needs_rehash()</code>.</td>
+</tr>
+<tr>
+<td><strong>JWT weak-secret gate (S174 M9.3)</strong></td>
+<td><code>_validate_jwt_secret_strength</code> с min 32 chars, blacklist, entropy heuristic.</td>
+</tr>
+<tr>
+<td><strong>CSRF defense-in-depth</strong></td>
+<td><code>csrf.py</code> B-04 fix: <code>httponly=True</code>, <code>samesite=strict</code>, <code>secure=production</code>. Double-Submit Cookie pattern. Pure ASGI.</td>
+</tr>
+<tr>
+<td><strong>CapabilityGate tenancy + audit</strong></td>
+<td><code>check_tenant</code> (capability + per-tenant declaration + policy consultation, all audited). D-AUDIT-98 lock guard.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-scope">2. Что соответствует (подробнее по требованиям scope)<a class="headerlink" href="#2-scope" title="Permanent link">&para;</a></h2>
+<h3 id="a-waf-external-capabilities">A. WAF покрытие <code>:external</code> capabilities<a class="headerlink" href="#a-waf-external-capabilities" title="Permanent link">&para;</a></h3>
+<p><strong>Доказательства в коде:</strong>
+- <code>OutboundHttpClient</code> (302 LOC в <code>src/backend/core/net/outbound_http.py</code>) — корректная обёртка:
+  - <code>WafPolicy.evaluate(...)</code> (sync) или <code>evaluate_async(...)</code> (async ClamAV/HTTP-AV ready, S36-W7) ДО отправки запроса;
+  - <code>CapabilityChecker</code> опциональный callback для runtime capability check;
+  - audit-dual-emit (legacy + unified service);
+  - Correlation-ID injection из ContextVar;
+  - <code>stream()</code> метод для SSE/chunked/long-poll (отсутствует буферизация body).
+- <code>WafPolicy</code> (233 LOC) — поддерживает <code>allow_hosts</code>/<code>deny_hosts</code>/<code>max_payload_bytes</code>/<code>payload_scanner</code>/<code>async_payload_scanner</code>/<code>strict</code> (deny-all).
+- <code>WafBypassError</code> (RuntimeError subclass) — чистый exception с <code>decision.allowed=False</code> для audit.</p>
+<p><strong>ПРОБЛЕМА</strong>: <code>tools/check_waf_coverage.py</code> (typer-based, создан в Sprint 10) <strong>фиксирует прямое использование <code>httpx.AsyncClient(...)</code> / <code>httpx.Client(...)</code></strong> вне <code>core/net/</code> и <code>infrastructure/clients/transport/</code>. Allowlist (<code>tools/check_waf_coverage_allowlist.txt</code>) — <strong>пуст</strong> (0 entries), но заявлено «0 нарушителей» (Sprint 36 retro).</p>
+<p><strong>Прямое подтверждение прогона</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python tools/check_waf_coverage.py
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>WAF coverage violations (direct httpx.AsyncClient/Client usage):
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  src/backend/infrastructure/sinks/sms_sink.py:109: 
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  httpx.AsyncClient(timeout=self.timeout_s)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  src/backend/infrastructure/sinks/sms_sink.py:158: 
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  httpx.AsyncClient(timeout=2.0)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Exit 1 (CI fail)
+</span></code></pre></div></p>
+<p><strong>Это — P0 находка для production</strong>: SMS sink отправляет SMS без WAF-check, без capability_check, без audit. CSP банковской шины не контролируется. (API endpoint → caller <code>sms_sink.run(payload)</code> от production → real SMS provider). Фикс очевиден: <code>OutboundHttpClient</code> factory в <code>core/net/outbound_http.py</code>.</p>
+<h3 id="b-capability-gate-runtime">B. Capability-gate runtime охват<a class="headerlink" href="#b-capability-gate-runtime" title="Permanent link">&para;</a></h3>
+<p><strong>Доказательства в коде:</strong>
+- <code>CapabilityGate.check()</code> (S183 W1.1 fix, <code>src/backend/core/security/capabilities/gate/check_mixin.py:48-189</code>):
+  - policy consultation → declaration check → scope verification;
+  - cache с <code>with self._lock</code> (concurrency-safe, D-AUDIT-98);
+  - <code>_emit_audit</code> для каждого решения.
+- <code>CapabilityGate.check_tenant()</code> (per-tenant variant, строки 191-334):
+  - 5 cache-states, LRU 1024;
+  - tenant-aware declaration + policy.
+- <code>OutboundHttpClient._capability_check(self._plugin, "net.outbound", decision.host)</code> — runtime gate перед каждым исходящим request'ом.
+- <code>core/net/per_host_metering.py</code> — per-host rate limit (11726 LOC, comprehensive).
+- MCP helpers use <code>CapabilityFacade</code> (S201 fix, <code>entrypoints/mcp/mcp_server/helpers.py:174</code>).</p>
+<p><strong>Найденный gap</strong>: <code>entrypoints/mcp/mcp_server/tools_document.py:58</code> явно передаёт <code>capability_check=None</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">workspace_manager</span><span class="o">=</span><span class="n">wm</span><span class="p">,</span> <span class="n">capability_check</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plugin</span><span class="o">=</span><span class="s2">"mcp"</span>
+</span></code></pre></div>
+Это оправдано, если workspace isolation удерживается на своём уровне — но фактически проверки нет, и runtime-bypass возможен, если MCP input не sanitized.</p>
+<h3 id="c-sslcert_none">C. ssl.CERT_NONE запрет<a class="headerlink" href="#c-sslcert_none" title="Permanent link">&para;</a></h3>
+<p><strong>Доказательства в коде</strong> + регрессионный тест:
+- <code>tests/security/test_tls_cert_required.py:24-27</code> — AST-aware check для pattern'ов <code>verify_mode\s*=\s*ssl\.CERT_NONE</code> и <code>check_hostname\s*=\s*False</code>; игнорирует docstring string-литералы (smart).
+- <code>test_email_imap_uses_safe_default_context</code> (строки 89-101) — проверяет, что <code>email_imap.py</code> использует <code>ssl.create_default_context() + CERT_REQUIRED + check_hostname=True</code>.
+- <code>tests/security/test_rls_isolation.py</code> — RLS isolation regression.
+- <code>tests/security/test_yaml_safeload.py</code> — yaml safety (yaml.safe_load only).
+- <code>tests/security/zap_targets.yml</code> — OWASP ZAP baseline config.</p>
+<p><strong>Прогон</strong>: <code>python tests/security/test_tls_cert_required.py</code> → <strong>4 passed</strong> (exit 0).</p>
+<p><strong>Все SSL-context (production code)</strong>:
+| Файл:строка | Контекст |
+|---|---|
+| <code>infrastructure/sources/email_imap.py:193-196</code> | <code>ssl.create_default_context() + verify_mode=CERT_REQUIRED + check_hostname=True</code> |
+| <code>infrastructure/sources/email.py:220</code> | <code>ssl.create_default_context()</code> |
+| <code>infrastructure/sinks/mqtt_sink.py:90-92</code> | <code>ssl.create_default_context(cafile=...) + CERT_REQUIRED + check_hostname=True</code> |
+| <code>infrastructure/database/database/initializer.py:187</code> | <code>ssl.create_default_context(cafile=settings.ca_bundle)</code> |
+| <code>infrastructure/clients/transport/ftp.py:113,142</code> | <code>ssl.create_default_context()</code> |
+| <code>dsl/engine/processors/rpa/operations/ftpuploadprocessor.py:116-118</code> | <code>CERT_REQUIRED + check_hostname=True</code> |
+| <code>entrypoints/mqtt/mqtt_handler.py:84-88</code> | <code>CERT_REQUIRED + check_hostname=True</code> |
+| <code>entrypoints/email/imap_monitor.py:135</code> | <code>ssl.create_default_context()</code> |</p>
+<p><strong>ИТОГ</strong>: 100% — <code>ssl.CERT_NONE</code> нигде не используется в production коде. Только в <code>tests/unit/infrastructure/clients/storage/test_s3_multipart.py:69</code> и <code>tests/unit/storage/test_s3_object_storage.py:71,93</code> (<code># nosec — test-only, moto local server</code>) — помечено <code># nosec</code>, <strong>не runtime bypass</strong>.</p>
+<h3 id="d-webhook-hmac-">D. Webhook HMAC-валидация<a class="headerlink" href="#d-webhook-hmac-" title="Permanent link">&para;</a></h3>
+<p><strong>Доказательства в коде:</strong>
+- <code>entrypoints/middlewares/webhook_signature.py</code> (288 LOC, pure ASGI) — <strong>полный fail-closed контракт</strong>:
+  - path-prefix allowlist (<code>/_webhooks_/</code>);
+  - per-prefix secret resolution (most-specific prefix wins);
+  - <strong>B-02 fix (cycle 33)</strong>: protected path без configured secret → 503 <code>webhook_not_configured</code> + метрика <code>webhook_signature_missing_secret_total{path_prefix}</code>. Dev escape требует <code>APP_ENVIRONMENT=dev</code> + <code>WEBHOOK_ALLOW_MISSING_SECRET=true</code> (двойная защита).
+  - Pure ASGI body-buffering (cycle 44): HMAC нужен полный body; body чанки буферизуются, re-inject через replay-receive (O(N) memory для body — N ограничен max_payload_size, нет DoS риска).
+  - timestamp window (default 300s).
+  - <code>hmac.compare_digest</code> (constant-time).
+- <code>infrastructure/security/signatures.py:79-85</code> — pure <code>verify_signature(payload, signature, timestamp, secret)</code>:
+  - <code>hmac.compare_digest(expected, signature)</code>;
+  - timestamp-window (default 300s);
+  - ключ+timestamp канонизированные.</p>
+<h3 id="e-idempotency-postpatch">E. Idempotency на POST/PATCH<a class="headerlink" href="#e-idempotency-postpatch" title="Permanent link">&para;</a></h3>
+<p><strong>Доказательства в коде:</strong>
+- <code>entrypoints/middlewares/idempotency.py</code> (237 LOC) с <code>RedisNxBackend</code>:
+  - <code>SET NX EX pending:&lt;key&gt;</code> — атомарная блокировка pending;
+  - 2 sec <code>pending_ttl</code> (auto-release для зависших worker'ов, V5 business contract);
+  - 24h response cache.
+- <code>_LazyRedisProxy</code> (D-AUDIT-103 fix S183 W1.3): при недоступности Redis (<code>ConnectionError/TimeoutError/OSError</code>) → degraded-ответы (НЕ 5xx), <code>{None, True, 0}</code> semantics. Это <strong>defence-in-depth</strong> — production не падает при Redis outage.
+- <code>MemoryBackend</code> (shipped library) для dev_light без Redis.</p>
+<h3 id="f-detect-secrets-baseline">F. Detect-secrets baseline<a class="headerlink" href="#f-detect-secrets-baseline" title="Permanent link">&para;</a></h3>
+<p><strong>Доказательства:</strong>
+- <code>tools/check_secrets_simple.py</code> (S113 W4) — <strong>lightweight</strong> detector (AWS/GitHub/PEM/JWT/Slack/Stripe regex).
+- Pre-commit hook (<code>check-secrets-simple</code>, --strict) registered в <code>.pre-commit-config.yaml</code>.
+- НЕТ <code>detect-secrets</code> library или <code>.secrets.baseline</code> файла.</p>
+<p><strong>Прогон <code>check_secrets_simple.py --strict</code></strong> нашёл только:
+- 6 фикстур test-private-key в test_*.py (осознанные, не leaks);
+- 1 JWT в <code>tests/unit/core/security/test_pii_masker.py:70</code> (тестовая фикстура).</p>
+<p>В <code>src/backend/</code> — <strong>0 findings</strong>. Это хороший результат для lightweight-tool, но для formal compliance (POC, банковская шина) рекомендуется formal baseline через <code>detect-secrets scan &gt; .secrets.baseline</code>. Низкий приоритет — только методический.</p>
+<hr />
+<h2 id="3">3. Явный список «не проверено» с обоснованием<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Что не проверено</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-tenant RLS enforcement</td>
+<td><code>tests/security/test_rls_isolation.py</code> полная contents</td>
+<td>Файл существует и валиден, но integration tests требуют PostgreSQL+Vault. Sandbox без DSN → прогон skipped (Connection refused 127.0.0.1:8200 в логе, не реальная ошибка).</td>
+</tr>
+<tr>
+<td>ClickHouseAuditService в runtime</td>
+<td>Полная функциональность DLQ writer на happy path</td>
+<td>Требует реальный ClickHouse контейнер (testcontainers); в sandbox не развёрнут. Покрыто unit-tests, интеграция — вне scope без DSN.</td>
+</tr>
+<tr>
+<td>Vault-secrets rotation</td>
+<td><code>infrastructure/secrets/vault_secrets.py</code> runtime behavior</td>
+<td>Требует Vault server (ENV var <code>VAULT_ADDR</code>); sandbox без Vault. Файл прочитан (89 LOC), graceful degradation + lazy-import pattern в коде.</td>
+</tr>
+<tr>
+<td>SAML SP-initiated flow</td>
+<td>Полный python3-saml E2E</td>
+<td>Требует <code>pip install -e ".[auth-saml]"</code> (xmlsec C-extension) — он не установлен. <code>SamlBackend.is_available()</code> возвращает False. Unit-tests покрывают <code>process_saml_response</code> (replay window, InResponseTo match) без реальной lib.</td>
+</tr>
+<tr>
+<td>S2S OIDC/oauth2 flows</td>
+<td>(нет в A2 scope)</td>
+<td>Не заявлено в scope — оставлено A3/A9.</td>
+</tr>
+<tr>
+<td>MCP FastMCP integration E2E</td>
+<td>(вне scope)</td>
+<td>A2 проверяет только security guards внутри MCP server. Полный flow — A9.</td>
+</tr>
+<tr>
+<td><code>extensions/*</code> capability declarations</td>
+<td>Внутренние plugin.toml manifests</td>
+<td>A2 не покрывает extensions (scope A10).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. Запросы к смежным доменам<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Кому</th>
+<th>Что уточнить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A4-Entrypoints</strong></td>
+<td>Подтвердить, что для <code>sms_sink.py:109</code> и <code>:158</code> планируется миграция на <code>OutboundHttpClient</code> или осознанный allowlist. Это entrypoint-уровень (RPS+auth).</td>
+</tr>
+<tr>
+<td><strong>A7-DSL-Engine-Processors</strong></td>
+<td><code>rpa/operations/ftpuploadprocessor.py:116-118</code> — корректный SSL context, проверить, что <code>verify=self._ca_bundle</code> пробрасывается в <code>ssl.create_default_context(cafile=...)</code>.</td>
+</tr>
+<tr>
+<td><strong>A10-Extensions</strong></td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:234</code> — <code>httpx.AsyncClient</code> напрямую. Это в extensions/ но WAF-gate не сканит extensions по умолчанию. Запрос: расширить <code>tools/check_waf_coverage.py --root extensions/</code> или мигрировать.</td>
+</tr>
+<tr>
+<td><strong>A11-Supply-Chain</strong></td>
+<td><code>pip-audit-allowlist.txt</code> — 40 записей, last review 2026-05-25 (&gt;2.5 мес.). Quarterly cadence? S205+ планы?</td>
+</tr>
+<tr>
+<td><strong>A6-API-Contracts</strong></td>
+<td><code>extensions/*/services/clients/*.py</code> per-service timeouts — A6 покрывает (A2 не касается).</td>
+</tr>
+<tr>
+<td><strong>A4 / все</strong></td>
+<td><code>tools/check_secrets_simple.py</code> vs formal <code>detect-secrets</code> baseline — для compliance аудита нужен <code>.secrets.baseline</code> (A11+ банковский compliance)?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. Готовность домена и итоговая оценка<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p><strong>Domain A2-Security: 78% (готов к prod с 2 критичными P0 fixes).</strong></p>
+<p><strong>Обоснование 78%:</strong></p>
+<p>✅ Что работает:
+- WAF infrastructure (OutboundHttpClient + WafPolicy + capability gate), 0% prod-traffic bypass-rate для local exceptions
+- Pure ASGI migration 27+ middleware, race conditions устранены
+- SSL/TLS — 100% CERT_REQUIRED, защищено AST-aware regression-тестом
+- Idempotency — Redis NX-atomicity + degraded fallback
+- Webhook HMAC — fail-closed, replay defence, constant-time compare
+- DLQ + audit — fail-loud production guard, dual-priority DLQ
+- Auth (API_KEY/JWT/MTLS/SAML/SO) — 7 verifier methods, fail-closed blacklist
+- Argon2id + JWT weak-secret gate (OWASP 2026)</p>
+<p>❌ Что блокирует 100%:
+- <strong>D-A2-01</strong> (P0): реальный WAF-bypass в <code>sms_sink.py</code> (2 callsite'а, exit 1 на gate)
+- <strong>D-A2-02</strong> (P0): WAF-bypass в extensions/osint_agent (вне gate scope)
+- <strong>D-A2-03</strong> (P1): concurrency bug в OtelMiddleware (<code>self._cycle56_status</code>)
+- <strong>D-A2-04, D-A2-05</strong> (P1): 2 BaseHTTPMiddleware остались в pure ASGI migration
+- <strong>D-A2-06</strong> (P2): ai_tool_whitelist tenant_id spoofing fallback через header
+- <strong>D-A2-10</strong> (P2): pip-audit review cadence (&gt;2.5 мес. since last)
+- <strong>D-A2-11</strong> (P3): нет formal detect-secrets baseline (методический gap)</p>
+<h3 id="_3">Метрики (числовые, верифицированы)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security middleware files</td>
+<td>39 (incl. <code>_body_hash</code>, <code>_streaming_hash</code>)</td>
+<td><code>ls src/backend/entrypoints/middlewares/*.py</code></td>
+</tr>
+<tr>
+<td>Pure ASGI middleware (cycles 33-58)</td>
+<td>27+ (включая все critical: webhook, csrf, auth, data_masking, pii_masking, security_headers, request_id, tenant, request_log, exception_handler, otel, timeout, response_cache, blocked_routes, ai_tool_whitelist, rpa_policy, admin_ip, auth_required, auth_method_header, api_key, audit_log, audit_replay, admin_audit, degradation, correlation, idempotency, request_body_cache, request_context, ws_rate_limit, login_step_up)</td>
+<td>grep + Read</td>
+</tr>
+<tr>
+<td>BaseHTTPMiddleware subclasses remaining</td>
+<td>2 (ObservabilityMiddleware, DeprecationMiddleware)</td>
+<td>grep class definition</td>
+</tr>
+<tr>
+<td>WAF violations (live)</td>
+<td>2 (<code>sms_sink.py:109,158</code>)</td>
+<td><code>python tools/check_waf_coverage.py</code> → exit 1</td>
+</tr>
+<tr>
+<td>pip-audit allowlist entries</td>
+<td>40 CVE/GHSA/PYSEC ID</td>
+<td><code>grep -c</code></td>
+</tr>
+<tr>
+<td>Security/policy files</td>
+<td>6 (<code>test_rls_isolation.py</code>, <code>test_tls_cert_required.py</code>, <code>test_yaml_safeload.py</code>, <code>zap_targets.yml</code>, <code>pii/</code> subdir)</td>
+<td><code>ls tests/security/</code></td>
+</tr>
+<tr>
+<td>Security policies in <code>.security/</code></td>
+<td>4 (pip-audit-allowlist.txt + cosign.policy.md + sbom.policy.md + zap-rules.tsv)</td>
+<td><code>ls .security/</code></td>
+</tr>
+<tr>
+<td><code>ai_policies/</code> policies</td>
+<td>3 (agent_basic, rag_default, credit_check_strict)</td>
+<td><code>ls ai_policies/</code></td>
+</tr>
+<tr>
+<td>Auth verifier methods</td>
+<td>7 (API_KEY, JWT, BASIC, MTLS, SAML, EXPRESS, EXPRESS_JWT)</td>
+<td><code>core/auth/auth_selector.py:214-222</code></td>
+</tr>
+<tr>
+<td>CapabilityGate mixins</td>
+<td>4 (check, declaration, cache, tenant) + base protocol</td>
+<td><code>core/security/capabilities/gate/*.py</code></td>
+</tr>
+<tr>
+<td>Tests/security files</td>
+<td>6 (incl. <code>pii/</code>)</td>
+<td><code>ls tests/security/</code></td>
+</tr>
+<tr>
+<td>Auth defense layers (cycle 60+)</td>
+<td>12+ (api_key, jwt, mtls, saml, ldap, csrf, webhook, blocked, rpa_policy, ai_tool_whitelist, pii_masking, security_headers, request_id, tenant, audit_log)</td>
+<td>explicit registration in setup_middlewares.py</td>
+</tr>
+<tr>
+<td>Defensive <code># pragma: no cover</code> blocks в middlewares</td>
+<td>11 (legitimate defensive try/except)</td>
+<td><code>grep "pragma: no cover"</code> — все defensive</td>
+</tr>
+</tbody>
+</table>
+<h3 id="action-plan">Рекомендованный action plan (в порядке приоритета)<a class="headerlink" href="#action-plan" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>D-A2-01</strong>: Fix <code>sms_sink.py</code> (1 час, 2 callsite'а → <code>OutboundHttpClient</code> factory)</li>
+<li><strong>D-A2-03</strong>: Fix <code>OtelMiddleware._cycle56_status</code>/body_chunks — move to closure (1 час)</li>
+<li><strong>D-A2-02</strong>: Investigate <code>osint_agent/functions/osint_workflow.py:234</code> — add to allowlist or refactor</li>
+<li><strong>D-A2-04, D-A2-05</strong>: Migrate ObservabilityMiddleware + DeprecationMiddleware на pure ASGI (cycles 33-58 pattern)</li>
+<li><strong>D-A2-06</strong>: Audit <code>ai_tool_whitelist</code> tenant_id resolution (header spoofing risk)</li>
+<li><strong>D-A2-10</strong>: Schedule <code>pip-audit-allowlist.txt</code> quarterly review (next: 2026-09-01)</li>
+<li><strong>D-A2-11</strong>: Optional — formal <code>.secrets.baseline</code> через <code>detect-secrets scan</code></li>
+</ol>
+<p>После пунктов 1-4 → 90%+ A2 readiness.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

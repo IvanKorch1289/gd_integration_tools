@@ -1,0 +1,2716 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>AI Agent Guide (Sprint 171 M7) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-agent-guide-sprint-171-m7" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              AI Agent Guide (Sprint 171 M7)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Оглавление
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-создание-политик-безопасности" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Создание политик безопасности
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Создание политик безопасности">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-capability-based-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Capability-based permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-per-route-policy-camel-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Per-route policy (Camel-style)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-http-role-check-defense-in-depth-3-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 HTTP role check (defense in depth — 3 layers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-agenttoolpolicy-default-deny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 AgentToolPolicy (default-deny)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-маскирование-pii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Маскирование PII
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Маскирование PII">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-pii-regex-based-pii_maskpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Общий PII (regex-based, pii_mask.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-agent-specific-pii-recursive-dict-agent_pii_maskpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Agent-specific PII (recursive dict, agent_pii_mask.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-unmask-round-trip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Unmask (round-trip)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Когда какой использовать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-presidio-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Presidio fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-agent-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Agent workflow (LangGraph + DSL)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Agent workflow (LangGraph + DSL)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-langgraph-agent-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 LangGraph agent DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-multi-step-agent-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Multi-step agent workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-react-loop-tool-calling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 ReAct loop с tool calling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-tool-policy-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Tool policy в workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-версионирование-промптов" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Версионирование и оптимизация промптов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Версионирование и оптимизация промптов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-promptregistry-yaml-based-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 PromptRegistry (YAML-based versioning)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dsl-wrapper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 DSL wrapper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-jinja2-template-rendering-dynamic-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Jinja2 template rendering (для dynamic prompts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Оптимизация промптов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-prompt-caching-savings-90" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Prompt caching (savings ~90%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Memory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Memory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-memory-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Memory types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-memory-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Memory DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Когда использовать какой тип
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-rag-vs-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 RAG vs Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rlm-toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. RLM toolkit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. RLM toolkit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-rlm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Что такое RLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-rlm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Когда использовать RLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-rlm-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 RLM DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-rlm-vs-direct-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 RLM vs direct LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-rlm-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 RLM safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-выбор-паттерна" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Выбор правильного паттерна
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Выбор правильного паттерна">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decision-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-тестирование-агентов" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Тестирование агентов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Тестирование агентов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-unit-tests-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Unit tests (TDD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-integration-tests-real-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Integration tests (real agents)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-mock-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Mock patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-runtime-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Runtime verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-workspace-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Workspace isolation (AIWorkspaceManager)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Workspace isolation (AIWorkspaceManager)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Свойства
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-di" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Регистрация (DI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Использование в агенте
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-production-usage-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Production usage (3 места)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-cleanup-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Cleanup-loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#98-capacity-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Capacity planning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-rules-agent-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-rules (Agent Layer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ai-agent-guide-sprint-171-m7">AI Agent Guide (Sprint 171 M7)<a class="headerlink" href="#ai-agent-guide-sprint-171-m7" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Практическое руководство для разработчиков агентов.</strong>
+Создание политик, маскирование, agent workflow, версионирование промптов,
+memory + RLM, с подробными примерами и рекомендациями когда использовать.</p>
+</blockquote>
+<h2 id="_1">Оглавление<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-создание-политик-безопасности">Создание политик безопасности</a></li>
+<li><a href="#2-маскирование-pii">Маскирование PII (Presidio + кастомные)</a></li>
+<li><a href="#3-agent-workflow">Agent workflow (LangGraph + DSL)</a></li>
+<li><a href="#4-версионирование-промптов">Версионирование и оптимизация промптов</a></li>
+<li><a href="#5-memory">Memory (episodic / semantic / procedural)</a></li>
+<li><a href="#6-rlm-toolkit">RLM toolkit — когда и как использовать</a></li>
+<li><a href="#7-выбор-паттерна">Выбор правильного паттерна</a></li>
+<li><a href="#8-тестирование-агентов">Тестирование агентов</a></li>
+<li><a href="#9-workspace-isolation">Workspace isolation (AIWorkspaceManager)</a></li>
+</ol>
+<hr />
+<h2 id="1-создание-политик-безопасности">1. Создание политик безопасности<a class="headerlink" href="#1-создание-политик-безопасности" title="Permanent link">&para;</a></h2>
+<h3 id="11-capability-based-permissions">1.1 Capability-based permissions<a class="headerlink" href="#11-capability-based-permissions" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># src/backend/dsl/builders/security.py</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.security.capabilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">CapabilityGate</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Декоратор для processor</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nd">@requires_capability</span><span class="p">(</span><span class="s2">"rpa.shell.exec"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">ShellExecProcessor</span><span class="p">(</span><span class="n">BaseProcessor</span><span class="p">):</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">...</span>
+</span></code></pre></div>
+<h3 id="12-per-route-policy-camel-style">1.2 Per-route policy (Camel-style)<a class="headerlink" href="#12-per-route-policy-camel-style" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">route</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"api.heavy"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"http:GET /api/heavy"</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">cache</span><span class="p">(</span><span class="n">ttl_seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">circuit_breaker</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">recovery_seconds</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">rate_limit</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">per_seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">timeout</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">retry</span><span class="p">(</span><span class="n">max_attempts</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="o">.</span><span class="n">dispatch_action</span><span class="p">(</span><span class="s2">"heavy.execute"</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="13-http-role-check-defense-in-depth-3-layers">1.3 HTTP role check (defense in depth — 3 layers)<a class="headerlink" href="#13-http-role-check-defense-in-depth-3-layers" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Layer 1: RpaPolicyMiddleware (HTTP role check)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>        ↓
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Layer 2: required_capability (DSL capability gate)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        ↓
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>Layer 3: audit_event (ClickHouse/Redis)
+</span></code></pre></div>
+<p><strong>Когда использовать:</strong> для RCE-shaped operations (file delete, shell exec,
+DB write, external API call).</p>
+<h3 id="14-agenttoolpolicy-default-deny">1.4 AgentToolPolicy (default-deny)<a class="headerlink" href="#14-agenttoolpolicy-default-deny" title="Permanent link">&para;</a></h3>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># src/backend/ai/policy/tool_policy.py</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">AgentToolPolicy</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deny</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">allow</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search_web</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">user</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">admin</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">send_email</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">admin</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">  </span><span class="nt">audit</span><span class="p">:</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="s">'*'</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="nt">emit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tool.invoked</span>
+</span></code></pre></div>
+<hr />
+<h2 id="2-маскирование-pii">2. Маскирование PII<a class="headerlink" href="#2-маскирование-pii" title="Permanent link">&para;</a></h2>
+<h3 id="21-pii-regex-based-pii_maskpy">2.1 Общий PII (regex-based, <code>pii_mask.py</code>)<a class="headerlink" href="#21-pii-regex-based-pii_maskpy" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/pii_mask.py</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.pii_mask</span><span class="w"> </span><span class="kn">import</span> <span class="n">PIIMaskProcessor</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">p</span> <span class="o">=</span> <span class="n">PIIMaskProcessor</span><span class="p">(</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">source_property</span><span class="o">=</span><span class="s2">"body.text"</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">scope</span><span class="o">=</span><span class="s2">"banking"</span><span class="p">,</span>  <span class="c1"># banking | hr | medical</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">language</span><span class="o">=</span><span class="s2">"ru"</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="22-agent-specific-pii-recursive-dict-agent_pii_maskpy">2.2 Agent-specific PII (recursive dict, <code>agent_pii_mask.py</code>)<a class="headerlink" href="#22-agent-specific-pii-recursive-dict-agent_pii_maskpy" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/agent_pii_mask.py</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.agent_pii_mask</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">AgentDictPIIMaskProcessor</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># Для tool_call args / action params (dict structure)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">p</span> <span class="o">=</span> <span class="n">AgentDictPIIMaskProcessor</span><span class="o">.</span><span class="n">for_tools</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"banking"</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># or</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">p</span> <span class="o">=</span> <span class="n">AgentDictPIIMaskProcessor</span><span class="o">.</span><span class="n">for_actions</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"hr"</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="23-unmask-round-trip">2.3 Unmask (round-trip)<a class="headerlink" href="#23-unmask-round-trip" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.pii_unmask</span><span class="w"> </span><span class="kn">import</span> <span class="n">PIIUnmaskProcessor</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">p</span> <span class="o">=</span> <span class="n">PIIUnmaskProcessor</span><span class="p">(</span><span class="n">token_map_property</span><span class="o">=</span><span class="s2">"pii_token_map"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Читает token_map из exchange и восстанавливает оригинал</span>
+</span></code></pre></div>
+<h3 id="24">2.4 Когда какой использовать<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Processor</th>
+<th>Почему</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Текст в body (string)</td>
+<td><code>PIIMaskProcessor</code></td>
+<td>regex + Presidio NER, flat string</td>
+</tr>
+<tr>
+<td>Tool call args (dict)</td>
+<td><code>AgentDictPIIMaskProcessor.for_tools</code></td>
+<td>recursive walk, agent context</td>
+</tr>
+<tr>
+<td>Action params (dict)</td>
+<td><code>AgentDictPIIMaskProcessor.for_actions</code></td>
+<td>recursive walk, different audit</td>
+</tr>
+<tr>
+<td>Structured response</td>
+<td><code>PIIMaskProcessor</code> (post-processing)</td>
+<td>single-shot, no recursion</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-presidio-fallback">2.5 Presidio fallback<a class="headerlink" href="#25-presidio-fallback" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># src/backend/core/security/pii_tokenizer.py</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># Presidio если установлен; regex fallback иначе</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">provider</span> <span class="o">=</span> <span class="n">get_pii_tokenizer_provider</span><span class="p">()</span>  <span class="c1"># returns factory</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">tokenizer</span> <span class="o">=</span> <span class="n">provider</span><span class="p">()</span>  <span class="c1"># PresidioTokenizer | RegexTokenizer</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3-agent-workflow">3. Agent workflow (LangGraph + DSL)<a class="headerlink" href="#3-agent-workflow" title="Permanent link">&para;</a></h2>
+<h3 id="31-langgraph-agent-dsl">3.1 LangGraph agent DSL<a class="headerlink" href="#31-langgraph-agent-dsl" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/langgraph_agent.py</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.langgraph_agent</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">LangGraphAgentProcessor</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">p</span> <span class="o">=</span> <span class="n">LangGraphAgentProcessor</span><span class="p">(</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">query</span><span class="o">=</span><span class="s2">"What is the INN for company X?"</span><span class="p">,</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">to</span><span class="o">=</span><span class="s2">"body.answer"</span><span class="p">,</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">thread_id</span><span class="o">=</span><span class="s2">"thread-123"</span><span class="p">,</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="32-multi-step-agent-workflow">3.2 Multi-step agent workflow<a class="headerlink" href="#32-multi-step-agent-workflow" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.langgraph_agent</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">LangGraphAgentProcessor</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.agent_pii_mask</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">AgentDictPIIMaskProcessor</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">route</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"agent.osint"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"http:POST /api/v1/agent/run"</span><span class="p">)</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="c1"># Step 1: Mask PII in incoming user query</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">AgentDictPIIMaskProcessor</span><span class="o">.</span><span class="n">for_tools</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"banking"</span><span class="p">))</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="c1"># Step 2: Run LangGraph agent</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">LangGraphAgentProcessor</span><span class="p">(</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="n">query</span><span class="o">=</span><span class="s2">"body.query"</span><span class="p">,</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">thread_id</span><span class="o">=</span><span class="s2">"body.thread_id"</span><span class="p">,</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="n">to</span><span class="o">=</span><span class="s2">"body.answer"</span><span class="p">,</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="p">))</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="c1"># Step 3: Mask PII in agent's response</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">AgentDictPIIMaskProcessor</span><span class="o">.</span><span class="n">for_actions</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"banking"</span><span class="p">))</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="33-react-loop-tool-calling">3.3 ReAct loop с tool calling<a class="headerlink" href="#33-react-loop-tool-calling" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># src/backend/services/ai/ai_graph.py (build_and_run_agent)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1"># Default: ReAct agent with tool dispatch</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">build_and_run_agent</span><span class="p">(</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">query</span><span class="o">=</span><span class="s2">"test"</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">thread_id</span><span class="o">=</span><span class="s2">"t1"</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>  <span class="c1"># Safety: prevent infinite loops</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="34-tool-policy-workflow">3.4 Tool policy в workflow<a class="headerlink" href="#34-tool-policy-workflow" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/ai_tool_dispatch.py</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.ai_tool_dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">AIToolDispatchProcessor</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">p</span> <span class="o">=</span> <span class="n">AIToolDispatchProcessor</span><span class="p">(</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">available_tool_ids</span><span class="o">=</span><span class="p">[</span><span class="s2">"search_web"</span><span class="p">,</span> <span class="s2">"calculate"</span><span class="p">],</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">tool_policy</span><span class="o">=</span><span class="n">tool_policy</span><span class="p">,</span>  <span class="c1"># AgentToolPolicy from §1.4</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="4-версионирование-промптов">4. Версионирование и оптимизация промптов<a class="headerlink" href="#4-версионирование-промптов" title="Permanent link">&para;</a></h2>
+<h3 id="41-promptregistry-yaml-based-versioning">4.1 PromptRegistry (YAML-based versioning)<a class="headerlink" href="#41-promptregistry-yaml-based-versioning" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># src/backend/services/ai/prompt_registry.py</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.ai.prompt_registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_prompt_registry</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">registry</span> <span class="o">=</span> <span class="n">get_prompt_registry</span><span class="p">()</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1"># Get specific version</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">prompt</span> <span class="o">=</span> <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"osint_report"</span><span class="p">,</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">version</span><span class="o">=</span><span class="s2">"v2.3"</span><span class="p">,</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">{</span><span class="s2">"company_name"</span><span class="p">:</span> <span class="s2">"Acme Corp"</span><span class="p">},</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="42-dsl-wrapper">4.2 DSL wrapper<a class="headerlink" href="#42-dsl-wrapper" title="Permanent link">&para;</a></h3>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># В route definition</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">prompt_get</span><span class="p">:</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">osint_report</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v2.3</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">body.prompt</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">llm_call</span><span class="p">:</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minimax/MiniMax-Text-01</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">body.prompt</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">body.response</span>
+</span></code></pre></div>
+<h3 id="43-jinja2-template-rendering-dynamic-prompts">4.3 Jinja2 template rendering (для dynamic prompts)<a class="headerlink" href="#43-jinja2-template-rendering-dynamic-prompts" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># src/backend/dsl/engine/processors/rpa/operations/templaterenderprocessor.py</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.rpa.operations.templaterenderprocessor</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">TemplateRenderProcessor</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">)</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">p</span> <span class="o">=</span> <span class="n">TemplateRenderProcessor</span><span class="p">(</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">template_string</span><span class="o">=</span><span class="s2">"Hello {{ name }}, today is {{ date }}"</span><span class="p">,</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="n">variables</span><span class="o">=</span><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Alice"</span><span class="p">,</span> <span class="s2">"date"</span><span class="p">:</span> <span class="s2">"2026-06-25"</span><span class="p">},</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    <span class="n">to</span><span class="o">=</span><span class="s2">"body.rendered"</span><span class="p">,</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="44">4.4 Оптимизация промптов<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Стратегия</th>
+<th>Описание</th>
+<th>Когда использовать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Token reduction</strong></td>
+<td>Удалить filler words, повторы</td>
+<td>Перед каждым production deploy</td>
+</tr>
+<tr>
+<td><strong>Few-shot examples</strong></td>
+<td>3-5 примеров в system message</td>
+<td>Для классификации, structured output</td>
+</tr>
+<tr>
+<td><strong>Chain-of-thought</strong></td>
+<td>"Let me think step by step..."</td>
+<td>Math, logic, multi-step reasoning</td>
+</tr>
+<tr>
+<td><strong>Prompt caching</strong></td>
+<td>Cache system message (90% savings)</td>
+<td>Длинные system prompts, identical across calls</td>
+</tr>
+<tr>
+<td><strong>Structured output</strong></td>
+<td><code>instructor.from_litellm</code> + pydantic</td>
+<td>Когда нужна typed response</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-prompt-caching-savings-90">4.5 Prompt caching (savings ~90%)<a class="headerlink" href="#45-prompt-caching-savings-90" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># src/backend/infrastructure/ai/prompt_cache_middleware.py</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="c1"># Cache key: (model, system_message_hash)</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># TTL: 1h default</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1"># Use for: long system prompts that don't change between calls</span>
+</span></code></pre></div>
+<hr />
+<h2 id="5-memory">5. Memory<a class="headerlink" href="#5-memory" title="Permanent link">&para;</a></h2>
+<h3 id="51-memory-types">5.1 Memory types<a class="headerlink" href="#51-memory-types" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># src/backend/services/ai/memory/langmem/</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1"># Episodic: per-thread conversation history</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Semantic: facts about entities (user, project, etc.)</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Procedural: how-to knowledge</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># RLM: large context storage + retrieval</span>
+</span></code></pre></div>
+<h3 id="52-memory-dsl">5.2 Memory DSL<a class="headerlink" href="#52-memory-dsl" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/memory_recall.py</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.memory_recall</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">MemoryRecallProcessor</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">p</span> <span class="o">=</span> <span class="n">MemoryRecallProcessor</span><span class="p">(</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">query</span><span class="o">=</span><span class="s2">"user preferences"</span><span class="p">,</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="n">memory_type</span><span class="o">=</span><span class="s2">"semantic"</span><span class="p">,</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">top_k</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    <span class="n">to</span><span class="o">=</span><span class="s2">"body.recalled"</span><span class="p">,</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/memory_store.py</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.memory_store</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">MemoryStoreProcessor</span><span class="p">,</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">p</span> <span class="o">=</span> <span class="n">MemoryStoreProcessor</span><span class="p">(</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="n">content</span><span class="o">=</span><span class="s2">"User prefers concise responses"</span><span class="p">,</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="n">memory_type</span><span class="o">=</span><span class="s2">"semantic"</span><span class="p">,</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="n">thread_id</span><span class="o">=</span><span class="s2">"t1"</span><span class="p">,</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="53">5.3 Когда использовать какой тип<a class="headerlink" href="#53" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Когда использовать</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Episodic</strong></td>
+<td>Conversation history, debugging</td>
+<td>"What did user ask 3 turns ago?"</td>
+</tr>
+<tr>
+<td><strong>Semantic</strong></td>
+<td>Facts about users/projects</td>
+<td>"What is user's company INN?"</td>
+</tr>
+<tr>
+<td><strong>Procedural</strong></td>
+<td>How-to knowledge</td>
+<td>"How to format API response?"</td>
+</tr>
+<tr>
+<td><strong>RLM</strong></td>
+<td>Large documents (&gt;10K tokens)</td>
+<td>"Find clause in 100-page contract"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-rag-vs-memory">5.4 RAG vs Memory<a class="headerlink" href="#54-rag-vs-memory" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>RAG</strong> (docs/RAG_INGEST.md): document corpus, vector search</li>
+<li><strong>Memory</strong> (this section): per-thread state, episodic/semantic facts</li>
+</ul>
+<hr />
+<h2 id="6-rlm-toolkit">6. RLM toolkit<a class="headerlink" href="#6-rlm-toolkit" title="Permanent link">&para;</a></h2>
+<h3 id="61-rlm">6.1 Что такое RLM<a class="headerlink" href="#61-rlm" title="Permanent link">&para;</a></h3>
+<p><strong>RLM (Recursive Language Model)</strong> — для работы с большими контекстами
+(&gt;10K токенов), где naive LLM call не помещается в context window.</p>
+<h3 id="62-rlm">6.2 Когда использовать RLM<a class="headerlink" href="#62-rlm" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Документы &gt; 10K токенов (договоры, спецификации, отчёты)</li>
+<li>✅ Multi-step reasoning over large corpus</li>
+<li>✅ Sandboxed REPL execution (Python, SQL)</li>
+</ul>
+<h3 id="63-rlm-dsl">6.3 RLM DSL<a class="headerlink" href="#63-rlm-dsl" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># src/backend/dsl/engine/processors/ai_rlm.py</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.ai_rlm</span><span class="w"> </span><span class="kn">import</span> <span class="n">AIRLMProcessor</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">p</span> <span class="o">=</span> <span class="n">AIRLMProcessor</span><span class="p">(</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">query</span><span class="o">=</span><span class="s2">"Find all termination clauses in this contract"</span><span class="p">,</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="n">context_property</span><span class="o">=</span><span class="s2">"body.contract"</span><span class="p">,</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4000</span><span class="p">,</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="n">to</span><span class="o">=</span><span class="s2">"body.answer"</span><span class="p">,</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="64-rlm-vs-direct-llm">6.4 RLM vs direct LLM<a class="headerlink" href="#64-rlm-vs-direct-llm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>LLM direct</th>
+<th>RLM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 4K tokens</td>
+<td>✅ preferred</td>
+<td>❌ overhead</td>
+</tr>
+<tr>
+<td>4K-10K tokens</td>
+<td>✅ OK</td>
+<td>✅ optional</td>
+</tr>
+<tr>
+<td>10K-100K tokens</td>
+<td>❌ overflow</td>
+<td>✅ required</td>
+</tr>
+<tr>
+<td>&gt; 100K tokens</td>
+<td>❌ impossible</td>
+<td>✅ with chunking</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-rlm-safety">6.5 RLM safety<a class="headerlink" href="#65-rlm-safety" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># src/backend/dsl/engine/processors/ai_rlm.py</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">p</span> <span class="o">=</span> <span class="n">AIRLMProcessor</span><span class="p">(</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>    <span class="c1"># prevent infinite loops</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4000</span><span class="p">,</span>      <span class="c1"># per iteration</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="n">sandbox_enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># backward-compat (deprecated — actual sandbox via core.ai.sandbox)</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="7-выбор-паттерна">7. Выбор правильного паттерна<a class="headerlink" href="#7-выбор-паттерна" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>┌─────────────────────────────────────────────────────┐
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>│ У вас есть задача для AI-агента                      │
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>└─────────────────────────────────────────────────────┘
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>                        ↓
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>        ┌───────────────┴───────────────┐
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>        │ Это простой Q&amp;A?              │
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>        │ (&lt; 1 turn, no tools needed)   │
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>        └───────┬───────────────┬───────┘
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>               YES              NO
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>                ↓                ↓
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>        Direct LLM call    ┌────┴─────┐
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>        (ai/llmcall)       │ Multi-step│
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>                           │ reasoning?│
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>                           └────┬─────┘
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>                            YES │ NO
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>                                ↓  ↓
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>                            LangGraph  Multi-turn chat
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>                            (with       (memory)
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>                             tools)
+</span></code></pre></div>
+<h3 id="decision-matrix">Decision matrix<a class="headerlink" href="#decision-matrix" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Pattern</th>
+<th>Library</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single Q&amp;A</td>
+<td>Direct LLM</td>
+<td>minimax, openai, etc.</td>
+</tr>
+<tr>
+<td>Multi-turn chat</td>
+<td>Memory DSL</td>
+<td>langmem</td>
+</tr>
+<tr>
+<td>Tool calling</td>
+<td>LangGraph DSL</td>
+<td>langgraph</td>
+</tr>
+<tr>
+<td>Document Q&amp;A (&gt;4K)</td>
+<td>RAG</td>
+<td>src/backend/services/ai/hybrid_rag.py</td>
+</tr>
+<tr>
+<td>Document Q&amp;A (&gt;10K)</td>
+<td>RLM</td>
+<td>ai_rlm</td>
+</tr>
+<tr>
+<td>Structured output</td>
+<td>Instructor + pydantic</td>
+<td>instructor</td>
+</tr>
+<tr>
+<td>OSINT workflow</td>
+<td>Pre-built route</td>
+<td>osint_agent</td>
+</tr>
+<tr>
+<td>Custom pipeline</td>
+<td>DSL composition</td>
+<td>route_builder</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-тестирование-агентов">8. Тестирование агентов<a class="headerlink" href="#8-тестирование-агентов" title="Permanent link">&para;</a></h2>
+<h3 id="81-unit-tests-tdd">8.1 Unit tests (TDD)<a class="headerlink" href="#81-unit-tests-tdd" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># tests/unit/dsl/engine/processors/agent_dsl/test_*.py</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.langgraph_agent</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="n">LangGraphAgentProcessor</span><span class="p">,</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_agent_uses_correct_tool</span><span class="p">():</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">LangGraphAgentProcessor</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"body.answer"</span><span class="p">)</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    <span class="n">ex</span> <span class="o">=</span> <span class="n">MagicMock</span><span class="p">()</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="n">ex</span><span class="o">.</span><span class="n">in_message</span> <span class="o">=</span> <span class="n">MagicMock</span><span class="p">()</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="n">ex</span><span class="o">.</span><span class="n">in_message</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>
+</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>    <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"src.backend.services.ai.ai_graph.build_and_run_agent"</span><span class="p">,</span>
+</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>               <span class="n">new</span><span class="o">=</span><span class="n">AsyncMock</span><span class="p">(</span><span class="n">return_value</span><span class="o">=</span><span class="p">{</span><span class="s2">"output"</span><span class="p">:</span> <span class="s2">"answer"</span><span class="p">})):</span>
+</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>        <span class="k">await</span> <span class="n">p</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">MagicMock</span><span class="p">())</span>
+</span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>
+</span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>    <span class="k">assert</span> <span class="n">ex</span><span class="o">.</span><span class="n">in_message</span><span class="o">.</span><span class="n">body</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"answer"</span>
+</span></code></pre></div>
+<h3 id="82-integration-tests-real-agents">8.2 Integration tests (real agents)<a class="headerlink" href="#82-integration-tests-real-agents" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">integration</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_real_langgraph_agent</span><span class="p">():</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="sd">"""Требует OPENAI_API_KEY или MiniMax key."""</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">build_and_run_agent</span><span class="p">(</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>        <span class="n">query</span><span class="o">=</span><span class="s2">"What is 2+2?"</span><span class="p">,</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    <span class="p">)</span>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    <span class="k">assert</span> <span class="s2">"4"</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"output"</span><span class="p">]</span>
+</span></code></pre></div>
+<h3 id="83-mock-patterns">8.3 Mock patterns<a class="headerlink" href="#83-mock-patterns" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✅ Use <code>AsyncMock</code> for async library methods</li>
+<li>✅ Use <code>async def mock_fn</code> for callable mocks</li>
+<li>❌ Never use <code>MagicMock</code> for async methods (writes coroutine to body)</li>
+</ul>
+<h3 id="84-runtime-verification">8.4 Runtime verification<a class="headerlink" href="#84-runtime-verification" title="Permanent link">&para;</a></h3>
+<p>Unit tests with mocks can pass for WRONG contracts. Always add
+<strong>runtime integration test</strong> to catch:
+- Coroutine written to body
+- DI provider returning None
+- Wrong API signature</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Real test: actually call the processor without mocks</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_real_mask_reversible</span><span class="p">():</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.security.pii_tokenizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_pii_tokenizer_provider</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="n">provider</span> <span class="o">=</span> <span class="n">get_pii_tokenizer_provider</span><span class="p">()</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">provider</span><span class="p">()</span> <span class="k">if</span> <span class="n">provider</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>    <span class="k">if</span> <span class="n">tokenizer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>        <span class="n">pytest</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="s2">"PIITokenizer not configured"</span><span class="p">)</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">mask_reversible</span><span class="p">(</span><span class="s2">"test@example.com"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ru"</span><span class="p">)</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>    <span class="k">assert</span> <span class="s2">"[EMAIL_1]"</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span>
+</span></code></pre></div>
+<hr />
+<h2 id="9-workspace-isolation">9. Workspace isolation (AIWorkspaceManager)<a class="headerlink" href="#9-workspace-isolation" title="Permanent link">&para;</a></h2>
+<p>V15 R-V15-4. <code>AIWorkspaceManager</code> выдаёт изолированные writable-каталоги
+для AI-агентов с per-tenant quota + TTL cleanup.</p>
+<h3 id="91-layout">9.1 Layout<a class="headerlink" href="#91-layout" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>${AI_WORKSPACE}/&lt;tenant&gt;/&lt;session&gt;/&lt;artifact&gt;
+</span></code></pre></div>
+<p>Где:
+- <code>${AI_WORKSPACE}</code> — корень workspace'ов (configurable через
+  <code>AIWorkspaceManager(..., root=...)</code>)
+- <code>&lt;tenant&gt;</code> — tenant id
+- <code>&lt;session&gt;</code> — UUID4 session_id (per <code>create_new</code> call)</p>
+<h3 id="92">9.2 Свойства<a class="headerlink" href="#92" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTL</td>
+<td>7 дней (604 800 s)</td>
+<td><code>AIWorkspaceManager(..., ttl_seconds=...)</code></td>
+</tr>
+<tr>
+<td>Per-tenant quota</td>
+<td>500 MB</td>
+<td><code>AIWorkspaceManager(..., per_tenant_quota_bytes=...)</code></td>
+</tr>
+<tr>
+<td>Cleanup interval</td>
+<td>6 часов</td>
+<td><code>AIWorkspaceManager(..., cleanup_interval_seconds=...)</code></td>
+</tr>
+<tr>
+<td>Audit</td>
+<td><code>emit_ai_workspace</code> (canonical, S108 W3 TD-004 migration)</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>При превышении quota → <code>WorkspaceQuotaExceededError</code>.
+При обращении к expired handle → <code>WorkspaceTTLExpiredError</code>.</p>
+<h3 id="93-di">9.3 Регистрация (DI)<a class="headerlink" href="#93-di" title="Permanent link">&para;</a></h3>
+<p><code>AIWorkspaceManager</code> регистрируется через svcs-container
+в <code>src/backend/plugins/composition/ai_safety_setup.py:39-49</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_build_workspace_manager</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">AIWorkspaceManager</span><span class="p">:</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="sd">"""Сконструировать AIWorkspaceManager из settings."""</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.config.ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ai_workspace_settings</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>    <span class="n">workspace_root</span> <span class="o">=</span> <span class="n">ai_workspace_settings</span><span class="o">.</span><span class="n">workspace_root</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>    <span class="n">workspace_root</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>    <span class="k">return</span> <span class="n">AIWorkspaceManager</span><span class="p">(</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>        <span class="n">root</span><span class="o">=</span><span class="n">workspace_root</span><span class="p">,</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a>        <span class="n">ttl_seconds</span><span class="o">=</span><span class="n">ai_workspace_settings</span><span class="o">.</span><span class="n">workspace_ttl_seconds</span><span class="p">,</span>
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a>        <span class="n">per_tenant_quota_bytes</span><span class="o">=</span><span class="n">ai_workspace_settings</span><span class="o">.</span><span class="n">workspace_quota_bytes</span><span class="p">,</span>
+</span><span id="__span-26-11"><a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a>        <span class="n">cleanup_interval_seconds</span><span class="o">=</span><span class="n">ai_workspace_settings</span><span class="o">.</span><span class="n">workspace_cleanup_interval_s</span><span class="p">,</span>
+</span><span id="__span-26-12"><a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p><code>get_service(AIWorkspaceManager)</code> из любой точки кода через svcs DI.</p>
+<h3 id="94">9.4 Использование в агенте<a class="headerlink" href="#94" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.ai.workspace_manager</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="n">AIWorkspaceManager</span><span class="p">,</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="n">WorkspaceHandle</span><span class="p">,</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">execute_report_tool</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ToolContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    <span class="n">wm</span> <span class="o">=</span> <span class="n">get_service</span><span class="p">(</span><span class="n">AIWorkspaceManager</span><span class="p">)</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>    <span class="c1"># 1. Выдать изолированный workspace (per-tenant quota check)</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>    <span class="n">handle</span><span class="p">:</span> <span class="n">WorkspaceHandle</span> <span class="o">=</span> <span class="k">await</span> <span class="n">wm</span><span class="o">.</span><span class="n">create_new</span><span class="p">(</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a>        <span class="n">tenant</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">tenant_id</span><span class="p">,</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>        <span class="n">artifact_hint</span><span class="o">=</span><span class="s2">"daily_report"</span><span class="p">,</span>  <span class="c1"># только для логов</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>    <span class="p">)</span>
+</span><span id="__span-27-14"><a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a>
+</span><span id="__span-27-15"><a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a>    <span class="c1"># 2. Записать артефакт</span>
+</span><span id="__span-27-16"><a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a>    <span class="n">report_path</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">path</span> <span class="o">/</span> <span class="s2">"report.pdf"</span>
+</span><span id="__span-27-17"><a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a>    <span class="n">report_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">pdf_data</span><span class="p">)</span>
+</span><span id="__span-27-18"><a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a>    <span class="n">wm</span><span class="o">.</span><span class="n">add_used_bytes</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">tenant_id</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pdf_data</span><span class="p">))</span>
+</span><span id="__span-27-19"><a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a>
+</span><span id="__span-27-20"><a id="__codelineno-27-20" name="__codelineno-27-20" href="#__codelineno-27-20"></a>    <span class="c1"># 3. Cleanup: при выходе из session workspace авто-удаляется</span>
+</span><span id="__span-27-21"><a id="__codelineno-27-21" name="__codelineno-27-21" href="#__codelineno-27-21"></a>    <span class="c1">#    через cleanup_expired() (TTL=7d по умолчанию)</span>
+</span><span id="__span-27-22"><a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a>
+</span><span id="__span-27-23"><a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a>    <span class="k">return</span> <span class="n">report_path</span>
+</span></code></pre></div>
+<h3 id="95-production-usage-3">9.5 Production usage (3 места)<a class="headerlink" href="#95-production-usage-3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>src/backend/plugins/composition/ai_safety_setup.py:39-49</code> — DI registration</li>
+<li><code>src/backend/infrastructure/ai/e2b_sandbox.py:60-65</code> — <code>WorkspaceHandle</code> для E2B cloud sandbox</li>
+<li><code>src/backend/core/config/features/sprint19_ai.py:103</code> — feature flag</li>
+</ul>
+<h3 id="96-audit">9.6 Audit<a class="headerlink" href="#96-audit" title="Permanent link">&para;</a></h3>
+<p>Каждое <code>create_new()</code> эмитит <code>ai_workspace.create_new</code> event через
+canonical <code>emit_ai_workspace</code> (S108 W3 — TD-004 migration домена AI).
+Audit-domain: <code>ai</code>. Audit-facade import:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.audit.facade</span><span class="w"> </span><span class="kn">import</span> <span class="n">emit_ai_workspace</span>
+</span></code></pre></div>
+<h3 id="97-cleanup-loop">9.7 Cleanup-loop<a class="headerlink" href="#97-cleanup-loop" title="Permanent link">&para;</a></h3>
+<p><code>start_cleanup_loop()</code> запускает background task, который каждые
+<code>cleanup_interval_seconds</code> вызывает <code>cleanup_expired()</code> — удаляет
+workspace'ы старше <code>ttl_seconds</code>. <code>shutdown()</code> останавливает loop.</p>
+<h3 id="98-capacity-planning">9.8 Capacity planning<a class="headerlink" href="#98-capacity-planning" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Per workspace</th>
+<th>Per tenant (max)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path depth</td>
+<td>3 levels</td>
+<td>3 levels</td>
+</tr>
+<tr>
+<td>Cleanup overhead</td>
+<td>O(n) sessions</td>
+<td>O(n) × cleanup_interval</td>
+</tr>
+<tr>
+<td>Memory (in-process)</td>
+<td>~1KB (WorkspaceHandle dataclass)</td>
+<td>quota_bytes (500MB) на disk</td>
+</tr>
+</tbody>
+</table>
+<p>Quota check синхронный в <code>create_new</code> (lock-protected) — O(1).</p>
+<hr />
+<h2 id="d-rules-agent-layer">D-rules (Agent Layer)<a class="headerlink" href="#d-rules-agent-layer" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>D156</strong>: <code>agent_dsl/</code> directory has 17+ processors (per S170 M3)</li>
+<li><strong>D157</strong>: <code>memory_recall.py</code> + <code>memory_store.py</code> are the canonical memory DSL</li>
+<li><strong>D158</strong>: <code>ai/policy/tool_policy.py</code> is the canonical AgentToolPolicy</li>
+<li><strong>D161</strong>: <code>services/ai/ai_graph.py</code> (build_and_run_agent) is the canonical LangGraph entry</li>
+<li><strong>D162</strong>: RLMConfig max_iterations=10, max_tokens=4000 are safety defaults</li>
+</ul>
+<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/ai/BEST_PRACTICES.md</code> — общий overview (S170 M3)</li>
+<li><code>src/backend/dsl/engine/processors/agent_dsl/</code> — все agent processors</li>
+<li><code>src/backend/services/ai/</code> — service layer (ai_graph, memory, prompts, RLM)</li>
+<li><code>src/backend/core/security/</code> — auth + PII + capability gate</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

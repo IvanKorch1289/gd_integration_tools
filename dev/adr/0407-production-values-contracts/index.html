@@ -1,0 +1,1733 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0407 — Прод-значения: контракты HS256, WAF allow_hosts, AI-fallback и replica_dsn (волна 22, кластер B3) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0407-hs256-waf-allow_hosts-ai-fallback-replica_dsn-22-b3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0407 — Прод-значения: контракты HS256, WAF allow_hosts, AI-fallback и replica_dsn (волна 22, кластер B3)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-hs256-prod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. HS256 в prod — контракт «секрет обязателен»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-waf-allow_hosts-loopback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. WAF allow_hosts — покрытие интеграций + обоснованный loopback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-ai-fallback-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. AI-fallback-цепочка — только доступные в проде провайдеры
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-databasereplica_dsn-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. database.replica_dsn — null допустим, непустое — реальный хост
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0407-hs256-waf-allow_hosts-ai-fallback-replica_dsn-22-b3">ADR-0407 — Прод-значения: контракты HS256, WAF allow_hosts, AI-fallback и replica_dsn (волна 22, кластер B3)<a class="headerlink" href="#adr-0407-hs256-waf-allow_hosts-ai-fallback-replica_dsn-22-b3" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 22, кластер B3 — прод-значения: контракты)</li>
+<li>Cycle: 181 (волна 22)</li>
+<li>Связан с:</li>
+<li>ADR-0371 (прод-значения, оставленные осознанно: HS256, WAF allowlist, <code>open_webui</code>, <code>replica_dsn</code>),</li>
+<li>ADR-0377 (WAF-allowlist внешних интеграций, запрет env-плейсхолдеров в YAML),</li>
+<li>ADR-0381 (<code>replica_dsn</code> как <code>SecretStr</code>, маскирование DSN),</li>
+<li>ADR-0403 (прод-валидатор: JWT-алгоритм и AI-fallback — образец проверок в <code>profile_merge.py</code>),</li>
+<li>ADR-0378 (маскирование секретов в дампах)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/core/config/validator/profile_merge.py</code>,</li>
+<li><code>config_profiles/prod.yml</code>, <code>config_profiles/staging.yml</code>,</li>
+<li><code>docs/config/SETTINGS_GUIDE.md</code>, <code>docs/roadmap/OWNER_TASKS.md</code>,</li>
+<li><code>tests/unit/core/config/test_prod_values_contracts.py</code></li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>docs/roadmap/OWNER_TASKS.md</code> § 3 перечисляет четыре «прод-значения,
+оставленные осознанно»: HS256 в проде, loopback-хосты в <code>waf.allow_hosts</code>,
+<code>open_webui</code> вне AI-fallback-цепочки и <code>database.replica_dsn: null</code>. Все четыре
+требовали внешней инфраструктуры и потому висели как «задокументированные
+ограничения» — без исполняемого контракта: правило «HS256 допустим, если
+есть секрет» и «allow_hosts покрывает интеграции» нигде не проверялось
+машинно, а <code>replica_dsn: null</code> формально выглядел как незаполненное
+прод-значение.</p>
+<p>Фактическое состояние на момент wave-22 (проверено кодом и запуском
+<code>manage.py validate-profile prod/staging</code>):</p>
+<ol>
+<li><strong>HS256.</strong> Проверка уже существовала (ADR-0403,
+   <code>_check_jwt_algorithm_secret_policy</code>): симметричный алгоритм в prod без
+   гарантированного источника секрета → CRITICAL. Но контракт не был
+   зафиксирован для владельца: не было ответа «что считается источником
+   секрета» и «как выглядит переход на RS256».</li>
+<li><strong>WAF <code>allow_hosts</code>.</strong> В <code>prod.yml</code>/<code>staging.yml</code> уже были хосты
+   интеграций (<code>api.skb-techno.ru</code>, <code>suggestions.dadata.ru</code>) и loopback
+   (<code>localhost</code>, <code>127.0.0.1</code>) — но «loopback оставлен осознанно» оставалось
+   комментарием. Строгой проверки не было: удаление хоста интеграции из
+   allowlist'а проходило с exit 0, и интеграция в проде падала с
+   <code>WafBypassError</code>.</li>
+<li><strong>AI-fallback.</strong> <code>open_webui</code> действительно исключён из prod-цепочки
+   (<code>base.yml</code> → <code>http://localhost:3000</code>), и ADR-0403 добавил проверку на
+   loopback-провайдера — но проверка жила только в коде, без контракта в
+   документации и без теста на репозиторном prod-профиле.</li>
+<li><strong><code>database.replica_dsn: null</code>.</strong> Валидатор молчал: <code>null</code> не считался
+   ни нарушением, ни осознанным решением. Непустое значение не проверялось
+   вовсе (реплика на loopback означала бы «свой экземпляр на каждый pod»).</li>
+</ol>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Контракты перенесены из комментариев в <strong>исполняемые проверки</strong>
+<code>src/backend/core/config/validator/profile_merge.py</code> (merged-конфиг
+<code>base.yml</code> + overlay, как в рантайме) и закреплены тестами
+<code>tests/unit/core/config/test_prod_values_contracts.py</code>.</p>
+<h3 id="1-hs256-prod">1. HS256 в prod — контракт «секрет обязателен»<a class="headerlink" href="#1-hs256-prod" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Контракт.</strong> В prod симметричный алгоритм (<code>HS*</code>) допустим <strong>только</strong> при
+  гарантированном источнике JWT-секрета:</li>
+<li><code>security.secret_key</code> в YAML профиля;</li>
+<li>env <code>SEC_SECRET_KEY</code> (env-префикс <code>SEC_</code> модели <code>SecureSettings</code>);</li>
+<li>Vault: <code>vault.enabled</code> + <code>addr</code> + <code>secret_path</code> — прод-источник по
+    умолчанию.</li>
+<li><strong>Проверка.</strong> Нет ни одного источника → CRITICAL
+  <code>security.jwt_symmetric_algorithm_without_secret</code> (ADR-0403; контракт
+  уточнён, алгоритм не менялся).</li>
+<li><strong>Алгоритм не меняется.</strong> Переход на RS256 — отдельная owner-задача
+  (<code>OWNER_TASKS.md</code> § 3.1): нужна RSA-keypair + JWKS/IdP. Условия приёмки
+  перечислены в реестре owner-задач.</li>
+<li><strong>Fail-closed в рантайме.</strong> Если Vault недоступен или не задан
+  <code>VAULT_TOKEN</code>, секрет не приедет, и <code>SecureSettings.secret_key</code> (обязательное
+  поле) роняет старт процесса <code>ValidationError</code> — приложение не стартует
+  без ключа подписи.</li>
+</ul>
+<h3 id="2-waf-allow_hosts-loopback">2. WAF <code>allow_hosts</code> — покрытие интеграций + обоснованный loopback<a class="headerlink" href="#2-waf-allow_hosts-loopback" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Контракт (a).</strong> В prod/staging при <code>waf.strict=true</code> allowlist обязан
+  содержать хост <strong>каждой</strong> внешней интеграции, чей endpoint задан в
+  профиле (<code>skb.prod_url</code> — <code>services/integrations/skb.py</code>,
+  <code>dadata.base_url</code> — <code>services/integrations/dadata.py</code>). Нет хоста → CRITICAL
+  <code>waf.allow_hosts_missing_integration_hosts</code> (иначе исходящий запрос
+  блокируется <code>WafBypassError</code>, и интеграция в проде не работает).</li>
+<li><strong>Контракт (b).</strong> Loopback-хост (<code>localhost</code> / <code>127.0.0.1</code> / <code>::1</code> / …) в
+  allowlist допустим <strong>только</strong> если в профиле есть включённая локальная
+  зависимость — sidecar <code>clamd</code> (<code>waf.clamav_enabled=true</code> +
+  <code>waf.clamav_host</code> на loopback) или otel-collector
+  (<code>app.opentelemetry_endpoint</code> на loopback). Иначе → CRITICAL
+  <code>waf.allow_hosts_loopback_without_local_dependency</code>: запись либо мёртвая,
+  либо (хуже) внешняя интеграция молча указывает на localhost.</li>
+<li><strong>Значения профилей не менялись:</strong> <code>esbgreendata</code>, <code>localhost</code>,
+  <code>127.0.0.1</code>, <code>api.skb-techno.ru</code>, <code>suggestions.dadata.ru</code> — loopback
+  оправдан локальным sidecar'ом clamd.</li>
+</ul>
+<h3 id="3-ai-fallback-">3. AI-fallback-цепочка — только доступные в проде провайдеры<a class="headerlink" href="#3-ai-fallback-" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Контракт.</strong> В prod <code>ai_providers.fallback_chain</code> не содержит провайдера
+  с loopback-<code>base_url</code> (<code>open_webui</code> → <code>http://localhost:3000</code>): откат на
+  несуществующий в проде сервис выглядит как «LLM отвечает».
+  Нарушение → CRITICAL <code>ai_providers.fallback_chain_localhost</code> (ADR-0403).</li>
+<li><strong>Факт подтверждён:</strong> <code>open_webui</code> в prod-цепочке отсутствует; цепочка
+  состоит из реально доступных провайдеров (<code>perplexity</code>, <code>huggingface</code>,
+  <code>openrouter</code>, <code>nim</code>, <code>openai</code>, <code>minimax</code>).</li>
+</ul>
+<h3 id="4-databasereplica_dsn-null">4. <code>database.replica_dsn</code> — <code>null</code> допустим, непустое — реальный хост<a class="headerlink" href="#4-databasereplica_dsn-null" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Контракт.</strong> <code>replica_dsn: null</code> = «реплика не развёрнута»: весь трафик
+  идёт на primary. Это <strong>не</strong> CRITICAL (валидатор так и трактует).</li>
+<li><strong>Непустое значение</strong> — только реальный хост реплики: DSN без хоста или с
+  loopback-хостом → CRITICAL <code>database.replica_dsn_invalid</code> (реплика на
+  loopback = «свой экземпляр на каждый pod»).</li>
+<li><strong>Маскирование.</strong> <code>replica_dsn</code> — <code>SecretStr</code> с <code>@field_serializer</code>
+  (ADR-0381): пароль в userinfo заменяется на <code>***</code> в <code>model_dump()</code> /
+  <code>model_dump_json()</code>; рабочее значение доступно через <code>get_secret_value()</code>
+  (ADR-0378).</li>
+</ul>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Переключить prod на RS256 «по умолчанию».</strong> Отклонено: без RSA-keypair и
+  JWKS/IdP выпуск и проверка JWT перестают работать (ADR-0371). Зафиксировано
+  как owner-задача с критериями приёмки.</li>
+<li><strong>Убрать loopback из <code>waf.allow_hosts</code> prod/staging.</strong> Отклонено: clamd
+  обслуживается через loopback (<code>waf.clamav_host=127.0.0.1</code>), и удаление
+  записи сломает AV-сканирование. Вместо «жёсткого» запрета введён
+  обоснованный инвариант: loopback допустим ровно при наличии локальной
+  зависимости — иначе запись мертва или маскирует неверную интеграцию.</li>
+<li><strong>Считать <code>replica_dsn: null</code> CRITICAL.</strong> Отклонено: это штатное
+  состояние «реплики нет», а не дефект конфигурации; запрет мешал бы
+  деплою без реплики.</li>
+<li><strong>Проверять <code>replica_dsn</code> только на «не пустое».</strong> Отклонено: DSN без
+  хоста (<code>not-a-dsn</code>) или на loopback — тихая поломка read-роутинга; нужен
+  разбор URL и проверка хоста.</li>
+<li><strong>Оставить проверки в тестах профилей, без валидатора.</strong> Отклонено:
+  <code>manage.py validate-profile</code> — единственная точка, которую смотрят перед
+  деплоем; контракт должен быть там (ADR-0375).</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>manage.py validate-profile prod</code> → 0 CRITICAL, 1 WARNING
+  (<code>waf.clamav_fail_open_in_prod</code>, pre-existing); <code>... staging</code> → 0 CRITICAL,
+  0 WARNING. Exit code 0 в обоих случаях.</li>
+<li>Новые CRITICAL-коды не меняют текущие профили: хосты интеграций в
+  allowlist есть, loopback оправдан sidecar'ом clamd, <code>replica_dsn: null</code>.</li>
+<li><code>config_profiles/staging.yml</code> теперь явно объявляет <code>replica_dsn: null</code>
+  (раньше значение наследовалось из <code>base.yml</code>, где ключа нет).</li>
+<li>Владелец получает исполняемый контракт вместо комментария: четыре
+  позиции <code>OWNER_TASKS.md</code> § 3 переведены в «закрыто кодом + остаток у
+  владельца».</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/core/config/test_prod_values_contracts.py</code> — контракты всех
+  четырёх позиций: JWT (prod без секрета → CRITICAL; с секретом → OK),
+  WAF (покрытие интеграций + обоснованный loopback), AI-fallback
+  (prod-цепочка без недоступных провайдеров), <code>replica_dsn</code> (<code>null</code> — не
+  CRITICAL; loopback/без хоста — CRITICAL; маскирование в дампах).
+  Проверки идут по merged-конфигу и по результату валидатора, а не по
+  наличию строк в YAML (падало → зелёное).</li>
+<li><code>python manage.py validate-profile prod</code> → exit 0, 0 CRITICAL;
+  <code>python manage.py validate-profile staging</code> → exit 0, 0 CRITICAL.</li>
+<li>Гейты: <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> (baseline 41); <code>tools/checks/mypy_budget.py</code>
+  (бюджет 30); <code>ruff</code>; <code>tools/generate_adr_index.py --check</code>.</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Переход на RS256</strong> (prod). Владелец: безопасность/платформа. Критерии
+   приёмки: выпущены RSA-keypair и JWKS-endpoint (или подключён IdP);
+   <code>security.algorithm=RS256</code> + <code>security.jwks_url</code> в профиле; <code>SEC_SECRET_KEY</code>
+   для подписи больше не требуется; тест контракта обновлён вместе с
+   ADR-0407.</li>
+<li><strong>Service-DNS вместо loopback для sidecar'ов</strong> (prod/staging).
+   Владелец: эксплуатация. Критерии: <code>waf.clamav_host</code> и
+   <code>app.opentelemetry_endpoint</code> указывают на DNS-имена sidecar'ов; loopback
+   удаляется из <code>waf.allow_hosts</code>; <code>validate-profile</code> — 0 CRITICAL.</li>
+<li><strong>Прод-endpoint OpenWebUI.</strong> Владелец: эксплуатация/AI-платформа.
+   Критерии: задан реальный <code>base_url</code> (не loopback), провайдер возвращён в
+   <code>ai_providers.fallback_chain</code> prod-профиля, <code>validate-profile</code> — 0 CRITICAL.</li>
+<li><strong>DSN read-реплики.</strong> Владелец: DBA/эксплуатация. Критерии: выдан
+   async-DSN реплики, <code>database.replica_dsn</code> (или <code>DB_REPLICA_DSN</code>) задан
+   реальным host'ом, <code>snapshot</code> в prod включён по runbook'у.</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0371 — прод-значения, оставленные осознанно (источник owner-задач).</li>
+<li>ADR-0377 — WAF-allowlist внешних интеграций и запрет env-плейсхолдеров.</li>
+<li>ADR-0378 — маскирование секретов в дампах.</li>
+<li>ADR-0381 — <code>replica_dsn</code> как секрет (<code>SecretStr</code>).</li>
+<li>ADR-0403 — прод-валидатор: JWT-алгоритм и AI-fallback.</li>
+<li><code>docs/config/SETTINGS_GUIDE.md</code> — «Прод-значения: контракты (ADR-0407)».</li>
+<li><code>docs/roadmap/OWNER_TASKS.md</code> § 3 — реестр owner-задач по прод-значениям.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

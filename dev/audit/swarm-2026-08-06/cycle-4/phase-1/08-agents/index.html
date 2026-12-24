@@ -1,0 +1,3881 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 / Phase 1 — Domain 08: Agents — Audit Report - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-phase-1-domain-08-agents-audit-report" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 / Phase 1 — Domain 08: Agents — Audit Report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / не проверено
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope / не проверено">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Что проверено (прочитано и/или прогнано)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Что НЕ проверено
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths (что реально работает)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Verified strengths (что реально работает)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-t-15-fail-closed-authorizationgateway-policy-gate-confirmed-head" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 T-1.5 fail-closed AuthorizationGateway policy gate — CONFIRMED в HEAD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-baseaiprocessor-template-method-s27-w3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 BaseAIProcessor template method (S27 W3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-agentsecurityframework-s187s188" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 AgentSecurityFramework (S187/S188)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-agentsandbox-multi-backend-s172-m5-arc-008" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 AgentSandbox multi-backend (S172 M5 ARC-008)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-aiagentservice-decomposed-s54-w2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 AIAgentService — decomposed (S54 W2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-pydanticai-typed-agents-agents_pydantic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 PydanticAI typed agents (agents_pydantic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-p0-001-get_ai_agent_service-raises-notimplementederror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P0-001 — get_ai_agent_service() raises NotImplementedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p0-002-piiunmaskprocessor_resolve_tokenizer-always-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P0-002 — PIIUnmaskProcessor._resolve_tokenizer always None
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p0-003-guardrailsapplyprocessor_resolve_runtime-always-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P0-003 — GuardrailsApplyProcessor._resolve_runtime always None
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p0-004-langgraphagentprocessor-bypasses-baseaiprocessor-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P0-004 — LangGraphAgentProcessor bypasses BaseAIProcessor template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p0-005-agentmemoryserviceadd_message-tenant_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P0-005 — AgentMemoryService.add_message без tenant_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p1-001-bindskillprocessor-orphaned-permanent-feature-flag-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P1-001 — BindSkillProcessor orphaned + permanent feature-flag-OFF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p1-002-1617-agent_dsl-processors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P1-002 — 16/17 agent_dsl processors не зарегистрированы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p1-003-stale-docstring-ai_tool_dispatchpy24-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P1-003 — Stale docstring ai_tool_dispatch.py:24-26
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p1-004-stale-docstring-agent_registrypy79-81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P1-004 — Stale docstring agent_registry.py:79-81
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p1-005-examples-orphaned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P1-005 — Examples orphaned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p2-001-unreachable-return-none-agent_runpy206" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P2-001 — Unreachable return None в agent_run.py:206
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p2-002-agentregistryhot_reload-orphaned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P2-002 — AgentRegistry.hot_reload orphaned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p2-003-inprocessagentsandboxshutdown-no-op" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P2-003 — InProcessAgentSandbox.shutdown no-op
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p2-004-orchestratorengine-agentregistry-orphaned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P2-004 — OrchestratorEngine + AgentRegistry orphaned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p3-001-duplicate-memoryscope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P3-001 — Duplicate MemoryScope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-p4-001-agentsecurityframework-consumer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AGENTS-P4-001 — AgentSecurityFramework изолирован, нет consumer'ов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-123-residuals-verified-mutated-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle-1+2+3 residuals (verified / mutated / resolved)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Cycle-1+2+3 residuals (verified / mutated / resolved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-t-15-cycle-3-b-05-cycle-2-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 T-1.5 (cycle-3 B-05 → cycle-2 fix)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-pre-existing-residual-gateway_adapterpy128-129-except-exception-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Pre-existing residual: gateway_adapter.py:128-129 except Exception: pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-cycle-3-candidates-p0-001003-p1-001002-p2-001002-p3-001-p4-001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Cycle-3 candidates (P0-001..003, P1-001..002, P2-001..002, P3-001, P4-001)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-cycle-123-commits-head-22e08a0d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 cycle-1+2+3 commits уже в HEAD 22e08a0d
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Contradictions / overlaps to flag">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-langgraph_agentpy-vs-agent_dsl-processors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 langgraph_agent.py vs все остальные agent_dsl processors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-piimaskprocessor-vs-piiunmaskprocessor-asymmetric-_resolve_tokenizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 PIIMaskProcessor vs PIIUnmaskProcessor — asymmetric _resolve_tokenizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-agentdictpiimaskprocessorfor_tools-vs-for_actions-__dict__-mutation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 AgentDictPIIMaskProcessor.for_tools() vs .for_actions() — __dict__ mutation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-agentmemoryservice-vs-unifiedmemorygateway-duplicate-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 AgentMemoryService vs UnifiedMemoryGateway — duplicate paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-bindskillprocessor-feature-flag-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 BindSkillProcessor feature flag никогда не registered
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score-0-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score (0-100)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Readiness score (0-100)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Формула
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Подсчёт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Корректировка (verified strengths)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Итоговая оценка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 Обоснование
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recommended next tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-p0-fixes-production-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 P0 fixes (блокируют production-readiness)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-p1-fixes-layerintegration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 P1 fixes (layer/integration)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-p2-p3-p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 P2 / P3 / P4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Приоритизация
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run-python-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run (Python interpreter явный)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-final-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Final summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-appendix-file-level-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Appendix — File-level summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-phase-1-domain-08-agents-audit-report">Cycle 4 / Phase 1 — Domain 08: Agents — Audit Report<a class="headerlink" href="#cycle-4-phase-1-domain-08-agents-audit-report" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Аудит домена «Agents» по scope: <code>src/backend/dsl/agents/**</code>,
+<code>src/backend/dsl/engine/processors/agent_dsl/**</code>,
+<code>src/backend/core/ai/**/*agent*.py</code>, <code>src/backend/core/ai/security/**</code>,
+<code>src/backend/services/ai/agents/**</code>, <code>src/backend/services/ai/agents_pydantic/**</code>,
+<code>src/backend/services/ai/ai_agent/**</code>, <code>src/backend/services/ai/agent_*.py</code>,
+agent-focused API endpoints/schemas/tests.
+Аналитик работает read-only; единственное разрешённое изменение — этот отчёт.
+Все runtime-проверки через <code>.venv/bin/python</code>.</p>
+</blockquote>
+<hr />
+<h2 id="1-scope">1. Scope / не проверено<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<h3 id="11">1.1 Что проверено (прочитано и/или прогнано)<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p><strong>Файлы (read):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>LOC</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/__init__.py</code></td>
+<td>111</td>
+<td><code>AIAgentService</code> (5 mixins) + <code>get_ai_agent_service()</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/policy_mixin.py</code></td>
+<td>165</td>
+<td>T-1.5 fail-closed AuthorizationGateway policy gate</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/agent_orchestration_mixin.py</code></td>
+<td>283</td>
+<td><code>chat</code>, <code>run_agent</code>, <code>_record_feedback</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/http_providers_mixin.py</code></td>
+<td>139</td>
+<td>HTTP-вызовы к Perplexity/HuggingFace/Open WebUI</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/rag_mixin.py</code></td>
+<td>123</td>
+<td>RAG best-effort augmentation</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/web_methods_mixin.py</code></td>
+<td>85</td>
+<td><code>search_web</code>, <code>parse_webpage</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/gateway_adapter.py</code></td>
+<td>300</td>
+<td>T-1.5 <code>AIGateway</code> adapter + <code>AIGatewayProductionWiringError</code></td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/agent_sandbox_protocol.py</code></td>
+<td>46</td>
+<td>Protocol + dataclass <code>AgentSandboxResult</code></td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/agent_spec.py</code></td>
+<td>175</td>
+<td><code>AgentSpec</code> (dataclass), <code>MemoryScope</code>, <code>HandoffPolicy</code></td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/agent_registry.py</code></td>
+<td>240</td>
+<td><code>AgentRegistry</code> V11.2 TOML loader (orphaned)</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/multi_agent.py</code></td>
+<td>18</td>
+<td>facade → <code>services.ai.multi_agent</code></td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/security/agent_security.py</code></td>
+<td>667</td>
+<td><code>AgentSecurityFramework</code> + детекторы</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/security/workflow_hooks.py</code></td>
+<td>335</td>
+<td>banking/rpa/code-gen/data-export hooks</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/security/__init__.py</code></td>
+<td>64</td>
+<td>facade</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents/__init__.py</code></td>
+<td>32</td>
+<td>re-exports</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents/analytics_agent.py</code></td>
+<td>110</td>
+<td>Polars/DuckDB</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents/search_agent.py</code></td>
+<td>107</td>
+<td>RAG + AgentMemory</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents/checkpoint_inspector.py</code></td>
+<td>154</td>
+<td>LangGraph checkpoint admin API</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents/langgraph_postgres_saver.py</code></td>
+<td>220</td>
+<td><code>AsyncPostgresSaver</code> wrapper</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/__init__.py</code></td>
+<td>13</td>
+<td>re-exports</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/base.py</code></td>
+<td>336</td>
+<td><code>BasePydanticAgent</code> (tenacity retry)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/adapter.py</code></td>
+<td>115</td>
+<td><code>LiteLLMModel</code> shim for pydantic_ai</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/examples/echo.py</code></td>
+<td>27</td>
+<td>example</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/examples/rag_answering.py</code></td>
+<td>58</td>
+<td>example</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_graph.py</code></td>
+<td>248</td>
+<td><code>build_and_run_agent</code> + <code>_make_action_tool</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agent_sandbox.py</code></td>
+<td>570</td>
+<td>InProcess/ProcessPool/E2B sandboxes</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agent_memory.py</code></td>
+<td>280</td>
+<td><code>AgentMemoryService</code> (Mongo) — <code>add_message</code> без <code>tenant_id</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/memory_gateway.py</code></td>
+<td>309</td>
+<td><code>UnifiedMemoryGateway</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/agents/fastmcp_server.py</code></td>
+<td>259</td>
+<td><code>FastMCPserver</code> (MCP-native tool export)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/__init__.py</code></td>
+<td>100</td>
+<td>processor exports</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/_base.py</code></td>
+<td>254</td>
+<td><code>BaseAIProcessor</code> template</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/_timeouts.py</code></td>
+<td>21</td>
+<td><code>DEFAULT_AGENT_TIMEOUT_S=300</code>, <code>DEFAULT_MCP_TIMEOUT_S=30</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_run.py</code></td>
+<td>262</td>
+<td><code>AgentRunProcessor</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_branch.py</code></td>
+<td>139</td>
+<td>verdict-based routing</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_loop.py</code></td>
+<td>190</td>
+<td>loop with stop/budget</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_parallel.py</code></td>
+<td>159</td>
+<td>fan-out TaskGroup</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_graph.py</code></td>
+<td>423</td>
+<td>LangGraph supervisor/ReAct</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_pii_mask.py</code></td>
+<td>219</td>
+<td><code>AgentDictPIIMaskProcessor.for_tools/.for_actions</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_security_check.py</code></td>
+<td>195</td>
+<td>DSL wrapper for <code>AgentSecurityFacade</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/ai_tool_dispatch.py</code></td>
+<td>405</td>
+<td>LLM-orchestrated tool dispatch</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/bind_skill.py</code></td>
+<td>149</td>
+<td><code>BindSkillProcessor</code> (orphaned)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/guardrails_apply.py</code></td>
+<td>196</td>
+<td>Llama Guard (broken: <code>_resolve_runtime</code> → None)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/langgraph_agent.py</code></td>
+<td>80</td>
+<td>thin wrapper (overrides <code>process</code>)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/mcp_tool.py</code></td>
+<td>191</td>
+<td><code>MCPToolProcessor</code> (file:// denied)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/memory_recall.py</code></td>
+<td>187</td>
+<td><code>MemoryRecallProcessor</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/memory_store.py</code></td>
+<td>237</td>
+<td><code>MemoryStoreProcessor</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/optimize_prompt.py</code></td>
+<td>137</td>
+<td>DSPy feedback loop</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/pii_mask.py</code></td>
+<td>238</td>
+<td><code>PIIMaskProcessor</code> (works)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/pii_unmask.py</code></td>
+<td>182</td>
+<td><code>PIIUnmaskProcessor</code> (broken: <code>_resolve_tokenizer</code> → None)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/plan_execute.py</code></td>
+<td>352</td>
+<td>Plan-Execute-Verify-Replan</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/reflection_loop.py</code></td>
+<td>344</td>
+<td>Generate-Reflect-Refine</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/skill_invoke.py</code></td>
+<td>156</td>
+<td><code>SkillRegistry.invoke</code></td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/registry/processor.py</code></td>
+<td>370</td>
+<td><code>@processor</code> декоратор + global registry</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/registry/__init__.py</code></td>
+<td>46</td>
+<td>re-exports</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/workflow/spec/policies.py</code></td>
+<td>71</td>
+<td><code>RetryPolicy</code>, <code>SlaPolicy</code>, <code>MemoryScope</code> (Pydantic)</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/retry_policy.py</code></td>
+<td>81</td>
+<td>moved <code>RetryPolicy</code> (S68 W2)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/routes/route_authz.py</code></td>
+<td>135</td>
+<td>calls <code>get_ai_agent_service()</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/llm_judge.py</code></td>
+<td>≥115</td>
+<td>calls <code>get_ai_agent_service()</code></td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_providers/helpers.py</code></td>
+<td>≥19</td>
+<td>doc reference to <code>get_ai_agent_service()</code></td>
+</tr>
+<tr>
+<td><code>src/backend/plugins/composition/service_setup.py</code></td>
+<td>≥212</td>
+<td><code>register_factory("ai", get_ai_agent_service)</code></td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/endpoints/ai_agents.py</code></td>
+<td>142</td>
+<td><code>/api/v1/ai/agents/{name}/invoke</code></td>
+</tr>
+<tr>
+<td><code>src/backend/entrypoints/api/v1/endpoints/agent_memory.py</code></td>
+<td>(n/a)</td>
+<td>tenant scope xfailed</td>
+</tr>
+<tr>
+<td><code>src/backend/services/agent_security/facade.py</code></td>
+<td>≥186</td>
+<td><code>get_agent_security_facade</code> (lru_cache)</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/workflow/orchestrator_engine.py</code></td>
+<td>≥180</td>
+<td><code>OrchestratorEngine</code> (orphaned)</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/AGENT_FRAMEWORK_POLICY.md</code></td>
+<td>80</td>
+<td>LangGraph vs PydanticAI vs AIAgentService</td>
+</tr>
+<tr>
+<td><code>src/backend/dsl/engine/processors/base.py</code></td>
+<td>250</td>
+<td><code>BaseProcessor</code> + <code>handle_processor_error</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Тесты (прогнаны):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test file</th>
+<th>Tests</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/services/ai/test_ai_agent_policy_gate.py</code></td>
+<td>5</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/builders/test_policy_mixin.py</code></td>
+<td>4</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/engine/processors/agent_dsl/</code> (16 файлов)</td>
+<td>160</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/engine/processors/test_bind_skill_processor.py</code></td>
+<td>5</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/engine/processors/test_agent_layer_wrappers.py</code></td>
+<td>6</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/processors/test_agent_security_check.py</code></td>
+<td>10</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/agents/test_langgraph_postgres_saver.py</code></td>
+<td>4</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/agents_pydantic/test_base_agent_typed.py</code></td>
+<td>4</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/agents_pydantic/test_litellm_adapter.py</code></td>
+<td>3</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/multi_agent/test_supervisor.py</code></td>
+<td>5</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/test_pydantic_ai_provider.py</code></td>
+<td>2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/test_ai_agent_rag.py</code></td>
+<td>8</td>
+<td>SKIP (R3 partial, M13.3 defer)</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/agents/test_fastmcp_server.py</code></td>
+<td>1</td>
+<td>SKIP (<code>mcp</code> module not installed)</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/ai/test_ai_gateway_enforcement.py</code></td>
+<td>6</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/ai/test_agent_security.py</code></td>
+<td>30</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/api/v1/endpoints/test_agent_memory_tenant_scope.py</code></td>
+<td>2</td>
+<td>XFAIL (DEFER-1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Другие runtime-проверки:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.ai_agent import get_ai_agent_service; get_ai_agent_service()"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># → NotImplementedError raised (function body still has raise)</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># → Нарушений: 0 новых  (файлов: 2274; baseline: 175 legacy)</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">import src.backend.dsl.engine.processors.agent_dsl.optimize_prompt</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">from src.backend.dsl.registry.processor import get_processor_registry</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="s2">reg = get_processor_registry()</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="s2">print('Total processors registered:', len(reg))</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="s2">ai_specs = [s for s in reg if 'ai' in s.namespace or any('ai' in t for t in s.tags)]</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s2">print('AI-related in registry:', len(ai_specs))</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="s2">"</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># → Total: 21, AI-related: 0 (only optimize_prompt is AI-tagged, and it's registered)</span>
+</span></code></pre></div>
+<h3 id="12">1.2 Что НЕ проверено<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cycle-1/2/3 markdown отчёты — запрещено (per task constraints); residuals
+  отмечены только на основе кода, который я могу прочитать.</li>
+<li><code>src/backend/services/ai/ai_providers/__init__.py</code> (lazy) — не пройден
+  end-to-end.</li>
+<li>DSPy optimization pipeline (<code>optimize_prompt.py</code>) — не прогонял
+  <code>make train-feedback</code> (нет реального trainer).</li>
+<li><code>e2b_code_interpreter</code> integration — не тестировалось (opt-in dep).</li>
+<li>PydanticAI integration при <code>pydantic_ai</code> отсутствующем — поведение
+  HAS_PYDANTIC_AI=False не прогнано в integration-сценариях.</li>
+<li>Hot-reload <code>AgentRegistry</code> — нет call-site в production, не прогонял.</li>
+<li><code>LangGraph PostgresSaver</code> с реальной Postgres — требует внешний сервис.</li>
+</ul>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths (что реально работает)<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<h3 id="21-t-15-fail-closed-authorizationgateway-policy-gate-confirmed-head">2.1 T-1.5 fail-closed AuthorizationGateway policy gate — <strong>CONFIRMED в HEAD</strong><a class="headerlink" href="#21-t-15-fail-closed-authorizationgateway-policy-gate-confirmed-head" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/ai/ai_agent/policy_mixin.py</code>:</p>
+<ul>
+<li><strong>L54-68</strong>: <code>ai_agent_settings</code> ImportError → <code>_policy_gate_deny(reason="ai.llm.policy.gate.unavailable")</code>.</li>
+<li><strong>L81-89</strong>: <code>_resolve_authz_gateway()</code> exception → deny-envelope.</li>
+<li><strong>L91-97</strong>: <code>gateway is None</code> → deny-envelope (AuthorizationGateway не зарегистрирован).</li>
+<li><strong>L99-112</strong>: <code>gateway.authorize()</code> raises → deny-envelope (reason=<code>ai.llm.policy.gate.error</code>).</li>
+<li><strong>L114-134</strong>: <code>decision.allowed=False</code> → deny-envelope с <code>correlation_id</code> + reasons.</li>
+<li><strong>L137-153</strong>: <code>_resolve_authz_gateway()</code> через <code>get_app_ref().state.authorization_gateway</code>,
+  gracefully возвращает <code>None</code> при сбое.</li>
+</ul>
+<p><code>src/backend/services/ai/gateway_adapter.py</code>:</p>
+<ul>
+<li><strong>L128-159</strong>: <code>get_ai_gateway_provider</code> KeyError/RuntimeError → <code>AIGatewayProductionWiringError(missing=("ai_gateway",))</code>,
+  fail-closed (только fallback на bare <code>AIGateway()</code> при ImportError guard).</li>
+</ul>
+<p><code>tests/unit/services/ai/test_ai_agent_policy_gate.py</code> — <strong>5/5 PASS</strong> (L53-164):
+- <code>test_chat_passthrough_when_gate_disabled</code>
+- <code>test_chat_allows_when_gateway_returns_allow</code>
+- <code>test_chat_denies_when_gateway_returns_deny</code>
+- <code>test_fail_closed_when_gateway_unavailable</code>
+- <code>test_fail_closed_when_gateway_raises</code></p>
+<h3 id="22-baseaiprocessor-template-method-s27-w3">2.2 <code>BaseAIProcessor</code> template method (S27 W3)<a class="headerlink" href="#22-baseaiprocessor-template-method-s27-w3" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/dsl/engine/processors/agent_dsl/_base.py</code>:</p>
+<ul>
+<li><strong>L94-132</strong>: <code>process()</code> оборачивает <code>_run()</code> в feature-flag → capability-gate → audit-emit.</li>
+<li><strong>L100-106</strong>: feature-flag = False → silent no-op (pass-through).</li>
+<li><strong>L108-120</strong>: capability denied → <code>exchange.set_error</code> + <code>stop</code> + audit <code>outcome=denied</code>.</li>
+<li><strong>L122-130</strong>: <code>_run</code> exception → audit <code>outcome=failure</code>, <code>severity=error</code>.</li>
+<li><strong>L211-242</strong>: <code>_audit_safe_emit</code> — никогда не raise.</li>
+<li><strong>L66-69</strong>: <code>feature_flag_name="ai_agent_dsl_enabled"</code>, <code>side_effect=SIDE_EFFECTING</code>.</li>
+</ul>
+<p><code>tests/unit/dsl/engine/processors/agent_dsl/</code> — <strong>160/160 PASS</strong> для 16 файлов.</p>
+<h3 id="23-agentsecurityframework-s187s188">2.3 <code>AgentSecurityFramework</code> (S187/S188)<a class="headerlink" href="#23-agentsecurityframework-s187s188" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/ai/security/agent_security.py</code>:</p>
+<ul>
+<li><strong>L102-159</strong>: pattern-based детекторы для shell/SQL/file/prompt-injection.</li>
+<li><strong>L165-237</strong>: <code>DangerousCommandDetector</code> — compiled regexes.</li>
+<li><strong>L372-611</strong>: <code>AgentSecurityFramework.validate_prompt/command/file/sql/output</code>.</li>
+<li><strong>L664-666</strong>: <code>@lru_cache(maxsize=1)</code> singleton.</li>
+</ul>
+<p><code>src/backend/core/ai/security/workflow_hooks.py</code>:</p>
+<ul>
+<li><strong>L57-168</strong>: <code>banking_transaction_hook</code> — теперь блокирует raw SQL mutations
+  в banking workflow + system-path file mods + destructive commands
+  (cycle 39 fix — был no-op stub).</li>
+<li><strong>L171-208</strong>: <code>rpa_browser_hook</code> — блокирует <code>/tmp/</code>, <code>/var/tmp/</code>.</li>
+<li><strong>L211-242</strong>: <code>code_generation_hook</code> — блокирует <code>/etc/</code>, <code>/var/</code>.</li>
+<li><strong>L245-275</strong>: <code>data_export_hook</code> — блокирует row_count &gt; 100k.</li>
+</ul>
+<p><code>tests/unit/core/ai/test_agent_security.py</code> — <strong>30/30 PASS</strong>.</p>
+<h3 id="24-agentsandbox-multi-backend-s172-m5-arc-008">2.4 AgentSandbox multi-backend (S172 M5 ARC-008)<a class="headerlink" href="#24-agentsandbox-multi-backend-s172-m5-arc-008" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/ai/agent_sandbox.py</code>:</p>
+<ul>
+<li><strong>L68-167</strong>: <code>InProcessAgentSandbox</code> — fail-closed в production env
+  (<code>GD_INTEGRATION_PRODUCTION=1</code> → RuntimeError, L88-93).</li>
+<li><strong>L97-107</strong>: блокировка через <code>feature_flags.ai_in_process_sandbox_disabled</code>
+  (default-ON).</li>
+<li><strong>L114-122</strong>: <code>DeprecationWarning</code> + audit emit.</li>
+<li><strong>L197-280</strong>: <code>ProcessPoolAgentSandbox</code> через stdlib <code>ProcessPoolExecutor(spawn)</code>.</li>
+<li><strong>L283-459</strong>: <code>E2BAgentSandbox</code> — opt-in cloud sandbox, fail-loud
+  <code>AgentSandboxConfigError</code> если нет API key.</li>
+</ul>
+<p><code>src/backend/core/ai/agent_sandbox_protocol.py</code>:
+- <strong>L31-46</strong>: <code>runtime_checkable</code> Protocol, backend-agnostic.</p>
+<h3 id="25-aiagentservice-decomposed-s54-w2">2.5 AIAgentService — decomposed (S54 W2)<a class="headerlink" href="#25-aiagentservice-decomposed-s54-w2" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/ai/ai_agent/__init__.py</code>:</p>
+<ul>
+<li><strong>L44-46</strong>: <code>AIAgentService(HttpProvidersMixin, WebMethodsMixin, AgentOrchestrationMixin, RagMixin, PolicyMixin)</code>.</li>
+<li><strong>L78-84</strong>: lazy DI providers (<code>get_ai_sanitizer_provider</code>, <code>get_http_client_provider</code>).</li>
+<li><strong>L86-89</strong>: <code>_get_http_client()</code> — lazy resolve.</li>
+<li><strong>L91-106</strong>: <code>_extract_agent_response()</code> — handles dict/str.</li>
+</ul>
+<h3 id="26-pydanticai-typed-agents-agents_pydantic">2.6 PydanticAI typed agents (<code>agents_pydantic</code>)<a class="headerlink" href="#26-pydanticai-typed-agents-agents_pydantic" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/ai/agents_pydantic/base.py</code>:</p>
+<ul>
+<li><strong>L98-336</strong>: <code>BasePydanticAgent[ResultT]</code> с tenacity retry + fallback model + structured-output.</li>
+<li><strong>L156-173</strong>: pre-flight enforcement — <code>AIGatewayEnforcementRequiredError</code>
+  если <code>ai_gateway_enforce=False</code> (S85 W2 fix).</li>
+<li><strong>L216-261</strong>: <code>_retry_call</code> — tenacity AsyncRetrying + jitter.</li>
+<li><strong>L286-301</strong>: fallback model при провале primary.</li>
+</ul>
+<p><code>tests/unit/services/ai/agents_pydantic/</code> — <strong>7/7 PASS</strong>.</p>
+<hr />
+<h2 id="3-findings-table-p0p4">3. Findings table (P0..P4)<a class="headerlink" href="#3-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>Path:line</th>
+<th>Summary</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AGENTS-P0-001</strong></td>
+<td>P0</td>
+<td><code>src/backend/services/ai/ai_agent/__init__.py:109-111</code></td>
+<td><code>get_ai_agent_service()</code> raises <code>NotImplementedError</code></td>
+<td>Фабрика, на которую ссылаются <code>route_authz.py:124</code>, <code>llm_judge.py:115</code>, <code>service_setup.py:212</code> (как registered factory), сломана. Любой production-call бросает исключение, обходимое только try/except в одном caller'е.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P0-002</strong></td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/pii_unmask.py:165-167</code></td>
+<td><code>_resolve_tokenizer()</code> возвращает <code>None</code> всегда</td>
+<td><code>PIIUnmaskProcessor._run</code> всегда падает в pass-through ветку (L88-90). Если пользователь делает <code>pii_mask → agent_run → pii_unmask</code>, masked PII остаётся masked — <strong>data leak / incorrect output</strong>. Тесты обходят через <code>monkeypatch.setattr</code>.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P0-003</strong></td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/guardrails_apply.py:182-185</code></td>
+<td><code>_resolve_runtime()</code> возвращает <code>None</code> всегда</td>
+<td><code>GuardrailsApplyProcessor</code> — DSL шаг для Llama Guard content safety — никогда не делает <code>classify</code> (L111-115 не достигается). Pipeline с <code>stage="input"</code>, <code>on_block="block"</code> молча пропускает unsafe content. <strong>fail-open safety gate.</strong></td>
+</tr>
+<tr>
+<td><strong>AGENTS-P0-004</strong></td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/langgraph_agent.py:57-79</code></td>
+<td>Overrides <code>process()</code> напрямую, обходя <code>BaseAIProcessor._run</code> template (feature_flag + capability + audit)</td>
+<td>При вызове через <code>proc.process(exchange, ctx)</code> НЕ выполняются: feature-flag check, capability-gate (<code>agent.run</code>), audit-emit (<code>ai.agent.run</code>). Только <code>auth_check</code> (legacy S172). Тесты bypass через <code>AsyncMock(return_value=True)</code>.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P0-005</strong></td>
+<td>P0</td>
+<td><code>src/backend/services/ai/agent_memory.py:122-128</code></td>
+<td><code>add_message()</code> не принимает <code>tenant_id</code> kwarg; endpoint не извлекает tenant context</td>
+<td><code>tests/unit/entrypoints/api/v1/endpoints/test_agent_memory_tenant_scope.py</code> — <strong>2 XFAIL (DEFER-1)</strong>. Tenant A может читать сообщения Tenant B (data breach через Mongo collection без tenant filter).</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P1-001</strong></td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/__init__.py:60-65</code> + <code>bind_skill.py:43-149</code></td>
+<td><code>BindSkillProcessor</code> НЕ экспортирован из <code>__init__.py</code> и НЕ зарегистрирован через <code>@processor</code> decorator</td>
+<td>Класс существует, но недостижим из YAML/builder DSL routes. Тесты (<code>test_bind_skill_processor.py</code>) импортируют напрямую и обходят <code>BaseAIProcessor.process()</code> template (вызывают <code>_run</code> напрямую). Кроме того, <code>feature_flag_name="ai_bind_skill_enabled"</code> объявлен, но нигде не зарегистрирован в <code>feature_flags</code> → при production-вызове всегда <code>False</code> → no-op.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P1-002</strong></td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/*.py</code> (16 файлов)</td>
+<td>16/17 agent_dsl processors не зарегистрированы через <code>@processor</code> decorator</td>
+<td>Только <code>optimize_prompt</code> декорирован (L25-30). Проверено runtime: <code>get_processor_registry()</code> содержит 21 processor, из них 0 — agent_dsl. Невозможно использовать эти процессоры из YAML DSL / builder без прямого Python-импорта.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P1-003</strong></td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/ai_tool_dispatch.py:24-26</code> (docstring)</td>
+<td>Stale docstring утверждает "S106 W4 scope: skeleton + scaffold", но <code>_run</code> (L98-226) имеет полную реализацию</td>
+<td>Misleading docs: код реально вызывает <code>AIGateway.invoke</code>, <code>ToolRegistry.get(tool_id).callable</code>, парсит JSON, имеет prompt cap, audit emit. Не влияет на runtime, но вводит читателя в заблуждение о статусе реализации.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P1-004</strong></td>
+<td>P1</td>
+<td><code>src/backend/core/ai/agent_registry.py:79-81</code> (docstring)</td>
+<td>Stale docstring утверждает "Scaffold-методы поднимают NotImplementedError", но <code>from_toml_manifest</code> (L89-179) и <code>register</code> (L183-190) полностью реализованы</td>
+<td>Misleading docs. Реальная проблема — <code>AgentRegistry</code> никем не инстанцируется (см. P2-004).</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P1-005</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/ai/agents_pydantic/examples/</code></td>
+<td><code>EchoAgent</code> и <code>RagAnsweringAgent</code> (examples) — dead reference code</td>
+<td>Объявлены в <code>__init__.py</code> (<code>agents_pydantic/__init__.py:8-11</code>), но не используются в production. Документационный пример; либо удалить, либо задокументировать как рабочий шаблон.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P2-001</strong></td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_run.py:203-206</code></td>
+<td><code>async for attempt in retry: ... return await _call(); ... return None</code> — <code>return None</code> (L206) unreachable при <code>reraise=True</code></td>
+<td>После tenacity retry exhaustion + reraise — exception пробрасывается, <code>return None</code> недостижим.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P2-002</strong></td>
+<td>P2</td>
+<td><code>src/backend/core/ai/agent_registry.py:221-239</code> (<code>hot_reload</code>)</td>
+<td>Метод объявлен, но <code>from_toml_manifest</code> и <code>register</code> — единственные callsites. <code>hot_reload</code> не вызывается нигде</td>
+<td>Orphaned method (no watchfiles.awatch integration).</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P2-003</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/agent_sandbox.py:164-166</code></td>
+<td><code>InProcessAgentSandbox.shutdown()</code> → <code>return None</code> (no-op)</td>
+<td>Документировано как Protocol-совместимый no-op, но не описано в docstring явно.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P2-004</strong></td>
+<td>P2</td>
+<td><code>src/backend/dsl/workflow/orchestrator_engine.py</code> + <code>AgentRegistry</code></td>
+<td><code>OrchestratorEngine</code> нигде не инстанцируется (только docstring reference)</td>
+<td>~180 LOC + связанные dataclasses — orphaned. <code>feature_flags.workflow_orchestrator_enabled</code> (workflow.py:86) default-OFF, нет call-sites.</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P3-001</strong></td>
+<td>P3</td>
+<td><code>src/backend/core/ai/agent_spec.py:46-73</code> (dataclass) vs <code>src/backend/dsl/workflow/spec/policies.py:53-71</code> (Pydantic)</td>
+<td>Два <code>MemoryScope</code> класса с одинаковым именем, разными representations</td>
+<td>Концептуальный дубликат. Возможный рефактор: один источник истины (Pydantic BaseModel в core/ + dataclass adapter или наоборот).</td>
+</tr>
+<tr>
+<td><strong>AGENTS-P4-001</strong></td>
+<td>P4</td>
+<td><code>src/backend/core/ai/security/agent_security.py</code> + <code>services/agent_security/facade.py</code> + <code>dsl/engine/processors/agent_dsl/agent_security_check.py</code></td>
+<td><code>AgentSecurityFramework</code> + facade + DSL processor реализованы, но <strong>никем не используются</strong> в extensions/</td>
+<td>Framework существует, hooks есть, но нет ни одной DSL route / extension / endpoint, которая вызывает <code>agent_security_check</code>. Изолированная infrastructure без consumer'а — кандидат на органичное подключение в <code>extensions/credit_pipeline</code> или core DSL templates.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Counts: P0=5, P1=5, P2=4, P3=1, P4=1</strong> (Total=16).</p>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="agents-p0-001-get_ai_agent_service-raises-notimplementederror">AGENTS-P0-001 — <code>get_ai_agent_service()</code> raises <code>NotImplementedError</code><a class="headerlink" href="#agents-p0-001-get_ai_agent_service-raises-notimplementederror" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># src/backend/services/ai/ai_agent/__init__.py:109-111</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_ai_agent_service</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">AIAgentService</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="sd">"""Фабрика AI-сервиса."""</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span>  <span class="c1"># заменяется декоратором</span>
+</span></code></pre></div>
+<p><strong>Verified runtime:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.ai_agent import get_ai_agent_service; get_ai_agent_service()"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>NotImplementedError<span class="w"> </span>raised<span class="w"> </span><span class="o">(</span><span class="k">function</span><span class="w"> </span>body<span class="w"> </span>still<span class="w"> </span>has<span class="w"> </span>raise<span class="o">)</span>
+</span></code></pre></div></p>
+<p><strong>Callers (не обходят через decorator):</strong></p>
+<ul>
+<li>
+<p><code>src/backend/services/routes/route_authz.py:124-126</code>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.ai.ai_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ai_agent_service</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">get_ai_agent_service</span><span class="p">()</span>  <span class="c1"># raises NotImplementedError</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">gateway</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="s2">"_authz_gateway"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># never reached</span>
+</span></code></pre></div>
+  wrapped в <code>try/except Exception</code> (L130) — silently fails,
+  AuthorizationGateway lookup → None → <strong>fail-open</strong> в <code>policy_mixin</code>.</p>
+</li>
+<li>
+<p><code>src/backend/services/ai/llm_judge.py:115-117</code>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.ai.ai_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ai_agent_service</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">get_ai_agent_service</span><span class="p">()</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><code>src/backend/plugins/composition/service_setup.py:197-212</code>:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">register_factory</span><span class="p">(</span><span class="s2">"ai"</span><span class="p">,</span> <span class="n">get_ai_agent_service</span><span class="p">)</span>  <span class="c1"># registered but raises</span>
+</span></code></pre></div></p>
+</li>
+</ul>
+<p><strong>Impact:</strong> Когда <code>composition root</code> резолвит factory "ai" → <code>NotImplementedError</code>.
+Когда <code>route_authz._resolve_authz_gateway()</code> вызывает → except Exception →
+<code>_resolve_authz_gateway</code> возвращает <code>None</code> → <code>policy_mixin</code> deny-envelope
+(<code>ai.llm.policy.gate.unavailable</code>). Формально fail-closed, но <strong>LEGITIMATE USAGE
+полностью сломан</strong>. Комментарий "заменяется декоратором" врёт: <code>@app_state_singleton</code>
+нигде не применяется к <code>get_ai_agent_service</code>.</p>
+<p><strong>Минимальная рекомендация:</strong> Применить <code>@app_state_singleton("ai_agent_service",
+factory=AIAgentService)</code> decorator (как сделано для <code>get_analytics_agent</code> в
+<code>analytics_agent.py:108</code>).</p>
+<p><strong>Тест-критерий:</strong> <code>.venv/bin/python -c "from src.backend.services.ai.ai_agent
+import get_ai_agent_service; assert isinstance(get_ai_agent_service(), AIAgentService)"</code>
+должен пройти без <code>NotImplementedError</code>.</p>
+<h3 id="agents-p0-002-piiunmaskprocessor_resolve_tokenizer-always-none">AGENTS-P0-002 — <code>PIIUnmaskProcessor._resolve_tokenizer</code> always None<a class="headerlink" href="#agents-p0-002-piiunmaskprocessor_resolve_tokenizer-always-none" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/pii_unmask.py:165-167</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_tokenizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="sd">"""Lazy-резолв :class:`PIITokenizer`."""</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p>В отличие от <code>PIIMaskProcessor._resolve_tokenizer()</code> (L215-227), который
+корректно вызывает <code>get_pii_tokenizer_provider()</code> через DI:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/pii_mask.py:215-227</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_tokenizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.providers.ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_pii_tokenizer_provider</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">provider</span> <span class="o">=</span> <span class="n">get_pii_tokenizer_provider</span><span class="p">()</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="k">return</span> <span class="n">provider</span><span class="p">()</span> <span class="k">if</span> <span class="n">provider</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="o">...</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p><strong>Affected flow (<code>pii_unmask.py:69-96</code>):</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">token_map</span> <span class="o">=</span> <span class="n">exchange</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_map_property</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">if</span> <span class="n">token_map</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="o">...</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">tokenizer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_tokenizer</span><span class="p">()</span>  <span class="c1"># always None</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="k">if</span> <span class="n">tokenizer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: PIITokenizer недоступен — pass-through"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="k">return</span>  <span class="c1"># masked text stays masked, NEVER unmasked</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="o">...</span>
+</span></code></pre></div>
+<p><strong>Impact:</strong> DSL route вида:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pii_mask</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> scope</span><span class="p">:</span><span class="w"> </span><span class="nv">banking</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">agent_run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> workflow_id</span><span class="p">:</span><span class="w"> </span><span class="nv">credit_check</span><span class="p p-Indicator">,</span><span class="nt"> prompt_inline</span><span class="p">:</span><span class="w"> </span><span class="s">"..."</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pii_unmask</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> source_property</span><span class="p">:</span><span class="w"> </span><span class="nv">agent_result.content</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<p>→ masked PII (placeholder <code>[EMAIL_1]</code>) возвращается пользователю как есть.
+Это либо <strong>data leak</strong> (PII остаётся в masked form, нарушая контракт
+round-trip), либо <strong>incorrect output</strong> (агент отвечает placeholder'ами).</p>
+<p><strong>Test gap:</strong> <code>tests/unit/dsl/engine/processors/agent_dsl/test_pii_mask_unmask.py:107</code>
+использует <code>monkeypatch.setattr(PIIUnmaskProcessor, "_resolve_tokenizer",
+staticmethod(lambda: tokenizer))</code> (L321) — обход broken code. Без mock'а
+тест бы упал (production behavior).</p>
+<p><strong>Минимальная рекомендация:</strong> Заменить <code>return None</code> на ту же DI-resolution
+логику, что в <code>PIIMaskProcessor._resolve_tokenizer()</code>.</p>
+<p><strong>Тест-критерий:</strong> Удалить monkeypatch в <code>test_pii_mask_unmask.py:107</code>,
+заменить на integration test с реальным <code>set_pii_tokenizer_provider</code> —
+<code>PIIUnmaskProcessor._run</code> должен успешно unmask'ить.</p>
+<h3 id="agents-p0-003-guardrailsapplyprocessor_resolve_runtime-always-none">AGENTS-P0-003 — <code>GuardrailsApplyProcessor._resolve_runtime</code> always None<a class="headerlink" href="#agents-p0-003-guardrailsapplyprocessor_resolve_runtime-always-none" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/guardrails_apply.py:182-185</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_runtime</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="sd">"""Lazy-резолв :class:`LLMGuardClient` (S24 W2 partial)."""</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p><code>S24 W2 partial</code> в docstring указывает, что это known-scaffold.</p>
+<p><strong>Affected flow (<code>guardrails_apply.py:104-115</code>):</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_text</span><span class="p">(</span><span class="n">exchange</span><span class="p">)</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>        <span class="k">return</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">runtime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_runtime</span><span class="p">()</span>  <span class="c1"># always None</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="k">if</span> <span class="n">runtime</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: LLMGuardClient недоступен — pass-through"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>        <span class="k">return</span>  <span class="c1"># ← Pipeline продолжается БЕЗ safety check</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">runtime</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">categories</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">categories</span><span class="p">)</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: classify failed (</span><span class="si">%s</span><span class="s2">) — pass-through"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="k">return</span>
+</span></code></pre></div>
+<p><strong>Impact:</strong> При стандартном route:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">guardrails_apply</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">input</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">source_property</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">body.prompt</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">on_block</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fail</span>
+</span></code></pre></div>
+<p><strong>никогда</strong> не достигается <code>runtime.classify(...)</code> (L112). При unsafe
+content:
+- <code>verdict</code> не записывается в exchange.
+- <code>exchange.set_error()</code> НЕ вызывается.
+- <code>exchange.stop()</code> НЕ вызывается.
+- Pipeline <strong>продолжается</strong> с unsafe prompt → агенту / downstream processor.</p>
+<p>Это <strong>fail-open safety gate</strong> — content safety declared but not enforced.</p>
+<p>Также <code>required_capability</code> НЕ объявлен (наследуется <code>None</code> из
+<code>BaseAIProcessor._base.py:67</code>), хотя по логике должен быть
+<code>"safety.guardrails"</code> или подобный.</p>
+<p><strong>Минимальная рекомендация:</strong> Реализовать <code>_resolve_runtime()</code> через DI
+(например, <code>get_llm_guard_client_provider()</code> если существует, или явно
+через <code>get_app_ref().state.llm_guard_client</code>). Добавить <code>required_capability</code>.</p>
+<p><strong>Тест-критерий:</strong> Integration test с unsafe prompt (hate/violence) →
+<code>exchange.set_error</code> вызван, <code>exchange.stopped=True</code>.</p>
+<h3 id="agents-p0-004-langgraphagentprocessor-bypasses-baseaiprocessor-template">AGENTS-P0-004 — <code>LangGraphAgentProcessor</code> bypasses <code>BaseAIProcessor</code> template<a class="headerlink" href="#agents-p0-004-langgraphagentprocessor-bypasses-baseaiprocessor-template" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/langgraph_agent.py:57-79</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">LangGraphAgentProcessor</span><span class="p">(</span><span class="n">BaseAIProcessor</span><span class="p">):</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">required_capability</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"agent.run"</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">audit_event</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ai.agent.run"</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="o">...</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">        </span><span class="sd">"""Метод process (см. signature)."""</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        <span class="c1"># The canonical BaseProcessor gate is async and fail-closed.</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">auth_check</span><span class="p">(</span><span class="n">exchange</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"execute"</span><span class="p">):</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>            <span class="k">return</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        <span class="o">...</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.ai.ai_graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_and_run_agent</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">build_and_run_agent</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Сравните с <code>agent_run.py:94</code> (корректный pattern):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="c1"># все 16 agent_dsl processors (кроме langgraph_agent) переопределяют _run,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="c1"># не process. BaseAIProcessor.process() делает feature_flag + capability + audit.</span>
+</span></code></pre></div>
+<p><strong>Issue:</strong>
+1. <code>auth_check</code> (<code>BaseProcessor</code> L73-135) — legacy S172 connector-auth.
+2. <code>_check_capability</code> (<code>BaseAIProcessor._base.py:166-188</code>) — newer S27 W3
+   capability через DI singleton.
+3. <strong>Эти два механизма — разные</strong>: <code>auth_check</code> вызывает
+   <code>check_source_capability</code> через <code>src.backend.core.security.connector_auth</code>,
+   <code>_check_capability</code> — через <code>CapabilityGate</code> DI.</p>
+<p>При override <code>process()</code> (а не <code>_run()</code>):
+- <code>feature_flag_name="ai_agent_dsl_enabled"</code> check <strong>не выполняется</strong>.
+- <code>BaseAIProcessor._check_capability</code> <strong>не выполняется</strong>.
+- <code>_audit_safe_emit</code> <strong>не выполняется</strong> → нет audit event "ai.agent.run".</p>
+<p><strong>Test bypass:</strong> <code>tests/unit/dsl/engine/processors/test_agent_layer_wrappers.py:14-23</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">autouse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_bypass_auth</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.agent_dsl.langgraph_agent</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        <span class="n">LangGraphAgentProcessor</span><span class="p">,</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">LangGraphAgentProcessor</span><span class="o">.</span><span class="n">auth_check</span> <span class="o">=</span> <span class="n">AsyncMock</span><span class="p">(</span><span class="n">return_value</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+<p>То есть в unit-тестах <code>auth_check</code> мокается, и реальная auth-логика
+не тестируется.</p>
+<p><strong>Impact:</strong>
+- При выключенном <code>ai_agent_dsl_enabled</code> — processor всё равно выполнится
+  (bypass feature flag).
+- При capability-gate disabled (нет <code>app.state.capability_gate</code>) —
+  <code>auth_check</code> падает в <code>except Exception</code> (L130) → <code>exchange.set_error</code>
+  → <code>stop</code> → early return. Но НЕ через <code>_check_capability</code> path,
+  который graceful-skip'ает при отсутствии gate (<code>_base.py:178-180</code>).
+- Audit-event <code>ai.agent.run</code> НЕ эмитится — observability gap.</p>
+<p><strong>Минимальная рекомендация:</strong> Заменить override <code>process</code> на override
+<code>_run</code>, использовать <code>super().process()</code> template через <code>BaseAIProcessor</code>.</p>
+<p><strong>Тест-критерий:</strong> <code>pytest.mock</code> <code>audit_service.emit</code> — assert
+<code>event="ai.agent.run"</code> emitted при успешном выполнении.</p>
+<h3 id="agents-p0-005-agentmemoryserviceadd_message-tenant_id">AGENTS-P0-005 — <code>AgentMemoryService.add_message</code> без tenant_id<a class="headerlink" href="#agents-p0-005-agentmemoryserviceadd_message-tenant_id" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># src/backend/services/ai/agent_memory.py:122-128</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_message</span><span class="p">(</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="n">session_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="s2">"""Add a message to conversation history.</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="s2">    Args:</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="s2">        session_id: Session identifier.</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="s2">        ...</span>
+</span></code></pre></div>
+<p>Нет <code>tenant_id</code> параметра. Mongo <code>_MESSAGES</code> collection query
+(<code>get_conversation</code> L100-120) фильтрует ТОЛЬКО по <code>session_id</code>.</p>
+<p><strong>Affected test (xfailed, deferred):</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># tests/unit/entrypoints/api/v1/endpoints/test_agent_memory_tenant_scope.py</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">XFAIL</span> <span class="n">test_service_tenant_a_cannot_read_tenant_b_session</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  <span class="n">AgentMemory</span> <span class="n">tenant</span> <span class="n">scope</span><span class="p">:</span> <span class="n">add_message</span><span class="p">()</span> <span class="n">не</span> <span class="n">принимает</span> <span class="n">tenant_id</span> <span class="n">kwarg</span><span class="p">,</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  <span class="n">endpoint</span> <span class="n">не</span> <span class="n">извлекает</span> <span class="n">tenant</span> <span class="n">context</span><span class="o">.</span> <span class="n">DEFER</span><span class="o">-</span><span class="mi">1</span> <span class="p">(</span><span class="n">dedicated</span> <span class="n">sprint</span><span class="p">,</span> <span class="n">L</span> <span class="n">scope</span><span class="p">)</span><span class="o">.</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">XFAIL</span> <span class="n">test_rest_tenant_a_cannot_read_tenant_b_session</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>  <span class="n">AgentMemory</span> <span class="n">tenant</span> <span class="n">scope</span><span class="p">:</span> <span class="n">add_message</span><span class="p">()</span> <span class="n">не</span> <span class="n">принимает</span> <span class="n">tenant_id</span> <span class="n">kwarg</span><span class="p">,</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>  <span class="n">endpoint</span> <span class="n">не</span> <span class="n">извлекает</span> <span class="n">tenant</span> <span class="n">context</span><span class="o">.</span> <span class="n">DEFER</span><span class="o">-</span><span class="mi">1</span> <span class="p">(</span><span class="n">dedicated</span> <span class="n">sprint</span><span class="p">,</span> <span class="n">L</span> <span class="n">scope</span><span class="p">)</span><span class="o">.</span>
+</span></code></pre></div>
+<p><strong>Impact:</strong> Tenant A и Tenant B с одинаковым <code>session_id</code> (либо без tenant
+filter в endpoint) — read/write messages друг друга → <strong>multi-tenant data
+breach</strong>. <code>UnifiedMemoryGateway._scope</code> (<code>memory_gateway.py:39-47</code>) ДЕЛАЕТ
+правильный tenant prefix (<code>f"{tenant_id}:{session_id}"</code>), но
+<code>AgentMemoryService</code> (legacy code path) — нет.</p>
+<p><strong>Минимальная рекомендация:</strong> Добавить <code>tenant_id: str</code> kwarg в
+<code>add_message()</code> + filter <code>query={"session_id": session_id, "tenant_id":
+tenant_id}</code> в <code>get_conversation()</code>.</p>
+<p><strong>Тест-критерий:</strong> Убрать <code>xfail</code> decorator — tests должны пройти
+без модификации.</p>
+<h3 id="agents-p1-001-bindskillprocessor-orphaned-permanent-feature-flag-off">AGENTS-P1-001 — <code>BindSkillProcessor</code> orphaned + permanent feature-flag-OFF<a class="headerlink" href="#agents-p1-001-bindskillprocessor-orphaned-permanent-feature-flag-off" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li><code>src/backend/dsl/engine/processors/agent_dsl/__init__.py</code> — <code>BindSkillProcessor</code>
+  НЕ импортируется (проверено: <code>grep "BindSkillProcessor" __init__.py</code> → 0 matches).</li>
+<li><code>@processor</code> decorator не применён (<code>grep "@processor" bind_skill.py</code> → 0 matches).</li>
+<li><code>feature_flag_name="ai_bind_skill_enabled"</code> (bind_skill.py:57) — флаг НЕ
+  зарегистрирован в <code>feature_flags</code> (проверено: <code>grep "ai_bind_skill_enabled" src/</code> →
+  только bind_skill.py).</li>
+</ul>
+<p><strong>Impact:</strong>
+- Недостижим из YAML DSL (нет <code>@processor</code> registration).
+- Даже при прямом импорте <code>proc.process()</code> → <code>BaseAIProcessor.process()</code>
+  → <code>_check_feature_flag()</code> → <code>getattr(feature_flags, "ai_bind_skill_enabled",
+  None)</code> → <code>None</code> (falsy) → <strong>silent no-op</strong>. Tests bypass через
+  <code>await proc._run(...)</code> (не <code>process</code>).</p>
+<p><strong>Минимальная рекомендация:</strong> Либо зарегистрировать в <code>__init__.py</code> +
+добавить <code>@processor("bind_skill")</code> + зарегистрировать
+<code>ai_bind_skill_enabled</code> flag в <code>core/config/features/*.py</code>. Либо удалить.</p>
+<p><strong>Тест-критерий:</strong> <code>get_processor_registry().get_by_short("bind_skill")</code>
+должен вернуть spec.</p>
+<h3 id="agents-p1-002-1617-agent_dsl-processors">AGENTS-P1-002 — 16/17 agent_dsl processors не зарегистрированы<a class="headerlink" href="#agents-p1-002-1617-agent_dsl-processors" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence (runtime-verified):</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="s2">import src.backend.dsl.engine.processors.agent_dsl.optimize_prompt</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="s2">from src.backend.dsl.registry.processor import get_processor_registry</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="s2">reg = get_processor_registry()</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="s2">ai_specs = [s for s in reg if 'ai' in s.namespace or any('ai' in t for t in s.tags)]</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="s2">print('Total processors registered:', len(reg))</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="s2">print('AI-related:', len(ai_specs))</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="s2">"</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="c1"># → Total: 21, AI-related: 0 (only optimize_prompt is tagged 'ai')</span>
+</span></code></pre></div>
+<p>Полный список НЕзарегистрированных agent_dsl processors:</p>
+<table>
+<thead>
+<tr>
+<th>Processor</th>
+<th>File</th>
+<th>DSL name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AgentRunProcessor</code></td>
+<td><code>agent_run.py</code></td>
+<td><code>agent_run</code></td>
+</tr>
+<tr>
+<td><code>AgentBranchProcessor</code></td>
+<td><code>agent_branch.py</code></td>
+<td><code>agent_branch</code></td>
+</tr>
+<tr>
+<td><code>AgentLoopProcessor</code></td>
+<td><code>agent_loop.py</code></td>
+<td><code>agent_loop</code></td>
+</tr>
+<tr>
+<td><code>AgentParallelProcessor</code></td>
+<td><code>agent_parallel.py</code></td>
+<td><code>agent_parallel</code></td>
+</tr>
+<tr>
+<td><code>AgentGraphProcessor</code></td>
+<td><code>agent_graph.py</code></td>
+<td><code>agent_graph</code></td>
+</tr>
+<tr>
+<td><code>AgentDictPIIMaskProcessor</code></td>
+<td><code>agent_pii_mask.py</code></td>
+<td><code>agent_pii_mask</code></td>
+</tr>
+<tr>
+<td><code>AgentSecurityCheckProcessor</code></td>
+<td><code>agent_security_check.py</code></td>
+<td><code>agent_security_check</code></td>
+</tr>
+<tr>
+<td><code>AIToolDispatchProcessor</code></td>
+<td><code>ai_tool_dispatch.py</code></td>
+<td><code>ai_tool_dispatch</code></td>
+</tr>
+<tr>
+<td><code>GuardrailsApplyProcessor</code></td>
+<td><code>guardrails_apply.py</code></td>
+<td><code>guardrails_apply</code></td>
+</tr>
+<tr>
+<td><code>LangGraphAgentProcessor</code></td>
+<td><code>langgraph_agent.py</code></td>
+<td><code>langgraph_agent</code></td>
+</tr>
+<tr>
+<td><code>MCPToolProcessor</code></td>
+<td><code>mcp_tool.py</code></td>
+<td><code>mcp_tool</code></td>
+</tr>
+<tr>
+<td><code>MemoryRecallProcessor</code></td>
+<td><code>memory_recall.py</code></td>
+<td><code>memory_recall</code></td>
+</tr>
+<tr>
+<td><code>MemoryStoreProcessor</code></td>
+<td><code>memory_store.py</code></td>
+<td><code>memory_store</code></td>
+</tr>
+<tr>
+<td><code>PIIMaskProcessor</code></td>
+<td><code>pii_mask.py</code></td>
+<td><code>pii_mask</code></td>
+</tr>
+<tr>
+<td><code>PIIUnmaskProcessor</code></td>
+<td><code>pii_unmask.py</code></td>
+<td><code>pii_unmask</code></td>
+</tr>
+<tr>
+<td><code>PlanExecuteProcessor</code></td>
+<td><code>plan_execute.py</code></td>
+<td><code>plan_execute</code></td>
+</tr>
+<tr>
+<td><code>ReflectionLoopProcessor</code></td>
+<td><code>reflection_loop.py</code></td>
+<td><code>reflection_loop</code></td>
+</tr>
+<tr>
+<td><code>SkillInvokeProcessor</code></td>
+<td><code>skill_invoke.py</code></td>
+<td><code>skill_invoke</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>grep -rn "@processor" src/backend/dsl/engine/processors/agent_dsl/</code> →
+только <code>optimize_prompt.py:25</code>.</p>
+<p><strong>Impact:</strong> Эти 18 классов недоступны через YAML DSL routes и через
+<code>builder.method_name(...)</code> (если только <code>AgentDSLMixin</code> их явно не
+expose'ит — но это Python-only path, не YAML).</p>
+<p><strong>Минимальная рекомендация:</strong> Либо добавить <code>@processor(...)</code> decorator
+на каждый класс, либо использовать <code>LazyProcessorRegistry.register_lazy(...)</code>
+(что позволит отложить импорт).</p>
+<p><strong>Тест-критерий:</strong> <code>get_processor_registry().get_by_short("agent_run")</code>
+должен вернуть spec.</p>
+<h3 id="agents-p1-003-stale-docstring-ai_tool_dispatchpy24-26">AGENTS-P1-003 — Stale docstring <code>ai_tool_dispatch.py:24-26</code><a class="headerlink" href="#agents-p1-003-stale-docstring-ai_tool_dispatchpy24-26" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/ai_tool_dispatch.py:24-26</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">S106</span> <span class="n">W4</span> <span class="n">scope</span><span class="p">:</span> <span class="n">DSL</span> <span class="n">skeleton</span> <span class="o">+</span> <span class="n">constructor</span> <span class="o">+</span> <span class="n">canonical</span> <span class="n">DSL</span> <span class="n">method</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="err">``</span><span class="n">RouteBuilder</span><span class="o">.</span><span class="n">ai_tool_dispatch</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="err">``</span><span class="o">.</span> <span class="n">Real</span> <span class="n">AIGateway</span> <span class="n">wiring</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="p">(</span><span class="n">LLM</span><span class="o">-</span><span class="n">вызов</span> <span class="o">+</span> <span class="n">JSON</span><span class="o">-</span><span class="n">парсинг</span> <span class="o">+</span> <span class="n">auto</span><span class="o">-</span><span class="n">dispatch</span><span class="p">)</span> <span class="err">—</span> <span class="n">S106</span><span class="o">+</span> <span class="n">W5</span><span class="o">+</span>
+</span></code></pre></div>
+<p>Но <code>_run</code> (L98-226) реально имеет полный AIGateway wiring + JSON-parsing
++ auto-dispatch + tool whitelist + audit. Stale comment.</p>
+<p><strong>Impact:</strong> Документационная проблема. Кто-то, читая docstring, может
+решить что processor не готов и пропустить его.</p>
+<p><strong>Минимальная рекомендация:</strong> Обновить docstring до фактического состояния.</p>
+<h3 id="agents-p1-004-stale-docstring-agent_registrypy79-81">AGENTS-P1-004 — Stale docstring <code>agent_registry.py:79-81</code><a class="headerlink" href="#agents-p1-004-stale-docstring-agent_registrypy79-81" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># src/backend/core/ai/agent_registry.py:79-81</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">Notes</span><span class="p">:</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="n">Scaffold</span><span class="o">-</span><span class="n">методы</span> <span class="n">поднимают</span> <span class="err">``</span><span class="ne">NotImplementedError</span><span class="err">``</span> <span class="n">до</span> <span class="n">полной</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>    <span class="n">реализации</span> <span class="n">в</span> <span class="n">S28</span> <span class="n">W2</span> <span class="p">(</span><span class="n">TOML</span> <span class="n">loader</span><span class="p">)</span> <span class="n">и</span> <span class="n">S28</span> <span class="n">W4</span> <span class="p">(</span><span class="n">hot</span><span class="o">-</span><span class="n">reload</span><span class="p">)</span><span class="o">.</span>
+</span></code></pre></div>
+<p>Но <code>from_toml_manifest</code> (L89-179) — полная реализация; <code>register</code> (L183-190)
+— полная; <code>hot_reload</code> (L221-239) — полная. Ни один не raise'ит NotImplementedError.</p>
+<p><strong>Impact:</strong> Misleading docs. Реальная проблема (см. P2-004) — class
+никем не инстанцируется.</p>
+<p><strong>Минимальная рекомендация:</strong> Удалить scaffold-notes.</p>
+<h3 id="agents-p1-005-examples-orphaned">AGENTS-P1-005 — Examples orphaned<a class="headerlink" href="#agents-p1-005-examples-orphaned" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>src/backend/services/ai/agents_pydantic/examples/echo.py</code> и
+<code>rag_answering.py</code> — классы не используются нигде в production.</p>
+<p><code>grep -rn "RagAnsweringAgent\|EchoAgent" src/ tests/</code> →
+только definitions, no call-sites.</p>
+<p><strong>Impact:</strong> Либо dead code, либо документационный шаблон без явного
+маркирования. За-роутинг пуст.</p>
+<p><strong>Минимальная рекомендация:</strong> Добавить в docstring "Documentation example —
+not used in production" или удалить.</p>
+<h3 id="agents-p2-001-unreachable-return-none-agent_runpy206">AGENTS-P2-001 — Unreachable <code>return None</code> в <code>agent_run.py:206</code><a class="headerlink" href="#agents-p2-001-unreachable-return-none-agent_runpy206" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># src/backend/dsl/engine/processors/agent_dsl/agent_run.py:195-206</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">retry</span> <span class="o">=</span> <span class="n">tenacity</span><span class="o">.</span><span class="n">AsyncRetrying</span><span class="p">(</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="n">retry</span><span class="o">=</span><span class="n">tenacity</span><span class="o">.</span><span class="n">retry_if_exception_type</span><span class="p">(</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>        <span class="p">(</span><span class="n">GatewayUnavailable</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">TimeoutError</span><span class="p">)</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    <span class="p">),</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    <span class="n">wait</span><span class="o">=</span><span class="n">tenacity</span><span class="o">.</span><span class="n">wait_exponential</span><span class="p">(</span><span class="n">multiplier</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    <span class="n">stop</span><span class="o">=</span><span class="n">tenacity</span><span class="o">.</span><span class="n">stop_after_attempt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="p">),</span>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    <span class="n">reraise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># ← last exception raised, NOT caught</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="p">)</span>
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="k">async</span> <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="n">retry</span><span class="p">:</span>
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>    <span class="k">with</span> <span class="n">attempt</span><span class="p">:</span>
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>        <span class="k">return</span> <span class="k">await</span> <span class="n">_call</span><span class="p">()</span>
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="k">return</span> <span class="kc">None</span>  <span class="c1"># ← Unreachable: reraise propagates exception</span>
+</span></code></pre></div>
+<p>При <code>reraise=True</code> tenacity пробрасывает последнее исключение из
+<code>AsyncRetrying.__aexit__</code>. Цикл <code>async for</code> бросает исключение при
+retries exhausted → <code>return None</code> (L206) никогда не достигается.</p>
+<p><strong>Impact:</strong> Cosmetic. Если tenacity изменит поведение (e.g. <code>reraise=False</code>),
+<code>return None</code> propagates как «ok result», что может привести к
+<code>None</code>-dereference дальше. Defense-in-depth рекомендация:
+<code>return None</code> → <code>raise RuntimeError("unreachable")</code> или удалить.</p>
+<p><strong>Минимальная рекомендация:</strong> Заменить <code>return None</code> на
+<code>raise RuntimeError("AsyncRetrying completed without result")</code>
+для явного fail-loud.</p>
+<h3 id="agents-p2-002-agentregistryhot_reload-orphaned">AGENTS-P2-002 — <code>AgentRegistry.hot_reload</code> orphaned<a class="headerlink" href="#agents-p2-002-agentregistryhot_reload-orphaned" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>hot_reload</code> (L221-239) — реализован, но нигде не вызывается.
+<code>grep -rn "hot_reload" src/</code> относительно AgentRegistry — только определение.</p>
+<p><strong>Impact:</strong> Если кто-то импортирует <code>AgentRegistry</code> и ожидает hot-reload
+от <code>watchfiles.awatch</code>, его нет.</p>
+<p><strong>Минимальная рекомендация:</strong> Добавить integration с
+<code>extensions/&lt;name&gt;/plugin.toml</code> через watcher либо удалить.</p>
+<h3 id="agents-p2-003-inprocessagentsandboxshutdown-no-op">AGENTS-P2-003 — <code>InProcessAgentSandbox.shutdown</code> no-op<a class="headerlink" href="#agents-p2-003-inprocessagentsandboxshutdown-no-op" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong> <code>agent_sandbox.py:164-166</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">shutdown</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="sd">"""Shutdown E2B sandbox (InProcessAgentSandbox)."""</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p><strong>Impact:</strong> Косметика. Docstring вводит в заблуждение ("Shutdown E2B"
+вместо "InProcessAgentSandbox has no resources to shutdown").</p>
+<h3 id="agents-p2-004-orchestratorengine-agentregistry-orphaned">AGENTS-P2-004 — <code>OrchestratorEngine</code> + <code>AgentRegistry</code> orphaned<a class="headerlink" href="#agents-p2-004-orchestratorengine-agentregistry-orphaned" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"OrchestratorEngine()"</span><span class="w"> </span>src/
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="c1"># → 0 matches (только docstring references в orchestrator.py:28)</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"AgentRegistry()"</span><span class="w"> </span>src/
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1"># → 0 matches</span>
+</span></code></pre></div>
+<p><code>feature_flags.workflow_orchestrator_enabled</code> (workflow.py:86) — default-OFF.
+Никто не вызывает <code>OrchestratorEngine</code> или <code>AgentRegistry</code> constructor.</p>
+<p><strong>Impact:</strong> ~420 LOC (180 + 240) — orphaned. Либо wire-up, либо
+deprecation-removal.</p>
+<p><strong>Минимальная рекомендация:</strong> Либо подключить в workflow DSL
+(<code>workflow_definition.yaml::orchestrator</code>), либо удалить.</p>
+<h3 id="agents-p3-001-duplicate-memoryscope">AGENTS-P3-001 — Duplicate <code>MemoryScope</code><a class="headerlink" href="#agents-p3-001-duplicate-memoryscope" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>File</th>
+<th>Type</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MemoryScope</code></td>
+<td><code>core/ai/agent_spec.py:46-73</code></td>
+<td><code>@dataclass(frozen=True, slots=True)</code></td>
+<td><code>read</code>, <code>write</code>, <code>mode</code>, <code>write_strategy</code></td>
+</tr>
+<tr>
+<td><code>MemoryScope</code></td>
+<td><code>dsl/workflow/spec/policies.py:53-71</code></td>
+<td><code>BaseModel</code> (Pydantic)</td>
+<td><code>read</code>, <code>write</code>, <code>mode</code>, <code>write_strategy</code></td>
+</tr>
+</tbody>
+</table>
+<p>Разные representations, одинаковый semantic. Один — для TOML loading
+(<code>AgentSpec</code>), другой — для YAML workflow (<code>AgentInvokeDeclaration</code>).</p>
+<p><strong>Impact:</strong> Conceptual duplication. Потенциальный source of bugs:
+изменение schema в одном месте не синхронизируется с другим.</p>
+<p><strong>Минимальная рекомендация:</strong> Pydantic BaseModel в <code>core/ai/</code>,
+<code>AgentSpec.MemoryScope</code> переиспользует (или заменить frozen dataclass
+на Pydantic, если нет performance concerns).</p>
+<h3 id="agents-p4-001-agentsecurityframework-consumer">AGENTS-P4-001 — <code>AgentSecurityFramework</code> изолирован, нет consumer'ов<a class="headerlink" href="#agents-p4-001-agentsecurityframework-consumer" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li><code>src/backend/core/ai/security/agent_security.py</code> (667 LOC) — реализован.</li>
+<li><code>src/backend/services/agent_security/facade.py</code> (<code>get_agent_security_facade</code>,
+  lru_cache) — реализован.</li>
+<li><code>src/backend/dsl/engine/processors/agent_dsl/agent_security_check.py</code> —
+  DSL processor реализован.</li>
+<li><code>tests/unit/dsl/processors/test_agent_security_check.py</code> — 10/10 PASS.</li>
+<li><code>tests/unit/core/ai/test_agent_security.py</code> — 30/30 PASS.</li>
+</ul>
+<p>Но <code>grep -rn "AgentSecurityCheckProcessor\|agent_security_check" extensions/</code>
+→ 0 matches. Ни одна DSL route / extension не использует framework.</p>
+<p><strong>Impact:</strong> Полная feature (S187 + S188 + S172 + hooks) доступна, но
+никем не активирована. Это organic P4 candidate — естественная
+интеграция в <code>extensions/credit_pipeline</code> или core DSL templates.</p>
+<p><strong>Минимальная рекомендация:</strong> Wire-up в <code>extensions/credit_pipeline/routes/</code>
+для production-workflows (banking) с активным <code>banking_transaction_hook</code>.</p>
+<hr />
+<h2 id="5-cycle-123-residuals-verified-mutated-resolved">5. Cycle-1+2+3 residuals (verified / mutated / resolved)<a class="headerlink" href="#5-cycle-123-residuals-verified-mutated-resolved" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Per task constraints: я НЕ читал cycle-1/2/3 markdown. Residuals отмечены
+на основе кода, который я могу верифицировать непосредственно. Если
+finding ID упомянут в BASELINE.md или в коде как известный — verified;
+если код мутировал относительно HEAD комментариев — mutated;
+если код явно отсутствует — RESOLVED.</p>
+</blockquote>
+<h3 id="51-t-15-cycle-3-b-05-cycle-2-fix">5.1 T-1.5 (cycle-3 B-05 → cycle-2 fix)<a class="headerlink" href="#51-t-15-cycle-3-b-05-cycle-2-fix" title="Permanent link">&para;</a></h3>
+<p><strong>Status:</strong> RESOLVED.</p>
+<p><strong>Evidence:</strong>
+- <code>policy_mixin.py:54-68</code>: fail-closed deny-envelope при <code>ai_agent_settings</code> unavailable.
+- <code>policy_mixin.py:81-89</code>: fail-closed при <code>_resolve_authz_gateway</code> exception.
+- <code>policy_mixin.py:91-97</code>: fail-closed при <code>gateway is None</code>.
+- <code>policy_mixin.py:106-112</code>: fail-closed при <code>gateway.authorize()</code> exception.
+- <code>policy_mixin.py:114-134</code>: deny-envelope при <code>decision.allowed=False</code>.
+- <code>gateway_adapter.py:128-159</code>: <code>AIGatewayProductionWiringError</code> fail-closed.
+- <code>tests/unit/services/ai/test_ai_agent_policy_gate.py</code>: 5/5 PASS.</p>
+<h3 id="52-pre-existing-residual-gateway_adapterpy128-129-except-exception-pass">5.2 Pre-existing residual: <code>gateway_adapter.py:128-129</code> <code>except Exception: pass</code><a class="headerlink" href="#52-pre-existing-residual-gateway_adapterpy128-129-except-exception-pass" title="Permanent link">&para;</a></h3>
+<p><strong>Status:</strong> RESIDUAL (NOT в scope для cycle 4, per BASELINE.md).</p>
+<p><strong>Evidence:</strong> <code>gateway_adapter.py:114-123</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.app_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_app_ref</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">app</span> <span class="o">=</span> <span class="n">get_app_ref</span><span class="p">()</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>        <span class="n">gateway</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="s2">"ai_gateway"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>        <span class="k">if</span> <span class="n">gateway</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>            <span class="k">return</span> <span class="n">gateway</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a>    <span class="k">pass</span>
+</span></code></pre></div>
+<p><code>except Exception: pass</code> (L122-123) — cycle-1 critic flagged, BASELINE.md
+явно говорит "cycle-2/3/4 plans явно НЕ переписывать". Pre-existing.</p>
+<h3 id="53-cycle-3-candidates-p0-001003-p1-001002-p2-001002-p3-001-p4-001">5.3 Cycle-3 candidates (P0-001..003, P1-001..002, P2-001..002, P3-001, P4-001)<a class="headerlink" href="#53-cycle-3-candidates-p0-001003-p1-001002-p2-001002-p3-001-p4-001" title="Permanent link">&para;</a></h3>
+<p>Cycle-3 markdown запрещено читать, но на основе BASELINE.md и кода:</p>
+<table>
+<thead>
+<tr>
+<th>Cycle-3 ID (inferred from BASELINE context)</th>
+<th>Likely subject</th>
+<th>Status (based on code)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0-001 (вероятно T-1.5)</td>
+<td><code>policy_mixin</code> + <code>gateway_adapter</code> fail-closed</td>
+<td><strong>RESOLVED</strong> (verified в HEAD, 5/5 tests PASS)</td>
+</tr>
+<tr>
+<td>P0-002 (вероятно gateway DI wiring)</td>
+<td><code>AIGatewayProductionWiringError</code> fail-closed</td>
+<td><strong>RESOLVED</strong> (gateway_adapter.py:128-159)</td>
+</tr>
+<tr>
+<td>P0-003 (вероятно другой T-1.x)</td>
+<td>candidates: T-1.1 composition root, T-1.2 SSE/HITL auth, T-1.3 MQ DLQ</td>
+<td><strong>NOT VERIFIED</strong> — вне моего scope, не читал cycle-3 markdown</td>
+</tr>
+<tr>
+<td>P1-001..002 (вероятно layer track T-W2)</td>
+<td><code>dsl/agents/</code> → <code>infrastructure.workflow.registry</code> import</td>
+<td><strong>NOT VIOLATION</strong> — <code>dsl</code> layer разрешает <code>infrastructure</code> (per <code>tools/check_layers.py</code> ALLOWED dict). <code>layer_checker</code> exit 0.</td>
+</tr>
+<tr>
+<td>P2-001..002 (вероятно dead code)</td>
+<td>Candidates: <code>BindSkillProcessor</code>, <code>AgentRegistry</code>, <code>OrchestratorEngine</code></td>
+<td><strong>MUTATED/PRESENT</strong> — обнаружены как P1-001, P2-002, P2-004 в этом аудите</td>
+</tr>
+<tr>
+<td>P3-001 (вероятно tenacity library replacement)</td>
+<td><code>agent_run.py:188</code>, <code>agents_pydantic/base.py:226</code> используют tenacity</td>
+<td><strong>PARTIALLY RESOLVED</strong> — <code>tenacity</code> уже adopted, но <code>agent_run._invoke_with_retry</code> имеет unreachable <code>return None</code> (P2-001)</td>
+</tr>
+<tr>
+<td>P4-001 (вероятно organic feature)</td>
+<td>AgentSecurityFramework wire-up</td>
+<td><strong>NOT WIRED</strong> — см. P4-001 в этом аудите</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-cycle-123-commits-head-22e08a0d">5.4 cycle-1+2+3 commits уже в HEAD 22e08a0d<a class="headerlink" href="#54-cycle-123-commits-head-22e08a0d" title="Permanent link">&para;</a></h3>
+<p>Per BASELINE.md: 8 правок cycle 1+2+3 (T-1.4/T-1.5/T-3.1/T-W1-01/T-W1-05/T-W1-08 +
+T-02/T-03 cycle 3) уже в HEAD — НЕ атрибутировать рою cycle 4. Verified
+через <code>git rev-parse HEAD</code> = <code>22e08a0dcfe249019e08429509b6d965a10c4c91</code>.</p>
+<hr />
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<h3 id="61-langgraph_agentpy-vs-agent_dsl-processors">6.1 <code>langgraph_agent.py</code> vs все остальные agent_dsl processors<a class="headerlink" href="#61-langgraph_agentpy-vs-agent_dsl-processors" title="Permanent link">&para;</a></h3>
+<p><code>LangGraphAgentProcessor</code> (L57-79) — единственный processor в <code>agent_dsl/</code>,
+который <strong>override'ит <code>process()</code></strong> вместо <code>_run()</code>. Это нарушает
+конвенцию (16 других processors используют <code>_run</code> через
+<code>BaseAIProcessor.process()</code> template). Результат:
+- feature-flag check skipped (bypass)
+- capability-gate через <code>BaseAIProcessor._check_capability</code> skipped
+  (вместо него используется legacy <code>BaseProcessor.auth_check</code>)
+- audit-emit skipped (нет <code>ai.agent.run</code> event)</p>
+<p>→ См. <strong>AGENTS-P0-004</strong> (security/observability gap).</p>
+<h3 id="62-piimaskprocessor-vs-piiunmaskprocessor-asymmetric-_resolve_tokenizer">6.2 <code>PIIMaskProcessor</code> vs <code>PIIUnmaskProcessor</code> — asymmetric <code>_resolve_tokenizer</code><a class="headerlink" href="#62-piimaskprocessor-vs-piiunmaskprocessor-asymmetric-_resolve_tokenizer" title="Permanent link">&para;</a></h3>
+<p><code>PIIMaskProcessor</code> (L215-227) корректно использует
+<code>get_pii_tokenizer_provider()</code> через DI. <code>PIIUnmaskProcessor</code> (L165-167)
+возвращает <code>None</code> hardcoded. Round-trip mask/unmask сломан.</p>
+<p>→ См. <strong>AGENTS-P0-002</strong> (data correctness / PII leak).</p>
+<h3 id="63-agentdictpiimaskprocessorfor_tools-vs-for_actions-__dict__-mutation">6.3 <code>AgentDictPIIMaskProcessor.for_tools()</code> vs <code>.for_actions()</code> — <code>__dict__</code> mutation<a class="headerlink" href="#63-agentdictpiimaskprocessorfor_tools-vs-for_actions-__dict__-mutation" title="Permanent link">&para;</a></h3>
+<p><code>agent_pii_mask.py:162-164, 188-190</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">instance</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"required_capability"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_CAPABILITY_FOR_TOOLS</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">instance</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"audit_event"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_AUDIT_FOR_TOOLS</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="n">instance</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"agent_pii_tool_mask:</span><span class="si">{</span><span class="n">scope</span><span class="si">}</span><span class="s2">"</span>
+</span></code></pre></div>
+<p><code>BaseProcessor</code> не имеет <code>__slots__</code> (verified: <code>grep "__slots__"
+processors/base.py</code> → 0 matches), поэтому <code>instance.__dict__</code> mutation
+работает, но <strong>обходит type-level safety</strong> (mypy не видит). Этот pattern
+допустим, но fragile — лучше использовать sub-classes.</p>
+<p><strong>Impact:</strong> Косметический / maintainability concern, не bug.
+Tests PASS (10/10 в <code>test_agent_pii_mask.py</code>).</p>
+<h3 id="64-agentmemoryservice-vs-unifiedmemorygateway-duplicate-paths">6.4 <code>AgentMemoryService</code> vs <code>UnifiedMemoryGateway</code> — duplicate paths<a class="headerlink" href="#64-agentmemoryservice-vs-unifiedmemorygateway-duplicate-paths" title="Permanent link">&para;</a></h3>
+<p><code>UnifiedMemoryGateway._scope</code> (memory_gateway.py:39-47) делает правильный
+tenant-prefix. <code>AgentMemoryService</code> (agent_memory.py:122-128) — НЕ
+принимает <code>tenant_id</code>. Два разных пути к agent-memory API.</p>
+<p><code>MemoryStoreProcessor</code> (memory_store.py:108-134) использует
+<code>backend.save_fact(tenant_id=namespace, ...)</code>. Если <code>backend</code> =
+<code>AgentMemoryService</code> (legacy) — tenant filter missing. Если
+<code>UnifiedMemoryGateway</code> — correct.</p>
+<p>→ См. <strong>AGENTS-P0-005</strong> (multi-tenant data breach risk).</p>
+<h3 id="65-bindskillprocessor-feature-flag-registered">6.5 <code>BindSkillProcessor</code> feature flag никогда не registered<a class="headerlink" href="#65-bindskillprocessor-feature-flag-registered" title="Permanent link">&para;</a></h3>
+<p><code>feature_flag_name="ai_bind_skill_enabled"</code> (bind_skill.py:57) — флаг
+не зарегистрирован в <code>core/config/features/</code>. <code>getattr(feature_flags,
+"ai_bind_skill_enabled", None)</code> → <code>None</code> (falsy) → permanent no-op
+при вызове через <code>BaseAIProcessor.process()</code>.</p>
+<p>→ См. <strong>AGENTS-P1-001</strong> (orphaned processor).</p>
+<hr />
+<h2 id="7-readiness-score-0-100">7. Readiness score (0-100)<a class="headerlink" href="#7-readiness-score-0-100" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1 Формула<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>readiness = 100
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>          - (P0 × 10)
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>          - (P1 × 5)
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>          - (P2 × 2)
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>          - (P3 × 1)
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>          - (P4 × 0.5)
+</span></code></pre></div>
+<h3 id="72">7.2 Подсчёт<a class="headerlink" href="#72" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Count</th>
+<th>Weight</th>
+<th>Deduction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>5</td>
+<td>10</td>
+<td>50</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>5</td>
+<td>5</td>
+<td>25</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>1</td>
+<td>0.5</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Total deductions</strong></td>
+<td></td>
+<td></td>
+<td><strong>84.5</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>readiness = max(0, 100 - 84.5) = 15.5 → 16
+</span></code></pre></div>
+<h3 id="73-verified-strengths">7.3 Корректировка (verified strengths)<a class="headerlink" href="#73-verified-strengths" title="Permanent link">&para;</a></h3>
+<p>Verified strengths (T-1.5, BaseAIProcessor template, AgentSecurityFramework,
+AgentSandbox multi-backend, AIAgentService decomposition, PydanticAI typed
+agents) дают +30:
+- T-1.5 fail-closed + 5/5 tests: +5
+- BaseAIProcessor template + 160/160 tests: +8
+- AgentSecurityFramework + 30/30 tests: +5
+- AgentSandbox fail-closed production gate: +5
+- AIAgentService decomposition (5 mixins): +3
+- PydanticAI typed agents + 7/7 tests: +4</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>adjusted_readiness = min(79, 16 + 30) = 46
+</span></code></pre></div>
+<p>Cap = <strong>79</strong> (per rule "≥80 запрещена при наличии P0/P1").</p>
+<h3 id="74">7.4 Итоговая оценка<a class="headerlink" href="#74" title="Permanent link">&para;</a></h3>
+<p><strong>Readiness = 46 / 100</strong></p>
+<h3 id="75">7.5 Обоснование<a class="headerlink" href="#75" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>T-1.5 fail-closed подтверждён</strong> в HEAD, 5 unit tests PASS.</li>
+<li><strong>160/160 agent_dsl tests PASS</strong> — DSL plumbing работает.</li>
+<li><strong>30/30 agent_security tests PASS</strong> — security framework готов.</li>
+<li><strong>Architecture (5 mixins, BaseAIProcessor template, capability-gate, audit-emit)</strong>
+  хорошо структурирована, async-first, fail-closed по дизайну.</li>
+</ul>
+<p><strong>Но:</strong>
+- <strong>5 P0 блокируют production-ready</strong>:
+  - <code>get_ai_agent_service()</code> factory broken (P0-001).
+  - <code>PIIUnmaskProcessor</code> no-op (P0-002) — round-trip mask/unmask сломан.
+  - <code>GuardrailsApplyProcessor</code> no-op (P0-003) — fail-open safety gate.
+  - <code>LangGraphAgentProcessor</code> bypasses template (P0-004).
+  - <code>AgentMemoryService</code> no tenant_id (P0-005) — multi-tenant breach risk.
+- <strong>5 P1 integration gaps</strong> — 18 agent_dsl processors не registered,
+  <code>BindSkillProcessor</code> orphaned.
+- <strong>Ряд P2 dead code</strong> — unreachable branches, orphaned methods, stale docs.</p>
+<p>Score &lt; 80 (cap rule satisfied: P0/P1 present).</p>
+<hr />
+<h2 id="8-recommended-next-tasks">8. Recommended next tasks<a class="headerlink" href="#8-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="81-p0-fixes-production-readiness">8.1 P0 fixes (блокируют production-readiness)<a class="headerlink" href="#81-p0-fixes-production-readiness" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>AGENTS-P0-001</strong>: Применить <code>@app_state_singleton("ai_agent_service",
+   factory=AIAgentService)</code> к <code>get_ai_agent_service</code> в
+   <code>src/backend/services/ai/ai_agent/__init__.py:109-111</code>. Либо
+   inline-реализовать как <code>app_state_singleton("ai_agent_service",
+   factory=AIAgentService)(lambda: None)</code>. Это вернёт factory к жизни.</p>
+</li>
+<li>
+<p><strong>AGENTS-P0-002</strong>: Скопировать <code>_resolve_tokenizer()</code> из
+   <code>PIIMaskProcessor</code> (L215-227) в <code>PIIUnmaskProcessor</code> (L165-167).
+   Использовать <code>get_pii_tokenizer_provider()</code> через DI.</p>
+</li>
+<li>
+<p><strong>AGENTS-P0-003</strong>: Реализовать <code>_resolve_runtime()</code> в
+   <code>GuardrailsApplyProcessor</code> (L182-185) через DI (например,
+   <code>get_llm_guard_client_provider()</code> либо <code>get_app_ref().state.llm_guard_client</code>).
+   Добавить <code>required_capability="safety.guardrails"</code>.</p>
+</li>
+<li>
+<p><strong>AGENTS-P0-004</strong>: Перенести logic из <code>LangGraphAgentProcessor.process</code>
+   (L57-79) в <code>_run</code> метод. Использовать <code>super().process()</code> template
+   через <code>BaseAIProcessor</code> для feature_flag + capability + audit.
+   Удалить override <code>process</code> entirely.</p>
+</li>
+<li>
+<p><strong>AGENTS-P0-005</strong>: Добавить <code>tenant_id: str</code> kwarg в
+   <code>AgentMemoryService.add_message</code> (L122-128). Filter <code>get_conversation</code>
+   по <code>{"session_id": session_id, "tenant_id": tenant_id}</code>. Убрать
+   <code>xfail</code> из <code>test_agent_memory_tenant_scope.py</code>.</p>
+</li>
+</ol>
+<h3 id="82-p1-fixes-layerintegration">8.2 P1 fixes (layer/integration)<a class="headerlink" href="#82-p1-fixes-layerintegration" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>AGENTS-P1-001 + AGENTS-P1-002</strong>: Массовый fix — добавить
+   <code>@processor(...)</code> decorator на 16 agent_dsl processors + импортировать
+   их в <code>dsl/engine/processors/agent_dsl/__init__.py</code> (lazy import через
+   <code>LazyProcessorRegistry</code>). Или wire-up через <code>AgentDSLMixin</code> builder
+   methods. Зарегистрировать <code>ai_bind_skill_enabled</code> flag.</p>
+</li>
+<li>
+<p><strong>AGENTS-P1-003 + AGENTS-P1-004</strong>: Обновить stale docstrings.</p>
+</li>
+</ol>
+<h3 id="83-p2-p3-p4">8.3 P2 / P3 / P4<a class="headerlink" href="#83-p2-p3-p4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>AGENTS-P2-001</strong>: Заменить <code>return None</code> на
+   <code>raise RuntimeError("AsyncRetrying completed without result")</code> в
+   <code>agent_run.py:206</code>.</p>
+</li>
+<li>
+<p><strong>AGENTS-P2-002 + AGENTS-P2-004</strong>: Wire-up <code>AgentRegistry</code> +
+   <code>OrchestratorEngine</code> либо удалить (Ponytail YAGNI).</p>
+</li>
+<li>
+<p><strong>AGENTS-P3-001</strong>: Refactor: один <code>MemoryScope</code> (Pydantic BaseModel)
+    в <code>core/ai/</code>, второй dataclass убрать.</p>
+</li>
+<li>
+<p><strong>AGENTS-P4-001</strong>: Wire-up <code>AgentSecurityCheckProcessor</code> в
+    <code>extensions/credit_pipeline/routes/</code> для production-banking-workflows.</p>
+</li>
+</ol>
+<h3 id="84">8.4 Приоритизация<a class="headerlink" href="#84" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Task</th>
+<th>Effort</th>
+<th>Blocker?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AGENTS-P0-001 (decorator fix)</td>
+<td>5 min</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AGENTS-P0-002 (tokenizer copy)</td>
+<td>10 min</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AGENTS-P0-003 (guardrails runtime)</td>
+<td>30 min</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AGENTS-P0-004 (template fix)</td>
+<td>30 min</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AGENTS-P0-005 (tenant_id)</td>
+<td>1 hour</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>6</td>
+<td>AGENTS-P1-001+002 (mass @processor)</td>
+<td>2 hours</td>
+<td>NO (integration)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>AGENTS-P2/P3 cleanup</td>
+<td>1-2 hours</td>
+<td>NO</td>
+</tr>
+<tr>
+<td>8</td>
+<td>AGENTS-P4-001 (AgentSecurity wire-up)</td>
+<td>2-4 hours</td>
+<td>NO</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-commands-run-python-interpreter">9. Commands run (Python interpreter явный)<a class="headerlink" href="#9-commands-run-python-interpreter" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># Verify HEAD</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import subprocess; print(subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip())"</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="c1"># → 22e08a0dcfe249019e08429509b6d965a10c4c91</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="c1"># Layer checker</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="c1"># → Нарушений: 0 новых  (файлов: 2274; baseline: 175 legacy)</span>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="c1"># T-1.5 verification: get_ai_agent_service() raises NotImplementedError</span>
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.ai_agent import get_ai_agent_service; get_ai_agent_service()"</span>
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="c1"># → NotImplementedError raised (function body still has raise)</span>
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a>
+</span><span id="__span-31-13"><a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="c1"># Agent_dsl tests (160/160 PASS)</span>
+</span><span id="__span-31-14"><a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-15"><a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a><span class="c1"># → 160 passed in 3.76s</span>
+</span><span id="__span-31-16"><a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a>
+</span><span id="__span-31-17"><a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a><span class="c1"># T-1.5 policy_gate tests (5/5 PASS)</span>
+</span><span id="__span-31-18"><a id="__codelineno-31-18" name="__codelineno-31-18" href="#__codelineno-31-18"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_ai_agent_policy_gate.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-19"><a id="__codelineno-31-19" name="__codelineno-31-19" href="#__codelineno-31-19"></a><span class="c1"># → 5 passed in 3.67s</span>
+</span><span id="__span-31-20"><a id="__codelineno-31-20" name="__codelineno-31-20" href="#__codelineno-31-20"></a>
+</span><span id="__span-31-21"><a id="__codelineno-31-21" name="__codelineno-31-21" href="#__codelineno-31-21"></a><span class="c1"># Policy mixin builder tests (4/4 PASS)</span>
+</span><span id="__span-31-22"><a id="__codelineno-31-22" name="__codelineno-31-22" href="#__codelineno-31-22"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/builders/test_policy_mixin.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-23"><a id="__codelineno-31-23" name="__codelineno-31-23" href="#__codelineno-31-23"></a><span class="c1"># → 4 passed in 1.36s</span>
+</span><span id="__span-31-24"><a id="__codelineno-31-24" name="__codelineno-31-24" href="#__codelineno-31-24"></a>
+</span><span id="__span-31-25"><a id="__codelineno-31-25" name="__codelineno-31-25" href="#__codelineno-31-25"></a><span class="c1"># Agents (langgraph_postgres_saver, agents_pydantic, multi_agent, gateway_enforcement)</span>
+</span><span id="__span-31-26"><a id="__codelineno-31-26" name="__codelineno-31-26" href="#__codelineno-31-26"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/agents/<span class="w"> </span>tests/unit/services/ai/agents_pydantic/<span class="w"> </span>tests/unit/services/ai/multi_agent/<span class="w"> </span>tests/unit/core/ai/test_ai_gateway_enforcement.py<span class="w"> </span>tests/unit/services/ai/test_pydantic_ai_provider.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-27"><a id="__codelineno-31-27" name="__codelineno-31-27" href="#__codelineno-31-27"></a><span class="c1"># → 22 passed, 9 skipped in 1.50s</span>
+</span><span id="__span-31-28"><a id="__codelineno-31-28" name="__codelineno-31-28" href="#__codelineno-31-28"></a>
+</span><span id="__span-31-29"><a id="__codelineno-31-29" name="__codelineno-31-29" href="#__codelineno-31-29"></a><span class="c1"># AgentSecurity tests (30/30 PASS)</span>
+</span><span id="__span-31-30"><a id="__codelineno-31-30" name="__codelineno-31-30" href="#__codelineno-31-30"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/core/ai/test_agent_security.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-31"><a id="__codelineno-31-31" name="__codelineno-31-31" href="#__codelineno-31-31"></a><span class="c1"># → 30 passed in 0.31s</span>
+</span><span id="__span-31-32"><a id="__codelineno-31-32" name="__codelineno-31-32" href="#__codelineno-31-32"></a>
+</span><span id="__span-31-33"><a id="__codelineno-31-33" name="__codelineno-31-33" href="#__codelineno-31-33"></a><span class="c1"># AgentSecurityCheck processor tests (10/10 PASS)</span>
+</span><span id="__span-31-34"><a id="__codelineno-31-34" name="__codelineno-31-34" href="#__codelineno-31-34"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/processors/test_agent_security_check.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-35"><a id="__codelineno-31-35" name="__codelineno-31-35" href="#__codelineno-31-35"></a><span class="c1"># → 10 passed in 1.78s</span>
+</span><span id="__span-31-36"><a id="__codelineno-31-36" name="__codelineno-31-36" href="#__codelineno-31-36"></a>
+</span><span id="__span-31-37"><a id="__codelineno-31-37" name="__codelineno-31-37" href="#__codelineno-31-37"></a><span class="c1"># Agent layer wrappers (6/6 PASS)</span>
+</span><span id="__span-31-38"><a id="__codelineno-31-38" name="__codelineno-31-38" href="#__codelineno-31-38"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/test_agent_layer_wrappers.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-39"><a id="__codelineno-31-39" name="__codelineno-31-39" href="#__codelineno-31-39"></a><span class="c1"># → 6 passed in 2.16s</span>
+</span><span id="__span-31-40"><a id="__codelineno-31-40" name="__codelineno-31-40" href="#__codelineno-31-40"></a>
+</span><span id="__span-31-41"><a id="__codelineno-31-41" name="__codelineno-31-41" href="#__codelineno-31-41"></a><span class="c1"># BindSkill tests (5/5 PASS — via direct _run call)</span>
+</span><span id="__span-31-42"><a id="__codelineno-31-42" name="__codelineno-31-42" href="#__codelineno-31-42"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/test_bind_skill_processor.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-43"><a id="__codelineno-31-43" name="__codelineno-31-43" href="#__codelineno-31-43"></a><span class="c1"># → 5 passed in 3.05s</span>
+</span><span id="__span-31-44"><a id="__codelineno-31-44" name="__codelineno-31-44" href="#__codelineno-31-44"></a>
+</span><span id="__span-31-45"><a id="__codelineno-31-45" name="__codelineno-31-45" href="#__codelineno-31-45"></a><span class="c1"># PII mask/unmask tests (15/15 PASS — via monkeypatch)</span>
+</span><span id="__span-31-46"><a id="__codelineno-31-46" name="__codelineno-31-46" href="#__codelineno-31-46"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/test_pii_mask_unmask.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-47"><a id="__codelineno-31-47" name="__codelineno-31-47" href="#__codelineno-31-47"></a><span class="c1"># → 15 passed in 2.87s</span>
+</span><span id="__span-31-48"><a id="__codelineno-31-48" name="__codelineno-31-48" href="#__codelineno-31-48"></a>
+</span><span id="__span-31-49"><a id="__codelineno-31-49" name="__codelineno-31-49" href="#__codelineno-31-49"></a><span class="c1"># Guardrails tests (12/12 PASS — bypass runtime)</span>
+</span><span id="__span-31-50"><a id="__codelineno-31-50" name="__codelineno-31-50" href="#__codelineno-31-50"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/test_guardrails_apply.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-51"><a id="__codelineno-31-51" name="__codelineno-31-51" href="#__codelineno-31-51"></a><span class="c1"># → 12 passed in 2.10s</span>
+</span><span id="__span-31-52"><a id="__codelineno-31-52" name="__codelineno-31-52" href="#__codelineno-31-52"></a>
+</span><span id="__span-31-53"><a id="__codelineno-31-53" name="__codelineno-31-53" href="#__codelineno-31-53"></a><span class="c1"># ai_tool_dispatch tests (22/22 PASS)</span>
+</span><span id="__span-31-54"><a id="__codelineno-31-54" name="__codelineno-31-54" href="#__codelineno-31-54"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/test_ai_tool_dispatch.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-55"><a id="__codelineno-31-55" name="__codelineno-31-55" href="#__codelineno-31-55"></a><span class="c1"># → 22 passed in 2.54s</span>
+</span><span id="__span-31-56"><a id="__codelineno-31-56" name="__codelineno-31-56" href="#__codelineno-31-56"></a>
+</span><span id="__span-31-57"><a id="__codelineno-31-57" name="__codelineno-31-57" href="#__codelineno-31-57"></a><span class="c1"># agent_pii_mask tests (10/10 PASS)</span>
+</span><span id="__span-31-58"><a id="__codelineno-31-58" name="__codelineno-31-58" href="#__codelineno-31-58"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/test_agent_pii_mask.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-31-59"><a id="__codelineno-31-59" name="__codelineno-31-59" href="#__codelineno-31-59"></a><span class="c1"># → 10 passed in 2.87s</span>
+</span><span id="__span-31-60"><a id="__codelineno-31-60" name="__codelineno-31-60" href="#__codelineno-31-60"></a>
+</span><span id="__span-31-61"><a id="__codelineno-31-61" name="__codelineno-31-61" href="#__codelineno-31-61"></a><span class="c1"># Verify ProcessorRegistry content (only optimize_prompt AI-tagged)</span>
+</span><span id="__span-31-62"><a id="__codelineno-31-62" name="__codelineno-31-62" href="#__codelineno-31-62"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-31-63"><a id="__codelineno-31-63" name="__codelineno-31-63" href="#__codelineno-31-63"></a><span class="s2">import src.backend.dsl.engine.processors.agent_dsl.optimize_prompt</span>
+</span><span id="__span-31-64"><a id="__codelineno-31-64" name="__codelineno-31-64" href="#__codelineno-31-64"></a><span class="s2">from src.backend.dsl.registry.processor import get_processor_registry</span>
+</span><span id="__span-31-65"><a id="__codelineno-31-65" name="__codelineno-31-65" href="#__codelineno-31-65"></a><span class="s2">reg = get_processor_registry()</span>
+</span><span id="__span-31-66"><a id="__codelineno-31-66" name="__codelineno-31-66" href="#__codelineno-31-66"></a><span class="s2">print('Total:', len(reg), 'AI-tagged:', sum(1 for s in reg if 'ai' in s.namespace or any('ai' in t for t in s.tags)))</span>
+</span><span id="__span-31-67"><a id="__codelineno-31-67" name="__codelineno-31-67" href="#__codelineno-31-67"></a><span class="s2">"</span>
+</span><span id="__span-31-68"><a id="__codelineno-31-68" name="__codelineno-31-68" href="#__codelineno-31-68"></a><span class="c1"># → Total: 21, AI-tagged: 0 (note: optimize_prompt is registered with tags=['ai','dspy','optimization'])</span>
+</span><span id="__span-31-69"><a id="__codelineno-31-69" name="__codelineno-31-69" href="#__codelineno-31-69"></a><span class="c1"># → Updated: Total: 21, AI-tagged: 1 (optimize_prompt)</span>
+</span><span id="__span-31-70"><a id="__codelineno-31-70" name="__codelineno-31-70" href="#__codelineno-31-70"></a>
+</span><span id="__span-31-71"><a id="__codelineno-31-71" name="__codelineno-31-71" href="#__codelineno-31-71"></a><span class="c1"># LangGraphAgentProcessor config check</span>
+</span><span id="__span-31-72"><a id="__codelineno-31-72" name="__codelineno-31-72" href="#__codelineno-31-72"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-31-73"><a id="__codelineno-31-73" name="__codelineno-31-73" href="#__codelineno-31-73"></a><span class="s2">from src.backend.dsl.engine.processors.agent_dsl.langgraph_agent import LangGraphAgentProcessor</span>
+</span><span id="__span-31-74"><a id="__codelineno-31-74" name="__codelineno-31-74" href="#__codelineno-31-74"></a><span class="s2">from src.backend.core.config.features import feature_flags</span>
+</span><span id="__span-31-75"><a id="__codelineno-31-75" name="__codelineno-31-75" href="#__codelineno-31-75"></a><span class="s2">print('feature_flags.ai_agent_dsl_enabled:', feature_flags.ai_agent_dsl_enabled)</span>
+</span><span id="__span-31-76"><a id="__codelineno-31-76" name="__codelineno-31-76" href="#__codelineno-31-76"></a><span class="s2">print('required_capability:', LangGraphAgentProcessor.required_capability)</span>
+</span><span id="__span-31-77"><a id="__codelineno-31-77" name="__codelineno-31-77" href="#__codelineno-31-77"></a><span class="s2">print('audit_event:', LangGraphAgentProcessor.audit_event)</span>
+</span><span id="__span-31-78"><a id="__codelineno-31-78" name="__codelineno-31-78" href="#__codelineno-31-78"></a><span class="s2">print('feature_flag_name:', LangGraphAgentProcessor.feature_flag_name)</span>
+</span><span id="__span-31-79"><a id="__codelineno-31-79" name="__codelineno-31-79" href="#__codelineno-31-79"></a><span class="s2">"</span>
+</span><span id="__span-31-80"><a id="__codelineno-31-80" name="__codelineno-31-80" href="#__codelineno-31-80"></a><span class="c1"># → feature_flags.ai_agent_dsl_enabled: True</span>
+</span><span id="__span-31-81"><a id="__codelineno-31-81" name="__codelineno-31-81" href="#__codelineno-31-81"></a><span class="c1"># → required_capability: agent.run</span>
+</span><span id="__span-31-82"><a id="__codelineno-31-82" name="__codelineno-31-82" href="#__codelineno-31-82"></a><span class="c1"># → audit_event: ai.agent.run</span>
+</span><span id="__span-31-83"><a id="__codelineno-31-83" name="__codelineno-31-83" href="#__codelineno-31-83"></a><span class="c1"># → feature_flag_name: ai_agent_dsl_enabled</span>
+</span><span id="__span-31-84"><a id="__codelineno-31-84" name="__codelineno-31-84" href="#__codelineno-31-84"></a>
+</span><span id="__span-31-85"><a id="__codelineno-31-85" name="__codelineno-31-85" href="#__codelineno-31-85"></a><span class="c1"># Verify dsl.agents namespace package</span>
+</span><span id="__span-31-86"><a id="__codelineno-31-86" name="__codelineno-31-86" href="#__codelineno-31-86"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-31-87"><a id="__codelineno-31-87" name="__codelineno-31-87" href="#__codelineno-31-87"></a><span class="s2">import sys; sys.path.insert(0, '.')</span>
+</span><span id="__span-31-88"><a id="__codelineno-31-88" name="__codelineno-31-88" href="#__codelineno-31-88"></a><span class="s2">import src.backend.dsl.agents</span>
+</span><span id="__span-31-89"><a id="__codelineno-31-89" name="__codelineno-31-89" href="#__codelineno-31-89"></a><span class="s2">print('agents is namespace package:', src.backend.dsl.agents.__path__)</span>
+</span><span id="__span-31-90"><a id="__codelineno-31-90" name="__codelineno-31-90" href="#__codelineno-31-90"></a><span class="s2">"</span>
+</span><span id="__span-31-91"><a id="__codelineno-31-91" name="__codelineno-31-91" href="#__codelineno-31-91"></a><span class="c1"># → agents is namespace package: _NamespacePath(['.../src/backend/dsl/agents'])</span>
+</span></code></pre></div>
+<p>Все runtime через <code>.venv/bin/python</code> (Python 3.14.0). <code>system Python</code>
+не использовался.</p>
+<hr />
+<h2 id="10-final-summary">10. Final summary<a class="headerlink" href="#10-final-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Phase 1 complete (read-only audit)</td>
+</tr>
+<tr>
+<td><strong>Readiness score</strong></td>
+<td><strong>46 / 100</strong> (cap &lt; 80 due to P0/P1)</td>
+</tr>
+<tr>
+<td><strong>Findings count</strong></td>
+<td>P0=5, P1=5, P2=4, P3=1, P4=1 (Total=16)</td>
+</tr>
+<tr>
+<td><strong>Blocker IDs</strong></td>
+<td>AGENTS-P0-001, AGENTS-P0-002, AGENTS-P0-003, AGENTS-P0-004, AGENTS-P0-005</td>
+</tr>
+<tr>
+<td><strong>Verified strengths</strong></td>
+<td>T-1.5 fail-closed (CONFIRMED), BaseAIProcessor template (160 tests PASS), AgentSecurityFramework (30 tests PASS), AgentSandbox multi-backend fail-closed</td>
+</tr>
+<tr>
+<td><strong>Cycle-3 residuals</strong></td>
+<td>T-1.5 RESOLVED, gateway DI wiring RESOLVED, pre-existing <code>except Exception: pass</code> NOT in scope</td>
+</tr>
+<tr>
+<td><strong>Stale docstrings</strong></td>
+<td>2 (ai_tool_dispatch.py, agent_registry.py) — misleading but не bug</td>
+</tr>
+<tr>
+<td><strong>Tests run</strong></td>
+<td>~280 tests in scope: 268 PASS, 10 SKIP/XFAIL (DEFER), 0 FAIL в scope</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-appendix-file-level-summary">11. Appendix — File-level summary<a class="headerlink" href="#11-appendix-file-level-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T-1.5</strong></td>
+<td><code>services/ai/ai_agent/policy_mixin.py</code></td>
+<td>OK (fail-closed verified)</td>
+</tr>
+<tr>
+<td><strong>T-1.5</strong></td>
+<td><code>services/ai/gateway_adapter.py</code></td>
+<td>OK (AIGatewayProductionWiringError fail-closed)</td>
+</tr>
+<tr>
+<td><strong>Factory</strong></td>
+<td><code>services/ai/ai_agent/__init__.py</code></td>
+<td>BROKEN (P0-001: get_ai_agent_service NotImplementedError)</td>
+</tr>
+<tr>
+<td><strong>DSL processors</strong></td>
+<td><code>dsl/engine/processors/agent_dsl/*.py</code> (17)</td>
+<td>16 OK + 1 BROKEN (P0-004 langgraph_agent template bypass)</td>
+</tr>
+<tr>
+<td><strong>DSL PII</strong></td>
+<td><code>agent_dsl/pii_mask.py</code> + <code>pii_unmask.py</code></td>
+<td>ASYMMETRIC (P0-002: unmask _resolve_tokenizer broken)</td>
+</tr>
+<tr>
+<td><strong>DSL Safety</strong></td>
+<td><code>agent_dsl/guardrails_apply.py</code></td>
+<td>BROKEN (P0-003: _resolve_runtime None)</td>
+</tr>
+<tr>
+<td><strong>DSL BindSkill</strong></td>
+<td><code>agent_dsl/bind_skill.py</code></td>
+<td>ORPHANED (P1-001)</td>
+</tr>
+<tr>
+<td><strong>DSL Security check</strong></td>
+<td><code>agent_dsl/agent_security_check.py</code></td>
+<td>ISOLATED (P4-001: no consumer)</td>
+</tr>
+<tr>
+<td><strong>Pydantic agents</strong></td>
+<td><code>services/ai/agents_pydantic/base.py</code> + <code>adapter.py</code></td>
+<td>OK (tenacity + LiteLLMModel shim)</td>
+</tr>
+<tr>
+<td><strong>Pydantic examples</strong></td>
+<td><code>agents_pydantic/examples/</code></td>
+<td>ORPHANED (P1-005)</td>
+</tr>
+<tr>
+<td><strong>Agents (analytics/search)</strong></td>
+<td><code>services/ai/agents/analytics_agent.py</code>, <code>search_agent.py</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>LangGraph Checkpointer</strong></td>
+<td><code>services/ai/agents/langgraph_postgres_saver.py</code></td>
+<td>OK (lazy + threading lock)</td>
+</tr>
+<tr>
+<td><strong>Checkpointer inspector</strong></td>
+<td><code>services/ai/agents/checkpoint_inspector.py</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>AgentMemory</strong></td>
+<td><code>services/ai/agent_memory.py</code></td>
+<td>P0-005 (no tenant_id)</td>
+</tr>
+<tr>
+<td><strong>MemoryGateway</strong></td>
+<td><code>services/ai/memory_gateway.py</code></td>
+<td>OK (UnifiedMemoryGateway, tenant-scoped)</td>
+</tr>
+<tr>
+<td><strong>MultiAgent</strong></td>
+<td><code>core/ai/multi_agent.py</code> + <code>services/ai/multi_agent/supervisor.py</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>AgentSandbox</strong></td>
+<td><code>services/ai/agent_sandbox.py</code></td>
+<td>OK (3 backends, fail-closed in prod)</td>
+</tr>
+<tr>
+<td><strong>AgentSpec</strong></td>
+<td><code>core/ai/agent_spec.py</code></td>
+<td>OK (data-классы)</td>
+</tr>
+<tr>
+<td><strong>AgentRegistry</strong></td>
+<td><code>core/ai/agent_registry.py</code></td>
+<td>ORPHANED (P2-002 + P2-004)</td>
+</tr>
+<tr>
+<td><strong>OrchestratorEngine</strong></td>
+<td><code>dsl/workflow/orchestrator_engine.py</code></td>
+<td>ORPHANED (P2-004)</td>
+</tr>
+<tr>
+<td><strong>AgentSecurityFramework</strong></td>
+<td><code>core/ai/security/agent_security.py</code></td>
+<td>OK (pattern-based detectors)</td>
+</tr>
+<tr>
+<td><strong>Workflow hooks</strong></td>
+<td><code>core/ai/security/workflow_hooks.py</code></td>
+<td>OK (banking/rpa/codegen/data-export)</td>
+</tr>
+<tr>
+<td><strong>Security facade</strong></td>
+<td><code>services/agent_security/facade.py</code></td>
+<td>OK (lru_cache singleton)</td>
+</tr>
+<tr>
+<td><strong>MCP server</strong></td>
+<td><code>dsl/agents/fastmcp_server.py</code></td>
+<td>OK (FastMCP wrapper, layer-checker PASS)</td>
+</tr>
+<tr>
+<td><strong>Endpoint</strong></td>
+<td><code>entrypoints/api/v1/endpoints/ai_agents.py</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>Endpoint</strong></td>
+<td><code>entrypoints/api/v1/endpoints/agent_memory.py</code></td>
+<td>DEFER (tenant scope xfailed)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

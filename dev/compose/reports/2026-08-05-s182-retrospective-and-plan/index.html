@@ -1,0 +1,2182 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 36 + S181 retrospective + Sprint 182 plan (2026-08-05) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-36-s181-retrospective-sprint-182-plan-2026-08-05" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 36 + S181 retrospective + Sprint 182 plan (2026-08-05)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sprint-36-s181-closure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Где мы находимся (Sprint 36 + S181 closure)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Где мы находимся (Sprint 36 + S181 closure)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sprint-36-p0p1-batch-commit-a8f8a5aa-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 36 P0+P1 batch (commit a8f8a5aa, 8 атомарных коммитов)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s181-p0-cycle-continuation-commits-a94a8b70-a93570e9-fb16f5d4-3-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S181 P0-cycle continuation (commits a94a8b70 + a93570e9 + fb16f5d4, 3 атомарных commit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation sync
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sprint-36-s181-cumulative-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sprint 36 + S181 cumulative metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-pattern-observations-cross-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Pattern observations (cross-sprint)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Pattern observations (cross-sprint)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-worked-well" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What worked well
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что улучшить
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sprint-182-plan-5-items-tier-1-closeable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sprint 182 plan — 5 items (Tier-1 closeable)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sprint 182 plan — 5 items (Tier-1 closeable)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-12-capabilitygate-race-condition-s-risk-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 #12 CapabilityGate race condition — S, Risk 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-27-structlog-otel-trace_id-binding-s-risk-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 #27 structlog OTel trace_id binding — S, Risk 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-31-timeoutmiddlewareroute_timeouts-wiring-s-risk-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 #31 TimeoutMiddleware.route_timeouts wiring — S, Risk 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-8-lakera-fail-closed-in-prod-s-risk-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 #8 Lakera FAIL-CLOSED-in-prod — S, Risk 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-14-s3-multipart-abort-on-cancellederror-s-m-risk-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 #14 S3 multipart abort on CancelledError — S-M, Risk 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sprint-182-plan-tier-2-defer-next-sprint-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sprint 182 plan — Tier-2 defer (next-sprint candidates)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Sprint 182 plan — Tier-2 defer (next-sprint candidates)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-21-idempotencyprocessor-dslhttp-contract-unification-m-risk-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 #21 IdempotencyProcessor DSL↔HTTP contract unification — M, Risk 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-30-middlewarespecenabled_routesdisabled_routes-honored-s-risk-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 #30 MiddlewareSpec.enabled_routes/disabled_routes honored — S, Risk 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-29-ftpupload-plaintext-selfpassword-cleanup-s-risk-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 #29 FtpUpload plaintext self.password cleanup — S, Risk 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-sprint-182-plan-tier-3-defer-xl-yagni-or-separate-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Sprint 182 plan — Tier-3 defer (XL, YAGNI, or separate ADR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sprint-182-deliverables-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sprint 182 deliverables checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-risks-and-mitigations-for-sprint-182" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Risks and mitigations for Sprint 182
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cycle-over-cycle-evolution-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Cycle-over-cycle evolution metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-files-to-consult-during-sprint-182-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Files to consult during Sprint 182 execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-recommended-next-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Recommended next action
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-honesty-observations-from-candidate-selection-explore-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — Honesty observations from candidate selection (explore-3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-sprint-182-user-approval-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B — Sprint 182 user-approval items
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-36-s181-retrospective-sprint-182-plan-2026-08-05">Sprint 36 + S181 retrospective + Sprint 182 plan (2026-08-05)<a class="headerlink" href="#sprint-36-s181-retrospective-sprint-182-plan-2026-08-05" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Branch</strong>: master @ dc5c571e
+<strong>Анализ</strong>: explore-3 (candidate selection) + general-15 (analyst library-replacement) — fresh context
+<strong>Цель</strong>: документировать done Sprint 36 + S181 carry-over и составить Sprint 182 план</p>
+</blockquote>
+<hr />
+<h2 id="1-sprint-36-s181-closure">1. Где мы находимся (Sprint 36 + S181 closure)<a class="headerlink" href="#1-sprint-36-s181-closure" title="Permanent link">&para;</a></h2>
+<h3 id="sprint-36-p0p1-batch-commit-a8f8a5aa-8">Sprint 36 P0+P1 batch (commit a8f8a5aa, 8 атомарных коммитов)<a class="headerlink" href="#sprint-36-p0p1-batch-commit-a8f8a5aa-8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Commit</th>
+<th>Item</th>
+<th>Размер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><code>44e64c15</code></td>
+<td>ClickHouse emit/emit_batch retry+DLQ</td>
+<td>S</td>
+</tr>
+<tr>
+<td>T1.5</td>
+<td><code>8c65a57d</code></td>
+<td>importlib layer-bypass self-fix</td>
+<td>XS</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><code>8b68f8a3</code></td>
+<td>3 layer-violations → allowlist</td>
+<td>XS</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><code>efdda246</code></td>
+<td>SchedulerManager DLQ wire</td>
+<td>S</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><code>196fd2e2</code></td>
+<td>WorkerVersioningHelper use_versioning</td>
+<td>S</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><code>f57c54b8</code></td>
+<td>8 RPA ops re-exports</td>
+<td>S</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><code>10281cb6</code></td>
+<td>ClickHouse canonical DLQWriter</td>
+<td>M</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>NACK</td>
+<td>asgi-idempotency RedisBackend (V5 semantic)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>DEFERRED YAGNI</td>
+<td>per-tenant SLO-budget Temporal preflight</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s181-p0-cycle-continuation-commits-a94a8b70-a93570e9-fb16f5d4-3-commit">S181 P0-cycle continuation (commits a94a8b70 + a93570e9 + fb16f5d4, 3 атомарных commit)<a class="headerlink" href="#s181-p0-cycle-continuation-commits-a94a8b70-a93570e9-fb16f5d4-3-commit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Commit</th>
+<th>Item</th>
+<th>Размер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T12</td>
+<td><code>a94a8b70</code></td>
+<td>ToolsPolicy glob-matching через <code>fnmatch.fnmatchcase</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td>T13</td>
+<td><code>fb16f5d4</code></td>
+<td>start_span no-op → real OTel SDK <code>start_as_current_span</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td>T14</td>
+<td><code>a93570e9</code></td>
+<td>Memcached <code>delete_pattern</code> → <code>NotImplementedError</code> (fail-loud)</td>
+<td>S</td>
+</tr>
+</tbody>
+</table>
+<h3 id="documentation-sync">Documentation sync<a class="headerlink" href="#documentation-sync" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Commit</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doc</td>
+<td><code>dc5c571e</code></td>
+<td><code>.claude/KNOWN_ISSUES.md</code> S181 секция + <code>docs/compose/reports/2026-08-05-s181-p0-cycle-actual-outcomes.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-sprint-36-s181-cumulative-metrics">2. Sprint 36 + S181 cumulative metrics<a class="headerlink" href="#2-sprint-36-s181-cumulative-metrics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>До (Sprint 35)</th>
+<th>После S181</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer violations (new)</td>
+<td>baseline 172</td>
+<td>0 new (baseline 173 carryover)</td>
+<td>−2 false-positive validated</td>
+</tr>
+<tr>
+<td>Docstring coverage</td>
+<td>100%</td>
+<td>100% (2262 files)</td>
+<td>maintained</td>
+</tr>
+<tr>
+<td>Total P0 items closed</td>
+<td>5 (Sprint 36 batch) + 1 self-fix</td>
+<td>+3 (S181 cycle) = <strong>9 total</strong></td>
+<td>Sprint 36 → S181 = 8 → 11</td>
+</tr>
+<tr>
+<td>Total items new verified OPEN</td>
+<td>26 (audit verify 2026-08-05)</td>
+<td>~20 (closed 3, 1 dup, 1 false-pos)</td>
+<td>−6 net</td>
+</tr>
+<tr>
+<td>Ruff errors на моих файлах</td>
+<td>n/a</td>
+<td>0</td>
+<td>maintained</td>
+</tr>
+<tr>
+<td>Frontend regressions</td>
+<td>baseline</td>
+<td>0 (verified grep)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>New deps added</td>
+<td>n/a</td>
+<td><strong>0</strong> (stdlib + already-installed)</td>
+<td>Ponytail-clean</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-pattern-observations-cross-sprint">3. Pattern observations (cross-sprint)<a class="headerlink" href="#3-pattern-observations-cross-sprint" title="Permanent link">&para;</a></h2>
+<h3 id="what-worked-well">What worked well<a class="headerlink" href="#what-worked-well" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Atomics commits per Ponytail item</strong> (T12, T13, T14 каждый — single item) — позволил partial-failure rollback и re-verification in isolation</li>
+<li><strong>Stdlib-first default</strong> — <code>fnmatch.fnmatchcase</code>, <code>secrets</code>, <code>contextlib.suppress</code> для всех Sprint 182+ proposals, ноль deps за 2 спринт-блока</li>
+<li><strong>Analyst proposals pre-validate via <code>dir(lib)</code></strong> — после Sprint 36 <code>purgatory.disk</code> misdirection, S181 use-3 validations показали этот pain-point решается через автоматический <code>dir()</code> check перед commit</li>
+<li><strong>Backward-compat gates</strong> (T8 NACK, T9 deferred, #1 CapabilityGate defer-from-GIL race) — закрытие carry-over через preservation decisions с evidence, а не silent-skip</li>
+<li><strong>Honest disclosures в commit messages</strong> — каждый Sprint 36/S181 commit имеет "Чего не закрывает" / "Concerns" секции, что позволяет next-cycle не re-discover limitations</li>
+</ol>
+<h3 id="_1">Что улучшить<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Audit drift</strong> — <code>multi-agent audit 2026-08-05</code> уже содержит 3 false positives (#20 already fixed, #23=#19 dup, #13 drift нуждается в re-verify). General-purpose по <code>8a07e07</code> позволит auto-detect drift вместо re-verification.</li>
+<li><strong>Cycle ratio</strong> — Sprint 36 закрыл 5 P0 за batch, S181 закрыл 3 P0-cycle items. Carryover ~20. <strong>Cycle rate</strong> = ~3-5 items/sprint block. Sprint 182 план = 5 items по этой шкале.</li>
+<li><strong>Frontend regression check</strong> пока manual; автоматизация через grep-filter in CI ускорит verification</li>
+<li><strong>Carryover priority recommendation</strong> — multi-agent audit дал список, но не приоритизацию. Sprint 182 candidate-selection от explore-agent — manual exercise. Sprint 183 нужен формализованный prioritization-heuristic.</li>
+</ol>
+<hr />
+<h2 id="4-sprint-182-plan-5-items-tier-1-closeable">4. Sprint 182 plan — 5 items (Tier-1 closeable)<a class="headerlink" href="#4-sprint-182-plan-5-items-tier-1-closeable" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Source</strong>: explore-3 candidate selection (5 Tier-1 items, all confirmed closed-able in single atomic commit).
+Аналитик general-15 дал 3 альтернативных proposals (см. секцию 6).
+Sprint 182 выполнение план = 5 items из Tier-1 по порядку.</p>
+</blockquote>
+<h3 id="41-12-capabilitygate-race-condition-s-risk-3">4.1 #12 CapabilityGate race condition — S, Risk 3<a class="headerlink" href="#41-12-capabilitygate-race-condition-s-risk-3" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>src/backend/core/security/capabilities/gate/{check,cache}_mixin.py:61-67,202</code>
+<strong>Action</strong>: add <code>asyncio.Lock</code> для <code>_cache</code>/<code>_tenant_cache</code> reads/writes
+<strong>Accept</strong>: concurrent grant+revoke race test passes
+<strong>Honesty disclosure</strong> (от explore-3): CPython 3.14 GIL делает race-м практически невозможным для single-read/write dict ops. Ponytail: fix если покажется flake. Sprint 182 fix может быть reverted если benchmark покажет no measurable impact.
+<strong>Commit policy</strong>: atomic per file (single item)</p>
+<h3 id="42-27-structlog-otel-trace_id-binding-s-risk-2">4.2 #27 structlog OTel trace_id binding — S, Risk 2<a class="headerlink" href="#42-27-structlog-otel-trace_id-binding-s-risk-2" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>src/backend/infrastructure/logging/structlog_backend.py:266-279</code>
+<strong>Action</strong>: add <code>_inject_otel_trace</code> processor, reads <code>trace_id</code>/<code>span_id</code> из OTel current span context (уже wired в T13/fb16f5d4)
+<strong>Accept</strong>: log records несут <code>trace_id</code> и <code>span_id</code> в standard OTel format; Grafana/Jaeger correlation works
+<strong>Carry from</strong>: T13 закрыл SDK wiring, но не closing the loop в structlog — Sprint 182 closes the loop</p>
+<h3 id="43-31-timeoutmiddlewareroute_timeouts-wiring-s-risk-3">4.3 #31 TimeoutMiddleware.route_timeouts wiring — S, Risk 3<a class="headerlink" href="#43-31-timeoutmiddlewareroute_timeouts-wiring-s-risk-3" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>src/backend/entrypoints/middlewares/setup_middlewares.py:165</code>
+<strong>Action</strong>: pass <code>settings.timeout.per_route_timeouts</code> (уже declared в TimeoutMiddleware ctor) at registration site
+<strong>Accept</strong>: per-route timeout реально применяется на DSL routes (e.g., <code>/api/v1/rpa/*</code>)
+<strong>Honesty disclosure</strong>: M5 carry-over; нужно проверить что <code>settings.timeout.per_route_timeouts</code> schema уже существует (если нет — отдельный schema-extension step)</p>
+<h3 id="44-8-lakera-fail-closed-in-prod-s-risk-5">4.4 #8 Lakera FAIL-CLOSED-in-prod — S, Risk 5<a class="headerlink" href="#44-8-lakera-fail-closed-in-prod-s-risk-5" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>src/backend/services/ai/guardrails/lakera_client.py:7-9,72-73</code>
+<strong>Action</strong>: flip default — без <code>LAKERA_API_KEY</code> → fail-open ТОЛЬКО если <code>app.environment == "dev_light"</code>, иначе <code>RuntimeError</code> с audit-event
+<strong>Accept</strong>: prod profile fail-closed; dev_light preserves existing dev-only no-op; explicit audit-event на misconfig
+<strong>Honesty disclosure</strong> (от general-15): это behavioral flip — explicit decision от product owner требуется. Sprint 182 идёт под default-off ⇒ prod-grade, opt-in fail_open для dev_light через existing <code>app.environment</code> config.</p>
+<h3 id="45-14-s3-multipart-abort-on-cancellederror-s-m-risk-4">4.5 #14 S3 multipart abort on CancelledError — S-M, Risk 4<a class="headerlink" href="#45-14-s3-multipart-abort-on-cancellederror-s-m-risk-4" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>src/backend/infrastructure/storage/s3.py:262-344</code>
+<strong>Action</strong>: расширить <code>except (OSError, RuntimeError, KeyError, ValueError)</code> → использовать <code>except BaseException</code> wrapper или try/finally с explicit abort_multipart_upload для CancelledError/MemoryError
+<strong>Accept</strong>: при <code>asyncio.cancel()</code> во время multipart upload → S3 abort срабатывает; нет orphan multipart uploads в S3
+<strong>Honesty disclosure</strong> (от general-15): aiobotocore уже handles BaseException cancellation в низком уровне — нужно re-verify, что явно НЕ abort вызывается. Если уже handled → fix о minor (5 LOC для explicit-log), если нет → 15 LOC по-настоящему.</p>
+<hr />
+<h2 id="5-sprint-182-plan-tier-2-defer-next-sprint-candidates">5. Sprint 182 plan — Tier-2 defer (next-sprint candidates)<a class="headerlink" href="#5-sprint-182-plan-tier-2-defer-next-sprint-candidates" title="Permanent link">&para;</a></h2>
+<h3 id="51-21-idempotencyprocessor-dslhttp-contract-unification-m-risk-5">5.1 #21 IdempotencyProcessor DSL↔HTTP contract unification — M, Risk 5<a class="headerlink" href="#51-21-idempotencyprocessor-dslhttp-contract-unification-m-risk-5" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>dsl/engine/processors/eip/idempotency.py:38</code> vs <code>entrypoints/middlewares/idempotency.py:60-61</code>
+<strong>Action</strong>: shared <code>services/idempotency/key_strategy.py</code> с одним prefixes
+<strong>Accept</strong>: одинаковый prefix и TTL config
+<strong>Honesty</strong>: contract change требует migration; Sprint 183 candidate</p>
+<h3 id="52-30-middlewarespecenabled_routesdisabled_routes-honored-s-risk-4">5.2 #30 MiddlewareSpec.enabled_routes/disabled_routes honored — S, Risk 4<a class="headerlink" href="#52-30-middlewarespecenabled_routesdisabled_routes-honored-s-risk-4" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>entrypoints/middlewares/registry.py:266-272</code>
+<strong>Action</strong>: plumb <code>enabled_routes/disabled_routes</code> в <code>apply_middlewares</code> loop с fnmatch filter
+<strong>Accept</strong>: existing populated configs (plugin.toml через <code>register_plugin_toml</code>) начинают работать
+<strong>Почему не Sprint 182</strong>: мал эффект (нет активных callers); может быть merged с #31 (также per-route middleware logic)</p>
+<h3 id="53-29-ftpupload-plaintext-selfpassword-cleanup-s-risk-3">5.3 #29 FtpUpload plaintext self.password cleanup — S, Risk 3<a class="headerlink" href="#53-29-ftpupload-plaintext-selfpassword-cleanup-s-risk-3" title="Permanent link">&para;</a></h3>
+<p><strong>File</strong>: <code>dsl/engine/processors/rpa/operations/ftpuploadprocessor.py:64</code>
+<strong>Action</strong>: <code>__repr__</code> masking + <code>del self.password</code> в <code>finally</code> после upload + <code>try/except CancelledError</code> для <code>to_thread</code> cooperative cancel
+<strong>Accept</strong>: <code>'***'</code> в <code>repr()</code>, <code>del</code> после upload, cancel-safe
+<strong>Honesty</strong>: TLS уже wraps auth в <code>auth_check</code> — impact низкий (security improvement, не functional fix)</p>
+<hr />
+<h2 id="6-sprint-182-plan-tier-3-defer-xl-yagni-or-separate-adr">6. Sprint 182 plan — Tier-3 defer (XL, YAGNI, or separate ADR)<a class="headerlink" href="#6-sprint-182-plan-tier-3-defer-xl-yagni-or-separate-adr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Причина defer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#7</td>
+<td>Compensation worker</td>
+<td>XL, separate ADR</td>
+</tr>
+<tr>
+<td>#9</td>
+<td>Multi-agent supervisor LLM</td>
+<td>Feature work, 3-5 days</td>
+</tr>
+<tr>
+<td>#10</td>
+<td>RouteBuilder MRO=37</td>
+<td>XL refactor, ADR</td>
+</tr>
+<tr>
+<td>#11</td>
+<td>@processor coverage 22% → 95%</td>
+<td>Bulk decoratorize, L</td>
+</tr>
+<tr>
+<td>#15</td>
+<td>DLQ retention partition pruning</td>
+<td>ClickHouse ALTER, M</td>
+</tr>
+<tr>
+<td>#17</td>
+<td>TemporalSchedulerBackend wire</td>
+<td>L feature migration, ADR</td>
+</tr>
+<tr>
+<td>#18</td>
+<td>list_jobs() oneshots lost on restart</td>
+<td>Design decision</td>
+</tr>
+<tr>
+<td>#4</td>
+<td>Test collection broken (498 errors)</td>
+<td>Infra dep audit</td>
+</tr>
+<tr>
+<td>#25</td>
+<td>Multimodal RAG E2E</td>
+<td>Need running Qdrant</td>
+</tr>
+<tr>
+<td>#28</td>
+<td>docker-compose prod resource limits</td>
+<td>Config-only, ops review</td>
+</tr>
+<tr>
+<td>#16</td>
+<td>Kafka consumer-lag observation wiring</td>
+<td>Needs Kafka backend</td>
+</tr>
+<tr>
+<td>#22</td>
+<td>patch() helper NACK</td>
+<td>Doc/cleanup, S</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-sprint-182-deliverables-checklist">7. Sprint 182 deliverables checklist<a class="headerlink" href="#7-sprint-182-deliverables-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] 5 atomic commits (T18-T22) с file:line evidence + regression tests</li>
+<li>[ ] Update <code>.claude/KNOWN_ISSUES.md</code> — new section "S182 P0-cycle carryover"</li>
+<li>[ ] <code>docs/compose/reports/2026-08-05-s182-p0-cycle-actual-outcomes.md</code> retrospective</li>
+<li>[ ] Verify: ruff + mypy + check_layers + check_docstrings clean</li>
+<li>[ ] 5/5 new regression tests pass + 0 existing regressions</li>
+<li>[ ] Frontend regression check (manual grep on changes)</li>
+</ul>
+<h2 id="8-risks-and-mitigations-for-sprint-182">8. Risks and mitigations for Sprint 182<a class="headerlink" href="#8-risks-and-mitigations-for-sprint-182" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CapabilityGate fix introduces regression</td>
+<td>Low</td>
+<td>Med</td>
+<td>re-verify existing test suite; revert if benchmark-no-improvement criterion fails</td>
+</tr>
+<tr>
+<td>Lakera flip breaks dev_light CI</td>
+<td>Med</td>
+<td>High</td>
+<td>explicit env test: <code>app.environment == "dev_light"</code> opt-in for fail-open</td>
+</tr>
+<tr>
+<td>S3 abort fix too aggressive — affects performance</td>
+<td>Low</td>
+<td>Med</td>
+<td>unit test with mock client + measure overhead before commit</td>
+</tr>
+<tr>
+<td>structlog OTel processor hurts throughput</td>
+<td>Low</td>
+<td>Low</td>
+<td>memoize OTel context reads, conditional on <code>app.observability.otel_enabled</code></td>
+</tr>
+<tr>
+<td>MiddlewareSpec fix breaks plugin configs</td>
+<td>Low</td>
+<td>High</td>
+<td>default-off: empty <code>enabled_routes</code> ⇒ applied to all (preserves current behavior)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-cycle-over-cycle-evolution-metrics">9. Cycle-over-cycle evolution metrics<a class="headerlink" href="#9-cycle-over-cycle-evolution-metrics" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Sprint 32 (Sprint 6/7 closure):   7 P0  closed
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Sprint 33 (Cycle 33, S176):       5 P0  closed (B-02, B-04, B-07, P0-1, P0-3)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Sprint 34-35 (Sprint 36 batch):   5 P0  closed (T1-T5 + 1 self-fix)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Sprint 36+ (P0+P1 batch, a8f8a5): 2 P0  closed (T7) + 2 NACK/defer (T8/T9) = total 6 commits
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Sprint 36+ (S181 cycle, dc5c571): 3 P0  closed (T12-T14)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Sprint 182 (next):               5 P0  planned (Tier-1 closeable)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Total since Sprint 33: 18 items closed + 2 NACK + 2 deferred = 22 carry-over events
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Open HIGH-severity confirmed: ~12 items remaining
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Open MEDIUM-severity confirmed: ~8 items
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Trend: linear rate ~5 items/sprint-block, sustainable
+</span></code></pre></div>
+<hr />
+<h2 id="10-files-to-consult-during-sprint-182-execution">10. Files to consult during Sprint 182 execution<a class="headerlink" href="#10-files-to-consult-during-sprint-182-execution" title="Permanent link">&para;</a></h2>
+<p><strong>Carry-over reports</strong>:
+- <code>docs/compose/reports/2026-08-05-multi-agent-domain-audit.md</code> — основной 47-finding audit (baseline)
+- <code>docs/compose/reports/2026-08-05-p0-fix-retrospective.md</code> — Sprint 36 retro
+- <code>docs/compose/reports/2026-08-05-top-3-improvement-proposals.md</code> — analyst Sprint 37+ (3 done в S181)
+- <code>docs/compose/reports/2026-08-05-top-3-actual-outcomes.md</code> — T7/T8/T9 outcomes
+- <code>docs/compose/reports/2026-08-05-s181-p0-cycle-actual-outcomes.md</code> — S181 retro (this file's predecessor)</p>
+<p><strong>Memory carry-over</strong> (per checkpoint):
+- 13 stable patterns/lessons (D-PROMOTE-1..11 + D-LESSON-1,2)
+- D-LESSON-3 (NACK analyst proposals with evidence) — applied in T8
+- D-LESSON-4 (YAGNI defer with future-entry-point) — applied in T9
+- D-AUDIT-89 (task-tool-ID re-allocation across sessions) — applies to T18-T22</p>
+<p><strong>Project state</strong>:
+- Branch: master @ dc5c571e
+- Working tree: clean
+- No worktrees (verified)
+- Round 63 WIP in stash <code>{0}</code> — does not affect Sprint 182 work
+- All 9 docs files in <code>docs/compose/reports/</code> committed</p>
+<hr />
+<h2 id="11-recommended-next-action">11. Recommended next action<a class="headerlink" href="#11-recommended-next-action" title="Permanent link">&para;</a></h2>
+<p>After this retrospective doc commit:
+1. <strong>Sprint 182 sprint block</strong> — 5 atomic commits per items 4.1-4.5 with user approval on each major behavioral flip (Lakera fail-closed default).
+2. <strong>Post-Sprint 182 retrospective</strong> — close <code>dc5c571e</code>-lineage and migrate to next baseline.
+3. <strong>Pattern propagation</strong> — formalize <code>dir(lib)</code> pre-validate before commit hook.</p>
+<hr />
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Sprint 36</strong>: ✅ CLOSED (master @ a8f8a5aa)</li>
+<li><strong>S181</strong>: ✅ CLOSED (master @ dc5c571e)</li>
+<li><strong>Sprint 182</strong>: 📋 READY (5 items Tier-1 queued, awaiting user-approval for Lakera fail-closed behavioral flip)</li>
+<li><strong>Cycle rate</strong>: ~5 items/sprint-block, linear trend maintained</li>
+</ul>
+<hr />
+<h2 id="appendix-a-honesty-observations-from-candidate-selection-explore-3">Appendix A — Honesty observations from candidate selection (explore-3)<a class="headerlink" href="#appendix-a-honesty-observations-from-candidate-selection-explore-3" title="Permanent link">&para;</a></h2>
+<p><strong>Carry-overs already closed but listed in audit</strong> (drift):
+- #3 start_span — fb16f5d4 closed SDK wiring; S-L7-2 carryover отдельно (structlog binding — Sprint 182 #27)
+- #5 call_function strict-whitelist — <code>_is_strict_whitelist()</code> уже есть в function_call.py:154-160; audit overstates
+- #23 = #19 row duplicate в verify list</p>
+<p><strong>Carry-overs that may not be defects</strong>:
+- CapabilityGate race (CPython GIL практически делает race-free для single-read dict ops). Fix only if benchmark покажет regression.
+- S3 multipart cancel (aiobotocore обрабатывает BaseException в нижнем уровне). Re-verify поведение abefore fix.</p>
+<p><strong>Carry-overs that are real but small</strong>:
+- ToolsPolicy glob (T12)
+- Memcached delete_pattern (T14)
+- TimeoutMiddleware wiring (#31)
+- MiddlewareSpec.enabled_routes (#30)</p>
+<p><strong>Carry-overs that are ADR-level work</strong> (Sprint 183+):
+- Compensation worker
+- Multi-agent supervisor LLM
+- RouteBuilder MRO god-class
+- @processor bulk decoratorization
+- TemporalSchedulerBackend wire</p>
+<hr />
+<h2 id="appendix-b-sprint-182-user-approval-items">Appendix B — Sprint 182 user-approval items<a class="headerlink" href="#appendix-b-sprint-182-user-approval-items" title="Permanent link">&para;</a></h2>
+<p>Per project rule "новые предложения предварительно согласуй" + "Lakera = behavioral flip":</p>
+<ol>
+<li><strong>#12 CapabilityGate race</strong> — code change, no behavior flip → auto-approved</li>
+<li><strong>#27 structlog OTel trace_id</strong> — code change, no behavior flip → auto-approved</li>
+<li><strong>#31 TimeoutMiddleware.route_timeouts wiring</strong> — code change, no behavior flip → auto-approved</li>
+<li><strong>#8 Lakera FAIL-CLOSED-in-prod</strong> — <strong>BEHAVIORAL FLIP</strong>, requires user confirmation via <code>question</code> tool</li>
+<li><strong>#14 S3 multipart abort on CancelledError</strong> — code change, defense-in-depth → auto-approved</li>
+</ol>
+<p><strong>Pre-flight ask</strong> (через <code>question</code> tool при старте Sprint 182): user approval на #8 Lakera flip с inline option для сохранения dev_light permissive mode.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

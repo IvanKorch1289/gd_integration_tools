@@ -1,0 +1,2714 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Phase 5 — Architect Review (cycle-7, 6 architectural fixes) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-5-architect-review-cycle-7-6-architectural-fixes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase 5 — Architect Review (cycle-7, 6 architectural fixes)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-layer-check-1750-no-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 Layer-check (175/0 no-growth)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-docstring-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Docstring gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-security-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 Security allowlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-uvlock-s3py-blue_greensh-gateway_adapterpy128-129" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 uv.lock + s3.py + blue_green.sh + gateway_adapter.py:128-129
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-t-c7-01-config_audit-path-fix-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. T-C7-01 — config_audit path fix — FAIL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. T-C7-01 — config_audit path fix — FAIL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#developer-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-toolsconfig_auditpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 tools/config_audit.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action required
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-t-c7-02-orders_dsl-workflowbuilderthen-pass-verification-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. T-C7-02 — orders_dsl WorkflowBuilder.then() — PASS (verification only)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. T-C7-02 — orders_dsl WorkflowBuilder.then() — PASS (verification only)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#developer-claim_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-t-c7-03-scanfile-fail-closed-fail-critical-security-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. T-C7-03 — ScanFile fail-CLOSED — FAIL (CRITICAL SECURITY REGRESSION)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. T-C7-03 — ScanFile fail-CLOSED — FAIL (CRITICAL SECURITY REGRESSION)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#developer-claim_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cycle-7-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Семантическое разделение (cycle-7 fix)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Семантическое разделение (cycle-7 fix)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-diff-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Diff scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-tests-23-pass-scan_file-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tests — 23 PASS scan_file tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-critical-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding — CRITICAL FAIL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-required-blocker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action required (BLOCKER)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-t-c7-04-register_langgraph_checkpoint_activities-wired-pass-with-provenance-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. T-C7-04 — register_langgraph_checkpoint_activities wired — PASS (with provenance note)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. T-C7-04 — register_langgraph_checkpoint_activities wired — PASS (with provenance note)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#developer-claim_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-t-c7-05-text-rag-e2e-5-tests-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. T-C7-05 — text-RAG E2E 5 tests — PASS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. T-C7-05 — text-RAG E2E 5 tests — PASS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#developer-claim_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-t-c7-06-0-ragcacheprewarmer-references-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. T-C7-06 — 0 RagCachePrewarmer references — PASS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. T-C7-06 — 0 RagCachePrewarmer references — PASS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#developer-claim_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-forbidden-files-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Forbidden files integrity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-cycle-7-squash-commit-integrity-39af04a7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Cycle-7 squash commit integrity (39af04a7)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-unresolved-items-fail-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Unresolved items (FAIL list)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-honest-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Honest verdict
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Honest verdict">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What passes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-5-architect-review-cycle-7-6-architectural-fixes">Phase 5 — Architect Review (cycle-7, 6 architectural fixes)<a class="headerlink" href="#phase-5-architect-review-cycle-7-6-architectural-fixes" title="Permanent link">&para;</a></h1>
+<p><strong>Reviewer</strong>: independent architect (cycle-7 phase-5)
+<strong>Date</strong>: 2026-08-07
+<strong>Scope</strong>: Phase-4 artifacts cycle-7 commits <code>e3d9c93b</code>, <code>c2a0759c</code>, <code>39af04a7</code> (squash)
+<strong>Verdict</strong>: <strong>FAIL</strong> — 2 of 6 claimed fixes have NO source-code evidence in the cycle-7
+commit; developer reports for D-AUDIT-701 and D-AUDIT-703 describe work that was
+NOT actually applied. T-C7-03 (ScanFile fail-CLOSED) is a security regression
+that remains unfixed.</p>
+<hr />
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>python tools/check_layers.py --root src</code> — 175/0 no-growth</td>
+<td><strong>PASS</strong> (2278 files, 0 new, 175 legacy)</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>make check-docstrings MAX_ALLOWED=0</code></td>
+<td>PASS (0 missing)</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>.security/pip-audit-allowlist.txt</code> CVE/GHSA/PYSEC count</td>
+<td>PASS (27)</td>
+</tr>
+<tr>
+<td>T-C7-01</td>
+<td>config_audit / codegen_settings path → <code>src/backend/core/config/</code></td>
+<td><strong>FAIL</strong> — files NOT modified, runtime still "Discovered 0 settings classes"</td>
+</tr>
+<tr>
+<td>T-C7-02</td>
+<td>orders_dsl <code>WorkflowBuilder.then()</code> works</td>
+<td>PASS (verification claim true; no source change was needed)</td>
+</tr>
+<tr>
+<td>T-C7-03</td>
+<td>ScanFile fail-OPEN → fail-CLOSED on <code>on_threat=warn</code> + backend unavailable</td>
+<td><strong>FAIL</strong> — source unchanged, test NOT renamed, FAIL-OPEN behavior preserved</td>
+</tr>
+<tr>
+<td>T-C7-04</td>
+<td><code>register_langgraph_checkpoint_activities</code> wired in production lifespan</td>
+<td>PASS (wiring present; source change was in <code>c2a0759c</code>/D-A8-03, not cycle-7; new test file <code>test_d_audit_704_activity_bridge_wired.py</code> added in <code>39af04a7</code>, 9/9 PASS)</td>
+</tr>
+<tr>
+<td>T-C7-05</td>
+<td>text-RAG E2E (5 tests)</td>
+<td><strong>PASS</strong> — <code>tests/e2e/test_text_rag_e2e.py</code> collected 5 items, all PASS</td>
+</tr>
+<tr>
+<td>T-C7-06</td>
+<td>0 <code>RagCachePrewarmer</code> / <code>rag_cache_prewarmer</code> references</td>
+<td><strong>PASS</strong> — 0 in src/, extensions/, routes/, tests/; module deleted (<code>ModuleNotFoundError</code>); docstring in <code>rag_query_stats.py</code> cleaned in <code>e3d9c93b</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>FINAL: FAIL</strong> — D-AUDIT-701 and D-AUDIT-703 are unverified claims. D-AUDIT-703 is
+a security regression that must be fixed before promotion.</p>
+<hr />
+<h2 id="environment">Environment<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Python interpreter</strong>: <code>.venv/bin/python</code> → <code>Python 3.14.0</code> (cpython-3.14-linux-x86_64-gnu)</li>
+<li><strong>Working dir</strong>: <code>/home/user/dev/gd_integration_tools</code></li>
+<li><strong>Commits reviewed</strong>: <code>e3d9c93b</code>, <code>c2a0759c</code>, <code>39af04a7</code> (squash of all cycle-7 work)</li>
+<li><strong>Touched files in cycle-7 squash <code>39af04a7</code></strong> (per <code>git show --stat</code>):</li>
+<li>1 source: <code>src/backend/services/ai/model_registry/mlflow_backend.py</code> (+14/-2; D-A1-04 from cycle 30, NOT cycle-7 task)</li>
+<li>1 new test: <code>tests/e2e/test_text_rag_e2e.py</code> (+508, T-C7-05)</li>
+<li>1 new test: <code>tests/workflow/test_d_audit_704_activity_bridge_wired.py</code> (+317, T-C7-04)</li>
+<li>7 unrelated tests bundled (auth/saml, msgpack_rce, admin_cron, hitl, agent_memory, etc.)</li>
+<li><strong>Reviewer did NOT</strong> modify source, lockfile, allowlist, s3.py, blue_green,
+  gateway_adapter.py:128-129, or any pre-existing residual — only this report.</li>
+</ul>
+<hr />
+<h2 id="0-gates">0. Gates<a class="headerlink" href="#0-gates" title="Permanent link">&para;</a></h2>
+<h3 id="01-layer-check-1750-no-growth">0.1 Layer-check (175/0 no-growth)<a class="headerlink" href="#01-layer-check-1750-no-growth" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span></code></pre></div>
+<p>Output:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Нарушений: 0 новых  (файлов: 2278; baseline: 175 legacy)
+</span></code></pre></div></p>
+<p>Exit code: <code>0</code>. Allowlist has 175 legacy entries (<code>grep -v '^#' tools/check_layers_allowlist.txt | grep -v '^$' | wc -l = 175</code>).</p>
+<p>Matches developer claim exactly. <strong>PASS</strong>.</p>
+<h3 id="02-docstring-gate">0.2 Docstring gate<a class="headerlink" href="#02-docstring-gate" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w"> </span>--max-allowed<span class="w"> </span><span class="m">0</span>
+</span></code></pre></div>
+<p>Output:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Total: 0 missing docstrings in 0 files
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Files scanned: 2278
+</span></code></pre></div></p>
+<p>Exit code: <code>0</code>. <strong>PASS</strong>.</p>
+<h3 id="03-security-allowlist">0.3 Security allowlist<a class="headerlink" href="#03-security-allowlist" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s1">'^CVE-|^GHSA-|^PYSEC-'</span><span class="w"> </span>.security/pip-audit-allowlist.txt
+</span></code></pre></div>
+<p>Output: <code>27</code>. Matches developer claim. <strong>PASS</strong>.</p>
+<h3 id="04-uvlock-s3py-blue_greensh-gateway_adapterpy128-129">0.4 uv.lock + s3.py + blue_green.sh + gateway_adapter.py:128-129<a class="headerlink" href="#04-uvlock-s3py-blue_greensh-gateway_adapterpy128-129" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--<span class="w"> </span>uv.lock<span class="w"> </span>src/backend/infrastructure/storage/s3.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">                              </span>tools/blue_green.sh<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">                              </span>tests/unit/tools/test_blue_green_switch.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">                              </span>src/backend/services/ai/gateway_adapter.py
+</span></code></pre></div>
+<p>Output: empty (all UNTOUCHED). <strong>PASS</strong>.</p>
+<hr />
+<h2 id="1-t-c7-01-config_audit-path-fix-fail">1. T-C7-01 — config_audit path fix — <strong>FAIL</strong><a class="headerlink" href="#1-t-c7-01-config_audit-path-fix-fail" title="Permanent link">&para;</a></h2>
+<h3 id="developer-claim">Developer claim<a class="headerlink" href="#developer-claim" title="Permanent link">&para;</a></h3>
+<p>D-AUDIT-701-report.md (<code>cycle-7-D-AUDIT-701-report.md</code>):</p>
+<blockquote>
+<h3 id="21-toolsconfig_auditpy">2.1 <code>tools/config_audit.py</code><a class="headerlink" href="#21-toolsconfig_auditpy" title="Permanent link">&para;</a></h3>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gu">@@ -1,7 +1,7 @@</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="gd">-профиля) с моделями ``BaseSettingsWithLoader`` из ``src/core/config/``.</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="gi">+профиля) с моделями ``BaseSettingsWithLoader`` из ``src/backend/core/config/``.</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="gu">@@ -33,7 +33,8 @@ from typing import Any</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="gd">-CONFIG_DIR = ROOT / "src" / "core" / "config"</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="gi">+CONFIG_DIR = ROOT / "src" / "backend" / "core" / "config"</span>
+</span></code></pre></div>
+</blockquote>
+<p>Commit message claims <code>Discovered 69 settings classes (was 0 broken)</code> and <code>+8/-6 LOC</code>.</p>
+<h3 id="independent-verification">Independent verification<a class="headerlink" href="#independent-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"CONFIG_DIR\|src.*core.*config"</span><span class="w"> </span>tools/config_audit.py
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="m">4</span>:профиля<span class="o">)</span><span class="w"> </span>с<span class="w"> </span>моделями<span class="w"> </span><span class="sb">``</span>BaseSettingsWithLoader<span class="sb">``</span><span class="w"> </span>из<span class="w"> </span><span class="sb">``</span>src/core/config/<span class="sb">``</span>.
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="m">36</span>:CONFIG_DIR<span class="w"> </span><span class="o">=</span><span class="w"> </span>ROOT<span class="w"> </span>/<span class="w"> </span><span class="s2">"src"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"core"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"config"</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="m">456</span>:<span class="w">    </span><span class="nv">registry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>_parse_config_classes<span class="o">(</span>CONFIG_DIR<span class="o">)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="m">464</span>:<span class="w">        </span>f<span class="s2">"in {CONFIG_DIR.relative_to(ROOT)}; "</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"SERVICES_DIR\|SETTINGS_FILE\|INTEGRATION_BASE"</span><span class="w"> </span>tools/codegen_settings.py
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="m">62</span>:SERVICES_DIR<span class="w"> </span><span class="o">=</span><span class="w"> </span>ROOT<span class="w"> </span>/<span class="w"> </span><span class="s2">"src"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"core"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"config"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"services"</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="m">63</span>:SETTINGS_FILE<span class="w"> </span><span class="o">=</span><span class="w"> </span>ROOT<span class="w"> </span>/<span class="w"> </span><span class="s2">"src"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"core"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"config"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"settings.py"</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="m">64</span>:SERVICES_INIT<span class="w"> </span><span class="o">=</span><span class="w"> </span>SERVICES_DIR<span class="w"> </span>/<span class="w"> </span><span class="s2">"__init__.py"</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="m">65</span>:INTEGRATION_BASE<span class="w"> </span><span class="o">=</span><span class="w"> </span>ROOT<span class="w"> </span>/<span class="w"> </span><span class="s2">"src"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"core"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"config"</span><span class="w"> </span>/<span class="w"> </span><span class="s2">"integration_base.py"</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>$<span class="w"> </span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span>tools/config_audit.py<span class="w"> </span>tools/codegen_settings.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>120dd73b<span class="w"> </span>chore<span class="o">(</span>s178-wip-cleanup<span class="o">)</span>:<span class="w"> </span>смешанный<span class="w"> </span>commit<span class="w"> </span>предыдущей<span class="w"> </span>WIP<span class="w"> </span>+<span class="w"> </span>HITL-1<span class="w"> </span>closeout<span class="w"> </span><span class="o">(</span><span class="m">42</span><span class="w"> </span>файла,<span class="w"> </span>+1448/-4189<span class="w"> </span>LOC<span class="o">)</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>f32638e1<span class="w"> </span>docs<span class="o">(</span>s113-w5-closure<span class="o">)</span>:<span class="w"> </span>ADR-0199<span class="w"> </span>+<span class="w"> </span>CHANGELOG<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="w"> </span>atomic<span class="w"> </span>commits,<span class="w"> </span><span class="m">0</span><span class="w"> </span>NEW<span class="w"> </span>tests,<span class="w"> </span>score<span class="w"> </span><span class="m">9</span>.8<span class="w"> </span>→<span class="w"> </span><span class="m">9</span>.8<span class="o">)</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>39af04a7<span class="w"> </span>--<span class="w"> </span>tools/config_audit.py<span class="w"> </span>tools/codegen_settings.py
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="c1"># (no output — files NOT in commit)</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>tools/config_audit.py
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>Discovered<span class="w"> </span><span class="m">0</span><span class="w"> </span>settings<span class="w"> </span>classes<span class="w"> </span><span class="k">in</span><span class="w"> </span>src/core/config<span class="p">;</span><span class="w"> </span><span class="m">56</span><span class="w"> </span>keys<span class="w"> </span><span class="k">in</span><span class="w"> </span>.env.example.
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>...
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>TOTAL<span class="w"> </span>ISSUES:<span class="w"> </span><span class="m">38</span>
+</span></code></pre></div>
+<h3 id="finding">Finding<a class="headerlink" href="#finding" title="Permanent link">&para;</a></h3>
+<p><strong>Source files were NOT modified.</strong> <code>tools/config_audit.py:36</code> and
+<code>tools/codegen_settings.py:62-65</code> STILL contain the stale path <code>src/core/config/</code>.
+The runtime produces <code>Discovered 0 settings classes</code> (NOT 69 as the report claims).
+Neither file appears in the cycle-7 squash commit <code>39af04a7</code> (<code>git show --name-only</code>
+lists only 10 files; none are these tools). Last modification was in commit
+<code>f32638e1</code> (S113 W5 closure, Aug 2026 era).</p>
+<p>This is a <strong>false claim in the developer report</strong>. The reported <code>+8/-6 LOC</code> does
+not exist in the working tree.</p>
+<h3 id="action-required">Action required<a class="headerlink" href="#action-required" title="Permanent link">&para;</a></h3>
+<p>Apply the path correction to <code>tools/config_audit.py:36</code> and
+<code>tools/codegen_settings.py:62-65</code>, then re-run and confirm <code>Discovered N settings
+classes</code> with N &gt; 0.</p>
+<hr />
+<h2 id="2-t-c7-02-orders_dsl-workflowbuilderthen-pass-verification-only">2. T-C7-02 — orders_dsl <code>WorkflowBuilder.then()</code> — <strong>PASS</strong> (verification only)<a class="headerlink" href="#2-t-c7-02-orders_dsl-workflowbuilderthen-pass-verification-only" title="Permanent link">&para;</a></h2>
+<h3 id="developer-claim_1">Developer claim<a class="headerlink" href="#developer-claim_1" title="Permanent link">&para;</a></h3>
+<p>D-AUDIT-702-report.md: "Marker только (no source change)". The cycle-1 fix D-A8-06
+in <code>src/backend/dsl/workflow/builder/__init__.py:93</code> already provides <code>.then()</code>;
+cycle-7 only added a docstring marker in <code>orders_dsl.py</code>.</p>
+<h3 id="independent-verification_1">Independent verification<a class="headerlink" href="#independent-verification_1" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s2">from src.backend.dsl.workflow.builder import WorkflowBuilder</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s2">import inspect</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s2">print(inspect.getsource(WorkflowBuilder.then))</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s2">"</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span>def<span class="w"> </span><span class="k">then</span><span class="o">(</span>self,<span class="w"> </span>step:<span class="w"> </span>WorkflowStep<span class="o">)</span><span class="w"> </span>-&gt;<span class="w"> </span>Self:
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="s2">"""D-AUDIT-A8-06 fix (cycle 1): добавить произвольный WorkflowStep в pipeline.</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="s2">        ...</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="s2">        """</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">        </span>self._steps.append<span class="o">(</span>step<span class="o">)</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span>self
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="s2">from extensions.core_entities.orders.workflows.orders_dsl import (</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="s2">    poll_skb_result_workflow_spec,</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="s2">)</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="s2">spec = poll_skb_result_workflow_spec()</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="s2">print(f'name={spec.name}, steps={len(spec.steps)}')</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="s2">for i, step in enumerate(spec.steps):</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="s2">    print(f'  step[{i}]: {type(step).__name__}')</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="s2">"</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="nv">name</span><span class="o">=</span>orders.poll_skb_result,<span class="w"> </span><span class="nv">steps</span><span class="o">=</span><span class="m">2</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="w">  </span>step<span class="o">[</span><span class="m">0</span><span class="o">]</span>:<span class="w"> </span>ActivityDeclaration
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="w">  </span>step<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>SensorDeclaration
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/workflow/test_builder_then.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="w">                          </span>tests/unit/dsl/workflow/test_builder.py<span class="w"> </span>-v
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="o">=============================</span><span class="w"> </span><span class="m">24</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span>.32s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div>
+<h3 id="finding_1">Finding<a class="headerlink" href="#finding_1" title="Permanent link">&para;</a></h3>
+<p><code>.then()</code> exists, <code>poll_skb_result_workflow_spec()</code> does NOT raise AttributeError,
+24 builder tests PASS.</p>
+<p><strong>Note</strong>: The docstring marker that D-AUDIT-702 claims to have added to
+<code>extensions/core_entities/orders/workflows/orders_dsl.py</code> is <strong>NOT present</strong> in
+the file (verified by reading lines 1-30; docstring ends at line 26 without any
+cycle-7 marker). However, the report itself says "Marker только (no source change)"
+is the only source-level artifact, and the underlying verification is true.
+This is a minor documentation drift, NOT a functional bug. PASS.</p>
+<hr />
+<h2 id="3-t-c7-03-scanfile-fail-closed-fail-critical-security-regression">3. T-C7-03 — ScanFile fail-CLOSED — <strong>FAIL</strong> (CRITICAL SECURITY REGRESSION)<a class="headerlink" href="#3-t-c7-03-scanfile-fail-closed-fail-critical-security-regression" title="Permanent link">&para;</a></h2>
+<h3 id="developer-claim_2">Developer claim<a class="headerlink" href="#developer-claim_2" title="Permanent link">&para;</a></h3>
+<p>D-AUDIT-703-report.md:</p>
+<blockquote>
+<h2 id="2-cycle-7-fix">2. Семантическое разделение (cycle-7 fix)<a class="headerlink" href="#2-cycle-7-fix" title="Permanent link">&para;</a></h2>
+<p>| <strong>backend.scan_bytes() raised Exception + <code>on_threat="warn"</code></strong> | <strong>exchange continues (fail-OPEN)</strong> | <strong><code>exchange.fail()</code> (fail-CLOSED)</strong> |</p>
+<h3 id="3-diff-scope">3. Diff scope<a class="headerlink" href="#3-diff-scope" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a> src/backend/dsl/engine/processors/scan_file.py    | 11 ++++++++---
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a> tests/unit/dsl/wave11/test_scan_file_processor.py | 13 ++++++++++---
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a> 2 files changed, 18 insertions(+), 6 deletions(-)
+</span></code></pre></div>
+<h3 id="4-tests-23-pass-scan_file-tests">4. Tests — 23 PASS scan_file tests<a class="headerlink" href="#4-tests-23-pass-scan_file-tests" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тест <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code> (легитимизировавший fail-OPEN) <strong>переименован</strong> в <code>test_scan_file_backend_unavailable_warn_mode_fails_closed</code>.</li>
+</ul>
+</blockquote>
+<p>Commit message: <code>T-C7-03 (D-AUDIT-703, DSL-P0-001): ScanFile fail-OPEN → fail-CLOSED
+— src/backend/dsl/engine/processors/scan_file.py:92-102 — removed fail-OPEN guard</code>.</p>
+<h3 id="independent-verification_2">Independent verification<a class="headerlink" href="#independent-verification_2" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$<span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'85,103p'</span><span class="w"> </span>src/backend/dsl/engine/processors/scan_file.py
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">        </span>try:
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">            </span>from<span class="w"> </span>src.backend.infrastructure.antivirus.factory<span class="w"> </span>import<span class="w"> </span><span class="o">(</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">                </span>create_antivirus_backend,
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">            </span><span class="o">)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">            </span><span class="nv">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>create_antivirus_backend<span class="o">()</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">            </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>await<span class="w"> </span>backend.scan_bytes<span class="o">(</span>payload<span class="o">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">        </span>except<span class="w"> </span>Exception<span class="w"> </span>as<span class="w"> </span>exc:
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">            </span>_logger.warning<span class="o">(</span><span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: %s"</span>,<span class="w"> </span>exc<span class="o">)</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">            </span>exchange.set_property<span class="o">(</span>f<span class="s2">"{self._result_property}_error"</span>,<span class="w"> </span>str<span class="o">(</span>exc<span class="o">))</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span>self._on_threat<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"fail"</span>:
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">                </span>exchange.fail<span class="o">(</span>f<span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: {exc}"</span><span class="o">)</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">            </span><span class="k">return</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>$<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"on_threat"</span><span class="w"> </span>src/backend/dsl/engine/processors/scan_file.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="m">16</span>:*<span class="w"> </span>если<span class="w"> </span><span class="sb">``</span><span class="nv">on_threat</span><span class="o">=</span><span class="s1">'fail'</span><span class="sb">``</span><span class="w"> </span>—<span class="w"> </span>exchange.fail<span class="o">()</span><span class="w"> </span>с<span class="w"> </span>описанием<span class="w"> </span>сигнатуры<span class="p">;</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="m">17</span>:*<span class="w"> </span>если<span class="w"> </span><span class="sb">``</span><span class="nv">on_threat</span><span class="o">=</span><span class="s1">'warn'</span><span class="sb">``</span><span class="w"> </span>—<span class="w"> </span>событие<span class="w"> </span>пишется<span class="w"> </span>в<span class="w"> </span>metric/log,<span class="w"> </span>exchange
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="m">51</span>:<span class="w">    </span>on_threat:<span class="w"> </span><span class="sb">``</span>fail<span class="sb">``</span><span class="w"> </span><span class="o">(</span>default<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="sb">``</span>warn<span class="sb">``</span><span class="w"> </span>—<span class="w"> </span>поведение<span class="w"> </span>при<span class="w"> </span>угрозе.
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="m">61</span>:<span class="w">    </span>on_threat:<span class="w"> </span><span class="nv">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fail"</span>,
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="m">68</span>:<span class="w">    </span><span class="k">if</span><span class="w"> </span>on_threat<span class="w"> </span>not<span class="w"> </span><span class="k">in</span><span class="w"> </span>_VALID_ON_THREAT:
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="m">75</span>:<span class="w">    </span>self._on_threat<span class="w"> </span><span class="o">=</span><span class="w"> </span>on_threat
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="m">95</span>:<span class="w">            </span><span class="k">if</span><span class="w"> </span>self._on_threat<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"fail"</span>:<span class="w">          </span>←<span class="w"> </span>FAIL-OPEN<span class="w"> </span>GUARD<span class="w"> </span>STILL<span class="w"> </span>HERE
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="m">114</span>:<span class="w">            </span><span class="k">if</span><span class="w"> </span>self._on_threat<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"fail"</span>:
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>$<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"test_scan_file_backend_unavailable"</span><span class="w"> </span>tests/unit/dsl/wave11/test_scan_file_processor.py
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="m">305</span>:async<span class="w"> </span>def<span class="w"> </span>test_scan_file_backend_unavailable_warn_mode_does_not_fail<span class="o">(</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>$<span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'305,325p'</span><span class="w"> </span>tests/unit/dsl/wave11/test_scan_file_processor.py
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>async<span class="w"> </span>def<span class="w"> </span>test_scan_file_backend_unavailable_warn_mode_does_not_fail<span class="o">(</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="w">    </span>monkeypatch:<span class="w"> </span>pytest.MonkeyPatch,
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="o">)</span><span class="w"> </span>-&gt;<span class="w"> </span>None:
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="w">    </span><span class="s2">"""``on_threat=warn`` + бэкенд недоступен → не валит exchange."""</span>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="w">    </span><span class="nv">fake_backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>MagicMock<span class="o">()</span>
+</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="w">    </span>fake_backend.scan_bytes<span class="w"> </span><span class="o">=</span><span class="w"> </span>AsyncMock<span class="o">(</span><span class="nv">side_effect</span><span class="o">=</span>RuntimeError<span class="o">(</span><span class="s2">"network"</span><span class="o">))</span>
+</span><span id="__span-10-36"><a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a><span class="w">    </span>_patch_factory<span class="o">(</span>monkeypatch,<span class="w"> </span>fake_backend<span class="o">)</span>
+</span><span id="__span-10-37"><a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a><span class="w">    </span>_patch_metrics_noop<span class="o">(</span>monkeypatch<span class="o">)</span>
+</span><span id="__span-10-38"><a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>
+</span><span id="__span-10-39"><a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a><span class="w">    </span><span class="nv">proc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>ScanFileProcessor<span class="o">(</span><span class="nv">data_property</span><span class="o">=</span><span class="s2">"file_data"</span>,<span class="w"> </span><span class="nv">on_threat</span><span class="o">=</span><span class="s2">"warn"</span><span class="o">)</span>
+</span><span id="__span-10-40"><a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="w">    </span><span class="nv">exchange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>_make_exchange<span class="o">(</span><span class="nv">properties</span><span class="o">={</span><span class="s2">"file_data"</span>:<span class="w"> </span>b<span class="s2">"x"</span><span class="o">})</span>
+</span><span id="__span-10-41"><a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a><span class="w">    </span>await<span class="w"> </span>proc.process<span class="o">(</span>exchange,<span class="w"> </span>MagicMock<span class="o">())</span>
+</span><span id="__span-10-42"><a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a>
+</span><span id="__span-10-43"><a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a><span class="w">    </span>assert<span class="w"> </span>exchange.status<span class="w"> </span>!<span class="o">=</span><span class="w"> </span>ExchangeStatus.failed<span class="w">         </span>←<span class="w"> </span>asserts<span class="w"> </span>NOT<span class="w"> </span>failed
+</span><span id="__span-10-44"><a id="__codelineno-10-44" name="__codelineno-10-44" href="#__codelineno-10-44"></a><span class="w">    </span>assert<span class="w"> </span><span class="s2">"antivirus_scan_result_error"</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>exchange.properties
+</span><span id="__span-10-45"><a id="__codelineno-10-45" name="__codelineno-10-45" href="#__codelineno-10-45"></a>
+</span><span id="__span-10-46"><a id="__codelineno-10-46" name="__codelineno-10-46" href="#__codelineno-10-46"></a>$<span class="w"> </span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span>src/backend/dsl/engine/processors/scan_file.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</span><span id="__span-10-47"><a id="__codelineno-10-47" name="__codelineno-10-47" href="#__codelineno-10-47"></a>ad4d000d<span class="w"> </span>refactor<span class="o">(</span>dsl<span class="o">)</span>:<span class="w"> </span>Round<span class="w"> </span><span class="m">14</span><span class="w"> </span>-<span class="w"> </span>micro-wins:<span class="w"> </span>const,<span class="w"> </span>from<span class="w"> </span>exc,<span class="w"> </span><span class="nb">type</span><span class="w"> </span>hints,<span class="w"> </span>edge<span class="w"> </span>tests
+</span><span id="__span-10-48"><a id="__codelineno-10-48" name="__codelineno-10-48" href="#__codelineno-10-48"></a>f32638e1<span class="w"> </span>docs<span class="o">(</span>s113-w5-closure<span class="o">)</span>:<span class="w"> </span>ADR-0199<span class="w"> </span>+<span class="w"> </span>CHANGELOG<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="w"> </span>atomic<span class="w"> </span>commits,<span class="w"> </span><span class="m">0</span><span class="w"> </span>NEW<span class="w"> </span>tests,<span class="w"> </span>score<span class="w"> </span><span class="m">9</span>.8<span class="w"> </span>→<span class="w"> </span><span class="m">9</span>.8<span class="o">)</span>
+</span><span id="__span-10-49"><a id="__codelineno-10-49" name="__codelineno-10-49" href="#__codelineno-10-49"></a>
+</span><span id="__span-10-50"><a id="__codelineno-10-50" name="__codelineno-10-50" href="#__codelineno-10-50"></a>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>39af04a7<span class="w"> </span>--<span class="w"> </span>src/backend/dsl/engine/processors/scan_file.py
+</span><span id="__span-10-51"><a id="__codelineno-10-51" name="__codelineno-10-51" href="#__codelineno-10-51"></a><span class="c1"># (no output — file NOT in commit)</span>
+</span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52" href="#__codelineno-10-52"></a>
+</span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53" href="#__codelineno-10-53"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54" href="#__codelineno-10-54"></a><span class="w">    </span><span class="s2">"tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_backend_unavailable_warn_mode_does_not_fail"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55" href="#__codelineno-10-55"></a><span class="w">    </span>-v
+</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56" href="#__codelineno-10-56"></a><span class="o">==============================</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">2</span>.01s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div>
+<h3 id="finding-critical-fail">Finding — CRITICAL FAIL<a class="headerlink" href="#finding-critical-fail" title="Permanent link">&para;</a></h3>
+<p><strong>Source code is UNCHANGED.</strong> The fail-OPEN guard
+<code>if self._on_threat == "fail":</code> at <code>src/backend/dsl/engine/processors/scan_file.py:95</code>
+remains. The test was <strong>NOT renamed</strong> — <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code>
+still exists at line 305 with docstring <code>on_threat=warn + бэкенд недоступен → не валит exchange</code>
+(asserting <code>exchange.status != ExchangeStatus.failed</code>).</p>
+<p>The cycle-7 squash commit <code>39af04a7</code> does NOT touch <code>scan_file.py</code> or
+<code>test_scan_file_processor.py</code> (per <code>git show --name-only</code> — only 10 files listed).
+Last modification to <code>scan_file.py</code> was <code>ad4d000d</code> (S165-era, pre-cycle-7).</p>
+<p><strong>This is a SECURITY REGRESSION that the developer report falsely claims is fixed.</strong></p>
+<p>A file that fails to scan because the AV backend is unavailable
+(network down, timeout, signature error, process crash) is passed through the
+pipeline as "clean" when <code>on_threat="warn"</code>. A user-supplied payload without
+working AV check could contain malware.</p>
+<h3 id="action-required-blocker">Action required (BLOCKER)<a class="headerlink" href="#action-required-blocker" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Remove the <code>if self._on_threat == "fail":</code> guard in
+   <code>src/backend/dsl/engine/processors/scan_file.py:94-96</code> (unconditional
+   <code>exchange.fail()</code> on backend Exception).</li>
+<li>Rename test <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code> to
+   <code>test_scan_file_backend_unavailable_warn_mode_fails_closed</code> and invert
+   assertions (<code>== failed</code> and <code>"AV-бэкенд недоступен" in exchange.error</code>).</li>
+<li>Bump docstring (Russian) explaining fail-CLOSED semantics.</li>
+<li>Re-run full <code>tests/unit/dsl/wave11/test_scan_file_processor.py</code> (expect 23 PASS).</li>
+</ol>
+<p>This is the highest-priority item in the cycle-7 audit.</p>
+<hr />
+<h2 id="4-t-c7-04-register_langgraph_checkpoint_activities-wired-pass-with-provenance-note">4. T-C7-04 — register_langgraph_checkpoint_activities wired — <strong>PASS</strong> (with provenance note)<a class="headerlink" href="#4-t-c7-04-register_langgraph_checkpoint_activities-wired-pass-with-provenance-note" title="Permanent link">&para;</a></h2>
+<h3 id="developer-claim_3">Developer claim<a class="headerlink" href="#developer-claim_3" title="Permanent link">&para;</a></h3>
+<p>D-AUDIT-704-report.md: "register_langgraph_checkpoint_activities wired в production lifespan",
+9/9 new tests PASS, +74/-3 LOC in <code>src/backend/plugins/composition/setup_infra/lifecycle.py</code>.</p>
+<h3 id="independent-verification_3">Independent verification<a class="headerlink" href="#independent-verification_3" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"register_langgraph_checkpoint_activities\|_build_temporal_activities\|_start_temporal_worker_runtime_with_activities"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">       </span>src/backend/plugins/composition/setup_infra/lifecycle.py
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="m">31</span>:<span class="w">    </span>start_temporal_worker_runtime,
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="m">131</span>:<span class="w">    </span>await<span class="w"> </span>perform_infrastructure_operation<span class="o">(</span>starting_operations<span class="o">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="m">183</span>:async<span class="w"> </span>def<span class="w"> </span>_build_temporal_activities<span class="o">()</span><span class="w"> </span>-&gt;<span class="w"> </span>list<span class="o">[</span>Any<span class="o">]</span>:
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="m">187</span>:<span class="w">    </span>:func:<span class="sb">`</span>register_langgraph_checkpoint_activities<span class="sb">`</span><span class="w"> </span><span class="o">(</span>S100<span class="w"> </span>W1<span class="o">)</span><span class="w"> </span>и
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="m">207</span>:<span class="w">            </span>register_langgraph_checkpoint_activities,
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="m">214</span>:<span class="w">    </span>register_langgraph_checkpoint_activities<span class="o">(</span>bridge<span class="o">)</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="m">233</span>:async<span class="w"> </span>def<span class="w"> </span>_start_temporal_worker_runtime_with_activities<span class="o">()</span><span class="w"> </span>-&gt;<span class="w"> </span>None:
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="m">247</span>:<span class="w">    </span><span class="nv">activities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>await<span class="w"> </span>_build_temporal_activities<span class="o">()</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="m">316</span>:starting_operations:<span class="w"> </span>list<span class="o">[</span>OperationItem<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="m">347</span>:<span class="w">        </span><span class="s2">"start_temporal_worker_runtime"</span>,
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="m">348</span>:<span class="w">        </span>_start_temporal_worker_runtime_with_activities,
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="m">349</span>:<span class="w">        </span>None,<span class="w">  </span><span class="c1"># flag check внутри start_temporal_worker_runtime</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>$<span class="w"> </span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span>src/backend/plugins/composition/setup_infra/lifecycle.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>c2a0759c<span class="w"> </span>fix<span class="o">(</span>workflow<span class="o">)</span>:<span class="w"> </span>ActivityBridge.decorate<span class="w"> </span>wire<span class="w"> </span>через<span class="w"> </span>kw-only<span class="w"> </span>activities<span class="w"> </span><span class="o">(</span>D-A8-03<span class="o">)</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>76f6af7e<span class="w"> </span>fix<span class="o">(</span>workflow<span class="o">)</span>:<span class="w"> </span>TemporalWorkerRuntime<span class="w"> </span>wire<span class="w"> </span>в<span class="w"> </span>production<span class="w"> </span>lifespan<span class="w"> </span><span class="o">(</span>D-A8-04,<span class="w"> </span>D-A8-03<span class="o">)</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/workflow/test_d_audit_704_activity_bridge_wired.py<span class="w"> </span>-v
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="o">=============================</span><span class="w"> </span><span class="m">9</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">2</span>.81s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div>
+<h3 id="finding_2">Finding<a class="headerlink" href="#finding_2" title="Permanent link">&para;</a></h3>
+<p>The wiring IS in production lifespan (composition-layer <code>lifecycle.py</code>):</p>
+<ul>
+<li><code>_build_temporal_activities()</code> (lifecycle.py:183) — builds <code>ActivityBridge</code>,
+  calls <code>register_langgraph_checkpoint_activities(bridge)</code>, calls <code>bridge.decorate()</code>,
+  returns list of activities. Graceful degradation: <code>ImportError</code> or
+  <code>RuntimeError</code> → <code>[]</code>.</li>
+<li><code>_start_temporal_worker_runtime_with_activities()</code> (lifecycle.py:233) — wrapper
+  that calls <code>_build_temporal_activities()</code> then
+  <code>start_temporal_worker_runtime(activities=...)</code>.</li>
+<li><code>starting_operations</code> entry <code>start_temporal_worker_runtime</code> (line 347-349) —
+  points to wrapper.</li>
+</ul>
+<p><strong>Provenance note</strong>: The actual source change in <code>lifecycle.py</code> is from
+<code>c2a0759c</code> (D-A8-03, cycle 28/30 partial fix) — NOT from cycle-7 D-AUDIT-704.
+The <code>39af04a7</code> squash commit only added the test file
+<code>tests/workflow/test_d_audit_704_activity_bridge_wired.py</code> (+317 LOC, 9/9 PASS).</p>
+<p>This is acceptable because the wiring IS in place and verified by tests.
+<strong>PASS</strong>.</p>
+<hr />
+<h2 id="5-t-c7-05-text-rag-e2e-5-tests-pass">5. T-C7-05 — text-RAG E2E 5 tests — <strong>PASS</strong><a class="headerlink" href="#5-t-c7-05-text-rag-e2e-5-tests-pass" title="Permanent link">&para;</a></h2>
+<h3 id="developer-claim_4">Developer claim<a class="headerlink" href="#developer-claim_4" title="Permanent link">&para;</a></h3>
+<p>D-AUDIT-705-report.md: "tests/e2e/test_text_rag_e2e.py:508 LOC (NEW), 5 PASS:
+pipeline ingest → chunking → embedding → retrieval → rerank → LLM".</p>
+<h3 id="independent-verification_4">Independent verification<a class="headerlink" href="#independent-verification_4" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>tests/e2e/test_text_rag_e2e.py
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>-rw-r--r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>user<span class="w"> </span>user<span class="w"> </span><span class="m">15227</span><span class="w"> </span>авг<span class="w">  </span><span class="m">7</span><span class="w"> </span><span class="m">14</span>:00<span class="w"> </span>tests/e2e/test_text_rag_e2e.py
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/e2e/test_text_rag_e2e.py<span class="w"> </span>-v<span class="w"> </span>--collect-only
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>collected<span class="w"> </span><span class="m">5</span><span class="w"> </span>items
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>tests/e2e/test_text_rag_e2e.py::test_text_ingest_chunk_embed_pipeline
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>tests/e2e/test_text_rag_e2e.py::test_text_retrieval_rerank_llm_pipeline
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>tests/e2e/test_text_rag_e2e.py::test_text_augment_prompt_includes_citations
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>tests/e2e/test_text_rag_e2e.py::test_namespace_filter_isolates_collections
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>tests/e2e/test_text_rag_e2e.py::test_delete_collection_clears_namespace
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/e2e/test_text_rag_e2e.py<span class="w"> </span>-v
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="o">==============================</span><span class="w"> </span><span class="m">5</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span>.31s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div>
+<h3 id="finding_3">Finding<a class="headerlink" href="#finding_3" title="Permanent link">&para;</a></h3>
+<p>5 tests collected, all 5 PASS. File is real (15.2 KB on disk), pipeline covers
+ingest → chunking → embedding → retrieval → rerank → LLM with only LLM mocked
+(per multimodal pattern). Stub for embedder is <code>StubEmbedder</code> (16-dim
+token-overlap), <code>InMemoryVectorStore</code> is real <code>BaseVectorStore</code> impl,
+<code>StubLiteLLM</code> mocks <code>litellm.completion</code>. <strong>PASS</strong>.</p>
+<hr />
+<h2 id="6-t-c7-06-0-ragcacheprewarmer-references-pass">6. T-C7-06 — 0 RagCachePrewarmer references — <strong>PASS</strong><a class="headerlink" href="#6-t-c7-06-0-ragcacheprewarmer-references-pass" title="Permanent link">&para;</a></h2>
+<h3 id="developer-claim_5">Developer claim<a class="headerlink" href="#developer-claim_5" title="Permanent link">&para;</a></h3>
+<p>D-AUDIT-706-report.md: "Module удалён в 0497be90; 0 imports, 0 call-sites;
+85 PASS RAG regression".</p>
+<h3 id="independent-verification_5">Independent verification<a class="headerlink" href="#independent-verification_5" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.py"</span><span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.yaml"</span><span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.yml"</span><span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.toml"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">        </span><span class="s2">"RagCachePrewarmer\|rag_cache_prewarmer"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">        </span>src/<span class="w"> </span>extensions/<span class="w"> </span>routes/<span class="w"> </span>tests/
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># (no output — 0 references)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.rag_cache_prewarmer import RagCachePrewarmer"</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>ModuleNotFoundError:<span class="w"> </span>No<span class="w"> </span>module<span class="w"> </span>named<span class="w"> </span><span class="s1">'src.backend.services.ai.rag_cache_prewarmer'</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>$<span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1,12p'</span><span class="w"> </span>src/backend/services/ai/rag_query_stats.py
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="s2">"""Сбор top-N RAG-запросов per-tenant для аналитики и observability.</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="s2">...</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="s2">D-A9-02 fix (cycle 1): prewarm-подсистема (ранее ссылавшаяся здесь)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="s2">удалена как dead code — никогда не инстанцировалась в production lifespan.</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="s2">D-AUDIT-506 (cycle 5) закрыл финальный caller.</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="s2">Модуль продолжает собирать статистику для observability/admin endpoints,</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="s2">но prewarm больше не используется. cycle-7/D-AUDIT-706 — финальный cleanup</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="s2">dangling references (0 imports, 0 call-sites подтверждено grep'ом).</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="s2">"""</span>
+</span></code></pre></div>
+<h3 id="finding_4">Finding<a class="headerlink" href="#finding_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>0 references in <code>src/</code>, <code>extensions/</code>, <code>routes/</code>, <code>tests/</code>.</li>
+<li>Module <code>src/backend/services/ai/rag_cache_prewarmer.py</code> is deleted
+  (<code>ModuleNotFoundError</code>).</li>
+<li>Docstring in <code>src/backend/services/ai/rag_query_stats.py:1-11</code> cleaned in
+  <code>e3d9c93b</code> (cycle-7/D-AUDIT-706), <code>cycle-7/D-AUDIT-706</code> marker added.</li>
+</ul>
+<p><strong>PASS</strong>.</p>
+<hr />
+<h2 id="7-forbidden-files-integrity">7. Forbidden files integrity<a class="headerlink" href="#7-forbidden-files-integrity" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File / Constraint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv.lock</code></td>
+<td>UNTOUCHED (git diff uv.lock = 0 lines) — PASS</td>
+</tr>
+<tr>
+<td><code>.security/pip-audit-allowlist.txt</code></td>
+<td>27 entries (no new CVE) — PASS</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/storage/s3.py</code></td>
+<td>UNTOUCHED — PASS</td>
+</tr>
+<tr>
+<td><code>tools/blue_green.sh</code></td>
+<td>UNTOUCHED — PASS</td>
+</tr>
+<tr>
+<td><code>tests/unit/tools/test_blue_green_switch.py</code></td>
+<td>UNTOUCHED — PASS</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/gateway_adapter.py:128-129</code></td>
+<td>UNTOUCHED (pre-existing residual preserved) — PASS</td>
+</tr>
+<tr>
+<td>Cycle 1+2+3+4+5+6 atomic commits</td>
+<td>Not rewritten (verified via git log) — PASS</td>
+</tr>
+<tr>
+<td><code>except Exception</code> без concrete handling</td>
+<td>Not removed — PASS</td>
+</tr>
+<tr>
+<td>Russian docstrings</td>
+<td>Not translated — PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All forbidden files UNTOUCHED. <strong>PASS</strong>.</p>
+<hr />
+<h2 id="8-cycle-7-squash-commit-integrity-39af04a7">8. Cycle-7 squash commit integrity (39af04a7)<a class="headerlink" href="#8-cycle-7-squash-commit-integrity-39af04a7" title="Permanent link">&para;</a></h2>
+<p><code>git show --name-only 39af04a7</code> reveals 10 files, of which:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>LOC</th>
+<th>Related to claim?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/services/ai/model_registry/mlflow_backend.py</code></td>
+<td>+14/-2</td>
+<td>NO — D-A1-04 (cycle 30), not cycle-7</td>
+</tr>
+<tr>
+<td><code>tests/e2e/test_text_rag_e2e.py</code></td>
+<td>+508</td>
+<td>YES — T-C7-05</td>
+</tr>
+<tr>
+<td><code>tests/workflow/test_d_audit_704_activity_bridge_wired.py</code></td>
+<td>+317</td>
+<td>YES — T-C7-04 test (source change was in <code>c2a0759c</code>)</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/auth/test_auth_selector_saml_fail_closed.py</code></td>
+<td>+179</td>
+<td>NO — cycle-6 pre-existing</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/engine/processors/test_data_formats_msgpack_rce.py</code></td>
+<td>+270</td>
+<td>NO — cycle-6 pre-existing</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/api/v1/endpoints/test_admin_cron.py</code></td>
+<td>+150</td>
+<td>NO — cycle-6 pre-existing</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/api/v1/endpoints/test_hitl.py</code></td>
+<td>+93</td>
+<td>NO — cycle-6 pre-existing</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/ai/agent_memory.py</code></td>
+<td>+197</td>
+<td>NO — cycle-6 pre-existing</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/auth/__init__.py</code></td>
+<td>0</td>
+<td>NO — empty file marker</td>
+</tr>
+<tr>
+<td><code>tests/unit/services/auth/test_auth_required_saml_impersonation_blocked.py</code></td>
+<td>+193</td>
+<td>NO — cycle-6 pre-existing</td>
+</tr>
+</tbody>
+</table>
+<p>The commit message claims 6 cycle-7 fixes, but the actual diff includes 8
+unrelated test files (likely bundled from cycle 6 closeout work). Only 2 files
+in the commit are genuine cycle-7 artifacts (<code>test_text_rag_e2e.py</code>,
+<code>test_d_audit_704_activity_bridge_wired.py</code>).</p>
+<p><strong>The expected source files for T-C7-01, T-C7-03 are NOT in the commit</strong> — and
+the T-C7-02 marker claim is also unsupported (verified by reading <code>orders_dsl.py</code>).</p>
+<hr />
+<h2 id="9-unresolved-items-fail-list">9. Unresolved items (FAIL list)<a class="headerlink" href="#9-unresolved-items-fail-list" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Issue</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-C7-01 (D-AUDIT-701)</td>
+<td><strong>P1 RESIDUAL</strong></td>
+<td><code>tools/config_audit.py:36</code> and <code>tools/codegen_settings.py:62-65</code> still have stale <code>src/core/config/</code> path. Runtime reports <code>Discovered 0 settings classes</code> (NOT 69).</td>
+<td>Apply the 2+3 path-constant edits per D-AUDIT-701-report.md §2.1-2.2. Re-run <code>config_audit.py</code>, expect <code>Discovered N settings classes</code> with N &gt; 0. Re-run <code>codegen_settings.py</code> tests (26 expected PASS).</td>
+</tr>
+<tr>
+<td>T-C7-03 (D-AUDIT-703)</td>
+<td><strong>P0 SECURITY</strong></td>
+<td><code>src/backend/dsl/engine/processors/scan_file.py:95</code> still has fail-OPEN guard <code>if self._on_threat == "fail":</code>. Test <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code> still passes (asserts NOT failed). A backend-unavailable file is passed through the pipeline as "clean" when <code>on_threat=warn</code>.</td>
+<td>Remove the guard; make <code>exchange.fail()</code> unconditional on backend Exception. Rename test to <code>test_scan_file_backend_unavailable_warn_mode_fails_closed</code> and invert assertions. Re-run 23 scan_file tests.</td>
+</tr>
+<tr>
+<td>T-C7-02 docstring marker</td>
+<td>minor</td>
+<td>Cycle-7 marker <code>cycle-7/D-AUDIT-702</code> NOT added to <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> (per report §4).</td>
+<td>Either add the 4-line marker OR remove the "marker added" claim from the report. Verification result is correct.</td>
+</tr>
+<tr>
+<td>Commit hygiene</td>
+<td>minor</td>
+<td>Cycle-7 squash <code>39af04a7</code> includes 8 unrelated test files from cycle-6 closeout and 1 unrelated source fix (<code>mlflow_backend.py</code> D-A1-04 from cycle 30). Commit message claims only 6 fixes; actual diff scope is wider.</td>
+<td>Document the bundled scope in commit message; consider splitting unrelated changes into separate commits.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-honest-verdict">10. Honest verdict<a class="headerlink" href="#10-honest-verdict" title="Permanent link">&para;</a></h2>
+<p>Cycle-7 audit: <strong>FAIL</strong> (2 of 6 claims unsubstantiated).</p>
+<h3 id="what-passes">What passes<a class="headerlink" href="#what-passes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Layer check <code>175/0</code> (2278 files scanned) — PASS</li>
+<li>Docstring gate <code>0 missing</code> — PASS</li>
+<li>Security allowlist count <code>27</code> — PASS</li>
+<li>T-C7-02 verification (no source change needed) — PASS</li>
+<li>T-C7-04 wiring present in production lifespan — PASS (9/9 new tests PASS)</li>
+<li>T-C7-05 text-RAG E2E 5/5 PASS — PASS</li>
+<li>T-C7-06 0 RagCachePrewarmer references — PASS</li>
+</ul>
+<h3 id="what-fails">What fails<a class="headerlink" href="#what-fails" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>T-C7-01 (D-AUDIT-701, ENV-P1-002)</strong> — Source files were NOT modified. The
+  reported <code>+8/-6 LOC</code> and <code>Discovered 69 settings classes</code> claim is false.
+  <code>tools/config_audit.py</code> runtime still produces <code>Discovered 0 settings classes</code>.
+  Cycle-7 squash commit <code>39af04a7</code> does NOT touch <code>tools/config_audit.py</code> or
+  <code>tools/codegen_settings.py</code>.</li>
+<li><strong>T-C7-03 (D-AUDIT-703, DSL-P0-001)</strong> — Security regression UNFIXED. The
+  reported <code>src/backend/dsl/engine/processors/scan_file.py:92-102 — removed
+  fail-OPEN guard</code> is false. The <code>if self._on_threat == "fail":</code> guard remains
+  at line 95. Test <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code>
+  was NOT renamed; it still passes and asserts <code>exchange.status != failed</code>.
+  The cycle-7 squash commit <code>39af04a7</code> does NOT touch either file. A
+  malware-bearing file whose AV backend is unavailable will continue to pass
+  through the DSL pipeline as "clean" when <code>on_threat=warn</code>.</li>
+</ul>
+<h3 id="recommendation">Recommendation<a class="headerlink" href="#recommendation" title="Permanent link">&para;</a></h3>
+<p>Reject cycle-7 promotion until:
+1. D-AUDIT-701 path fix is applied to <code>tools/config_audit.py</code> and
+   <code>tools/codegen_settings.py</code> and runtime-verified (<code>Discovered N settings
+   classes</code> with N &gt; 0).
+2. D-AUDIT-703 fail-CLOSED fix is applied to <code>src/backend/dsl/engine/processors/scan_file.py</code>
+   and <code>tests/unit/dsl/wave11/test_scan_file_processor.py</code>, then 23/23 tests
+   pass with the renamed test asserting <code>exchange.status == failed</code>.</p>
+<p>Both items have cycle-7 audit reports that overstate the work done. The
+squash commit <code>39af04a7</code> is missing the claimed source changes.</p>
+<hr />
+<h2 id="evidence-summary">Evidence summary<a class="headerlink" href="#evidence-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>File:line / command</th>
+<th>Exit / result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer check</td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td>exit=0, <code>Нарушений: 0 новых (файлов: 2278; baseline: 175 legacy)</code></td>
+</tr>
+<tr>
+<td>Allowlist count</td>
+<td><code>grep -v '^#' tools/check_layers_allowlist.txt \| grep -v '^$' \| wc -l</code></td>
+<td><code>175</code></td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td><code>.venv/bin/python tools/check_docstrings.py --max-allowed 0</code></td>
+<td>exit=0, <code>0 missing</code></td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td><code>grep -cE '^CVE-\|^GHSA-\|^PYSEC-' .security/pip-audit-allowlist.txt</code></td>
+<td><code>27</code></td>
+</tr>
+<tr>
+<td>T-C7-01 source NOT modified</td>
+<td><code>git show 39af04a7 -- tools/config_audit.py tools/codegen_settings.py</code></td>
+<td>(empty — files NOT in commit)</td>
+</tr>
+<tr>
+<td>T-C7-01 stale path remains</td>
+<td><code>grep -n CONFIG_DIR tools/config_audit.py</code></td>
+<td>line 36: <code>CONFIG_DIR = ROOT / "src" / "core" / "config"</code></td>
+</tr>
+<tr>
+<td>T-C7-01 runtime broken</td>
+<td><code>.venv/bin/python tools/config_audit.py</code></td>
+<td><code>Discovered 0 settings classes in src/core/config</code></td>
+</tr>
+<tr>
+<td>T-C7-02 .then() exists</td>
+<td><code>WorkflowBuilder.then</code> introspection</td>
+<td>present at <code>src/backend/dsl/workflow/builder/__init__.py:93</code></td>
+</tr>
+<tr>
+<td>T-C7-02 spec works</td>
+<td><code>poll_skb_result_workflow_spec()</code></td>
+<td>name=<code>orders.poll_skb_result</code>, 2 steps, no AttributeError</td>
+</tr>
+<tr>
+<td>T-C7-02 builder tests</td>
+<td><code>pytest tests/unit/dsl/workflow/test_builder_then.py tests/unit/dsl/workflow/test_builder.py</code></td>
+<td>24/24 PASS</td>
+</tr>
+<tr>
+<td>T-C7-02 marker NOT in source</td>
+<td><code>grep -n cycle-7 extensions/core_entities/orders/workflows/orders_dsl.py</code></td>
+<td>(empty — marker NOT added)</td>
+</tr>
+<tr>
+<td>T-C7-03 source NOT modified</td>
+<td><code>git show 39af04a7 -- src/backend/dsl/engine/processors/scan_file.py</code></td>
+<td>(empty — file NOT in commit)</td>
+</tr>
+<tr>
+<td>T-C7-03 fail-OPEN guard remains</td>
+<td><code>sed -n '85,103p' src/backend/dsl/engine/processors/scan_file.py</code></td>
+<td>line 95: <code>if self._on_threat == "fail":</code> STILL PRESENT</td>
+</tr>
+<tr>
+<td>T-C7-03 test NOT renamed</td>
+<td><code>grep -n test_scan_file_backend_unavailable tests/unit/dsl/wave11/test_scan_file_processor.py</code></td>
+<td>line 305: <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code> (NOT renamed)</td>
+</tr>
+<tr>
+<td>T-C7-03 FAIL-OPEN test PASSES</td>
+<td><code>pytest tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_backend_unavailable_warn_mode_does_not_fail</code></td>
+<td><code>1 passed</code> — asserts NOT failed</td>
+</tr>
+<tr>
+<td>T-C7-04 wiring present</td>
+<td><code>grep -n _build_temporal_activities src/backend/plugins/composition/setup_infra/lifecycle.py</code></td>
+<td>lines 183, 207, 214, 233, 247, 348 — present</td>
+</tr>
+<tr>
+<td>T-C7-04 source change provenance</td>
+<td><code>git log --oneline -- src/backend/plugins/composition/setup_infra/lifecycle.py</code></td>
+<td><code>c2a0759c</code> (D-A8-03, cycle 28/30) — NOT cycle-7</td>
+</tr>
+<tr>
+<td>T-C7-04 new tests</td>
+<td><code>pytest tests/workflow/test_d_audit_704_activity_bridge_wired.py</code></td>
+<td>9/9 PASS</td>
+</tr>
+<tr>
+<td>T-C7-05 E2E tests</td>
+<td><code>pytest tests/e2e/test_text_rag_e2e.py -v</code></td>
+<td><code>5 passed in 0.31s</code></td>
+</tr>
+<tr>
+<td>T-C7-06 0 refs in code</td>
+<td><code>grep -rn --include="*.py" --include="*.yaml" --include="*.yml" --include="*.toml" "RagCachePrewarmer\|rag_cache_prewarmer" src/ extensions/ routes/ tests/</code></td>
+<td>(empty — 0 references)</td>
+</tr>
+<tr>
+<td>T-C7-06 module deleted</td>
+<td><code>python -c "from src.backend.services.ai.rag_cache_prewarmer import RagCachePrewarmer"</code></td>
+<td><code>ModuleNotFoundError: No module named 'src.backend.services.ai.rag_cache_prewarmer'</code></td>
+</tr>
+<tr>
+<td>T-C7-06 docstring cleaned</td>
+<td><code>sed -n '1,12p' src/backend/services/ai/rag_query_stats.py</code></td>
+<td><code>cycle-7/D-AUDIT-706</code> marker present; no <code>RagCachePrewarmer</code> class name</td>
+</tr>
+<tr>
+<td>Forbidden files UNTOUCHED</td>
+<td><code>git status --short -- uv.lock src/backend/infrastructure/storage/s3.py tools/blue_green.sh tests/unit/tools/test_blue_green_switch.py src/backend/services/ai/gateway_adapter.py</code></td>
+<td>(empty — all UNTOUCHED)</td>
+</tr>
+<tr>
+<td>Python interpreter</td>
+<td><code>.venv/bin/python --version</code></td>
+<td><code>Python 3.14.0</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Cycle 7 architect review. 4 of 6 claims PASS. 2 critical FAIL (T-C7-01 stale
+path; T-C7-03 fail-OPEN security regression). 1 minor FAIL (T-C7-02 marker
+not added). Cycle-7 squash commit <code>39af04a7</code> does NOT include the claimed
+source changes for T-C7-01 or T-C7-03.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

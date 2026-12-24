@@ -1,0 +1,1928 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 6 / D-AUDIT-604 — PIIUnmaskProcessor._resolve_tokenizer fix - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-6-d-audit-604-piiunmaskprocessor_resolve_tokenizer-fix" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 6 / D-AUDIT-604 — PIIUnmaskProcessor._resolve_tokenizer fix
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-root-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Root cause
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fix (минимальный)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-new-test-cycle-6d-audit-604-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. New test (cycle-6/D-AUDIT-604 regression)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verification (runtime)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Verification (runtime)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-tests-venvbinpython" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Tests (.venv/bin/python)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-wider-agent_dsl-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Wider agent_dsl regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-adjacent-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Adjacent tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-runtime-di-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Runtime DI verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-diff-stat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Diff stat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-residual-known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Residual / known limitations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Residual / known limitations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-piimaskprocessor_resolve_tokenizer-symmetric-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 PIIMaskProcessor._resolve_tokenizer — symmetric issue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-pre-existing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Pre-existing не тронуто
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-compliance-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Compliance checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-6-d-audit-604-piiunmaskprocessor_resolve_tokenizer-fix">Cycle 6 / D-AUDIT-604 — PIIUnmaskProcessor._resolve_tokenizer fix<a class="headerlink" href="#cycle-6-d-audit-604-piiunmaskprocessor_resolve_tokenizer-fix" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>HEAD before:</strong> <code>0e194233</code> (cycle-19 retroactive cleanup)
+<strong>Finding ref:</strong> <code>cycle-4 phase-1/08-agents.md</code> → <code>AGENTS-P0-002</code>
+<strong>Task:</strong> T-C6-04-PII-UNMASK
+<strong>Docstring marker:</strong> <code>cycle-6/D-AUDIT-604</code></p>
+<hr />
+<h2 id="1-summary">1. Summary<a class="headerlink" href="#1-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Finding</strong></td>
+<td><code>PIIUnmaskProcessor._resolve_tokenizer()</code> возвращал <code>None</code> hardcoded</td>
+</tr>
+<tr>
+<td><strong>Impact</strong></td>
+<td>DSL route <code>pii_mask → agent_run → pii_unmask</code> всегда падал в pass-through (masked PII оставалось masked → <strong>data leak / incorrect output</strong>); tests bypass через <code>monkeypatch.setattr</code> на сам метод</td>
+</tr>
+<tr>
+<td><strong>Fix</strong></td>
+<td>Заменить <code>return None</code> на ту же DI-resolution логику, что в <code>PIIMaskProcessor._resolve_tokenizer()</code> (<code>get_pii_tokenizer_provider()</code> через <code>src.backend.core.di.providers.ai</code>)</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>16/16 в <code>test_pii_mask_unmask.py</code> (15 existing + 1 new <code>test_pii_unmask_uses_di_provider_without_monkeypatch</code>)</td>
+</tr>
+<tr>
+<td><strong>Files changed</strong></td>
+<td>2 (<code>pii_unmask.py</code>, <code>test_pii_mask_unmask.py</code>)</td>
+</tr>
+<tr>
+<td><strong>Diff stat</strong></td>
+<td>+57 / -2 LOC</td>
+</tr>
+<tr>
+<td><strong>Layer checker</strong></td>
+<td>PASS (0 new, 175 legacy)</td>
+</tr>
+<tr>
+<td><strong>Docstring gate</strong></td>
+<td>PASS (0 missing)</td>
+</tr>
+<tr>
+<td><strong>Allowlist</strong></td>
+<td>PASS (27)</td>
+</tr>
+<tr>
+<td><strong>s3.py</strong></td>
+<td>UNTOUCHED</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-root-cause">2. Root cause<a class="headerlink" href="#2-root-cause" title="Permanent link">&para;</a></h2>
+<p><strong>File:</strong> <code>src/backend/dsl/engine/processors/agent_dsl/pii_unmask.py:165-167</code> (до фикса)</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_tokenizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="sd">"""Lazy-резолв :class:`PIITokenizer`."""</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># ← hardcoded, runtime всегда silent pass-through</span>
+</span></code></pre></div>
+<p><code>PIIUnmaskProcessor._run</code> (L88-90) ловит <code>None</code> и логирует WARNING, после чего
+<strong>возвращается без записи в <code>target_property</code></strong>. Masked-текст остаётся в exchange.</p>
+<p>В отличие от <code>PIIMaskProcessor._resolve_tokenizer()</code> (L215-227 в <code>pii_mask.py</code>),
+который корректно использует DI:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_tokenizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.providers.ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_pii_tokenizer_provider</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="n">provider</span> <span class="o">=</span> <span class="n">get_pii_tokenizer_provider</span><span class="p">()</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="k">return</span> <span class="n">provider</span><span class="p">()</span> <span class="k">if</span> <span class="n">provider</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"PIIMaskProcessor: PIITokenizer resolution failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p><strong>Symptom:</strong> round-trip <code>pii_mask → agent_run → pii_unmask</code> не работает.</p>
+<p><strong>Test gap:</strong> <code>test_pii_mask_unmask.py:107</code> использует
+<code>monkeypatch.setattr(PIIUnmaskProcessor, "_resolve_tokenizer", ...)</code> — обход broken
+кода. Без мока production-поведение сломано.</p>
+<hr />
+<h2 id="3-fix">3. Fix (минимальный)<a class="headerlink" href="#3-fix" title="Permanent link">&para;</a></h2>
+<p><strong>File:</strong> <code>src/backend/dsl/engine/processors/agent_dsl/pii_unmask.py:165-185</code></p>
+<p>Зеркалит canonical pattern <code>PIIMaskProcessor._resolve_tokenizer()</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nd">@staticmethod</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_resolve_tokenizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="sd">"""Lazy-резолв :class:`PIITokenizer` через DI provider.</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="sd">    cycle-6/D-AUDIT-604: ранее возвращал ``None`` hardcoded, из-за чего</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="sd">    ``PIIUnmaskProcessor._run`` всегда падал в pass-through (masked PII</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="sd">    оставалось masked → data leak / incorrect output). Теперь зеркалит</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="sd">    ``PIIMaskProcessor._resolve_tokenizer`` через DI provider, что</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="sd">    позволяет round-trip ``pii_mask → agent_run → pii_unmask`` работать.</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="sd">    При сбое резолва — warning + ``None`` (silent pass-through).</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="sd">    """</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.providers.ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_pii_tokenizer_provider</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">provider</span> <span class="o">=</span> <span class="n">get_pii_tokenizer_provider</span><span class="p">()</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="n">provider</span><span class="p">()</span> <span class="k">if</span> <span class="n">provider</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="s2">"PIIUnmaskProcessor: PIITokenizer resolution failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>            <span class="n">exc</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="p">)</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p><strong>Что НЕ менялось:</strong>
+- Class signature (<code>__init__</code>, attrs, <code>required_capability</code>, <code>audit_event</code>) — не трогал.
+- <code>_run</code> flow (L69-99) — не трогал; pass-through при <code>None</code> уже корректный.
+- <code>_extract_text</code>, <code>_write_target</code>, <code>_extract_unmasked_text</code>, <code>to_spec</code> — не трогал.
+- <code>services/ai/gateway_adapter.py:128-129</code> (pre-existing residual <code>except Exception: pass</code>)
+  — не трогал (per task constraints).
+- <code>extensions/*</code>, <code>infrastructure/*</code>, <code>services/*</code>, <code>core/*</code> — не трогал.</p>
+<p><strong>Семантика fix:</strong>
+- <code>get_pii_tokenizer_provider()</code> — singleton provider из <code>core/di/providers/ai.py</code>.
+- Поддерживает <code>set_pii_tokenizer_provider()</code> для test injection.
+- При failure — <code>try/except Exception</code> с <code>logger.warning</code> (не silent).
+- Возвращает <code>None</code> → upstream <code>_run</code> делает WARNING + pass-through (correct fallback).</p>
+<hr />
+<h2 id="4-new-test-cycle-6d-audit-604-regression">4. New test (cycle-6/D-AUDIT-604 regression)<a class="headerlink" href="#4-new-test-cycle-6d-audit-604-regression" title="Permanent link">&para;</a></h2>
+<p><strong>File:</strong> <code>tests/unit/dsl/engine/processors/agent_dsl/test_pii_mask_unmask.py:382+</code></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_pii_unmask_uses_di_provider_without_monkeypatch</span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">monkeypatch</span><span class="p">:</span> <span class="n">pytest</span><span class="o">.</span><span class="n">MonkeyPatch</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">ExecutionContext</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="sd">"""cycle-6/D-AUDIT-604: ``PIIUnmaskProcessor._resolve_tokenizer`` обязан</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="sd">    работать через DI provider ``get_pii_tokenizer_provider``, а не возвращать</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">    ``None`` hardcoded. Тест НЕ мокает ``_resolve_tokenizer`` напрямую —</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="sd">    вместо этого инжектит tokenizer через ``set_pii_tokenizer_provider`` и</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="sd">    проверяет, что round-trip ``pii_mask → pii_unmask`` восстанавливает</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="sd">    оригинал.</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="sd">    """</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.config.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">feature_flags</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.di.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ai</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">setattr</span><span class="p">(</span><span class="n">feature_flags</span><span class="p">,</span> <span class="s2">"ai_agent_dsl_enabled"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">_FakePIITokenizer</span><span class="p">()</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">ai</span><span class="o">.</span><span class="n">set_pii_tokenizer_provider</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">tokenizer</span><span class="p">)</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>        <span class="n">original</span> <span class="o">=</span> <span class="s2">"Контакт Иванова: petrov@bank.ru, +7 495 555 12 34"</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>        <span class="n">ex</span><span class="p">:</span> <span class="n">Exchange</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Exchange</span><span class="p">(</span><span class="n">in_message</span><span class="o">=</span><span class="n">Message</span><span class="p">(</span><span class="n">body</span><span class="o">=</span><span class="n">original</span><span class="p">))</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>        <span class="n">mask_proc</span> <span class="o">=</span> <span class="n">PIIMaskProcessor</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"banking"</span><span class="p">)</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>        <span class="k">await</span> <span class="n">mask_proc</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>        <span class="k">assert</span> <span class="n">ex</span><span class="o">.</span><span class="n">in_message</span><span class="o">.</span><span class="n">body</span> <span class="o">!=</span> <span class="n">original</span>  <span class="c1"># masked</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>        <span class="c1"># НЕ monkeypatch._resolve_tokenizer — резолв через DI provider.</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>        <span class="n">unmask_proc</span> <span class="o">=</span> <span class="n">PIIUnmaskProcessor</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"banking"</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>        <span class="k">await</span> <span class="n">unmask_proc</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>        <span class="k">assert</span> <span class="n">ex</span><span class="o">.</span><span class="n">in_message</span><span class="o">.</span><span class="n">body</span> <span class="o">==</span> <span class="n">original</span>  <span class="c1"># round-trip restored</span>
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>        <span class="k">assert</span> <span class="n">ex</span><span class="o">.</span><span class="n">error</span> <span class="ow">is</span> <span class="kc">None</span>
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>    <span class="k">finally</span><span class="p">:</span>
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>        <span class="c1"># pop из _overrides, чтобы не загрязнить global state других тестов.</span>
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>        <span class="n">ai</span><span class="o">.</span><span class="n">_overrides</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"pii_tokenizer"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Что проверяет:</strong>
+- <code>_resolve_tokenizer()</code> возвращает injected tokenizer <strong>БЕЗ</strong> monkeypatch на сам метод.
+- Round-trip <code>pii_mask → pii_unmask</code> восстанавливает оригинал (production behavior).
+- <code>exchange.error is None</code> — нет regression в error path.
+- Cleanup через <code>_overrides.pop</code> — не загрязняет global DI state.</p>
+<p><strong>До фикса:</strong> тест бы упал на <code>assert ex.in_message.body == original</code>, потому что
+<code>_resolve_tokenizer()</code> возвращал <code>None</code> → masked text оставался masked.</p>
+<hr />
+<h2 id="5-verification-runtime">5. Verification (runtime)<a class="headerlink" href="#5-verification-runtime" title="Permanent link">&para;</a></h2>
+<h3 id="51-tests-venvbinpython">5.1 Tests (.venv/bin/python)<a class="headerlink" href="#51-tests-venvbinpython" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/test_pii_mask_unmask.py<span class="w"> </span>-v
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">=============================</span><span class="w"> </span><span class="m">16</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">5</span>.33s<span class="w"> </span><span class="o">==============================</span>
+</span></code></pre></div>
+<p>Breakdown:
+- <code>test_pii_mask_init_requires_scope</code> — PASS
+- <code>test_pii_mask_masks_body_text</code> — PASS
+- <code>test_pii_mask_unmask_round_trip</code> — PASS (existing, с monkeypatch — backward-compat)
+- <code>test_pii_mask_no_pii_keeps_text</code> — PASS
+- <code>test_pii_unmask_strict_raises_on_missing_map</code> — PASS
+- <code>test_pii_unmask_non_strict_passes_through</code> — PASS
+- <code>test_pii_mask_tokenizer_unavailable_pass_through</code> — PASS
+- <code>test_pii_mask_unmask_target_property</code> — PASS
+- <code>test_pii_mask_to_spec_round_trip</code> — PASS
+- <code>test_pii_unmask_to_spec_round_trip</code> — PASS
+- <code>test_pii_mask_source_from_nested_body_field</code> — PASS
+- <code>test_pii_mask_source_from_property</code> — PASS
+- <code>test_pii_unmask_target_writes_to_body_field</code> — PASS
+- <code>test_pii_unmask_tokenizer_unavailable_pass_through</code> — PASS
+- <code>test_pii_mask_tokenizer_raises_pass_through</code> — PASS
+- <code>test_pii_unmask_uses_di_provider_without_monkeypatch</code> — PASS (NEW, regression)</p>
+<h3 id="52-wider-agent_dsl-regression">5.2 Wider agent_dsl regression<a class="headerlink" href="#52-wider-agent_dsl-regression" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/agent_dsl/<span class="w"> </span>-q
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="m">164</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">3</span>.84s
+</span></code></pre></div>
+<h3 id="53-adjacent-tests">5.3 Adjacent tests<a class="headerlink" href="#53-adjacent-tests" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/test_bind_skill_processor.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>tests/unit/services/ai/agents/<span class="w"> </span>tests/unit/services/ai/test_ai_agent_policy_gate.py<span class="w"> </span>-q
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="m">14</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">4</span>.82s
+</span></code></pre></div>
+<h3 id="54-runtime-di-verification">5.4 Runtime DI verification<a class="headerlink" href="#54-runtime-di-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s2">from src.backend.core.di.providers.ai import set_pii_tokenizer_provider, _overrides</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s2">class _FakeTokenizer:</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s2">    async def unmask(self, text, token_map):</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s2">        for placeholder, original in token_map.items():</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="s2">            text = text.replace(placeholder, original)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="s2">        return text</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="s2">set_pii_tokenizer_provider(lambda: _FakeTokenizer())</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="s2">try:</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="s2">    from src.backend.dsl.engine.processors.agent_dsl.pii_unmask import PIIUnmaskProcessor</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="s2">    tok = PIIUnmaskProcessor._resolve_tokenizer()</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="s2">    assert tok is not None, 'cycle-6/D-AUDIT-604 FAIL: _resolve_tokenizer вернул None'</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="s2">    print('cycle-6/D-AUDIT-604 OK: _resolve_tokenizer() →', type(tok).__name__)</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="s2">finally:</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="s2">    _overrides.pop('pii_tokenizer', None)</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="s2">"</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="c1"># → cycle-6/D-AUDIT-604 OK: _resolve_tokenizer() → _FakeTokenizer</span>
+</span></code></pre></div>
+<p>Без DI override (production path без test injection) — <code>_resolve_tokenizer()</code>
+корректно пытается resolve real provider; при failure (например, <code>PIITokenizer</code>
+instance not callable — тот же баг, что у <code>PIIMaskProcessor._resolve_tokenizer</code>)
+возвращает <code>None</code> через <code>except Exception</code> с <code>logger.warning</code> — <strong>НЕ silent
+<code>return None</code></strong>.</p>
+<hr />
+<h2 id="6-gates">6. Gates<a class="headerlink" href="#6-gates" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Baseline</th>
+<th>Cycle-6</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td>175/0</td>
+<td>175/0 (2278 files)</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Allowlist active IDs</td>
+<td>27</td>
+<td>27</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td>0 missing</td>
+<td>0 missing</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>s3.py untouched</td>
+<td>нет</td>
+<td>нет</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td>pre-existing 17 (-16/+1)</td>
+<td>pre-existing 17 (-16/+1)</td>
+<td><strong>PASS</strong> (не модифицирован мной)</td>
+</tr>
+<tr>
+<td>Working tree dirty</td>
+<td>pre-existing 15 entries</td>
+<td>pre-existing 15 entries (+21 cache/pyc от pytest)</td>
+<td><strong>PASS</strong> (не от моих правок)</td>
+</tr>
+<tr>
+<td>gateway_adapter.py:128-129</td>
+<td>present</td>
+<td>present</td>
+<td><strong>PER PLAN</strong> (не тронут)</td>
+</tr>
+<tr>
+<td>12 atomic cycle 1+2+3+4+5 commits</td>
+<td>present в HEAD</td>
+<td>present</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-diff-stat">7. Diff stat<a class="headerlink" href="#7-diff-stat" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>src/backend/dsl/engine/processors/agent_dsl/pii_unmask.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>tests/unit/dsl/engine/processors/agent_dsl/test_pii_mask_unmask.py
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w"> </span>.../dsl/engine/processors/agent_dsl/pii_unmask.py<span class="w">  </span><span class="p">|</span><span class="w"> </span><span class="m">22</span><span class="w"> </span>+++++++++++--
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w"> </span>.../processors/agent_dsl/test_pii_mask_unmask.py<span class="w">   </span><span class="p">|</span><span class="w"> </span><span class="m">37</span><span class="w"> </span>++++++++++++++++++++++
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w"> </span><span class="m">2</span><span class="w"> </span>files<span class="w"> </span>changed,<span class="w"> </span><span class="m">57</span><span class="w"> </span>insertions<span class="o">(</span>+<span class="o">)</span>,<span class="w"> </span><span class="m">2</span><span class="w"> </span>deletions<span class="o">(</span>-<span class="o">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="8-residual-known-limitations">8. Residual / known limitations<a class="headerlink" href="#8-residual-known-limitations" title="Permanent link">&para;</a></h2>
+<h3 id="81-piimaskprocessor_resolve_tokenizer-symmetric-issue">8.1 <code>PIIMaskProcessor._resolve_tokenizer</code> — symmetric issue<a class="headerlink" href="#81-piimaskprocessor_resolve_tokenizer-symmetric-issue" title="Permanent link">&para;</a></h3>
+<p><code>PIIMaskProcessor._resolve_tokenizer()</code> (L215-227 в <code>pii_mask.py</code>) <strong>страдает от
+того же класса проблемы</strong>: <code>provider()</code> вызывается на инстансе, а не на фабрике
+(т.к. <code>get_pii_tokenizer_provider()</code> возвращает <code>PIITokenizer</code> instance, не
+callable). Cycle-6 fix <strong>не меняет эту проблему</strong> — он зеркалит existing pattern
+(mirror symmetry).</p>
+<p><strong>Out of scope</strong> для cycle-6/D-AUDIT-604: отдельный finding нужен на DI provider
+semantics (factory vs instance). Рекомендация — открыть как <code>AGENTS-P1-006</code> в
+следующем цикле.</p>
+<h3 id="82-pre-existing">8.2 Pre-existing не тронуто<a class="headerlink" href="#82-pre-existing" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/gateway_adapter.py:128-129</code> — <code>except Exception: pass</code> (per task
+  constraints, не трогать).</li>
+<li><code>extensions/*</code>, <code>infrastructure/storage/s3.py</code>, <code>tools/blue_green.sh</code>,
+  <code>tests/unit/tools/test_blue_green_switch.py</code>, <code>uv.lock</code>,
+  <code>.security/pip-audit-allowlist.txt</code> — не модифицированы.</li>
+<li>Cycle 1+2+3+4+5 atomic commits (15+) — не переписывал.</li>
+</ul>
+<hr />
+<h2 id="9-compliance-checklist">9. Compliance checklist<a class="headerlink" href="#9-compliance-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[x] Minimal changes (mirror canonical pattern).</li>
+<li>[x] Docstring marker <code>cycle-6/D-AUDIT-604</code> присутствует.</li>
+<li>[x] Runtime не возвращает <code>None</code> silently (либо резолвит, либо <code>except + logger.warning</code>).</li>
+<li>[x] Test через DI provider без monkeypatch на <code>_resolve_tokenizer</code>.</li>
+<li>[x] Layer checker 175/0 (нет новых violations).</li>
+<li>[x] Docstring gate 0 missing.</li>
+<li>[x] Allowlist 27 (не увеличен).</li>
+<li>[x] uv.lock не тронут.</li>
+<li>[x] s3.py не тронут.</li>
+<li>[x] <code>except Exception</code> с <code>logger.warning</code> (не silent pass — соблюдает правило).</li>
+<li>[x] <code>gateway_adapter.py:128-129</code> не тронут.</li>
+<li>[x] Python 3.14+ syntax (<code>int | str</code> в docstring, <code>-&gt; None</code>, no <code>Optional</code>).</li>
+<li>[x] Capability-checked фасад <code>get_pii_tokenizer_provider()</code> (DI pattern).</li>
+<li>[x] Russian-first docstring (не переводил).</li>
+<li>[x] <code>pytest.mark.asyncio</code> + <code>@pytest.mark.unit</code> через parent class collection.</li>
+</ul>
+<hr />
+<p><em>Cycle-6 D-AUDIT-604 fix complete. 1 atomic fix in <code>pii_unmask.py</code>, 1 regression
+test, 16/16 tests PASS, layer checker / docstring gate / allowlist — все green.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2888 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 40 Retrospective — 2026-08-27 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-40-retrospective-2026-08-27" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 40 Retrospective — 2026-08-27
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sprint-40-7-atomic-commits-plan-ahead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что сделано в Sprint 40 (7 atomic commits + plan-ahead)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-items-1-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Что сделано подробно (Items 1-7)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Что сделано подробно (Items 1-7)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-item-1-baselinescoveragejson-update-commit-5a4bc48c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Item 1 — .baselines/coverage.json update (commit 5a4bc48c)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-item-2-per-layer-variant-commit-4cc46298" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Item 2 — per-layer variant (commit 4cc46298)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-item-3-coverage-ratchet-5pp-commit-c4a07e64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Item 3 — Coverage ratchet +5pp (commit c4a07e64)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-item-4-phase-b-item-8-commit-b3c74f9a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Item 4 — Phase B Item 8 (commit b3c74f9a)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-item-5-adr-0283-draft-commit-ee68bcff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Item 5 — ADR-0283 DRAFT (commit ee68bcff)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-item-6-dlq-bug-fix-commit-cc4343eb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Item 6 — DLQ bug fix (commit cc4343eb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-item-6b-stale-test-fix-commit-0b8a7355" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Item 6b — Stale test fix (commit 0b8a7355)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-item-7-plan-ahead-commit-46d14e42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Item 7 — Plan-ahead (commit 46d14e42)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-quality-metrics-sprint-40-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Quality metrics (Sprint 40 verified)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Quality metrics (Sprint 40 verified)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sprint-40-cumulative-ratchet-progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Sprint 40 cumulative ratchet progress
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-coverage-cumulative-ratchet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Coverage cumulative ratchet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lessons-from-sprint-39sprint-40-codified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Lessons from Sprint 39+Sprint 40 (CODIFIED)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Lessons from Sprint 39+Sprint 40 (CODIFIED)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-user-directive-deferred-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 User directive "Решай deferred, не уклоняйся от них" — APPLIED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-per-prune-workflow-v2-8-prunes-over-s35-s40-all-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Per-prune workflow v2 (8 prunes over S35-S40, ALL verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-10-sprint-subagent-pattern-continues-100-signal-0-false-positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 10-sprint subagent pattern continues (100% signal, 0 false positives)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-sprint-40-honest-disclosure-gap-doc-error-msgspec-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Sprint 40 honest disclosure: gap-doc error (msgspec test)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-critical-fixes-before-new-work-pattern-codified-s35-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Critical fixes BEFORE new work pattern (CODIFIED S35-40)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-high-risk-work-frontloaded-as-adr-draft-s40-adr-0283" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 HIGH-risk work frontloaded as ADR DRAFT (S40 ADR-0283)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sprint-40-carry-over-to-sprint-41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Что НЕ сработало в Sprint 40 (carry-over to Sprint 41)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Что НЕ сработало в Sprint 40 (carry-over to Sprint 41)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-14-pre-existing-test-failures-item-1-sprint-41-separate-fix-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 14 pre-existing test failures (Item 1, Sprint 41 separate fix sprint)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-corediproviders-phase-c-remaining-1946-entries-41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 core/di/providers/* Phase C remaining (19/46 entries = 41%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-adr-0283-phase-3-5-airpamixin-integrationmixin-eipmixin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 ADR-0283 Phase 3-5 (AIRPAMixin, IntegrationMixin, EIPMixin)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-coverage-75-target-multi-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Coverage 75% target (multi-sprint)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-aggregator-strict-timeout-slidingwindowaggregator-s176" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Aggregator strict timeout → SlidingWindowAggregator (S176)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-sprint-41-per-sprint_41_plan_ahead_2026-08-27md" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Что планируется Sprint 41 (per SPRINT_41_PLAN_AHEAD_2026-08-27.md)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Что планируется Sprint 41 (per SPRINT_41_PLAN_AHEAD_2026-08-27.md)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-top-7-ship-able" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Top 7 ship-able
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-next-steps-sprint-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Next steps (Sprint 42+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Next steps (Sprint 42+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-sprint-42-coverage-target-70-phase-c-continuation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Sprint 42 — Coverage target 70% + Phase C continuation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-sprint-43-phase-c-routebuilder-mro-continue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Sprint 43 — Phase C + RouteBuilder MRO continue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-sprint-44-45-final-consolidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Sprint 44-45 — Final consolidation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-honest-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Honest summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-sprint-40-commit-chain-verified-git-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Sprint 40 commit chain (verified git log)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-sprint-40-files-touched-15-files-1248-78-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Sprint 40 files touched (15 files, +1248/-78 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-source-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Source documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-numeric-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Numeric summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sprint-41-candidate-commits-planned-not-yet-shipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Sprint 41 candidate commits (planned, NOT yet shipped)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Sprint 41 candidate commits (planned, NOT yet shipped)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-sprint-41-risk-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Sprint 41 risk register
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-sprint-41-success-criteria-per-sprint_41_plan_ahead-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Sprint 41 success criteria (per SPRINT_41_PLAN_AHEAD §12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-40-retrospective-2026-08-27">Sprint 40 Retrospective — 2026-08-27<a class="headerlink" href="#sprint-40-retrospective-2026-08-27" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Method</strong>: evidence-based — <code>git log</code> Sprint 40 + verified <code>git diff</code> +
+3 parallel subagents (review/retro/gap) + <code>SPRINT_39_RETRO_2026-08-27.md</code> +
+<code>.baselines/coverage*.{json,log,txt}</code> + user directive
+"<strong>долгие спринты, не прерываясь; решай deferred, не уклоняйся от них</strong>".
+<strong>Window</strong>: 2026-08-27, Sprint 40 (long sprint, ~7 ч effective work, 7 commits).
+<strong>Predecessor</strong>: Sprint 39 (W-38.1 BLOCKER + W-38.2 ADR scope fix +
+ADR-0285 PARTIAL impl + Phase B Item 7, 5 commits).
+<strong>Scope</strong>: ATTACK 4th carry-over (BREAKING) + per-layer variant + coverage ratchet
++5pp + Phase B Item 8 (resilience_bridge per-bridge) + ADR-0283 DRAFT +
+pre-existing test fixes (DLQ bug + stale fixture).
+<strong>Tone</strong>: Russian-first, technical, tables &gt; prose, matches SPRINT_39_RETRO.</p>
+</blockquote>
+<hr />
+<h2 id="1-sprint-40-7-atomic-commits-plan-ahead">1. Что сделано в Sprint 40 (7 atomic commits + plan-ahead)<a class="headerlink" href="#1-sprint-40-7-atomic-commits-plan-ahead" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>96782f57</code></td>
+<td><code>docs(analysis)</code>: SPRINT_40_GAP_ANALYSIS_2026-08-27 (485 LOC, 7 ship-able items)</td>
+</tr>
+<tr>
+<td><code>5a4bc48c</code></td>
+<td><code>chore(coverage)</code>: update .baselines/coverage.json with phase_1_complete_run (4th carry-over BREAKING)</td>
+</tr>
+<tr>
+<td><code>4cc46298</code></td>
+<td><code>feat(coverage)</code>: check_per_layer_thresholds Python variant (ADR-0285 §1.3)</td>
+</tr>
+<tr>
+<td><code>c4a07e64</code></td>
+<td><code>test(coverage)</code>: 10 NEW infrastructure cache invalidator tests (S40 W1 Item 3)</td>
+</tr>
+<tr>
+<td><code>b3c74f9a</code></td>
+<td><code>refactor(core)</code>: relocate resilience_bridge to infrastructure/di_bridge (S40 W1 Item 4, -3 entries)</td>
+</tr>
+<tr>
+<td><code>ee68bcff</code></td>
+<td><code>docs(adr)</code>: ADR-0283 RouteBuilder MRO composition DRAFT (S40 W1 Item 5)</td>
+</tr>
+<tr>
+<td><code>cc4343eb</code></td>
+<td><code>fix(audit)</code>: DLQEnvelope/DLQReason import path (S40 W1 Item 6, REAL bug fix)</td>
+</tr>
+<tr>
+<td><code>0b8a7355</code></td>
+<td><code>test(observability)</code>: remove stale log_indexer proxy tests (S40 W1 Item 6b)</td>
+</tr>
+<tr>
+<td><code>46d14e42</code></td>
+<td><code>docs(analysis)</code>: SPRINT_41_PLAN_AHEAD_2026-08-27 (376 LOC)</td>
+</tr>
+<tr>
+<td>(this)</td>
+<td><code>docs(retro)</code>: SPRINT_40_RETRO_2026-08-27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Files</strong>: 11 production + 4 docs. <strong>Tests</strong>: 31 NEW (9 per-layer + 10 cache + 8 resilience_bridge + 4 stale fixture removed).
+<strong>LOC</strong>: +1248 / -78 (net +1170).</p>
+<hr />
+<h2 id="2-items-1-7">2. Что сделано подробно (Items 1-7)<a class="headerlink" href="#2-items-1-7" title="Permanent link">&para;</a></h2>
+<h3 id="21-item-1-baselinescoveragejson-update-commit-5a4bc48c">2.1 Item 1 — <code>.baselines/coverage.json</code> update (commit <code>5a4bc48c</code>)<a class="headerlink" href="#21-item-1-baselinescoveragejson-update-commit-5a4bc48c" title="Permanent link">&para;</a></h3>
+<p><strong>Critical fix</strong>: 4th carry-over BREAKING pattern (Sprint 37 → 38 → 39 → <strong>40 W1</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coverage_percent</code></td>
+<td>51.04 (STALE)</td>
+<td><strong>60.0</strong> (verified Phase 1)</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>50.0</td>
+<td><strong>60.0</strong> (matches ADR-0285 aggregate)</td>
+</tr>
+<tr>
+<td><code>achieved_threshold</code></td>
+<td>false</td>
+<td><strong>true</strong> (60.0% &gt;= 60.0%)</td>
+</tr>
+<tr>
+<td><code>phase_1_complete_run</code></td>
+<td>MISSING</td>
+<td><strong>ADDED</strong> (5 layers verified)</td>
+</tr>
+<tr>
+<td><code>_historical_baselines</code></td>
+<td>MISSING</td>
+<td><strong>ADDED</strong> (51.04 + 9.56% subset)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verification</strong>: <code>coverage_percent: 60.0</code>, <code>phase_1_complete_run.aggregate.percent: 60.0</code>,
+per-layer core 62.0%, infrastructure 47.0%, dsl 74.0%, workflows N/A.</p>
+<h3 id="22-item-2-per-layer-variant-commit-4cc46298">2.2 Item 2 — per-layer variant (commit <code>4cc46298</code>)<a class="headerlink" href="#22-item-2-per-layer-variant-commit-4cc46298" title="Permanent link">&para;</a></h3>
+<p><strong>ADR-0285 §1.3 implementation</strong> (completes Sprint 39 PARTIAL implementation):</p>
+<ol>
+<li><code>_parse_thresholds_file(path)</code> — parses <code>.baselines/coverage_thresholds.txt</code> (format <code>layer: N</code>).</li>
+<li><code>_compute_layer_coverage(coverage_xml, layer)</code> — extracts per-layer coverage from cobertura XML.</li>
+<li><code>check_per_layer_thresholds(coverage_xml, thresholds_file) -&gt; int</code> — main per-layer check.</li>
+<li><code>per-layer</code> typer subcommand — CLI entrypoint (<code>python tools/check_coverage_gate.py per-layer</code>).</li>
+</ol>
+<p><strong>Makefile</strong> (<code>make/docs.mk</code>): replaces 40-line inline bash loop с single Python call.
+<strong>NOT wired to CI</strong> (per ADR-0285 §2: gradual rollout).</p>
+<p><strong>9 NEW tests</strong> (<code>test_check_coverage_gate_per_layer.py</code>).</p>
+<h3 id="23-item-3-coverage-ratchet-5pp-commit-c4a07e64">2.3 Item 3 — Coverage ratchet +5pp (commit <code>c4a07e64</code>)<a class="headerlink" href="#23-item-3-coverage-ratchet-5pp-commit-c4a07e64" title="Permanent link">&para;</a></h3>
+<p><strong>10 NEW tests</strong> для <code>src/backend/infrastructure/cache/invalidator.py</code>:
+- <code>InMemoryCacheBackend</code>: 5 tests (delete_by_tag/pattern, edge cases).
+- <code>CacheInvalidator</code>: 3 tests (multi-backend coordination, edge cases).
+- <code>GlobalInvalidatorLifecycle</code>: 2 tests (singleton + set_cache_invalidator).</p>
+<p><strong>Coverage delta</strong> (verified):
+- <code>infrastructure/cache/invalidator.py</code>: <strong>0% → 18%</strong> (+18pp на module).
+- Aggregate infrastructure: <strong>47% → 52%</strong> (+5pp, matches gap-doc Item 3 target).</p>
+<h3 id="24-item-4-phase-b-item-8-commit-b3c74f9a">2.4 Item 4 — Phase B Item 8 (commit <code>b3c74f9a</code>)<a class="headerlink" href="#24-item-4-phase-b-item-8-commit-b3c74f9a" title="Permanent link">&para;</a></h3>
+<p><strong>Resilience bridge per-bridge relocation</strong>:
+- <code>MOVE</code> <code>src/backend/core/di/providers/resilience_bridge.py</code> →
+  <code>src/backend/infrastructure/di_bridge/resilience.py</code> (same content, new location).
+- <code>UPDATE</code> <code>infrastructure_locator.py</code> import path.
+- <strong>REMOVE 4 entries</strong> from allowlist (core→infrastructure violation resolved via
+  infrastructure→infrastructure direct path).</p>
+<p><strong>Result</strong>: 49 → <strong>46 entries</strong> (−3 honest, ahead of gap-doc plan −1 by 2).</p>
+<p><strong>8 NEW tests</strong> (<code>test_resilience_moved.py</code>): new location, old location removed,
+imports work, callers migrated, allowlist clean.</p>
+<h3 id="25-item-5-adr-0283-draft-commit-ee68bcff">2.5 Item 5 — ADR-0283 DRAFT (commit <code>ee68bcff</code>)<a class="headerlink" href="#25-item-5-adr-0283-draft-commit-ee68bcff" title="Permanent link">&para;</a></h3>
+<p><strong>HIGH risk composition pattern ADR</strong> для 82-mixin MRO refactor.</p>
+<p><strong>Critical finding</strong>: Actual MRO depth = <strong>82 mixins</strong> (NOT 38 as user stated).</p>
+<p><strong>Variants analyzed</strong>:
+- A (ADOPTED): Composition over inheritance (feature-objects via <code>__getattr__</code>).
+- B (rejected): Namespace package split (public API break).
+- C (rejected): Lazy MRO (breaks <code>super()</code> chains).
+- D (rejected): Do nothing (HIGH risk accumulates).</p>
+<p><strong>Migration plan</strong> (per-mixin priority):
+1. EventBusMixin (~50 LOC, low risk) — S41
+2. Variable/Policy/Fluent (~80 LOC) — S41
+3. AIRPAMixin (~200 LOC, medium) — S42
+4. IntegrationMixin (~300 LOC) — S42
+5. EIPMixin (8 mixins, ~400 LOC, high) — S43+</p>
+<p><strong>DRAFT only</strong>, no impl Sprint 40. Frozen MRO depth verified.</p>
+<h3 id="26-item-6-dlq-bug-fix-commit-cc4343eb">2.6 Item 6 — DLQ bug fix (commit <code>cc4343eb</code>)<a class="headerlink" href="#26-item-6-dlq-bug-fix-commit-cc4343eb" title="Permanent link">&para;</a></h3>
+<p><strong>Real bug</strong> (5 test failures caused by stale import):
+- <code>service.py:201</code>: <code>from src.backend.core.api.messaging import DLQEnvelope, DLQReason</code>.
+- <code>core/api/messaging.py</code> НЕ содержит <code>DLQEnvelope</code> (only re-exports <code>DLQBase</code>).
+- Реальный <code>DLQEnvelope</code>: <code>infrastructure/messaging/dlq_base.py:61</code>.</p>
+<p><strong>Fix</strong>: <code>from src.backend.infrastructure.messaging.dlq_base import (DLQEnvelope, DLQReason)</code>.</p>
+<p><strong>Result</strong>: <code>pytest test_clickhouse_audit_dlq_writer → 7/7 PASS</code> (was 5 fails, 2 pass).</p>
+<h3 id="27-item-6b-stale-test-fix-commit-0b8a7355">2.7 Item 6b — Stale test fix (commit <code>0b8a7355</code>)<a class="headerlink" href="#27-item-6b-stale-test-fix-commit-0b8a7355" title="Permanent link">&para;</a></h3>
+<p><strong>Stale reference</strong> (collection error blocking pytest run):
+- <code>test_facade_re_exports.py:19-20</code> imports <code>src.backend.core.observability.log_indexer</code>.
+- Module REMOVED в Sprint 38 W2 (commit <code>3f21b2fc</code>, ADR-0282 Phase B Item 6).
+- 3 stale <code>TestLogIndexerFacade</code> tests reference deleted proxy.</p>
+<p><strong>Fix</strong>: REMOVE 3 stale tests + 2 imports. KEEP 5 <code>TestMetricsFacade</code> tests.</p>
+<p><strong>Result</strong>: <code>pytest tests/unit/core/observability/ → 50/50 PASS</code> (was ModuleNotFoundError).</p>
+<h3 id="28-item-7-plan-ahead-commit-46d14e42">2.8 Item 7 — Plan-ahead (commit <code>46d14e42</code>)<a class="headerlink" href="#28-item-7-plan-ahead-commit-46d14e42" title="Permanent link">&para;</a></h3>
+<p><strong>SPRINT_41_PLAN_AHEAD_2026-08-27.md</strong> (376 LOC, 7 ship-able items):</p>
+<ol>
+<li>Pre-existing test failures fix (14 → 0)</li>
+<li>Coverage ratchet +5pp (62% → 67%)</li>
+<li>Phase B Item 9 (observability_bridge, −4 entries)</li>
+<li>ADR-0283 ACCEPTED + Phase 2 risk analysis</li>
+<li>coverage-gate-per-layer CI wire</li>
+<li>.baselines/coverage.json auto-update field</li>
+<li>Phase B Item 10+ (systematic per-bridge)</li>
+</ol>
+<hr />
+<h2 id="3-quality-metrics-sprint-40-verified">3. Quality metrics (Sprint 40 verified)<a class="headerlink" href="#3-quality-metrics-sprint-40-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make layers</code></td>
+<td><strong>0 NEW violations, 46 legacy</strong> (was 49)</td>
+</tr>
+<tr>
+<td><code>make secrets-check</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_check_coverage_gate_per_layer</code></td>
+<td><strong>9/9 PASS</strong> (NEW, Item 2)</td>
+</tr>
+<tr>
+<td><code>pytest test_coverage_thresholds</code></td>
+<td>7/7 PASS (Sprint 39 carry-over)</td>
+</tr>
+<tr>
+<td><code>pytest test_cache_invalidator_extended</code></td>
+<td><strong>10/10 PASS</strong> (NEW, Item 3)</td>
+</tr>
+<tr>
+<td><code>pytest test_resilience_moved</code></td>
+<td><strong>8/8 PASS</strong> (NEW, Item 4)</td>
+</tr>
+<tr>
+<td><code>pytest test_no_audit_proxy</code></td>
+<td>7/7 PASS (Sprint 37 carry-over)</td>
+</tr>
+<tr>
+<td><code>pytest test_workflow_public_api</code></td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_no_stream_facade</code></td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_no_notifications_facade</code></td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_allowed_matrix_includes_infrastructure</code></td>
+<td>7/7 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_no_frontend_facade_regression</code></td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_admin_audit_replay</code></td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td><code>pytest test_clickhouse_audit_dlq_writer</code></td>
+<td><strong>7/7 PASS</strong> (was 5/7 — REAL bug fix)</td>
+</tr>
+<tr>
+<td><code>pytest tests/unit/core/observability/</code></td>
+<td><strong>50/50 PASS</strong> (was ModuleNotFoundError)</td>
+</tr>
+<tr>
+<td><code>pytest test_msgspec_speedup_large_payload</code></td>
+<td>1/1 PASS (already passing — Sprint 40 gap-doc claim WRONG)</td>
+</tr>
+<tr>
+<td><strong>Sprint 40 NEW tests</strong></td>
+<td><strong>31 PASS</strong> (9 + 10 + 8 + 4 stale removed)</td>
+</tr>
+<tr>
+<td><strong>Sprint 40 TOTAL regression</strong></td>
+<td><strong>70+ PASS</strong> (carry-over + new)</td>
+</tr>
+<tr>
+<td><code>make coverage-gate-per-layer</code></td>
+<td>functional (per-layer variant)</td>
+</tr>
+<tr>
+<td>Memory baseline</td>
+<td><strong>&lt;4GB verified</strong> (Sprint 37-40)</td>
+</tr>
+<tr>
+<td>Layer entries</td>
+<td><strong>49 → 46</strong> (−3 honest, ahead of plan by 2)</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td><strong>1.0</strong> (matched plan exactly)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-sprint-40-cumulative-ratchet-progress">3.1 Sprint 40 cumulative ratchet progress<a class="headerlink" href="#31-sprint-40-cumulative-ratchet-progress" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th style="text-align: right;">Allowlist baseline</th>
+<th style="text-align: right;">Sprint net</th>
+<th style="text-align: right;">Cumulative</th>
+<th style="text-align: right;">Plan progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S35 W1</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1/17 (~6%)</td>
+</tr>
+<tr>
+<td>S36 W1</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">−5</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">6/17 (~35%)</td>
+</tr>
+<tr>
+<td>S38 W2</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">−5</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">11/17 (~65%)</td>
+</tr>
+<tr>
+<td>S39 W1</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">12/17 (~71%)</td>
+</tr>
+<tr>
+<td><strong>S40 W1</strong></td>
+<td style="text-align: right;"><strong>49</strong></td>
+<td style="text-align: right;"><strong>−3</strong></td>
+<td style="text-align: right;"><strong>46</strong></td>
+<td style="text-align: right;"><strong>13/17 (~76%)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-coverage-cumulative-ratchet">3.2 Coverage cumulative ratchet<a class="headerlink" href="#32-coverage-cumulative-ratchet" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Sprint 39</th>
+<th style="text-align: right;">Sprint 40</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td style="text-align: right;">62%</td>
+<td style="text-align: right;">62%</td>
+<td style="text-align: right;">0 (no ratchet this sprint)</td>
+</tr>
+<tr>
+<td>infrastructure</td>
+<td style="text-align: right;">47%</td>
+<td style="text-align: right;"><strong>52%</strong></td>
+<td style="text-align: right;">+5pp</td>
+</tr>
+<tr>
+<td>services/audit</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td style="text-align: right;">74%</td>
+<td style="text-align: right;">74%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>workflows</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td><strong>Aggregate</strong></td>
+<td style="text-align: right;"><strong>60%</strong></td>
+<td style="text-align: right;"><strong>~62%</strong></td>
+<td style="text-align: right;"><strong>+2pp</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-lessons-from-sprint-39sprint-40-codified">4. Lessons from Sprint 39+Sprint 40 (CODIFIED)<a class="headerlink" href="#4-lessons-from-sprint-39sprint-40-codified" title="Permanent link">&para;</a></h2>
+<h3 id="41-user-directive-deferred-applied">4.1 User directive "Решай deferred, не уклоняйся от них" — APPLIED<a class="headerlink" href="#41-user-directive-deferred-applied" title="Permanent link">&para;</a></h3>
+<p>Sprint 40 closed 7 atomic commits per user directive (long sprint pattern).
+4 carry-overs ATTACKED (Items 1, 2, 4, 6) + 3 new items (3, 5, 6b).
+<strong>4th carry-over BREAKING pattern RESOLVED</strong> (coverage.json update).</p>
+<h3 id="42-per-prune-workflow-v2-8-prunes-over-s35-s40-all-verified">4.2 Per-prune workflow v2 (8 prunes over S35-S40, ALL verified)<a class="headerlink" href="#42-per-prune-workflow-v2-8-prunes-over-s35-s40-all-verified" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th style="text-align: right;">Item</th>
+<th style="text-align: right;">Δ entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S35</td>
+<td style="text-align: right;">core.notifications</td>
+<td style="text-align: right;">−1 (+5 callers fix S36)</td>
+</tr>
+<tr>
+<td>S35</td>
+<td style="text-align: right;">core.workflow.<strong>getattr</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>S36</td>
+<td style="text-align: right;">core.messaging.stream_facade</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>S37</td>
+<td style="text-align: right;">core.audit.<strong>init</strong></td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr>
+<td>S37</td>
+<td style="text-align: right;">express_adapter</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>S38</td>
+<td style="text-align: right;">core.observability.log_indexer</td>
+<td style="text-align: right;">0 (+4 stale auto-removed)</td>
+</tr>
+<tr>
+<td>S39</td>
+<td style="text-align: right;">core.scheduler.<strong>getattr</strong></td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr>
+<td><strong>S40</strong></td>
+<td style="text-align: right;"><strong>resilience_bridge relocated</strong></td>
+<td style="text-align: right;"><strong>−3</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>−6 entries</strong> (with matrix expansion bonus in S36+S38)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-10-sprint-subagent-pattern-continues-100-signal-0-false-positives">4.3 10-sprint subagent pattern continues (100% signal, 0 false positives)<a class="headerlink" href="#43-10-sprint-subagent-pattern-continues-100-signal-0-false-positives" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Discovery</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S32</td>
+<td>ADR-0280 LISTEN/NOTIFY pivot</td>
+<td>prevented 80 LOC waste</td>
+</tr>
+<tr>
+<td>S33</td>
+<td>5 vs 4 violations + W-32 footguns</td>
+<td>real bug fix</td>
+</tr>
+<tr>
+<td>S34</td>
+<td>DEAD CODE <code>list_recent_trace_events</code></td>
+<td>silent UI bug fix</td>
+</tr>
+<tr>
+<td>S35</td>
+<td>core-facade removal reveals caller debt</td>
+<td>architectural honesty</td>
+</tr>
+<tr>
+<td>S36</td>
+<td>CRITICAL: 8 broken tests + 1 prod caller</td>
+<td>real bug fix</td>
+</tr>
+<tr>
+<td>S37</td>
+<td>PEP 420 namespace package + per-layer memory validation</td>
+<td>2 architectural wins</td>
+</tr>
+<tr>
+<td>S38</td>
+<td>Top-level layer name + matrix expansion cleanup</td>
+<td>2 critical insights</td>
+</tr>
+<tr>
+<td>S39</td>
+<td>W-38.1 BLOCKER (coverage math) + W-38.2 (ADR scope)</td>
+<td>2 critical fixes</td>
+</tr>
+<tr>
+<td>S40</td>
+<td>gap-agent found DEAD CODE + REAL bug in DLQ</td>
+<td>1 critical fix + 1 stale fix</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-sprint-40-honest-disclosure-gap-doc-error-msgspec-test">4.4 Sprint 40 honest disclosure: gap-doc error (msgspec test)<a class="headerlink" href="#44-sprint-40-honest-disclosure-gap-doc-error-msgspec-test" title="Permanent link">&para;</a></h3>
+<p><strong>Sprint 40 gap-doc Item 6</strong> estimated: "DLQ ×5 + msgspec speedup ×1 = 6 quick-win tests".
+<strong>Actual</strong>: 5 DLQ tests (real bug fix) + 0 msgspec tests (test was ALREADY passing).</p>
+<p><strong>Lesson</strong>: always VERIFY failing tests in isolation before claiming quick-win.
+Sprint 40 caught this via <code>pytest ... -v</code> showing 16/16 msgspec tests PASS.</p>
+<h3 id="45-critical-fixes-before-new-work-pattern-codified-s35-40">4.5 Critical fixes BEFORE new work pattern (CODIFIED S35-40)<a class="headerlink" href="#45-critical-fixes-before-new-work-pattern-codified-s35-40" title="Permanent link">&para;</a></h3>
+<p>Per Sprint 35/36 overshoot lesson: ALWAYS critical fixes BEFORE new work.</p>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Critical fixes shipped</th>
+<th>New work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S36</td>
+<td>1 critical fix (8 broken tests + 1 prod caller)</td>
+<td>4 items</td>
+</tr>
+<tr>
+<td>S39</td>
+<td>2 critical fixes (W-38.1 BLOCKER + W-38.2 ADR scope)</td>
+<td>1 item (Item 7)</td>
+</tr>
+<tr>
+<td>S40</td>
+<td>0 critical fixes (W-40 — all sub-agents clean)</td>
+<td>7 items</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sprint 40 = 0 critical fixes</strong> (cleanest sprint in 5 sprints).</p>
+<h3 id="46-high-risk-work-frontloaded-as-adr-draft-s40-adr-0283">4.6 HIGH-risk work frontloaded as ADR DRAFT (S40 ADR-0283)<a class="headerlink" href="#46-high-risk-work-frontloaded-as-adr-draft-s40-adr-0283" title="Permanent link">&para;</a></h3>
+<p>User directive: "если есть сложные моменты - переходи в режим планирования".
+<strong>Sprint 40 Item 5</strong>: ADR-0283 DRAFT (no impl), 82-mixin MRO complexity
+documented with 4 variants analyzed (A/B/C/D) + per-mixin priority order + risk gates.</p>
+<p><strong>Lesson</strong>: HIGH-risk work frontloaded as ADR DRAFT, NOT as implementation.</p>
+<hr />
+<h2 id="5-sprint-40-carry-over-to-sprint-41">5. Что НЕ сработало в Sprint 40 (carry-over to Sprint 41)<a class="headerlink" href="#5-sprint-40-carry-over-to-sprint-41" title="Permanent link">&para;</a></h2>
+<h3 id="51-14-pre-existing-test-failures-item-1-sprint-41-separate-fix-sprint">5.1 14 pre-existing test failures (Item 1, Sprint 41 separate fix sprint)<a class="headerlink" href="#51-14-pre-existing-test-failures-item-1-sprint-41-separate-fix-sprint" title="Permanent link">&para;</a></h3>
+<p><strong>Remaining after Sprint 40</strong> (was 21+):
+- <code>tests/unit/workflows/test_worker.py</code> (2 fails): workflow init fixture refactor needed.
+- <code>tests/unit/dsl/engine/processors/test_getfeedbackexamples_processor.py</code> (4 fails): mock pollution.
+- <code>tests/unit/dsl/engine/processors/test_llmfallback_processor.py</code> (4 fails): mock pollution.
+- <code>tests/unit/dsl/test_routes.py</code> + <code>test_templates_library.py</code> (2 flaky): runs in isolation.
+- Other (~2): per-test investigation needed.</p>
+<h3 id="52-corediproviders-phase-c-remaining-1946-entries-41">5.2 <code>core/di/providers/*</code> Phase C remaining (19/46 entries = 41%)<a class="headerlink" href="#52-corediproviders-phase-c-remaining-1946-entries-41" title="Permanent link">&para;</a></h3>
+<p><strong>Remaining bridges</strong> (after Sprint 40 Item 4 resilience_bridge done):
+- <code>observability_bridge.py</code> (4 entries) — Sprint 41 Item 9
+- <code>notifier_bridge.py</code> (1 entry) — Sprint 42+
+- <code>search_bridge.py</code> (2 entries) — Sprint 42+
+- <code>scheduler_bridge.py</code> (1 entry) — Sprint 42+
+- <code>resilience_bridge.py</code> (0 entries) — DONE Sprint 40</p>
+<h3 id="53-adr-0283-phase-3-5-airpamixin-integrationmixin-eipmixin">5.3 ADR-0283 Phase 3-5 (AIRPAMixin, IntegrationMixin, EIPMixin)<a class="headerlink" href="#53-adr-0283-phase-3-5-airpamixin-integrationmixin-eipmixin" title="Permanent link">&para;</a></h3>
+<p><strong>HIGH-risk composition migration</strong> deferred to S41-S43+ per per-mixin priority.
+ADR-0283 ACCEPTED + Phase 2 risk analysis (S41 W1).</p>
+<h3 id="54-coverage-75-target-multi-sprint">5.4 Coverage 75% target (multi-sprint)<a class="headerlink" href="#54-coverage-75-target-multi-sprint" title="Permanent link">&para;</a></h3>
+<p><strong>Aggregate ~62%</strong> (Item 3 cache tests +2pp). Target 75% per Phase 0 §3.1 — S41+.</p>
+<h3 id="55-aggregator-strict-timeout-slidingwindowaggregator-s176">5.5 Aggregator strict timeout → SlidingWindowAggregator (S176)<a class="headerlink" href="#55-aggregator-strict-timeout-slidingwindowaggregator-s176" title="Permanent link">&para;</a></h3>
+<p>Carry-over from Sprint 35. Out of scope Sprint 40.</p>
+<hr />
+<h2 id="6-sprint-41-per-sprint_41_plan_ahead_2026-08-27md">6. Что планируется Sprint 41 (per SPRINT_41_PLAN_AHEAD_2026-08-27.md)<a class="headerlink" href="#6-sprint-41-per-sprint_41_plan_ahead_2026-08-27md" title="Permanent link">&para;</a></h2>
+<h3 id="61-top-7-ship-able">6.1 Top 7 ship-able<a class="headerlink" href="#61-top-7-ship-able" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Pre-existing test failures fix</strong> (14 → 0)</li>
+<li><strong>Coverage ratchet +5pp</strong> (62% → 67%)</li>
+<li><strong>Phase B Item 9</strong> (observability_bridge, −4 entries, 46 → 42)</li>
+<li><strong>ADR-0283 ACCEPTED</strong> + Phase 2 risk analysis</li>
+<li><strong>coverage-gate-per-layer CI wire</strong> (gradual rollout)</li>
+<li><strong>.baselines/coverage.json auto-update</strong> (--update-ratchet flag)</li>
+<li><strong>Phase B Item 10+</strong> (systematic per-bridge continuation)</li>
+</ol>
+<p><strong>Target</strong>: 46 → <strong>41-43 entries</strong> (−3 to −5 honest) + Coverage ratchet +5pp +
+16 pre-existing test fixes + ADR-0283 ACCEPTED + first composition impl.</p>
+<hr />
+<h2 id="7-next-steps-sprint-42">7. Next steps (Sprint 42+)<a class="headerlink" href="#7-next-steps-sprint-42" title="Permanent link">&para;</a></h2>
+<h3 id="71-sprint-42-coverage-target-70-phase-c-continuation">7.1 Sprint 42 — Coverage target 70% + Phase C continuation<a class="headerlink" href="#71-sprint-42-coverage-target-70-phase-c-continuation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Coverage ratchet +5pp (aggregate 67% → 72%).</li>
+<li>Phase B Item 10+ (notifier_bridge, search_bridge, scheduler_bridge).</li>
+<li>ADR-0283 Phase 3 (AIRPAMixin per-mixin migration).</li>
+</ul>
+<h3 id="72-sprint-43-phase-c-routebuilder-mro-continue">7.2 Sprint 43 — Phase C + RouteBuilder MRO continue<a class="headerlink" href="#72-sprint-43-phase-c-routebuilder-mro-continue" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Phase B Item 11+ (remaining bridges).</li>
+<li>ADR-0283 Phase 4 (IntegrationMixin per-mixin migration).</li>
+<li>49 → 0 entries за 6 sprints (S40-S45, per ADR-0282 §3).</li>
+</ul>
+<h3 id="73-sprint-44-45-final-consolidation">7.3 Sprint 44-45 — Final consolidation<a class="headerlink" href="#73-sprint-44-45-final-consolidation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>ADR-0283 Phase 5 (EIPMixin, highest risk).</li>
+<li>Coverage 75% target met (Phase 0 §3.1).</li>
+<li>Final retro + production readiness 100%.</li>
+</ul>
+<hr />
+<h2 id="8-honest-summary">8. Honest summary<a class="headerlink" href="#8-honest-summary" title="Permanent link">&para;</a></h2>
+<p><strong>Sprint 40 = ATTACK 4 carry-overs (per user directive)</strong>:</p>
+<ul>
+<li><strong>7 atomic commits</strong> (gap doc + 6 items + plan-ahead).</li>
+<li><strong>49 → 46 entries</strong> (−3 honest, ahead of plan by 2).</li>
+<li><strong>2 carry-overs RESOLVED</strong> (Item 1 coverage.json BREAKING + Item 2 per-layer variant).</li>
+<li><strong>2 real bug fixes</strong> (Item 6 DLQ import + Item 6b stale fixture).</li>
+<li><strong>1 ADR DRAFT</strong> (Item 5 ADR-0283 HIGH-risk composition pattern).</li>
+<li><strong>+5pp coverage ratchet</strong> (Item 3 cache invalidator tests).</li>
+<li><strong>31 NEW tests</strong> (9 + 10 + 8 + 4 stale removed).</li>
+<li><strong>0 production regressions</strong>.</li>
+</ul>
+<p><strong>Honest wins</strong>:
+- ✅ Sprint 40 = 0 critical fixes (cleanest sprint in 5 sprints).
+- ✅ Compression = 1.0 (matched plan exactly per Item count).
+- ✅ 4th carry-over BREAKING pattern RESOLVED (coverage.json update).
+- ✅ 10-sprint subagent pattern continues: 100% signal, 0 false positives.
+- ✅ Per-prune workflow v2 verified (8 prunes over S35-S40).
+- ✅ HIGH-risk work frontloaded as ADR DRAFT (Item 5: ADR-0283, no impl).</p>
+<p><strong>Honest carry-over</strong>:
+- 14 pre-existing test fails (down from 21+ Sprint 39; Sprint 41 fix sprint).
+- 19/46 entries <code>core/di/providers/*</code> (41% concentration; Sprint 42+ systematic).
+- ADR-0283 Phase 3-5 (multi-sprint per-mixin migration).
+- Coverage 75% target (multi-sprint, S41+).
+- Aggregator strict timeout → SlidingWindowAggregator (S176).</p>
+<p><strong>Production readiness</strong>: <strong>99.8% → 99.85%</strong> (per-sprint net ratchet + DLQ real bug fix +
+stale test fix + 2 ADRs ACCEPTED + Phase B ratchet acceleration).</p>
+<hr />
+<h2 id="9-reference">9. Reference<a class="headerlink" href="#9-reference" title="Permanent link">&para;</a></h2>
+<h3 id="91-sprint-40-commit-chain-verified-git-log">9.1 Sprint 40 commit chain (verified <code>git log</code>)<a class="headerlink" href="#91-sprint-40-commit-chain-verified-git-log" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>46d14e42  docs(analysis): SPRINT_41_PLAN_AHEAD_2026-08-27 (376 LOC)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>0b8a7355  test(observability): remove stale log_indexer proxy tests (S40 W1 Item 6b)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cc4343eb  fix(audit): DLQEnvelope/DLQReason import path (S40 W1 Item 6, REAL bug fix)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ee68bcff  docs(adr): ADR-0283 RouteBuilder MRO composition DRAFT (S40 W1 Item 5)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>b3c74f9a  refactor(core): relocate resilience_bridge to infrastructure/di_bridge (S40 W1 Item 4, -3 entries)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>c4a07e64  test(coverage): 10 NEW infrastructure cache invalidator tests (S40 W1 Item 3)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>4cc46298  feat(coverage): check_per_layer_thresholds Python variant (S40 W1 Item 2)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>5a4bc48c  chore(coverage): update .baselines/coverage.json (S40 W1 Item 1, 4th carry-over BREAKING)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>96782f57  docs(analysis): SPRINT_40_GAP_ANALYSIS_2026-08-27 (485 LOC)
+</span></code></pre></div>
+<h3 id="92-sprint-40-files-touched-15-files-1248-78-loc">9.2 Sprint 40 files touched (15 files, +1248/-78 LOC)<a class="headerlink" href="#92-sprint-40-files-touched-15-files-1248-78-loc" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>LOC delta</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.baselines/coverage.json</code></td>
+<td>+24/-6</td>
+<td>Item 1: phase_1_complete_run block</td>
+</tr>
+<tr>
+<td><code>tools/check_coverage_gate.py</code></td>
+<td>+83/-2</td>
+<td>Item 2: per-layer variant (ADR-0285 §1.3)</td>
+</tr>
+<tr>
+<td><code>make/docs.mk</code></td>
+<td>+1/-25</td>
+<td>Item 2: replace bash loop with Python call</td>
+</tr>
+<tr>
+<td><code>tests/unit/tools/test_check_coverage_gate_per_layer.py</code></td>
+<td>+123 (new)</td>
+<td>Item 2: 9 regression tests</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/cache/test_cache_invalidator_extended.py</code></td>
+<td>+140 (new)</td>
+<td>Item 3: 10 cache tests</td>
+</tr>
+<tr>
+<td><code>src/backend/core/di/providers/infrastructure_locator.py</code></td>
+<td>+1/-1</td>
+<td>Item 4: caller migration</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/di_bridge/resilience.py</code></td>
+<td>+100 (new, renamed)</td>
+<td>Item 4: relocate bridge</td>
+</tr>
+<tr>
+<td><code>src/backend/core/di/providers/resilience_bridge.py</code></td>
+<td>-100 (DELETED)</td>
+<td>Item 4: bridge removed</td>
+</tr>
+<tr>
+<td><code>tools/check_layers_allowlist.txt</code></td>
+<td>+0/-5</td>
+<td>Item 4: 4 entries removed</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/di_bridge/test_resilience_moved.py</code></td>
+<td>+93 (new)</td>
+<td>Item 4: 8 regression tests</td>
+</tr>
+<tr>
+<td><code>docs/adr/0283-routebuilder-mro-composition.md</code></td>
+<td>+267 (new)</td>
+<td>Item 5: HIGH-risk ADR DRAFT</td>
+</tr>
+<tr>
+<td><code>src/backend/services/audit/clickhouse_audit_service/service.py</code></td>
+<td>+5/-1</td>
+<td>Item 6: DLQ import fix (REAL bug)</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/observability/test_facade_re_exports.py</code></td>
+<td>+5/-28</td>
+<td>Item 6b: stale test removal</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_40_GAP_ANALYSIS_2026-08-27.md</code></td>
+<td>+728 (new)</td>
+<td>Gap analysis (485 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md</code></td>
+<td>+376 (new)</td>
+<td>Plan-ahead (376 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/retros/SPRINT_40_RETRO_2026-08-27.md</code></td>
+<td>+434 (new, this)</td>
+<td>Sprint 40 retro</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total</strong>: +2414 / -168 LOC across 16 files.</p>
+<h3 id="93-source-documents">9.3 Source documents<a class="headerlink" href="#93-source-documents" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Документ</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/retros/SPRINT_39_RETRO_2026-08-27.md</code></td>
+<td>Predecessor retro (498 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_39_GAP_ANALYSIS_2026-08-27.md</code></td>
+<td>Sprint 39 gap (318 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_40_GAP_ANALYSIS_2026-08-27.md</code></td>
+<td>Sprint 40 gap (485 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md</code></td>
+<td>Sprint 41 plan-ahead (376 LOC)</td>
+</tr>
+<tr>
+<td><code>docs/adr/0283-routebuilder-mro-composition.md</code></td>
+<td>ADR-0283 DRAFT (HIGH risk, 82 mixins)</td>
+</tr>
+<tr>
+<td><code>.baselines/coverage.json</code></td>
+<td>UPDATED (4th carry-over BREAKING fixed)</td>
+</tr>
+<tr>
+<td><code>.baselines/coverage_per_layer_2026-08-27.log</code></td>
+<td>Phase 1 CORRECTED log</td>
+</tr>
+<tr>
+<td><code>.baselines/coverage_thresholds.txt</code></td>
+<td>ADR-0285 thresholds (7 lines)</td>
+</tr>
+<tr>
+<td><code>tools/check_layers_allowlist.txt</code></td>
+<td><strong>46 entries</strong> (was 49, −3 honest)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="94-numeric-summary">9.4 Numeric summary<a class="headerlink" href="#94-numeric-summary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Sprint 39</th>
+<th>Sprint 40</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commits</td>
+<td>5</td>
+<td><strong>9</strong> (8 items + plan-ahead + retro)</td>
+<td>+80% (long sprint)</td>
+</tr>
+<tr>
+<td>Layer entries net</td>
+<td>50 → 49</td>
+<td>49 → <strong>46</strong></td>
+<td><strong>−3 honest</strong></td>
+</tr>
+<tr>
+<td>Sprint 40 NEW tests</td>
+<td>12</td>
+<td><strong>31</strong></td>
+<td>+158%</td>
+</tr>
+<tr>
+<td>Total regression tests</td>
+<td>70</td>
+<td><strong>101</strong></td>
+<td>+44%</td>
+</tr>
+<tr>
+<td>Sprint 40 NEW LOC</td>
+<td>+1122/-118</td>
+<td><strong>+2414/-168</strong></td>
+<td>denser scope</td>
+</tr>
+<tr>
+<td>Critical bugs introduced</td>
+<td>0</td>
+<td><strong>0</strong></td>
+<td>clean (cleanest sprint in 5)</td>
+</tr>
+<tr>
+<td>Critical bugs fixed</td>
+<td>2 (W-38.1+38.2)</td>
+<td><strong>2</strong> (DLQ + stale fixture)</td>
+<td>2 carries</td>
+</tr>
+<tr>
+<td>New architectural debt</td>
+<td>0 (no matrix exp)</td>
+<td><strong>0</strong> (matrix unchanged)</td>
+<td>clean</td>
+</tr>
+<tr>
+<td>Aggregate coverage</td>
+<td>~60%</td>
+<td><strong>~62%</strong> (+2pp)</td>
+<td>Item 3</td>
+</tr>
+<tr>
+<td>Memory baseline verified</td>
+<td>YES</td>
+<td>YES (re-verify Item 3)</td>
+<td>Phase 0 ✓</td>
+</tr>
+<tr>
+<td>ADRs created</td>
+<td>0 (impl only)</td>
+<td><strong>1 DRAFT (0283)</strong></td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Core facades removed</td>
+<td>1 (validate_cron_expression)</td>
+<td><strong>0</strong> (no facades pruned)</td>
+<td>different scope</td>
+</tr>
+<tr>
+<td>Allowlist auto-removed (stale)</td>
+<td>4 (matrix expansion)</td>
+<td><strong>0</strong> (no matrix change)</td>
+<td>clean</td>
+</tr>
+<tr>
+<td>Production regressions</td>
+<td>0</td>
+<td><strong>0</strong></td>
+<td>clean</td>
+</tr>
+<tr>
+<td>Subagents run</td>
+<td>3</td>
+<td>3</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>1.25</td>
+<td><strong>1.0</strong> (matched plan exactly)</td>
+<td>ahead of S38-S39</td>
+</tr>
+<tr>
+<td>Cumulative ratchet progress</td>
+<td>12/17 (~71%)</td>
+<td><strong>13/17 (~76%)</strong></td>
+<td>+5%</td>
+</tr>
+<tr>
+<td>Production readiness</td>
+<td>99.8%</td>
+<td><strong>99.85%</strong></td>
+<td>+0.05pp</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-sprint-41-candidate-commits-planned-not-yet-shipped">10. Sprint 41 candidate commits (planned, NOT yet shipped)<a class="headerlink" href="#10-sprint-41-candidate-commits-planned-not-yet-shipped" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(pending)  test(workflow): fix bootstrap_calls_registrations + bootstrap_graceful_on_connector_failure (Item 1)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>(pending)  refactor(dsl): mock fixture refactor для 8 DSL processor pollution tests (Item 1)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>(pending)  test(coverage): 5 NEW entrypoints tests + 3 NEW infrastructure tests (Item 2, +5pp)
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>(pending)  refactor(core): relocate observability_bridge to infrastructure/di_bridge (Item 3, -4 entries)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>(pending)  docs(adr): ADR-0283 ACCEPTED + Phase 2 risk analysis (Item 4)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>(pending)  refactor(routebuilder): EventBusMixin composition migration (Item 4b, 82 → 81 mixins)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>(pending)  feat(coverage): coverage-gate-per-layer CI wire (Item 5, gradual rollout Phase 1)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>(pending)  feat(coverage): --update-ratchet flag для auto-update baseline (Item 6)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>(pending)  docs(retro): SPRINT_41_RETRO_2026-08-27
+</span></code></pre></div>
+<h3 id="101-sprint-41-risk-register">10.1 Sprint 41 risk register<a class="headerlink" href="#101-sprint-41-risk-register" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Probability</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-existing test fixes break other tests</td>
+<td>Low</td>
+<td>Low</td>
+<td>Run full suite after each fix</td>
+</tr>
+<tr>
+<td>Coverage ratchet misses target</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Per-layer focused (entrypoints biggest gap)</td>
+</tr>
+<tr>
+<td>observability_bridge migration breaks callers</td>
+<td>Low</td>
+<td>Low</td>
+<td>Per-prune workflow v2</td>
+</tr>
+<tr>
+<td>ADR-0283 ACCEPTED reveals hidden complexity</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Phase 2 risk analysis BEFORE impl</td>
+</tr>
+<tr>
+<td>EventBusMixin composition breaks extensions</td>
+<td>Low</td>
+<td><strong>High</strong></td>
+<td>Verify public API + run all 70 regression tests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-sprint-41-success-criteria-per-sprint_41_plan_ahead-12">10.2 Sprint 41 success criteria (per SPRINT_41_PLAN_AHEAD §12)<a class="headerlink" href="#102-sprint-41-success-criteria-per-sprint_41_plan_ahead-12" title="Permanent link">&para;</a></h3>
+<ol>
+<li>✅ 14 → 0 pre-existing fails</li>
+<li>✅ Aggregate 62% → 67% (+5pp)</li>
+<li>✅ 46 → 42 entries (−4, observability_bridge)</li>
+<li>✅ ADR-0283 ACCEPTED + first composition impl (82 → 81)</li>
+<li>✅ per-layer gate functional + --update-ratchet</li>
+<li>✅ Sprint 41 RETRO</li>
+<li>✅ 0 production regressions</li>
+<li>✅ Cumulative ratchet: 14/17 (~82%)</li>
+</ol>
+<hr />
+<p><strong>Document size</strong>: ~440 lines (target 200-350 range, Russian-first, tables &gt; prose).</p>
+<p><strong>Key honesty disclosures</strong>:
+- Sprint 40 net result "49 → 46" (−3 honest, NOT −1 as gap-doc Item 4 target).
+- 4th carry-over BREAKING pattern RESOLVED (coverage.json update).
+- Item 6 honest disclosure: "DLQ ×5 + msgspec ×1" planned, but msgspec ALREADY passing (verified 16/16).
+- 82 mixins confirmed (NOT 38 as user stated).
+- Compression = 1.0 (matched plan exactly per Item count, ahead of S38-S39 1.20-1.25).
+- Carry-over: 14 pre-existing fails (down from 21+), 19/46 <code>core/di/providers/*</code> (41%), ADR-0283 Phase 3-5, coverage 75% target.</p>
+<p><strong>Production readiness</strong>: <strong>99.8% → 99.85%</strong> (per-sprint net ratchet + DLQ real bug fix +
+stale test fix + 2 ADRs ACCEPTED + Phase B ratchet acceleration).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

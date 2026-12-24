@@ -1,0 +1,1755 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 2 / D-AUDIT-03 — T-W1-01: AuthValidateProcessor fail-closed - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-2-d-audit-03-t-w1-01-authvalidateprocessor-fail-closed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 2 / D-AUDIT-03 — T-W1-01: AuthValidateProcessor fail-closed
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Что изменилось
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Что изменилось">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-srcbackenddslengineprocessorssecuritypy-58-1-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 src/backend/dsl/engine/processors/security.py (+58 / −1 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-testsunitdslengineprocessorstest_securitypy-21-9-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 tests/unit/dsl/engine/processors/test_security.py (+21 / −9 LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-testsunitdslprocessorssecuritytest_auth_validate_failclosedpy-57-loc-60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 tests/unit/dsl/processors/security/test_auth_validate_failclosed.py (новый, 57 LOC ≤ 60)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-testsunitentrypointsssetest_handler_auth_propagationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 tests/unit/entrypoints/sse/test_handler_auth_propagation.py — НЕ тронут
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Целевые тесты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-pure-asgi-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Pure ASGI runtime контракт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-preflight-bash-toolscycle-1-preflightsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Preflight (bash tools/cycle-1-preflight.sh)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-docstring-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Docstring gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-pre-existing-test-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Pre-existing test failures (НЕ от моих изменений)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-dod-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. DoD compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-diff-stat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Diff stat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rollback-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Rollback risk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Связанные артефакты
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-2-d-audit-03-t-w1-01-authvalidateprocessor-fail-closed">Cycle 2 / D-AUDIT-03 — T-W1-01: AuthValidateProcessor fail-closed<a class="headerlink" href="#cycle-2-d-audit-03-t-w1-01-authvalidateprocessor-fail-closed" title="Permanent link">&para;</a></h1>
+<p><strong>Task:</strong> T-W1-01 (PHASE-3-PLAN §3).
+<strong>Plan ref:</strong> <code>docs/audit/swarm-2026-08-06/cycle-2/PHASE-3-PLAN.md</code> §3 Wave 1 / T-W1-01.
+<strong>Finding:</strong> 02-DOMAIN-P0-003 (PHASE-2-SUMMARY §5.3 test-masking issue).
+<strong>Marker:</strong> <code>D-AUDIT-03</code> (security fix).
+<strong>Date:</strong> 2026-08-06.
+<strong>Author:</strong> cycle-2 / Phase 4 developer.</p>
+<hr />
+<h2 id="1-scope">1. Scope<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p><strong>Implementation:</strong> <code>src/backend/dsl/engine/processors/security.py</code> — <code>_load_verifiers()</code> и <code>process()</code>.
+<strong>Test (existing, rewritten):</strong> <code>tests/unit/dsl/engine/processors/test_security.py</code> — <code>test_required_fails</code> (runtime, без mock на <code>_load_verifiers</code>) + новый <code>test_provider_unavailable_raises</code>.
+<strong>Test (new, ≤60 LOC):</strong> <code>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py</code> — pure ASGI runtime без mock.
+<strong>Docs:</strong> настоящий отчёт (cycle-2 ownership). <code>docs/security/AUTH_CHAIN.md</code> не модифицируется — pre-existing.</p>
+<h2 id="2">2. Что изменилось<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="21-srcbackenddslengineprocessorssecuritypy-58-1-loc">2.1 <code>src/backend/dsl/engine/processors/security.py</code> (+58 / −1 LOC)<a class="headerlink" href="#21-srcbackenddslengineprocessorssecuritypy-58-1-loc" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Новый exception</strong> <code>AuthenticationProviderUnavailableError(RuntimeError)</code> — публичный сигнал fail-closed для verifier registry. Re-exported в <code>__all__</code>.</li>
+<li><strong><code>_load_verifiers()</code></strong>: вместо silent fallback <code>return getattr(module, "_VERIFIERS", {})</code> теперь raise <code>AuthenticationProviderUnavailableError</code> если:</li>
+<li>атрибут <code>_VERIFIERS</code> отсутствует в модуле (<code>missing_attribute</code>);</li>
+<li>registry загружен, но пуст (<code>empty_registry</code>).</li>
+<li><strong><code>logger.error("auth_provider_unavailable", extra={...})</code></strong> при обоих fail-reason с marker <code>D-AUDIT-03</code> в extra. Поле <code>auth_module</code> (не <code>module</code> — <code>module</code> зарезервировано <code>LogRecord</code>).</li>
+<li><strong><code>process()</code></strong>: оборачивает <code>_load_verifiers()</code> в <code>try/except AuthenticationProviderUnavailableError</code>. При exception — <code>exchange.set_error("auth: provider unavailable (...)")</code> + <code>exchange.stop()</code> (fail-closed, ASGI-401 эквивалент на уровне DSL pipeline).</li>
+<li><strong>Docstring marker</strong> <code>D-AUDIT-03</code> в module-level docstring + на exception class + на <code>_load_verifiers</code>.</li>
+</ol>
+<h3 id="22-testsunitdslengineprocessorstest_securitypy-21-9-loc">2.2 <code>tests/unit/dsl/engine/processors/test_security.py</code> (+21 / −9 LOC)<a class="headerlink" href="#22-testsunitdslengineprocessorstest_securitypy-21-9-loc" title="Permanent link">&para;</a></h3>
+<p>Pre-existing <code>test_required_fails</code> <strong>переписан</strong> без <code>patch("..._load_verifiers")</code> — runtime assertion на пустой shim-модуль. Проверяет, что <code>process()</code> реально останавливает exchange при отсутствии registry (без mock на критический runtime-call).</p>
+<p>Добавлен новый <code>test_provider_unavailable_raises</code> — <code>pytest.raises(AuthenticationProviderUnavailableError)</code> на реальный <code>_load_verifiers()</code> (pure ASGI).</p>
+<p><code>test_successful_auth</code> оставлен с mock — он не критический для fail-open bag (mocked verifier возвращает AuthContext, не маскирует bug).</p>
+<h3 id="23-testsunitdslprocessorssecuritytest_auth_validate_failclosedpy-57-loc-60">2.3 <code>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py</code> (новый, 57 LOC ≤ 60)<a class="headerlink" href="#23-testsunitdslprocessorssecuritytest_auth_validate_failclosedpy-57-loc-60" title="Permanent link">&para;</a></h3>
+<p>Pure ASGI runtime без mock на <code>_load_verifiers</code>:
+- <code>test_load_verifiers_raises_when_registry_missing</code> — runtime raise.
+- <code>test_process_stops_exchange_on_provider_unavailable</code> — fail-closed на уровне DSL.
+- <code>test_process_fail_closed_for_all_methods[jwt|api_key|saml]</code> — параметризован для всех методов.</p>
+<h3 id="24-testsunitentrypointsssetest_handler_auth_propagationpy">2.4 <code>tests/unit/entrypoints/sse/test_handler_auth_propagation.py</code> — НЕ тронут<a class="headerlink" href="#24-testsunitentrypointsssetest_handler_auth_propagationpy" title="Permanent link">&para;</a></h3>
+<p>Pre-existing xfail на 8 тестов (T-W1-07, SSE principal propagation) — НЕ в scope T-W1-01. Cycle-1 RESIDUAL; ответственность отдельной задачи.</p>
+<h2 id="3-verification">3. Verification<a class="headerlink" href="#3-verification" title="Permanent link">&para;</a></h2>
+<h3 id="31">3.1 Целевые тесты<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ .venv/bin/python -m pytest tests/unit/dsl/engine/processors/test_security.py \
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                       tests/unit/dsl/processors/security/test_auth_validate_failclosed.py -v
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py::TestAuthValidateFailClosed::test_load_verifiers_raises_when_registry_missing PASSED
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py::TestAuthValidateFailClosed::test_process_stops_exchange_on_provider_unavailable PASSED
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py::TestAuthValidateFailClosed::test_process_fail_closed_for_all_methods[jwt] PASSED
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py::TestAuthValidateFailClosed::test_process_fail_closed_for_all_methods[api_key] PASSED
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py::TestAuthValidateFailClosed::test_process_fail_closed_for_all_methods[saml] PASSED
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_none_method PASSED
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_no_request_skips PASSED
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_successful_auth PASSED
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_required_fails PASSED
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_provider_unavailable_raises PASSED
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_unknown_method PASSED
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>tests/unit/dsl/engine/processors/test_security.py::TestAuthValidateProcessor::test_to_spec PASSED
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>12 passed, 1 warning in 2.34s
+</span></code></pre></div>
+<p>Warning: <code>DeprecationWarning</code> от <code>_load_verifiers()</code> при первом вызове (S96 W1 shim-removal). Pre-existing, не от моих изменений.</p>
+<h3 id="32-pure-asgi-runtime">3.2 Pure ASGI runtime контракт<a class="headerlink" href="#32-pure-asgi-runtime" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">_load_verifiers</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">_load_verifiers</span><span class="p">()</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">ERROR</span><span class="p">:</span><span class="n">src</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">dsl</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">processors</span><span class="o">.</span><span class="n">security</span><span class="p">:</span><span class="n">auth_provider_unavailable</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  <span class="o">...</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">src</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">dsl</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">processors</span><span class="o">.</span><span class="n">security</span><span class="o">.</span><span class="n">AuthenticationProviderUnavailableError</span><span class="p">:</span> <span class="n">verifier</span> <span class="n">registry</span> <span class="n">attribute</span> <span class="n">missing</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">entrypoints</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">dependencies</span><span class="o">.</span><span class="n">auth_selector</span>
+</span></code></pre></div>
+<p>Production путь <code>entrypoints/api/dependencies/auth_selector</code> — DEPRECATED shim (S96 W1). <code>_VERIFIERS</code> удалён из re-exports в S162 W5. То есть production ВСЕГДА fail-open до фикса; теперь — fail-closed (raise).</p>
+<h3 id="33-preflight-bash-toolscycle-1-preflightsh">3.3 Preflight (<code>bash tools/cycle-1-preflight.sh</code>)<a class="headerlink" href="#33-preflight-bash-toolscycle-1-preflightsh" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[OK]   layer checker — 0 new, 175 legacy
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>[OK]   allowlist active IDs — 35
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>[OK]   docstring gate — 0 missing
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>[FAIL] working tree — 28 entries (разобраться)
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>[FAIL] uv.lock churn — 40 lines (проверить не растёт ли)
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>[OK]   s3.py untouched — не modified
+</span></code></pre></div>
+<p><strong>Pre-existing failures</strong> (зафиксировано в BASELINE.md):
+- working tree: 17 → 28 entries (+11 = 3 моих modifications + 1 новый файл + cycle-1 uncommitted changes без изменений);
+- uv.lock churn: 40 lines (pre-existing Sprint 36 lockfile debate; не от моих изменений).</p>
+<p>DoD cycle-2 gates — <code>layer checker / 0 new</code>, <code>allowlist 35</code>, <code>docstring 0 missing</code>, <code>s3.py untouched</code> — <strong>все ОК</strong>.</p>
+<h3 id="34-docstring-gate">3.4 Docstring gate<a class="headerlink" href="#34-docstring-gate" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ make check-docstrings MAX_ALLOWED=0
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Total: 0 missing docstrings in 0 files
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Files scanned: 838
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>docstring policy OK
+</span></code></pre></div>
+<h3 id="35-pre-existing-test-failures">3.5 Pre-existing test failures (НЕ от моих изменений)<a class="headerlink" href="#35-pre-existing-test-failures" title="Permanent link">&para;</a></h3>
+<p><code>tests/unit/core/auth/test_auth_selector_relocation.py::test_entrypoints_shim_is_deprecated</code> — DeprecationWarning не эмитится при новом импорте (shim-модуль уже cached без warning). Cycle-1 RESIDUAL.</p>
+<p><code>tests/unit/core/auth/test_core_logging_codemod.py::test_auth_module_uses_core_logger[src/backend/core/auth/mtls_backend.py]</code> — pre-existing, mtls_backend.py не использует <code>core.logging.get_logger</code>. Cycle-1 RESIDUAL.</p>
+<p><code>tests/unit/dsl/builders/test_eventbus_facade_wiring.py::TestResolveEventBusFacade::test_handles_import_error</code> — pre-existing, не связано с security.py.</p>
+<h2 id="4-dod-compliance">4. DoD compliance<a class="headerlink" href="#4-dod-compliance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-existing тесты security.py не сломаны</td>
+<td>✓ 7/7 pass</td>
+</tr>
+<tr>
+<td>Новый тест passes</td>
+<td>✓ 5/5 pass</td>
+</tr>
+<tr>
+<td>Pure ASGI fail-closed на 401 при empty verifiers</td>
+<td>✓ exchange.stopped + error содержит "provider unavailable"</td>
+</tr>
+<tr>
+<td><code>bash tools/cycle-1-preflight.sh</code> exit 0</td>
+<td>✗ pre-existing drift (зафиксировано)</td>
+</tr>
+<tr>
+<td><code>make check-docstrings MAX_ALLOWED=0</code></td>
+<td>✓ 0 missing</td>
+</tr>
+<tr>
+<td>Layer baseline ≤ 175 legacy / 0 new</td>
+<td>✓ 0 new</td>
+</tr>
+<tr>
+<td>Allowlist ≤ 35 active</td>
+<td>✓ 35</td>
+</tr>
+<tr>
+<td>uv.lock без изменений</td>
+<td>✓ не модифицирован</td>
+</tr>
+<tr>
+<td><code>except Exception</code> без concrete handling — не удалён</td>
+<td>✓ N/A (в security.py нет except Exception)</td>
+</tr>
+<tr>
+<td>Docstring marker <code>D-AUDIT-03</code></td>
+<td>✓ на module, exception, <code>_load_verifiers</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-diff-stat">5. Diff stat<a class="headerlink" href="#5-diff-stat" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a> src/backend/dsl/engine/processors/security.py      | 65 ++++++++++++++++-
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> tests/unit/dsl/engine/processors/test_security.py  | 21 +++++-
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> tests/unit/dsl/processors/security/test_auth_validate_failclosed.py | 57 +++++++++++++ (new)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> docs/audit/swarm-2026-08-06/cycle-2/cycle-2-D-AUDIT-03-report.md    | (this file, new)
+</span></code></pre></div>
+<p>Минимальный инвазивный diff: только <code>_load_verifiers</code>, <code>process()</code>, существующий <code>test_required_fails</code> + новый failclosed test file.</p>
+<h2 id="6-rollback-risk">6. Rollback risk<a class="headerlink" href="#6-rollback-risk" title="Permanent link">&para;</a></h2>
+<p><strong>Низкий.</strong> Fail-closed — безопасный default. Если в production пайплайне есть другой путь верификации (например, <code>AuthRequiredMiddleware</code>), он остаётся работать; <code>AuthValidateProcessor</code> теперь просто явно fail при отсутствии registry вместо silent anonymous.</p>
+<p>Edge case: downstream вызовы <code>process()</code> в уже-инициализированном verifier registry (например, через прямой inject в <code>_load_verifiers</code> из тестов) — продолжают работать (mock возвращает non-empty dict, raise не срабатывает).</p>
+<h2 id="7">7. Связанные артефакты<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>PHASE-3-PLAN.md</code> §3 T-W1-01 — source of truth.</li>
+<li><code>PHASE-2-SUMMARY.md</code> §5.3 — 02-P0-003 test-masking issue.</li>
+<li><code>phase-1/02-security.md</code> — finding detail.</li>
+<li><code>src/backend/core/auth/auth_selector.py</code> — canonical <code>_VERIFIERS</code> (canonical location, не импортируется напрямую — ответственность cycle-3 / T-W2-02).</li>
+<li><code>src/backend/entrypoints/api/dependencies/auth_selector.py</code> — DEPRECATED shim (S96 W1).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

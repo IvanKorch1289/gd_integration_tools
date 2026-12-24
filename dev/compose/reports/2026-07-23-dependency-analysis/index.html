@@ -1,0 +1,2360 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Dependency Analysis — Replacements & Future Additions - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dependency-analysis-replacements-future-additions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dependency Analysis — Replacements &amp; Future Additions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methodology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-dependency-footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current dependency footprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-replacements-drop-in-low-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Replacements (drop-in, low risk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-add-drop-in-additions-low-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Add (drop-in additions, low risk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-strongly-consider-build-vs-buy-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Strongly consider (build vs buy decision)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-not-recommended-would-regress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. NOT recommended (would regress)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ponytail-yagni-minimal-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponytail-YAGNI: Minimal additions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#underused-direct-deps-candidates-for-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Underused direct deps (candidates for removal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#underused-direct-deps-verified-2026-07-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Underused direct deps — VERIFIED 2026-07-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dsl-wrapping-strategy-user-requested-cycle-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSL wrapping strategy (user-requested, cycle 26)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DSL wrapping strategy (user-requested, cycle 26)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#already-wrapped-via-s170-m2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Already wrapped (via S170 M2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrapped-in-cycle-26-this-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wrapped in cycle 26 (this report)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#candidates-for-future-cycles-ponytail-yagni-do-later-if-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Candidates for future cycles (Ponytail-YAGNI: do later if needed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anti-candidates-do-not-wrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anti-candidates (do NOT wrap)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dependency-analysis-replacements-future-additions">Dependency Analysis — Replacements &amp; Future Additions<a class="headerlink" href="#dependency-analysis-replacements-future-additions" title="Permanent link">&para;</a></h1>
+<p><strong>Date</strong>: 2026-07-23
+<strong>HEAD</strong>: <code>ea5f63db</code>
+<strong>Scope</strong>: Direct dependencies (pyproject.toml) + actual usage (src/, tests/)
+<strong>Approach</strong>: Ponytail-YAGNI (drop-in only, no breaking refactors)</p>
+<hr />
+<h2 id="methodology">Methodology<a class="headerlink" href="#methodology" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Parsed all direct deps from pyproject.toml (94 deps)</li>
+<li>Counted actual imports in src/ + tests/ (top 30 packages used)</li>
+<li>Identified:</li>
+<li><strong>Underused</strong>: declared but rarely imported</li>
+<li><strong>Heavy</strong>: large transitive trees, slow imports</li>
+<li><strong>Replacements</strong>: drop-in alternatives with better feature set</li>
+<li><strong>Future</strong>: not in deps but project would benefit</li>
+<li>Honored <code>AGENTS.md</code> rule: lockfile changes need approval</li>
+</ol>
+<hr />
+<h2 id="current-dependency-footprint">Current dependency footprint<a class="headerlink" href="#current-dependency-footprint" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Deps</th>
+<th>Direct in pyproject.toml</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web framework</td>
+<td>11</td>
+<td>fastapi, uvicorn, pydantic, pydantic-settings, starlette, fastapi-filter, starlette-exporter, fastapi-limiter, fastapi-pagination, openapi-pydantic</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>7</td>
+<td>sqlalchemy, alembic, sqlalchemy-utils, sqlalchemy-continuum, asyncpg, psycopg2-binary, opentelemetry-instrumentation-asyncpg</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>3</td>
+<td>aiokafka, nats-py, faststream</td>
+</tr>
+<tr>
+<td>Cache/Resilience</td>
+<td>3</td>
+<td>purgatory, redis, cachetools</td>
+</tr>
+<tr>
+<td>HTTP clients</td>
+<td>2</td>
+<td>httpx, httpx-retries</td>
+</tr>
+<tr>
+<td>LLM providers</td>
+<td>8</td>
+<td>openai, anthropic, cohere, groq, mistralai, xai-sdk, litellm, instructor</td>
+</tr>
+<tr>
+<td>LLM frameworks</td>
+<td>4</td>
+<td>langsmith, langchain-core (transitive), langgraph (transitive)</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>7</td>
+<td>opentelemetry-* (5), sentry-sdk, prometheus_client (transitive)</td>
+</tr>
+<tr>
+<td>Security/crypto</td>
+<td>4</td>
+<td>argon2-cffi, cryptography, passlib, joserfc</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>1</td>
+<td>streamlit</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>42</td>
+<td>various (pulp, lxml, beautifulsoup4, etc.)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<h3 id="a-replacements-drop-in-low-risk">A. Replacements (drop-in, low risk)<a class="headerlink" href="#a-replacements-drop-in-low-risk" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Current</th>
+<th>Replacement</th>
+<th>Why</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fastapi-limiter</code> (lightweight rate-limit)</td>
+<td><strong><code>slowapi</code></strong></td>
+<td>Better async support; decorator-based; battle-tested. Replaces custom Limiter.</td>
+<td>LOW — drop-in replacement</td>
+</tr>
+<tr>
+<td><code>httpx-retries</code></td>
+<td><strong>built-in <code>httpx.HTTPTransport(retries=N)</code></strong> (httpx ≥0.28)</td>
+<td>httpx added native retries; one less dep</td>
+<td>LOW — depends on httpx version</td>
+</tr>
+<tr>
+<td><code>cachetools</code></td>
+<td><strong>keep</strong> (already used)</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>python-multipart</code></td>
+<td><strong>keep</strong> (FastAPI required)</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>greenlet</code> (sqlalchemy async)</td>
+<td><strong>keep</strong></td>
+<td>required for asyncpg</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>pendulum</code> (datetime replacement)</td>
+<td><strong>keep</strong></td>
+<td>Optional; stdlib datetime still works</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>starlette-exporter</code></td>
+<td><strong>prometheus-fastapi-instrumentator</strong></td>
+<td>More features, decorator-based, richer histograms</td>
+<td>MEDIUM — config diff</td>
+</tr>
+<tr>
+<td><code>pyyaml</code></td>
+<td><strong>ruamel.yaml</strong> (already in deps)</td>
+<td>ruamel.yaml is safer (preserves comments, no code execution). pyyaml still used in tests.</td>
+<td>MEDIUM — migration cost</td>
+</tr>
+<tr>
+<td><code>beautifulsoup4</code></td>
+<td><strong>selectolax</strong> (C-extension, 10x faster)</td>
+<td>Where parsing speed matters</td>
+<td>MEDIUM — API differs</td>
+</tr>
+<tr>
+<td><code>lxml</code></td>
+<td><strong>selectolax</strong> OR <strong>lxml-html-clean</strong></td>
+<td>When need HTML cleaning</td>
+<td>MEDIUM — narrow use case</td>
+</tr>
+<tr>
+<td><code>glom</code></td>
+<td><strong>keep</strong> (point-free data transforms)</td>
+<td>Already integrated</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>pydash</code></td>
+<td><strong>keep</strong></td>
+<td>Already integrated</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>croniter</code></td>
+<td><strong>keep</strong></td>
+<td>apscheduler dep</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-add-drop-in-additions-low-risk">B. Add (drop-in additions, low risk)<a class="headerlink" href="#b-add-drop-in-additions-low-risk" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>New dep</th>
+<th>Purpose</th>
+<th>Justification</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limits</code></td>
+<td>Rate-limit primitives</td>
+<td>Already using fastapi-limiter; limits is the underlying library. Useful for moving rate-limits to Redis when scale demands.</td>
+<td>LOW — additive</td>
+</tr>
+<tr>
+<td><code>tiktoken</code> (already transitive?)</td>
+<td>OpenAI tokenizer for accurate cost estimation</td>
+<td>Already imported in some paths; check it's actually present. If yes, promote to direct.</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td><code>cryptography</code> rotation helper: <code>pyjwt[crypto]</code></td>
+<td>PyJWT with crypto algorithms</td>
+<td>Already have pyjwt; ensure crypto algorithms are available</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td><code>orjson</code></td>
+<td>Already direct (59 files); ensure consistent use over <code>json</code></td>
+<td>Already done</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>tenacity</code></td>
+<td>Already direct (24 imports); great for retry decorators</td>
+<td>Already done</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>dirty-equals</code></td>
+<td>Library for comparing complex Pydantic models</td>
+<td>Already using pydantic; dirty-equals makes tests more readable</td>
+<td>LOW</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c-strongly-consider-build-vs-buy-decision">C. Strongly consider (build vs buy decision)<a class="headerlink" href="#c-strongly-consider-build-vs-buy-decision" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>Library</th>
+<th>Replaces</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent framework</td>
+<td><strong><code>pydantic-ai</code></strong> (PydanticAI)</td>
+<td>langgraph + langchain_core (partial)</td>
+<td>Already in pyproject; pure-Pydantic; less ceremony than LangGraph; better type safety</td>
+</tr>
+<tr>
+<td>Vector DB</td>
+<td><strong><code>qdrant-client</code></strong> (already direct)</td>
+<td>—</td>
+<td>Already chosen. No change.</td>
+</tr>
+<tr>
+<td>Policy engine</td>
+<td><strong><code>casbin</code></strong> (already direct)</td>
+<td>—</td>
+<td>Already chosen</td>
+</tr>
+<tr>
+<td>Temporal</td>
+<td><strong>none</strong> (custom SagaLRA)</td>
+<td>Could add <code>temporalio</code> proper SDK</td>
+<td>Out of scope; current SagaLRA is custom</td>
+</tr>
+<tr>
+<td>Tracing</td>
+<td><strong>OpenTelemetry</strong> (already direct)</td>
+<td>—</td>
+<td>Already chosen</td>
+</tr>
+<tr>
+<td>Rate limit</td>
+<td><strong><code>slowapi</code></strong> (proposed)</td>
+<td>fastapi-limiter</td>
+<td>Better feature set</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d-not-recommended-would-regress">D. <strong>NOT recommended</strong> (would regress)<a class="headerlink" href="#d-not-recommended-would-regress" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Replacing <code>sqlalchemy</code> with raw asyncpg: loses ORM, migrations, type safety</li>
+<li>Replacing <code>streamlit</code> with anything else: project is Streamlit-only per ADR-NEW-8</li>
+<li>Replacing <code>fastapi</code> with litestar/flask: massive refactor, no benefit</li>
+<li>Replacing <code>pydantic</code> with msgspec alone: msgspec is great but less ecosystem</li>
+<li>Adding <code>boto3</code> direct dep (already transitive): version conflicts common</li>
+<li>Adding <code>transformers</code> direct dep (already transitive, heavy): 5GB+ download</li>
+<li>Adding <code>torch</code> direct dep (already transitive): 2GB+ download</li>
+</ul>
+<hr />
+<h2 id="ponytail-yagni-minimal-additions">Ponytail-YAGNI: Minimal additions<a class="headerlink" href="#ponytail-yagni-minimal-additions" title="Permanent link">&para;</a></h2>
+<p><strong>Add immediately</strong> (no refactor needed):
+1. <code>slowapi</code> — replaces fastapi-limiter
+2. <code>dirty-equals</code> — test readability
+3. <code>limits</code> — Redis-backed rate limit primitives (additive, no breaking change)</p>
+<p><strong>Defer</strong> (large impact):
+1. langchain → pydantic-ai migration (already started in services/ai/)
+2. starlette-exporter → prometheus-fastapi-instrumentator (cosmetic)
+3. pyyaml → ruamel.yaml (only if YAML round-trip comments become critical)</p>
+<p><strong>Remove</strong> (if confirmed unused):
+- <code>lxml</code> (only if no XML parsing remains; check first)
+- <code>beautifulsoup4</code> (same; check first)</p>
+<hr />
+<h2 id="underused-direct-deps-candidates-for-removal">Underused direct deps (candidates for removal)<a class="headerlink" href="#underused-direct-deps-candidates-for-removal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dep</th>
+<th>Files importing</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glom</code></td>
+<td>1+ (1 file)</td>
+<td>Keep — point-free transforms</td>
+</tr>
+<tr>
+<td><code>pydash</code></td>
+<td>1+</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td><code>fastavro</code></td>
+<td>check usage</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td><code>cbor2</code></td>
+<td>check usage</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td><code>xmltodict</code></td>
+<td>check usage</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td><code>qdrant-client</code></td>
+<td>check usage</td>
+<td>Probably keep (vector DB)</td>
+</tr>
+<tr>
+<td><code>motor</code></td>
+<td>check usage</td>
+<td>Probably keep (Mongo async)</td>
+</tr>
+<tr>
+<td><code>elasticsearch</code></td>
+<td>check usage</td>
+<td>Probably keep</td>
+</tr>
+<tr>
+<td><code>granian</code></td>
+<td>check usage</td>
+<td>Investigate — alt to uvicorn?</td>
+</tr>
+<tr>
+<td><code>hishel</code></td>
+<td>check usage</td>
+<td>HTTP cache; keep</td>
+</tr>
+<tr>
+<td><code>croniter</code></td>
+<td>apscheduler dep</td>
+<td>Keep (transitive)</td>
+</tr>
+<tr>
+<td><code>uvloop</code></td>
+<td>check usage</td>
+<td>Possibly remove if asyncio loop is sufficient</td>
+</tr>
+<tr>
+<td><code>msgpack</code></td>
+<td>check usage</td>
+<td>Possibly remove (compact; not many use cases)</td>
+</tr>
+<tr>
+<td><code>cachetools</code></td>
+<td>5</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td><code>redis-lock_processor</code></td>
+<td>check</td>
+<td>(this is project code)</td>
+</tr>
+<tr>
+<td><code>pendulum</code></td>
+<td>check usage</td>
+<td>Keep if any datetime needed</td>
+</tr>
+<tr>
+<td><code>python-multipart</code></td>
+<td>fastapi req</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td><code>whitenoise</code></td>
+<td>check</td>
+<td>If static files served</td>
+</tr>
+</tbody>
+</table>
+<p>Let me verify a few:</p>
+<h2 id="underused-direct-deps-verified-2026-07-23">Underused direct deps — VERIFIED 2026-07-23<a class="headerlink" href="#underused-direct-deps-verified-2026-07-23" title="Permanent link">&para;</a></h2>
+<p>After running <code>grep -rn "^(from|import) &lt;pkg&gt;" src/ tests/</code> for every direct dep,
+the following have <strong>0 direct imports</strong> (verified):</p>
+<table>
+<thead>
+<tr>
+<th>Dep</th>
+<th>Purpose (per PyPI)</th>
+<th>Files</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lxml</code></td>
+<td>XML processing</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (check zeep transitive)</td>
+</tr>
+<tr>
+<td><code>fastavro</code></td>
+<td>AVRO read/write</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>cbor2</code></td>
+<td>CBOR serializer</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>xmltodict</code></td>
+<td>XML→dict</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>qdrant-client</code></td>
+<td>Qdrant vector DB</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (consider only if vector search needed) — OR wrap as DSL processor (Ponytail YAGNI: do later)</td>
+</tr>
+<tr>
+<td><code>motor</code></td>
+<td>MongoDB async</td>
+<td>0 direct (1 processor)</td>
+<td><strong>KEEP</strong> — wrapped as DSL processor in S170 M2 (<code>infra_mongodb_find</code>). Already integrated.</td>
+</tr>
+<tr>
+<td><code>elasticsearch</code></td>
+<td>ES client</td>
+<td>0 direct (4 in builders/infrastructure_dsl.py)</td>
+<td><strong>KEEP</strong> — wrapped as DSL processors in cycle 26 (<code>infra_elasticsearch_search</code>, <code>infra_elasticsearch_index</code>). Also builder methods <code>es_index</code>, <code>es_search</code>.</td>
+</tr>
+<tr>
+<td><code>hishel</code></td>
+<td>HTTP cache</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>uvloop</code></td>
+<td>libuv event loop</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (standard asyncio sufficient)</td>
+</tr>
+<tr>
+<td><code>msgpack</code></td>
+<td>MessagePack</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>pendulum</code></td>
+<td>datetime lib</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (stdlib datetime sufficient)</td>
+</tr>
+<tr>
+<td><code>pulp</code></td>
+<td>LP solver</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>beautifulsoup4</code></td>
+<td>HTML scraping</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>pillow</code></td>
+<td>PIL</td>
+<td>0</td>
+<td><strong>REMOVE from direct</strong> (already in lockfile at 12.3.0)</td>
+</tr>
+<tr>
+<td><code>whitenoise</code></td>
+<td>static files</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (FastAPI StaticFiles built-in)</td>
+</tr>
+<tr>
+<td><code>pyjwt</code></td>
+<td>JWT</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (joserfc covers JWT)</td>
+</tr>
+<tr>
+<td><code>openpyxl</code></td>
+<td>Excel</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>svcs</code></td>
+<td>service locator</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (project has own DI)</td>
+</tr>
+<tr>
+<td><code>pypdf</code></td>
+<td>PDF</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>python-docx</code></td>
+<td>Word</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>markitdown</code></td>
+<td>file→markdown</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>whoosh-reloaded</code></td>
+<td>full-text search</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>rank-bm25</code></td>
+<td>BM25 ranking</td>
+<td>0</td>
+<td><strong>REMOVE</strong></td>
+</tr>
+<tr>
+<td><code>httpx-retries</code></td>
+<td>retry layer</td>
+<td>0</td>
+<td><strong>REMOVE</strong> (httpx ≥0.28 native retries)</td>
+</tr>
+<tr>
+<td><code>langchain-core</code></td>
+<td>LLMs framework</td>
+<td>0 direct (transitive via langgraph)</td>
+<td><strong>REMOVE from direct</strong></td>
+</tr>
+<tr>
+<td><code>langgraph</code></td>
+<td>stateful LLMs</td>
+<td>4 files</td>
+<td><strong>INVESTIGATE</strong> — consider pydantic-ai</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Low-usage (1-2 files):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dep</th>
+<th>Files</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>granian</code></td>
+<td>1</td>
+<td>Keep (alt uvicorn)</td>
+</tr>
+<tr>
+<td><code>pydash</code></td>
+<td>1</td>
+<td>Keep (point-free utils)</td>
+</tr>
+<tr>
+<td><code>glom</code></td>
+<td>2</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td><code>pandas</code></td>
+<td>1</td>
+<td>Keep (data processing)</td>
+</tr>
+<tr>
+<td><code>tiktoken</code></td>
+<td>1</td>
+<td>Keep (token counting)</td>
+</tr>
+<tr>
+<td><code>typer</code></td>
+<td>2</td>
+<td>Keep (CLI)</td>
+</tr>
+<tr>
+<td><code>structlog</code></td>
+<td>2</td>
+<td>Keep (structured logging)</td>
+</tr>
+<tr>
+<td><code>purgatory</code></td>
+<td>1</td>
+<td>Keep (circuit breaker)</td>
+</tr>
+<tr>
+<td><code>sqladmin</code></td>
+<td>1</td>
+<td>Keep (admin UI)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Used heavily (&gt;5 files) — KEEP:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dep</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>httpx</code></td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>redis</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>cachetools</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>sqlalchemy</code></td>
+<td>62+</td>
+</tr>
+<tr>
+<td><code>pydantic</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>fastapi</code></td>
+<td>178</td>
+</tr>
+<tr>
+<td><code>streamlit</code></td>
+<td>95</td>
+</tr>
+<tr>
+<td><code>orjson</code></td>
+<td>59</td>
+</tr>
+<tr>
+<td><code>pytest</code></td>
+<td>1099</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dsl-wrapping-strategy-user-requested-cycle-26">DSL wrapping strategy (user-requested, cycle 26)<a class="headerlink" href="#dsl-wrapping-strategy-user-requested-cycle-26" title="Permanent link">&para;</a></h2>
+<p>Per user request "wrap unused deps as DSL processors":
+- Many unused direct deps have facade counterparts in <code>core/di/providers/infrastructure_facade.py</code>
+- Project pattern (per MEMORY-m2-phase-ships.md): wrap each backend as a DSL processor
+  under <code>dsl/engine/processors/infra_*.py</code> namespace=infra, with capability gates.</p>
+<h3 id="already-wrapped-via-s170-m2">Already wrapped (via S170 M2)<a class="headerlink" href="#already-wrapped-via-s170-m2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>motor</code> (MongoDB) → <code>infra_mongodb_find</code> (cycle 36 S171 M2.3)</li>
+<li><code>redis</code> → <code>infra_redis_get/set/...</code> (multiple)</li>
+<li><code>kafka</code> → <code>infra_kafka_*</code></li>
+<li><code>clickhouse</code> → <code>infra_clickhouse_*</code></li>
+<li><code>s3</code> → <code>infra_s3_*</code></li>
+<li><code>db</code> → <code>infra_db_*</code></li>
+<li><code>elasticsearch</code> → builder methods <code>es_index</code>, <code>es_search</code></li>
+</ul>
+<h3 id="wrapped-in-cycle-26-this-report">Wrapped in cycle 26 (this report)<a class="headerlink" href="#wrapped-in-cycle-26-this-report" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>elasticsearch</code> (full DSL processor, not just builder):</li>
+<li><code>infra_elasticsearch_search</code> — full-text search via facade</li>
+<li><code>infra_elasticsearch_index</code> — document indexing</li>
+<li>10 tests added (<code>tests/unit/cycle_26_infra_elasticsearch.py</code>)</li>
+<li><code>elasticsearch_client_class</code> registered in facade</li>
+</ul>
+<h3 id="candidates-for-future-cycles-ponytail-yagni-do-later-if-needed">Candidates for future cycles (Ponytail-YAGNI: do later if needed)<a class="headerlink" href="#candidates-for-future-cycles-ponytail-yagni-do-later-if-needed" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Dep</th>
+<th>DSL processor name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qdrant-client</code></td>
+<td><code>infra_qdrant_search</code>, <code>infra_qdrant_upsert</code></td>
+<td>Vector search integration</td>
+</tr>
+<tr>
+<td><code>pypdf</code></td>
+<td><code>infra_pdf_extract</code></td>
+<td>Useful for document processing pipelines</td>
+</tr>
+<tr>
+<td><code>python-docx</code></td>
+<td><code>infra_docx_extract</code></td>
+<td>Office docs</td>
+</tr>
+<tr>
+<td><code>openpyxl</code></td>
+<td><code>infra_xlsx_extract</code></td>
+<td>Spreadsheet processing</td>
+</tr>
+<tr>
+<td><code>whoosh-reloaded</code></td>
+<td><code>infra_whoosh_search</code></td>
+<td>In-process full-text (fallback when ES unavailable)</td>
+</tr>
+<tr>
+<td><code>rank-bm25</code></td>
+<td><code>infra_bm25_rank</code></td>
+<td>BM25 ranking for RAG pre-filter</td>
+</tr>
+<tr>
+<td><code>markitdown</code></td>
+<td><code>infra_markdown_convert</code></td>
+<td>Multi-format → markdown conversion</td>
+</tr>
+<tr>
+<td><code>beautifulsoup4</code></td>
+<td><code>infra_html_extract</code></td>
+<td>HTML scraping/parsing</td>
+</tr>
+<tr>
+<td><code>pillow</code></td>
+<td><code>infra_image_*</code></td>
+<td>Image processing (resize, OCR fallback)</td>
+</tr>
+<tr>
+<td><code>pulp</code></td>
+<td><code>infra_lp_solve</code></td>
+<td>Linear programming (if business uses it)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="anti-candidates-do-not-wrap">Anti-candidates (do NOT wrap)<a class="headerlink" href="#anti-candidates-do-not-wrap" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pandas</code>, <code>numpy</code> — too generic; belong in user code, not DSL</li>
+<li><code>sqlalchemy</code>, <code>alembic</code> — DSL composition layer; ORM is platform concern</li>
+<li><code>faststream</code>, <code>aiokafka</code> (raw) — already wrapped via Kafka facade</li>
+<li><code>lxml</code>, <code>xmltodict</code> — narrow; only if XML round-trip is needed</li>
+<li><code>msgpack</code>, <code>cbor2</code> — serializers; not workflow actions</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1846 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0419 — JWKS-hardening, Jinja2 sandbox, безопасный pickle и маскирование DSN (волна 24, кластер F4) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0419-jwks-hardening-jinja2-sandbox-pickle-dsn-24-f4" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0419 — JWKS-hardening, Jinja2 sandbox, безопасный pickle и маскирование DSN (волна 24, кластер F4)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-jwks-stale-https-only-ssrf-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. JWKS: предельное окно stale + HTTPS-only (+ SSRF-guard)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-jinja2-sandboxedenvironment-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Jinja2: SandboxedEnvironment вместо Template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-pickle-restricted_unpicklersafe_loads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Pickle: restricted_unpickler.safe_loads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-prod-wafclamav_fail_open-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. prod: waf.clamav_fail_open: false
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-replica_dsn-secretstr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Внешний replica_dsn → SecretStr + маскирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-cdc-allowlist-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. CDC: allowlist-валидация идентификаторов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-mysql-upsert-row-alias-valuescol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. MySQL UPSERT: row-alias вместо VALUES(col)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0419-jwks-hardening-jinja2-sandbox-pickle-dsn-24-f4">ADR-0419 — JWKS-hardening, Jinja2 sandbox, безопасный pickle и маскирование DSN (волна 24, кластер F4)<a class="headerlink" href="#adr-0419-jwks-hardening-jinja2-sandbox-pickle-dsn-24-f4" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 24, кластер F4 — прочая безопасность и маскирование)</li>
+<li>Cycle: 183 (волна 24)</li>
+<li>Связан с:</li>
+<li>ADR-0411 (RS256/JWKS: асимметричный режим JWT и контракт ротации),</li>
+<li>ADR-0412 (sidecar-DNS и endpoint-контракты — <code>clamd</code> в prod по service-DNS),</li>
+<li>ADR-0378/ADR-0381 (маскирование секретов в дампах настроек),</li>
+<li>ADR-0385 (env-ключи с наследованием — <code>SEC_*</code>),</li>
+<li>ADR-0112/ADR-0365 (allowlist-валидация SQL-идентификаторов),</li>
+<li>ADR-0382 (диалектные особенности UPSERT: MySQL/backticks, Oracle MERGE)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/core/auth/jwks_cache.py</code>,</li>
+<li><code>src/backend/core/config/security.py</code>, <code>src/backend/core/di/providers/auth.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/template_engine.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/eip/marshal/formats.py</code>,</li>
+<li><code>src/backend/core/config/external_databases/connection.py</code>,</li>
+<li><code>src/backend/infrastructure/sources/cdc_postgres_logical.py</code>,</li>
+<li><code>src/backend/dsl/engine/processors/db_crud.py</code>,</li>
+<li><code>config_profiles/prod.yml</code>,</li>
+<li><code>tests/unit/core/auth/test_jwks_cache.py</code>,
+    <code>tests/unit/dsl/engine/processors/test_template_engine.py</code>,
+    <code>tests/unit/dsl/engine/processors/eip/test_marshal_pickle_security.py</code>,
+    <code>tests/unit/core/config/external_databases/test_connection_safety.py</code>,
+    <code>tests/unit/dsl/engine/processors/test_cdc_postgres_logical.py</code>,
+    <code>tests/unit/dsl/engine/processors/test_db_crud.py</code>,
+    <code>tests/unit/core/config/test_adr0419_clamav_fail_open_prod.py</code>,
+    <code>tests/unit/infrastructure/test_external_db_replica.py</code></li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Мультироевой аудит (волна 24, кластер F4) нашёл в «прочей безопасности и
+маскировании» семь находок разного класса:</p>
+<ol>
+<li><strong>JWKS: бессрочный stale-fallback + отсутствие HTTPS/SSRF-проверки.</strong>
+   <code>core/auth/jwks_cache.py</code> при недоступности IdP возвращал последний
+   успешно полученный JWKS <strong>бессрочно</strong>: отозванный <code>kid</code> оставался
+   валидным, пока IdP не отдаст новый документ. <code>jwks_url</code> при этом шёл
+   в <code>OutboundHttpClient</code> без <code>url_guard</code> и без требования HTTPS — то есть
+   «тихий» downgrade на <code>http://</code> был возможен, а SSRF-вектор (metadata
+   endpoint, loopback) не был отсечён.</li>
+<li><strong>SSTI в DSL-шаблонщике.</strong> <code>dsl/engine/processors/template_engine.py</code>
+   рендерил через <code>jinja2.Template</code> <strong>без sandbox</strong>, тогда как
+   <code>rpa/operations/templaterenderprocessor.py</code> и <code>html_template.py</code> уже
+   использовали <code>SandboxedEnvironment</code>. Шаблон приходит из DSL-описания
+   маршрута → <code>{{ ''.__class__.__mro__ }}</code> = чтение произвольных
+   атрибутов и вызов кода.</li>
+<li><strong><code>pickle.loads</code> в DSL-достижимом формате.</strong> <code>eip/marshal/formats.py</code>
+   (<code>PickleDataFormat.unmarshal</code>) использовал обычный <code>pickle.loads</code> —
+   полный RCE через <code>__reduce__</code>. Формат <code>pickle</code> достижим из DSL
+   (<code>marshal</code>/<code>unmarshal</code> EIP), то есть payload мог прийти извне. В
+   проекте уже есть канон — <code>core/security/restricted_unpickler.py</code>
+   (whitelist модулей), но он в marshal не применялся.</li>
+<li><strong><code>waf.clamav_fail_open: true</code> в prod.</strong> В <code>config_profiles/base.yml</code>
+   стояло <code>clamav_fail_open: true</code>, prod-профиль это не переопределял →
+   <code>manage.py validate-profile prod</code> давал 1 WARNING
+   (<code>waf.clamav_fail_open_in_prod</code>): при недоступном clamd исходящие
+   запросы проходили без AV-сканирования.</li>
+<li><strong>Внешний <code>replica_dsn</code> не маскировался.</strong> В
+   <code>core/config/external_databases/connection.py</code> поле было plain <code>str</code>
+   (в отличие от main-БД: <code>SecretStr</code> + <code>@field_serializer</code>,
+   <code>core/config/database.py</code>). Проба: <code>model_dump()</code> →
+   <code>postgresql+asyncpg://user:SUPERSECRET@...</code> — пароль реплики утекал в
+   дамп настроек (и в admin-эндпоинт конфигурации).</li>
+<li><strong><code>CdcPostgresLogicalSource</code> не валидировал идентификаторы.</strong>
+   <code>table</code>/<code>slot_name</code>/<code>publication</code> попадали в DDL через f-string
+   (<code>CREATE PUBLICATION {publication} FOR TABLE {table}</code>,
+   <code>pg_create_logical_replication_slot('{slot}', ...)</code>) без
+   allowlist-проверки. Класс в <code>src/</code> не инстанцируется (латентно), но
+   конструктор публичный.</li>
+<li><strong>MySQL UPSERT использовал deprecated <code>VALUES(col)</code>.</strong>
+   <code>db_crud.py::build_upsert_sql_mysql</code> — <code>VALUES(col)</code> deprecated с
+   MySQL 8.0.20 и удалена в 8.4.</li>
+</ol>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-jwks-stale-https-only-ssrf-guard">1. JWKS: предельное окно stale + HTTPS-only (+ SSRF-guard)<a class="headerlink" href="#1-jwks-stale-https-only-ssrf-guard" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>JwksCache</code> получил параметр <code>max_stale_seconds</code> (по умолчанию
+  <code>DEFAULT_MAX_STALE_SECONDS = 600</code> — консервативное окно). Stale-кеш
+  допустим <strong>не дольше</strong> этого окна после истечения TTL; за пределами
+  окна <code>_refresh</code> бросает <code>JwksFetchError</code> (fail-closed) — отозванный
+  <code>kid</code> больше не остаётся валидным бессрочно. <code>0</code> — полностью без
+  stale-fallback. Успешный refresh отсчитывает окно заново.</li>
+<li>URL проверяется <strong>на конструкторе</strong> (<code>_validate_jwks_url</code>):
+  непустой, схема строго <code>https</code> (иначе — <code>JwksConfigurationError</code>,
+  то есть ошибка конфигурации, а не молчаливый downgrade), плюс
+  канонический SSRF-guard <code>core.net.url_guard.assert_safe_url(...,
+  allow_private=True)</code> — отсекаются metadata-endpoint'ы и loopback-имена;
+  внутренние IdP (single-label / private-IP) допускаются, так как URL —
+  операторская конфигурация.</li>
+<li>Настройка <code>security.jwks_max_stale_seconds</code> (<code>SecureSettings</code>, env
+  <code>SEC_JWKS_MAX_STALE_SECONDS</code>) пробрасывается в кеш через
+  <code>core/di/providers/auth.py::_build_jwks_cache_or_none</code>.</li>
+</ul>
+<h3 id="2-jinja2-sandboxedenvironment-template">2. Jinja2: <code>SandboxedEnvironment</code> вместо <code>Template</code><a class="headerlink" href="#2-jinja2-sandboxedenvironment-template" title="Permanent link">&para;</a></h3>
+<p><code>RenderTemplateProcessor</code> и <code>RenderTemplateFileProcessor</code> переведены на
+<code>jinja2.sandbox.SandboxedEnvironment</code> (<code>autoescape=True</code> сохранён).
+Sandbox блокирует доступ к «небезопасным» атрибутам (<code>__class__</code>,
+<code>__globals__</code>, <code>__mro__</code>): <code>{{ ''.__class__ }}</code> больше не отдаёт
+<code>&lt;class 'str'&gt;</code>, а <code>{{ ''.__class__.__mro__ }}</code> → <code>SecurityError</code> →
+<code>exchange.error</code>. Обычные шаблоны не изменились.</p>
+<h3 id="3-pickle-restricted_unpicklersafe_loads">3. Pickle: <code>restricted_unpickler.safe_loads</code><a class="headerlink" href="#3-pickle-restricted_unpicklersafe_loads" title="Permanent link">&para;</a></h3>
+<p><code>PickleDataFormat.unmarshal</code> десериализует через
+<code>core.security.restricted_unpickler.safe_loads</code> (whitelist модулей:
+<code>builtins</code>, <code>collections</code>, <code>datetime</code>, <code>dataclasses</code>, …). Класс вне
+whitelist'а → <code>pickle.UnpicklingError</code> (fail-closed), произвольный код
+не выполняется. <code>marshal</code> (сериализация) не изменён.</p>
+<h3 id="4-prod-wafclamav_fail_open-false">4. prod: <code>waf.clamav_fail_open: false</code><a class="headerlink" href="#4-prod-wafclamav_fail_open-false" title="Permanent link">&para;</a></h3>
+<p><code>config_profiles/prod.yml</code> переопределяет <code>clamav_fail_open: false</code>
+(fail-closed) — <code>validate-profile prod</code> → 0 CRITICAL, 0 WARNING.
+<strong>Осознанное решение по «неразрешимому конфликту»:</strong> конфликта нет.
+В prod <code>clamd</code> — развёрнутый sidecar (<code>waf.clamav_host: "clamd"</code>,
+service-DNS, <code>deploy/k8s/service.yaml</code>), поэтому «clamd недоступен» —
+не штатный режим, а инцидент, и цена правильной реакции (блокировка
+исходящих запросов) ниже цены молчаливого пропуска сканирования.
+Escape-hatch для платформ без clamd — <strong>явный</strong>
+<code>waf.clamav_enabled: false</code>: сканер не подключается вовсе, и
+<code>fail_open</code> становится нерелевантным (в этом режиме валидатор
+warning'а не выдаёт). Это выбор, а не молчаливый fail-open.</p>
+<h3 id="5-replica_dsn-secretstr">5. Внешний <code>replica_dsn</code> → <code>SecretStr</code> + маскирование<a class="headerlink" href="#5-replica_dsn-secretstr" title="Permanent link">&para;</a></h3>
+<p><code>ExternalDatabaseConnectionSettings.replica_dsn</code> типизирован
+<code>SecretStr | None</code>; добавлены <code>@field_serializer</code> для самого поля и для
+computed-поля <code>replica_async_connection_url</code> — в <code>model_dump()</code> /
+<code>model_dump_json()</code> пароль заменён на <code>***</code>
+(<code>mask_url_password</code>). Рабочее значение доступно через
+<code>get_secret_value()</code>; инициализатор движка реплики уже умеет работать с
+<code>SecretStr</code> (<code>_reveal_dsn</code>).</p>
+<h3 id="6-cdc-allowlist-">6. CDC: allowlist-валидация идентификаторов<a class="headerlink" href="#6-cdc-allowlist-" title="Permanent link">&para;</a></h3>
+<p><code>CdcPostgresLogicalSource.__init__</code> валидирует <code>table</code>, <code>slot_name</code>
+(по умолчанию <code>cdc_&lt;table&gt;</code>) и <code>publication</code> (по умолчанию <code>pub_&lt;table&gt;</code>)
+каноническим <code>core.utils.sql_identifiers.validate_identifier</code>
+(<code>[A-Za-z_][A-Za-z0-9_]*</code>) — fail-fast на конструкторе, до обращения к
+БД. Квалифицированные имена (<code>public.orders</code>) отклоняются: имя
+publication/slot из них строить нельзя, а <code>CREATE PUBLICATION</code> требует
+голый идентификатор.</p>
+<h3 id="7-mysql-upsert-row-alias-valuescol">7. MySQL UPSERT: row-alias вместо <code>VALUES(col)</code><a class="headerlink" href="#7-mysql-upsert-row-alias-valuescol" title="Permanent link">&para;</a></h3>
+<p><code>build_upsert_sql_mysql</code> строит
+<code>INSERT INTO t (...) VALUES (...) AS new ON DUPLICATE KEY UPDATE c = new.c</code>
+(row-alias доступен с MySQL 8.0.19). Попутно исправлен no-op-клауз:
+вместо невалидного <code>c = c</code> (ссылка на несуществующую колонку) —
+<code>conflict_key = new.conflict_key</code>.</p>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Оставить stale-fallback бессрочным.</strong> Отклонено: именно это и было
+  находкой — отозванный ключ продолжал бы приниматься неограниченно
+  долго. Компромисс «лучше старый JWKS, чем 5xx» сохранён, но он
+  ограничен явным окном (10 минут по умолчанию) и настраивается.</li>
+<li><strong>Запретить stale-fallback полностью.</strong> Отклонено: при кратковременной
+  недоступности IdP это превращается в полный отказ верификации JWT.
+  Fail-closed без окна — это режим <code>max_stale_seconds=0</code>, он доступен.</li>
+<li><strong>Проверять JWKS URL по <code>assert_safe_url(..., allow_private=False)</code>.</strong>
+  Отклонено: сломал бы внутренние IdP (single-label хосты и private-IP)
+  и приводил к отказу на старте приложения. Выбран <code>allow_private=True</code>:
+  блокируются metadata-endpoint'ы и loopback-имена, а HTTPS-only
+  закрывает классический plain-HTTP SSRF на metadata.</li>
+<li><strong>Валидировать JWKS URL только в <code>HttpJwksFetcher</code>.</strong> Отклонено:
+  ошибка обнаружилась бы уже при первом запросе, а не при старте.
+  Fail-fast на конструкторе — «ошибка конфигурации», как требовал аудит.</li>
+<li><strong>Оставить <code>pickle</code>, но потребовать «trusted provenance» от
+  вызывающего.</strong> Отклонено: «проверьте, что данные доверенные» —
+  непроверяемое требование; формат достижим из DSL, значит payload может
+  прийти извне. Канон <code>restricted_unpickler</code> уже есть в проекте —
+  применён.</li>
+<li><strong>Отклонить формат <code>pickle</code> целиком.</strong> Отклонено: формат нужен
+  round-trip'у внутри кластера; whitelist-десериализация закрывает RCE
+  без отказа от фичи.</li>
+<li><strong>В prod оставить <code>fail_open: true</code> и закрыть warning в валидаторе.</strong>
+  Отклонено: warning прав — поведение реально fail-open; менять надо
+  конфигурацию, а не валидатор (валидатор вне зоны кластера).</li>
+<li><strong><code>AS new</code> в UPSERT vs <code>ON DUPLICATE KEY UPDATE c = new.c</code> для MySQL
+  &lt; 8.0.19.</strong> Отклонено: MySQL &lt; 8.0.19 вне поддерживаемого контура
+  (ADR-0407/ADR-0412 — современный стек); <code>VALUES()</code> в 8.4 удалена.</li>
+</ul>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Отозванный <code>kid</code> перестаёт быть валидным бессрочно: предельное окно
+  stale (по умолчанию 600 с) настраивается
+  <code>security.jwks_max_stale_seconds</code> / <code>SEC_JWKS_MAX_STALE_SECONDS</code>.</li>
+<li><code>jwks_url</code> вида <code>http://...</code> больше не «работает молча» — приложение
+  падает на старте с <code>JwksConfigurationError</code>. Для внешних развёртываний
+  с <code>http://</code> IdP это изменение поведения (требуется HTTPS).</li>
+<li>Внутренние IdP, доступные по <code>https</code> (в т.ч. single-label/private-IP),
+  продолжают работать; <code>localhost</code>/<code>metadata.*</code> как хост JWKS — отклонены.</li>
+<li>DSL-шаблоны рендерятся в sandbox: шаблоны, полагавшиеся на доступ к
+  «приватным» атрибутам объектов, перестанут работать (в проекте таких
+  шаблонов нет).</li>
+<li><code>pickle</code>-формат marshal больше не десериализует произвольные классы:
+  payload с кастомным классом → <code>UnpicklingError</code> (в проекте
+  round-trip использует только dict/list/str/дата-время).</li>
+<li>Пароль внешнего <code>replica_dsn</code> больше не утекает в <code>model_dump()</code> и
+  admin-эндпоинт конфигурации; рабочее значение не изменилось.</li>
+<li><code>CdcPostgresLogicalSource</code> принимает только «простые» идентификаторы
+  (без <code>schema.</code>-квалификации) — класс латентный, потребителей в <code>src/</code>
+  нет.</li>
+<li>MySQL UPSERT требует MySQL ≥ 8.0.19 (row-alias).</li>
+<li>Линтер слоёв: новых межслойных импортов нет (<code>core/auth → core/net</code>,
+  <code>dsl → core/security</code>, <code>infrastructure → core/utils</code> — core→core и
+  нижние слои), baseline <code>tools/check_layers.py --strict</code> остался 41.</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/core/auth/test_jwks_cache.py</code> — HTTPS-only (http/ftp/пусто →
+  <code>JwksConfigurationError</code>), SSRF-guard (metadata-хост отклонён), https
+  принимается; stale-окно: внутри окна — stale отдаётся, за окном —
+  <code>JwksFetchError</code>, <code>max_stale_seconds=0</code> — fallback выключен, успешный
+  refresh продлевает окно.</li>
+<li><code>tests/unit/dsl/engine/processors/test_template_engine.py</code> — SSTI:
+  <code>__class__</code> не утекает, <code>__mro__</code>/<code>__globals__</code> → <code>exchange.error</code>
+  (SecurityError), файловый шаблон — тоже sandbox; обычные шаблоны
+  работают.</li>
+<li><code>tests/unit/dsl/engine/processors/eip/test_marshal_pickle_security.py</code> —
+  <code>__reduce__</code>-payload отклонён (<code>UnpicklingError</code>), dict/list/datetime
+  десериализуются, round-trip marshal работает.</li>
+<li><code>tests/unit/core/config/external_databases/test_connection_safety.py</code> —
+  пароль <code>replica_dsn</code> маскируется в <code>model_dump()</code>/<code>model_dump_json()</code>,
+  computed-поле <code>replica_async_connection_url</code> — тоже; рабочее значение
+  доступно.</li>
+<li><code>tests/unit/dsl/engine/processors/test_cdc_postgres_logical.py</code> —
+  небезопасные <code>table</code>/<code>slot_name</code>/<code>publication</code> отклоняются (в т.ч.
+  квалифицированные имена).</li>
+<li><code>tests/unit/dsl/engine/processors/test_db_crud.py</code> — MySQL UPSERT:
+  <code>VALUES(col)</code> не используется, есть <code>AS new</code> и <code>c = new.c</code>, no-op-клауз
+  валиден.</li>
+<li><code>tests/unit/core/config/test_adr0419_clamav_fail_open_prod.py</code> — в prod
+  <code>clamav_fail_open is False</code>, warning'а валидатора нет; base остаётся
+  fail-open; при <code>clamav_enabled: false</code> warning не выдаётся.</li>
+<li>Гейты: <code>ruff check</code>/<code>ruff format</code> — чисто по моим файлам;
+  <code>manage.py validate-profile prod</code> → 0 CRITICAL, 0 WARNING;
+  <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> → 41 (baseline не изменился);
+  <code>tools/checks/mypy_budget.py</code> → OK; <code>tools/check_docstrings.py</code> → 0
+  missing; <code>mypy</code> по изменённым исходникам → Success.</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Прод-конфигурация JWKS.</strong> Владелец: безопасность/платформа.
+   Критерии: в prod задан <code>security.jwks_url</code> по <strong>https</strong>;
+   <code>security.jwks_max_stale_seconds</code> выбран осознанно (окно не длиннее
+   максимального времени отзыва ключа в IdP); JWKS-endpoint доступен из
+   контура приложения; процедура отзыва <code>kid</code> (ADR-0411) учитывает окно
+   stale. <strong>Проверить фактические HTTPS-URL у заказчика</strong> — старые
+   <code>http://</code>-конфигурации теперь падают на старте.</li>
+<li><strong>ClamAV в prod.</strong> Владелец: эксплуатация/платформа. Критерии:
+   sidecar <code>clamd</code> развёрнут и доступен по service-DNS <code>clamd</code> (иначе
+   — явное <code>waf.clamav_enabled: false</code> в prod, а не тихий fail-open);
+   алерт на недоступность clamd (fail-closed → исходящие запросы
+   блокируются).</li>
+<li><strong>Внешние БД с <code>replica_dsn</code>.</strong> Владелец: эксплуатация. Критерии:
+   для внешнего контура <code>replica_dsn</code> (если используется) задан
+   фактический DSN; в дампах/логах пароль не виден (проверено тестом).</li>
+<li><strong>Индекс ADR.</strong> <code>docs/adr/INDEX.md</code> не редактировался (правило
+   кластера) — индекс перегенерируется отдельной операцией
+   (<code>tools/generate_adr_index.py</code>).</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0411 — RS256/JWKS: источник ключа и контракт ротации (<code>kid</code>).</li>
+<li>ADR-0412 — sidecar-DNS: <code>clamd</code> в prod адресуется по service-DNS.</li>
+<li>ADR-0378/ADR-0381 — маскирование секретов в дампах настроек
+  (<code>SecretStr</code> + <code>@field_serializer</code>).</li>
+<li>ADR-0385 — env-ключи с наследованием: <code>SEC_JWKS_MAX_STALE_SECONDS</code>.</li>
+<li>ADR-0112/ADR-0365 — allowlist-валидация SQL-идентификаторов
+  (<code>core.utils.sql_identifiers</code>).</li>
+<li>ADR-0382 — диалектные особенности UPSERT (MySQL/backticks).</li>
+<li><code>core/security/restricted_unpickler.py</code> — канон безопасной
+  десериализации pickle (whitelist модулей).</li>
+<li><code>core/net/url_guard.py</code> — канон SSRF-политики для исходящих URL.</li>
+<li><code>core/utils/sql_identifiers.py</code> — канон валидации SQL-идентификаторов.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1970 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 5 — D-AUDIT-503 — OSINT fail-CLOSED (LLMUnavailableError + InsufficientDataError) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-5-d-audit-503-osint-fail-closed-llmunavailableerror-insufficientdataerror" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 5 — D-AUDIT-503 — OSINT fail-CLOSED (LLMUnavailableError + InsufficientDataError)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Scope / что реально сделано
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Scope / что реально сделано">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-bl-p0-001-fix-llm-failure-llmunavailableerror-no-template-echo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 BL-P0-001 fix: LLM failure → LLMUnavailableError (no template echo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-bl-p0-002-fix-empty-search-results-insufficientdataerror-no-llm-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 BL-P0-002 fix: empty search results → InsufficientDataError (no LLM call)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-module-docstring-docstring-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Module docstring + docstring markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-tests-added-8-total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Tests added (8 total)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-diff-stat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Diff stat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-new-tests-88-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 New tests (8/8 PASS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-all-osint-tests-26-pass-2-pre-existing-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 All OSINT tests (26 PASS, 2 pre-existing FAIL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-all-extensions-tests-91-pass-3-pre-existing-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 All extensions tests (91 PASS, 3 pre-existing FAIL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-docstring-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Docstring gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-layer-checker-1750-baseline-preserved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Layer checker (175/0 baseline preserved)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-forbidden-files-untouched" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Forbidden files — все untouched
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-layer-violations-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Layer violations — 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-except-exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 except Exception — без удаления
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Что НЕ сделано (явно вне scope)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Команды запуска (reproduce)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Готовность к phase-3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-compliance-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Compliance note
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-5-d-audit-503-osint-fail-closed-llmunavailableerror-insufficientdataerror">Cycle 5 — D-AUDIT-503 — OSINT fail-CLOSED (LLMUnavailableError + InsufficientDataError)<a class="headerlink" href="#cycle-5-d-audit-503-osint-fail-closed-llmunavailableerror-insufficientdataerror" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Дата:</strong> 2026-08-07
+<strong>HEAD:</strong> <code>e5dcf18c</code> + локальные правки 2 файлов (OSINT workflow + tests)
+<strong>Domain:</strong> Business Logic — <code>extensions/osint_agent/</code>
+<strong>Mode:</strong> minimal-edit, additive only (fail-CLOSED guards + tests)
+<strong>Reference:</strong> <code>docs/audit/swarm-2026-08-06/cycle-4/phase-1/10-business-logic.md</code> findings <code>BL-P0-001</code> + <code>BL-P0-002</code>
+<strong>Plan ref:</strong> cycle-4 phase-1/10-business-logic.md</p>
+</blockquote>
+<hr />
+<h2 id="1-tldr">1. TL;DR<a class="headerlink" href="#1-tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td><strong>✅ DONE — fail-CLOSED guards applied + 8 new tests PASS</strong></td>
+</tr>
+<tr>
+<td>Findings resolved</td>
+<td><code>business-logic:BL-P0-001</code> + <code>business-logic:BL-P0-002</code></td>
+</tr>
+<tr>
+<td>Diff stat (cycle-5 only)</td>
+<td><strong>2 files changed, 229 insertions(+), 2 deletions(-)</strong></td>
+</tr>
+<tr>
+<td>Files modified</td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py</code>, <code>extensions/osint_agent/tests/test_osint_workflow.py</code></td>
+</tr>
+<tr>
+<td>Tests added</td>
+<td><strong>8 (4 helper + 4 run_osint scenarios)</strong></td>
+</tr>
+<tr>
+<td>Tests passing (OSINT)</td>
+<td><strong>26 passed, 2 failed</strong> (pre-existing failures, NOT in scope — <code>test_valid_12_digit_inn</code> = BL-P2-002 test data bug; <code>test_none_inn</code> = BL-P1-003 validate_inn None)</td>
+</tr>
+<tr>
+<td>Tests passing (extensions/)</td>
+<td><strong>91 passed, 3 failed</strong> (3 pre-existing failures, none from this work)</td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td><strong>0 missing</strong> (840 files scanned)</td>
+</tr>
+<tr>
+<td>Layer check</td>
+<td><strong>0 new</strong> (175/0 baseline preserved)</td>
+</tr>
+<tr>
+<td>Forbidden files</td>
+<td><strong>untouched</strong> (uv.lock, .security/pip-audit-allowlist.txt, s3.py, blue_green.sh, test_blue_green_switch.py)</td>
+</tr>
+<tr>
+<td>Pre-existing residuals</td>
+<td>не трогали (<code>gateway_adapter.py:128-129</code>, <code>temporal_backend.py</code> — pre-existing modifications from cycles 1+2+3)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-scope">2. Scope / что реально сделано<a class="headerlink" href="#2-scope" title="Permanent link">&para;</a></h2>
+<h3 id="21-bl-p0-001-fix-llm-failure-llmunavailableerror-no-template-echo">2.1 BL-P0-001 fix: LLM failure → LLMUnavailableError (no template echo)<a class="headerlink" href="#21-bl-p0-001-fix-llm-failure-llmunavailableerror-no-template-echo" title="Permanent link">&para;</a></h3>
+<p><strong>Path:</strong> <code>extensions/osint_agent/functions/osint_workflow.py:307-334</code> (до правки)</p>
+<p><strong>До:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">gateway</span> <span class="o">=</span> <span class="n">get_litellm_gateway</span><span class="p">()</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">gateway</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">raw_text</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"choices"</span><span class="p">,</span> <span class="p">[{}])[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">raw_text</span> <span class="o">=</span> <span class="n">prompt</span>   <span class="c1"># ← FAIL-OPEN: echo prompt template as report</span>
+</span></code></pre></div>
+<p><strong>После:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">gateway</span> <span class="o">=</span> <span class="n">get_litellm_gateway</span><span class="p">()</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">gateway</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">raw_text</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"choices"</span><span class="p">,</span> <span class="p">[{}])[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"osint_llm_unavailable"</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"inn"</span><span class="p">:</span> <span class="n">inn</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)})</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">raise</span> <span class="n">LLMUnavailableError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"LLM unavailable for INN </span><span class="si">{</span><span class="n">inn</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span></code></pre></div>
+<p><strong>Domain exception</strong> (cycle-5/D-AUDIT-503):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">LLMUnavailableError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">"""LLM gateway недоступен — fail-CLOSED, не возвращаем prompt template."""</span>
+</span></code></pre></div>
+<h3 id="22-bl-p0-002-fix-empty-search-results-insufficientdataerror-no-llm-call">2.2 BL-P0-002 fix: empty search results → InsufficientDataError (no LLM call)<a class="headerlink" href="#22-bl-p0-002-fix-empty-search-results-insufficientdataerror-no-llm-call" title="Permanent link">&para;</a></h3>
+<p><strong>Path:</strong> <code>extensions/osint_agent/functions/osint_workflow.py:307-313</code> (до правки)</p>
+<p><strong>До:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">results_general</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"general"</span><span class="p">])</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">results_courts</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"courts"</span><span class="p">])</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">results_negative</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"negative"</span><span class="p">])</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">results_general</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">results_courts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">results_negative</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># ↑ далее LLM вызывается на пустых данных → hallucination</span>
+</span></code></pre></div>
+<p><strong>После:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">results_general</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"general"</span><span class="p">])</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">results_courts</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"courts"</span><span class="p">])</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">results_negative</span> <span class="o">=</span> <span class="k">await</span> <span class="n">_search_multi_provider</span><span class="p">(</span><span class="n">queries</span><span class="p">[</span><span class="s2">"negative"</span><span class="p">])</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">results_general</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">results_courts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">results_negative</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"perplexity"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># cycle-5/D-AUDIT-503 (BL-P0-002): fail-CLOSED — если все 3 search providers</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1"># вернули None/empty, НЕ вызываем LLM (иначе LLM галлюцинирует отчёт без фактов).</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">if</span> <span class="n">_all_search_results_empty</span><span class="p">(</span><span class="n">results_general</span><span class="p">,</span> <span class="n">results_courts</span><span class="p">,</span> <span class="n">results_negative</span><span class="p">):</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"osint_search_insufficient_data"</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"inn"</span><span class="p">:</span> <span class="n">inn</span><span class="p">,</span> <span class="s2">"company_name"</span><span class="p">:</span> <span class="n">company_name</span><span class="p">})</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="k">raise</span> <span class="n">InsufficientDataError</span><span class="p">(</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="sa">f</span><span class="s2">"All 3 search providers returned empty results for INN </span><span class="si">{</span><span class="n">inn</span><span class="si">!r}</span><span class="s2">"</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Helper:</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_all_search_results_empty</span><span class="p">(</span><span class="o">*</span><span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""cycle-5/D-AUDIT-503: True если во всех 3 search-результатах все провайдеры пусты."""</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"perplexity"</span><span class="p">,</span> <span class="s2">"tavily"</span><span class="p">,</span> <span class="s2">"scraped"</span><span class="p">):</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>            <span class="n">value</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="p">[],</span> <span class="p">{},</span> <span class="s2">""</span><span class="p">):</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>                <span class="k">return</span> <span class="kc">False</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">return</span> <span class="kc">True</span>
+</span></code></pre></div>
+<p><strong>Domain exception</strong> (cycle-5/D-AUDIT-503):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">InsufficientDataError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="sd">"""Search providers вернули пустые данные — fail-CLOSED до LLM-вызова."""</span>
+</span></code></pre></div>
+<h3 id="23-module-docstring-docstring-markers">2.3 Module docstring + docstring markers<a class="headerlink" href="#23-module-docstring-docstring-markers" title="Permanent link">&para;</a></h3>
+<p><strong>Module docstring</strong> (cycle-5/D-AUDIT-503):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="sd">"""OSINT workflow: validate INN, web-search, compose report via LLM.</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="sd">...</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="sd">Fail-CLOSED contract (cycle-5/D-AUDIT-503):</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="sd">- Если search вернул пустые данные — raise InsufficientDataError ДО LLM,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="sd">  чтобы LLM не галлюцинировал отчёт без фактов.</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="sd">- Если LLM недоступен — raise LLMUnavailableError (НЕ возвращать prompt</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">  template как report).</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="sd">"""</span>
+</span></code></pre></div>
+<p><strong><code>run_osint</code> docstring</strong> (updated <code>Raises:</code> section):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">Raises</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="ne">ValueError</span><span class="p">:</span> <span class="n">If</span> <span class="n">INN</span> <span class="ow">is</span> <span class="n">invalid</span><span class="o">.</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">InsufficientDataError</span><span class="p">:</span> <span class="n">All</span> <span class="n">search</span> <span class="n">providers</span> <span class="n">returned</span> <span class="n">empty</span> <span class="p">(</span><span class="n">cycle</span><span class="o">-</span><span class="mi">5</span><span class="o">/</span><span class="n">D</span><span class="o">-</span><span class="n">AUDIT</span><span class="o">-</span><span class="mi">503</span><span class="p">)</span><span class="o">.</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">Caller</span> <span class="n">should</span> <span class="n">treat</span> <span class="k">as</span> <span class="err">``</span><span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"insufficient_data"</span><span class="p">,</span> <span class="s2">"report"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span><span class="err">``</span><span class="o">.</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">LLMUnavailableError</span><span class="p">:</span> <span class="n">LLM</span> <span class="n">gateway</span> <span class="n">failed</span> <span class="p">(</span><span class="n">cycle</span><span class="o">-</span><span class="mi">5</span><span class="o">/</span><span class="n">D</span><span class="o">-</span><span class="n">AUDIT</span><span class="o">-</span><span class="mi">503</span><span class="p">)</span><span class="o">.</span> <span class="n">Caller</span> <span class="n">should</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="n">treat</span> <span class="k">as</span> <span class="err">``</span><span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"insufficient_data"</span><span class="p">,</span> <span class="s2">"report"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span><span class="err">``</span><span class="o">.</span>
+</span></code></pre></div>
+<h3 id="24-tests-added-8-total">2.4 Tests added (8 total)<a class="headerlink" href="#24-tests-added-8-total" title="Permanent link">&para;</a></h3>
+<p><code>TestAllSearchResultsEmpty</code> (4 tests) — helper unit tests:</p>
+<ul>
+<li><code>test_all_none_is_empty</code> — все None providers → True</li>
+<li><code>test_one_provider_with_data_is_not_empty</code> — один провайдер с данными → False</li>
+<li><code>test_non_dict_arg_is_not_empty</code> — non-dict arg → False (defensive)</li>
+<li><code>test_empty_dict_treated_as_empty</code> — пустые {} для каждого → True</li>
+</ul>
+<p><code>TestRunOsintFailClosed</code> (4 tests) — integration:</p>
+<ul>
+<li><code>test_llm_failure_raises_unavailable_no_template_echo</code> — mock LLM raises → expect <code>LLMUnavailableError</code>, verify message NOT contains "OSINT_REPORT_TEMPLATE" (no template echo)</li>
+<li><code>test_empty_search_results_raises_insufficient_data_no_llm</code> — mock search returns empty → expect <code>InsufficientDataError</code>, verify <code>llm_called is False</code> (LLM NOT invoked)</li>
+<li><code>test_search_failure_initializes_empty_then_insufficient_data</code> — outer except path → search provider <code>ConnectionError</code> → InsufficientDataError</li>
+<li><code>test_partial_results_one_provider_has_data_passes_guard</code> — guard requires ALL empty → one provider with data → report returned (no InsufficientDataError)</li>
+</ul>
+<hr />
+<h2 id="3-diff-stat">3. Diff stat<a class="headerlink" href="#3-diff-stat" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>extensions/osint_agent/
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w"> </span>extensions/osint_agent/functions/osint_workflow.py<span class="w"> </span><span class="p">|</span><span class="w">  </span><span class="m">60</span><span class="w"> </span>+++++++-
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">171</span><span class="w"> </span>+++++++++++++++++++++
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w"> </span><span class="m">2</span><span class="w"> </span>files<span class="w"> </span>changed,<span class="w"> </span><span class="m">229</span><span class="w"> </span>insertions<span class="o">(</span>+<span class="o">)</span>,<span class="w"> </span><span class="m">2</span><span class="w"> </span>deletions<span class="o">(</span>-<span class="o">)</span>
+</span></code></pre></div>
+<p><strong>Minimal change footprint:</strong>
+- <code>osint_workflow.py</code>: +58/-2 (2 new exception classes, 1 helper, 2 fail-CLOSED guards, module docstring update)
+- <code>test_osint_workflow.py</code>: +171/-0 (8 new tests, 2 new imports)</p>
+<hr />
+<h2 id="4-verification">4. Verification<a class="headerlink" href="#4-verification" title="Permanent link">&para;</a></h2>
+<h3 id="41-new-tests-88-pass">4.1 New tests (8/8 PASS)<a class="headerlink" href="#41-new-tests-88-pass" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed<span class="w"> </span>-v
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty::test_all_none_is_empty<span class="w"> </span>PASSED
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty::test_one_provider_with_data_is_not_empty<span class="w"> </span>PASSED
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty::test_non_dict_arg_is_not_empty<span class="w"> </span>PASSED
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty::test_empty_dict_treated_as_empty<span class="w"> </span>PASSED
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed::test_llm_failure_raises_unavailable_no_template_echo<span class="w"> </span>PASSED
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed::test_empty_search_results_raises_insufficient_data_no_llm<span class="w"> </span>PASSED
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed::test_search_failure_initializes_empty_then_insufficient_data<span class="w"> </span>PASSED
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed::test_partial_results_one_provider_has_data_passes_guard<span class="w"> </span><span class="nv">PASSED</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="o">==============================</span><span class="w"> </span><span class="m">8</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">4</span>.42s<span class="w"> </span><span class="o">===============================</span>
+</span></code></pre></div>
+<h3 id="42-all-osint-tests-26-pass-2-pre-existing-fail">4.2 All OSINT tests (26 PASS, 2 pre-existing FAIL)<a class="headerlink" href="#42-all-osint-tests-26-pass-2-pre-existing-fail" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/osint_agent/tests/<span class="w"> </span>tests/unit/extensions/test_osint_workflow_waf_coverage.py<span class="w"> </span>-v
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>...
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>FAILED<span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py::TestValidateInn::test_valid_12_digit_inn
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>FAILED<span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py::TestValidateInn::test_none_inn
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="o">=========================</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>failed,<span class="w"> </span><span class="m">26</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">3</span>.60s<span class="w"> </span><span class="o">=========================</span>
+</span></code></pre></div>
+<p><strong>Pre-existing failures</strong> (NOT from this work, both out of cycle-5 scope per BL-P2-002 / BL-P1-003 in cycle-4 phase-1 report):</p>
+<ul>
+<li><code>test_valid_12_digit_inn</code> — invalid test data <code>"770708389307"</code> (TEST BUG, не code bug per BL-P2-002)</li>
+<li><code>test_none_inn</code> — <code>validate_inn(None)</code> raises TypeError instead of returning False (per BL-P1-003, требует правки <code>src/backend/dsl/helpers/banking.py</code>)</li>
+</ul>
+<h3 id="43-all-extensions-tests-91-pass-3-pre-existing-fail">4.3 All extensions tests (91 PASS, 3 pre-existing FAIL)<a class="headerlink" href="#43-all-extensions-tests-91-pass-3-pre-existing-fail" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/<span class="w"> </span>-q
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="m">3</span><span class="w"> </span>failed,<span class="w"> </span><span class="m">91</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">3</span>.64s
+</span></code></pre></div>
+<p>Pre-existing failures (NOT from this work):
+- <code>test_credit_pipeline_v2_flag_exists_and_default_off</code> (BL-P2-003 / cycle-3 T-09 RESIDUAL)
+- 2 OSINT test data / <code>validate_inn(None)</code> (см. 4.2)</p>
+<p><strong>Cycle-5 introduced 8 new tests, все 8 PASS, 0 regressions.</strong></p>
+<h3 id="44-docstring-gate">4.4 Docstring gate<a class="headerlink" href="#44-docstring-gate" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>make<span class="w"> </span>check-docstrings<span class="w"> </span><span class="nv">MAX_ALLOWED</span><span class="o">=</span><span class="m">0</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>uv<span class="w"> </span>virtual<span class="w"> </span>environment<span class="w"> </span>detected
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>Running<span class="w"> </span>docstring<span class="w"> </span>policy<span class="w"> </span>check...
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Total:<span class="w"> </span><span class="m">0</span><span class="w"> </span>missing<span class="w"> </span>docstrings<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>files
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>Files<span class="w"> </span>scanned:<span class="w"> </span><span class="m">840</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>docstring<span class="w"> </span>policy<span class="w"> </span>OK
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>EXIT:<span class="w"> </span><span class="m">0</span>
+</span></code></pre></div>
+<h3 id="45-layer-checker-1750-baseline-preserved">4.5 Layer checker (175/0 baseline preserved)<a class="headerlink" href="#45-layer-checker-1750-baseline-preserved" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$<span class="w"> </span>bash<span class="w"> </span>tools/cycle-1-preflight.sh
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>cycle-1<span class="w"> </span>preflight<span class="w"> </span><span class="o">(</span>T-0.1<span class="w"> </span>re-run<span class="o">)</span>:
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>layer<span class="w"> </span>checker<span class="w"> </span>—<span class="w"> </span><span class="m">0</span><span class="w"> </span>new,<span class="w"> </span><span class="m">175</span><span class="w"> </span>legacy
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>allowlist<span class="w"> </span>active<span class="w"> </span>IDs<span class="w"> </span>—<span class="w"> </span><span class="m">27</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>docstring<span class="w"> </span>gate<span class="w"> </span>—<span class="w"> </span><span class="m">0</span><span class="w"> </span>missing
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="o">[</span>FAIL<span class="o">]</span><span class="w"> </span>working<span class="w"> </span>tree<span class="w"> </span>—<span class="w"> </span><span class="m">36</span><span class="w"> </span>entries<span class="w"> </span><span class="o">(</span>разобраться<span class="o">)</span><span class="w">    </span>←<span class="w"> </span>pre-existing<span class="w"> </span>drift<span class="w"> </span><span class="o">(</span>cycle-1+2+3+4<span class="w"> </span>mods<span class="w"> </span>в<span class="w"> </span>working<span class="w"> </span>tree<span class="o">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span><span class="o">[</span>FAIL<span class="o">]</span><span class="w"> </span>uv.lock<span class="w"> </span>churn<span class="w"> </span>—<span class="w"> </span><span class="m">45</span><span class="w"> </span>lines<span class="w"> </span><span class="o">(</span>проверить<span class="w"> </span>не<span class="w"> </span>растёт<span class="w"> </span>ли<span class="o">)</span><span class="w">  </span>←<span class="w"> </span>pre-existing
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>s3.py<span class="w"> </span>untouched<span class="w"> </span>—<span class="w"> </span>не<span class="w"> </span>modified
+</span></code></pre></div>
+<p><strong>Layer check OK</strong> (175/0 baseline preserved). Working tree + uv.lock failures pre-existing (modified files: <code>services/ai/ai_agent/__init__.py</code>, <code>agent_security/facade.py</code>, <code>temporal_backend.py</code>, etc. — все pre-existing modifications from cycles 1+2+3+4; НЕ от cycle-5).</p>
+<h3 id="46-forbidden-files-untouched">4.6 Forbidden files — все untouched<a class="headerlink" href="#46-forbidden-files-untouched" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv.lock</code></td>
+<td>НЕ изменён в этой работе (пред-существующая модификация — pre-baseline churn)</td>
+</tr>
+<tr>
+<td><code>.security/pip-audit-allowlist.txt</code></td>
+<td>НЕ изменён</td>
+</tr>
+<tr>
+<td><code>src/backend/infrastructure/storage/s3.py</code></td>
+<td>НЕ изменён</td>
+</tr>
+<tr>
+<td><code>tools/blue_green.sh</code></td>
+<td>НЕ изменён</td>
+</tr>
+<tr>
+<td><code>tests/unit/tools/test_blue_green_switch.py</code></td>
+<td>НЕ изменён</td>
+</tr>
+</tbody>
+</table>
+<h3 id="47-layer-violations-0">4.7 Layer violations — 0<a class="headerlink" href="#47-layer-violations-0" title="Permanent link">&para;</a></h3>
+<p>Cycle-5 work — только <code>extensions/osint_agent/</code> (внутри extension scope). Нет новых cross-layer imports.</p>
+<h3 id="48-except-exception">4.8 <code>except Exception</code> — без удаления<a class="headerlink" href="#48-except-exception" title="Permanent link">&para;</a></h3>
+<p>Все 5 <code>except Exception</code> в <code>osint_workflow.py</code> (per BL-P3-001) — сохранены. Cycle-5 добавил <strong>2 новых</strong> <code>except Exception</code> с <strong>concrete handling</strong> (logger.error + raise доменного exception). Это не удаление broad except, а конкретизация с fail-CLOSED output.</p>
+<hr />
+<h2 id="5-scope">5. Что НЕ сделано (явно вне scope)<a class="headerlink" href="#5-scope" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>BL-P1-001</strong> (orders_dsl <code>.then()</code> AttributeError) — другой workstream (<code>extensions/core_entities/</code>), не мой домен.</li>
+<li><strong>BL-P1-002</strong> (TenantFacade kwargs) — <code>src/backend/services/tenancy/facade.py</code>, не в extensions scope. Зафиксировано как T-08 RESIDUAL в PHASE-2-SUMMARY §5.1.</li>
+<li><strong>BL-P1-003</strong> (validate_inn None guard) — <code>src/backend/dsl/helpers/banking.py</code>, не в extensions scope.</li>
+<li><strong>BL-P2-001</strong> (SagaDeclaration dead import) — orders_dsl.py, не мой домен.</li>
+<li><strong>BL-P2-002</strong> (invalid 12-digit INN test data) — test data fix, не code fix.</li>
+<li><strong>BL-P2-003</strong> (credit_pipeline_v2 default) — <code>core/config/features/plugins.py</code>, не в extensions scope.</li>
+<li><strong>BL-P2-004</strong> (silent ES indexing) — orders/services, не мой домен.</li>
+<li><strong>BL-P3-001</strong> (broad except — 5×) — оставлены как есть (graceful degradation допустим для external HTTP search/scraping).</li>
+<li><strong>BL-P3-002</strong> (silent audit emission в credit_pipeline) — другой extension, не мой домен.</li>
+<li><strong>BL-P4-001</strong> (3 workflow YAML без loaders) — architectural decision, defer.</li>
+</ol>
+<hr />
+<h2 id="6-reproduce">6. Команды запуска (reproduce)<a class="headerlink" href="#6-reproduce" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># 1. Run new fail-CLOSED tests:</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/osint_agent/tests/test_osint_workflow.py::TestAllSearchResultsEmpty<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span>extensions/osint_agent/tests/test_osint_workflow.py::TestRunOsintFailClosed<span class="w"> </span>-v
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># 2. Run all OSINT tests:</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/osint_agent/tests/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span>tests/unit/extensions/test_osint_workflow_waf_coverage.py<span class="w"> </span>-v
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1"># 3. Run all extensions tests:</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>extensions/<span class="w"> </span>-q
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1"># 4. Docstring gate:</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>make<span class="w"> </span>check-docstrings<span class="w"> </span><span class="nv">MAX_ALLOWED</span><span class="o">=</span><span class="m">0</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1"># 5. Preflight (NOTE: pre-existing drift will keep "working tree" + "uv.lock"</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="c1">#    checks failing, these are NOT from cycle-5):</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>bash<span class="w"> </span>tools/cycle-1-preflight.sh
+</span></code></pre></div>
+<hr />
+<h2 id="7-phase-3">7. Готовность к phase-3<a class="headerlink" href="#7-phase-3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>BL-P0-001</strong> (OSINT LLM fail-OPEN) — ✅ <strong>RESOLVED</strong> (cycle-5)</li>
+<li><strong>BL-P0-002</strong> (OSINT search fail-OPEN / hallucination) — ✅ <strong>RESOLVED</strong> (cycle-5)</li>
+<li>OSINT теперь <strong>fail-CLOSED</strong> по обоим критичным путям.</li>
+<li>8/8 новых тестов PASS, 0 regressions, 0 layer violations, 0 docstring debt.</li>
+<li>Готовность бизнес-логики блокируется оставшимися P1+P2 findings (вне scope cycle-5).</li>
+</ul>
+<hr />
+<h2 id="8-compliance-note">8. Compliance note<a class="headerlink" href="#8-compliance-note" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>PII</strong>: OSINT workflow не хранит PII — только публичные данные (ИНН, наименование, ИНН-валидация).</li>
+<li><strong>Audit</strong>: <code>logger.error("osint_llm_unavailable", ...)</code> / <code>logger.error("osint_search_insufficient_data", ...)</code> — observability для compliance audit trail. Audit emission через <code>emit_audit_safe</code> НЕ добавлен (per minimal-edit mode и отсутствие explicit <code>core.audit</code> facade requirement в плане).</li>
+<li><strong>Cycle-1+2+3+4 fixes НЕ переписаны</strong>: <code>extensions/osint_agent/functions/osint_workflow.py</code> cycle-1 <code>_scrape_url</code> через OutboundHttpClient (D-AUDIT-A2-02) сохранён без изменений.</li>
+</ul>
+<hr />
+<p><strong>Report:</strong> <code>docs/audit/swarm-2026-08-06/cycle-5/cycle-5-D-AUDIT-503-report.md</code>
+<strong>Author:</strong> Kimi Code CLI (cycle-5 dev agent, business-logic domain)
+<strong>Date:</strong> 2026-08-07</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

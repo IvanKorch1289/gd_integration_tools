@@ -1,0 +1,1825 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>S173 — Финальный UI/UX анализ фронта GD Integration Tools - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s173-uiux-gd-integration-tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S173 — Финальный UI/UX анализ фронта GD Integration Tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s173" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Сделано в S173
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ Сделано в S173">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#round-1-uiux-audit-analysis-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round 1 — UI/UX Audit (analysis only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-2-streamlit-auto-sidebar-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round 2 — Streamlit-auto-sidebar fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-3-backend-re-export-fix-builder_facadepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round 3 — Backend re-export fix (builder_facade.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-4-4-frontend-tests-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round 4 — 4 frontend tests sync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-5-ux-polish-5-captions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round 5 — UX polish (5 captions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issues-round-5-deep-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚨 ОТКРЫТЫЕ ISSUES (Round 5 deep audit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚨 ОТКРЫТЫЕ ISSUES (Round 5 deep audit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0-security-critical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 — Security / Critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-ux-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1 — UX Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2 — Косметика
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s173_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Файлы изменённые в S173
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s174" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Рекомендации для S174+
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Рекомендации для S174+">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#priority-queue-scope-s173" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority queue (вне scope S173):
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Не нашёл проблем
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s173-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Коммиты S173 (без пуша, 5 шт)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s173-uiux-gd-integration-tools">S173 — Финальный UI/UX анализ фронта GD Integration Tools<a class="headerlink" href="#s173-uiux-gd-integration-tools" title="Permanent link">&para;</a></h1>
+<p><strong>Период</strong>: ~3 сессии (4 раунда fix + Round 5 analysis)
+<strong>Метод</strong>: grep-анализ всех 69 страниц + AST inspection + live browser (Streamlit 1.58.0)
+<strong>Скоуп</strong>: <code>src/frontend/streamlit_app/</code></p>
+<p>──────────────────────────────────────</p>
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">До S173</th>
+<th style="text-align: right;">После S173</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend tests passed</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;"><strong>405</strong> (+21)</td>
+</tr>
+<tr>
+<td>Frontend test failures</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Collection errors</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Backend re-export broken symbols</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Pages без caption</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><strong>2</strong> (shims)</td>
+</tr>
+<tr>
+<td>Streamlit router files (single source)</td>
+<td style="text-align: right;">0 (auto-discover)</td>
+<td style="text-align: right;"><strong>1</strong> (<code>app.py</code>)</td>
+</tr>
+<tr>
+<td>Sidebar: grouped nav</td>
+<td style="text-align: right;">❌ (flat)</td>
+<td style="text-align: right;"><strong>✅</strong> (10 секций)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Остаётся</strong> (out of S173 scope): 3 god-pages &gt;300 LOC, 0 кросс-навигации, security review RBAC.</p>
+<p>──────────────────────────────────────</p>
+<h2 id="s173">✅ Сделано в S173<a class="headerlink" href="#s173" title="Permanent link">&para;</a></h2>
+<h3 id="round-1-uiux-audit-analysis-only">Round 1 — UI/UX Audit (analysis only)<a class="headerlink" href="#round-1-uiux-audit-analysis-only" title="Permanent link">&para;</a></h3>
+<p><strong>Найдено</strong>:
+- 3 страницы без <code>setup_page()</code>: 2 cron-shims + 1 OK (Вход)
+- 7 страниц без caption/описания
+- 31 страница с mixed-language заголовками (эмодзи + tech terms — норма)
+- 3 god-pages &gt;300 LOC: <code>31_DSL_Визуальный_редактор</code> (611), <code>62_Админ_схем</code> (373), <code>54_Replay_DLQ</code> (345)
+- 0/69 <code>st.page_link</code> — нет кросс-навигации
+- 1/69 <code>st.switch_page</code> — только login redirect
+- 1/69 auth check — только Home
+- 8/69 <code>st.spinner</code> — мало feedback для долгих операций</p>
+<h3 id="round-2-streamlit-auto-sidebar-fix">Round 2 — Streamlit-auto-sidebar fix<a class="headerlink" href="#round-2-streamlit-auto-sidebar-fix" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>app.py</code> (entry-point, Kimi Code d5d5541) переиспользует <code>st.navigation()</code> с 10 секциями</li>
+<li>В этой сессии: <code>Главная.py</code> → router (позже удалён как мёртвый код, т.к. manage.py указывает <code>app.py</code>)</li>
+<li>Live-фильтр в sidebar (без submit-кнопки)</li>
+<li>0+ Playwright manual verified</li>
+</ul>
+<h3 id="round-3-backend-re-export-fix-builder_facadepy">Round 3 — Backend re-export fix (<code>builder_facade.py</code>)<a class="headerlink" href="#round-3-backend-re-export-fix-builder_facadepy" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Добавлено 11 недостающих импортов</li>
+<li>Unblocked: <code>dsl_portal/__init__.py</code>, <code>_editor/yaml_sync.py</code>, <code>pages/33_DSL_Шаблоны.py</code></li>
+<li>Cascade: <code>test_dsl_editor_helpers.py</code> collection error → resolved</li>
+</ul>
+<h3 id="round-4-4-frontend-tests-sync">Round 4 — 4 frontend tests sync<a class="headerlink" href="#round-4-4-frontend-tests-sync" title="Permanent link">&para;</a></h3>
+<ul>
+<li>9 pre-existing failures с английскими filenames (страницы переименованы в русские, тесты не обновили)</li>
+<li>45_admin.py → 45_Админ.py</li>
+<li>54_DLQ_Replay → 54_Replay_DLQ</li>
+<li>70_Tenants → 70_Тенанты</li>
+<li>71_Capabilities → 71_Матрица_возможностей</li>
+<li>30_Files_S3 → 57_Файлы_S3</li>
+<li>66_Workflow_Logs → 66_Логи_Воркфлоу</li>
+<li>31_DSL_Visual_Editor → 31_DSL_Визуальный_редактор</li>
+<li>86_DSL_Usage_Audit → 86_Аудит_использования_DSL (без DSL_ prefix)</li>
+<li>9 failed → 0 failed</li>
+</ul>
+<h3 id="round-5-ux-polish-5-captions">Round 5 — UX polish (5 captions)<a class="headerlink" href="#round-5-ux-polish-5-captions" title="Permanent link">&para;</a></h3>
+<ul>
+<li>10_Заказы: "CRUD заказов: просмотр списка, создание и удаление."</li>
+<li>35_Мастер_генерации_кода: "Wizard для запуска codegen-инструментов из UI..."</li>
+<li>37_API_Вызовы: "Универсальный клиент к backend..."</li>
+<li>47_AI_Безопасность: "Метрики guardrail-проверок per-tenant..."</li>
+<li>48_Лаборатория_промптов: "Управление версиями prompt'ов, A/B-сравнение, rollback..."</li>
+<li>7 → 2 страниц без caption (остались cron shims)</li>
+</ul>
+<p>──────────────────────────────────────</p>
+<h2 id="issues-round-5-deep-audit">🚨 ОТКРЫТЫЕ ISSUES (Round 5 deep audit)<a class="headerlink" href="#issues-round-5-deep-audit" title="Permanent link">&para;</a></h2>
+<h3 id="p0-security-critical">P0 — Security / Critical<a class="headerlink" href="#p0-security-critical" title="Permanent link">&para;</a></h3>
+<p><strong>S1. 63_Вики.py:69 — <code>unsafe_allow_html=True</code></strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">snippet</span><span class="p">,</span> <span class="n">unsafe_allow_html</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+- <code>snippet</code> приходит из Whoosh search index (<code>whoosh_index</code>)
+- Источник контента: docs/ директория (controlled by team, low XSS risk)
+- <strong>Рекомендация</strong>: добавить <code>bleach.clean()</code> или заменить на <code>st.markdown(h.snippet)</code> (auto-escape)
+- Файл: <code>src/frontend/streamlit_app/pages/63_Вики.py:69</code></p>
+<p><strong>S2. Admin pages без auth/RBAC gate (10 файлов)</strong>
+- 45_Админ, 50_Фича_флаги, 60_Админ_кеша, 61_Журнал_аудита, 64_SQL_Админ,
+  70_Тенанты, 73_Просмотр_конфига, 76_Подключение_плагинов, 88_Тенантные_фича_флаги, 83_Инспекция_тенанта
+- Frontend НЕ проверяет auth (<code>is_authenticated</code> отсутствует)
+- API client (<code>api_clients/base.py:78-80</code>) отправляет <code>Authorization: Bearer {token}</code> только если <code>set_token()</code> вызван
+- <strong>Вопрос</strong>: backend RBAC достаточно для защиты? Неаутентифицированный пользователь может открыть Streamlit → делает HTTP без token → backend отвечает 401?
+- <strong>Рекомендация</strong>: добавить <code>if not is_authenticated(): st.warning("Требуется вход"); st.stop()</code> в admin pages; проверить backend RBAC</p>
+<p><strong>S3. 11 WRITE-action pages без auth gate</strong>
+- Все делают <code>client.create/update/delete/post/put</code>
+- Нет <code>is_authenticated</code> ни в одной
+- Если пользователь открывает страницу без login — API вызовы идут без токена, backend должен отвергнуть</p>
+<h3 id="p1-ux-issues">P1 — UX Issues<a class="headerlink" href="#p1-ux-issues" title="Permanent link">&para;</a></h3>
+<p><strong>U1. 0/69 кросс-навигация (<code>st.page_link</code>)</strong>
+- 69 страниц — нет ссылок между связанными разделами
+- Примеры упущенных связей:
+  - 16_Воркфлоу ↔ 17_Replay_Воркфлоу ↔ 18_Версионирование_Воркфлоу (related)
+  - 22_RAG_Консоль ↔ 75_Мастер_загрузки_RAG ↔ 85_Массовая_загрузка_RAG
+  - 11_Маршруты ↔ 59_Отладчик_маршрутов ↔ 58_Шина_действий
+- <strong>Рекомендация</strong>: добавить в footer каждой страницы 2-4 <code>st.page_link</code> на связанные</p>
+<p><strong>U2. 9 страниц без try/except (crash on network errors)</strong>
+- 13_Конструктор_Cron, 14_Панель_Cron (shims — render() внутри)
+- 68_Маркетплейс_плагинов, 70_Тенанты, 71_Матрица_возможностей
+- 75_Мастер_загрузки_RAG, 76_Подключение_плагинов, 77_Каталог_процессоров
+- 95_Покрытие_EIP
+- Cron shims — вызывают <code>_groups/cron/*.render()</code> который может крашить
+- <strong>Рекомендация</strong>: добавить try/except в entry-point файлах</p>
+<p><strong>U3. 3 god-pages &gt;300 LOC (decomposition candidates)</strong>
+- 31_DSL_Визуальный_редактор.py: <strong>611</strong> LOC — самый большой
+  - Структура: 15 visual containers (tabs/expanders), 0 long functions
+  - Уже частично декомпозирован: импортирует 11 функций из <code>_editor/</code>
+  - <strong>Следующий шаг</strong>: extract inline-блоки в <code>_editor/</code> модули
+- 62_Админ_схем.py: <strong>373</strong> LOC
+  - Структура: 3 main tabs (Импорт / Реестр / API-схемы)
+  - API-схемы: 6 sub-tabs (OpenAPI/AsyncAPI/SOAP/gRPC/GraphQL/XML-XSD)
+  - <strong>Следующий шаг</strong>: extract <code>_groups/schema/{import,registry,viewer}/</code>
+- 54_Replay_DLQ.py: <strong>345</strong> LOC
+  - Структура: 3 helper-функции (<code>_get_outbox</code>, <code>_run_async</code>, <code>_ensure_demo_data</code>)
+  - <strong>Следующий шаг</strong>: extract <code>_groups/replay/dlq/</code></p>
+<p><strong>U4. 8/69 страниц с <code>st.spinner</code> (мало feedback для долгих операций)</strong>
+- Спиннер есть в: 20_AI_Чат, 21_AI_Обратная_связь, 39_Консоль_вызовов, 58_Шина_действий,
+  63_Вики, 66_Логи_Воркфлоу, 85_Массовая_загрузка_RAG, 86_Аудит_использования_DSL
+- <strong>Рекомендация</strong>: добавить spinner в API calls во всех 61 страницах (где есть try/except)</p>
+<h3 id="p2">P2 — Косметика<a class="headerlink" href="#p2" title="Permanent link">&para;</a></h3>
+<p><strong>C1. 15/69 <code>help=</code> параметр</strong> — мало подсказок для form inputs
+<strong>C2. 3/66 страниц с explicit labels</strong> — Streamlit auto-label OK, но для accessibility нужен explicit label
+<strong>C3. Inline-блоки в 31_DSL_Визуальный_редактор</strong> — длинные inline tabs/expanders можно вынести в функции</p>
+<p>──────────────────────────────────────</p>
+<h2 id="s173_1">📋 Файлы изменённые в S173<a class="headerlink" href="#s173_1" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>backend:
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  src/backend/services/dsl_portal/builder_facade.py        +11 import lines
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>frontend (router + captions + redirect):
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  src/frontend/streamlit_app/Главная.py                    +251/-193 (router, deleted)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  src/frontend/streamlit_app/pages/00_Вход.py              +1/-1 (redirect → app.py)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  src/frontend/streamlit_app/pages/10_Заказы.py            +1/-0 (caption)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  src/frontend/streamlit_app/pages/35_Мастер_генерации_кода.py  +5/-0 (caption)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  src/frontend/streamlit_app/pages/37_API_Вызовы.py        +4/-0 (caption)
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>  src/frontend/streamlit_app/pages/47_AI_Безопасность.py   +5/-0 (caption)
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>  src/frontend/streamlit_app/pages/48_Лаборатория_промптов.py +4/-0 (caption)
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>  src/frontend/streamlit_app/shared/page_registry.py       sync titles
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>  src/frontend/streamlit_app/pages/PAGES_GROUPS.toml       82→88 prefix fix
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>tests:
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>  tests/unit/frontend/streamlit_app/test_33_dsl_templates_imports.py  +facade expectations
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>  tests/unit/frontend/streamlit_app/test_page_registry.py           sync
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>  tests/unit/frontend/test_admin_pages_imports.py                   45_admin → 45_Админ
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>  tests/unit/frontend/test_k5_pages_imports.py                      K5_PAGES → real filenames
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>  tests/unit/frontend/test_no_sys_path_hacks.py                     31/86 → Cyrillic
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>  tests/unit/frontend/test_workflow_logs_page.py                   66_Workflow_Logs → 66_Логи_Воркфлоу
+</span></code></pre></div>
+<p>──────────────────────────────────────</p>
+<h2 id="s174">🎯 Рекомендации для S174+<a class="headerlink" href="#s174" title="Permanent link">&para;</a></h2>
+<h3 id="priority-queue-scope-s173">Priority queue (вне scope S173):<a class="headerlink" href="#priority-queue-scope-s173" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Security review (P0)</strong>:</li>
+<li>Аудит backend RBAC для admin endpoints</li>
+<li>Добавить <code>is_authenticated</code> gate в 10 admin pages (или подтвердить что backend защищает)</li>
+<li>Sanitize <code>63_Вики.py:69</code> XSS risk</li>
+<li><strong>God-pages decomposition (P1)</strong>:</li>
+<li>Extract <code>31_DSL_Визуальный_редактор</code> inline-блоков в <code>_editor/</code> (15 visual containers → modules)</li>
+<li>Extract <code>62_Админ_схем</code> 3 tabs → <code>_groups/schema/{import,registry,viewer}/</code></li>
+<li>Extract <code>54_Replay_DLQ</code> → <code>_groups/replay/dlq/</code></li>
+<li><strong>Кросс-навигация (P1)</strong>:</li>
+<li>Добавить <code>st.page_link</code> footer с 2-4 связанными страницами</li>
+<li>Использовать <code>PAGE_METADATA</code> для автогенерации related pages</li>
+<li><strong>Spinner coverage (P1)</strong>:</li>
+<li>Wrap API calls в <code>with st.spinner("Загрузка..."):</code> в 61 странице без spinner</li>
+<li><strong>Form help text (P2)</strong>:</li>
+<li>Добавить <code>help=</code> к основным inputs в admin pages</li>
+</ol>
+<p>──────────────────────────────────────</p>
+<h2 id="_1">✅ Не нашёл проблем<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Bare except</strong> — 0/69 страниц (хороший code style)</li>
+<li><strong>Hardcoded secrets</strong> — 0 найдено (anti-pattern check чистый)</li>
+<li><strong>Try/except coverage</strong> — 60/69 страниц (87%, хорошо)</li>
+<li><strong>Test coverage</strong> — 405 tests passing, 0 failures</li>
+<li><strong>Page title consistency</strong> — все в PAGE_METADATA синхронизированы</li>
+<li><strong>Cyrillic URL backwards-compat</strong> — Streamlit auto-strip prefix работает</li>
+</ul>
+<p>──────────────────────────────────────</p>
+<h2 id="s173-5">Коммиты S173 (без пуша, 5 шт)<a class="headerlink" href="#s173-5" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>19e012e S173: add st.caption descriptions to 5 pages without them
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ab931d7 S173: remove dead Главная.py router — single entry-point app.py
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>8dfa5ba S173: sync 4 frontend tests with Cyrillic page filenames
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>458a40a S173: fix builder_facade re-export chain — unblock dsl_portal facade
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>384db7e S173: Streamlit router via st.navigation() — grouped sidebar
+</span></code></pre></div>
+<p>Итого: 5 коммитов, +313 строк, -466 строк (net -153 — преимущественно cleanup).</p>
+<p>Все S173 задачи завершены. Открытые issues описаны в P0/P1/P2 выше для S174+.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

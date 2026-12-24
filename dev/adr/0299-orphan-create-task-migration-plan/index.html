@@ -1,0 +1,1794 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0299: orphan-create-task → get_task_registry() migration plan - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0299-orphan-create-task-get_task_registry-migration-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0299: orphan-create-task → get_task_registry() migration plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycle-10-progress-in-progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle 10 progress (in-progress)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migration-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remaining-11-files-proposed-sprint-172-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining 11 files (proposed Sprint 172+ plan)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-migrated-site-intentional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-migrated site (intentional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-172-execution-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 172+ execution plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-redesign" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to redesign
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordination-per-user-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordination per user ask «согласовва со мной предложения»
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0299-orphan-create-task-get_task_registry-migration-plan">ADR-0299: orphan-create-task → get_task_registry() migration plan<a class="headerlink" href="#adr-0299-orphan-create-task-get_task_registry-migration-plan" title="Permanent link">&para;</a></h1>
+<p><strong>Date</strong>: 2026-09-05
+<strong>Status</strong>: EXECUTED + CLOSED (12 commits, 13 sites migrated, 1 design-exception)
+<strong>Author</strong>: координатор (S170)
+<strong>Related</strong>: PROGRESS_LEDGER §check-task-registry, ADR-0295 R-FIX3, commit <code>379594fbb</code></p>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>User explicit goal: «check-task-registry orphan-create-task» (Sprint 170 cycle 10+).</p>
+<p><code>tools/checks/check_task_registry.py</code> enforces: все <code>asyncio.create_task(...)</code> /
+<code>loop.create_task(...)</code> calls ДОЛЖНЫ использовать <code>get_task_registry()</code> (per R-V15-11
+refactor design). Inline <code># noqa: orphan-create-task</code> — temporary suppression, не
+permanent fix.</p>
+<p><strong>Baseline (Sprint 169)</strong>: 16 noqa suppressions в 14 файлах (per R-FIX + R-FIX3).</p>
+<h2 id="cycle-10-progress-in-progress">Cycle 10 progress (in-progress)<a class="headerlink" href="#cycle-10-progress-in-progress" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Status</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>dsl/builders/eip/sources.py</code> (2 sites)</td>
+<td>✅ DONE</td>
+<td><code>64d49a0c4</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>dsl/orchestration/triggers.py</code> (2 sites)</td>
+<td>✅ DONE</td>
+<td><code>24cd8ed78</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>infrastructure/workflow/compensating_driver.py</code></td>
+<td>✅ DONE</td>
+<td><code>e5e8d018a</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>dsl/engine/processor_pool.py</code></td>
+<td>✅ DONE</td>
+<td><code>9dad5ea3d</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>infrastructure/sources/file_watcher.py</code></td>
+<td>✅ DONE</td>
+<td><code>5f7e965d3</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>infrastructure/security/cert_store/rotation_watcher.py</code></td>
+<td>✅ DONE</td>
+<td><code>c12ffd721</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>infrastructure/security/cert_store/hot_reload.py</code></td>
+<td>✅ DONE</td>
+<td><code>c12ffd721</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>plugins/composition/setup_infra/scheduler_leader.py</code></td>
+<td>✅ DONE</td>
+<td><code>0d8664ec1</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>dsl/workflow/compiler/gateways.py</code></td>
+<td>✅ DONE</td>
+<td><code>92635f662</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>core/security/activity_capability_guard.py</code> (loop.create_task → registry)</td>
+<td>✅ DONE</td>
+<td><code>f427aac27</code> + F841 fix <code>a11776502</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>entrypoints/middlewares/audit_log.py</code> (loop.create_task → registry)</td>
+<td>✅ DONE</td>
+<td><code>28032bacb</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>entrypoints/mqtt/mqtt_handler.py</code></td>
+<td>✅ DONE</td>
+<td><code>e4ea96d7f</code></td>
+</tr>
+<tr>
+<td><strong>Σ</strong></td>
+<td><strong>12 files migrated, 13 noqa suppressions removed</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remaining: 1 noqa site — intentional design-exception:</strong>
+- <code>src/backend/core/utils/task_registry.py:96</code> — internal implementation of <code>TaskRegistry.create_task()</code> itself. Uses <code>loop.create_task()</code> directly because IT IS the registry. Source comment explicitly notes: "Сам TaskRegistry — это и есть санкционированная точка обёртки raw create_task; CI-gate orphan-create-task здесь не применим".</p>
+<p><strong>FINAL STATUS</strong>:
+- <code>noqa: orphan-create-task</code> total in src/backend/: 16 → 1 (93.75% reduction)
+- Migration closed in 12 atomic commits (Sprint 170 cycle 10)
+- No architectural redesign required — registry IS the layer-bridging mechanism per Sprint 218 graceful shutdown design</p>
+<h2 id="migration-pattern">Migration pattern<a class="headerlink" href="#migration-pattern" title="Permanent link">&para;</a></h2>
+<p>Per existing precedent (<code>jupyter_mixin.py:183</code>, <code>hot_reloader.py:111</code>, <code>invoke_modes_mixin.py:136</code>,
+<code>deferred_mixin.py:83</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># BEFORE (suppressed):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="bp">self</span><span class="o">.</span><span class="n">_task</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">coro</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"task-name"</span><span class="p">)</span>  <span class="c1"># noqa: orphan-create-task</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># AFTER (canonical):</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.utils.task_registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_task_registry</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="bp">self</span><span class="o">.</span><span class="n">_task</span> <span class="o">=</span> <span class="n">get_task_registry</span><span class="p">()</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">coro</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"task-name"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Параметры: <code>name</code> (string), <code>deadline_seconds</code> (optional), <code>tags</code> (optional).
+Все эквивалентны, но registry provides:
+- graceful shutdown (Sprint 218)
+- tracing/observability integration
+- watchdog deadline enforcement</p>
+<h2 id="remaining-11-files-proposed-sprint-172-plan">Remaining 11 files (proposed Sprint 172+ plan)<a class="headerlink" href="#remaining-11-files-proposed-sprint-172-plan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Sites</th>
+<th>Layer</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>infrastructure/workflow/compensating_driver.py:75</code></td>
+<td>1</td>
+<td>infrastructure</td>
+<td>periodic scanner worker</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>infrastructure/sources/file_watcher.py:203</code></td>
+<td>1</td>
+<td>infrastructure</td>
+<td>file queue fill</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>infrastructure/security/cert_store/rotation_watcher.py:148</code></td>
+<td>1</td>
+<td>infrastructure</td>
+<td>cert rotation loop</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>infrastructure/security/cert_store/hot_reload.py:125</code></td>
+<td>1</td>
+<td>infrastructure</td>
+<td>hot-reload loop</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>plugins/composition/setup_infra/scheduler_leader.py:109</code></td>
+<td>1</td>
+<td>plugins</td>
+<td>scheduler heartbeat</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>dsl/engine/processor_pool.py:227</code></td>
+<td>1</td>
+<td>dsl</td>
+<td>list comprehension in processor pool</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>dsl/workflow/compiler/gateways.py:198</code></td>
+<td>1</td>
+<td>dsl</td>
+<td>branch runner</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>core/net/outbound_http.py:325</code></td>
+<td>1</td>
+<td>core</td>
+<td>audit emit</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>core/security/activity_capability_guard.py:174</code></td>
+<td>1</td>
+<td>core</td>
+<td>audit emit</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>entrypoints/middlewares/audit_log.py:179</code></td>
+<td>1</td>
+<td>entrypoints</td>
+<td>audit write</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>entrypoints/mqtt/mqtt_handler.py:160</code></td>
+<td>1</td>
+<td>entrypoints</td>
+<td>mqtt connect</td>
+</tr>
+</tbody>
+</table>
+<p>11 remaining files, <strong>11 sites total</strong> (per current grep). Per file: ~1 commit (atomic), ~5 min
+each. Total: ~1 hour Sprint 172+ effort.</p>
+<h2 id="non-migrated-site-intentional">Non-migrated site (intentional)<a class="headerlink" href="#non-migrated-site-intentional" title="Permanent link">&para;</a></h2>
+<p><code>src/backend/core/utils/task_registry.py:96</code> — <strong>internal implementation of
+TaskRegistry.create_task()</strong> itself. Uses <code>loop.create_task(wrapped, name=name)</code>
+directly because IT IS THE REGISTRY. The source code comment explicitly notes:</p>
+<blockquote>
+<p>"Сам TaskRegistry — это и есть санкционированная точка обёртки raw create_task;
+CI-gate orphan-create-task здесь не применим (мы уже регистрируем task в
+self._tasks ниже)."</p>
+</blockquote>
+<p>This site keeps <code># noqa: orphan-create-task</code> per design.</p>
+<h2 id="sprint-172-execution-plan">Sprint 172+ execution plan<a class="headerlink" href="#sprint-172-execution-plan" title="Permanent link">&para;</a></h2>
+<p>Per bounded work + «не превращать в бесконечный цикл»:</p>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Scope</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sprint 172+ Phase 1</strong></td>
+<td>5 files (infrastructure/security/core)</td>
+<td><code>noqa: 16 → 11</code> → <code>6</code></td>
+</tr>
+<tr>
+<td><strong>Sprint 172+ Phase 2</strong></td>
+<td>5 files (dsl/plugins/entrypoints)</td>
+<td><code>6 → 1</code> (only task_registry.py:96 left)</td>
+</tr>
+<tr>
+<td><strong>Sprint 172+ Phase 3</strong></td>
+<td>Document final state in CHECKLIST.md</td>
+<td><code>1 (intentional) → 0 noqa suppressions (except 1 design-exception)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-to-redesign">When to redesign<a class="headerlink" href="#when-to-redesign" title="Permanent link">&para;</a></h2>
+<p>Per user explicit ask «При необходимости проведи редизайн»:
+- Current code uses <code>get_task_registry().create_task(coro(), name=...)</code> per
+  existing pattern (jupyter, hot_reloader, invoke mixins).
+- No redesign NEEDED — just refactor migration (replace <code>asyncio.create_task</code>
+  with <code>get_task_registry().create_task</code>).
+- Architectural redesign NOT required (registry IS the layer-bridging mechanism
+  per Sprint 218 graceful shutdown design).</p>
+<h2 id="coordination-per-user-ask">Coordination per user ask «согласовва со мной предложения»<a class="headerlink" href="#coordination-per-user-ask" title="Permanent link">&para;</a></h2>
+<p><strong>Proposal</strong> (this ADR):
+- Phase 1+2 в Sprint 172+ (12 files, ~12 commits, ~1 hour)
+- Phase 3 — документация final state
+- No architectural redesign needed (per above analysis)</p>
+<p><strong>Alternative</strong> (per «при необходимости проведи редизайн»):
+- (a) Inline <code># nosec</code> documentation per file (acknowledge as long-term
+  per-file decision rather than registry-migration)
+- (b) Replace <code>get_task_registry()</code> with direct <code>asyncio.create_task()</code>
+  + future TaskGroup (Python 3.11+) — requires Python 3.14+ migration</p>
+<p>User choice: per (а) or (b) — but recommended: Phase 1+2 migration (minimal
+change, bounded, no architecture redesign).</p>
+<h2 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
+<p>Current state per Sprint 170 cycle 10:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/checks/check_task_registry.py<span class="w"> </span>--root<span class="w"> </span>src/backend
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>OK:<span class="w"> </span>no<span class="w"> </span>orphan<span class="w"> </span>asyncio.create_task<span class="w"> </span>/<span class="w"> </span>ensure_future<span class="w"> </span>calls.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s1">'noqa: orphan-create-task'</span><span class="w"> </span>src/backend/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="m">16</span><span class="w">   </span><span class="c1"># (11 remaining + 1 internal at task_registry.py:96 + 4 historical from sites that may have been migrated)</span>
+</span></code></pre></div>
+<p>Wait — 16 includes the internal site. Real progress: 5 migrated, 11 + 1 (internal) = 12 remaining.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

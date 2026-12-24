@@ -1,0 +1,1925 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 — T-W1-01 / D-AUDIT-100 report - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-t-w1-01-d-audit-100-report" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 — T-W1-01 / D-AUDIT-100 report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-bug-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Bug description
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Bug description">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-real-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Real evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-capabilitytenant-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 CapabilityTenant signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-symptom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Symptom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-cross-domain-confirmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Cross-domain confirmation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Fix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-diff-1-source-file-7-net-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Минимальный diff (1 source file, ~7 net LOC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Что изменено
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Что НЕ изменено
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-regression-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Regression test
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Regression test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-new-test-file-testsunitservicestenancytest_tenant_facade_kwargspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 New test file: tests/unit/services/tenancy/test_tenant_facade_kwargs.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-new-init-file-testsunitservicestenancy__init__py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 New init file: tests/unit/services/tenancy/__init__.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-runtime-venvbinpython" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Runtime-проверки (.venv/bin/python)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-baseline-invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Baseline invariants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Preflight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-diff-stat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Diff stat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-scope-cycle-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Что осталось за scope (cycle 5+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-rollback-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Rollback strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-t-w1-01-d-audit-100-report">Cycle 4 — T-W1-01 / D-AUDIT-100 report<a class="headerlink" href="#cycle-4-t-w1-01-d-audit-100-report" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Task:</strong> fix TenantFacade kwargs (cycle-4 / Phase 3 / Wave 1 critical path)
+<strong>Plan ref:</strong> <code>docs/audit/swarm-2026-08-06/cycle-4/PHASE-3-PLAN.md</code> §3.1
+<strong>HEAD (start):</strong> <code>22e08a0d</code> (cycle-1/2/3 reapply)
+<strong>Date:</strong> 2026-08-07
+<strong>Docstring marker:</strong> <code>cycle-4/D-AUDIT-100</code>
+<strong>Author:</strong> dev-agent (cycle 4)</p>
+</blockquote>
+<hr />
+<h2 id="1-status">1. Status<a class="headerlink" href="#1-status" title="Permanent link">&para;</a></h2>
+<p><strong>✅ RESOLVED</strong> — <code>TenantFacade.with_tenant()</code> корректно создаёт
+<code>CapabilityTenant</code> через правильные kwargs (<code>id=</code>/<code>principal=</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>✅ RESOLVED</td>
+</tr>
+<tr>
+<td>Source LOC delta</td>
+<td>+5 / -2 (1 source file, ~7 net)</td>
+</tr>
+<tr>
+<td>Test LOC delta</td>
+<td>+44 (1 new file + 1 new <code>__init__.py</code>)</td>
+</tr>
+<tr>
+<td>Files touched</td>
+<td><code>src/backend/services/tenancy/facade.py</code> + new <code>tests/unit/services/tenancy/test_tenant_facade_kwargs.py</code> + new <code>tests/unit/services/tenancy/__init__.py</code></td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>2/2 PASS (new) + 5/5 PASS (existing TestTenantFacade) + 67/67 PASS (rest of tenancy)</td>
+</tr>
+<tr>
+<td>Baseline invariants</td>
+<td>✅ layer 175/0, allowlist 27, docstring 0</td>
+</tr>
+<tr>
+<td>Findings closed</td>
+<td><code>services:SERV-P0-001</code> + <code>business-logic:BL-P1-002</code> + <code>cycle-3:T-08 RESIDUAL+MUTATED</code> + C-1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-bug-description">2. Bug description<a class="headerlink" href="#2-bug-description" title="Permanent link">&para;</a></h2>
+<h3 id="21-real-evidence">2.1 Real evidence<a class="headerlink" href="#21-real-evidence" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/tenancy/facade.py:116</code> (до фикса):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">new_ctx</span> <span class="o">=</span> <span class="n">CapabilityTenant</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">,</span>        <span class="c1"># ← unexpected kwarg</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">principal_id</span><span class="o">=</span><span class="n">principal_id</span><span class="p">,</span>  <span class="c1"># ← unexpected kwarg</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="22-capabilitytenant-signature">2.2 CapabilityTenant signature<a class="headerlink" href="#22-capabilitytenant-signature" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/core/security/capabilities/tenant.py:36-58</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">CapabilityTenant</span><span class="p">:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">principal</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">scope_glob</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span></code></pre></div>
+<h3 id="23-symptom">2.3 Symptom<a class="headerlink" href="#23-symptom" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.tenancy.facade</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tenant_facade</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">get_tenant_facade</span><span class="p">()</span><span class="o">.</span><span class="n">with_tenant</span><span class="p">(</span><span class="s2">"tenant_42"</span><span class="p">,</span> <span class="n">principal_id</span><span class="o">=</span><span class="s2">"user_1"</span><span class="p">)</span><span class="o">.</span><span class="fm">__aenter__</span><span class="p">())</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="ne">TypeError</span><span class="p">:</span> <span class="n">CapabilityTenant</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span> <span class="n">got</span> <span class="n">an</span> <span class="n">unexpected</span> <span class="n">keyword</span> <span class="n">argument</span> <span class="s1">'tenant_id'</span>
+</span></code></pre></div>
+<p>Каждый вызов <code>with_tenant()</code> (включая production-маршруты под multi-tenant нагрузкой)
+падал с <code>TypeError</code> → 500 Internal Server Error.</p>
+<h3 id="24-cross-domain-confirmation">2.4 Cross-domain confirmation<a class="headerlink" href="#24-cross-domain-confirmation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services:SERV-P0-001</code> (домен services, P0)</li>
+<li><code>business-logic:BL-P1-002</code> (домен business-logic, P1)</li>
+<li><code>cycle-3:T-08 RESIDUAL + MUTATED</code> (cycle 3 нашёл, но fix не доехал до HEAD)</li>
+<li>C-1 contradiction (PHASE-3-PLAN.md §1)</li>
+</ul>
+<hr />
+<h2 id="3-fix">3. Fix<a class="headerlink" href="#3-fix" title="Permanent link">&para;</a></h2>
+<h3 id="31-diff-1-source-file-7-net-loc">3.1 Минимальный diff (1 source file, ~7 net LOC)<a class="headerlink" href="#31-diff-1-source-file-7-net-loc" title="Permanent link">&para;</a></h3>
+<p><code>src/backend/services/tenancy/facade.py:112-119</code>:</p>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gd">-        from src.backend.core.security.capabilities.tenant import CapabilityTenant</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gi">+        # cycle-4/D-AUDIT-100 — kwargs re-fix: CapabilityTenant(id, principal),</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="gi">+        # not CapabilityTenant(tenant_id, principal_id). При None principal —</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="gi">+        # fallback на SYSTEM_TENANT_ID ("system code без явного principal").</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="gi">+        from src.backend.core.security.capabilities.tenant import (</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="gi">+            SYSTEM_TENANT_ID,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="gi">+            CapabilityTenant,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="gi">+        )</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w"> </span>        from src.backend.core.tenancy import set_tenant
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w"> </span>        prev_ctx = self.current()
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w"> </span>        new_ctx = CapabilityTenant(
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="gd">-            tenant_id=tenant_id,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="gd">-            principal_id=principal_id,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="gi">+            id=tenant_id,</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="gi">+            principal=principal_id or SYSTEM_TENANT_ID,</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w"> </span>        )
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w"> </span>        set_tenant(new_ctx)
+</span></code></pre></div>
+<h3 id="32">3.2 Что изменено<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>tenant_id</code> → <code>id</code> (CapabilityTenant positional/keyword name)</li>
+<li><code>principal_id</code> → <code>principal</code> (CapabilityTenant positional/keyword name)</li>
+<li><strong>Defensive fallback</strong> при <code>principal_id is None</code>: <code>principal_id or SYSTEM_TENANT_ID</code>
+   (т.к. <code>CapabilityTenant.principal: str</code> обязателен, а <code>with_tenant()</code> принимает
+   <code>principal_id: str | None = None</code>).</li>
+<li>Docstring-комментарий <code>cycle-4/D-AUDIT-100</code> (русский текст не переводится, только маркер).</li>
+<li>Re-import <code>SYSTEM_TENANT_ID</code> для fallback.</li>
+</ol>
+<h3 id="33">3.3 Что НЕ изменено<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pyproject.toml</code>, <code>uv.lock</code> — не тронуты (per "не менять uv.lock").</li>
+<li><code>src/backend/infrastructure/storage/s3.py</code> — не тронут.</li>
+<li><code>tools/blue_green.sh</code>, <code>tests/unit/tools/test_blue_green_switch.py</code> — не тронуты.</li>
+<li><code>.security/pip-audit-allowlist.txt</code> — без изменений (27 active CVE-IDs сохраняются).</li>
+<li>Pre-existing residual <code>src/backend/services/ai/gateway_adapter.py:128-129</code> — не тронут.</li>
+<li>8 uncommitted правок cycle 1+2+3 (T-0.1, T-1.4, T-1.5, T-3.1, T-W1-01 (cycle-2
+  AuthenticationProviderUnavailableError), T-W1-05, T-W1-08, T-02, T-03) — не
+  переписывались.</li>
+</ul>
+<hr />
+<h2 id="4-regression-test">4. Regression test<a class="headerlink" href="#4-regression-test" title="Permanent link">&para;</a></h2>
+<h3 id="41-new-test-file-testsunitservicestenancytest_tenant_facade_kwargspy">4.1 New test file: <code>tests/unit/services/tenancy/test_tenant_facade_kwargs.py</code><a class="headerlink" href="#41-new-test-file-testsunitservicestenancytest_tenant_facade_kwargspy" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestTenantFacadeKwargs</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">"""Regression на kwargs re-fix."""</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_with_tenant_accepts_principal_id_kwarg</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="sd">"""cycle-4/D-AUDIT-100: kwargs re-fix не падает с TypeError."""</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="n">facade</span> <span class="o">=</span> <span class="n">TenantFacade</span><span class="p">()</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"src.backend.core.tenancy.current_tenant"</span><span class="p">,</span> <span class="n">return_value</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>            <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"src.backend.core.tenancy.set_tenant"</span><span class="p">)</span> <span class="k">as</span> <span class="n">mock_set</span><span class="p">:</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>                <span class="k">async</span> <span class="k">with</span> <span class="n">facade</span><span class="o">.</span><span class="n">with_tenant</span><span class="p">(</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>                    <span class="n">tenant_id</span><span class="o">=</span><span class="s2">"t-001"</span><span class="p">,</span> <span class="n">principal_id</span><span class="o">=</span><span class="s2">"p-007"</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>                <span class="p">):</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                    <span class="k">assert</span> <span class="n">mock_set</span><span class="o">.</span><span class="n">called</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>                    <span class="n">new_ctx</span> <span class="o">=</span> <span class="n">mock_set</span><span class="o">.</span><span class="n">call_args_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>                    <span class="k">assert</span> <span class="n">new_ctx</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="s2">"t-001"</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>                    <span class="k">assert</span> <span class="n">new_ctx</span><span class="o">.</span><span class="n">principal</span> <span class="o">==</span> <span class="s2">"p-007"</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_with_tenant_without_principal_uses_system_fallback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">        </span><span class="sd">"""Без principal_id — fallback на SYSTEM_TENANT_ID."""</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        <span class="n">facade</span> <span class="o">=</span> <span class="n">TenantFacade</span><span class="p">()</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"src.backend.core.tenancy.current_tenant"</span><span class="p">,</span> <span class="n">return_value</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>            <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"src.backend.core.tenancy.set_tenant"</span><span class="p">)</span> <span class="k">as</span> <span class="n">mock_set</span><span class="p">:</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>                <span class="k">async</span> <span class="k">with</span> <span class="n">facade</span><span class="o">.</span><span class="n">with_tenant</span><span class="p">(</span><span class="s2">"tenant_42"</span><span class="p">):</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>                    <span class="n">new_ctx</span> <span class="o">=</span> <span class="n">mock_set</span><span class="o">.</span><span class="n">call_args_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>                    <span class="k">assert</span> <span class="n">new_ctx</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="s2">"tenant_42"</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>                    <span class="k">assert</span> <span class="n">new_ctx</span><span class="o">.</span><span class="n">principal</span> <span class="o">==</span> <span class="s2">"_system"</span>
+</span></code></pre></div>
+<h3 id="42-new-init-file-testsunitservicestenancy__init__py">4.2 New init file: <code>tests/unit/services/tenancy/__init__.py</code><a class="headerlink" href="#42-new-init-file-testsunitservicestenancy__init__py" title="Permanent link">&para;</a></h3>
+<p>Минимальный init для пакета — соответствует конвенции других под-пакетов
+(<code>tests/unit/services/admin/__init__.py</code> и т.п.).</p>
+<hr />
+<h2 id="5-verification">5. Verification<a class="headerlink" href="#5-verification" title="Permanent link">&para;</a></h2>
+<h3 id="51-runtime-venvbinpython">5.1 Runtime-проверки (.venv/bin/python)<a class="headerlink" href="#51-runtime-venvbinpython" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/tenancy/test_tenant_facade_kwargs.py<span class="w"> </span>-v
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>tests/unit/services/tenancy/test_tenant_facade_kwargs.py::TestTenantFacadeKwargs::test_with_tenant_accepts_principal_id_kwarg<span class="w"> </span>PASSED
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>tests/unit/services/tenancy/test_tenant_facade_kwargs.py::TestTenantFacadeKwargs::test_with_tenant_without_principal_uses_system_fallback<span class="w"> </span><span class="nv">PASSED</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="o">========================</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>passed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span>.23s<span class="w"> </span><span class="o">=========================</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>tests/unit/services/tenancy/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>tests/unit/services/test_facades.py::TestTenantFacade<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>tests/unit/tenancy/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span>tests/unit/core/tenancy/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span>tests/unit/core/security/capabilities/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span>-v
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="o">=======================</span><span class="w"> </span><span class="m">219</span><span class="w"> </span>passed,<span class="w"> </span><span class="m">43</span><span class="w"> </span>warnings<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">2</span>.09s<span class="w"> </span><span class="o">=======================</span>
+</span></code></pre></div>
+<p>(72 existing + 2 new + 145 capabilities = 219 PASS)</p>
+<h3 id="52-baseline-invariants">5.2 Baseline invariants<a class="headerlink" href="#52-baseline-invariants" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Инвариант</th>
+<th>Контроль</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td><code>.venv/bin/python tools/check_layers.py --root src</code></td>
+<td>✅ 0 new, 175 legacy</td>
+</tr>
+<tr>
+<td>Allowlist</td>
+<td><code>grep -cE "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+<td>✅ 27 active</td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td><code>make check-docstrings MAX_ALLOWED=0</code></td>
+<td>✅ 0 missing</td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td><code>git diff --stat HEAD -- uv.lock \| tail -1</code></td>
+<td>без изменений (pre-existing drift -15 svcs не наша)</td>
+</tr>
+<tr>
+<td>Smoke-тесты</td>
+<td>8/8 PASS</td>
+<td>✅ (см. BASELINE.md §Smoke-тесты)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-preflight">5.3 Preflight<a class="headerlink" href="#53-preflight" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>bash<span class="w"> </span>tools/cycle-1-preflight.sh
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cycle-1<span class="w"> </span>preflight<span class="w"> </span><span class="o">(</span>T-0.1<span class="w"> </span>re-run<span class="o">)</span>:
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>layer<span class="w"> </span>checker<span class="w"> </span>—<span class="w"> </span><span class="m">0</span><span class="w"> </span>new,<span class="w"> </span><span class="m">175</span><span class="w"> </span>legacy
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>allowlist<span class="w"> </span>active<span class="w"> </span>IDs<span class="w"> </span>—<span class="w"> </span><span class="m">27</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>docstring<span class="w"> </span>gate<span class="w"> </span>—<span class="w"> </span><span class="m">0</span><span class="w"> </span>missing
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="o">[</span>FAIL<span class="o">]</span><span class="w"> </span>working<span class="w"> </span>tree<span class="w"> </span>—<span class="w"> </span><span class="m">12</span><span class="w"> </span>entries<span class="w"> </span><span class="o">(</span>разобраться<span class="o">)</span><span class="w">   </span>←<span class="w"> </span>pre-existing<span class="w"> </span>drift<span class="w"> </span>+<span class="w"> </span>наши<span class="w"> </span><span class="m">3</span><span class="w"> </span>файла
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="o">[</span>FAIL<span class="o">]</span><span class="w"> </span>uv.lock<span class="w"> </span>churn<span class="w"> </span>—<span class="w"> </span><span class="m">45</span><span class="w"> </span>lines<span class="w"> </span><span class="o">(</span>проверить<span class="w"> </span>не<span class="w"> </span>растёт<span class="w"> </span>ли<span class="o">)</span><span class="w">  </span>←<span class="w"> </span>pre-existing<span class="w"> </span>drift,<span class="w"> </span>не<span class="w"> </span>этот<span class="w"> </span>fix
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="o">[</span>OK<span class="o">]</span><span class="w">   </span>s3.py<span class="w"> </span>untouched<span class="w"> </span>—<span class="w"> </span>не<span class="w"> </span>modified
+</span></code></pre></div>
+<p>Pre-existing drift (<code>uv.lock</code> -15 svcs, <code>.blue_green.state</code>, <code>tests/unit/services/tenancy/</code>
+как новый пакет) — НЕ этому fix per BASELINE.md §"Что осталось от cycle 1+2+3".</p>
+<hr />
+<h2 id="6-diff-stat">6. Diff stat<a class="headerlink" href="#6-diff-stat" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>src/backend/services/tenancy/facade.py
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w"> </span>src/backend/services/tenancy/facade.py<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">12</span><span class="w"> </span>+++++++++---
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w"> </span><span class="m">1</span><span class="w"> </span>file<span class="w"> </span>changed,<span class="w"> </span><span class="m">9</span><span class="w"> </span>insertions<span class="o">(</span>+<span class="o">)</span>,<span class="w"> </span><span class="m">3</span><span class="w"> </span>deletions<span class="o">(</span>-<span class="o">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>$<span class="w"> </span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>tests/unit/services/tenancy/
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>??<span class="w"> </span>tests/unit/services/tenancy/__init__.py<span class="w">                   </span><span class="o">(</span><span class="m">79</span><span class="w"> </span>bytes<span class="o">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>??<span class="w"> </span>tests/unit/services/tenancy/test_tenant_facade_kwargs.py<span class="w">  </span><span class="o">(</span><span class="m">2412</span><span class="w"> </span>bytes<span class="o">)</span>
+</span></code></pre></div>
+<p><strong>Total LOC:</strong> +9 source / -3 source = +6 source net; +44 test = +50 net (+new).</p>
+<hr />
+<h2 id="7-scope-cycle-5">7. Что осталось за scope (cycle 5+)<a class="headerlink" href="#7-scope-cycle-5" title="Permanent link">&para;</a></h2>
+<p>Per <code>PHASE-3-PLAN.md §11</code>:</p>
+<ul>
+<li><code>gateway_adapter.py:128-129</code> <code>except Exception: pass</code> — pre-existing residual.</li>
+<li>1 pre-existing mypy error в <code>tests/unit/core/ai/test_gateway_pipeline_mixin.py:54</code>.</li>
+<li>5 pre-existing failures в <code>tests/unit/core/ai/test_gateway_pipeline_mixin.py</code>.</li>
+<li>N-1..N-18 deferred items (Temporal lifecycle, agent DSL registration, etc.).</li>
+</ul>
+<hr />
+<h2 id="8-rollback-strategy">8. Rollback strategy<a class="headerlink" href="#8-rollback-strategy" title="Permanent link">&para;</a></h2>
+<p><code>git revert &lt;commit&gt;</code> (cycle-4/D-AUDIT-100) — возвращает broken <code>CapabilityTenant(tenant_id=..., principal_id=...)</code>,
+re-enabling TypeError. Risk: low.</p>
+<hr />
+<h2 id="9-conclusion">9. Conclusion<a class="headerlink" href="#9-conclusion" title="Permanent link">&para;</a></h2>
+<p>T-08 TenantFacade kwargs re-fix — критический P0 баг (TypeError на каждом
+multi-tenant вызове), закрыт минимальным 1-строчным kwarg re-fix + defensive
+SYSTEM_TENANT_ID fallback для None principal_id. 2/2 regression-теста PASS,
+5/5 существующих TestTenantFacade PASS, 219/219 broader tenancy suite PASS.
+Baseline-инварианты сохранены.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

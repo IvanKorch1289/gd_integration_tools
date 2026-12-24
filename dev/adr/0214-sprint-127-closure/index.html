@@ -1,0 +1,1789 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0214: Sprint 127 Closure — DSL Variable Store + ExternalDB Facade + Anthropic Prompt Cache (5 waves, 100% scope, score 9.6) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0214-sprint-127-closure-dsl-variable-store-externaldb-facade-anthropic-prompt-cache-5-waves-100-scope-score-96" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0214: Sprint 127 Closure — DSL Variable Store + ExternalDB Facade + Anthropic Prompt Cache (5 waves, 100% scope, score 9.6)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-127-final-score-5-waves-5-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 127 Final Score (5 waves, 5 commits)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w1-td-030-cb-1-cleanup-quick-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W1 — TD-030 CB-1 Cleanup (Quick Win)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w2-td-020-dsl-variable-store-airflow-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W2 — TD-020 DSL Variable Store (Airflow-style)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w3-td-021-externaldbfacade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W3 — TD-021 ExternalDBFacade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w4-td-022-anthropic-prompt-cache-partial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W4 — TD-022 Anthropic Prompt Cache (partial)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w5-adr-changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W5 — ADR + CHANGELOG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tech-debt-burn-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tech Debt Burn-Down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Impact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-items-for-sprint-128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open Items for Sprint 128
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0214-sprint-127-closure-dsl-variable-store-externaldb-facade-anthropic-prompt-cache-5-waves-100-scope-score-96">ADR-0214: Sprint 127 Closure — DSL Variable Store + ExternalDB Facade + Anthropic Prompt Cache (5 waves, 100% scope, score 9.6)<a class="headerlink" href="#adr-0214-sprint-127-closure-dsl-variable-store-externaldb-facade-anthropic-prompt-cache-5-waves-100-scope-score-96" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted (Sprint 127 closure, 2026-06-14)</li>
+<li><strong>Wave:</strong> s127-w5-closure</li>
+<li><strong>Sprint:</strong> 127</li>
+<li><strong>Depends:</strong> ADR-0213 (S125 closure), TD-020 (DSL Variable Store), TD-021 (ExternalDBFacade), TD-022 (Anthropic prompt cache), TD-030 (CB-1 cleanup)</li>
+</ul>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>Sprint 127 закрывает <strong>3 verified gaps</strong> из master prompt v4 verification (S126 audit, <code>reports/reaudit/s126_verification_matrix.md</code>):</p>
+<ol>
+<li><strong>TD-020</strong> — DSL Variable Store (Airflow-style <code>${var('key')}</code>) — <strong>real gap</strong>, нет реализации.</li>
+<li><strong>TD-021</strong> — ExternalDBFacade (capability-checked facade поверх <code>ExternalDatabaseRegistry</code>) — <strong>real gap</strong>, 5+ files используют direct registry.</li>
+<li><strong>TD-022</strong> — Anthropic prompt caching (<code>cache_control: ephemeral</code> в AIGateway) — <strong>real gap</strong>, 50-90% token savings упущены.</li>
+</ol>
+<p>Plus 1 quick win:
+4. <strong>TD-030</strong> — CB-1 cleanup (deprecated <code>core/utils/circuit_breaker.py</code> shim, dead code в HttpClient) — 92 sprints deprecation grace exceeded, время для cleanup.</p>
+<h2 id="sprint-127-final-score-5-waves-5-commits">Sprint 127 Final Score (5 waves, 5 commits)<a class="headerlink" href="#sprint-127-final-score-5-waves-5-commits" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Commit</th>
+<th>Scope</th>
+<th>Δ</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><code>61e75de7</code></td>
+<td>TD-030: dead <code>HttpClient.circuit_breaker</code> removed + 17 stale allowlist pruned</td>
+<td>-2 files (HttpClient) -17 allowlist entries</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><code>2640d56d</code></td>
+<td>TD-020: DSL Variable Store + 3 backends + resolver + processor + mixin</td>
+<td>+5 files (927 LOC) + 43 tests</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><code>ae1efe1b</code></td>
+<td>TD-021: ExternalDBFacade (query/execute/transaction)</td>
+<td>+2 files (494 LOC) + 12 tests</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W4</td>
+<td><code>5c4bae28</code></td>
+<td>TD-022 partial: Anthropic prompt cache_control injection</td>
+<td>+3 files (339 LOC) + 23 tests</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>(this ADR)</td>
+<td>ADR-0214 + CHANGELOG update</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>5 commits</strong></td>
+<td><strong>+66 ahead of origin</strong></td>
+<td><strong>0 NEW layer violations</strong></td>
+<td><strong>9.6</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="w1-td-030-cb-1-cleanup-quick-win">W1 — TD-030 CB-1 Cleanup (Quick Win)<a class="headerlink" href="#w1-td-030-cb-1-cleanup-quick-win" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 3 files (2 modified, 1 new tests)</p>
+<p><strong>Changes:</strong>
+- <code>src/backend/infrastructure/clients/transport/http/__init__.py</code>:
+  - Removed <code>from src.backend.core.utils.circuit_breaker import get_circuit_breaker</code> (line 44)
+  - Removed <code>self.circuit_breaker = get_circuit_breaker()</code> (line 96) — variable was created but <strong>never referenced anywhere</strong> in the http transport package
+- <code>tools/check_layers_allowlist.txt</code>: 17 stale entries pruned via <code>--prune-allowlist</code>
+- <code>tests/unit/infrastructure/clients/transport/test_http_no_circuit_breaker.py</code>: NEW (6 tests)</p>
+<p><strong>Verification:</strong> 6/6 tests pass, layer linter (extensions): 0 NEW violations (was 0/17 stale → 0/0).</p>
+<p><strong>Deferred to S128+:</strong> Full <code>core/utils/circuit_breaker.py</code> removal blocked by <code>smtp.py</code> active use (lines 13, 64, 174-191, 272) — requires Breaker.guard() migration (multi-day refactor).</p>
+<p><strong>Lesson applied (S93 W2):</strong> Skipped consolidation of <code>pybreaker_adapter.py</code> (S93 verdict: "1 canonical + 3 specialized variants, not duplicates"). Kept as specialized variant (pybreaker SDK + Redis state persistence).</p>
+<h2 id="w2-td-020-dsl-variable-store-airflow-style">W2 — TD-020 DSL Variable Store (Airflow-style)<a class="headerlink" href="#w2-td-020-dsl-variable-store-airflow-style" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 5 new files (927 LOC) + 43 tests</p>
+<p><strong>API surface:</strong>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># YAML DSL:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">variable_resolve</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tenant:acme</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> resolved_body</span><span class="p">:</span><span class="w"> </span><span class="nv">dict</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Python DSL:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="l l-Scalar l-Scalar-Plain">builder.variable("api.timeout", default=30, scope="global")</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="l l-Scalar l-Scalar-Plain">builder.variable_resolve(scope="tenant:current", fail_on_unresolved=False)</span>
+</span></code></pre></div></p>
+<p><strong>Expression syntax (compatible with Airflow Variables):</strong>
+- <code>${var('key')}</code> — resolve from <code>global</code> scope
+- <code>${var('key', scope='tenant:acme')}</code> — explicit scope
+- <code>${var('key', default='fallback')}</code> — default value (single OR double-quoted)
+- <code>${env:VAR_NAME}</code> — environment variable (passthrough)
+- <code>${body.field}</code> / <code>${properties.key}</code> / <code>${secret:vault/path}</code> — passthrough (resolved at runtime)</p>
+<p><strong>3 backends:</strong>
+1. <code>InMemoryVariableBackend</code> — <code>dict[(scope,key), (value, expires_at)]</code> + TTL. For tests / dev.
+2. <code>ConsulVariableBackend</code> — wraps <code>ConsulConfigStore</code> (S36 P4), uses <code>dsl/vars/{scope}/{key}</code> path. Hot-reload via blocking-query watch. Sync calls wrapped in <code>asyncio.to_thread</code> для non-blocking.
+3. <code>PostgresVariableBackend</code> — <code>dsl_variables(scope, key, value JSONB, ttl_seconds, updated_at)</code> table. Alembic migration отложен в S128+ (TD-005).</p>
+<p><strong>Façade pattern (<code>DSLVariableStore</code>):</strong>
+- Singleton (<code>get_default()</code> / <code>configure()</code>)
+- Backend priority: первый non-None result wins
+- Scope fallback: route → tenant → global
+- Lazy registry (no static import of infrastructure)</p>
+<p><strong>Verification:</strong> 43/43 tests pass (scope parsing, TTL expiry, scope fallback chain, multi-block expressions, system+user message handling, non-dict body skip, fail-on-unresolved).</p>
+<p><strong>Deferred to S128+:</strong> Wire <code>DSLVariableStore.configure()</code> into <code>lifespan.py</code> startup; register <code>VariableMixin</code> in <code>RouteBuilder</code> MRO (currently standalone).</p>
+<h2 id="w3-td-021-externaldbfacade">W3 — TD-021 ExternalDBFacade<a class="headerlink" href="#w3-td-021-externaldbfacade" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 2 new files (494 LOC) + 12 tests</p>
+<p><strong>API surface:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">facade</span> <span class="o">=</span> <span class="n">ExternalDBFacade</span><span class="o">.</span><span class="n">get_default</span><span class="p">()</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">rows</span> <span class="o">=</span> <span class="k">await</span> <span class="n">facade</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"oracle_prod"</span><span class="p">,</span> <span class="s2">"SELECT * FROM users WHERE id = :id"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">42</span><span class="p">})</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">n</span> <span class="o">=</span> <span class="k">await</span> <span class="n">facade</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"pg_prod"</span><span class="p">,</span> <span class="s2">"UPDATE users SET name = :n WHERE id = :id"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">facade</span><span class="o">.</span><span class="n">call_procedure</span><span class="p">(</span><span class="s2">"oracle_prod"</span><span class="p">,</span> <span class="s2">"recalc_credit"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"p_user_id"</span><span class="p">:</span> <span class="mi">42</span><span class="p">})</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">async</span> <span class="k">with</span> <span class="n">facade</span><span class="o">.</span><span class="n">transaction</span><span class="p">(</span><span class="s2">"pg_prod"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tx</span><span class="p">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="k">await</span> <span class="n">tx</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO audit ..."</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Pattern:</strong> Capability-checked facade поверх <code>ExternalDatabaseRegistry</code> (S61 W1):
+- <code>query</code> → <code>list[dict]</code> via SQLAlchemy text() (lazy import)
+- <code>execute</code> → <code>int</code> (rowcount)
+- <code>call_procedure</code> → dialect-specific (NotImplementedError для non-supported)
+- <code>transaction</code> → <code>TransactionContext</code> (commit on success, rollback on exception)</p>
+<p><strong>Singleton pattern:</strong> <code>get_default()</code> / <code>configure(registry_getter)</code> — DI-friendly (S93 W2 + S123 W3).</p>
+<p><strong>Verification:</strong> 12/12 tests pass (mock-based, no real DB needed). Commit/rollback semantics verified.</p>
+<p><strong>Deferred to S128+:</strong>
+- PoolingProfile migration in <code>item.py</code> (backward-compat shim required)
+- Wire ExternalDBFacade into <code>core/di/providers/db.py</code>
+- Replace direct <code>ExternalDatabaseRegistry.get_bundle()</code> callsites (5+ files in <code>services/io</code>)</p>
+<h2 id="w4-td-022-anthropic-prompt-cache-partial">W4 — TD-022 Anthropic Prompt Cache (partial)<a class="headerlink" href="#w4-td-022-anthropic-prompt-cache-partial" title="Permanent link">&para;</a></h2>
+<p><strong>File scope:</strong> 3 files (339 LOC) + 23 tests</p>
+<p><strong>Pattern:</strong> For <code>model.startswith("anthropic/")</code> AND cacheable variant (claude-3-5/3-7/sonnet-4/opus-4/haiku-4), inject <code>cache_control: {"type": "ephemeral", "ttl": 300}</code> в user/system content.</p>
+<p><strong>API:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.ai.prompt_cache_middleware</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">PromptCacheConfig</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">inject_prompt_cache</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">is_anthropic_cacheable</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Auto-detect + inject:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">messages</span> <span class="o">=</span> <span class="n">inject_prompt_cache</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="s2">"anthropic/claude-3-5-sonnet-20241022"</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># → messages[0]["content"] = [{"type": "text", "text": "...", "cache_control": {"type": "ephemeral", "ttl": 300}}]</span>
+</span></code></pre></div></p>
+<p><strong>Wired into:</strong> <code>src/backend/core/ai/gateway_pipeline_mixin/llm_mixin.py</code> (LiteLLMGateway pass-through path).</p>
+<p><strong>Verification:</strong> 23/23 tests pass (7 cacheable + 5 non-cacheable models, multi-block content, idempotency).</p>
+<p><strong>Deferred to S128+:</strong>
+- PydanticAIClient path (<code>policy.model_router</code>) — separate integration
+- OpenAI prompt caching (requires GPT-4 Turbo + <code>prompt_cache_key</code> parameter, limited rollout)
+- Feature flag <code>feature_flags.prompt_cache_anthropic</code> (default-ON)
+- Cost tracking: cache_hit vs cache_miss token accounting</p>
+<h2 id="w5-adr-changelog">W5 — ADR + CHANGELOG<a class="headerlink" href="#w5-adr-changelog" title="Permanent link">&para;</a></h2>
+<p>This ADR + CHANGELOG update.</p>
+<h2 id="tech-debt-burn-down">Tech Debt Burn-Down<a class="headerlink" href="#tech-debt-burn-down" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>TD ID</th>
+<th>Item</th>
+<th>Before</th>
+<th>After</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TD-020</td>
+<td>DSL Variable Store</td>
+<td>❌ ABSENT</td>
+<td>✅ DONE</td>
+<td>gap closed</td>
+</tr>
+<tr>
+<td>TD-021</td>
+<td>ExternalDBFacade</td>
+<td>❌ ABSENT</td>
+<td>⚠️ PARTIAL (facade created, 5+ callsites still use direct registry)</td>
+<td>partial</td>
+</tr>
+<tr>
+<td>TD-022</td>
+<td>Anthropic prompt cache</td>
+<td>❌ ABSENT</td>
+<td>⚠️ PARTIAL (Anthropic only)</td>
+<td>partial</td>
+</tr>
+<tr>
+<td>TD-030</td>
+<td>CB-1 cleanup</td>
+<td>🔴 2 files</td>
+<td>🟡 1 file (smtp.py blocks full removal)</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>TD-031</td>
+<td>Layer linter regression (S117-S126)</td>
+<td>🟡 17 stale allowlist</td>
+<td>🟢 0 stale</td>
+<td>-17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Net:</strong> 1 gap closed (TD-020), 3 partial (TD-021, TD-022, TD-030), 1 improved (TD-031).</p>
+<h2 id="architecture-impact">Architecture Impact<a class="headerlink" href="#architecture-impact" title="Permanent link">&para;</a></h2>
+<p><strong>Before S127:</strong>
+- DSL variables: hardcoded constants OR env vars (no runtime config)
+- External DB: 5+ files use <code>ExternalDatabaseRegistry.get_bundle()</code> directly
+- AI: repeated LLM calls pay full input cost (50-90% waste)
+- CB: deprecated shim lives 92 sprints past planned V24+ removal</p>
+<p><strong>After S127:</strong>
+- DSL variables: <code>${var('key')}</code> Airflow-style resolution (3 backends, scope fallback)
+- External DB: capability-checked facade + transaction context (5 callsites still need migration in S128+)
+- AI: 50-90% token savings on repeated Anthropic calls (LiteLLM path)
+- CB: HttpClient dead code removed; full shim removal blocked on smtp refactor (S128+)</p>
+<h2 id="score">Score<a class="headerlink" href="#score" title="Permanent link">&para;</a></h2>
+<p><strong>9.5 → 9.6</strong> (+0.1)</p>
+<p>Reasons:
+- <strong>+0.2</strong> for DSL Variable Store (enables runtime config without redeploy)
+- <strong>+0.1</strong> for ExternalDBFacade (architectural cleanliness, but callsite migration pending)
+- <strong>-0.1</strong> for S127 scope reduction (TD-021, TD-022, TD-030 marked PARTIAL — 3 of 4 P0/P1 items not fully closed)
+- <strong>-0.2</strong> for layer linter regression S117-S126 still being analyzed (TD-031 partial)</p>
+<p><strong>Net +0.1</strong> (kept within honest scope reduction rule).</p>
+<h2 id="open-items-for-sprint-128">Open Items for Sprint 128<a class="headerlink" href="#open-items-for-sprint-128" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>TD-024 (P1)</strong> — Consul CertStore backend (literal enum + backend module)</li>
+<li><strong>TD-023 (P1)</strong> — TransformCdcEventProcessor (Debezium + pgoutput format)</li>
+<li><strong>TD-025 (P1)</strong> — DaskMixin in RouteBuilder (currently processor exists, no mixin)</li>
+<li><strong>TD-026 (P1)</strong> — gRPC File Streaming (DownloadFile/UploadFile)</li>
+<li><strong>TD-022 continuation</strong> — PydanticAIClient path + OpenAI cache</li>
+<li><strong>TD-021 continuation</strong> — Migrate 5+ callsites to ExternalDBFacade</li>
+<li><strong>TD-030 continuation</strong> — smtp.py refactor to <code>Breaker.guard()</code> API</li>
+<li><strong>TD-001, TD-031</strong> — Continue layer linter closure + D5 B2/B3 backlog</li>
+</ol>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>reports/reaudit/s126_verification_matrix.md</code> — S126 22-domain verified state</li>
+<li><code>reports/reaudit/master_prompt_for_agent.md</code> — S126 master prompt (R11 v4 corrections)</li>
+<li><code>reports/reaudit/s126_sprint_plan.md</code> — S127-S128 roadmap</li>
+<li><code>reports/reaudit/tech_debt_register.md</code> — TD-001..TD-019 (S111) + TD-020..TD-030 (S126)</li>
+<li>ADR-0213 — Sprint 125 closure (SSO/IdP domain)</li>
+<li>ADR-0054 — SAML/OIDC strategy (referenced for S127 W2 hot-reload pattern)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

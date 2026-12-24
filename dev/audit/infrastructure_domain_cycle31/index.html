@@ -1,0 +1,2309 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Infrastructure Domain — Deep Audit Report (Cycle 31) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#infrastructure-domain-deep-audit-report-cycle-31" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Infrastructure Domain — Deep Audit Report (Cycle 31)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR (одно предложение)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-layer-independence-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Layer Independence (23 нарушений)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Layer Independence (23 нарушений)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Реальная картина
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Корневые причины нарушений
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-facades-completeness-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Facades Completeness (6 основных фасадов)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Facades Completeness (6 основных фасадов)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Сводная оценка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Главные находки
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-library-landscape-overlaps-gaps-dead-weight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Library Landscape — Overlaps, Gaps, Dead Weight
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Library Landscape — Overlaps, Gaps, Dead Weight">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Категоризированный инвентарь
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Топ-5 рекомендованных изменений
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-hand-rolled-reimplementations-justified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Hand-rolled reimplementations — все justified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-best-practice-confirmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Best practice confirmation (отраслевые стандарты)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-dsl-infrastructure-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. DSL ↔ Infrastructure Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. DSL ↔ Infrastructure Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Импорты по слоям
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dsl-processors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 DSL processors — главные нарушения
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-remediation-plan-overengineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Remediation Plan (приоритизированный, без overengineering)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Remediation Plan (приоритизированный, без overengineering)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-quick-wins-2h-no-design-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 0 — Quick wins (≤2h каждое, no design changes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-highest-leverage-refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 1 — Highest-leverage refactor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-facade-completeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 2 — Facade completeness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-library-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 3 — Library governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-dsl-infrastructure-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 4 — DSL-infrastructure boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-composition-roots-deprecated-shims-low-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритет 5 — Composition roots &amp; Deprecated shims (low priority)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliberate-non-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делать НЕ нужно (deliberate non-action)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Метрика / Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-anti-overengineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Что мы НЕ предлагаем (anti-overengineering)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="infrastructure-domain-deep-audit-report-cycle-31">Infrastructure Domain — Deep Audit Report (Cycle 31)<a class="headerlink" href="#infrastructure-domain-deep-audit-report-cycle-31" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Объект:</strong> Домен "Инфраструктура" проекта <code>gd_integration_tools</code>.
+<strong>Метод:</strong> Независимая перекрёстная проверка через 4 параллельных
+sub-агента: (1) layer independence, (2) facade completeness, (3) library
+overlaps, (4) DSL↔infrastructure integration. Все выводы основаны на
+чтении реального кода.
+<strong>Объём:</strong> 427 Python-файлов / ~67K LOC / ~30 поддоменов.
+<strong>Дата:</strong> 2026-07-28</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR (одно предложение)<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<p>Инфраструктурный слой <strong>зрелый и хорошо стратифицированный</strong>, но содержит <strong>три класса решаемых проблем</strong>: (A) <strong>23 layer-violation</strong> (18 fixable, 5 acceptable) — высокий leverage-fix перемещает <code>dsl/codec/json.py</code> в <code>core/</code> и закрывает 13/23 одним движением; (B) <strong>4 incomplete facade</strong> (Cache без Redis impl, Messaging — stub, <code>infrastructure_facade.py</code> — service locator not facade, Auth — verify-only); (C) <strong>5 library overlaps</strong> (HTTP double-retry, dual MongoDB, cbor2 dead, retry API proliferation, presidio triple-pin).</p>
+<hr />
+<h2 id="1-layer-independence-23">1. Layer Independence (23 нарушений)<a class="headerlink" href="#1-layer-independence-23" title="Permanent link">&para;</a></h2>
+<h3 id="11">1.1 Реальная картина<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Кол-во</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codec utility misplaced (<code>dsl/codec/json</code>)</td>
+<td>13</td>
+<td><strong>FIX</strong> — move to <code>core/codec/json.py</code></td>
+</tr>
+<tr>
+<td>DSL engine contracts (Exchange/Middleware)</td>
+<td>4</td>
+<td><strong>FIX</strong> — extract protocols to <code>core.pipeline.contracts</code></td>
+</tr>
+<tr>
+<td>Services: <code>SchemaKind</code> enum</td>
+<td>1</td>
+<td><strong>FIX</strong> — move enum to <code>core</code></td>
+</tr>
+<tr>
+<td>Services: embedding provider</td>
+<td>1</td>
+<td><strong>FIX</strong> — protocol injection</td>
+</tr>
+<tr>
+<td>Bootstrap/composition wiring</td>
+<td>2</td>
+<td><strong>ACCEPT</strong> (composition root)</td>
+</tr>
+<tr>
+<td>Services: deprecated shim</td>
+<td>1</td>
+<td><strong>ACCEPT</strong> (pending deletion)</td>
+</tr>
+<tr>
+<td>Services: scheduler wiring</td>
+<td>1</td>
+<td><strong>ACCEPT</strong> (composition root)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-enforcement">1.2 Enforcement<a class="headerlink" href="#12-enforcement" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Custom AST-based</strong> <code>tools/check_layers.py</code> через <code>make layers</code></li>
+<li>Module-level AND lazy imports проверены (S65 W2)</li>
+<li><code>TYPE_CHECKING</code>-blocks exempt</li>
+<li>207 строк allowlist для legacy debt</li>
+<li><code>--strict</code> mode для CI/release gates</li>
+</ul>
+<h3 id="13">1.3 Корневые причины нарушений<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<p><strong>Root Cause A: <code>dsl/codec/json.py</code> — misplaced shared utility</strong> (13 файлов)
+- Это orjson-wrapper без DSL-логики (<code>json_dumps</code>, <code>canonical_json_bytes</code>)
+- Используется в <code>infrastructure/observability/immutable_audit.py</code>,
+  <code>infrastructure/sinks/*.py</code> (7 файлов), <code>infrastructure/workflow/temporal_backend.py</code>,
+  <code>infrastructure/decorators/caching/*.py</code> (3 файла),
+  <code>infrastructure/clients/transport/http_httpx.py</code>,
+  <code>infrastructure/clients/transport/http/prep_mixin.py</code></p>
+<p><strong>Root Cause B: DSL engine contracts в infra middleware</strong> (4 файла)
+- <code>infrastructure/observability/metrics.py</code> — реализует <code>PrometheusMetricsMiddleware</code>
+- <code>infrastructure/observability/tracing.py</code> — реализует <code>TracingMiddleware</code>
+- <code>infrastructure/workflow/executor/sequential_mixin.py</code> — wraps payload in DSL <code>Exchange</code>
+- <code>infrastructure/notifications/adapters/express.py</code> — calls DSL processor helper</p>
+<p><strong>Root Cause C: Composition roots</strong> (2 файла — <code>infrastructure/workflow/worker.py</code>,
+<code>infrastructure/clients/external/cdc/client.py</code>)</p>
+<p><strong>Root Cause D: Services imports</strong> (4 файла)
+- <code>infrastructure/cache/rag/semantic.py</code> — <code>services.ai.embedding_providers</code>
+- <code>infrastructure/clients/messaging/event_bus.py</code> — <code>services.schema_registry.registry.SchemaKind</code>
+- <code>infrastructure/scheduler/scheduled_tasks.py</code> — <code>services.ai.memory.langmem_service</code>
+- <code>infrastructure/security/presidio_sanitizer.py</code> — deprecated shim</p>
+<hr />
+<h2 id="2-facades-completeness-6">2. Facades Completeness (6 основных фасадов)<a class="headerlink" href="#2-facades-completeness-6" title="Permanent link">&para;</a></h2>
+<h3 id="21">2.1 Сводная оценка<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Фасад</th>
+<th>LOC</th>
+<th>Готовность</th>
+<th>Главные gaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Storage</strong></td>
+<td>167</td>
+<td><strong>85%</strong> ✅</td>
+<td>нет copy/move/stat(metadata)</td>
+</tr>
+<tr>
+<td><strong>Audit</strong></td>
+<td>9 модулей</td>
+<td><strong>90%</strong> ✅</td>
+<td>нет query API (emit-only by design)</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>238</td>
+<td><strong>80%</strong> ✅</td>
+<td>нет bulk executemany, нет introspection</td>
+</tr>
+<tr>
+<td><strong>Auth</strong></td>
+<td>343</td>
+<td><strong>55%</strong> ⚠️</td>
+<td>нет issuance, SAML stub, нет LDAP/revoke/refresh</td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>224</td>
+<td><strong>60%</strong> ⚠️</td>
+<td><strong>нет Redis impl</strong> (production-unusable), нет bulk/expire/incr</td>
+</tr>
+<tr>
+<td><strong>Messaging</strong></td>
+<td>22</td>
+<td><strong>10%</strong> ❌</td>
+<td><strong>нет настоящего фасада</strong>, только <code>get_stream_client</code> lazy proxy</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22">2.2 Главные находки<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>core/messaging/stream_facade.py</code> — заглушка (22 строки)</strong>
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"get_stream_client"</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.infrastructure.clients.messaging.stream</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_stream_client</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="k">return</span> <span class="n">get_stream_client</span>
+</span></code></pre></div></li>
+<li>Это единственная "фасадная" функция для messaging</li>
+<li>EventBusFacade существует в <code>services/messaging/eventbus_facade.py</code>, но не
+     surface через core/messaging</li>
+<li>
+<p><strong>Fix:</strong> перенести EventBusFacade в <code>core/messaging/event_bus_facade.py</code>
+     (или выставить через core/api), чтобы DSL processors не импортировали
+     <code>get_event_bus</code> напрямую (см. п.5)</p>
+</li>
+<li>
+<p><strong><code>UnifiedCacheFacade</code> — без Redis impl</strong></p>
+</li>
+<li>ABC определён, но <code>get_cache_facade()</code> ворочает
+     <code>FallbackCacheFacade(primary=memory, fallback=memory)</code> — оба tier'а memory</li>
+<li>В production cache пробирается через <code>AdminCacheStorageProtocol</code> напрямую</li>
+<li>
+<p><strong>Fix:</strong> добавить <code>RedisCacheFacade</code> impl (декларативно через
+     <code>redis.asyncio.Redis</code> + backend protocol)</p>
+</li>
+<li>
+<p><strong><code>core/di/providers/infrastructure_facade.py</code> — service locator, не фасад</strong></p>
+</li>
+<li>391 LOC, 90+ getter'ов, <code>_PROVIDERS_REGISTRY</code> (44 entries)</li>
+<li>Возвращает <strong>конкретные infra-классы</strong> typed <code>-&gt; Any</code></li>
+<li><strong>Нет capability gate</strong> в отличие от StorageFacade</li>
+<li>
+<p><strong>Действие:</strong> переименовать в <code>infrastructure_locator.py</code>, в докстринг
+     явно отметить "for DI only, use domain facades for business logic"</p>
+</li>
+<li>
+<p><strong><code>core/api/__init__.py</code> не re-export'ит domain facades</strong></p>
+</li>
+<li>Facades discoverable только через module paths</li>
+<li>Extension-developer не найдёт <code>UnifiedCacheFacade</code>, <code>AuthFacade</code>, <code>StorageFacade</code></li>
+<li>
+<p><strong>Fix:</strong> добавить <code>__all__</code> entry для каждого facade в <code>core/api/__init__.py</code></p>
+</li>
+<li>
+<p><strong>72 Protocol contracts в <code>core/interfaces/</code></strong></p>
+</li>
+<li>Богатейший Protocol layer (DB / Cache / Storage / HTTP / Messaging / AI)</li>
+<li><strong>Но DI-providers возвращают <code>Any</code></strong> — mypy не может валидировать контракты</li>
+<li><strong>Fix:</strong> типизировать return values в DI-providers</li>
+</ol>
+<hr />
+<h2 id="3-library-landscape-overlaps-gaps-dead-weight">3. Library Landscape — Overlaps, Gaps, Dead Weight<a class="headerlink" href="#3-library-landscape-overlaps-gaps-dead-weight" title="Permanent link">&para;</a></h2>
+<h3 id="31">3.1 Категоризированный инвентарь<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Библиотеки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>sqlalchemy, asyncpg, psycopg2, alembic, sqlalchemy-utils, sqlalchemy-continuum, greenlet, aiosqlite + extras oracledb/aioodbc/aiomysql</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>redis, diskcache, cachetools, aiomcache</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>faststream[kafka], aiokafka, aio-pika, nats-py, aiomqtt, aioimaplib, grpcio, protobuf</td>
+</tr>
+<tr>
+<td>Storage/Search</td>
+<td>elasticsearch, qdrant-client, motor, whoosh-reloaded, chromadb</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>httpx[http2], httpx-retries, hishel, zeep, starlette + extras aioquic</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>opentelemetry-{api,sdk,instrumentation-*}, structlog, sentry-sdk, starlette-exporter, asgi-correlation-id, langfuse</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>purgatory (CB), tenacity (retry)</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>apscheduler, croniter + extras temporalio</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>cryptography, hvac, joserfc, casbin, argon2-cffi, passlib + extras presidio, python3-saml</td>
+</tr>
+<tr>
+<td>Serialization</td>
+<td>orjson, msgspec, msgpack, cbor2, pyyaml, fastavro, xmltodict, cloudevents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-5">3.2 Топ-5 рекомендованных изменений<a class="headerlink" href="#32-5" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Severity</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O1</strong></td>
+<td><strong>HTTP double-retry</strong>: tenacity (app-level) + httpx-retries (transport-level) оба активны для status codes (429,502,503,504) → stacked backoff до 5×5=25 попыток</td>
+<td><strong>High</strong></td>
+<td>Разделить: httpx-retries = только transport errors (connection reset); tenacity = HTTP status codes</td>
+</tr>
+<tr>
+<td><strong>O2</strong></td>
+<td><strong>Retry API proliferation</strong>: 4 wrappers вокруг одного tenacity (<code>with_retry</code>, <code>make_async_retry</code>, <code>retry_async</code>, <code>async_retry</code>) + 2 прямых call-site в <code>http_httpx.py</code>, <code>request_mixin.py</code></td>
+<td>Medium</td>
+<td>Консолидировать в один <code>with_retry(policy=RetryPolicy(...))</code></td>
+</tr>
+<tr>
+<td><strong>O3</strong></td>
+<td><strong>Dual MongoDB async</strong>: <code>motor</code> (mongodb.py, sources/mongo.py) + <code>pymongo.AsyncMongoClient</code> native (cert_store/backend_mongo.py) — две async-stack'и</td>
+<td>Medium</td>
+<td>Migrate на <code>pymongo&gt;=4.9</code> native <code>AsyncMongoClient</code></td>
+</tr>
+<tr>
+<td><strong>O4</strong></td>
+<td><strong>Dead weight cbor2</strong>: используется в 1 файле (<code>dsl/codec/__init__.py</code>)</td>
+<td>Low</td>
+<td>Удалить dep + codec branch</td>
+</tr>
+<tr>
+<td><strong>O5</strong></td>
+<td><strong>presidio triple-pin</strong>: <code>presidio-analyzer</code> pinned в <code>[project]</code> + <code>[ai]</code> + <code>[security]</code> + <code>[ai-safety]</code> extras (4× same package)</td>
+<td>Low</td>
+<td>De-duplicate extras</td>
+</tr>
+<tr>
+<td><strong>O5b</strong></td>
+<td><strong>mem0ai dead code</strong>: dep удалён, но lingers: docstring ref к <code>Mem0MemoryAdapter</code> (class never defined), feature flag <code>mem0ai_enabled</code></td>
+<td>Trivial</td>
+<td>Удалить flag + docstring</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-hand-rolled-reimplementations-justified">3.3 Hand-rolled reimplementations — все justified<a class="headerlink" href="#33-hand-rolled-reimplementations-justified" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>for attempt in range(...)</code> в <code>messaging/outbox/dispatcher.py:281</code> — нужна cancellation-aware asyncio.wait_for</li>
+<li><code>class NatsConnectionPool</code> / <code>ImapConnectionPool</code> / <code>TemporalWorkerPool</code> — специфика протоколов</li>
+<li>Compression — использует stdlib/brotli</li>
+</ul>
+<h3 id="34-best-practice-confirmation">3.4 Best practice confirmation (отраслевые стандарты)<a class="headerlink" href="#34-best-practice-confirmation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>HTTP retry composition</strong>: общепринятая best practice — только один retry layer на транспорте (industry: requests/httpx docs, Sentry/Kubernetes-style)</li>
+<li><strong>MongoDB async</strong>: PyMongo 4.9+ native async — official recommendation; Motor в maintenance mode per MongoDB official guidance</li>
+<li><strong>Codec placement</strong>: shared serialization utilities belong in <code>core/</code> or <code>utilities/</code> (architectural consensus)</li>
+<li><strong>Layer enforcement</strong>: import-linter / custom AST checker — well-established pattern (Python community)</li>
+</ul>
+<hr />
+<h2 id="4-dsl-infrastructure-integration">4. DSL ↔ Infrastructure Integration<a class="headerlink" href="#4-dsl-infrastructure-integration" title="Permanent link">&para;</a></h2>
+<h3 id="41">4.1 Импорты по слоям<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Total imports</th>
+<th>Files affected</th>
+<th>Module-level</th>
+<th>Lazy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DSL</strong></td>
+<td><strong>94</strong></td>
+<td><strong>60</strong></td>
+<td><strong>4</strong></td>
+<td><strong>90</strong></td>
+</tr>
+<tr>
+<td><strong>Services</strong></td>
+<td><strong>19</strong></td>
+<td><strong>15</strong></td>
+<td><strong>8</strong></td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td><strong>Extensions</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extensions — perfect</strong> (0 нарушений). <strong>DSL builders — clean</strong> (через <code>_add_lazy</code> строковые ссылки).</p>
+<h3 id="42-dsl-processors">4.2 DSL processors — главные нарушения<a class="headerlink" href="#42-dsl-processors" title="Permanent link">&para;</a></h3>
+<p><strong>#1 (HIGH) — EventBusFacade bypassed</strong>
+- <code>dsl/engine/processors/integration.py:41,124</code> и <code>request_reply.py:107</code>
+- Импортируют <code>from ...event_bus import get_event_bus</code> напрямую
+- Capability-checked <code>EventBusFacade</code> существует в <code>services/messaging/eventbus_facade.py</code>
+- <strong>Fix:</strong> swap <code>get_event_bus()</code> → <code>get_event_bus_facade()</code> — 1-line change</p>
+<p><strong>#2 (HIGH) — DB manager direct import</strong>
+- <code>dsl/engine/processors/components/databasequeryprocessor.py</code>
+- <code>from src.backend.infrastructure.database.database import get_db_manager</code>
+- <strong>Fix:</strong> introduce <code>DatabaseFacade</code> protocol in <code>core/</code> (отсутствует)</p>
+<p><strong>#3 (MEDIUM) — 4 module-level DSL→infra imports (hard coupling)</strong>
+- <code>dsl/engine/versioning.py:21</code> → <code>infrastructure.database.session_manager</code>
+- <code>dsl/engine/execution_engine.py:18</code> → <code>infrastructure.observability.tracing</code>
+- <code>dsl/processors/dask_compute.py:26</code> → <code>infrastructure.execution.dask_backend</code>
+- <code>dsl/agents/fastmcp_server.py:36</code> → <code>infrastructure.workflow.registry</code>
+- <strong>Fix:</strong> Convert to lazy imports (move inside functions) or inject via DI/context</p>
+<p><strong>#4 (MEDIUM) — S3 dual paths</strong>
+- <code>dsl/engine/processors/storage/s3.py</code> — uses <code>StorageFacade</code> via DI ✅ (correct pattern)
+- <code>dsl/engine/processors/components/s3writeprocessor.py</code> — imports <code>storage_client</code> from <code>s3_pool</code> ❌
+- <code>dsl/engine/processors/components/s3readprocessor.py</code> — same ❌
+- <strong>Fix:</strong> Migrate <code>components/s3*processor.py</code> на <code>_get_storage_facade()</code> pattern (deprecate old)</p>
+<p><strong>#5 (MEDIUM) — sink_publish: no SinkFacade/protocol</strong>
+- <code>sink_publish/protocols.py</code> — <code>from ...grpc_sink import GrpcSink</code> (concrete class)
+- <code>sink_publish/messaging.py</code> — <code>from ...mq_sink import MqSink</code>
+- <strong>Fix:</strong> Introduce <code>SinkProtocol</code> in <code>core/</code></p>
+<hr />
+<h2 id="5-remediation-plan-overengineering">5. Remediation Plan (приоритизированный, без overengineering)<a class="headerlink" href="#5-remediation-plan-overengineering" title="Permanent link">&para;</a></h2>
+<h3 id="0-quick-wins-2h-no-design-changes">Приоритет 0 — Quick wins (≤2h каждое, no design changes)<a class="headerlink" href="#0-quick-wins-2h-no-design-changes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Действие</th>
+<th>Файл</th>
+<th>Эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td><strong>EventBusFacade swap</strong></td>
+<td><code>dsl/engine/processors/integration.py:41,124</code>; <code>request_reply.py:107</code></td>
+<td>3 строки, устраняет #1 нарушение</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td><strong>Mem0ai dead-code cleanup</strong></td>
+<td><code>core/interfaces/ai_memory.py</code> (docstring ref), <code>core/config/features/infrastructure.py:131</code> (feature flag)</td>
+<td>Удалить, ~5 LOC</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td><strong>Presidio de-pin (extra duplication)</strong></td>
+<td><code>pyproject.toml</code> (4 entries → 1)</td>
+<td>Dep hygiene</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td><strong>cbor2 removal</strong></td>
+<td><code>pyproject.toml</code> (dep), <code>dsl/codec/__init__.py</code> (1 branch)</td>
+<td>-1 dep</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-highest-leverage-refactor">Приоритет 1 — Highest-leverage refactor<a class="headerlink" href="#1-highest-leverage-refactor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Действие</th>
+<th>Эффект</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><strong>Move <code>dsl/codec/json.py</code> → <code>core/codec/json.py</code></strong> (с re-export shim в dsl/codec для backward compat)</td>
+<td><strong>Закрывает 13/23 layer violations одним действием</strong></td>
+<td>Small (~30 min)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-facade-completeness">Приоритет 2 — Facade completeness<a class="headerlink" href="#2-facade-completeness" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Действие</th>
+<th>Файл</th>
+<th>Эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td><strong>Re-export domain facades in <code>core/api/__init__.py</code></strong></td>
+<td><code>core/api/__init__.py</code></td>
+<td>Extension DX: discoverable facades</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><strong>Implement <code>RedisCacheFacade</code></strong></td>
+<td><code>infrastructure/cache/backends/redis_cache_facade.py</code> + register в DI</td>
+<td>Production-usable cache</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td><strong>Move EventBusFacade → <code>core/messaging/event_bus_facade.py</code></strong> (re-export from services for compat)</td>
+<td>New file in core/messaging</td>
+<td>Surfaces facade for DSL #1 fix</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-library-governance">Приоритет 3 — Library governance<a class="headerlink" href="#3-library-governance" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Действие</th>
+<th>Файл</th>
+<th>Эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td><strong>HTTP retry de-stack</strong></td>
+<td><code>infrastructure/clients/transport/http_httpx.py:build_unified_transport</code></td>
+<td>Disable status-code retries в httpx-retries; let tenacity own status codes</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><strong>Retry API consolidation</strong></td>
+<td><code>core/resilience/retry.py</code></td>
+<td>Collapse 4 wrappers → <code>with_retry(policy=RetryPolicy(...))</code> only</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><strong>pymongo native async migration</strong></td>
+<td><code>infrastructure/clients/storage/mongodb.py</code>, <code>infrastructure/sources/mongo.py</code></td>
+<td>Drop motor; use pymongo&gt;=4.9 native</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-dsl-infrastructure-boundary">Приоритет 4 — DSL-infrastructure boundary<a class="headerlink" href="#4-dsl-infrastructure-boundary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Действие</th>
+<th>Файл</th>
+<th>Эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td><strong>Convert 4 hard DSL→infra imports to lazy</strong></td>
+<td><code>dsl/engine/versioning.py</code>, <code>execution_engine.py</code>, <code>dsl/processors/dask_compute.py</code>, <code>dsl/agents/fastmcp_server.py</code></td>
+<td>Decouple DSL cold-start from infra presence</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td><em><em>Migrate components/s3</em> to StorageFacade</em>*</td>
+<td><code>dsl/engine/processors/components/s3writeprocessor.py</code>, <code>s3readprocessor.py</code></td>
+<td>Single S3 access path</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td><strong>Introduce <code>SinkProtocol</code> in <code>core/</code></strong></td>
+<td><code>core/interfaces/sink.py</code></td>
+<td>sink_publish decoupled from concrete infra</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-composition-roots-deprecated-shims-low-priority">Приоритет 5 — Composition roots &amp; Deprecated shims (low priority)<a class="headerlink" href="#5-composition-roots-deprecated-shims-low-priority" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Действие</th>
+<th>Эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td><strong>Delete <code>infrastructure/security/presidio_sanitizer.py</code></strong> (deprecated shim)</td>
+<td>Layer-violation closure</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td><strong>Move <code>infrastructure/scheduler/scheduled_tasks.py</code></strong> → <code>bootstrap/scheduler_wiring.py</code> (composition root)</td>
+<td>Cleaner architectural layer</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><strong>Move <code>infrastructure/workflow/worker.py</code></strong> → <code>bootstrap/workflow_worker.py</code></td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deliberate-non-action">Что делать НЕ нужно (deliberate non-action)<a class="headerlink" href="#deliberate-non-action" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>RouteBuilder 36-mixin god-class</strong> — separate cycle (Cycle 30 P4-#4)</li>
+<li><strong>pg_runner replay() full implementation</strong> — defer to Wave D.2+</li>
+<li><strong>Полный import-linter adoption</strong> — custom AST checker is working; no need to swap</li>
+<li><strong>Replace <code>httpx-retries</code> with homegrown retry</strong> — keep both, just split responsibilities</li>
+<li><strong>Refactor entire services layer</strong> — services IS the facade layer by design</li>
+</ul>
+<hr />
+<h2 id="6-validation">6. Метрика / Validation<a class="headerlink" href="#6-validation" title="Permanent link">&para;</a></h2>
+<p>Все предложенные изменения должны пройти:
+- <code>make layers</code> — layer enforcement (0 new violations)
+- <code>make lint &amp;&amp; make type-check &amp;&amp; make test</code> — CI gates
+- Regression test для каждого behavior-changing fix (red → green)
+- CHANGELOG.md update в формате существующих entries</p>
+<p>Ожидаемые метрики после полного цикла remediation:
+- <strong>Layer violations</strong>: 23 → 5 (composition roots remaining)
+- <strong>Domain facades re-exported in <code>core/api</code></strong>: 4 → 7 (Cache, Auth, DB, Storage, Audit, Messaging, EventBus)
+- <strong>Dependency count</strong>: -3 (cbor2, presidio triplicate, motor)
+- <strong>Retry wrappers</strong>: 4 → 1 (<code>with_retry</code> only)
+- <strong>DSL→infra hard imports</strong>: 4 → 0
+- <strong>Test coverage</strong>: target = maintain current % (no regression)</p>
+<hr />
+<h2 id="7-anti-overengineering">7. Что мы НЕ предлагаем (anti-overengineering)<a class="headerlink" href="#7-anti-overengineering" title="Permanent link">&para;</a></h2>
+<ul>
+<li>❌ Не предлагаем rewrite на другую DI-систему (svcs работает, не трогаем)</li>
+<li>❌ Не предлагаем вводить вторую DI / orchestration abstraction</li>
+<li>❌ Не предлагаем замену custom AST checker на import-linter (оба одинаковы по силе)</li>
+<li>❌ Не предлагаем переименование всех существующих "facade"-классов</li>
+<li>❌ Не предлагаем замену каких-либо Provider-классов в <code>core/interfaces/</code> (72 — это хорошо)</li>
+<li>❌ Не предлагаем миграцию на asyncio-nats 2.x или pika-async 1.x — текущие стабильные</li>
+<li>❌ Не предлагаем замену httpx на другую HTTP-библиотеку (hishel caching layer — отдельный concern)</li>
+<li>❌ Не предлагаем создание новой metadata-системы для codec — текущая <code>canonical_json_bytes</code> достаточна</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

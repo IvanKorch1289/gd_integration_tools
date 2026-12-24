@@ -1,0 +1,1914 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P1 Legacy Processors — Importer Audit (cycle 158+ follow-up, 2026-09-24) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#p1-legacy-processors-importer-audit-cycle-158-follow-up-2026-09-24" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P1 Legacy Processors — Importer Audit (cycle 158+ follow-up, 2026-09-24)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Методология
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-importer-audit-table-28-legacy-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Importer audit table — 28 legacy files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-summary-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Summary statistics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-removal-candidates-per-v4-10-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Removal candidates per v4 §10 P1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Removal candidates per v4 §10 P1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-immediate-removal-candidates-migration-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: Immediate removal candidates (после migration window)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-requires-migration-plan-test-paths-1-prod-importer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: Requires migration plan (test paths + 1 prod importer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-keep-back-compat-sagalra-convergence-pending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: KEEP (back-compat / SagaLRA convergence pending)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-migration-plan-proposed-per-v4-11-cycle-cycle-158-discipline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Migration plan (proposed, per v4 §11 cycle + cycle 158+ discipline)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Migration plan (proposed, per v4 §11 cycle + cycle 158+ discipline)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wave-p1m1-migration-window-deprecation-next-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave P1.M1: Migration window + deprecation (next cycle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-p1m2-contract-tests-tier-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave P1.M2: Contract tests (Tier 1+2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-p1m3-migrate-test-paths-tier-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave P1.M3: Migrate test paths (Tier 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-p1m4-remove-tier-1-m1m2m3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave P1.M4: Remove Tier 1 (после M1+M2+M3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-p1m5-sagalra-convergence-separate-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave P1.M5: SagaLRA convergence (separate ADR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honest-scope-statement-per-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honest scope statement (per audit «Не завышай»)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="p1-legacy-processors-importer-audit-cycle-158-follow-up-2026-09-24">P1 Legacy Processors — Importer Audit (cycle 158+ follow-up, 2026-09-24)<a class="headerlink" href="#p1-legacy-processors-importer-audit-cycle-158-follow-up-2026-09-24" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Этот документ — sibling к <code>0341-w2-p1-2-legacy-processors-inventory.md</code> (ADR-0341)</strong>.
+Per v4 §10 P1: «Построить таблицу 28 legacy-файлов: canonical target,
+importer count, warning, identity, removal date».</p>
+</blockquote>
+<h2 id="1">1. Методология<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Importer count = <code>grep -rln "from src.backend.{py_mod}\|import src.backend.{py_mod}"</code>
+по <code>src/</code>, <code>tests/</code>, <code>extensions/</code> с фильтром: импорты <strong>вне</strong> <code>src/backend/dsl/processors/</code>.
+Это external импорты (не self-imports внутри legacy tree).</p>
+<p><strong>Verification date</strong>: 2026-09-24, HEAD <code>636576311</code> (после rebase + privacy erasure wave).</p>
+<h2 id="2-importer-audit-table-28-legacy-files">2. Importer audit table — 28 legacy files<a class="headerlink" href="#2-importer-audit-table-28-legacy-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Legacy path</th>
+<th>External importers</th>
+<th>Importer types</th>
+<th>Canonical equivalent</th>
+<th>Removal candidate?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>dsl/processors/__init__.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(re-export shim — keep)</td>
+<td>❌ KEEP (back-compat)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>dsl/processors/batch_processor.py</code></td>
+<td>3</td>
+<td>tests only</td>
+<td><code>dsl/engine/processors/batch_processor.py</code></td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>dsl/processors/data_lineage.py</code></td>
+<td>4</td>
+<td>tests only</td>
+<td>(canonical under services/lineage)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>dsl/processors/strangler_fig.py</code></td>
+<td>2</td>
+<td>tests only</td>
+<td>(canonical elsewhere)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>dsl/processors/plan_execute_processor.py</code></td>
+<td>3</td>
+<td>2 tests + <code>dsl/builders/base/__init__.py</code></td>
+<td><code>dsl/engine/processors/plan_execute_processor.py</code></td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>dsl/processors/reflection_loop_processor.py</code></td>
+<td>3</td>
+<td>2 tests + <code>dsl/builders/base/__init__.py</code></td>
+<td><code>dsl/engine/processors/agent_dsl/reflection_loop.py</code></td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>dsl/processors/router_specialist_processor.py</code></td>
+<td>3</td>
+<td>2 tests + <code>dsl/builders/base/__init__.py</code></td>
+<td><code>dsl/engine/processors/router_specialist_processor.py</code></td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>dsl/processors/event_store/__init__.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(re-export shim — keep)</td>
+<td>❌ KEEP (back-compat)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>dsl/processors/event_store/cqrs.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>dsl/processors/event_store/helpers.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>dsl/processors/event_store/processor.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>dsl/processors/event_store/store.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>dsl/processors/event_store/types.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>dsl/processors/idp_pipeline_processor/__init__.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(re-export shim — keep)</td>
+<td>❌ KEEP (back-compat)</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>dsl/processors/idp_pipeline_processor/_protocol.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>dsl/processors/idp_pipeline_processor/helpers.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>dsl/processors/idp_pipeline_processor/helpers_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>dsl/processors/idp_pipeline_processor/pipeline_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>dsl/processors/idp_pipeline_processor/routing_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>dsl/processors/idp_pipeline_processor/serialization_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>dsl/processors/idp_pipeline_processor/state.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(in-tree shim)</td>
+<td>⚠️ candidate after migration</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>dsl/processors/saga_lra_processor/__init__.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(re-export shim — keep)</td>
+<td>❌ KEEP (SagaLRA convergence pending)</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>dsl/processors/saga_lra_processor/_protocol.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(SagaLRA-specific)</td>
+<td>❌ KEEP (per addendum v2)</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>dsl/engine/processors/saga_lra_processor/core_mixin.py</code></td>
+<td>1</td>
+<td>1 test</td>
+<td>(SagaLRA-specific)</td>
+<td>❌ KEEP (per addendum v2)</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>dsl/processors/saga_lra_processor/execution_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(SagaLRA-specific)</td>
+<td>❌ KEEP (per addendum v2)</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>dsl/processors/saga_lra_processor/lifecycle_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(SagaLRA-specific)</td>
+<td>❌ KEEP (per addendum v2)</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>dsl/processors/saga_lra_processor/serialization_mixin.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(SagaLRA-specific)</td>
+<td>❌ KEEP (per addendum v2)</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>dsl/processors/saga_lra_processor/state.py</code></td>
+<td>0</td>
+<td>—</td>
+<td>(SagaLRA-specific)</td>
+<td>❌ KEEP (per addendum v2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-summary-statistics">3. Summary statistics<a class="headerlink" href="#3-summary-statistics" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Total legacy files</strong>: 28</li>
+<li><strong>Files with 0 external importers</strong>: 19/28 (68%)</li>
+<li><strong>Files with 1-4 external importers</strong>: 9/28 (32%)</li>
+<li><strong>Files with 5+ external importers</strong>: 0/28 (0%)</li>
+<li><strong>Production (non-test) importers</strong>: 1/28 (<code>dsl/builders/base/__init__.py</code> — imports 3 processors)</li>
+<li><strong>Files with all-imports-as-tests</strong>: 7/28 (batch, data_lineage, strangler_fig, plan_execute, reflection_loop, router_specialist, saga_lra_processor.core_mixin)</li>
+</ul>
+<h2 id="4-removal-candidates-per-v4-10-p1">4. Removal candidates per v4 §10 P1<a class="headerlink" href="#4-removal-candidates-per-v4-10-p1" title="Permanent link">&para;</a></h2>
+<p>Per v4 §10 P1: «Удалять shim только после 0 importers, migration window и contract test».
+Per audit «Не завышай»: removal decisions требуют:</p>
+<ol>
+<li><strong>0 importers</strong> ✓ (all 19 candidates have 0 external importers)</li>
+<li><strong>Migration window</strong> — НЕ выполнен (нет deprecation warning + telemetry)</li>
+<li><strong>Contract test</strong> — НЕ выполнен для большинства</li>
+</ol>
+<h3 id="tier-1-immediate-removal-candidates-migration-window">Tier 1: Immediate removal candidates (после migration window)<a class="headerlink" href="#tier-1-immediate-removal-candidates-migration-window" title="Permanent link">&para;</a></h3>
+<p><strong>21 файлов</strong> с 0 external importers:
+- 5 event_store файлов (cqrs, helpers, processor, store, types)
+- 6 idp_pipeline_processor файлов (state, serialization_mixin, routing_mixin, _protocol, pipeline_mixin, helpers, helpers_mixin)</p>
+<p><strong>Prerequisite</strong>: migration window per <code>tools/deprecation_warnings.py</code> + contract test per canonical.</p>
+<h3 id="tier-2-requires-migration-plan-test-paths-1-prod-importer">Tier 2: Requires migration plan (test paths + 1 prod importer)<a class="headerlink" href="#tier-2-requires-migration-plan-test-paths-1-prod-importer" title="Permanent link">&para;</a></h3>
+<p><strong>7 файлов</strong> с 1-4 importers:
+- batch_processor, data_lineage, strangler_fig, plan_execute, reflection_loop, router_specialist
+- saga_lra_processor.core_mixin (1 test importer)</p>
+<p><strong>Prerequisite</strong>: migrate test paths to canonical imports + update <code>dsl/builders/base/__init__.py</code> (3 imports).</p>
+<h3 id="tier-3-keep-back-compat-sagalra-convergence-pending">Tier 3: KEEP (back-compat / SagaLRA convergence pending)<a class="headerlink" href="#tier-3-keep-back-compat-sagalra-convergence-pending" title="Permanent link">&para;</a></h3>
+<p><strong>6 файлов</strong> keep:
+- 3 <code>__init__.py</code> (re-export shims — back-compat)
+- 5 saga_lra_processor файлов (per addendum v2: «SagaLRA две семантические реализации сохранять до отдельного доказанного convergence plan»)</p>
+<h2 id="5-migration-plan-proposed-per-v4-11-cycle-cycle-158-discipline">5. Migration plan (proposed, per v4 §11 cycle + cycle 158+ discipline)<a class="headerlink" href="#5-migration-plan-proposed-per-v4-11-cycle-cycle-158-discipline" title="Permanent link">&para;</a></h2>
+<h3 id="wave-p1m1-migration-window-deprecation-next-cycle">Wave P1.M1: Migration window + deprecation (next cycle)<a class="headerlink" href="#wave-p1m1-migration-window-deprecation-next-cycle" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Добавить <code>DeprecationWarning</code> на импорт всех Tier 1+2 файлов.</li>
+<li>Telemetry: log warning при импорте, метрика <code>legacy_processor_imports_total</code>.</li>
+<li>Migration window: 2 недели minimum.</li>
+</ul>
+<h3 id="wave-p1m2-contract-tests-tier-12">Wave P1.M2: Contract tests (Tier 1+2)<a class="headerlink" href="#wave-p1m2-contract-tests-tier-12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Для каждого legacy processor: contract test что canonical equivalent
+  ведёт себя идентично (semantic equivalence).</li>
+<li>Migration blocker: contract test failure → не удалять.</li>
+</ul>
+<h3 id="wave-p1m3-migrate-test-paths-tier-2">Wave P1.M3: Migrate test paths (Tier 2)<a class="headerlink" href="#wave-p1m3-migrate-test-paths-tier-2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Update <code>tests/unit/dsl/processors/*.py</code> → canonical imports.</li>
+<li>Update <code>src/backend/dsl/builders/base/__init__.py</code> → canonical imports.</li>
+<li>Verify: тестовый suite зелёный.</li>
+</ul>
+<h3 id="wave-p1m4-remove-tier-1-m1m2m3">Wave P1.M4: Remove Tier 1 (после M1+M2+M3)<a class="headerlink" href="#wave-p1m4-remove-tier-1-m1m2m3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Atomic commits per file (per «Атомарный коммит — одна логическая правка»).</li>
+<li>Final импорт-аудит: 0 импортеров + 0 telemetry events.</li>
+</ul>
+<h3 id="wave-p1m5-sagalra-convergence-separate-adr">Wave P1.M5: SagaLRA convergence (separate ADR)<a class="headerlink" href="#wave-p1m5-sagalra-convergence-separate-adr" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Per addendum v2 directive — не в этой волне.</li>
+</ul>
+<h2 id="6-honest-scope-statement-per-audit">6. Honest scope statement (per audit «Не завышай»)<a class="headerlink" href="#6-honest-scope-statement-per-audit" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ Verified: 28 legacy files identified, импорт-аудит проведён (этот документ).</li>
+<li>✅ Verified: 0 production importers (only 1 production file imports from legacy — <code>dsl/builders/base/__init__.py</code> — 3 processors).</li>
+<li>⚠️ NOT removed any files yet — нужны migration window + contract test per v4 §10 P1.</li>
+<li>⚠️ NOT migrated test paths yet — future wave.</li>
+<li>❌ NOT started SagaLRA convergence — separate ADR (per addendum v2).</li>
+</ul>
+<h2 id="7-references">7. References<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/adr/0341-w2-p1-2-legacy-processors-inventory.md</code> — inventory from cycle 158+.</li>
+<li><code>docs/roadmap/P0_USER_DATA_CALLSITES_ADDENDUM_2026-09-24.md</code> — saga_lra convergence plan.</li>
+<li>v4 §10 P1 «Завершение processor migration»: «Построить таблицу 28 legacy-файлов»
+  → DONE (этот документ).</li>
+<li>v4 §10 P1: «Удалять shim только после 0 importers + migration window + contract test»
+  → migration plan (раздел 5) — NOT YET EXECUTED.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

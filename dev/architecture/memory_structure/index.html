@@ -1,0 +1,2034 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Memory Structure & Session Recovery Rules - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#memory-structure-session-recovery-rules" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Memory Structure &amp; Session Recovery Rules
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-memory-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Memory Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A. Memory Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1 Структура каталогов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a2-project-memory-durable-cross-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2 Project memory (durable, cross-session)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a3-session-memory-per-session-recovered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3 Session memory (per-session, recovered)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a4-memory-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.4 Memory writes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-session-recovery-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Session Recovery Rules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B. Session Recovery Rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b1-when-to-read-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1 When to read memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b2-how-to-read-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2 How to read memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b3-when-to-write-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.3 When to write memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b4-memory-write-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.4 Memory write order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-binding-rules-d-rules-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Binding Rules (D-rules, current)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C. Binding Rules (D-rules, current)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c1-project-rules-per-claudemd-agentsmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 Project rules (per CLAUDE.md + AGENTS.md)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c2-working-style-directives-per-session-accumulated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 Working-style directives (per session, accumulated)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3-sprint-mode-directives-per-audit-synthesis-master-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 Sprint-mode directives (per audit synthesis + master plan)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-session-state-recovery-current-ses_0e8b28359ffee9psudejl54jyl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Session State Recovery (current: ses_0e8b28359ffee9pSUdEJL54JYL)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="D. Session State Recovery (current: ses_0e8b28359ffee9pSUdEJL54JYL)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d1-last-session-state-2026-07-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.1 Last session state (2026-07-01)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d2-active-intent-last-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.2 Active intent (last turn)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d3-memory-file-structure-current-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.3 Memory file structure (current session)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d4-sprint-1-next-candidates-per-refactoring-master-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.4 Sprint-1 (next) candidates per refactoring master plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d5-per-sprint-cycle-pattern-per-d-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.5 Per-sprint cycle pattern (per D-rules)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e-quick-reference-session-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Quick-Reference (для session-recovery)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E. Quick-Reference (для session-recovery)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e1-memory-locations-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.1 Memory locations cheat-sheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e2-d-rule-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.2 D-rule quick-reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e3-streamlit-only-user-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3 Streamlit-only user rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e4-russian-language-mode-s177" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4 Russian-language mode (S177+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-cross-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. Cross-References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g-end-state-this-turn-qw-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G. End-state (this turn, QW-1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="memory-structure-session-recovery-rules">Memory Structure &amp; Session Recovery Rules<a class="headerlink" href="#memory-structure-session-recovery-rules" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Дата</strong>: 2026-07-01 (per S177 audit-mode + audit-mode directive).
+<strong>Версия</strong>: 1.0.
+<strong>Назначение</strong>: документация структуры memory (project / session / notes) + правила session-recovery для проекта <code>gd_integration_tools</code>. Связан с audit-документом <code>docs/audit/AUDIT_2026-07-01.md</code> (sprint-mode retrospective) и <code>docs/audit/REFACTORING_MASTER_PLAN_2026.md</code> (3-horizon roadmap).</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<p>Эта сессия (<code>ses_0e8b28359ffee9pSUdEJL54JYL</code>) велась по 3 режимам:
+1. <strong>Sprint-mode</strong> (M1-M12, 30 atomic commits per S177 retrospective).
+2. <strong>Audit-mode</strong> (per <code>/goal # Роль</code> directive — 22-topic full-repo audit synthesis).
+3. <strong>Plan-mode</strong> (мета-план + multi-session audit + agent dispatch).</p>
+<p><strong>Memory структура</strong> = 3 уровня:
+- <strong>Project</strong> (persistent, cross-session) — <code>MEMORY.md</code> и spillover files в <code>~/.local/share/mimocode/memory/projects/694f4d31-db66-42a8-b7a1-3913b44c7e03/</code>.
+- <strong>Session</strong> (per-session, восстанавливается при новой сессии) — <code>checkpoint.md</code> + <code>notes.md</code> в <code>~/.local/share/mimocode/memory/sessions/&lt;session_id&gt;/</code>.
+- <strong>Notes</strong> (append-only scratchpad, current session) — <code>notes.md</code> в той же папке.</p>
+<p><strong>Binding rules</strong> (повторяющиеся в MEMORY.md как D-rules) воспроизведены ниже для session-recovery.</p>
+<hr />
+<h2 id="a-memory-architecture">A. Memory Architecture<a class="headerlink" href="#a-memory-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="a1">A.1 Структура каталогов<a class="headerlink" href="#a1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>~/.local/share/mimocode/memory/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── projects/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   └── &lt;project_id&gt;/
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│       ├── MEMORY.md                       # Cross-session durable knowledge
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│       ├── MEMORY-&lt;topic&gt;-&lt;scope&gt;.md       # Spillover для длинных секций
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│       └── (other spillover files)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── sessions/
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── &lt;session_id&gt;/
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│       ├── checkpoint.md                   # Per-session state (structured)
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│       ├── notes.md                        # Append-only scratchpad
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│       └── (other per-session files)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>└── global/
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    └── MEMORY.md                            # Cross-project (если существует)
+</span></code></pre></div>
+<h3 id="a2-project-memory-durable-cross-session">A.2 Project memory (durable, cross-session)<a class="headerlink" href="#a2-project-memory-durable-cross-session" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>MEMORY.md</strong> — durable knowledge (D-rules, Dxxx). Promoted из session checkpoints' §7 когда proven durable.</li>
+<li><strong>Spillover files</strong> — <code>MEMORY-&lt;topic&gt;-&lt;scope&gt;.md</code> для длинных секций. Index в MEMORY.md.</li>
+</ul>
+<h3 id="a3-session-memory-per-session-recovered">A.3 Session memory (per-session, recovered)<a class="headerlink" href="#a3-session-memory-per-session-recovered" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>checkpoint.md</strong> — structured (11 sections per checkpoint-writer pattern). Section §11 = open notes.</li>
+<li><strong>notes.md</strong> — append-only scratchpad. Captures turn-by-turn state, pre/post pivot, pivot rationale.</li>
+</ul>
+<h3 id="a4-memory-writes">A.4 Memory writes<a class="headerlink" href="#a4-memory-writes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Append-only</strong> — не редактируйте prior entries. Add new entries с turn number.</li>
+<li><strong>Перед возможным reset</strong> (system-reminder: "Context is filling up &gt;70%, consider writing to memory now") — write findings + final state to memory file.</li>
+<li><strong>References</strong> — <code>notes.md</code> ↔ <code>checkpoint.md</code> ↔ <code>MEMORY.md</code> cross-references via §1 §11.</li>
+</ul>
+<hr />
+<h2 id="b-session-recovery-rules">B. Session Recovery Rules<a class="headerlink" href="#b-session-recovery-rules" title="Permanent link">&para;</a></h2>
+<h3 id="b1-when-to-read-memory">B.1 When to read memory<a class="headerlink" href="#b1-when-to-read-memory" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New session start</td>
+<td><code>notes.md</code> (last entry) + <code>checkpoint.md</code> (§1 Active intent + §2 Next action)</td>
+</tr>
+<tr>
+<td>User pivot directive</td>
+<td><code>notes.md</code> (newest turn) + <code>MEMORY.md</code> (D-rules index)</td>
+</tr>
+<tr>
+<td>System-reminder: "Context is filling up"</td>
+<td>Write to <code>notes.md</code> IMMEDIATELY before reset</td>
+</tr>
+<tr>
+<td>Commit cycle complete</td>
+<td><code>notes.md</code> cumulative commit count + commit list</td>
+</tr>
+<tr>
+<td>Plan-mode entered</td>
+<td><code>MEMORY.md</code> + <code>notes.md</code> (rules + scope)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b2-how-to-read-memory">B.2 How to read memory<a class="headerlink" href="#b2-how-to-read-memory" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Read <code>notes.md</code> first</strong> — most recent turn, current state, pre/post pivot.</li>
+<li><strong>Read <code>checkpoint.md</code> §1-§2</strong> — Active intent + Next concrete action.</li>
+<li><strong>Read <code>MEMORY.md</code> index</strong> — durable D-rules (D121, D328, D337, D248).</li>
+<li><strong>Read spillover files</strong> — если D-rule в index отсылает к нему.</li>
+</ol>
+<h3 id="b3-when-to-write-memory">B.3 When to write memory<a class="headerlink" href="#b3-when-to-write-memory" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>End of session</strong> (or before reset) — write to <code>notes.md</code> (per-turn) + <code>checkpoint.md</code> (per-task) + <code>MEMORY.md</code> (per-durable-D-rule).</li>
+<li><strong>After each commit</strong> — per-commit note в <code>notes.md</code>.</li>
+<li><strong>After each pivot</strong> — pre-pivot state, post-pivot directive, scope, rationale.</li>
+</ul>
+<h3 id="b4-memory-write-order">B.4 Memory write order<a class="headerlink" href="#b4-memory-write-order" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>notes.md</code> FIRST</strong> (append-only, fast) — captures turn-by-turn state.</li>
+<li><strong><code>checkpoint.md</code> SECOND</strong> (structured, 11 sections) — captures per-task state.</li>
+<li><strong><code>MEMORY.md</code> LAST</strong> (promoted D-rules) — only when pattern proven durable across sessions.</li>
+</ol>
+<hr />
+<h2 id="c-binding-rules-d-rules-current">C. Binding Rules (D-rules, current)<a class="headerlink" href="#c-binding-rules-d-rules-current" title="Permanent link">&para;</a></h2>
+<h3 id="c1-project-rules-per-claudemd-agentsmd">C.1 Project rules (per <code>CLAUDE.md</code> + <code>AGENTS.md</code>)<a class="headerlink" href="#c1-project-rules-per-claudemd-agentsmd" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>D248 Read <code>.env*</code> FORBIDDEN</strong> — NEVER read <code>.env*</code>, <code>secrets/**</code>, <code>*.pem</code>, <code>*.key</code>. Reason: production secrets in dev files; no instrumentation value.</li>
+<li><strong>D121 parallel-agents binding</strong> — no <code>git stash</code> / <code>reset</code> / <code>clean</code> when parallel-agents active. Reason: ломает parallel-agents' workspace state. Per-agent commits isolated только to my files.</li>
+<li><strong>D328 Read-before-edit</strong> — re-read file via <code>read</code> tool before <code>edit</code> tool. Reason: <code>edit</code> tool requires recent read; otherwise "old_string not match" error.</li>
+<li><strong>D337 <code>@pytest.mark.pre_existing</code> discipline</strong> — known-failing baseline tests registered with marker. Reason: distinguish pre-existing failures (NOT regressions) от new M-regressions.</li>
+<li><strong>D345 ADR pending</strong> — extension-shadowing (deferred to PL-rev).</li>
+<li><strong>Streamlit-only constraint (S173+)</strong> — frontend = Streamlit only, не переписывать на другие фреймворки/языки программирования. No React/Vue/Svelte, no TypeScript/JS migrations, no other-Python web frameworks.</li>
+<li><strong>Russian-language mode (S177+)</strong> — user-facing responses на русском. Code/commit messages English per existing convention.</li>
+</ul>
+<h3 id="c2-working-style-directives-per-session-accumulated">C.2 Working-style directives (per session, accumulated)<a class="headerlink" href="#c2-working-style-directives-per-session-accumulated" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Sequential-milestone mode (BINDING)</strong> — implement one milestone at a time, verify, run retrospective + 3-perspective review, surface pivot to user before starting the next milestone.</li>
+<li><strong>Full-close mode (BINDING)</strong> — "полностью достичь" each milestone + 3-perspective review. Close = verify (all green) + 3-perspective review + fix sequence applied + commit.</li>
+<li><strong>Review-and-fix gate (BINDING)</strong> — 3-perspective review surfaces issues → apply fixes INLINE → re-verify → proceed.</li>
+<li><strong>Commit cadence (USER-DIRECTIVE, BINDING, CONTINUING)</strong> — "Не забывай коммитить после ретроспективы и ревью". After each milestone retro+review, atomic commit per milestone with conventional prefix (<code>feat:</code> / <code>fix:</code> / <code>chore:</code> / <code>docs:</code> / <code>refactor:</code> / <code>test:</code> / <code>build:</code> / <code>ci:</code> / <code>perf:</code>).</li>
+<li><strong>No batch forward-execution (DIRECTIVE)</strong> — M10.x каждый отдельно close перед next.</li>
+<li><strong>M2 directive (BINDING)</strong> — "treat as binding user directive — IMMEDIATELY resume work without asking 'what next'". Continuation pivot "выполняй" = immediate start next sprint.</li>
+<li><strong>D387 synthesis-by-meta-plan pattern (BINDING)</strong> — для large-repo audit (&gt;2000 files) when per-file reading infeasible, write meta-plan + multi-session follow-up + reuse existing audit-документы + memory archives как ground truth. Caveat MUST be stated explicitly in synthesis output.</li>
+</ul>
+<h3 id="c3-sprint-mode-directives-per-audit-synthesis-master-plan">C.3 Sprint-mode directives (per audit synthesis + master plan)<a class="headerlink" href="#c3-sprint-mode-directives-per-audit-synthesis-master-plan" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Per-milestone lightweight scope</strong> — 1-2 file scope per milestone. Honest scope per M6 precedent (regression-fix + analysis-doc, not fix-all-58).</li>
+<li><strong>3-horizon roadmap</strong> (per <code>REFACTORING_MASTER_PLAN_2026.md</code>) — QW (Quick wins, 1-3 days) / ST (Stabilization, 1-3 weeks) / PL (Platform evolution, 1-3 months).</li>
+<li><strong>12-item prioritized backlog</strong> (per audit Section L) — priority + effort + risk + dependencies.</li>
+<li><strong>Migration risk matrix</strong> (per audit Section E) — LOW/MED/HIGH per item + breaking vs non-breaking.</li>
+</ul>
+<hr />
+<h2 id="d-session-state-recovery-current-ses_0e8b28359ffee9psudejl54jyl">D. Session State Recovery (current: <code>ses_0e8b28359ffee9pSUdEJL54JYL</code>)<a class="headerlink" href="#d-session-state-recovery-current-ses_0e8b28359ffee9psudejl54jyl" title="Permanent link">&para;</a></h2>
+<h3 id="d1-last-session-state-2026-07-01">D.1 Last session state (2026-07-01)<a class="headerlink" href="#d1-last-session-state-2026-07-01" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>HEAD commit</strong>: <code>da265a9b docs(audit-index): INDEX.md для docs/audit/ (QW-2 from refactoring master plan)</code>.</li>
+<li><strong>Cumulative commits this session</strong>: <strong>33 atomic commits</strong> (S172-S177 = 30 + audit + master plan + INDEX = 33).</li>
+<li><strong>Sprint status</strong>: S172-S177 CLOSED. Audit-mode + refactoring master plan + retrospective + INDEX = CLOSED. Sprint + Audit-mode = both CLOSED.</li>
+<li><strong>Cumulative LOC delta this session</strong>: +9719/-225 = +9494 net.</li>
+<li><strong>NEW files this session</strong>: 9 (5 sprint + 3 audit + 1 INDEX).</li>
+<li><strong>Backlog status</strong>: 1/12 closed retroactively (QW-2), 11/12 deferred.</li>
+<li><strong>User rule compliance (S173+)</strong>: 0 Streamlit-only violations. 0 regression-net (D337 baseline tagged).</li>
+</ul>
+<h3 id="d2-active-intent-last-turn">D.2 Active intent (last turn)<a class="headerlink" href="#d2-active-intent-last-turn" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>«давай закроем QW-1 — задокументируй структуру памяти и правила сессионного восстановления. B следующему спринту приступай»</p>
+</blockquote>
+<p><strong>QW-1 in-progress</strong> (this turn): documentation of memory structure + session-recovery rules. This document is QW-1 deliverable.</p>
+<h3 id="d3-memory-file-structure-current-session">D.3 Memory file structure (current session)<a class="headerlink" href="#d3-memory-file-structure-current-session" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>~/.local/share/mimocode/memory/sessions/ses_0e8b28359ffee9pSUdEJL54JYL/</code>:</li>
+<li><code>notes.md</code> (per-turn append-only, last entry = turn 52).</li>
+<li><code>checkpoint.md</code> (structured, 11 sections, per-task state).</li>
+<li><code>~/.local/share/mimocode/memory/projects/694f4d31-db66-42a8-b7a1-3913b44c7e03/</code>:</li>
+<li><code>MEMORY.md</code> (durable D-rules).</li>
+<li><code>MEMORY-&lt;topic&gt;-&lt;scope&gt;.md</code> (spillover files).</li>
+</ul>
+<h3 id="d4-sprint-1-next-candidates-per-refactoring-master-plan">D.4 Sprint-1 (next) candidates per refactoring master plan<a class="headerlink" href="#d4-sprint-1-next-candidates-per-refactoring-master-plan" title="Permanent link">&para;</a></h3>
+<p>After QW-1 closure, user-pivot к <code>S178 sprint-1</code>. Candidates per 12-item backlog:
+- <strong>QW-3</strong> (LOW): extend <code>shared/audit_event_lite.py</code> to additional pages (M11.2 pattern).
+- <strong>ST-1</strong> (MEDIUM): layer violations fix (top-3 of 56 в <code>infrastructure_facade.py</code>).
+- <strong>ST-2</strong> (LOW): <code>verify_sprint_health.py</code> adopt в CI.
+- <strong>ST-3</strong> (MEDIUM): <code>shared/audit_event_lite.py</code> extension.
+- <strong>ST-4</strong> (MEDIUM): test coverage 50% → 65%.
+- <strong>ST-5</strong> (LOW): documentation gap.
+- <strong>ST-6</strong> (MEDIUM): <code>core/utils/</code> split (5 files → per-domain).
+- <strong>PL-1</strong> (HIGH effort, HIGH risk): compiled DSL pipeline (AST→IR codegen).
+- <strong>PL-2</strong> (MEDIUM): HITL consumer-side pub/sub.
+- <strong>PL-3</strong> (HIGH effort, MEDIUM risk): gVisor backend (D65).
+- <strong>PL-4</strong> (LOW value, HIGH risk): full frontend split (multi-app).
+- <strong>PL-5</strong> (MEDIUM value, HIGH risk): 56 layer violations full fix.
+- <strong>PL-6</strong> (LOW value, MEDIUM risk): <code>manage.py</code> (65K monolith) split.
+- <strong>PL-7</strong> (MEDIUM value, HIGH risk): compiled DI v2.
+- <strong>PL-8</strong> (MEDIUM value, MEDIUM risk): Observability v2 (OpenTelemetry).
+- <strong>PL-9</strong> (MEDIUM value, LOW risk): test coverage 65% → 75%.</p>
+<h3 id="d5-per-sprint-cycle-pattern-per-d-rules">D.5 Per-sprint cycle pattern (per D-rules)<a class="headerlink" href="#d5-per-sprint-cycle-pattern-per-d-rules" title="Permanent link">&para;</a></h3>
+<p>Per <code>MEMORY-cycle31-32-audit-stable.md</code> + <code>REFACTORING_MASTER_PLAN_2026.md</code>:
+1. <strong>Phase 1</strong>: scope clarification (user question-tool).
+2. <strong>Phase 2</strong>: design (plan-agent or user-confirmed).
+3. <strong>Phase 3</strong>: review (3-perspective: Security/Architecture/Ops).
+4. <strong>Phase 4</strong>: write plan to <code>.mimocode/plans/1782802381991-proud-garden.md</code>.
+5. <strong>Phase 5</strong>: <code>plan_exit</code> (for audit-mode) OR direct execution (for sprint-mode).
+6. <strong>Sprint execution</strong>: per-milestone lightweight + commit + 3-perspective review + commit.
+7. <strong>Sprint closure</strong>: retrospective doc + next-sprint plan.</p>
+<hr />
+<h2 id="e-quick-reference-session-recovery">E. Quick-Reference (для session-recovery)<a class="headerlink" href="#e-quick-reference-session-recovery" title="Permanent link">&para;</a></h2>
+<h3 id="e1-memory-locations-cheat-sheet">E.1 Memory locations cheat-sheet<a class="headerlink" href="#e1-memory-locations-cheat-sheet" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+<th>Recovery use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.local/share/mimocode/memory/sessions/&lt;sid&gt;/notes.md</code></td>
+<td>Per-turn scratchpad</td>
+<td>Latest state, pivot rationale</td>
+</tr>
+<tr>
+<td><code>~/.local/share/mimocode/memory/sessions/&lt;sid&gt;/checkpoint.md</code></td>
+<td>Per-task state</td>
+<td>Active intent, next action, directives</td>
+</tr>
+<tr>
+<td><code>~/.local/share/mimocode/memory/projects/&lt;pid&gt;/MEMORY.md</code></td>
+<td>Durable D-rules</td>
+<td>Binding project constraints</td>
+</tr>
+<tr>
+<td><code>~/.local/share/mimocode/memory/projects/&lt;pid&gt;/MEMORY-&lt;topic&gt;-&lt;scope&gt;.md</code></td>
+<td>Spillover</td>
+<td>Detailed durable context</td>
+</tr>
+<tr>
+<td><code>.mimocode/plans/1782802381991-proud-garden.md</code></td>
+<td>Meta-plan (per turn)</td>
+<td>Per-sprint plan</td>
+</tr>
+<tr>
+<td><code>docs/audit/AUDIT_2026-07-01.md</code></td>
+<td>Audit synthesis (current)</td>
+<td>22-topic + D-rules</td>
+</tr>
+<tr>
+<td><code>docs/audit/REFACTORING_MASTER_PLAN_2026.md</code></td>
+<td>3-horizon + 12-item backlog</td>
+<td>Sprint-1 candidates</td>
+</tr>
+<tr>
+<td><code>docs/audit/SPRINT_S177_RETROSPECTIVE.md</code></td>
+<td>32-commit history</td>
+<td>Sprint-1 closure</td>
+</tr>
+<tr>
+<td><code>docs/audit/INDEX.md</code></td>
+<td>Navigation hub</td>
+<td>8 audit docs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e2-d-rule-quick-reference">E.2 D-rule quick-reference<a class="headerlink" href="#e2-d-rule-quick-reference" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>D121</strong> = no <code>git stash</code>/<code>reset</code>/<code>clean</code> (parallel-agents compatibility).</li>
+<li><strong>D248</strong> = NEVER read <code>.env*</code>, <code>secrets/**</code>, <code>*.pem</code>, <code>*.key</code>.</li>
+<li><strong>D328</strong> = re-read file via <code>read</code> before <code>edit</code> tool.</li>
+<li><strong>D337</strong> = <code>@pytest.mark.pre_existing</code> for known-failing baseline.</li>
+<li><strong>D345</strong> = extension-shadowing ADR (deferred to PL-rev).</li>
+<li><strong>D387</strong> = synthesis-by-meta-plan pattern (large-repo audit).</li>
+<li><strong>D388-D393</strong> = audit synthesis content shape (cycle 38 S177 audit-exec).</li>
+</ul>
+<h3 id="e3-streamlit-only-user-rule">E.3 Streamlit-only user rule<a class="headerlink" href="#e3-streamlit-only-user-rule" title="Permanent link">&para;</a></h3>
+<p>Per S173+ user directive:
+- frontend = Streamlit only, не переписывать на другие фреймворки/языки программирования.
+- No React/Vue/Svelte rewrites; no TypeScript/JS migrations; no other-Python web frameworks (FastAPI templates, Django, Flask, etc.) replacing Streamlit.
+- Additive improvements to Streamlit only (lazy-import, audit-event, observability, security).</p>
+<h3 id="e4-russian-language-mode-s177">E.4 Russian-language mode (S177+)<a class="headerlink" href="#e4-russian-language-mode-s177" title="Permanent link">&para;</a></h3>
+<p>Per S177+ user directive:
+- User-facing responses на русском.
+- Code/commit messages English per existing convention.
+- 0 violations across 33 commits this session.</p>
+<hr />
+<h2 id="f-cross-references">F. Cross-References<a class="headerlink" href="#f-cross-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/audit/AUDIT_2026-07-01.md</code> — master audit synthesis (22 topics, A-M sections).</li>
+<li><code>docs/audit/REFACTORING_MASTER_PLAN_2026.md</code> — refactoring 3-horizon + 12-item backlog.</li>
+<li><code>docs/audit/SPRINT_S177_RETROSPECTIVE.md</code> — 32-commit history.</li>
+<li><code>docs/audit/INDEX.md</code> — navigation hub (8 audit docs).</li>
+<li><code>.mimocode/plans/1782802381991-proud-garden.md</code> — meta-plan (multi-session audit + agent dispatch).</li>
+<li><code>~/.local/share/mimocode/memory/projects/694f4d31-db66-42a8-b7a1-3913b44c7e03/MEMORY.md</code> — durable D-rules.</li>
+</ul>
+<hr />
+<h2 id="g-end-state-this-turn-qw-1">G. End-state (this turn, QW-1)<a class="headerlink" href="#g-end-state-this-turn-qw-1" title="Permanent link">&para;</a></h2>
+<p>This document <code>docs/architecture/memory_structure.md</code> (QW-1 deliverable) provides:
+- Section A: Memory architecture (3 levels: project / session / notes).
+- Section B: Session recovery rules (when read/write, how, order).
+- Section C: Binding rules (D-rules, working-style, sprint-mode).
+- Section D: Current session state + next-sprint candidates.
+- Section E: Quick-reference (locations + D-rules + Streamlit + Russian).
+- Section F: Cross-references.
+- Section G: End-state.</p>
+<p><strong>QW-1 closed retroactively</strong> (1/12 backlog items closed + memory documentation).
+<strong>Next</strong>: user-pivot к Sprint-1 (per refactoring master plan).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3806 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Повторный многоагентный анализ перед production: сводка, фактчек и план доработки - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#production" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Повторный многоагентный анализ перед production: сводка, фактчек и план доработки
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Резюме
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Метод и границы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ci-2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Состояние CI и зависимостей на 2026-12-16
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Состояние CI и зависимостей на 2026-12-16">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-ci-head-6da640e04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 CI на HEAD 6da640e04 (проверено главным агентом)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Зависимости
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Сводный реестр
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Сводный реестр">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-helm-raw-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Развёртывание и запуск (helm, raw-манифесты, compose)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Доставка сообщений и workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Безопасность и изоляция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Конфигурация и флаги
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Наблюдаемость и эксплуатация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-cicd-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 CI/CD и supply chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Документация и поддержка человеком
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Архитектура
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Функционал и зрелость
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-2026-12-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10 Находки живого запуска (2026-12-21)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-ci-github-34141ca56-2026-12-21-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11 Первый реальный прогон CI на GitHub (34141ca56, 2026-12-21 — 2026-12-23)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Сквозные корневые причины
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Статистика перепроверки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Статус известных открытых вопросов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Что проверено и работает
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Решения за владельцем
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. План доработки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. План доработки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 1. CI снова становится барьером
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 2. Штатный запуск в кластере
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 3. Не терять сообщения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 4. Минимальные привилегии
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 5. Истинность конфигурации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 6. Эксплуатация и документация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Волна 7. Архитектурный долг (по ADR на пункт)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Что не покрыто и ограничения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="production">Повторный многоагентный анализ перед production: сводка, фактчек и план доработки<a class="headerlink" href="#production" title="Permanent link">&para;</a></h1>
+<p>Дата: 2026-12-16. Ветка <code>master</code>, HEAD <code>6da640e04</code> (дерево чистое, <code>uv.lock</code> не
+изменялся). Документ описывает только анализ: ни одна правка кода, профиля или
+манифеста не вносилась. План в разделе 9 — предложение, исполнение начинается
+после согласования владельцем.</p>
+<h2 id="0">0. Резюме<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Главный факт</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Проект к production не готов. Блокируют не бизнес-логика, а слой развёртывания и доставки: helm-чарт запускает приложение на dev-профиле, воркер workflow сразу выходит, оркестрация workflow в отгружаемой конфигурации не работает, диспетчер outbox тихо теряет события</td>
+<td>разделы 3.1, 3.2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Каждый валидный API-ключ получает роли <code>operator</code> и <code>super_admin</code>; снять это настройкой нельзя. Через эти роли открываются CRUD пользователей, запись DSL-маршрутов с inline-исполнением и панель <code>/admin</code> над базой без аутентификации</td>
+<td>раздел 3.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CI на текущем коммите красный: упали 12 workflow из 14. Девять — на шаге окружения из-за рассинхронизации <code>uv.lock</code></td>
+<td>раздел 2.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Сквозной корень большинства находок — «заявлено, но не подключено»: настройки без читателя, флаги без потребителя, runbook'и без эндпоинтов, дашборды без эмиттеров метрик, гейты, которые не блокируют</td>
+<td>раздел 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Метод: 7 аналитиков с чистым контекстом, затем 7 независимых перепроверщиков. Из 82 находок подтверждено 39, уточнено 43, опровергнуто 0; перепроверчики добавили 36 упущений. 19 пунктов реестра (12 из 21 P0 и 7 P1) дополнительно проверены главным агентом: 17 по коду, 2 — по данным CI и PyPI/OSV</td>
+<td>разделы 1, 5</td>
+</tr>
+</tbody>
+</table>
+<p>Оценки блоков по первым отчётам (шкала 1–10, до перепроверки; приведены как
+ориентир, не как вердикт): документация 3, production-практики 3, читаемость 5,
+архитектура 5, безопасность 5, функционал 6. Перепроверка ни одну оценку не
+повысила: уточнения снимали отдельные преувеличения и добавляли более тяжёлые
+дефекты в тех же блоках.</p>
+<h2 id="1">1. Метод и границы<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><strong>Ступень 1 — анализ.</strong> Семь агентов в режиме «только чтение», по одному на блок:
+документация; читаемость и поддержка человеком; богатство функционала; баги
+безопасности и целостности данных; баги корректности и конкурентности;
+архитектурные нарушения; production-готовность по современным практикам
+(OWASP ASVS/SSDF, SLSA, Google SRE, Twelve-Factor).</p>
+<p><strong>Ступень 2 — перепроверка.</strong> Каждый отчёт передан отдельному агенту с чистым
+контекстом (только путь к файлу). Вердикт на каждую находку: CONFIRMED, PARTLY,
+REFUTED, UNVERIFIABLE; дополнительно — пересчёт чисел, проверка раздела «Что в
+порядке», проверка гипотез и поиск упущений.</p>
+<p><strong>Фактчек главного агента.</strong> То, что агентам недоступно или что входит в верхушку
+реестра: статус CI на HEAD (GitHub API, только чтение), актуальность данных об
+orjson (PyPI, OSV), чтение кода по 17 пунктам (отмечено «лично» в таблицах
+раздела 3; ещё два пункта с этой меткой, F1 и F2, подтверждены данными CI и PyPI/OSV).</p>
+<p><strong>Ограничения.</strong> Репозиторий не изменялся; <code>uv</code>, <code>make</code>, <code>pip</code>, <code>pytest</code> в основном
+дереве не запускались; файлы секретов не читались. Сырые отчёты (14 файлов)
+лежат вне репозитория в <code>/tmp/hardening_logs/analysis_20261216/</code> и не являются
+долговечным артефактом; этот документ — самодостаточная выжимка с доказательствами.</p>
+<p><strong>Отклонения агентов от ограничений (раскрыты сами агентами, на результат не
+влияют):</strong>
+- аналитик по production-практикам открыл два шаблона с <code>secret</code> в имени
+  (<code>deploy/helm/gd-integration-tools/templates/secret.yaml</code>, <code>deploy/k8s/secret.yaml</code>) —
+  это шаблоны с заглушками, не секреты; перепроверщику эти файлы были закрыты;
+- аналитик по документации вызвал <code>create_app()</code> в памяти без lifespan, чтобы
+  собрать таблицу маршрутов; перепроверщик повторил это статически (AST);
+- перепроверщик по функционалу запустил пробу с Presidio, завис и завершил свой
+  процесс; выводы по SSE сделаны статически; он же импортировал модули проекта (все модули <code>src/backend/dsl</code>, <code>TemporalWorkflowBackend</code>, <code>graphql/schema.py</code>);
+- перепроверщик по production-практикам выполнил один <code>git ls-remote</code> (чтение);
+- перепроверщик по архитектуре запускал <code>tools/check_layers.py</code> и импортировал
+  <code>RouteBuilder</code>, <code>dsl.engine.processors</code>, <code>core.tenancy.sqlalchemy_filter</code>
+  (вероятная причина изменения <code>logs/app.log</code>);
+- перепроверщик по безопасности запустил <code>tools/check_auth_coverage.py --strict</code>;
+- перепроверщик по читаемости использовал Python-сниппеты (AST, grep) после
+  <code>source ci_env.sh</code>;
+- аналитик по функционалу запускал сниппеты <code>.venv/bin/python -c</code> с импортом модулей
+  проекта.</p>
+<h2 id="2-ci-2026-12-16">2. Состояние CI и зависимостей на 2026-12-16<a class="headerlink" href="#2-ci-2026-12-16" title="Permanent link">&para;</a></h2>
+<h3 id="21-ci-head-6da640e04">2.1 CI на HEAD <code>6da640e04</code> (проверено главным агентом)<a class="headerlink" href="#21-ci-head-6da640e04" title="Permanent link">&para;</a></h3>
+<p>Коммиты запушены; на коммите 14 запусков, 12 завершились ошибкой. Тезис журнала
+hardening «CI на актуальном SHA не существует, коммиты не запушены» устарел по
+предпосылке — и усугубился по сути.</p>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Итог</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test</code>, <code>lint</code>, <code>type</code>, <code>security</code>, <code>sbom</code>, <code>stubs-drift</code>, <code>integration-services</code>, <code>sprint-health</code>, <code>docs-publish</code></td>
+<td>ошибка</td>
+<td>шаг синхронизации зависимостей: <code>uv sync --locked</code> — «lockfile needs to be updated… removed: icalendar&gt;=5, &lt;8; extra == 'dsl-extras'»</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>ошибка</td>
+<td>сборка образа прошла; <code>Run Trivy image scan</code> — exit 1 при пороге HIGH/CRITICAL; Sign, Verify, Promote пропущены</td>
+</tr>
+<tr>
+<td><code>zap-api</code></td>
+<td>ошибка</td>
+<td>падает всегда: образ <code>zaproxy/zap-stable:2025-01-20</code> не существует, файла <code>.zap/api-rules.yaml</code> в репозитории нет</td>
+</tr>
+<tr>
+<td><code>release-gate</code></td>
+<td>ошибка</td>
+<td>агрегация упавших</td>
+</tr>
+<tr>
+<td><code>perf-gate</code>, <code>api-fuzz</code></td>
+<td>успех</td>
+<td>приложение в job не поднимается — продукт они не проверяют</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22">2.2 Зависимости<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<ul>
+<li>orjson: последняя версия на PyPI — 3.13.0 (2026-10-07). Записи CVE-2026-111182
+  (правка 2026-12-15) и CVE-2026-120506 (правка 2026-12-16) по-прежнему без
+  исправленной версии: «unfixed in upstream orjson as of 3.13.0». Открытый PR
+  dependabot #182 (3.12.0 → 3.13.0) уязвимости не закрывает.</li>
+<li><code>meteorjson</code> 3.13.0 (2026-12-09) — drop-in замена от Trail of Bits, extra <code>orjson</code>.</li>
+<li>filelock 4.2.10 в lock — 30 advisory. <code>make cve-gate</code> красный (34 advisory в двух
+  пакетах) — по локальному прогону в worktree 2026-12-11, в этом раунде не повторялся.</li>
+<li><code>uv.lock</code> рассинхронизирован с <code>pyproject.toml</code>; открыто 7 PR dependabot, у всех
+  9–10 красных проверок.</li>
+</ul>
+<h2 id="3">3. Сводный реестр<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>Приоритеты: <strong>P0</strong> — блокирует запуск либо ведёт к потере данных или компрометации;
+<strong>P1</strong> — обязательно до боевой нагрузки; <strong>P2</strong> — первые месяцы эксплуатации;
+<strong>P3</strong> — долг. В колонке «Проверено»: «лично» — главный агент читал код или
+воспроизводил командой; иначе — вердикт перепроверщика. Источники: ID находок
+первого этапа (BC, BS, FT, DOC, RD, AR, PR) и упущений перепроверщиков (префикс
+K — корректность, S — безопасность, F — функционал, D — документация,
+R — читаемость, A — архитектура, P — production).</p>
+<h3 id="31-helm-raw-compose">3.1 Развёртывание и запуск (helm, raw-манифесты, compose)<a class="headerlink" href="#31-helm-raw-compose" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Helm и raw ConfigMap не задают <code>APP_PROFILE</code> — приложение стартует на dev-профиле (<code>debug_mode: true</code>, <code>ssl_mode: prefer</code>); передаётся только <code>APP_ENV</code>, который читает один legacy-валидатор. В compose-поставке <code>APP_PROFILE: prod</code> есть</td>
+<td>P0</td>
+<td><code>src/backend/core/config/profile.py:63</code>; <code>grep -rn APP_PROFILE deploy/</code> — пусто; <code>deploy/helm/gd-integration-tools/values.yaml:44,80</code></td>
+<td>P-MISS-02</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Воркер workflow запускается без подкоманды <code>run</code> (helm и raw) — процесс сразу выходит; <code>CMD ["run"]</code> образа при явном <code>command</code> отбрасывается</td>
+<td>P0</td>
+<td><code>templates/deployment-worker.yaml:54-57</code>; <code>deploy/k8s/deployment-worker.yaml:66-69</code>; <code>src/backend/infrastructure/workflow/worker.py:362,435-437</code></td>
+<td>P-MISS-01, BC-02</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Оркестрация workflow в prod не работает целиком: адрес Temporal читается из несуществующих полей (<code>localhost:7233</code>), <code>TEMPORAL_*</code> не читает ни один модуль; флаг <code>workflow_use_temporal</code> выключен и не задан ни в одном профиле — воркер Temporal не стартует; фабрика для prod выбирает Temporal и запрещает откат, поэтому <code>invoke_workflow</code>, <code>sub_workflow</code>, <code>cancel_workflow</code> падают; шаг <code>workflow_subprocess</code> гасит сбой и возвращает <code>status: failed</code> с советом снять защиту (что даёт запуск на fake-бэкенде)</td>
+<td>P0</td>
+<td><code>temporal_worker_runtime.py:312-314</code>; <code>core/config/workflow.py:24-33</code>; <code>features/infrastructure.py:401-412</code>; <code>workflow/factory.py:100-110,167-184</code>; <code>processors/workflow/workflow_subprocess.py:79-94,141-162</code></td>
+<td>RD-01, R-MISS-02, R-MISS-03, FT-04</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>NetworkPolicy: нет правила DNS, создаётся всегда (ключ <code>enabled</code> мёртвый), ingress только от <code>ingress-nginx</code> (Prometheus не пройдёт), worker вне селектора, не открыты порты ClickHouse, Mongo, RabbitMQ, SMTP, внешних API</td>
+<td>P0</td>
+<td><code>templates/networkpolicy.yaml:9-40</code></td>
+<td>PR-08</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Ключи включения в values мёртвые (<code>namespace.create</code>, <code>ingress.enabled</code>, <code>pdb.enabled</code>, <code>hpa.*.enabled</code>, <code>serviceAccount.create</code>, <code>migration.*</code>, <code>worker.env.*</code>); шаблон <code>prometheusrule.yaml</code> читает <code>selectorLabels.release</code>, которого в values нет, — включение <code>prometheusRule.enabled=true</code>, по всей видимости, роняет рендер</td>
+<td>P1</td>
+<td><code>values.yaml:4-6,39-41,65-127,160-166</code>; <code>templates/prometheusrule.yaml:26</code></td>
+<td>P-MISS-03</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Миграции: hook только <code>pre-upgrade</code> (первый install проходит без схемы); при занятом локе выход с кодом 0; лок миграций fail-open при недоступном Redis; нет <code>activeDeadlineSeconds</code>; ключи <code>migration.*</code> не используются</td>
+<td>P0</td>
+<td><code>templates/job-migration.yaml:9-14</code>; <code>migrations/env.py:154,166-170</code>; <code>clients/storage/redis_lock.py:84-90</code></td>
+<td>PR-04</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Метрики и пробы: Service и ServiceMonitor указывают порт 9090, который не слушает ни приложение (<code>/metrics</code> на порту приложения), ни воркер (проба-сервер 9100 на loopback, у CLI нет <code>--probes-host</code>); в helm у воркера нет проб; в raw — несуществующие пути <code>/probe/*</code></td>
+<td>P1</td>
+<td><code>templates/service-app.yaml:16-18</code>; <code>templates/servicemonitor.yaml:57-58</code>; <code>workflow/worker_probes.py:79-80</code>; <code>application/monitoring.py:186</code></td>
+<td>PR-02</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Readiness возвращает 503 при ошибке или деградации любого включённого компонента (Redis, БД, S3, ClickHouse, Kafka, клиенты ConnectorRegistry) — сбой одной зависимости выводит из Service все реплики; startupProbe и readinessProbe на одном пути, startupProbe без <code>timeoutSeconds</code>. Liveness не затронута</td>
+<td>P0</td>
+<td><code>plugins/composition/app_factory.py:511-515</code>; <code>health_aggregator.py:212-218</code>; <code>templates/deployment-app.yaml:68-81</code></td>
+<td>PR-01</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>ConfigMap передаёт хосты и порты, но не учётные данные; <code>GD_*_URL</code>, <code>TEMPORAL_*</code> и (кроме legacy-валидатора CORS) <code>APP_ENV</code> приложением не читаются</td>
+<td>P1</td>
+<td><code>core/config/database.py:29,96-108</code>; <code>templates/configmap.yaml:10-29</code></td>
+<td>PR-03</td>
+<td>перепроверка (Secret закрыт правилами)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>compose-prod: Vault в режиме <code>-dev</code>, Kafka PLAINTEXT с репликацией 1, сервис <code>postgres</code> наследует <code>postgres/postgres</code>; нет <code>read_only</code>, <code>cap_drop</code>, <code>no-new-privileges</code></td>
+<td>P1</td>
+<td><code>ops/compose/docker-compose.prod.yml:76-79,191-193</code>; <code>ops/compose/docker-compose.yml:134-135</code></td>
+<td>P (вне лимита)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>PDB один на app и worker; токен ServiceAccount монтируется без необходимости; HTTP-запросам на drain остаётся около 15 с</td>
+<td>P2</td>
+<td><code>templates/pdb.yaml:9-12</code>; <code>templates/deployment-app.yaml:36,104-106</code></td>
+<td>PR-11</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-workflow">3.2 Доставка сообщений и workflow<a class="headerlink" href="#32-workflow" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Диспетчер outbox (путь по умолчанию, <code>outbox.enabled: true</code>) навсегда оставляет захваченные строки в <code>processing</code>: повторно выбираются только <code>pending</code>; при остановке посреди пакета, при исчерпании попыток и уходе в DLQ статус не меняется и ничего не освобождает; сброс зависших строк подключён только в legacy-режиме; монитор считает только <code>pending</code>; ошибка <code>mark_sent</code> обрывает весь пакет</td>
+<td>P0</td>
+<td><code>repositories/outbox.py:302-321,489-495</code>; <code>messaging/outbox/dispatcher.py:279-283,319-327,345-346</code>; <code>workflow/outbox_worker.py:132-140</code>; <code>lifecycle/shutdown.py:55-58,250</code></td>
+<td>BC-01</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Outbox-DLQ пишет запись без ссылки на строку и топик (<code>outbox:unknown</code>, NULL); у <code>dlq_inbox</code> нет читателей и replay</td>
+<td>P0</td>
+<td><code>messaging/outbox/lifecycle.py:154-170</code>; <code>core/messaging/outbox.py:73-88</code></td>
+<td>K-MISS-01</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>MQ-консьюмеры глотают любое исключение и подтверждают сообщение; DLQ writer не подключён в composition root — команды DSL из RabbitMQ/Redis при сбое обработки теряются</td>
+<td>P0</td>
+<td><code>entrypoints/stream/subscribers.py:36-98</code>; <code>entrypoints/stream/_dlq_helper.py:67-81</code></td>
+<td>K-MISS-02</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B4</td>
+<td><code>WebhookScheduler.schedule</code> не регистрирует задание ни в одном планировщике: API возвращает 201, отложенные и периодические webhook'и не отправляются никогда</td>
+<td>P0</td>
+<td><code>services/ops/webhook_scheduler.py:54-89</code>; <code>endpoints/webhook_scheduler.py:111-118</code></td>
+<td>K-MISS-03</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Лидер планировщика: при потере лока scheduler не останавливается (два лидера, дубли заданий); достаточно одного сбойного heartbeat; при недоступном Redis лок «получают» все инстансы</td>
+<td>P0</td>
+<td><code>setup_infra/scheduler_leader.py:82-92,141-155,194-200</code>; <code>redis_lock.py:114-121</code></td>
+<td>BC-03, P-MISS-04</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>pg-runner: потеря lease во время шага не останавливает шаг и не блокирует запись (нет fencing); catch-all переводит в терминальный <code>failed</code> любые ошибки, в том числе до первого effect; LISTEN-соединение не переподключается, <code>/readyz</code> остаётся 200; полный snapshot на каждом шаге и перечитывание всего журнала; бюджет graceful shutdown 30 с меньше таймаута шага 300 с</td>
+<td>P1</td>
+<td><code>workflow/runner.py:398-422,479-505,1072-1102,1141-1175</code>; <code>worker.py:306,315</code></td>
+<td>BC-04…06, 09, 12</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>Temporal: компилятор не использует patching, Worker Versioning выключен — изменение DSL-декларации ломает replay выполняющихся workflow; activity без явной retry policy (уверенность перепроверщика средняя: поведение сервера Temporal в коде проекта не проверялось)</td>
+<td>P1</td>
+<td><code>dsl/workflow/compiler/emitter.py:109-125,161-183</code>; <code>workflow/temporal_client.py:72</code>; <code>step_compilers/_retry.py:25-49</code></td>
+<td>K-MISS-04, K-MISS-05</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>Webhook: подписки только in-memory (<code>RedisWebhookRegistry</code> не подключён), доставка без retry и DLQ; inline-HMAC в handler мёртв и использует схему, несовместимую с собственным middleware; без <code>webhook_signature_secrets</code> все <code>/webhooks/*</code> в prod отвечают 503 вопреки docstring</td>
+<td>P1</td>
+<td><code>entrypoints/webhook/registry.py:37-42</code>; <code>webhook/handler.py:171-185,254-262</code>; <code>core/config/security.py:279,289</code></td>
+<td>FT-02 (уточнена), F-MISS-03</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B9</td>
+<td>Глобальный <code>TimeoutMiddleware</code> обрывает любой стриминг через 20 с (30 с в prod) и нарушает протокол (второй <code>http.response.start</code> после начатого ответа) — SSE и поток токенов LLM дольше не работают</td>
+<td>P1</td>
+<td><code>middlewares/timeout.py:143-151,210-226</code>; <code>config_profiles/base.yml:59</code>, <code>prod.yml:62</code></td>
+<td>F-MISS-01</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>Идемпотентность по <code>Idempotency-Key</code> при недоступном Redis fail-open (защита от дублей исчезает именно при сбоях); тело и статус ответа пишутся двумя ключами; метрики degraded нет</td>
+<td>P1</td>
+<td><code>middlewares/idempotency.py:132-135,217-232</code></td>
+<td>BC-10</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B11</td>
+<td>HTTP circuit breaker: неограниченный словарь по сырому path; путь через реестр глотает исключения, считает 5xx успехом и не восстанавливается (флаг выключен)</td>
+<td>P2</td>
+<td><code>middlewares/circuit_breaker.py:325-334,353-393</code>; <code>core/resilience/breaker_policy_adapter.py:101-176</code></td>
+<td>BC-07</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>B12</td>
+<td>Outbox: последовательные inline-ретраи блокируют пакет — короткий сбой брокера отправляет в DLQ до всего batch на реплику</td>
+<td>P1</td>
+<td><code>dispatcher.py:293-323,369</code>; <code>core/config/services/outbox.py:82-99</code></td>
+<td>BC-08</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33">3.3 Безопасность и изоляция<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Каждый валидный API-ключ получает роли <code>operator</code> и <code>super_admin</code>; пустой <code>SEC_API_KEY_ADMIN_ROLES</code> возвращается к прежнему списку, то есть снять роли настройкой нельзя; при недоступности настроек — тот же список (fail-open); проверка ключа — синхронный Argon2 в event loop со сканированием всех ключей на каждую неверную попытку</td>
+<td>P0</td>
+<td><code>core/config/security.py:238-247</code>; <code>core/auth/auth_selector.py:66</code>; <code>core/auth/admin_roles.py:111-126</code></td>
+<td>BS-03</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>CRUD пользователей доступен по одному факту валидности API-ключа (создание, смена <code>username</code>/<code>password</code>, удаление)</td>
+<td>P0</td>
+<td><code>entrypoints/api/v1/endpoints/users.py:36</code>; <code>entrypoints/api/dependencies/auth.py:28-50</code></td>
+<td>S-MISS-03</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Роль OPERATOR (есть у каждого ключа) позволяет сохранять DSL-маршруты и исполнять inline-DSL; <code>/dsl/execute-registered</code> исполняет маршрут напрямую, в обход его политики прав (<code>pipeline.security</code> проверяется только в <code>DslService.dispatch</code>)</td>
+<td>P0</td>
+<td><code>endpoints/dsl_routes.py:257-267</code>; <code>endpoints/dsl_console.py:241-242</code></td>
+<td>S-MISS-04</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C4</td>
+<td><code>/api/v1/import/*</code> доступен любому аутентифицированному: <code>bulk-objects</code> исполняет любой зарегистрированный маршрут в обход политики прав; <code>openapi</code>/<code>postman</code> пишут включённую конфигурацию коннектора и перезаписывают реестр actions-заглушек (dispatch не выполняется)</td>
+<td>P0</td>
+<td><code>endpoints/imports.py:34,145,204,261,329-334,361</code></td>
+<td>BS-01</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Панель <code>/admin</code> (sqladmin над таблицами users, orders, orderkinds, files) без собственного провайдера аутентификации и без проверки роли; в prod <code>admin_enabled: true</code></td>
+<td>P0</td>
+<td><code>utilities/admin_panel/setup_admin.py:44</code>; <code>config_profiles/prod.yml:25</code></td>
+<td>S-MISS-01</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Guard сырого SQL, заявленный fail-closed, пропускает <code>tenant_id &lt;&gt; 'x'</code>, <code>!=</code>, <code>= 'x' OR 1=1</code> и предикат на другой таблице: регулярное выражение одинаково принимает <code>=</code>, <code>&lt;&gt;</code>, <code>!=</code>. Подключён в event-listener и в шаг DSL для произвольного SQL. Ограничение: защита второго уровня, при включённом RLS база смягчает</td>
+<td>P1</td>
+<td><code>core/tenancy/sqlalchemy_filter.py:310-312,646-665</code>; <code>processors/components/databasequeryprocessor.py:225-227</code></td>
+<td>A-MISS-01</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Auto-actions: права проверяются только при явной декларации (иначе allow); роль <code>read_only</code> получает <code>role:admin</code>; <code>resolved_by</code> в HITL берётся из тела запроса</td>
+<td>P1</td>
+<td><code>dsl/commands/action_registry.py:118-160</code>; <code>api/generator/auto_register.py:274-296</code>; <code>endpoints/hitl.py:193-196</code></td>
+<td>S-MISS-06</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>WAF/SSRF: <code>strict=True</code> с пустым allowlist разрешает всё (против docstring); при недоступном конфиге — разрешающая политика; резолва DNS нет; allowlist в prod сам содержит внутренние хосты (<code>clickhouse</code>, <code>jupyterhub</code>); фрагмент ответа отражается в тексте 400</td>
+<td>P1</td>
+<td><code>core/net/waf.py:190</code>; <code>core/net/outbound_http.py:63,77</code>; <code>core/net/url_guard.py:315-328</code>; <code>config_profiles/prod.yml:271-272</code></td>
+<td>BS-02</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Сессии JWT нельзя отозвать: у login-токенов нет <code>jti</code>, blacklist выключен по умолчанию, endpoint'а logout нет, механизмы отзыва в <code>decode</code> никем не вызываются; step-up подписан тем же секретом и имеет захардкоженный fallback-ключ</td>
+<td>P1</td>
+<td><code>core/auth/jwt_backend.py:98</code>; <code>core/config/security.py:128</code>; <code>middlewares/login_step_up.py:67-81</code></td>
+<td>BS-06</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Client IP определяется несовместимо: rate-limit входа доверяет <code>X-Forwarded-For</code> (обходится заголовком), admin-allowlist смотрит только peer IP (в prod — loopback); механизма доверенного прокси нет</td>
+<td>P1</td>
+<td><code>middlewares/login_step_up.py:167-174,280</code>; <code>dependencies/login_ratelimit.py:94-97</code>; <code>middlewares/admin_ip.py:72-73</code></td>
+<td>BS-04</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>PII в потоках: <code>_safe_sanitize</code> fail-open всегда; флаг <code>pii_streaming_fail_closed</code> по умолчанию выключен и отсутствует в профилях; AI-стрим идёт без редактирования</td>
+<td>P1</td>
+<td><code>security/pii_streaming.py:140-175</code>; <code>features/security.py:42-54</code>; <code>endpoints/ai_stream.py</code></td>
+<td>FT-03 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C12</td>
+<td><code>RestrictedUnpickler</code> разрешает <code>builtins</code> и блокирует только шесть имён (<code>getattr</code>, <code>open</code> проходят); формат pickle доступен из DSL</td>
+<td>P1</td>
+<td><code>core/security/restricted_unpickler.py:45-64,88-117</code></td>
+<td>S-MISS-05</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>WebSocket не биндит tenant: для маршрутов с ORM-шагами без <code>tenant_aware</code> и без политики прав principal работает без фильтра</td>
+<td>P2</td>
+<td><code>entrypoints/websocket/ws_handler.py</code>; <code>sqlalchemy_filter.py:893-895</code></td>
+<td>BS-07 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>C14</td>
+<td>Гейт <code>check_auth_coverage.py --strict</code> на HEAD выходит с кодом 1 (18 строк, часть — ложные: router-level <code>dependencies</code> не распознаются) — барьером не является</td>
+<td>P1</td>
+<td><code>tools/check_auth_coverage.py:240-296</code></td>
+<td>S-MISS-02</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>C15</td>
+<td>Прочее: <code>AuthValidateProcessor</code> при <code>required=True</code> без <code>request</code> молча пропускает; тело POST логируется в base/dev (пароль логина в открытом виде, уровень debug); <code>ShellExecProcessor</code> проверяет только <code>argv[0]</code>; <code>audit_log</code> буферизует тело до аутентификации; <code>RpaPolicyMiddleware</code> защищает префикс без HTTP-роутов</td>
+<td>P2</td>
+<td><code>processors/security.py:124,133-137</code>; <code>middlewares/request_log.py:89,181</code>; <code>rpa/system.py:97-111</code>; <code>middlewares/audit_log.py:81-90</code></td>
+<td>BS-09, BS-11, гипотезы 7, 8, 11 отчёта BS</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<p>Проверено и признано работающим: глобальный HTTP-guard; tenant-разрешение
+fail-closed на заголовках; ORM tenant-фильтр и RLS-скоуп; JWT с whitelist
+алгоритмов; Argon2id для ключей; HMAC для webhook'ов с окном 300 с; CSRF
+double-submit; defusedxml везде; параметризованный SQL; <code>SandboxedEnvironment</code>
+для шаблонов DSL; security headers; restricted Pod SecurityContext; подпись и
+верификация образа в конвейере (на HEAD шаги пропущены из-за Trivy); hash-chain аудита.</p>
+<h3 id="34">3.4 Конфигурация и флаги<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>У 175 из 365 булевых настроек описание говорит «default-OFF» при <code>default=True</code> (среди них <code>inbox_fail_closed</code>, <code>rls_postgres_enforce</code>, <code>routes_capability_gate_strict</code>, <code>clamav_enabled</code>); обратных расхождений 0; docstring <code>FeatureFlags</code> обещает «все default-OFF» при 226 из 262 включённых</td>
+<td>P1</td>
+<td><code>core/config/services/outbox.py:45-51</code>; <code>core/config/waf.py:60-64</code>; <code>features/__init__.py:123</code></td>
+<td>RD-03</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>До 127 из 262 feature-флагов не имеют потребителя, в том числе с security-семантикой (<code>auth_mtls_client</code>, <code>workflow_mtls_enabled</code>, <code>vault_rotation_enabled</code>, <code>dlq_replay_rbac</code>, <code>cdc_enabled</code>); runbook по mTLS советует включить нерабочий флаг</td>
+<td>P1</td>
+<td><code>features/auth.py:18-20</code>; <code>docs/runbooks/temporal-mtls-rotation.md:42</code>; <code>core/cdc/registry.py:32</code></td>
+<td>RD-02 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>227 полей настроек без читателя; 113 прямых <code>os.getenv</code> вне <code>core/config</code> в 67 файлах; <code>cb_failure_threshold</code>, <code>cb_recovery_seconds</code> задаются в профиле впустую</td>
+<td>P2</td>
+<td><code>core/config/integration_base.py:254,262</code>; <code>services/llm.py:72,77</code>; <code>config_profiles/base.yml:885-886</code></td>
+<td>RD-07</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Валидатор профиля <code>validate_profile_config</code> (включая проверки CRITICAL для prod) на старте приложения не вызывается — только из тестов и ручной команды <code>manage.py</code></td>
+<td>P1</td>
+<td><code>core/config/validator/profile_merge.py</code>; <code>manage.py:475</code>; в <code>src</code> вызовов нет</td>
+<td>RD-08</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Настройки-фантомы: <code>graphql_settings.max_query_depth/max_query_complexity/query_timeout_s</code> не используются; <code>grpc.max_message_size_bytes</code> не используется; <code>MCP__HTTP_ENABLED</code> из README не работает (нужно <code>MCP_HTTP_ENABLED</code>)</td>
+<td>P2</td>
+<td><code>core/config/services/graphql.py:29-32</code>; <code>core/config/services/queue.py:255</code>; <code>README.md:140</code></td>
+<td>FT-05, FT-10, DOC-06</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Старт «best-effort»: 113 из 133 широких <code>except</code> в composition root гасят сбой; <code>/ready</code> не видит деградации старта (workflow-рантайм, загрузчики, <code>register_app_state</code>)</td>
+<td>P1</td>
+<td><code>plugins/composition/lifecycle/startup.py:83</code>; <code>setup_infra/health.py:216-222</code></td>
+<td>RD-05 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35">3.5 Наблюдаемость и эксплуатация<a class="headerlink" href="#35" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Дашборды и runbook по DLQ построены на метриках без эмиттеров (<code>dlq_depth</code>, <code>dlq_writes_total</code>, <code>dlq_replay_total</code>, <code>outbox_*_total</code>); зарегистрирована только <code>queue_dlq_depth</code> — рост очереди недоставленных сообщений не виден</td>
+<td>P0</td>
+<td><code>observability/grafana/dlq_per_transport.json</code>, <code>outbox_dlq_depth.json</code>; <code>observability/metrics.py:183</code></td>
+<td>D-MISS-01</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>SLO-алерты не поставляются: <code>slo_burn.yaml</code> только ручным копированием; recording rule фильтрует по метке <code>status</code>, тогда как метрика объявлена с <code>status_code</code>; имена алертов в runbook'ах не совпадают с правилами; <code>prometheusRule.enabled: false</code></td>
+<td>P1</td>
+<td><code>observability/alerts/slo_burn.yaml:18</code>; <code>ops/prometheus/rules/…recording-rules.yaml:64-67</code>; <code>application/monitoring.py:27</code></td>
+<td>PR-06</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Backup/restore: CronJob'а нет ни в чарте, ни в compose; <code>backup_pg.sh</code> выходит с кодом 0 без выгрузки; каталог не смонтирован при read-only ФС; runbook ссылается на несуществующие скрипты; restore только в <code>_restore</code> и без GRANT. RPO ≤ 1 ч / RTO ≤ 30 мин ничем не обеспечены</td>
+<td>P0</td>
+<td><code>ops/backup/backup_pg.sh:65-74</code>; <code>docs/runbooks/disaster_recovery.md:4,50,80,150-151</code></td>
+<td>P-MISS-05, DOC-09</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>HPA воркера смотрит на внешнюю метрику без источника — масштабирование не происходит никогда</td>
+<td>P1</td>
+<td><code>templates/hpa-worker.yaml:15-24</code></td>
+<td>P-MISS-04</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Ответы 401/403/503/504 формируются 27 middleware, стоящими внутри request-id, — клиент не может назвать идентификатор запроса, аудит пишет <code>n/a</code>; имена слоёв в docstring инвертированы относительно фактического порядка</td>
+<td>P1</td>
+<td><code>middlewares/setup_middlewares.py:29-31</code>; <code>middlewares/registry.py:75-84</code>; <code>middlewares/auth_required.py:216-232</code></td>
+<td>RD-04</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Сбои фоновых задач логируются без stack trace</td>
+<td>P2</td>
+<td><code>core/utils/task_registry.py:124-131</code>; <code>dispatcher.py:258-261</code></td>
+<td>BC-11</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36-cicd-supply-chain">3.6 CI/CD и supply chain<a class="headerlink" href="#36-cicd-supply-chain" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>uv.lock</code> рассинхронизирован с <code>pyproject.toml</code> — 9 workflow падают на шаге окружения</td>
+<td>P0</td>
+<td>раздел 2.1</td>
+<td>—</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>orjson 3.12.0 — критические CVE без исправленной версии; filelock 4.2.10 — 30 advisory; <code>image</code> падает на Trivy (порог HIGH/CRITICAL)</td>
+<td>P0</td>
+<td>раздел 2.2</td>
+<td>—</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Семь шагов <code>lint.yml</code> (все DSL-гейты, кардинальность метрик, долг флагов) стоят с <code>continue-on-error: true</code> — merge не блокируют</td>
+<td>P1</td>
+<td><code>.github/workflows/lint.yml:202-207,320-347</code></td>
+<td>F-MISS-02</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>integration-services.yml</code> не входит в <code>REQUIRED</code>, запускается по фильтру путей, без <code>merge_group</code>; живые testcontainers-тесты Kafka/RabbitMQ всегда skip — <code>pika</code> и <code>kafka-python</code> не объявлены; Oracle-тест skip с моком; chaos-тесты для брокеров — тавтология <code>X or not X</code></td>
+<td>P1</td>
+<td><code>.github/workflows/release-gate.yml:109-117</code>; <code>tests/integration/test_testcontainers_smoke.py:95-186</code></td>
+<td>PR-05, FT-01, F-MISS-05</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>F5</td>
+<td><code>zap-api</code> падает всегда; <code>perf-gate</code> и <code>api-fuzz</code> не проверяют продукт; <code>perf.yml</code> запускает несуществующие <code>manage.py serve</code> и ждёт <code>/api/v1/health</code>; baseline <code>.baselines/perf.json</code> — заглушка</td>
+<td>P1</td>
+<td><code>.github/workflows/zap.yml:45</code>; <code>perf.yml:46,49</code>; <code>.baselines/perf.json:5,11</code></td>
+<td>PR-07</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Релизный путь не проходил ни разу: тегов <code>v*.*.*</code> нет; chart 1.0.0 при пакете 0.20.0; Trivy блокирует Sign/Verify/Promote</td>
+<td>P1</td>
+<td><code>Chart.yaml:7-8</code>; <code>values.yaml:10</code>; <code>pyproject.toml:3</code></td>
+<td>PR-09</td>
+<td>лично</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Карантин flaky-тестов просрочен (12 <code>expires</code> в прошлом) и чекер нигде не вызывается; SKIPPED в mutation-гейте даёт зелёный job; глобального <code>--timeout</code> нет</td>
+<td>P2</td>
+<td><code>tools/checks/flaky_allowlist.toml:35-62</code>; <code>lint.yml:417-440</code></td>
+<td>PR-10</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>GitHub Actions закреплены по тегам, а не по SHA (в конвейере с правами <code>packages: write</code>); dependabot без экосистемы <code>docker</code></td>
+<td>P2</td>
+<td><code>grep -rE "uses: .*@[0-9a-f]{40}" .github/</code> — пусто</td>
+<td>P (чеклист)</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="37">3.7 Документация и поддержка человеком<a class="headerlink" href="#37" title="Permanent link">&para;</a></h3>
+<p>Из 31 проверяемого утверждения в документации верно 15 (48 %), неверно 13,
+устарело 3; почти все неверные — то, что человек копирует: маршруты, команды, имена.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Аварийные runbook'и опираются на несуществующее: не менее 18 эндпоинтов (<code>/api/v1/admin/dlq*</code>, <code>feature-flags/disable</code>, <code>system/info</code>, <code>api-keys/{id}/revoke</code>), 10 make-целей (<code>freeze-tenant</code>, <code>security-review</code>, <code>test-e2e</code>), 5 файлов, метрики. Замена «на <code>/api/v1/auto/replay.*</code>» неверна — это in-memory буфер, а не DLQ</td>
+<td>P1</td>
+<td><code>docs/runbooks/feature-flag-kill-switch.md:55,61,79</code>; <code>docs/runbooks/dlq-replay.md:25,39</code></td>
+<td>DOC-01</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Про DLQ/replay workflow документы противоречат коду: <code>docs/workflows/index.md</code> и <code>dlq-replay.md</code> отрицают переигровку шага, HITL-runbook описывает её верно; код реализует ADR-0408; ADR-0403 без пометки о замене; docstring <code>pg_runner_backend.py:47,116</code> устарел и воспроизводит ошибку</td>
+<td>P1</td>
+<td><code>docs/workflows/index.md:448-463</code>; <code>workflow/pg_runner_backend.py:284-314</code></td>
+<td>DOC-02</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>README ведёт на несуществующие <code>POST /api/v1/dsl/dispatch</code> и <code>POST /api/v1/orders/</code>; smoke-проверка <code>tools/probe_smoke.py:134-135</code> проходит на несуществующих путях (401 приходит до маршрутизации)</td>
+<td>P1</td>
+<td><code>README.md:145,389,410-415</code></td>
+<td>DOC-03</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Туториалы 00/01/02 и CONTRIBUTING: <code>manage.py serve</code>, <code>GET /api/v1/health</code>, <code>make test</code>, <code>make test-cov</code> не существуют; <code>make new-service</code> пишет в каталоги <code>src/services/</code>…, которых нет; <code>manifest_v11</code> отсутствует</td>
+<td>P1</td>
+<td><code>docs/tutorials/00_getting_started.md:30,34-35</code>; <code>tools/codegen_service.py:76-83</code>; <code>CONTRIBUTING.md:36-42</code></td>
+<td>DOC-05</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Kill switch: <code>POST /admin/feature-flags/toggle</code> меняет состояние одного процесса (в поде 4 worker'а, состояние теряется при рестарте); распространение через Redis есть только для другого переключателя; 4 из 7 «критических» флагов в таблице не существуют</td>
+<td>P1</td>
+<td><code>core/state/runtime.py:12</code>; <code>values.yaml:58</code>; <code>endpoints/admin_feature_flags.py:47-64</code></td>
+<td>DOC-04 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Backup/DR: расписания нет, отметки о выполненной DR-проверке (restore) в runbook нет (см. E3)</td>
+<td>P0</td>
+<td><code>docs/runbooks/disaster_recovery.md:154</code></td>
+<td>DOC-09</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Admin-API плагинов всегда отдаёт демонстрационные данные — реестр не подключён, признака mock в ответе нет</td>
+<td>P1</td>
+<td><code>endpoints/admin_plugins/helpers.py:42-66</code>; <code>endpoints.py:53-70</code></td>
+<td>R-MISS-01</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Индекс ADR: 241 слот из 397; генератор матчит только <code>ADR-NNNN —</code> (тире), 159 файлов с двоеточием выпадают; статусы Superseded не проставлены</td>
+<td>P2</td>
+<td><code>docs/adr/INDEX.md</code>; <code>tools/generate_adr_index.py:26</code></td>
+<td>DOC-08 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Сайт документации: 777 из 1133 страниц недостижимы из навигации, но публикуются; пять разделов навигации — заглушки с остатком shell-команды в заголовке</td>
+<td>P2</td>
+<td><code>mkdocs.yml:21-26,76-85</code>; <code>docs/security/index.md</code></td>
+<td>DOC-11, D-MISS-05</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G10</td>
+<td><code>routes/README.md</code>: несуществующие <code>/api/v1/demo/echo</code>, <code>/api/v1/demo/health</code>, 4 битые ссылки; <code>source:</code> в YAML не подключает HTTP-путь</td>
+<td>P2</td>
+<td><code>routes/README.md:6,37-48</code></td>
+<td>RD-06</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>Сложность: <code>_load_one</code> 243 и 254 строки, <code>_patch_rpc_methods</code> 286, <code>_register_pools_in_unified_manager</code> 320; <code>FormatConvertProcessor.__init__</code> — 17 параметров</td>
+<td>P2</td>
+<td><code>services/routes/loader.py:278</code>; <code>entrypoints/grpc/grpc_server/__init__.py:38</code></td>
+<td>RD-09</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>Тесты держатся на 13 autouse-сбросах глобального состояния; 7 констант вида <code>EXPECTED_*_FIELD_COUNT</code> (на HEAD; перепроверщик насчитал 6 — седьмая записана в скобках); рэтчет координат процесса смотрит только <code>*.py</code> (93 упоминания в toml/yaml/md/json/sh внутри сканируемых корней, 35 в <code>ops/</code>)</td>
+<td>P2</td>
+<td><code>tests/unit/conftest.py</code>; <code>tests/unit/test_history_marker_ratchet.py:118-122</code></td>
+<td>RD-10, RD-11</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>Параметры приняты и игнорируются: <code>.variable(key, default)</code>, <code>should_allow(route, policy)</code>, <code>TenantSLO.for_tenant(tenant_id)</code></td>
+<td>P2</td>
+<td><code>dsl/builders/variable_mixin.py:38-57</code>; <code>breaker_policy_adapter.py:170-175</code></td>
+<td>R-MISS-04</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="38">3.8 Архитектура<a class="headerlink" href="#38" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Ядро не domain-agnostic: банковский домен в <code>src/backend</code> (<code>ai_banking</code>, <code>services/integrations/{skb,dadata}.py</code>…), composition root импортирует три reference-плагина <code>core_entities</code> (orders, users, orderkinds); параллельно в <code>extensions/</code> плагины <code>credit_pipeline</code>, <code>skb</code>, <code>dadata</code> уже есть, клиент СКБ продублирован</td>
+<td>P2</td>
+<td><code>dsl/engine/processors/ai_banking/credit.py:1</code>; <code>plugins/composition/service_setup.py:254-258</code></td>
+<td>AR-01 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H2</td>
+<td><code>core</code> зависит от 64 нижележащих модулей: 56 в allowlist (58 записей), 7 в исключениях, 1 невидима гейту; пределы рэтчета 167/250 при долге 58</td>
+<td>P2</td>
+<td><code>tools/check_layers_allowlist.txt</code>; <code>tests/unit/test_layer_violations_count.py:30,33</code></td>
+<td>AR-03</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Гейт слоёв не проверяет <code>ast.Import</code> (каждый <code>import src.backend.x</code> пропускается); шесть корней (<code>sdk</code>, <code>cli</code>, <code>ai</code>, …) вне матрицы</td>
+<td>P2</td>
+<td><code>tools/check_layers.py:273-278,219-221</code></td>
+<td>AR-04</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H4</td>
+<td><code>RouteBuilder</code>: 37 прямых баз, MRO 83, 467 методов, 12 публичных коллизий имён (по уточнённой формулировке перепроверщика — 11 реальных, с разными сигнатурами)</td>
+<td>P2</td>
+<td><code>dsl/builders/base/__init__.py:96-134</code></td>
+<td>AR-06 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>145 классов исключений вне таксономии <code>BaseError</code> — теряется детерминированный маппинг кодов</td>
+<td>P2</td>
+<td><code>core/errors.py</code>; <code>infrastructure/registry.py:63,67</code></td>
+<td>AR-08</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>Процессоры, зарегистрированные плагином, недоступны из YAML-маршрутов; <code>.routing_slip()</code> передаёт процессору реестр с несовместимым контрактом; capability <code>processor.override</code> нигде не проверяется; у <code>EventBusFacade</code> и фасада СКБ проверка capability не подключена</td>
+<td>P2</td>
+<td><code>dsl/yaml_loader/build.py:131-158,414-428</code>; <code>dsl/builders/eip/routing.py:149-160</code>; <code>core/messaging/eventbus/facade.py:14-15</code></td>
+<td>A-MISS-02, A-MISS-03, A-MISS-05, AR-02</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H7</td>
+<td><code>temporalio</code> импортируется в 9 файлах <code>dsl</code> вне слоя workflow; фактический путь регистрации процессоров — deprecated-реестр</td>
+<td>P3</td>
+<td><code>dsl/workflow/compiler/emitter.py</code>; <code>dsl/engine/plugin_registry.py:37-41</code></td>
+<td>AR-09</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>Два пакета testkit, два pytest11 entry-point, коллизии фикстур <code>har_recorder</code>, <code>har_cassette_path</code></td>
+<td>P3</td>
+<td><code>pyproject.toml:796-798</code></td>
+<td>AR-10</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>Admin-API плагинов читает <code>app.state.plugin_loader_v1</code>, который никто не устанавливает; <code>helpers.py:121</code> импортирует <code>src.backend.main</code>, где на уровне модуля создаётся приложение</td>
+<td>P2</td>
+<td><code>endpoints/admin_plugins/helpers.py:121-123</code>; <code>endpoints/plugin_inventory.py:43</code></td>
+<td>A-MISS-04</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="39">3.9 Функционал и зрелость<a class="headerlink" href="#39" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Источники</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>Шлюзы Tier-A (Oracle, RabbitMQ, Kafka, S3/MinIO) не проверяются на живых системах ни в обязательном, ни в необязательном CI</td>
+<td>P1</td>
+<td>см. F4</td>
+<td>FT-01 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>153 из ~421 процессора наследуют <code>to_spec → None</code>; <code>Pipeline.to_dict</code> молча теряет их с warning (известно с 2026-12-01); <code>docs/dsl/index.md</code> обещает несуществующие <code>route.invoke_llm()</code>, <code>route.from_db()</code>, категорию <code>calendar_ics</code></td>
+<td>P2</td>
+<td><code>dsl/engine/processors/base.py:594-602</code>; <code>dsl/engine/pipeline.py:151-173</code>; <code>docs/dsl/index.md:35,42-43,54,89</code></td>
+<td>FT-08 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>MQTT-вход не стартует (handler создаётся, <code>start()</code> не вызывается); <code>entrypoints/scheduler</code> и <code>ImapMonitor</code> — legacy без потребителей; входящая почта работает через <code>EmailSource</code></td>
+<td>P3</td>
+<td><code>plugins/composition/di.py:246</code>; <code>entrypoints/mqtt/mqtt_handler.py:50-53</code></td>
+<td>FT-06 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>MCP выключен во всех YAML-профилях и в helm (G7 в <code>PROD_READINESS_GAPS.md</code>); README называет неверное имя переменной</td>
+<td>P3</td>
+<td><code>config_profiles/base.yml:712-715</code></td>
+<td>FT-07 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>I5</td>
+<td>GraphQL: hand-written схема мертва (классы без декораторов), <code>/api/v1/graphql</code> строится только из actions с graphql-транспортом — таких нет</td>
+<td>P3</td>
+<td><code>entrypoints/graphql/schema.py:134,197</code></td>
+<td>FT-05 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+<tr>
+<td>I6</td>
+<td>Портал: 9 страниц показывают «endpoint не реализован» по ADR-0425, включая операторские (очереди брокеров, деградация, RLS-инспекция)</td>
+<td>P3</td>
+<td><code>src/frontend/streamlit_app/pages/67_Задачи.py:45-47</code></td>
+<td>FT-09 (уточнена)</td>
+<td>перепроверка</td>
+</tr>
+</tbody>
+</table>
+<h3 id="310-2026-12-21">3.10 Находки живого запуска (2026-12-21)<a class="headerlink" href="#310-2026-12-21" title="Permanent link">&para;</a></h3>
+<p>Найдены при первом запуске приложения в CI-профиле (<code>tools/checks/ci_app.py</code>),
+вне реестра первого раунда. «Состояние» — на дату проверки.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Находка</th>
+<th>Приор.</th>
+<th>Доказательство</th>
+<th>Состояние</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>SIGTERM не останавливал приложение ни под uvicorn, ни под granian: хук lifespan подменял обработчик сервера; воркеры granian убивались по таймауту без drain и lifespan shutdown</td>
+<td>P0</td>
+<td>замер на <code>dev_light</code>: 4 конфигурации — нет выхода за 30 с, после правки 0,2–2,9 с; ADR-0458</td>
+<td>исправлено (<code>5f6ae35dc</code>)</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>Писатель лог-синка создавал event loop на каждую sync-запись; на DEBUG создание loop само пишется в лог — самоподдерживающийся цикл: около 350 loop/с на простое, старт 21–35 с</td>
+<td>P1</td>
+<td>замер: 7985 записей «Using selector» за 25 с → 2; старт 3–8 с</td>
+<td>исправлено (<code>4238e531c</code>)</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>Оба маскеровщика ответов (<code>DataMaskingMiddleware</code> — всегда, <code>PIIMaskingResponseMiddleware</code> — флагом) переписывают все JSON-тела; PHONE, INN и CARD срабатывали внутри UUID и trace-id: портилось 17–21% идентификаторов, <code>error_id</code> в каждом пятом ответе 401</td>
+<td>P0</td>
+<td><code>core/security/pii_patterns.py</code>; выборка 3000 UUID: 0 после правки</td>
+<td>паттерны исправлены (<code>a9540189c</code>); цена — значение, приклеенное дефисом к слову («NDFL-7707083893»), больше не маскируется ни в ответах, ни в логах; эвристика фамилий («Логистический» → «***») и сама политика сплошного маскирования — решение 10</td>
+</tr>
+<tr>
+<td>J4</td>
+<td>Гейт фаззинга был ложнозелёным: <code>--exitfirst</code> удалён в schemathesis 4.x (команда падала), разбор консольного вывода не видел нарушений, allowlist сравнивал число записей, а не совпадения</td>
+<td>P1</td>
+<td><code>tools/api_fuzz_runner.py</code>; живой прогон: exit 0 при коде schemathesis 1</td>
+<td>исправлено (<code>d54f9c016</code>): JSON-отчёт, fail-closed, allowlist по <code>check</code> и <code>endpoint</code></td>
+</tr>
+<tr>
+<td>J5</td>
+<td>401 не соответствовал объявленной схеме (нет <code>code</code>); необъявленный метод на публичных GET-путях давал 403 от CSRF вместо 405</td>
+<td>P1</td>
+<td>ST108 на всех защищённых операциях, ST204 на 5 путях</td>
+<td>исправлено (<code>370f396ac</code>, <code>0280f345b</code>)</td>
+</tr>
+<tr>
+<td>J6</td>
+<td><code>/webhooks/*</code> без <code>webhook_signature_secrets</code> отвечают 503, статус не объявлен в OpenAPI</td>
+<td>P1</td>
+<td>ST101 и ST103 на 5 операциях</td>
+<td>в гейтах не воспроизводится: CI-профиль задаёт секрет, как prod (<code>f29915635</code>); необъявленный 503 без секрета остаётся в 3.8 (B8)</td>
+</tr>
+<tr>
+<td>J7</td>
+<td>Фазы старта импортируют несуществующие модули <code>infrastructure.observability.logsink</code> и <code>services.audit.chain_verifier</code>: WARNING на каждом запуске во всех профилях; периодической проверки HMAC аудита не существует</td>
+<td>P1</td>
+<td><code>plugins/composition/lifecycle/startup_phases/observability.py:129,147</code></td>
+<td>не исправлено</td>
+</tr>
+<tr>
+<td>J8</td>
+<td>В <code>dev_light</code> без миграций диспетчер outbox логирует ERROR с трассировкой каждые 2 с — нет backoff на уровне цикла</td>
+<td>P2</td>
+<td><code>messaging/outbox/dispatcher.py:252-268</code></td>
+<td>исправлено (<code>fix/outbox-dispatcher-backoff</code>): подряд идущие неудачные итерации удваивают паузу до 60 секунд (или <code>poll_interval</code>, если он больше), удачная итерация возвращает <code>poll_interval</code>; ожидание прерывается <code>stop()</code>. Причина самой ошибки (в <code>dev_light</code> без применённых миграций нет таблицы outbox) отдельной правкой не закрывалась</td>
+</tr>
+<tr>
+<td>J9</td>
+<td><code>testcontainers[rabbitmq]</code> не объявлен в зависимостях: тесты RabbitMQ всегда skip, в CI брокер не проверяется</td>
+<td>P1</td>
+<td><code>pyproject.toml:567</code>; прогон теста: 2 skipped, «testcontainers[rabbitmq] не установлен»</td>
+<td>тест переписан на aio-pika (<code>2e7ae2dce</code>) и пропускается до объявления extra (решение 11)</td>
+</tr>
+<tr>
+<td>J10</td>
+<td>Локальный compose-prod: <code>compose-app-1</code> не проходит healthcheck (<code>curl</code> exit 7) и перезапускается — 1646 перезапуска на момент проверки; в логах Vault по <code>127.0.0.1:8200</code> из контейнера</td>
+<td>P0</td>
+<td><code>docker inspect compose-app-1</code></td>
+<td>не исправлено; относится к 2.8 (A10)</td>
+</tr>
+<tr>
+<td>J11</td>
+<td>ADR-0306 (Accepted) требует <code>except (A, B):</code>, ADR-0304 и KNOWN_ISSUES объявляют <code>except A, B:</code> канонической формой (PEP 758, Python 3.14); статический анализ на версии ниже 3.14 даёт ложные «блокеры»</td>
+<td>P3</td>
+<td><code>docs/adr/0306-w0-py2-except-syntax-migration.md:3-9</code>; <code>pyproject.toml:9</code></td>
+<td>статус ADR-0306 не обновлён — за владельцем</td>
+</tr>
+<tr>
+<td>J12</td>
+<td><code>perf.yml</code>: <code>grafana/k6-action</code> — docker-действие, k6 выполняется в контейнере, и <code>BASE_URL=http://127.0.0.1:8000</code> указывает на сам контейнер, а не на приложение раннера; до этого workflow вызывал несуществующий <code>manage.py serve</code> — нагрузка никогда не доходила до приложения</td>
+<td>P1</td>
+<td><code>action.yml</code> действия v0.3.1 (<code>using: 'docker'</code>); локальный прогон новой командой: p(95) 10,7 мс, ошибок 0%, 440 RPS</td>
+<td>исправлено (<code>0c4c4f5bd</code>)</td>
+</tr>
+<tr>
+<td>J13</td>
+<td><code>zap.yml</code>: приложение не поднималось, действие не могло открыть цель; кроме того, действие по умолчанию создаёт issue с отчётом, а права <code>issues</code> у workflow нет — падало при любом результате; <code>-a</code> в <code>cmd_options</code> — это альфа-правила, а не активный скан; указанный файл правил отсутствовал</td>
+<td>P1</td>
+<td><code>action.yml</code> и <code>dist/index.js</code> действия v0.10.0; локальный пассивный скан: 116 PASS / 4 WARN, после правок 119 PASS / 0 WARN</td>
+<td>исправлено (<code>0286ba8a2</code>); активный скан — решение 12</td>
+</tr>
+<tr>
+<td>J14</td>
+<td>Заголовок <code>Cross-Origin-Resource-Policy</code> не выставлялся ни на одном ответе</td>
+<td>P2</td>
+<td>правило ZAP 90004; <code>curl</code> по 10 маршрутам</td>
+<td>исправлено (<code>7a7f61e09</code>)</td>
+</tr>
+<tr>
+<td>J15</td>
+<td>Тело 401 middleware подписи webhook (<code>{"detail": …}</code>) не соответствовало объявленной схеме ошибки; до J6 путь был закрыт ответом 503</td>
+<td>P1</td>
+<td>ST108 на 5 операциях <code>/webhooks/*</code></td>
+<td>исправлено (<code>cdf886ea3</code>)</td>
+</tr>
+<tr>
+<td>J16</td>
+<td>Лаунчер CI-профиля: общий pid-файл для всех экземпляров — <code>stop</code> одного снимал другой, а настоящий экземпляр оставался работать; <code>SIGKILL</code> завершался ошибкой, если процесс ушёл между проверкой и сигналом</td>
+<td>P2</td>
+<td>два потерянных экземпляра после параллельных прогонов; <code>ProcessLookupError</code> в <code>stop</code></td>
+<td>исправлено (<code>f29915635</code>)</td>
+</tr>
+<tr>
+<td>J17</td>
+<td>Каталоги тестов с <code>__init__.py</code> при <code>tests/</code> и <code>tests/unit/</code> без него pytest 9.2 регистрирует в <code>sys.modules</code> под короткими именами: <code>tests/unit/tools</code> и <code>tests/unit/plugins</code> затеняли пакеты репозитория, <code>tests/unit/mcp</code> и <code>tests/unit/telegram</code> — одноимённые библиотеки; в основном <code>.venv</code> подмену маскировала редактируемая установка</td>
+<td>P1</td>
+<td><code>INTERNALERROR: No module named 'tools.checks'</code> в <code>tests/conftest.py:30</code> без опции; <code>__package__ == 'tools'</code>; без опции 26 и 14 модулей под короткими именами в <code>tests/chaos</code> и <code>tests/smoke</code></td>
+<td>исправлено (<code>d88a9a02e</code>): <code>consider_namespace_packages</code>, рэтчет <code>tests/unit/tools/test_import_naming.py</code></td>
+</tr>
+<tr>
+<td>J18</td>
+<td><code>tests/unit/tools/test_check_no_new_optional_tenant.py</code> переписывает отслеживаемый <code>.baselines/optional_tenant_baseline.json</code> при прогоне — дерево становится грязным; поле <code>line</code> в baseline устарело после сдвига строк в <code>dsl/portal/builder_facade.py</code> (154 → 150, 207 → 203)</td>
+<td>P2</td>
+<td>один файл теста: 11 passed, <code>git status</code> — baseline изменён</td>
+<td>исправлено (<code>bdaa0502c</code>, <code>27ce36327</code>): restore перегенерацией удалён, фикстура-страж сверяет baseline побайтово, устаревшие <code>line</code> обновлены</td>
+</tr>
+</tbody>
+</table>
+<h3 id="311-ci-github-34141ca56-2026-12-21-2026-12-23">3.11 Первый реальный прогон CI на GitHub (34141ca56, 2026-12-21 — 2026-12-23)<a class="headerlink" href="#311-ci-github-34141ca56-2026-12-21-2026-12-23" title="Permanent link">&para;</a></h3>
+<p>До этого раздела состояние CI оценивалось только локально. Пуш владельца
+<code>34141ca56</code> (2026-12-21) дал первые запуски на раннере. Зелёные на раннере:
+<code>zap-api</code>, <code>api-fuzz</code>, <code>perf-gate</code>, <code>type</code>, <code>sbom</code>, <code>adr-sync</code>, <code>stubs-drift</code>,
+<code>sprint-health</code>, ночной <code>ai-eval-nightly</code> — правки волны 1 для ZAP, фаззинга и
+perf-gate подтверждены. Красные — ниже; «Состояние» на 2026-12-23.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Workflow: job: шаг</th>
+<th>Причина (доказательство)</th>
+<th>Состояние</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI-1</td>
+<td><code>test</code>: pytest (grouped)</td>
+<td>Job отменён сигналом выключения runner через 14,5 минуты после старта; лимит <code>timeout-minutes: 45</code> не достигнут, причина выключения runner по логу не видна. До отмены: тесты читают файлы по абсолютному пути <code>/home/user/dev/gd_integration_tools/...</code> (<code>tests/integration/test_http_endpoints.py</code>, <code>.../endpoints/test_admin_router_coverage.py</code>, <code>.../graphql/test_context_propagation_e2e.py</code> — <code>FileNotFoundError</code>); <code>test_replay_registry_real_sdk.py::test_temporal_sdk_locked_version_is_1_34</code> ждёт 1.34, в lock 1.38.0; <code>test_release_workflow_evidence.py</code> — «в tests/conftest.py не найден словарь test_env», список REQUIRED; <code>test_doc_references.py</code> — новые битые ссылки из docs на <code>src/backend</code>; <code>test_phase4_staging_runbook_prerequisites_documented</code>; <code>test_format_convert_runtime.py</code> ×2. Абсолютные пути исправлены (<code>0e79e4b3e</code>)</td>
+<td>исправлено по всем причинам падения: абсолютные пути (<code>0e79e4b3e</code>), свидетельство релиза (<code>45843f7e6</code>, <code>699a66533</code>), baseline ссылок на удалённый <code>lifecycle/signals.py</code> (<code>ccee97dcd</code>), пин Temporal 1.38 (<code>f8da761b9</code>), markdown ×2 (<code>b85d57cda</code>: без пакета тесты пропускаются с причиной, CI-17). Проверит следующий прогон после пуша</td>
+</tr>
+<tr>
+<td>CI-2</td>
+<td><code>lint</code>: Object authorization matrix</td>
+<td><code>check_object_authorization.py --strict</code>: владение объектом проверяют 13,4% маршрутов, 130 выборок <code>get(id)</code> без фильтра тенанта. Честный красный — та же открытая позиция «Object authorization gate»</td>
+<td>за владельцем; ослаблять гейт нельзя</td>
+</tr>
+<tr>
+<td>CI-3</td>
+<td><code>lint</code>: mutation score (mutmut, ADR-0452)</td>
+<td><code>mutmut run</code> завершался с кодом 1 на этапе «Listing all tests»: <code>AttributeError: 'Function' object has no attribute '_nodeid'</code> — mutmut 3.7.0 читает приватный атрибут pytest, удалённый в pytest 9. Счёт не измерялся, а workflow показал «FAIL — mutation score ниже baseline»: упавший прогон маппится на FAIL намеренно (<code>test_fail_when_mutation_run_failed</code>). Лог получен позже через jobs API</td>
+<td>исправлено (<code>735cc0c5d</code>): третья заплатка в <code>tools/checks/run_mutmut.py</code> — <code>item._nodeid</code> → <code>item.nodeid</code>. Мини-проект в изолированном окружении (pytest 9.2.0, mutmut 3.7.0): до — AttributeError, exit 1; после — exit 0, мутанты классифицированы. Полный прогон и сравнение с baseline проверит CI; обновление mutmut в lock — за владельцем</td>
+</tr>
+<tr>
+<td>CI-4</td>
+<td><code>integration-services</code>: Service-dependent tests</td>
+<td><code>env.py</code> миграций берёт адрес из настроек с префиксом <code>DB_</code>, а фикстура <code>pg_engine_with_alembic</code> и <code>test_alembic_pg_upgrade.py</code> передают <code>DATABASE_URL</code>, который настройки не читают: в CI миграции шли на <code>localhost:5432</code> (<code>Connect call failed</code>). Локально с PostgreSQL на 5432 такой тест выполняет миграции на dev-базе, а не на контейнере. В <code>src/backend</code> и манифестах <code>DATABASE_URL</code> не используется</td>
+<td>исправлено (<code>944735787</code>): миграции запускаются отдельным процессом с <code>DB_*</code> контейнера</td>
+</tr>
+<tr>
+<td>CI-5</td>
+<td><code>security</code>: uv audit gate</td>
+<td>2026-12-21: 19 advisory, 15 ID вне allowlist; локально 2026-12-23: 41 advisory в 8 пакетах, 21 ID вне allowlist. С исправлениями: <code>mlflow</code>/<code>mlflow-skinny</code> 3.17.2 → 3.18.0, <code>transformers</code> 5.17.0 → 5.25.0, <code>wcmatch</code> 11.0.1 → 11.2, <code>virtualenv</code> 21.14.5 → 21.14.10, <code>zeep</code> 4.3.3 → 5.0.0 (XML Signature Wrapping в WS-Security); без исправления — <code>pillow</code> 13.0.0; <code>chromadb</code> 1.5.9 — 8 advisory, все в allowlist</td>
+<td>за владельцем: правка <code>uv.lock</code></td>
+</tr>
+<tr>
+<td>CI-6</td>
+<td><code>security</code>: SBOM diff gate</td>
+<td><code>[FAIL] Too many new components: 289 &gt; 20</code> (добавлено 289, удалено 287, +2). Baseline <code>.baselines/sbom.baseline.json</code> от 2026-09-14 собран из другого окружения, не из окружения джобы, и не пересобирался. Лицензии: 0 нарушений, 7 неизвестных</td>
+<td>исправлено (<code>2bc106934</code>): baseline принят в окружении джобы — изолированный venv из <code>uv.lock</code> с теми же extras (<code>dev-light</code>, <code>security</code>). Прежний baseline содержал системные пакеты Ubuntu (<code>cloud-init</code>, <code>ufw</code>, <code>python-apt</code>), <code>poetry</code>, <code>celery</code>, <code>playwright</code> — и не содержал 131 пакета, который реально ставит джоба. Воспроизведение до правки — 358 компонентов, +289/−287, 7 без лицензии, ровно отчёт CI; после — +0/−0, <code>RESULT: PASS</code></td>
+</tr>
+<tr>
+<td>CI-7</td>
+<td><code>image</code>: Scan (release: Trivy по digest)</td>
+<td>Скан дошёл до конца, exit 1: в образе <code>ghcr.io/…@sha256:0982625c…</code> 61 алерт — 23 HIGH, 27 MEDIUM, 11 LOW, все с исправлением (SARIF в code scanning). ОС (базовый образ закреплён digest от 2026-11-18): семейство util-linux <code>2.38.1-5+deb12u3</code> → <code>deb12u4</code>, glibc <code>2.36-9+deb12u14</code> → <code>deb12u15</code>, pam <code>1.5.2-6+deb12u2</code> → <code>deb12u3</code>, shadow <code>1:4.13+dfsg1-1+deb12u2</code> → <code>1:4.13.1+dfsg1-0+deb12u1</code>, zlib, zstd → <code>+deb12u1</code>. Python: <code>msgpack</code> 1.1.2 → 1.2.1+, <code>urllib3</code> 2.7.0 → 2.8.0, <code>setuptools</code> 70.3.0 → 78.1.1. Следствие: Sign, Verify, Promote пропущены — это незакрытая часть F2</td>
+<td>за владельцем: digest базового образа, <code>uv.lock</code></td>
+</tr>
+<tr>
+<td>CI-8</td>
+<td><code>security</code>: Trivy fs (не блокирует)</td>
+<td><code>brace-expansion</code> 2.1.1 — 5 HIGH, <code>mlflow</code> 3.17.2 — HIGH, <code>semver</code> 7.8.1, <code>wcmatch</code> 11.0.1</td>
+<td>не исправлено</td>
+</tr>
+<tr>
+<td>CI-9</td>
+<td><code>docs-publish</code>: Deploy to GitHub Pages</td>
+<td><code>mike deploy --push --update-aliases latest latest</code>: «duplicated version and alias»</td>
+<td>исправлено (<code>fc10cb158</code>): push в master публикуется версией <code>dev</code>, тег — под своим именем, алиас <code>latest</code> указывает на последнюю публикацию; добавлен <code>mike set-default</code> — без него в корне ветки нет редиректа и корень сайта отдаёт 404. Локально mike 2.2.0 в изолированном репозитории: прежняя команда — <code>duplicated version and alias</code>, exit 1; скрипт шага — три сценария (push в master, тег, снова push) с exit 0; ручной запуск выполняется только с master. По независимому ревью из baseline SBOM убран <code>file:///</code>-путь корневого пакета. На GitHub Pages сайт не включён (API отдаёт 404), ветки <code>gh-pages</code> нет — решение 16</td>
+</tr>
+<tr>
+<td>CI-10</td>
+<td><code>release-gate</code>: aggregate-required-status</td>
+<td>Aggregate upstream checks — следствие CI-1…CI-9</td>
+<td>следствие</td>
+</tr>
+<tr>
+<td>CI-11</td>
+<td><code>perf</code> (schedule): locust-headless</td>
+<td>100% ответов 401 на <code>/api/v1/admin/routes</code> и <code>/api/v1/admin/actions</code> — профиль locust идёт на admin-пути без учётных данных, нагрузка до приложения не доходила; по артефакту <code>locust-summary</code> 401 получали все четыре пути, включая <code>/api/v1/health</code> и <code>/api/v1/readiness</code> — таких маршрутов нет (с ключом 404)</td>
+<td>исправлено (<code>ef9b85da9</code>): профиль переведён на публичные пробы <code>/health/live</code> и <code>/health/ready</code>; административные пути нагружаются только с <code>PERF_API_KEY</code> (workflow передаёт фиктивный ключ приложения), отказ на них — любой статус, кроме 200. Живой прогон против приложения, поднятого лаунчером CI (20 пользователей, 6 секунд): без ключа — только пробы, 0 отказов; с ключом — административные пути 200, 0 отказов. Наблюдение (локальная машина, включён недоступный Vault): при 20 пользователях медиана <code>/api/v1/admin/routes</code> ≈ 570 мс, максимум 2,3 с; <code>/health/ready</code> под той же нагрузкой — медиана ≈ 2,8 с, максимум 4,9 с, дважды 503. Сверить с прогоном на раннере</td>
+</tr>
+<tr>
+<td>CI-12</td>
+<td><code>pre-prod-nightly</code>: pre-prod-check</td>
+<td>PASSED 23/37, WARN 7, SKIPPED 3, FAILED 4: «coverage ≥50%» — <code>coverage.xml</code> не найден; «SBOM» — <code>cyclonedx-py</code> нет в PATH; «feature-flags audit» — 1 нарушение; «ConfigValidator» — Traceback</td>
+<td>исправлено (<code>23976bc90</code>, <code>70a8a2ac0</code>, <code>e364f4a88</code>): гейт покрытия без <code>coverage.xml</code> пропускается с причиной (отчёт собирает прогон тестов); subprocess валидатора получает фиктивное окружение — тот же <code>PLACEHOLDER_ENV</code>, что pytest, и только когда в корне репозитория нет <code>.env</code> (иначе затенил бы реальную конфигурацию); окружение процесса важнее (причина падения — <code>ValidationError</code> «Для type=postgresql требуется username» до вызова валидатора), в сообщении об ошибке — хвост трейсбека; в sync ночного workflow добавлен <code>--extra security</code> (гейту SBOM нужен <code>cyclonedx-py</code>, как в <code>security.yml</code>); <code>routes_v11_1a_discovery</code> внесён в allow-файл default-OFF — включён намеренно с 2026-10-06. Проверит ночной прогон после пуша</td>
+</tr>
+<tr>
+<td>CI-13</td>
+<td><code>chaos</code> (schedule)</td>
+<td>Падал на фикстурах, не подключённых к pytest, — исправлено в волне 1 (остаток 1.6); проверит первый ночной запуск после пуша</td>
+<td>исправлено локально, ждёт раннер</td>
+</tr>
+<tr>
+<td>CI-14</td>
+<td>миграции PostgreSQL</td>
+<td><code>alembic upgrade head</code> не мог выполниться нигде: миграция <code>20036813ff7c</code> создавала <code>users.password</code> и <code>users_version.password</code> через <code>sqlalchemy_utils</code> <code>PasswordType</code>, чей конструктор без <code>passlib</code> бросает <code>ImproperlyConfigured</code>. <code>passlib</code> добавили ради этой миграции (<code>18deddb17</code>, 2026-06-24) и удалили как неиспользуемый (<code>669e5a1f0</code>, 2026-09-28). На PostgreSQL тип даёт <code>BYTEA(1024)</code> при <code>String(255)</code> в модели. Миграции запускают <code>docker-compose.yml:20</code> и <code>job-migration.yaml</code>. Скрыто дефектом CI-4</td>
+<td>исправлено (<code>21f2a6d82</code>): <code>sa.String(length=255)</code> в обеих таблицах; на контейнере <code>postgres:16-alpine</code> с Redis вся цепочка до head проходит (до правки — <code>ImproperlyConfigured</code>). Базы, мигрированные с 2026-06-24 по 2026-09-28, сохранили колонки <code>bytea</code> — им нужна выравнивающая миграция или пересоздание</td>
+</tr>
+<tr>
+<td>CI-15</td>
+<td>схема PostgreSQL ≠ модели</td>
+<td>Тест на контейнере после исправления CI-4 и CI-14 падает: <code>column "updated_at" of relation "dsl_snapshots" does not exist</code> — <code>BaseModel</code> добавляет <code>updated_at</code>, миграции создают <code>dsl_snapshots</code> без него; ORM-вставка в неё на PostgreSQL невозможна. Замер <code>alembic revision --autogenerate</code> на контейнере с миграциями до head: 4 колонки (<code>dsl_snapshots.updated_at</code>; <code>scheduler_run_history.lease_owner</code>, <code>lease_until</code>, <code>attempts</code>), 16 таблиц и 53 индекса — пары создать/удалить (в замере <code>upgrade</code>/<code>downgrade</code> не разделены; вероятны неполные метаданные <code>extensions</code> в <code>env.py</code> и имена индексов — требует разбора). В <code>dev_light</code> расхождение невидимо: схема строится через <code>create_all</code> по моделям</td>
+<td>исправлено в ветке <code>fix/pg-schema-alignment</code> (миграция <code>9a761d1f1695</code>, гейт на контейнере; 2026-12-23). Воспроизведено на <code>master</code> (2026-12-23; контейнер PostgreSQL, Redis, миграции до head): <code>tests/integration/dsl/versioning/test_snapshot_api_version_pg.py</code> падает с <code>UndefinedColumnError: column "updated_at" of relation "dsl_snapshots" does not exist</code> на INSERT — сохранение снимков DSL на PostgreSQL невозможно. Причины: <code>dsl_snapshots</code> создана миграцией <code>e5f6a7b8c9d0</code> (2026-04-27) до появления <code>updated_at</code> в <code>BaseModel</code>; <code>scheduler_run_history</code> создана миграцией <code>c1d2e3f4a5b6</code> (2026-09-24) без колонок lease, которые модель получила позже, — ни одна миграция не упоминает <code>lease_owner</code> и <code>lease_until</code>. Замер недооценивал расхождение: модели <code>core_entities</code> не попадали в метаданные миграций (обнаружение манифестов смотрело только прямых потомков <code>extensions/</code>, а встроенное в <code>env.py</code> искало их в несуществующем <code>src/extensions</code>). С полными метаданными расхождений семь; блокирующее — в четырёх таблицах версий: Continuum строит таблицу версий по текущим колонкам родителя, поэтому после появления <code>tenant_id</code> у родителя запись версии на PostgreSQL падает (<code>column "tenant_id" of relation "users_version" does not exist</code>), а с ней вставка и обновление пользователя, заказа, файла и справочника. Исправлено: рекурсивное обнаружение манифестов, <code>load_target_metadata()</code>, миграция <code>9a761d1f1695</code> (недостающие колонки и таблица, <code>tenant_id</code> в таблицах версий, индексы Continuum, уникальность <code>orderfiles</code>, RLS истории версий — решение 18) и гейт <code>tests/integration/test_schema_matches_models_pg.py</code>: до миграции 7 расхождений, после 0, откат обратим. Побочно: <code>alembic upgrade head</code> на SQLite падал на seed справочника. Остаток — объекты базы без моделей в метаданных (решение 19)</td>
+</tr>
+<tr>
+<td>CI-16</td>
+<td>миграции без Redis</td>
+<td>Комментарий в <code>redis_lock.py</code> обещает fail-open («запускаем без lock»), фактически <code>redis_lock._client</code> → <code>connection_mixin.get_client</code> бросает <code>ConnectionError</code>: без Redis <code>alembic upgrade head</code> падает. Для миграций это fail-closed — безопаснее заявленного, но комментарий в коде продукта неверен. В <code>test</code> нет сервиса Redis, поэтому тест миграций там пропускается; реально он выполняется в <code>integration-services</code>. Поведение зависит от вида отказа: отказ соединения — исключение (fail-closed); зависание <code>ping</code> дольше 2 с или отсутствие пакета <code>redis</code> — fail-open, <code>acquire()</code> возвращает <code>True</code>: все инстансы считают себя лидером планировщика (<code>scheduler_leader.py</code>), миграции идут без лока. Если лок не получен за 60 с, <code>env.py</code> пишет предупреждение и выходит с кодом 0 без миграций</td>
+<td>не исправлено; решение 17</td>
+</tr>
+<tr>
+<td>CI-17</td>
+<td><code>markdown_to_html</code>: зависимость не объявлена</td>
+<td>Шаг DSL <code>markdown_to_html</code> (YAML и <code>RouteBuilder.markdown_to_html()</code>) идёт в <code>FormatConvertProcessor</code>, которому нужен пакет <code>markdown</code>. В <code>pyproject.toml</code> он не объявлен, в <code>uv.lock</code> попадает только транзитивно — через <code>mkdocs</code> из extra <code>docs</code>. Поэтому в CI (<code>uv sync</code> без <code>docs</code>; ошибка шага — «markdown_to_html requires 'markdown' (pip install markdown)») и в образе (<code>uv sync --frozen --no-dev</code>) конвертер не работает; локально работает, потому что extra <code>docs</code> установлен. Параллельная реализация тех же конвертаций — <code>src/backend/dsl/codec/format_converters/</code> (<code>avro</code>, <code>protobuf</code>, <code>toml</code>, <code>markdown</code>, <code>jsonlines</code>; markdown — на <code>markdown-it-py</code>, который есть в стеке через <code>rich</code>): как шаги DSL не зарегистрирована, импортируется только <code>tests/unit/dsl/test_format_converters.py</code></td>
+<td>за владельцем: A — объявить <code>markdown</code> зависимостью (правка <code>uv.lock</code>); B — перевести <code>FormatConvertProcessor</code> на <code>markdown-it-py</code> (меняется словарь <code>preset</code>), дубль удалить по ADR; C — оставить и пометить «нужен extra docs». Пока тесты без пакета пропускаются с причиной, отказ без пакета закреплён тестом (<code>b85d57cda</code>)</td>
+</tr>
+<tr>
+<td>CI-18</td>
+<td>реплей Temporal: 4 теста пропущены</td>
+<td><code>tests/unit/infrastructure/workflow/test_replay_registry_cycle33.py</code>: четыре теста помечены <code>skip</code> с причиной «temporalio&gt;=1.30 API drift: WorkflowHistory.workflow_id attribute returns first arg of from_json (workflow_name param), not JSON value — stub logic не matches реальный WorkflowHistory». Заглушка тестовой инфраструктуры разошлась с SDK на 1.30; с тех пор реплей через реестр проверяется частично, на 1.38.0 не перепроверялась</td>
+<td>не исправлено</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. Сквозные корневые причины<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>«Заявлено, но не подключено».</strong> Самый частый паттерн — он есть в каждом блоке:
+   настройки без читателя (A3, D3, D5), флаги без потребителя (D2), runbook'и без
+   эндпоинтов (G1), дашборды без эмиттеров (E1), hook без <code>pre-install</code> (A6), CLI без
+   подкоманды (A2), DLQ writer и планировщик webhook'ов не подключены (B3, B4),
+   валидатор профиля только в тестах (D4), capability-check не подключён (H6),
+   MQTT не стартует (I3), гейты не блокируют (F3, F4, C14).</li>
+<li><strong>Fail-open по умолчанию.</strong> Лок в Redis (A6, B5), идемпотентность (B10), WAF-политика
+   (C8), роли API-ключей (C1), редактор PII (C11), MQ-консьюмеры (B3), старт
+   приложения (D6), чтение флагов в процессорах.</li>
+<li><strong>Привилегии по умолчанию.</strong> Модель «валидный ключ = super_admin» (C1) превращает
+   любую точку входа в админскую (C2–C5, C7).</li>
+<li><strong>Защиты второго уровня слабее заявленного.</strong> Guard сырого SQL (C6), таймаут,
+   обрывающий стриминг (B9), kill switch на один процесс (G5).</li>
+<li><strong>CI не является барьером.</strong> Рассинхронизация lock (F1), warn-only гейты (F3),
+   сломанные workflow'ы (F5), необязательная интеграция (F4).</li>
+</ol>
+<h2 id="5">5. Статистика перепроверки<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Находок 1-й ступени</th>
+<th>CONFIRMED</th>
+<th>PARTLY</th>
+<th>REFUTED</th>
+<th>Добавлено перепроверщиками</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Документация</td>
+<td>12</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Читаемость и поддержка</td>
+<td>12</td>
+<td>7</td>
+<td>5</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Функционал</td>
+<td>11</td>
+<td>1</td>
+<td>10</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Безопасность</td>
+<td>11</td>
+<td>6</td>
+<td>5</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Корректность и конкурентность</td>
+<td>12</td>
+<td>11</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Архитектура</td>
+<td>12</td>
+<td>5</td>
+<td>7</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Production-готовность</td>
+<td>12</td>
+<td>3</td>
+<td>9</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td><strong>82</strong></td>
+<td><strong>39</strong></td>
+<td><strong>43</strong></td>
+<td><strong>0</strong></td>
+<td><strong>36</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Типовые причины уточнений (по замечаниям перепроверщиков): вывод без чтения
+потребителя (AR-02, AR-07, FT-02 — «HMAC опционален» опровергнут глобальным
+middleware); remediation без трассировки ветви «пустое значение» (предложенный
+фикс BS-03 оставил бы ключи админами); проверка отсутствия по точному имени (шимы,
+файлы <code>ADR-NNNN-*</code>); преувеличенные последствия при верном факте (FT-04, BS-01);
+«минимальный шаг», который является сменой публичного API или реорганизацией
+(AR-06, AR-07, RD-04).</p>
+<p>Скорректированные приоритеты: повышены — BS-03 (HIGH → CRITICAL), PR-08 (MEDIUM →
+HIGH), DOC-09 (MEDIUM → HIGH); понижены — FT-02, FT-03, FT-04 (HIGH → MEDIUM),
+FT-05…FT-07, FT-09, FT-10 (MEDIUM → LOW), AR-01…AR-03 (HIGH → MEDIUM), RD-05 (HIGH → MEDIUM-HIGH), BS-02 (HIGH → MEDIUM),
+BS-05, BS-07, BS-08 (MEDIUM → LOW), AR-07 (MEDIUM → LOW), BC-12 (LOW → MEDIUM).</p>
+<h2 id="6">6. Статус известных открытых вопросов<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Статус на 2026-12-16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orjson: критические CVE без патча</td>
+<td>Закрыто решением 2: <code>meteorjson[orjson]</code> (<code>e8b478635</code>); полная замена импортов — отдельная задача</td>
+</tr>
+<tr>
+<td><code>uv.lock</code> рассинхронизирован</td>
+<td>Закрыто решением 1 (<code>979d0c485</code>, <code>a46042307</code>); 25 мажорных обновлений отложены — журнал, «Волна зависимостей»</td>
+</tr>
+<tr>
+<td>Вердикт release-RC <code>BLOCKED</code></td>
+<td>Подтверждён; предпосылка «коммиты не запушены» устарела, CI на SHA существует и красный</td>
+</tr>
+<tr>
+<td>Реестр feature-флагов («TBD», сроки)</td>
+<td>Подтверждён и расширен: до 127 флагов без потребителя (D2)</td>
+</tr>
+<tr>
+<td>Privacy lifecycle, 130 lookup'ов без tenant-фильтра</td>
+<td>Не пересматривались в этом раунде</td>
+</tr>
+<tr>
+<td>Кандидаты на удаление (<code>dsl/codec/base64.py</code>, <code>converters.py</code>, <code>json_utils.py::loads</code>)</td>
+<td>Не опровергнуты; решения не требуют</td>
+</tr>
+<tr>
+<td>SLA-метрика при падении <code>_execute_one</code></td>
+<td>Родственный дефект уточнён: catch-all портит статус инстанса (B6)</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code>: «10 из 14 позиций открыты»</td>
+<td>Не перепроверялся</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. Что проверено и работает<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>Перечислено, чтобы следующие раунды не переоткрывали: гейт слоёв зелёный и
+fail-closed; <code>extensions/</code> не импортируют <code>infrastructure</code>/<code>services</code>;
+ContextVar-ы централизованы в <code>core</code>;
+Protocol-first (195 Protocol против 43 ABC); гейт запрета деградации Temporal в
+фабрике; outbox-claim <code>FOR UPDATE SKIP LOCKED</code>; token-bucket одним Lua-скриптом;
+<code>TaskRegistry</code> — единая точка создания задач; движок DSL — fail-and-break с
+finalizers под shield; таймзоны — <code>datetime.now(UTC)</code>; образ — non-root, digest-pin,
+multi-stage; конвейер образа — push по digest, Trivy, keyless sign, verify;
+security headers; трассировка OTel; hash-chain аудита; 45 make-целей из README
+существуют; <code>docs/how-to/01_add_processor.md</code> верен по всем ссылкам;
+<code>core/api/__init__.py</code> — 52 имени, 100 % с docstring.</p>
+<h2 id="8">8. Решения за владельцем<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<p>Без решений 1–3 работа стоит: они блокируют CI, поставку и модель доступа.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Решение</th>
+<th>Варианты</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>uv.lock</code></td>
+<td>A — синхронизировать (удаление <code>icalendar</code> из lock, −15 строк); B — то же и поднять filelock; C — не трогать (CI остаётся красным)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>orjson</td>
+<td>A — <code>meteorjson[orjson]</code> как drop-in замена с <code>exclude-dependencies</code>; B — stdlib <code>json</code> на границах доверия и перевод транзитивных потребителей; C — принять риск с компенсирующими мерами; D — отложить</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Движок workflow для prod</td>
+<td>A — Temporal (нужен кластер; реализовать настройки, старт воркера, versioning); B — pg-runner (разрешить в фабрике для prod, закрыть B6); C — оба по профилю</td>
+<td>A, если кластер Temporal есть в целевом контуре; иначе B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Модель API-ключей</td>
+<td>A — роли хранятся в записи ключа, по умолчанию без ролей (нужен список интеграций, зависящих от админ-прав по ключу); B — оставить как есть до аудита потребителей</td>
+<td>A</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Панель <code>/admin</code> (sqladmin) в prod</td>
+<td>A — выключить; B — провайдер аутентификации и <code>SUPER_ADMIN</code></td>
+<td>A</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Удаления и переименования (флаги-пустышки, legacy-пакеты, <code>ai_banking</code>, testkit)</td>
+<td>A — только пометки и <code>DeprecationWarning</code>; B — удалять по ADR</td>
+<td>A до стабилизации</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Объём первой итерации</td>
+<td>A — волны 1–2; B — волны 1–4; C — весь план</td>
+<td>A</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Backup/DR: расписание, S3-бакет, учения restore</td>
+<td>решение инфраструктуры</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Решения владельца (2026-12-18):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Решение</th>
+<th>Последствие для плана</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Синхронизировать <code>uv.lock</code> и обновить пакеты</td>
+<td>1.1 — двумя отдельными коммитами: синхронизация, затем обновление</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Надёжный вариант: <code>meteorjson[orjson]</code> с <code>exclude-dependencies</code></td>
+<td>1.7; форк поддерживается до 2027-05-31 — полная замена импортов остаётся задачей</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Temporal</td>
+<td>2.7, 2.9; воркер чарта должен подключаться к кластеру Temporal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Оставить как есть</td>
+<td>4.1 отложена до аудита потребителей</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Панель <code>/admin</code> остаётся включена в prod</td>
+<td>4.4 — аутентификация и <code>SUPER_ADMIN</code>, без отключения</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Удалять по ADR и пометки</td>
+<td>удаления и переименования — с ADR на пункт</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Волны 1–4</td>
+<td>волны 5–7 — вне текущей итерации</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Не решено</td>
+<td>за инфраструктурой</td>
+</tr>
+<tr>
+<td>10 (2026-12-21)</td>
+<td>Маскирование тел ответов: <code>DataMaskingMiddleware</code> включён всегда, <code>PIIMaskingResponseMiddleware</code> — флагом; эвристика фамилий заменяет обычные слова; после исправления J3 значение, приклеенное дефисом к слову, не маскируется ни в ответах, ни в логах</td>
+<td>за владельцем: A — маскировать в логах, аудите и на явно перечисленных полях, сплошную перезапись ответов выключить; B — оставить, ограничив перечнем маршрутов; C — разные паттерны для каналов: широкие в логах (перекрытие не вредит), строгие в ответах; D — оставить как есть</td>
+</tr>
+<tr>
+<td>11 (2026-12-21)</td>
+<td><code>testcontainers[rabbitmq]</code> в зависимостях (изменение <code>uv.lock</code>)</td>
+<td>за владельцем: A — объявить extra; B — не проверять RabbitMQ в CI</td>
+</tr>
+<tr>
+<td>12 (2026-12-21)</td>
+<td>Активный ZAP-скан: в CI теперь пассивный режим (<code>-S</code>, 79 с на 447 путей); активный по всему API в разы дольше и может не уложиться в таймаут job</td>
+<td>за владельцем: A — отдельный ночной workflow с большим таймаутом; B — только на стенде (<code>tools/checks/check_owasp_zap.py</code>)</td>
+</tr>
+<tr>
+<td>13 (2026-12-23)</td>
+<td><code>markdown_to_html</code>: пакет <code>markdown</code> не объявлен в зависимостях, конвертер не работает в CI и в образе без extra <code>docs</code> (CI-17)</td>
+<td>за владельцем: A — объявить <code>markdown</code> зависимостью (правка <code>uv.lock</code>); B — перевести <code>FormatConvertProcessor</code> на <code>markdown-it-py</code> (меняется словарь <code>preset</code>), дубль <code>dsl/codec/format_converters/</code> удалить по ADR; C — оставить, пометить «нужен extra docs». Рекомендация — B: без новой зависимости, одна реализация</td>
+</tr>
+<tr>
+<td>14 (2026-12-23)</td>
+<td>Обязательные проверки на <code>master</code>: 8 workflow, в перечень добавлен <code>integration-services.yml</code> (в <code>release-gate.yml</code> и <code>release.yml</code>, перечень сверен тестом контракта)</td>
+<td>за владельцем (настройка GitHub): добавить «Service-dependent integration tests» в required checks ветки</td>
+</tr>
+<tr>
+<td>15 (2026-12-23)</td>
+<td>Реплей Temporal: 4 теста <code>test_replay_registry_cycle33.py</code> пропущены с SDK 1.30 (CI-18)</td>
+<td>за владельцем: A — починить заглушки тестовой инфраструктуры и включить тесты; B — удалить устаревшие заглушки, опираясь на <code>test_workflow_registry_replay_cycle37.py</code> (9 passed на 1.38.0). Рекомендация — A</td>
+</tr>
+<tr>
+<td>16 (2026-12-23)</td>
+<td>GitHub Pages: сайт не включён (API отдаёт 404), ветки <code>gh-pages</code> нет; после исправления CI-9 первый push в master создаст ветку</td>
+<td>за владельцем (настройка GitHub): Settings → Pages → Source = «GitHub Actions», разово</td>
+</tr>
+<tr>
+<td>17 (2026-12-23)</td>
+<td><code>RedisLock.acquire()</code> при недоступном Redis ведёт себя по-разному: отказ соединения — исключение; зависание <code>ping</code> дольше 2 с и отсутствие пакета <code>redis</code> — метод возвращает <code>True</code>, то есть «лок захвачен» (CI-16). Для лидера планировщика это значит, что все инстансы запускают scheduler; для миграций — гонка между инстансами. Отдельно: лок миграций не получен за 60 с — выход с кодом 0 без миграций</td>
+<td>за владельцем: A — fail-closed: недоступный Redis означает «лок не захвачен» (scheduler не стартует, миграции завершаются с ошибкой), комментарий и docstring привести к факту; B — всегда fail-open (ловить и <code>RedisError</code>), как заявлено в docstring; C — оставить как есть, исправить только комментарий. Рекомендация — A: дублирование запланированных заданий в нескольких инстансах дороже паузы в их запуске до восстановления Redis</td>
+</tr>
+<tr>
+<td>18 (2026-12-23)</td>
+<td>RLS на таблицах версий tenant-сущностей (<code>users_version</code>, <code>orders_version</code>, <code>files_version</code>, <code>orderkinds_version</code>): история строк получает ту же политику, что и родительская таблица; существующим строкам версий присвоен <code>tenant_id = 'default'</code> (CI-15)</td>
+<td>применено по ADR-0386 («RLS на всех tenant-таблицах») в миграции <code>9a761d1f1695</code>; за владельцем подтвердить: A — оставить: история с данными пользователей не читается из чужого tenant'а, в том числе raw SQL; B — заменить на явное исключение с обоснованием, если есть системный контур, читающий историю вне tenant-контекста (после включения он получит пустой результат). Рекомендация — A</td>
+</tr>
+<tr>
+<td>19 (2026-12-23)</td>
+<td>Метаданные миграций неполные: таблицы <code>rule_engine_rulesets</code>, <code>workflow_state</code>, <code>audit_log_immutable</code>, <code>dlq_inbox</code>, <code>streaming_watermarks</code> и 18 индексов созданы миграциями, но моделей в целевых метаданных нет — <code>alembic revision --autogenerate</code> без фильтра предлагает 23 операции «удалить» рабочие объекты</td>
+<td>за владельцем: A — пополнить целевые метаданные моделями этих таблиц (для таблиц без ORM — фильтр <code>include_object</code> в <code>env.py</code>) и включить <code>alembic check</code> блокирующим гейтом; B — оставить односторонний гейт «модель → база» и запретить автогенерацию без просмотра diff. Рекомендация — A</td>
+</tr>
+<tr>
+<td>20 (2026-12-23)</td>
+<td>Модель <code>OrderFile</code> объявляет уникальность <code>orderfiles (order_id, file_id)</code> поверх первичного ключа на тех же колонках. PostgreSQL не сохраняет inline-уникальность, совпадающую с первичным ключом, поэтому в схеме её не было, и выравнивающая миграция добавила её отдельным ограничением — со вторым уникальным индексом на тех же колонках</td>
+<td>за владельцем: A — убрать избыточное объявление из модели (первичный ключ уже гарантирует уникальность) и снять ограничение следующей миграцией; B — оставить. Рекомендация — A: без дублирующего индекса; удаление объявления — по правилу проекта через ADR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9. План доработки<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<p>Каждая волна — отдельная ветка и worktree, атомарные коммиты, тест «до/после»
+на каждый пункт, полный набор локальных гейтов (ruff, границы слоёв, совместимость,
+docstring, секреты, метрики README), независимое ревью (MAJOR = 0), полный CI-раннер,
+ff-merge. Удаления, переименования и смена публичных API — только по решению 6.</p>
+<h3 id="1-ci">Волна 1. CI снова становится барьером<a class="headerlink" href="#1-ci" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Синхронизация и обновление <code>uv.lock</code> (решение 1); барьер по lock — шаг <code>uv sync --locked</code> в начале каждого workflow, <code>uv export --locked</code> в гейте CVE</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><code>zap-api</code>: рабочий job с приложением либо <code>workflow_dispatch</code> на стенд; убрать ссылку на отсутствующий файл правил</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><code>perf.yml</code>: <code>manage.py run</code> и <code>/api/v1/health/liveness</code>; <code>perf-gate</code>, <code>api-fuzz</code> — поднимать приложение или перевести в ручные; реальный baseline</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><code>lint.yml</code>: снять <code>continue-on-error</code> с <code>dsl_complexity --strict</code> и <code>check_routes_capability_gate</code>; остальным — срок в реестре</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td><code>check_auth_coverage.py</code>: учитывать router-level <code>dependencies</code> и публичные префиксы; <code>--strict</code> зелёный и блокирующий</td>
+<td>C14</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td><code>integration-services.yml</code> в <code>REQUIRED</code> и <code>merge_group</code>; testcontainers-тесты на <code>aio_pika</code>/<code>aiokafka</code>; отказ от тавтологии в chaos-тестах</td>
+<td>F4, I1</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>Разбор находок Trivy в образе (зависит от решения 2)</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>Согласовать версии chart и пакета; после зелёного Trivy — пробный релизный прогон с тегом <code>v*.*.*</code> (Sign, Verify, Promote, evidence)</td>
+<td>F6</td>
+</tr>
+</tbody>
+</table>
+<p>Выход: все обязательные workflow зелёные на HEAD; <code>release-gate</code> проходит.</p>
+<p><strong>Статус (2026-12-18; журнал — «Волна зависимостей»).</strong> Выполнено: 1.1 —
+<code>uv.lock</code> синхронизирован (<code>979d0c485</code>), 332 пакета обновлены в прежних
+мажорных версиях (<code>a46042307</code>), orjson заменён на <code>meteorjson[orjson]</code>
+(<code>e8b478635</code>, решение 2). CVE-гейт по runtime-зависимостям зелёный:
+pip-audit — 0 уязвимостей (было 34 advisory). Из 1.7 закрыта часть F2 по
+Python-зависимостям; Trivy-скан образа не выполнялся. Сверх плана:
+<code>presidio-analyzer</code> возвращён на версию с заявленной поддержкой Python 3.14
+(<code>1c3c31c3a</code>), добавлены два гейта поддержки Python — по установленным
+пакетам и ночной по всему lock (<code>edb31011d</code>, <code>c7721eef3</code>), диапазон <code>pypdf</code>
+приведён к фактически разрешаемой версии (<code>801935eb8</code>). Подтверждено
+локально: <code>uv lock --check</code>, <code>uv pip check</code>, одиночные тесты. Не выполнено:
+1.2–1.6, 1.8; CI на GitHub не запускался.</p>
+<p><strong>Статус (2026-12-21; журнал — «Волна 1: CI на живом приложении»).</strong>
+Выполнено локально, той же командой, что в workflow:</p>
+<ul>
+<li>1.2 — <code>zap.yml</code>: пассивный скан против приложения, блокирующий; 119 PASS /
+  0 WARN, 79 с на 447 путей (<code>0286ba8a2</code>).</li>
+<li>1.3 — <code>perf.yml</code>, <code>perf-gate.yml</code>, <code>api-fuzz.yml</code> работают с приложением,
+  которое поднимает <code>tools/checks/ci_app.py</code> (<code>b585a477f</code>, <code>0c4c4f5bd</code>).
+  k6 — в контейнере с сетью хоста: p(95) 10,7 мс, ошибок 0%, 440 RPS на
+  <code>/health/live</code>. perf-gate — пороги пройдены. Раннер фаззинга fail-closed
+  (<code>d54f9c016</code>); полный прогон по 447 путям — 0 нарушений при пустом
+  allowlist. Реальный baseline (<code>tests/perf/baseline.json</code>) не снимался: в CI
+  пороги smoke-уровня.</li>
+<li>1.4, 1.5 — выполнены; warn-only остались «DSL processor schemas export
+  (soft)» и «Feature flag debt gate» в <code>lint.yml</code>.</li>
+<li>1.6 — <code>integration-services.yml</code> в <code>REQUIRED</code>, без фильтра путей, с
+  <code>merge_group</code>; тесты брокеров переписаны на aiokafka и aio-pika
+  (<code>2e7ae2dce</code>). Не выполнено: отказ от тавтологии в chaos-тестах; RabbitMQ в
+  CI по-прежнему не проверяется (решение 11).</li>
+<li>Сверх плана — находки живого запуска (3.10): J1–J5, J12–J16.</li>
+</ul>
+<p>Не выполнено: 1.7 (Trivy по образу), 1.8 (версии chart и пакета, релизный
+прогон). <strong>CI на GitHub не запускался</strong>: фактическое состояние восьми
+обязательных workflow покажет первый push после слияния.</p>
+<p><strong>Статус (2026-12-23; журнал — «Остаток 1.6: chaos-тесты и затенение
+пакетов»).</strong> 1.6 закрыт полностью: тавтология в chaos-тестах устранена
+(<code>1b3977eff</code>, <code>d9cf2d5fd</code>, <code>1d52e21be</code>), фикстуры 11 целей подключены к
+pytest, <code>chaos.yml</code> запускает toxiproxy в сети хоста и читает отчёт pytest
+(<code>838c17355</code>, <code>f288b442b</code>). <code>tests/chaos</code> — 54 passed в режиме CI и в
+docker-режиме. Сверх плана исправлено затенение пакетов тестовыми
+каталогами (J17). Исправлено также J18 (<code>bdaa0502c</code>, <code>27ce36327</code>).</p>
+<h3 id="2">Волна 2. Штатный запуск в кластере<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td><code>APP_PROFILE</code> в ConfigMap helm и raw; <code>args: ["run"]</code> для воркера</td>
+<td>A1, A2</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Мёртвые ключи values → условия в шаблонах; <code>prometheusRule.selectorLabels</code>; <code>helm lint</code> и <code>helm template</code> в CI</td>
+<td>A5</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>NetworkPolicy: DNS, параметризованный egress, селектор worker, рабочий <code>enabled</code>, ingress для Prometheus</td>
+<td>A4</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Порты метрик и проб: <code>--probes-host</code> в CLI, Service и ServiceMonitor на реальные порты, пробы воркера</td>
+<td>A7</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Миграции: <code>pre-install,pre-upgrade</code>; ненулевой код при занятом локе; fail-closed лок; <code>activeDeadlineSeconds</code></td>
+<td>A6</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Readiness: обязательные проверки (БД) против информационных; <code>timeoutSeconds</code> у startupProbe</td>
+<td>A8</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Workflow (решение 3): поля адреса и namespace в <code>WorkflowSettings</code>, единый источник для воркера, фабрики и scheduler; явное значение флага в профилях; понятная ошибка шага <code>workflow_subprocess</code> без совета снимать защиту; убрать мёртвые <code>GD_*_URL</code>; сверить ключи Secret с именами настроек (<code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, <code>REDIS_PASSWORD</code>)</td>
+<td>A3, A9</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>compose-prod: убрать Vault <code>-dev</code>, PLAINTEXT и учётные данные по умолчанию</td>
+<td>A10</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>HPA воркера: метрика с реальным источником (глубина очереди pg-runner) или CPU</td>
+<td>E4</td>
+</tr>
+</tbody>
+</table>
+<p>Выход: <code>helm template</code> с включёнными ключами проходит; на стенде под Ready за 60 с;
+workflow запускается end-to-end; миграции применяются при первом install.</p>
+<p><strong>Статус (2026-12-17; журнал — «Волна улучшений 20»).</strong> Выполнено: 2.1–2.4;
+из 2.5 — <code>activeDeadlineSeconds</code> у Job миграций (helm и raw); из 2.6 —
+<code>timeoutSeconds</code> у startupProbe и окно запуска воркера (300 с). Не выполнено:
+hook <code>pre-install</code>, ненулевой код при занятом локе и fail-closed лок (2.5),
+разделение readiness на обязательные и информационные проверки (2.6); 2.7 и 2.8
+ждут решений 3 и владельца, 2.9 зависит от 2.7. Критерий выхода волны не
+достигнут: на стенде чарт не запускался, подтверждены рендер (реальный Helm
+3.15, kubeconform strict), старт приложения и воркера в окружении чарта и
+юнит-тесты. Сверх плана закрыто: дубль <code>ServiceAccount</code> в рендере,
+несуществующий тег образа по умолчанию (<code>image.tag</code> обязателен), общий PDB
+приложения и воркера, удаление Namespace при <code>helm uninstall</code>, поды вне
+PodSecurity restricted, отсутствие логов в stdout у staging/prod при
+недоступном файле логов, неработающий <code>values-sentinel.example.yaml</code>;
+учётные данные приложения через <code>secrets.extraSecrets</code> (без них поды падали на
+импорте настроек), десять нечитаемых переменных ConfigMap, порты NetworkPolicy
+по профилю, <code>image.pullSecrets</code>, тома оператора, init-процесс образа у воркера,
+образы raw-манифестов без порчи <code>envsubst</code>, последние записи логов воркера,
+записи обычных <code>logging</code>-логгеров (пропадали во всех профилях),
+guard plaintext-паролей по каноническому <code>APP_ENVIRONMENT</code>, гейт чарта в CI
+(<code>tools/checks/check_helm_chart.py</code>). Осталось внутри волны: ключи-фантомы в
+файлах секретов, Temporal-адрес вне настроек, HPA воркера по неподтверждённой
+метрике, дубль конвейеров логирования.</p>
+<h3 id="3_1">Волна 3. Не терять сообщения<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Outbox: release/nack при stop, cancel и после DLQ-handoff; <code>_ack</code> без обрыва пакета; сброс зависших строк в режиме диспетчера; gauge <code>processing</code>; DLQ со ссылкой на строку и replay; ретраи диспетчера вынести из пакетного цикла (backoff не блокирует batch)</td>
+<td>B1, B2, B12</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>MQ-консьюмеры: DLQ writer в composition root; nack/requeue для неклассифицированных ошибок; poison — в DLQ</td>
+<td>B3</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><code>WebhookScheduler</code>: регистрация в leader-elected scheduler</td>
+<td>B4</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Лидер планировщика: остановка при потере лока, повторный acquire, fail-closed лок в prod</td>
+<td>B5</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>pg-runner: fencing при записи; ошибки до шага без смены статуса; reconnect LISTEN; бюджет graceful shutdown</td>
+<td>B6</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Эмиттеры метрик под дашборды DLQ; SLO-правила в чарте; сверка имён меток и алертов с runbook'ами</td>
+<td>E1, E2</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Идемпотентность: метрика degraded (или 503 для критичных маршрутов); тело и статус одним ключом</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>Доставка webhook через outbox; реестр подписок в Redis или PG; удалить мёртвый inline-HMAC</td>
+<td>B8</td>
+</tr>
+</tbody>
+</table>
+<p>Выход: интеграционные тесты на реальном PostgreSQL/RabbitMQ/Kafka — 0 потерянных
+событий при остановке посреди пакета и при сбое брокера; панель DLQ показывает
+реальную глубину.</p>
+<h3 id="4_1">Волна 4. Минимальные привилегии<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>API-ключи (решение 4): убрать fallback на legacy-роли; роли, tenant, <code>expires_at</code> в записи ключа; <code>verify_async</code> и прямой lookup по <code>key_id</code></td>
+<td>C1</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>users-CRUD — admin на мутациях; auto-actions deny-by-default; <code>read_only</code> без <code>role:admin</code>; <code>resolved_by</code> из auth-контекста</td>
+<td>C2, C7</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td><code>dsl-routes</code> и <code>execute-inline</code> — <code>SUPER_ADMIN</code>; <code>execute-registered</code>, <code>/import/bulk-objects</code>, MCP <code>route_execute</code> — через <code>DslService.dispatch</code>; <code>/import</code> — admin-guard</td>
+<td>C3, C4</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Панель <code>/admin</code> (решение 5)</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Guard сырого SQL: предикат — только <code>=</code>; тесты на <code>&lt;&gt;</code>, <code>!=</code>, <code>OR</code>, другую таблицу; случай <code>OR</code> — отдельное решение</td>
+<td>C6</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Стриминг: таймаут до первого байта либо исключение <code>text/event-stream</code>; без второго <code>response.start</code>; <code>_safe_sanitize</code> fail-closed по флагу; флаг в prod/staging; AI-стрим с редактированием</td>
+<td>B9, C11</td>
+</tr>
+<tr>
+<td>4.7</td>
+<td>JWT: <code>jti</code>, logout и отзыв, blacklist в prod; отдельный ключ step-up</td>
+<td>C9</td>
+</tr>
+<tr>
+<td>4.8</td>
+<td>Client IP: доверенные прокси, единый резолвер для rate-limit и allowlist</td>
+<td>C10</td>
+</tr>
+<tr>
+<td>4.9</td>
+<td>WAF: strict с пустым allowlist — deny; fail-closed при недоступном конфиге; убрать внутренние хосты из allowlist prod; не отражать ответ в 400</td>
+<td>C8</td>
+</tr>
+<tr>
+<td>4.10</td>
+<td><code>RestrictedUnpickler</code>: убрать <code>builtins</code>, расширить запрет</td>
+<td>C12</td>
+</tr>
+<tr>
+<td>4.11</td>
+<td><code>validate_profile_config</code> на старте в prod/staging; startup degraded → <code>/ready</code>; request-id выше отвечающих слоёв; docstring слоёв middleware</td>
+<td>D4, D6, E5</td>
+</tr>
+</tbody>
+</table>
+<p>Выход: <code>check_auth_coverage --strict</code> зелёный и блокирующий; тест на каждый пункт;
+ключ без ролей получает 403 на всех admin-поверхностях.</p>
+<h3 id="5_1">Волна 5. Истинность конфигурации<a class="headerlink" href="#5_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Привести 175 описаний «default-OFF» к факту (или значения к описанию — по группам); гейт «описание default-OFF ⇔ <code>default=False</code>»</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Флаги без потребителя: пометить в реестре после исключения динамических; по security-флагам — решение; исправить runbook mTLS</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Рэтчет «поле настроек без читателя»; убрать из профиля поля без читателя</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Настройки-фантомы GraphQL и gRPC — использовать или удалить описания; исправить имя переменной MCP в README</td>
+<td>D5</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>Admin-API плагинов — 503 вместо mock; атрибут загрузчика — одно имя</td>
+<td>G7, H9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6_1">Волна 6. Эксплуатация и документация<a class="headerlink" href="#6_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Backup: CronJob в чарте с монтированием и учётными данными из Vault; ненулевой код без выгрузки; ночной restore с отчётом; GRANT в дампе (решение 8)</td>
+<td>E3, G6</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Runbook'и: заменить фантомные команды; DLQ/replay привести к ADR-0408; kill switch по факту с проверкой на каждом поде; DR</td>
+<td>G1, G2, G5</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Docs-гейт: статическая сверка эндпоинтов, make-целей и имён env из <code>docs/{runbooks,ops,tutorials,how-to,security}</code> и README с кодом</td>
+<td>G1, G3, G4, G10</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>README, туториалы 00/01/02/06/12, CONTRIBUTING, <code>routes/README.md</code></td>
+<td>G3, G4, G10</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>Индекс ADR: regex генератора, пометки Superseded; mkdocs: <code>exclude_docs</code>, заполнить или убрать разделы-заглушки</td>
+<td>G8, G9</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>Тесты: счётчики полей → множества имён; рэтчет координат на не-Python файлах и <code>ops/</code></td>
+<td>G12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7-adr">Волна 7. Архитектурный долг (по ADR на пункт)<a class="headerlink" href="#7-adr" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Правка</th>
+<th>Закрывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1</td>
+<td>Гейт слоёв: <code>ast.Import</code>, шесть корней в матрице, пределы рэтчета к факту</td>
+<td>H2, H3</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td><code>RouteBuilder</code>: устранить коллизии (тест на отсутствие публичных коллизий, ratchet 83)</td>
+<td>H4</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>Исключения: 10 самых частых → <code>BaseError</code> с сохранением совместимости</td>
+<td>H5</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>Банковский домен → <code>extensions/</code> с ADR; дублирование клиента СКБ</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>7.5</td>
+<td>Контракт <code>.routing_slip()</code>; проверка <code>processor.override</code>; capability-check фасадов</td>
+<td>H6</td>
+</tr>
+<tr>
+<td>7.6</td>
+<td>Temporal: patching в компиляторе, Worker Versioning, retry policy по умолчанию</td>
+<td>B7</td>
+</tr>
+<tr>
+<td>7.7</td>
+<td>testkit: один пакет</td>
+<td>H8</td>
+</tr>
+<tr>
+<td>7.8</td>
+<td><code>to_spec</code> у процессоров, strict-режим экспорта; <code>docs/dsl/index.md</code></td>
+<td>I2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. Что не покрыто и ограничения<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Реальный кластер, CI-раннеры и настройки branch protection не наблюдались; выводы
+  о deploy — по манифестам и коду; фактический способ запуска воркеров в кластере
+  неизвестен.</li>
+<li>Streamlit-портал: сессия между UI и backend, XSS, CSRF портала — не разбирались.</li>
+<li>AI/RAG: intake по URL, изоляция workspace, prompt injection, лимиты инструментов MCP.</li>
+<li>DLQ-replay и saga: идемпотентность повторов — только структура.</li>
+<li>Temporal: детерминизм единственной workflow-функции — на уровне структуры.</li>
+<li>Циклы на уровне пакетов: перепроверщик воспроизвёл 3 SCC на module-level (крупнейший —
+  <code>core</code> ↔ <code>dsl</code> ↔ <code>infrastructure</code>) и ещё 3 SCC размера 2 среди листовых модулей (AR-05);
+  утверждение «пакетный граф ацикличен, 0 SCC» не подтверждено.</li>
+<li>Осознанно не включены в реестр: AR-05 (обратные зависимости <code>entrypoints</code> →
+  <code>main</code> и composition root; частично отражён в H9), DOC-07, DOC-10 (MEDIUM без изменений),
+  пониженные BS-05, BS-08, AR-07, LOW-находки BS-10, RD-12, FT-11 (частично отражён в F3),
+  AR-11, AR-12, DOC-12, PR-12 и упущения R-MISS-05, D-MISS-02, D-MISS-03 (MEDIUM).</li>
+<li>Фронтенд, <code>.gitlab/</code> CI, нагрузочные тесты, региональная DR.</li>
+<li>Числа, которые не воспроизвели перепроверщики: 438/271/167 процессоров (по импорту —
+  421/268/153), 57 блокирующих вызовов (по более широкому списку — 75–80), 146
+  координат в не-Python файлах (пересчёт — 93), 227 полей без читателя и 226 включённых флагов
+  (полный пересчёт не выполнялся). В реестре приведены пересчитанные значения там, где
+  пересчёт был.</li>
+<li>Журнал <code>logs/app.log</code> (в <code>.gitignore</code>) изменился во время работы агентов —
+  побочный эффект чьего-то импорта модуля; на tracked-файлы не повлияло.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

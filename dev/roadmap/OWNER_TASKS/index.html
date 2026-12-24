@@ -1,0 +1,2678 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>OWNER_TASKS — Известные ограничения и owner-задачи (волны 20 → 23) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#owner_tasks-owner-20-23" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              OWNER_TASKS — Известные ограничения и owner-задачи (волны 20 → 23)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как читать
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-routetoml-namespace-capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Миграция route.toml под новый namespace capability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lock-pillow-13-psycopgbinary-extra-db_drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lock-чанж: Pillow 13 и psycopg[binary] → extra db_drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Прод-значения, оставленные осознанно
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-baseline-missing-secret-missing-non-secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Baseline missing-secret / missing-non-secret
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-policymixincache-mro-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. PolicyMixin.cache() — шим с MRO-коллизией
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ocr-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Дубль OCR-процессора
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pg_runner_backendpy250-replay-notimplementederror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. pg_runner_backend.py:250 — replay() → NotImplementedError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-slatracker-sla-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SlaTracker — SLA-алертинг не реализован
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-step-level-audit-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Step-level audit-события workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-extensionscredit_pipeline-activity-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. extensions/credit_pipeline — activity-имена не резолвятся
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tenant-rls-bypassrls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Межtenant-снимок под RLS: режимы выгрузки и роль BYPASSRLS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-jupyterhub-capability-plugin-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. jupyter.hub — capability без plugin-провайдера
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-testsunit-order-dependent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Порядок в tests/unit — order-dependent загрязнение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-2425" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Мультироевое ревью (волны 24–25): что закрыто кодом
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Мультироевое ревью (волны 24–25): что закрыто кодом">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1. Что осталось открытым из этого аудита
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-26-adr-0425" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Контракт путей портала (волна 26, ADR-0425)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-27-adr-0429" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Повторный аудит волны 27 (ADR-0429): что закрыто кодом, что осталось
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-28-2026-11-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Решения владельца волны 28 (2026-11-09) — что закрыто кодом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-33-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Волна 33 (2026-11-17) — передача полномочий: что закрыто
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-34-2026-11-1718-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Волна 34 (2026-11-17/18) — закрытие долгов волны 33
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-36-2026-11-18-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Волна 36 (2026-11-18) — доработка по плану аудита волны 35
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-36-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Волна 36 (продолжение) — функциональный прогон compose и сверка плана
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Волна 36 (продолжение) — локализация открытых находок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-34-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Волна 34 (2026-11-18) — сверка документации с кодом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связанные документы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="owner_tasks-owner-20-23">OWNER_TASKS — Известные ограничения и owner-задачи (волны 20 → 23)<a class="headerlink" href="#owner_tasks-owner-20-23" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Реестр позиций, которые <strong>нельзя закрыть кодом</strong> без решения владельца:
+внешние зависимости, эксплуатационные решения, сознательно отложенные
+миграции. Позиции, закрытые кодом, помечены <strong>✅ ЗАКРЫТО</strong> со ссылкой на ADR
+и доказательством — они остаются здесь как traceability, а не как долг.</p>
+<p>Источник правды по волнам 13–23 — <code>docs/adr/</code> (ADR-0357…ADR-0414).
+Реестр прод-готовности — <a href="../PROD_READINESS_GAPS/">PROD_READINESS_GAPS.md</a>.</p>
+</blockquote>
+<h2 id="_1">Как читать<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Пометка</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>требует владельца</strong></td>
+<td>Нужен выбор/решение человека: внешний пин, инфраструктура, эксплуатация, миграция данных. Кодом не закрывается.</td>
+</tr>
+<tr>
+<td>⚙️ инженерно</td>
+<td>Закрывается кодом в следующей волне, владелец не нужен.</td>
+</tr>
+<tr>
+<td>✅ ЗАКРЫТО</td>
+<td>Закрыто кодом и проверено тестами; ссылка на ADR + что именно сделано.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-routetoml-namespace-capability">1. Миграция <code>route.toml</code> под новый namespace capability<a class="headerlink" href="#1-routetoml-namespace-capability" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0405, волна 22).</li>
+<li><strong>Что сделано.</strong> Все <code>routes/*/route.toml</code> переведены на табличную форму
+  <code>[[route.capabilities]]</code> с <code>name</code> из vocabulary и осмысленным <code>scope</code>
+  (<code>net.outbound</code> — host, <code>audit.write</code> — <code>audit:*</code>); legacy-форма принимается с
+  <code>WARNING</code> + <code>DeprecationWarning</code> (<code>services/routes/manifest_toml.py</code>).
+  Найден и устранён реальный дефект: capability без scope давал
+  <code>CapabilityRef(scope=None)</code>, а <code>validate_ref</code> отвергает <code>scope=None</code> при
+  <code>scope_required=True</code> → <code>ValueError</code> при загрузке роута (грузились 3 из 7
+  роутов; стало 6 из 7 — <code>jupyter_hub_run</code> требует plugin-провайдера
+  <code>jupyter.hub</code>, см. §12).</li>
+<li><strong>Проверка.</strong> Гейт <code>tests/unit/services/routes/test_route_capabilities_migrated.py</code>
+  (11 тестов): нет legacy-формы, имя без <code>:</code> и из vocabulary, все роуты
+  грузятся <code>RouteLoader</code> и проходят capability-гейт.</li>
+<li><strong>Governance.</strong> Миграция меняет семантику декларации авторизации →
+  оформлена отдельным ADR-0405 согласно governance-правилу <strong>ADR-0284 §1.1</strong>
+  (изменения ALLOWED-матрицы и семантики авторизации требуют per-ADR approval).</li>
+<li><strong>Осталось владельцу.</strong> ✅ закрыто (ADR-0415, волна 23): генераторы
+  <code>tools/scaffold_route.py</code>, <code>tools/wizards/route_templates.py</code> и
+  <code>tools/wizards/route_wizard.py</code> переведены на табличную форму; гейт
+  <code>tests/unit/tools/test_route_generators_capabilities.py</code> (51 тест) не даёт
+  вернуть legacy-форму.</li>
+</ul>
+<h2 id="2-lock-pillow-13-psycopgbinary-extra-db_drivers">2. Lock-чанж: Pillow 13 и <code>psycopg[binary]</code> → extra <code>db_drivers</code><a class="headerlink" href="#2-lock-pillow-13-psycopgbinary-extra-db_drivers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0402 — psycopg; ADR-0406 — Pillow/Streamlit).</li>
+<li><strong>Что сделано.</strong> <code>psycopg[binary]&gt;=3.1,&lt;4.0.0</code> перенесён в extra <code>db_drivers</code>
+  (sync-PG — задача драйверов БД; в <code>sources-cdc</code> объявление сохранено).
+  Pillow обновлён 12.3.0 → <strong>13.0.0</strong> вместе со Streamlit 1.63.0 → <strong>1.66.1</strong>
+  (первая версия, допускающая <code>pillow&lt;14</code>); вынужденно подняты
+  <code>docling-ibm-models</code> 4.0.4 и <code>docling-parse</code> 7.24.2 (их <code>pillow&lt;13</code>).
+  Pillow 13 удалил молчаливое обрезание mode <code>I</code> при сохранении в PNG →
+  конвертация в <code>"I;16"</code>.</li>
+<li><strong>Проверка.</strong> <code>uv lock --check</code> → 0; <code>uv audit --frozen</code>: <strong>84 → 47</strong> advisory
+  (59 Pillow-ID сняты); гейт <code>tools/uv_audit_gate.py</code> → PASS; гейт
+  <code>tests/unit/test_pillow13_upgrade_gate.py</code> (9 тестов).</li>
+<li><strong>Осталось владельцу.</strong> ⚙️ инженерно: пересобрать dev/CI-образы (Streamlit
+  теперь требуется ≥1.66.1) и подтвердить в среде с доступным <code>pypi.org</code>
+  (<code>uv lock --check</code>, <code>uv sync --all-extras</code>, <code>uv audit --frozen</code>).</li>
+</ul>
+<h2 id="3-">3. Прод-значения, оставленные осознанно<a class="headerlink" href="#3-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ⚙️ контракты ✅ <strong>ЗАКРЫТО</strong> (ADR-0407, ADR-0412): пять
+  «прод-значений» переведены из комментариев в исполняемые проверки
+  <code>profile_merge.py</code>:
+  HS256 допустим только при гарантированном <code>SEC_SECRET_KEY</code> (иначе CRITICAL);
+  WAF <code>allow_hosts</code> обязан покрывать хосты внешних интеграций (SKB, Dadata),
+  loopback — только при включённой локальной зависимости; <code>fallback_chain</code> без
+  недоступных в проде сервисов (open_webui исключён); <code>replica_dsn=null</code> =
+  «реплики нет» (не CRITICAL), непустое значение → реальный не-loopback хост и
+  маскирование (ADR-0378); <strong>sidecar'ы в prod/staging — по service-DNS</strong>
+  (<code>clamd</code>, <code>otel-collector</code>), loopback-хост sidecar'а — CRITICAL
+  (<code>waf.clamav_host_loopback_in_prod</code>,
+  <code>app.opentelemetry_endpoint_loopback_in_prod</code>). Проверка:
+  <code>tests/unit/core/config/test_prod_values_contracts.py</code> (24 теста) +
+  <code>tests/unit/core/config/test_adr0412_sidecar_dns.py</code> (32 теста);
+  <code>manage.py validate-profile prod|staging</code> → 0 CRITICAL.</li>
+<li><strong>Осталось владельцу</strong> (инфраструктурные решения, кодом не закрываются):</li>
+<li><strong>3.1. Переход prod на RS256.</strong> ✅ кодовая поддержка закрыта (ADR-0411,
+    волна 23): режимы HS* ↔ RS<em>/ES</em> взаимоисключающие, JWKS/PEM-резолв по
+    <code>kid</code>, отказ при несовпадении alg/ключа (algorithm confusion закрыт),
+    утилита <code>python -m src.backend.core.security.jwt_keys generate --out &lt;dir&gt;</code>,
+    контракт в SETTINGS_GUIDE. Осталось только инфраструктура: выпустить
+    RSA-пару, задать <code>security.algorithm=RS256</code> + <code>jwt_private_key_path</code> +
+    (<code>jwks_url</code> <strong>или</strong> <code>jwt_public_key_path</code>) + <code>jwt_kid</code>. Критерий: login
+    возвращает RS256-токен; <code>validate-profile prod</code> → 0 CRITICAL.</li>
+<li><strong>3.2. Service-DNS вместо loopback для sidecar'ов.</strong> ✅ контракт закрыт
+    кодом (ADR-0412), осталось — инфраструктура. Хосты sidecar'ов
+    конфигурируемы и по умолчанию равны service-DNS именам (<code>clamd</code>,
+    <code>otel-collector</code>); в prod/staging loopback-хост sidecar'а — CRITICAL
+    (<code>waf.clamav_host_loopback_in_prod</code>,
+    <code>app.opentelemetry_endpoint_loopback_in_prod</code>); <code>Service</code>-объекты для
+    sidecar'ов и значения хостов — в <code>deploy/k8s/{service,configmap}.yaml</code>.
+    <strong>Критерии приёмки:</strong> (1) развёрнуты Deployment'ы clamd и
+    otel-collector с лейблами <code>app.kubernetes.io/name: clamd</code> /
+    <code>otel-collector</code>; (2) <code>kubectl get svc clamd otel-collector</code> — оба
+    ClusterIP в namespace приложения; (3) из pod'а приложения
+    <code>nc -z clamd 3310</code> и <code>nc -z otel-collector 4317</code> — успех; (4)
+    выбран режим отказа clamd в prod: <code>waf.clamav_fail_open: false</code>
+    (недоступный clamd = блокировка запроса) либо осознанно <code>true</code>
+    (тогда запросы проходят без сканирования — риск, который сейчас
+    отмечает WARNING <code>waf.clamav_fail_open_in_prod</code>); (5)
+    <code>python manage.py validate-profile prod</code> → 0 CRITICAL.</li>
+<li><strong>3.3. Прод-endpoint OpenWebUI.</strong> ✅ контракт закрыт кодом (ADR-0412),
+    осталось — инфраструктура. Endpoint провайдера объявлен явно
+    (<code>open_webui.base_url</code>, env <code>OPEN_WEBUI_BASE_URL</code>) со значением по
+    умолчанию <code>http://open-webui:3000</code> (service-DNS); <code>Service</code>
+    <code>open-webui</code> объявлен в <code>deploy/k8s/service.yaml</code>; провайдер <strong>не</strong>
+    входит в <code>ai_providers.fallback_chain</code> prod/staging-профиля, пока
+    сервис не развёрнут. <strong>Критерии приёмки:</strong> (1) развёрнут OpenWebUI
+    (Deployment + Service <code>open-webui</code>); (2) из pod'а приложения
+    <code>curl -sf http://open-webui:3000/api/v1/config</code> — 200; (3) провайдер
+    возвращён в <code>ai_providers.fallback_chain</code> prod-профиля;
+    (4) <code>python manage.py validate-profile prod</code> → 0 CRITICAL.
+    Процедура включения — <code>docs/config/SETTINGS_GUIDE.md</code>, раздел
+    «Sidecar-DNS и endpoint-контракты (ADR-0412)».</li>
+<li><strong>3.4. DSN read-реплики.</strong> ✅ контракт закрыт кодом (ADR-0407 +
+    ADR-0412), осталось — инфраструктура. <code>replica_dsn: null</code> — валидное
+    прод-значение («реплика не развёрнута»), непустое значение проверяется
+    валидатором (реальный не-loopback хост) и маскируется в дампах; шаблон
+    DSN задокументирован в комментариях профилей, в <code>SETTINGS_GUIDE.md</code> и
+    закомментированным примером в <code>deploy/k8s/configmap.yaml</code>:
+    <code>postgresql+asyncpg://&lt;user&gt;:&lt;pass&gt;@&lt;replica-host&gt;:5432/&lt;db&gt;</code>.
+    <strong>Критерии приёмки:</strong> (1) выдан async-DSN реплики (Secret/Vault);
+    (2) <code>database.replica_dsn</code> (или env <code>DB_REPLICA_DSN</code>) указывает на
+    реальный хост реплики; (3) <code>snapshot.enabled: true</code> в prod включён по
+    runbook'у; (4) <code>python manage.py validate-profile prod</code> → 0 CRITICAL.</li>
+</ul>
+<h2 id="4-baseline-missing-secret-missing-non-secret">4. Baseline <code>missing-secret</code> / <code>missing-non-secret</code><a class="headerlink" href="#4-baseline-missing-secret-missing-non-secret" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0403). Явный allowlist
+  <code>.security/config-audit-missing-secret-allowlist.txt</code> (запись действует только
+  с <code>owner=</code> и <code>reason=</code>), гейт по этому классу → 0.</li>
+<li><strong>Осталось владельцу.</strong> ⚙️ инженерно: периодически разбирать allowlist и
+  переносить подтверждённые исключения в <code>.env.example</code>.</li>
+</ul>
+<h2 id="5-policymixincache-mro-">5. <code>PolicyMixin.cache()</code> — шим с MRO-коллизией<a class="headerlink" href="#5-policymixincache-mro-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0355, волны 13–14). <code>cache_policy()</code> —
+  маркер без кэша; добавлен <code>RuntimeWarning</code> с указанием канонического пути
+  (<code>RouteBuilder.cache(...)</code>); deprecated-шим <code>cache()</code> предупреждает.
+  Реальный кэш в DSL-маршруте отложен отдельным ADR (ADR-0355, Option C).</li>
+<li><strong>Осталось владельцу.</strong> ⚙️ инженерно: если нужен реальный кэш в маршрутах —
+  отдельный ADR + реализация через <code>UnifiedCacheFacade</code> (ADR-0354).</li>
+</ul>
+<h2 id="6-ocr-">6. Дубль OCR-процессора<a class="headerlink" href="#6-ocr-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0402). <code>services/rpa/ocr_processor.py</code> удалён
+  как мёртвый дубль DSL-шага <code>ImageOcrProcessor</code> (0 вызовов, 0 lazy-импортов,
+  0 DI) вместе с тестами.</li>
+</ul>
+<h2 id="7-pg_runner_backendpy250-replay-notimplementederror">7. <code>pg_runner_backend.py:250</code> — <code>replay()</code> → <code>NotImplementedError</code><a class="headerlink" href="#7-pg_runner_backendpy250-replay-notimplementederror" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0408). <code>replay()</code> переигровывает исчерпанный
+  шаг по записи DLQ (контракт DLQ — общий с <strong>messaging</strong>-DLQ, <code>infrastructure/messaging/dlq_base.py</code>):
+  сброс бюджета (<code>resumed</code> + <code>attempts_reset</code>), возврат в
+  <code>pending</code>; отсутствующая/битая запись → fail-loud (<code>ValueError</code>/<code>KeyError</code>).
+  Попутно устранён pre-existing баг волны 19: <code>runner.py</code> не компилировался
+  (<code>except A, B:</code>) — весь pg-runner стек падал на импорте.</li>
+<li><strong>Проверка.</strong> <code>tests/unit/infrastructure/workflow/test_workflow_dlq_wave22.py</code>,
+  <code>test_pg_runner_backend_dlq_statement.py</code>, <code>test_pg_runner_replay_deprecated.py</code>.</li>
+</ul>
+<h2 id="8-slatracker-sla-">8. <code>SlaTracker</code> — SLA-алертинг не реализован<a class="headerlink" href="#8-slatracker-sla-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0403 + ADR-0408, GAP-WF-4.5). Мёртвый
+  <code>SlaTracker</code> удалён; контракт заменён на измеримый: метрика
+  <code>workflow_sla_compliance_total</code> эмитится pg-runner'ом при наличии
+  бюджета времени (<code>__sla_hard_limit_s</code> → <code>__execution_timeout_s</code> →
+  <code>run_timeout_s</code> спеки) на завершениях succeeded и failed. Не эмитится
+  при cancel, без бюджета и при падении runner'а с неожиданным
+  исключением (инстанс помечается failed без оценки SLA). Правила
+  Prometheus поставляются с helm-чартом (ADR-0440,
+  <code>deploy/helm/gd-integration-tools/templates/prometheusrule.yaml</code>;
+  их копия со значениями по умолчанию и разбор срабатываний — в
+  <code>docs/ops/workflow-sla-alerts.md</code>), runbook <code>docs/runbooks/hitl-stuck-workflow.md</code>
+  переписан под фактическую семантику.</li>
+<li><strong>Осталось владельцу.</strong> ⚙️ инженерно: включить <code>prometheusRule.enabled</code>
+  (по умолчанию <code>false</code>) и настроить маршрутизацию алерта. ⚙️ в коде:
+  слепая зона метрики — при падении runner'а с неожиданным исключением
+  (<code>_execute_one</code>) инстанс помечается failed без оценки SLA.</li>
+</ul>
+<h2 id="9-step-level-audit-workflow">9. Step-level audit-события workflow<a class="headerlink" href="#9-step-level-audit-workflow" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0414, волна 23, кластер C4). Модель шага
+  зафиксирована: <strong>шаг</strong> = переход между <code>step_started</code> и терминальным
+  исходом (<code>step_finished</code> / <code>step_failed</code> / отмена workflow'а). На шаг
+  эмитятся события <code>workflow.step.started</code> и <code>workflow.step.succeeded</code> /
+  <code>.failed</code> / <code>.cancelled</code> через unified audit-service
+  (<code>core.audit.facade.emit_audit</code>) — <strong>только метаданные</strong>
+  (route_id / step / tenant / attempt / outcome / duration_ms /
+  capability / workflow_id), без значений данных и payload'а шага (тот же
+  принцип «без данных», что ADR-0401 для процессоров). Гейт включения —
+  декларация capability <code>audit.write</code> роутом (opt-in, как <code>audit_event</code> у
+  процессоров): без декларации событий нет. Событие старта
+  идемпотентно — один раз на (инстанс, шаг, попытка); дедупликация по
+  event log'у (<code>idempotency_key</code>), поэтому переживает перезапуск
+  процесса.</li>
+<li><strong>Проверка.</strong> 8 тестов в
+  <code>tests/unit/infrastructure/workflow/test_step_audit_wave23.py</code>
+  (started/succeeded/failed/cancelled с метаданными; payload шага не
+  попадает в событие; повторный запуск не дублирует событие старта; без
+  декларации <code>audit.write</code> событий нет) + регресс
+  <code>tests/unit/infrastructure/workflow/</code> и <code>tests/unit/core/workflow/</code> —
+  358 passed, 5 skipped.</li>
+<li><strong>Осталось владельцу.</strong> Да, вне кода: (1) аудит шагов
+  Temporal-backend'а (production-путь не покрыт — у Temporal своя
+  history-модель); (2) декларация <code>audit.write</code> в <code>routes/*/route.toml</code>
+  роутов с workflow-спеками — без неё шаги не аудируются; (3) флаг
+  <code>audit_clickhouse_enabled</code> в проде — иначе события не сохраняются.
+  Критерии приёмки — в ADR-0414 §Открытое.</li>
+</ul>
+<h2 id="10-extensionscredit_pipeline-activity-">10. <code>extensions/credit_pipeline</code> — activity-имена не резолвятся<a class="headerlink" href="#10-extensionscredit_pipeline-activity-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0409). Вместо фиктивных шагов — честные
+  реализации: <code>extensions/credit_pipeline/sandbox.py</code> (через core-контракт
+  <code>CodeSandbox</code>, без <code>subprocess</code>) и <code>supervisor.py</code> (core-<code>MultiAgentSupervisor</code>
+  с реальными агентами расширения); <code>decision_agent</code> получает настоящий
+  <code>scoring_agent</code> (раньше <code>credit_score=0</code> → кредит отклонялся всегда); плоский
+  payload вместо вложенных <code>body/responses</code> (цели теряли данные); 5 actions
+  зарегистрированы в <code>plugin.py</code>/<code>plugin.toml</code>; <code>collect_activities(validate=True)</code>
+  проходит для всех 4 workflow расширения.</li>
+<li><strong>Проверка.</strong> 30 новых тестов в <code>tests/unit/</code> (наборы sandbox/supervisor и
+  консистентности workflow — команды в ADR-0409 §Проверка) плюс тесты
+  расширения в <code>extensions/credit_pipeline/tests/</code>.</li>
+</ul>
+<h2 id="11-tenant-rls-bypassrls">11. Межtenant-снимок под RLS: режимы выгрузки и роль <code>BYPASSRLS</code><a class="headerlink" href="#11-tenant-rls-bypassrls" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ⚙️ кодовая часть ✅ <strong>ЗАКРЫТО</strong> (ADR-0409 + ADR-0413, волна 23,
+  кластер C3). Контракт ADR-0409 («снапшот в пределах одного <code>tenant_id</code>;
+  без скоупа — fail-closed») сохранён и расширен явной настройкой режима
+  в модели <code>SnapshotSettings</code> (<code>snapshot.mode</code>):</li>
+<li><code>single-tenant</code> (по умолчанию, прежнее поведение) — скоуп из явного
+    аргумента → tenant-контекста процесса, без скоупа —
+    <code>SnapshotTenantScopeError</code>;</li>
+<li><code>per-tenant</code> — <strong>безопасная</strong> альтернатива <code>BYPASSRLS</code>: явный список
+    <code>snapshot.tenants</code>, для каждого tenant'а свой <code>SET app.tenant_id</code>;
+    пустой список — fail-closed (<code>SnapshotModeError</code>), снимок не пишется;</li>
+<li><code>service-role</code> — чтение служебной ролью с <code>BYPASSRLS</code> по DSN из
+    <code>snapshot.service_dsn</code> (<code>SecretStr</code>, <code>SNAPSHOT_SERVICE_DSN</code>); DSN не
+    задан — fail-closed; наличие <code>BYPASSRLS</code> у роли проверяется <strong>до</strong>
+    выборки (<code>_assert_bypassrls</code>).</li>
+<li><strong>Проверка.</strong> 16 новых тестов в
+  <code>tests/unit/infrastructure/resilience/test_snapshot_job_modes.py</code> + 24
+  существующих (регрессия <code>single-tenant</code>) — оба файла зелёные; «тихих 0
+  строк» нет ни в одном режиме (пустой результат в межtenant-режимах —
+  ошибка, файл снимка не затирается пустым). Операционный артефакт (SQL
+  роли + шаблон DSN + проверки + откат + критерии приёмки) —
+  <code>docs/ops/snapshot-bypassrls-role.md</code>.</li>
+<li><strong>Осталось владельцу.</strong> Да — эксплуатационная часть (ADR-0393): если
+  выбран режим <code>service-role</code>, владелец БД выдаёт роль (<code>NOLOGIN</code> +
+  <code>BYPASSRLS</code> + <code>GRANT SELECT</code> только на таблицы снимка), заводит логин и
+  кладёт DSN в секрет-хранилище по процедуре
+  <code>docs/ops/snapshot-bypassrls-role.md</code>. Критерий приёмки: (1) у роли нет
+  прав на запись; (2) <code>SNAPSHOT_SERVICE_DSN</code> не в YAML/репозитории;
+  (3) при отзыве <code>BYPASSRLS</code> job падает с <code>SnapshotModeError</code>, а снимок не
+  перезаписывается пустым; (4) RLS-политики остальных пользователей не
+  изменены. Без выдачи роли работоспособен режим <code>per-tenant</code> (список
+  tenant'ов — эксплуатационные данные владельца).</li>
+</ul>
+<h2 id="12-jupyterhub-capability-plugin-">12. <code>jupyter.hub</code> — capability без plugin-провайдера<a class="headerlink" href="#12-jupyterhub-capability-plugin-" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0415, волна 23): реализован провайдер
+  capability <code>jupyter.hub</code> на базе существующего клиента
+  <code>infrastructure/clients/external/jupyter_hub.py</code> (verb <code>run</code> покрывается) —
+  <code>extensions/jupyter_hub/{plugin.py,plugin.toml}</code> + sanctioned мост
+  core→services (<code>core/di/providers/jupyter.py</code>); роут объявляет
+  <code>requires_plugins</code>. Итог: <strong>7 из 7 роутов <code>enabled</code></strong> (было 6/7).</li>
+<li><strong>Осталось владельцу.</strong> Инфраструктура: развернуть JupyterHub и включить
+  <code>v11.plugin_loader_enabled</code> + <code>jupyter_hub_enabled</code>. Отдельно: registry-ноутбуки
+  на Hub не выполнятся — <code>NotebookExecutionService.execute()</code> требует локальный
+  файл (отдельная задача).</li>
+</ul>
+<h2 id="13-testsunit-order-dependent">13. Порядок в <code>tests/unit</code> — order-dependent загрязнение<a class="headerlink" href="#13-testsunit-order-dependent" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Статус.</strong> ✅ <strong>ЗАКРЫТО</strong> (ADR-0404, ADR-0410). 86 падений в 31 файле
+  (все — в изоляции проходят) сведены к 0: причины (action-реестр,
+  <code>sys.modules</code>-stub'ы, <code>os.environ</code>, <code>lru_cache</code>, синглтоны, незакрытые
+  ресурсы) закрыты точечными фикстурами/изоляцией, без ослабления assert'ов и
+  без skip/xfail. Банк <code>tests/unit/_xfail_environment.py</code> — только для
+  ограничений ОКРУЖЕНИЯ (с причиной и ссылкой на owner-задачу); гейт роста
+  банка — <code>tests/unit/test_order_dependent_pollution_gate.py</code>.</li>
+<li><strong>Проверка.</strong> Полный прогон <code>pytest tests/unit</code> → <strong>0 failed / 23484 passed</strong>.</li>
+</ul>
+<h2 id="14-2425">14. Мультироевое ревью (волны 24–25): что закрыто кодом<a class="headerlink" href="#14-2425" title="Permanent link">&para;</a></h2>
+<p>Ревью 6 агентами (безопасность, БД, workflow/DSL, инфраструктура, API,
+качество) дало 2 critical + 12 high + ряд medium. Закрыто:</p>
+<ul>
+<li><strong>[critical] Авторизация на action-поверхности</strong> (ADR-0421): <code>ActionMetadata.permissions</code>
+  не проверялся нигде → 253 из 470 роутов без auth-зависимости, а
+  <code>POST /api/v1/auto/admin.get_config</code> отдавал <code>settings.model_dump()</code>. Теперь
+  права проверяются в <code>dispatch()</code> и на auto-/invocation-поверхности (без права —
+  403, конфигурация не выдаётся).</li>
+<li><strong>[high] Дрейф контракта клиент↔сервер</strong> (ADR-0422): 18 путей <code>api_clients/*</code> давали 404 →
+  выровнены с роутером сервера + CI-гейт (AST-сверка 62 путей).</li>
+<li><strong>[high] CORS/CSRF-порядок</strong> (ADR-0422): preflight → 401 → 204 без auth; CSRF перенесён
+  внутрь auth-слоя → без ключа 401, без CSRF-токена 403.</li>
+<li><strong>[high] Tenant-guard</strong> (ADR-0417): guard применялся к ВНЕШНИМ БД и пропускался без
+  tenant-контекста → только main-движок, без tenant → fail-closed; единый канон
+  tenant-таблиц (в т.ч. orders/users/files/orderkinds с RLS).</li>
+<li><strong>[high] Capability-контур</strong> (ADR-0416): capability скиллов не проверялись (мёртвый
+  <code>_global_capability_check</code>); baseline-флаг обходился; wildcard-scope <code>**</code> в baseline
+  отключал scope-проверку storage.*/fs.read/net.outbound.</li>
+<li><strong>[high] Лимиты и надёжность БД</strong> (ADR-0418): лимит выборки применялся ПОСЛЕ <code>fetchall()</code>
+  (DoS через <code>SELECT *</code>); нет retry на 40001/40P01 и savepoint'ов; <code>connect/command_timeout</code>
+  мертвы для mysql/mssql; batch-шаги без capability/квот/лимита.</li>
+<li><strong>[high] OpenAPI и загрузка файлов</strong> (ADR-0423): 206 операций без 4xx, 188 мутаций без
+  <code>requestBody</code>; загрузка файлов без лимита и content-type-проверки.</li>
+<li><strong>[medium] Ротация кредов БД</strong> (ADR-0420): DSN менялся только с рестартом → отпечаток +
+  dispose + пересоздание, подключено к hot-reload.</li>
+<li><strong>[medium] Прочее</strong> (ADR-0419): JWKS без предельного окна stale и без https-проверки;
+  Jinja без sandbox (SSTI); <code>pickle.loads</code> без provenance; <code>waf.clamav_fail_open</code> в проде;
+  внешний <code>replica_dsn</code> без маскирования; CDC-DDL без валидации идентификаторов;
+  deprecated <code>VALUES(col)</code> в MySQL-UPSERT.</li>
+</ul>
+<h3 id="141">14.1. Что осталось открытым из этого аудита<a class="headerlink" href="#141" title="Permanent link">&para;</a></h3>
+<ul>
+<li>~~<strong>D-4 (critical)</strong>~~ — закрыто ADR-0428: patch-слой <code>_filter_statement</code>
+  фильтрует ветви UNION/CTE (публичный API <code>visitors.replacement_traverse</code>);
+  G13 переведён в «закрыт».</li>
+<li>~~<strong>WS/GraphQL admin-действия</strong>~~ — закрыто ADR-0427: WS и GraphQL
+  передают <code>principal</code>/<code>permissions</code> в action-диспетчер, <code>role:admin</code>
+  добавляется из <code>admin_roles</code>; аннотация <code>info</code> исправлена (больше не
+  псевдо-аргумент GraphQL-схемы).</li>
+<li>~~<strong>Namespace фасадов</strong>~~ — <strong>закрыто ADR-0430</strong>: проверка идёт под namespace'ом
+  вызывающего (<code>ContextVar</code> <code>core/security/capabilities/caller.py</code>), фасады
+  <code>StorageFacade</code>/<code>UnifiedCacheFacade</code>/<code>ExternalDatabaseFacade</code> и <code>OutboundHttpClient</code>
+  используют <code>effective_plugin(...)</code>; деградация безопасная — без деклараций у
+  роута остаётся платформенный baseline (ADR-0416 §Открытое закрыто).</li>
+<li><strong>Результат:</strong> декларации <code>storage.*</code>/<code>db.*</code>/<code>cache.*</code> в <code>route.toml</code>
+    влияют на проверку; гейт <code>tools/check_route_capabilities.py</code> блокирует
+    недекларированные ресурсные capability у новых роутов (baseline легаси —
+    <code>.security/route-capabilities-baseline.txt</code>).</li>
+<li><strong>Статус:</strong> требует решения владельца (безопасность × удобство), кодом
+    в одиночку не закрывается.</li>
+<li><strong>Пустые capability-декларации в роутах</strong> — ни одного <code>storage.*</code>/<code>db.*</code>/<code>cache.*</code>
+  в <code>route.toml</code>/<code>plugin.toml</code> → автор обязан объявлять права сам.</li>
+<li>~~<strong>CI-скан зависимостей</strong>~~ — закрыто: job <code>uv audit --frozen</code> + gate
+  <code>tools/uv_audit_gate.py</code> разбирают <strong>весь</strong> <code>uv.lock</code> (все extras) и
+  блокируют новые advisory-ID (канон — <code>.security/uv-audit-allowlist.txt</code>);
+  job <code>pip-audit</code> остаётся вторым эшелоном на default-venv.</li>
+</ul>
+<hr />
+<h2 id="15-26-adr-0425">15. Контракт путей портала (волна 26, ADR-0425)<a class="headerlink" href="#15-26-adr-0425" title="Permanent link">&para;</a></h2>
+<p>Гейт ADR-0422 сканировал только <code>api_clients/</code>; страницы <code>pages/**</code> ходили в API
+напрямую и вне гейта держали <strong>39 запросов, которых сервер не регистрирует</strong>
+(404, съеденные <code>except</code>). Закрыто кодом:</p>
+<ul>
+<li>гейт расширен на <code>pages/**</code> (<code>test_api_contract_paths.py</code>) — путь страницы
+  обязан существовать на сервере, legacy-алиасы запрещены;</li>
+<li>22 вызова переведены на канонические пути (префикс <code>/api/v1</code>, <code>/api/v1/routes/inventory</code>,
+  <code>/api/v1/audit/capability</code>, <code>/api/v1/user/all/</code>, <code>/api/v1/admin/cron/list</code>,
+  <code>/api/v1/admin/workflow-audit/events</code>, <code>/api/v1/admin/resilience-profiles</code>);</li>
+<li>17 панелей без серверного endpoint'а показывают явное «endpoint не реализован»
+  вместо swallowed 404.</li>
+</ul>
+<p>Осталось закрыть (требует capability — <strong>⚙️ инженерно</strong>, но с решениями владельца):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Endpoint</th>
+<th>Что нужно</th>
+<th>Статус сервиса</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>GET /api/v1/admin/guardrails-metrics</code> + <code>POST …/{tenant_id}/false-positive</code></td>
+<td>—</td>
+<td>✅ <strong>закрыто ADR-0432</strong> (DI + эндпоинты + наполнение из AI-шлюза)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>GET /api/v1/admin/prompt-versions*</code> (list/activate/compare)</td>
+<td>—</td>
+<td>✅ закрыто ADR-0437</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GET /api/v1/webhooks/scheduled</code>, <code>POST /api/v1/webhook/schedule</code></td>
+<td>—</td>
+<td>✅ <strong>закрыто ADR-0432</strong> (DI + эндпоинты + SSRF-guard)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>GET /api/v1/storage/list|get|download</code> (по ключу)</td>
+<td>—</td>
+<td>✅ закрыто ADR-0438</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>GET /api/v1/admin/pools/snapshot</code> + <code>GET /api/v1/admin/processes/{active,stats}</code></td>
+<td>—</td>
+<td>✅ закрыто ADR-0439</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>GET /api/v1/admin/processes/active</code></td>
+<td>—</td>
+<td>✅ закрыто ADR-0439</td>
+</tr>
+<tr>
+<td>6б</td>
+<td><code>GET /api/v1/admin/queues/summary</code></td>
+<td><strong>закрыто решением владельца 2026-11-16</strong>: capability «метрики брокера» (Kafka/RabbitMQ) не создаём — брокер-агент без потребителя; панель честно сообщает, доступен только NATS-специфичный <code>GET /api/v1/admin/nats/consumers</code></td>
+<td>✅ закрыто</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>POST /api/v1/admin/sql/query</code></td>
+<td>read-only SELECT с валидацией + аудитом</td>
+<td>сознательно не поднимался</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Требует владельца:</strong> решение по п. 7 (SQL-консоль — расширение поверх БД в
+проде) и по п. 6 (инфраструктурные метрики процессов/очередей).</p>
+<hr />
+<h2 id="16-27-adr-0429">16. Повторный аудит волны 27 (ADR-0429): что закрыто кодом, что осталось<a class="headerlink" href="#16-27-adr-0429" title="Permanent link">&para;</a></h2>
+<p>Три агента (workflow-движок, эргономика DSL, отказоустойчивость) + целевые
+тесты нашли класс «тихого успеха». Закрыто кодом (ADR-0429):</p>
+<ul>
+<li>ошибка процессора → <code>exchange.status = failed</code> (было <code>completed</code> при
+  <code>error</code> в теле) — 117 процессоров DSL;</li>
+<li>неуспешная публикация (<code>ok=False</code>) → шаг проваливается (было: маршрут
+  «успешен», сообщение терялось без DLQ) — все sink-процессоры;</li>
+<li>transient-ошибки HTTP/MQ sink'ов доходят до <code>with_retry</code> (было: broad-except
+  → <code>ok=False</code>, retry не срабатывал ни разу);</li>
+<li>неожиданное исключение в workflow-runner'е → инстанс переводится в
+  <code>failed</code> (было: навсегда <code>running</code>, backup-poll по кругу);</li>
+<li>шаблон <code>guardrail_cost_budget</code> получил числовой источник и явные <code>target</code>-ы
+  (было: <code>GuardrailValueTypeError</code> при запуске) + гейт «у guardrail-шага есть
+  <code>target</code>»;</li>
+<li>теги шаблонов читаются из YAML-поля <code>tags:</code> (было: пустые теги у всех 18 —
+  поиск по тегам не работал, регресс ADR-0424);</li>
+<li>ruff-гейт по <code>src/</code> снова зелёный (5 pre-existing ошибок).</li>
+</ul>
+<p>Осталось (⚙️ инженерно, кроме отмеченного):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Находка</th>
+<th>Что нужно</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>~~<code>memory.reflect</code> и <code>workflow.checkpoint.put</code> не зарегистрированы как activity~~</td>
+<td>регистрация во внутренних activity</td>
+<td>✅ закрыто ADR-0433 (реализованы + зарегистрированы в Worker'е)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>~~Компенсация откатывает разные шаги в Temporal- и pg-runner'е~~</td>
+<td>выровнять семантику (ADR)</td>
+<td>✅ закрыто ADR-0431</td>
+</tr>
+<tr>
+<td>3</td>
+<td>~~<code>idempotency_key</code> не доходит до внешнего вызова~~</td>
+<td>проброс ключа в заголовок activity</td>
+<td>✅ закрыто ADR-0431</td>
+</tr>
+<tr>
+<td>4</td>
+<td>~~Линтер <code>*.workflow.yaml</code> отсутствует (только route-DSL)~~</td>
+<td><code>dsl lint</code> для workflow-спеки: spec + <code>collect_activities(validate=True)</code> + <code>file:step.field</code></td>
+<td>✅ закрыто ADR-0433 (<code>tools/check_workflow_specs.py</code> + шаг в <code>lint.yml</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>~~<code>workflow_setup.py</code> глотает ошибку загрузки workflow (<code>warning</code> + <code>str(exc)[:200]</code>)~~</td>
+<td><code>logger.error</code> с путём файла и полным текстом</td>
+<td>✅ закрыто ADR-0434</td>
+</tr>
+<tr>
+<td>6</td>
+<td>~~<code>bulkhead</code>/<code>circuit-breaker</code> не подключены к DSL-процессорам~~</td>
+<td>подключение по аналогии с <code>core/api</code></td>
+<td>✅ закрыто ADR-0436</td>
+</tr>
+<tr>
+<td>7</td>
+<td>~~<code>core/api/__init__.py</code> не экспортирует CB/RateLimiter/Bulkhead~~</td>
+<td>привести экспорт в соответствие с докстрингом</td>
+<td>✅ закрыто ADR-0434</td>
+</tr>
+<tr>
+<td>8</td>
+<td>~~Нет cookbook'а «как написать workflow YAML»~~</td>
+<td><code>docs/cookbooks/07-write-workflow-yaml.md</code></td>
+<td>✅ закрыто ADR-0434</td>
+</tr>
+<tr>
+<td>9</td>
+<td>~~<code>manage.py dsl --help</code> не показывает <code>generate</code>~~</td>
+<td>discoverability CLI-генератора</td>
+<td>✅ закрыто ADR-0434 (генератор подключён к <code>dsl_app</code>)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>~~<code>dsl/cli/lint.py</code> и <code>dsl/engine/dry_run.py</code> дублируют <code>dsl/workflow/dryrun.py</code>~~</td>
+<td>удалить дубли (deletion over addition)</td>
+<td>✅ закрыто ADR-0434 (3 линтера → 1; dry-run'и разных доменов разведены)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>П. 2 и 3 закрыты решениями владельца</strong> (ADR-0431): компенсация откатывает
+только <strong>выполненные</strong> шаги (выровнено с Temporal-путём), ключ идемпотентности
+пробрасывается во внешний вызов заголовком <code>Idempotency-Key</code> — контракт для
+получателя (дедупликация по ключу) зафиксирован в ADR-0431.</p>
+<p><strong>Закрыто решением владельца (2026-11-16):</strong> сводка очередей
+(<code>GET /api/v1/admin/queues/summary</code>) не вводится — capability «метрики
+брокера» (Kafka/RabbitMQ) в кодовой базе нет, а брокер-агент — новая
+подсистема без потребителя. Панель портала сообщает об этом явно; доступен
+только NATS-специфичный <code>GET /api/v1/admin/nats/consumers</code>.</p>
+<hr />
+<h2 id="17-28-2026-11-09">17. Решения владельца волны 28 (2026-11-09) — что закрыто кодом<a class="headerlink" href="#17-28-2026-11-09" title="Permanent link">&para;</a></h2>
+<p>Владелец согласовал все рекомендации (A/B/C/D → A). Реализовано:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Решение</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Caller-aware capability</strong> (namespace вызывающего вместо платформенного; безопасная деградация)</td>
+<td>✅ ADR-0430</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SQL-консоль</strong> (<code>POST /api/v1/admin/sql/query</code>) не поднимается</td>
+<td>✅ зафиксировано: панель выключена, threat model отложен</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>7 отсутствующих эндпоинтов портала</strong> — поднять только живые capability</td>
+<td>✅ ADR-0432: guardrails-метрики + webhook-планировщик; остальные — бэклог (§15)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Capability-декларации обязательны + CI-гейт</strong> (рэтчет, baseline легаси)</td>
+<td>✅ ADR-0430: <code>tools/check_route_capabilities.py</code> + шаг в <code>lint.yml</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Идемпотентность внешних вызовов</strong> — ключ в заголовке activity</td>
+<td>✅ ADR-0431</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Семантика компенсации</strong> — откатывать только выполненное (как в Temporal)</td>
+<td>✅ ADR-0431</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Инфраструктурные долги</strong> — единый пакет «инфра-решения» с владельцами</td>
+<td>✅ <strong>чек-лист <code>docs/ops/infra-release-checklist.md</code> (ADR-0441)</strong>; закрыто кодом: <code>.env:92</code> (парсинг compose), образ <code>gd-integration-tools:light</code> (пересобран, <code>/health</code> 200), Prometheus-правила (ADR-0440), <code>audit_clickhouse_enabled</code> в prod, service-DNS (ADR-0412), JWKS-алгоритмы, BYPASSRLS-guard, <code>jupyter.hub</code>-провайдер, OpenWebUI-контракт. Осталось за инфраструктурой (команды — в чек-листе): keypair+JWKS-сервис для RS256, развёртывание OpenWebUI, роль БД с <code>BYPASSRLS</code> для межtenant-снапшота, ClickHouse в проде (audit-трейл), решение владельца по <code>audit.write</code>-декларациям и <code>replica_dsn</code></td>
+</tr>
+<tr>
+<td>7б</td>
+<td>~~<strong>ORM-tenant fail-closed</strong>~~ — <strong>закрыто ADR-0448 (вариант А, решение владельца 2026-11-16)</strong>: контекста нет → платформенный scope; <code>tenant_id=_system</code> → кросс-tenant явно; <code>tenant_id=""</code> → fail-closed; реальный tenant → фильтр</td>
+<td>✅ закрыто</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Волна 28 = «стойкость»</strong></td>
+<td>✅ закрыто полностью: идемпотентность (ADR-0431) + компенсация (ADR-0431) + линтер workflow-спецификаций и внутренние activity (ADR-0433)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="18-33-2026-11-17">18. Волна 33 (2026-11-17) — передача полномочий: что закрыто<a class="headerlink" href="#18-33-2026-11-17" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>ORM tenant-скоуп</strong> (вариант А)</td>
+<td>✅ ADR-0448: контекста нет / <code>_system</code> → платформенный scope; пустой tenant → fail-closed (+ обход UNION/CTE закрыт в волне 33)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Capability-контур</strong></td>
+<td>◐ ADR-0449 + ADR-0451: долг легаси-форм <strong>36 → 0</strong>, allowlist гейта пуст; <strong>enforcement — на уровне процессоров, не движка</strong> (см. открытые позиции ADR-0449)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>audit.write</strong></td>
+<td>✅ ADR-0454: capability реально enforced в <code>AuditProcessor</code> (отказ без декларации, проверка scope), объявлена во всех 5 роутах с этим шагом</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Mutation-гейт</strong></td>
+<td>✅ ADR-0452: разблокирован (обвязка + синхронизация workspace), baseline 21.6 %, гейт в CI</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Coverage-перемер</strong></td>
+<td>✅ ADR-0453: <code>tools/run_coverage_grouped.sh</code> починен (имя частей, порог на группе, пустые группы, исключение <code>chaos</code>/<code>integration</code>), CI и <code>make coverage-grouped</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Межслойные нарушения</strong></td>
+<td>◐ ADR-0450: baseline 41 → <strong>40</strong> (рэтчет: долг 37 + контракты 3; гейт блокирует рост и стейл-записи), план инверсии по доменам зафиксирован</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Инфраструктура (6 действий)</strong></td>
+<td>◐ ADR-0455: генератор JWKS keypair и SQL-роль снапшота <strong>доведены до применимости</strong> (проверено прогонами: PG 16.15, отказ «внутри репозитория», ротация ключа); чек-лист — с реальными env-именами (<code>SEC_*</code>, <code>DB_*</code>) и командами. За владельцем: keypair+секрет-менеджер, JWKS-сервис (https), роль БД+DSN снапшота, внешний ClickHouse, OpenWebUI, JupyterHub, <code>DB_REPLICA_DSN</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>CVE-гейт</strong> (найдено волной 33)</td>
+<td>✅ Гейт не доходил до отчёта (конфликт пинов <code>click</code> в <code>uv export</code>) → дедуп по имени пакета; <strong>23 CVE в 6 пакетах закрыты</strong> обновлениями lock (filelock 4.2.10, pypdf 7.1.0, soupsieve 4.1.1, opentelemetry 1.45.2, joserfc 1.8.0, dnspython 2.9.2, deepeval 4.3.4) → <code>make cve-gate</code>: PASS, 0 unignored</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="19-34-2026-11-1718-33">19. Волна 34 (2026-11-17/18) — закрытие долгов волны 33<a class="headerlink" href="#19-34-2026-11-1718-33" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Межслойные нарушения</strong></td>
+<td>✅ <strong>ADR-0457</strong>: долг <strong>37 → 0</strong>. Инверсия через core-реестр ресурсов расширений (<code>core/extension_registry.py</code> + <code>extensions/*/resources.py</code>): <code>src/</code> больше не импортирует <code>extensions.*</code> — ни entrypoints (18), ни dsl (7), ни services (3). Отдельно: инверсия <code>core → services.ai</code> (6) и <code>infrastructure/workflow → dsl</code> (4). Итог по гейту: <strong>долг 0 + 3 осознанных контракта</strong> <code>services → dsl</code> (ADR-0348, вариант C)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Capability-контур (engine-wide)</strong></td>
+<td>✅ <strong>ADR-0456</strong>: проверка capability шага перенесена из процессоров в движок (<code>dsl/engine/capability_guard.py</code>) — отказ = <code>failed</code> + <code>stopped</code>, шаг не выполняется. Закрыта открытая позиция №1 роевого отчёта волны 33</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong><code>function.call</code> в манифестах</strong></td>
+<td>✅ capability объявлена в <code>routes/jupyter_hub_run</code> и <code>routes/osint_agent</code>; <code>function.call</code> — public в vocabulary (как <code>audit.write</code>): плагина-владельца нет, runtime-контроль не ослаблен</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Mutation-гейт</strong></td>
+<td>✅ гейт переведён в fail-closed: контракт exit-кодов (0/1/2/3), SKIPPED с причиной вместо «пустого» PASS, починены stats-файл, кэш вердиктов (<code>mutants/**/*.meta</code>), PATH-бинарник и обёртка под mutmut 3.x. Baseline <strong>21.6 % переподтверждён холодным прогоном</strong> (killed 247 / total 1142)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Coverage-перемер</strong></td>
+<td>✅ grouped-прогон переведён в канонический CI-режим (<code>-n 2 --dist loadfile</code>, без OOM); baseline перемерен: <strong>77.68 %</strong> line-rate (branch 75 %), приведено к метрике гейта</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Инфраструктура (6 действий)</strong></td>
+<td>◐ <strong>кодовая часть закрыта</strong>: в <code>ops/compose/docker-compose.prod.yml</code> добавлены сервисы <code>clickhouse</code>, <code>open-webui</code>, <code>jupyterhub</code> (pinned-образы, healthcheck, без секретов в compose); профиль prod и <code>.env.example</code> приведены к реальным env-именам; новый гейт <code>make infra-readiness</code> проверяет конфигурацию всех 6 пунктов. <strong>За владельцем</strong>: развёртывание (keypair+JWKS https, роль БД + DSN снапшота, ClickHouse/OpenWebUI/JupyterHub в кластере, <code>DB_REPLICA_DSN</code>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>CI-режим (xdist)</strong></td>
+<td>✅ найден корень падения <code>polars</code> в CI-режиме: <code>_module_installed()</code> считал пакет «не установленным», когда в <code>sys.modules</code> лежал stub → cleanup сносил подмодули → циклический импорт <code>polars.lazyframe</code>. Полный граф polars кэшируется один раз на воркер</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Проверки волны 34:</strong> регрессия <code>tests/unit</code> в каноническом CI-режиме
+(<code>-n 2 --dist loadfile</code>) — <strong>0 failed</strong>; OpenAPI — <strong>447 путей</strong> (не изменилось);
+гейты: layers (0 новых), decorative capabilities (0 новых), route capabilities,
+docstrings (0 missing), ruff, mypy (12 = baseline), mutation, coverage.</p>
+<hr />
+<h2 id="21-36-2026-11-18-35">21. Волна 36 (2026-11-18) — доработка по плану аудита волны 35<a class="headerlink" href="#21-36-2026-11-18-35" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Пункт плана (<code>artifacts/current_audit/CODE_AUDIT_2026-11-18.md</code> §4)</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>P1-1</strong> caller-namespace в последовательном пути</td>
+<td>✅ привязка добавлена (fail-safe); аудит 7 роутов/12 плагинов: <code>GRANT→DENY</code> невозможен; ADR-0430 «Уточнение волны 36». Требует подтверждения владельца: фактическое изменение enforcement для фасадных capability</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>P1-2</strong> <code>ActionRegistryAdapter</code> не затирает <code>payload_model</code></td>
+<td>✅ сохранение <code>payload_model</code>/<code>input_model</code>/<code>permissions</code>; конфликт → fail-closed <code>ValueError</code>; 9 тестов</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>P1-3</strong> фиче-флаги читаются динамически</td>
+<td>✅ <code>core/feature_flags/service.py</code> + <code>core/tenancy/feature_flag_scope.py</code> (тот же кэш-баг); приоритеты не изменились</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>P1-4/P1-5</strong> единый tenant-контекст</td>
+<td>✅ канон <code>core/tenancy/context.py</code> (<code>TenantContext</code> с <code>principal_id</code>, <code>CapabilityTenant</code> — фасад, <code>normalize_tenant_context()</code> fail-closed); <code>with_tenant</code> ставит канонический контекст; 15 тестов</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>P2-2</strong> гейт «у action'а один владелец»</td>
+<td>✅ <code>tools/check_action_ownership.py</code> (fail-closed, <code>--json</code>/<code>--strict</code>): 134 actions / 134 регистрации / 12 плагинов; шаг в <code>lint.yml</code>; 9 тестов</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>P2-3</strong> контракт <code>call_function</code></td>
+<td>✅ <code>tools/check_workflow_specs.py</code>: движок передаёт <code>dict</code> — сигнатура, требующая список/скаляр, отвергается</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>P2-4</strong> инверсия в <code>utilities</code></td>
+<td>✅ <code>utilities/admin_panel/setup_admin.py</code> берёт admin-view из core-реестра (4 импорта <code>extensions.*</code> убраны); гейт на lazy-импорты — не сделан</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>P2-5</strong> ETag по отдаваемым байтам</td>
+<td>✅ <code>response_cache</code> перенесён внешне обоих маскеров; ETag = хеш фактически отданного тела; 304 без тела; 8 тестов</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>P2-10</strong> <code>logout()</code> чистит API-кэш</td>
+<td>✅ best-effort очистка кэша + session state; <strong>замечание:</strong> кнопки выхода в портале нет — фикс не сработает, пока её не добавят</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>P3</strong> LRU <code>_validation_cache</code> (512), единый <code>SYSTEM_TENANT_ID</code>, удаление мёртвого <code>dsl/engine/process</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Регрессы волны 36</td>
+<td>✅ FK <code>orders.order_kind_id → orderkinds.id</code> (модели orderkinds импортируются в моделях заказов); удалён мёртвый модуль регистрации actions в <code>entrypoints/api/generator/</code> с конфликтующим <code>payload_model</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Открыто (требует решения владельца)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="23-36-compose">23. Волна 36 (продолжение) — функциональный прогон compose и сверка плана<a class="headerlink" href="#23-36-compose" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Пункт</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Пуш в origin/master</td>
+<td>✅ rejected-ошибка устранена: rebase на 1 коммит бота (<code>docs: sync ADR index</code>), конфликт <code>docs/adr/INDEX.md</code> разрешён пересборкой каноническим инструментом; push прошёл (<code>0165c4d28..96d2f8071</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Сверка плана доработки (§4 отчёта волны 35)</td>
+<td>◐ <strong>14/19</strong> кодовых, <strong>1/10</strong> библиотечных, <strong>5/6</strong> CI закрыты; остальное — решения владельца (публичный контракт схемы, lock-файл) и отдельные задачи (AST-гейт lazy-импортов, перф-профиль xfail, <code>ProtocolType</code> → <code>core/types</code>, SSE-очередь на <code>session_state</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Функциональное тестирование (docker compose, prod-профиль)</td>
+<td>✅ стек поднят (app healthy, worker ×4 healthy, миграции exit 0); workflow-запрос выписки ЕГРН (<code>ops/compose/smoke_egrn.py</code>) дошёл до внешнего СКБ-Техно и вернул бизнес-ответ с <code>correlation_id</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Дефекты, найденные прогоном</td>
+<td><strong>10 P0 + 2 P1</strong>: экспортёр <code>jaeger</code> в otel-collector; <code>KAFKA_ZOOKEEPER_CONNECT</code>; <strong>две сети</strong> при merge compose-файлов; отсутствующие сервисы <code>mongo-prod</code>/<code>rabbitmq-prod</code>; пароль Redis и <code>REDIS_PASSWORD=""</code> у мигратора; непроброшенный <code>JUPYTER_HUB_API_TOKEN</code>; хосты <code>*-prod</code> против compose-хостов; <strong>TLS-опция <code>ssl=</code> для psycopg</strong>; <code>SecretStr</code> вместо строки в Redis-клиенте; healthcheck без Host-заголовка; отсутствие <code>.dockerignore</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Готовность к проду</td>
+<td>⚠️ <strong>код — да</strong> (регрессия 24 538 passed, все гейты зелёные, стенд работоспособен); остаются <strong>внешние</strong> блокеры: недоступный образ <code>minio/minio</code> (Docker Hub отдаёт denied на весь namespace), TLS-сертификаты, справочник видов запросов реального СКБ, IdP для JupyterHub, сетевые ACL в K8s</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Отчёт</td>
+<td><code>artifacts/current_audit/PROD_READINESS_2026-11-18.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="22-36">22. Волна 36 (продолжение) — локализация открытых находок<a class="headerlink" href="#22-36" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Позиция</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>«Стриминговый ответ обрезается до первого чанка»</td>
+<td>✅ <strong>опровергнуто</strong>: реальная цепочка middleware отдаёт все чанки (5/5, 200). Находка — артефакт измерения бесконечного SSE-потока (<code>/events/stream</code>: <code>while True</code> + heartbeat) блокирующим клиентом. Закрыто регресс-тестом <code>test_streaming_passthrough.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>PII-редирекция в SSE падала <strong>fail-open</strong>, а escape-hatch <code>FEATURE_PII_STREAMING_FAIL_CLOSED</code> не существовал</td>
+<td>✅ флаг реализован (<code>core/config/features/security.py</code>), fail-closed режим в <code>sse/handler.py</code>, 5 тестов</td>
+</tr>
+<tr>
+<td>3</td>
+<td>KNOWN-01: повторный импорт падал с <code>KeyError</code> по родительскому пакету</td>
+<td>✅ <strong>закрыто</strong>: локализован цикл импортов <code>core.resilience.__init__ → rate_limiter → infrastructure.resilience → coordinator → core.resilience</code>; на Python 3.14 — <code>_DeadlockError</code> (per-module импорт-лок), ошибка глушилась <code>emit_audit_safe</code> → <strong>терялись события аудита</strong>. Фикс: ленивый re-export пакета (PEP 562)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>gateway.verify_request is auth_selector.verify_request</code> (order-dependent)</td>
+<td>✅ <strong>закрыто</strong>: шим <code>auth_selector</code> переведён на ленивый re-export через канонический фасад <code>core.auth.gateway</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Bulkhead</code>/<code>get_bulkhead</code> в <code>core.resilience.__all__</code>, но не импортируются</td>
+<td>✅ убраны из API core (канон — <code>infrastructure.resilience.bulkhead</code>)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>P2-8 capability-граф не видел вложенные расширения</td>
+<td>✅ обход по <code>rglob("plugin.toml")</code>: 12 плагинов (было 8), 3 теста</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Остальные открытые пункты плана</td>
+<td>📍 <strong>локализованы до file:line</strong> — <code>artifacts/current_audit/LOCALIZATION_2026-11-18.md</code> §4 (pre-load расширений, <code>basicAuth</code>/<code>samlSession</code>, <code>xfail_strict</code>, фаза <code>denied</code> в трейсере, <code>ProtocolType</code>, <code>cache_resource</code>, <code>Cache-Control: public</code>, host-glob vs URL)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="20-34-2026-11-18">20. Волна 34 (2026-11-18) — сверка документации с кодом<a class="headerlink" href="#20-34-2026-11-18" title="Permanent link">&para;</a></h2>
+<p>Зона: <code>docs/**</code>, <code>README.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.claude/**</code>,
+<code>artifacts/current_audit/**</code>. Правки — только в документации; <code>src/</code>, <code>tests/</code>,
+<code>tools/</code>, <code>.baselines/</code> не тронуты.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Гейты документации</strong></td>
+<td>✅ прогнаны фактически: <code>tools/check_docstrings.py</code> → <strong>exit 0, 0 missing</strong> (полный обход дерева); <code>tools/checks/check_service_docs.py</code> → exit 0; <code>tools/build_adr_index.py</code> → 400 ADR, 0 коллизий, индекс без диффа; <code>tools/check_v11_artefacts.py</code> → был <strong>красный</strong> (<code>docs/reference/capabilities.md</code> устарел) → пересобран (<code>make capability-catalog</code>) → <strong>exit 0</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>README: блок «Текущие метрики»</strong></td>
+<td>✅ был устарел с 2026-10-19 (actions 124, OpenAPI 414/142, тестов 22 389, layer «debt: 37 legacy; contract: 4») — CI-гейт <code>docs-current-metrics-check</code> был <strong>красный</strong>; перегенерировано: actions <strong>132</strong>, OpenAPI <strong>447/146</strong>, тестов <strong>25 639</strong>, layer <strong>debt 0 / contract 3</strong>. Значения тестов/файлов дрейфуют вместе с параллельной работой — блок нужно перегенерировать перед коммитом</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>CLAUDE.md</strong></td>
+<td>✅ путь гейта слоёв <code>tools/checks/check_layers.py</code> → <code>tools/check_layers.py</code> (×2); несуществующие цели <code>make service-schema</code> / <code>make perf</code> → <code>make check-service-docs</code> / <code>make perf-gate</code>; <code>make docs</code> → <code>make docs-mkdocs</code>; статус docstring-гейта «1 отсутствующий» → <strong>0 missing</strong>; путь <code>ResponseValidatorProcessor</code> (<code>validation/response.py</code> → <code>validate_response.py</code>); корень импорта расширений <code>gd_integration_tools.core.*</code> → <code>src.backend.core.*</code>; exception для workflow → <code>src.backend.sdk</code>; версия V22 → <strong>V23</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>AGENTS.md</strong></td>
+<td>✅ корень импорта расширений (<code>gd_integration_tools.core.*</code> → <code>src.backend.core.*</code>), testkit-пакет (<code>gd_integration_tools.testkit.*</code> → <code>testkit.*</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>ADR волны 33, устаревшие к волне 34</strong></td>
+<td>✅ ADR-0450 — добавлена таблица фактического итога (долг 37 → <strong>0</strong>, 3 контракта <code>services → dsl</code>); ADR-0452 — добавлены 7 дефектов обвязки и контракт exit-кодов 0/1/2/3; ADR-0453 — добавлены перемер <strong>77.68 %</strong> и приведение baseline к метрике гейта. Решения не переписывались</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong><code>docs/roadmap/PROD_READINESS_GAPS.md</code></strong></td>
+<td>✅ G1 — coverage 74 % → <strong>77.68 %</strong> (ADR-0453), уточнён остаток; G12 (capability не проверяется в рантайме) — <strong>закрыт</strong> (ADR-0456, enforcement в движке); G8 — зафиксирован объём выполненной сверки и остаток</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Индексы</strong></td>
+<td>✅ <code>docs/adr/INDEX.md</code> — пересобран, без диффа (400 ADR); <code>docs/adr/WIKI.md</code> — пересобран (был от 2026-09-30 со 288 ADR → <strong>397</strong>); <code>docs/reference/capabilities.md</code> — пересобран; <code>docs/index.md</code> — «190+ ADR» → <strong>400</strong>, устаревшая таблица «Status (S164)» заменена ссылками на источники правды, диаграмма слоёв приведена к канонической</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Битые ссылки и якоря</strong></td>
+<td>✅ <code>docs/analysis/index.md</code> (4 ссылки на несуществующие файлы), ADR-0087/0088 (неверная глубина <code>../../../src/</code> → <code>../../src/</code>), <code>docs/ARCHITECTURE.md</code> (несуществующий якорь <code>#stability-matrix</code>, «190+ ADR» → 400, <code>core.storage.facade</code> → <code>services.storage.facade</code>, несуществующие <code>route.use_auth()</code>/<code>route.use_secret()</code>); якоря с кириллицей в <code>docs/ai/AGENT_GUIDE.md</code> и <code>docs/workflows/index.md</code> — проставлены явные <code>{#…}</code> (mkdocs генерировал пустые <code>_N</code>)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong><code>mkdocs build --strict</code></strong></td>
+<td>⚠️ предупреждений было <strong>32</strong>, стало <strong>27</strong>: 7 ссылок ведут на файлы вне <code>docs/</code> (<code>README.md</code>, <code>CHANGELOG.md</code>, <code>.security/*.policy.md</code>, <code>.shared/context/TECH_DEBT.md</code>, <code>src/**</code>) — они корректны при чтении репозитория, но не резолвятся в собранном сайте; 20 — разделы nav объявлены каталогами, а mkdocs 1.6 резолвит только файлы. <strong>Требует правки <code>mkdocs.yml</code> (вне зоны документации)</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Волна 35: CI/compose — отражено в документации</strong></td>
+<td>✅ <code>docs/MUTATION_BASELINE.md</code> — мутационный гейт вынесен в отдельный job <code>mutation</code> (<code>timeout-minutes: 45</code>, <code>MUTATION_GATE_TIMEOUT=2280</code>) с кэшем <code>mutants/</code> через <code>actions/cache</code>; прежнее утверждение «в CI гейт честно даёт SKIPPED, нужен отдельный job <strong>или</strong> кэш <code>mutants/</code>» больше не верно. ✅ <code>docs/ops/docker-compose-gap.md</code> — таблица «сервисы прода отсутствуют» заменена фактической (<code>clickhouse</code>, <code>open-webui</code>, <code>jupyterhub</code> — волна 34; <code>celery-worker</code>/<code>celery-beat</code> — за opt-in <code>profiles: ["celery"]</code>, т.к. пакет <code>celery</code> не объявлен в extras/uv.lock, а модуль с точкой входа <code>celery_app</code> в дереве отсутствует)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Осталось за владельцем:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Позиция</th>
+<th>Что нужно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>mkdocs nav</strong></td>
+<td>В <code>mkdocs.yml</code> заменить 20 записей вида <code>- Section: dir/</code> на явный перечень файлов (или подключить плагин section-index) — иначе <code>make docs-mkdocs</code> (<code>mkdocs build --clean --strict</code>) падает. Вне зоны правки документации</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Ссылки из <code>docs/**</code> на файлы репозитория</strong></td>
+<td>7 ссылок на <code>README.md</code>/<code>CHANGELOG.md</code>/<code>.security/*</code>/<code>.shared/*</code>/<code>src/**</code>. Варианты: <code>validation.links.not_found: ignore</code> в <code>mkdocs.yml</code> (осознанно) либо перенос этих документов в <code>docs/</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Исторические ADR и отчёты спринтов</strong></td>
+<td>662 упоминания несуществующих путей в 308 файлах документации (455 уникальных путей; напр. <code>tools/checks/check_layers.py</code>). Переписывать историю нельзя — решение: глобальная пометка «документ — снимок на дату» + автоматический гейт «упоминания путей» с allowlist исторических файлов</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><code>ARCHITECTURE.md</code> (корень)</strong></td>
+<td>Содержит <code>tools/checks/check_layers.py</code> (несуществующий путь). Вне зоны правки документации</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_2">Связанные документы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../adr/0405-route-capabilities-namespace-migration/">ADR-0405</a> — миграция capability-деклараций роутов.</li>
+<li><a href="../../adr/0406-pillow-13-blocker-and-criteria/">ADR-0406</a> — Pillow 13 / Streamlit 1.66.1.</li>
+<li><a href="../../adr/0407-production-values-contracts/">ADR-0407</a> — исполняемые контракты прод-значений.</li>
+<li><a href="../../adr/0408-workflow-dlq-contract-and-sla-alerting/">ADR-0408</a> — DLQ workflow и SLA-алертинг.</li>
+<li><a href="../../adr/0409-multi-tenant-snapshot-and-credit-pipeline-agents/">ADR-0409</a> — скоуп снапшота и честные агенты расширения.</li>
+<li><a href="../../adr/0410-order-dependent-pollution-final/">ADR-0410</a> — закрытие order-dependent загрязнения.</li>
+<li><a href="../../adr/0412-sidecar-dns-and-endpoint-contracts/">ADR-0412</a> — service-DNS для sidecar'ов и endpoint-контракты.</li>
+<li><a href="../../adr/0413-multi-tenant-snapshot-modes/">ADR-0413</a> — режимы межtenant-снапшота (закрывает кодовую часть §11).</li>
+<li><a href="../../adr/0414-workflow-step-audit-model/">ADR-0414</a> — модель аудита шагов workflow (закрывает §9).</li>
+<li><a href="../../adr/0403-workflow-sla-dlq-and-prod-validator/">ADR-0403</a> — SLA-алертинг, workflow-DLQ, прод-валидатор.</li>
+<li><a href="../PROD_READINESS_GAPS/">PROD_READINESS_GAPS.md</a> — реестр прод-готовности.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

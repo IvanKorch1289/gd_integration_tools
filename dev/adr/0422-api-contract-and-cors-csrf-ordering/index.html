@@ -1,0 +1,1742 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0422 — Контракт клиент↔сервер и порядок CORS/CSRF/auth - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0422-corscsrfauth" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0422 — Контракт клиент↔сервер и порядок CORS/CSRF/auth
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Контракт клиент↔сервер: канон — роутер сервера
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cors-preflight-auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. CORS: preflight без auth и правильный порядок слоёв
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-csrf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CSRF после аутентификации
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0422-corscsrfauth">ADR-0422 — Контракт клиент↔сервер и порядок CORS/CSRF/auth<a class="headerlink" href="#adr-0422-corscsrfauth" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 25, кластер F6b-1)</li>
+<li>Cycle: 183 (волна 25)</li>
+<li>Связан с:</li>
+<li>ADR-0421 (action-permission enforcement — ролевые 403 в admin-эндпоинтах),</li>
+<li>ADR-0385 (env-ключи с наследованием — <code>SEC_CORS_ORIGINS</code>),</li>
+<li>ADR-0320/ADR-0365 (allowlist-валидация — тот же принцип для content-type),</li>
+<li><code>docs/adr/0422-api-contract-cors-openapi-and-upload-limits.md</code> (смежный
+    umbrella-ADR кластера F6b: OpenAPI-полнота и лимиты загрузки)</li>
+<li>Затрагивает:</li>
+<li><code>src/frontend/streamlit_app/api_clients/**</code> (контрактные пути),</li>
+<li><code>src/backend/entrypoints/middlewares/setup_middlewares.py</code> (порядок),</li>
+<li><code>src/backend/entrypoints/middlewares/cors.py</code> (новый),</li>
+<li><code>src/backend/entrypoints/middlewares/api_key.py</code> (bypass OPTIONS),</li>
+<li><code>src/backend/core/config/security.py</code> (CORS-модель),</li>
+<li><code>tests/unit/frontend/api_clients/test_api_contract_paths.py</code> (новый),</li>
+<li><code>tests/unit/entrypoints/middlewares/test_cors_preflight.py</code> (новый),</li>
+<li><code>tests/unit/entrypoints/middlewares/test_csrf_after_auth.py</code> (новый),</li>
+<li><code>tests/unit/entrypoints/middlewares/test_cors_csrf_order_e2e.py</code> (новый)</li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Аудит кластера F6b-1 нашёл три дефекта одного класса: <strong>клиент и сервер
+разошлись в контракте, а порядок слоёвmiddleware не соответствовал
+ожидаемой семантике кодов ошибок</strong>.</p>
+<ol>
+<li><strong>Дрейф контракта [high].</strong> Streamlit-клиенты
+   (<code>src/frontend/streamlit_app/api_clients/</code>) обращаются к API по
+   захардкоженным путям, а единственный источник правды о зарегистрированных
+   путях — роутер сервера
+   (<code>src/backend/entrypoints/api/v1/routers.py</code>). Списки разъехались:
+   <strong>18 обращений клиента</strong> указывали на незарегистрированные пути и
+   получали 404 — <code>/api/v1/admin/audit/capability</code> (сервер:
+   <code>/api/v1/audit/capability</code>), <code>/api/v1/admin/feature-flags/{name}/toggle</code>
+   (сервер: <code>/api/v1/admin/feature-flags/toggle</code> c query-параметрами),
+   <code>/api/v1/orders/*</code> (канон — <code>/api/v1/order/*</code>), <code>/api/v1/admin/metrics</code>
+   (канон — <code>/api/v1/admin/system-info</code>), <code>/api/v1/admin/trace-logs</code>
+   (канон — <code>/api/v1/search/logs</code>), <code>/api/v1/admin/litellm-gateway/stats</code>
+   (канон — <code>/api/v1/admin/ai-costs</code>), <code>/api/v1/ai/chat</code> (канон —
+   <code>/api/v1/ai/llm/stream</code>, SSE), <code>/api/v1/admin/workflow/step-logs</code>
+   (канон — <code>/api/v1/admin/workflows</code> + <code>/api/v1/admin/workflows/{id}</code>).
+   Ничего не мешало дрейфу вернуться: CI-гейта «клиентские пути ⊆ серверные»
+   не существовало.</li>
+<li><strong>CORS preflight → 401 [medium].</strong> <code>OPTIONS /api/v1/invocations</code> отдавал
+   401: <code>APIKeyMiddleware</code> (order 110) не пропускал OPTIONS, а
+   <code>CORSMiddleware</code> стоял на order 30 — при LIFO-семантике <code>add_middleware</code>
+   (высокий order = внешний) меньший order означает <strong>внутренний</strong> слой,
+   то есть CORS выполнялся последним и не мог ответить на preflight.
+   Дополнительно <code>cors_origins</code> по умолчанию был пустым списком: любой
+   origin отклонялся бы с <code>400 Disallowed CORS origin</code>.</li>
+<li><strong>403 вместо 401 на 253 мутациях [medium].</strong> <code>CSRFMiddleware</code> стоял на
+   order 740, <code>AuthRequiredMiddleware</code> — на 620. Поскольку <strong>высокий order =
+   внешний</strong>, CSRF срабатывал РАНЬШЕ auth-guard'а: <code>POST /api/v1/ai/chat</code>
+   без ключа возвращал <code>403 csrf_token_missing</code> вместо <code>401</code> — то есть
+   клиент не мог отличить «нет credentials» от «не хватает прав».</li>
+</ol>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Контракт клиент↔сервер: канон — роутер сервера<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Клиентские пути выровнены с роутером (правки в
+  <code>api_clients/{admin,audit,capability,chat,cached,config,flags,k4,logs,metrics,orders}.py</code>):
+  <code>/admin/audit/capability</code> → <code>/audit/capability</code>;
+  <code>/admin/feature-flags/{name}/toggle</code> (тело) →
+  <code>/admin/feature-flags/toggle</code> (<code>flag_name</code>/<code>enable</code> в query — ровно так
+  их читает <code>AdminToggleFeatureFlagQuerySchema</code>);
+  <code>/orders/*</code> → <code>/order/*</code>; <code>/admin/metrics</code> → <code>/admin/system-info</code>;
+  <code>/admin/trace-logs</code> → <code>/search/logs</code>; <code>/admin/litellm-gateway/stats</code> →
+  <code>/admin/ai-costs</code>; <code>/admin/workflow/step-logs</code> → <code>/admin/workflows</code>
+  (+ <code>{instance_id}</code> для drill-down); <code>/ai/chat</code> → <code>/ai/llm/stream</code>
+  (SSE; клиент склеивает <code>delta</code> из событий <code>token</code>, не-SSE ответ
+  возвращается как есть).</li>
+<li><strong>CI-гейт:</strong> <code>tests/unit/frontend/api_clients/test_api_contract_paths.py</code>
+  разбирает <strong>AST</strong> клиентов (docstring'и с путями не дают ложных
+  срабатываний), собирает все HTTP-пути и требует, чтобы каждый был
+  зарегистрирован на сервере (<code>get_v1_routers()</code> + legacy-алиасы). Вторая
+  проверка запрещает клиенту опираться на скрытые legacy-алиасы
+  (<code>/api/v1/orders/*</code>, <code>/api/v1/users/*</code>, <code>/api/v1/files/*</code>).</li>
+<li>Рабочие вызовы не сломаны: query-параметры и тела приведены в соответствие
+  с фактическими схемами сервера (<code>count</code>/<code>start_id</code> у audit-replay,
+  <code>limit</code> у <code>/search/logs</code>, <code>messages</code> у <code>/ai/llm/stream</code>).</li>
+</ul>
+<h3 id="2-cors-preflight-auth">2. CORS: preflight без auth и правильный порядок слоёв<a class="headerlink" href="#2-cors-preflight-auth" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Новый <code>PreflightCORSMiddleware</code> (<code>entrypoints/middlewares/cors.py</code>) —
+  subclass Starlette <code>CORSMiddleware</code>: preflight отвечает <strong>204 No Content</strong>
+  (вместо <code>200</code> + тело <code>"OK"</code>) с полным набором <code>Access-Control-*</code>;
+  запрещённый origin/method по-прежнему даёт информативный <code>400</code>.</li>
+<li>CORS поднят на <strong>order 950</strong> — самый внешний built-in: preflight гасится
+  сразу и не доходит до auth-слоя; любой ответ (401/403/429/503)
+  получает CORS-заголовки и читается браузером.</li>
+<li><code>APIKeyMiddleware</code> пропускает <code>OPTIONS</code> (preflight не несёт credentials) —
+  так же, как это уже делал <code>AuthRequiredMiddleware</code>.</li>
+<li><code>SecureSettings.cors_origins</code> получил <strong>непустой дефолт</strong>
+  (<code>http://localhost:8501</code>, <code>http://127.0.0.1:8501</code>) и остаётся
+  настраиваемым через <code>SEC_CORS_ORIGINS</code> / <code>security.cors_origins</code>
+  профиля. Явно пустой список не остаётся «молча»: при старте пишется
+  warning <code>cors.origins_empty</code> с подсказкой, как задать список.</li>
+<li>В <code>cors_allow_headers</code> добавлен <strong><code>X-CSRF-Token</code></strong>: cookie-based CSRF
+  требует этот заголовок, и без него в allowlist браузерный preflight
+  мутации получал <code>400 Disallowed headers</code> — cross-origin CSRF-флоу был
+  невозможен.</li>
+</ul>
+<h3 id="3-csrf">3. CSRF после аутентификации<a class="headerlink" href="#3-csrf" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>CSRFMiddleware</code> перенесён с order 740 на <strong>590</strong> (внутрь
+  <code>auth_required</code> = 620). По LIFO-семантике меньший order — внутренний
+  middleware, то есть CSRF выполняется <strong>после</strong> аутентификации.</li>
+<li>Контракт кодов: нет credentials → <strong>401</strong>; аутентификация прошла,
+  CSRF-токена нет → <strong>403 <code>csrf_token_missing</code></strong>. Token-auth
+  (<code>X-API-Key</code> / <code>Authorization: Bearer</code>) остаётся CSRF-exempt.</li>
+</ul>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Расширить сервер алиасами под старые клиентские пути.</strong> Отклонено:
+   канон — роутер сервера; 18 алиасов размножили бы поверхность API и
+   оставили два правдивых способа назвать одно и то же.</li>
+<li><strong>Генерировать клиентские пути из OpenAPI-схемы.</strong> Отклонено: клиенты —
+   лёгкие обёртки над <code>httpx</code>; генерация — отдельный проект, а гейт
+   «пути ⊆ серверные» решает ту же проблему дешевле.</li>
+<li><strong>Оставить CORS внутри auth-слоя и надеяться на bypass OPTIONS.</strong>
+   Отклонено: каждая новая auth-middleware снова могла бы гасить preflight;
+   CORS снаружи — единственное место, где preflight гарантированно не
+   дойдёт до проверки credentials.</li>
+<li><strong>Отвечать на preflight статусом 200 (как в Starlette).</strong> Отклонено:
+   204 — канонический «preflight без тела»; изменение тривиально и не
+   ломает браузеры.</li>
+<li><strong>Оставить CSRF снаружи и научить его отличать «нет ключа» от «нет
+   CSRF-токена».</strong> Отклонено: CSRF-middleware не должен знать про
+   credentials; правильный порядок слоёв дешевле и проверяется тестом.</li>
+<li><strong>Проверять порядок только по цифрам реестра.</strong> Отклонено как
+   недостаточное: цифры не ловят регрессию в реальном поведении — добавлен
+   E2E-тест на настоящей цепочке middleware.</li>
+</ol>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> UI больше не получает 404 на 18 путях; cross-origin
+  клиенты работают (preflight 204 вместо 401); коды ошибок аутентификации
+  соответствуют семантике (401 — нет credentials, 403 — не хватает прав);
+  дрейф контракта ловится CI-гейтом; cookie-based CSRF работает из
+  браузера.</li>
+<li><strong>Отрицательные / риски:</strong></li>
+<li><code>cors_origins</code> по умолчанию указывает на локальный Streamlit — в prod
+    оператор обязан задать реальные origins;</li>
+<li><code>chat()</code> клиента теперь разбирает SSE-поток (не-SSE ответ
+    возвращается как есть);</li>
+<li><code>list_step_logs</code> больше не фильтрует по датам (канонический
+    <code>/admin/workflows</code> такого фильтра не имеет; диапазон доступен на
+    <code>/admin/workflow-audit/events</code>).</li>
+<li><strong>Вне зоны ADR-0422:</strong> удаление legacy-алиасов
+  (<code>entrypoints/api/generator/legacy_aliases.py</code>), перенос <code>cors_origins</code> в
+  конфиг-профили прод-окружения, восстановление отдельных ресурсов
+  <code>/admin/metrics</code> и <code>/admin/trace-logs</code>.</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/frontend/api_clients/test_api_contract_paths.py</code> — все
+  клиентские пути (AST-разбор) зарегистрированы на сервере; клиент не
+  зависит от скрытых legacy-алиасов.</li>
+<li><code>tests/unit/entrypoints/middlewares/test_cors_preflight.py</code> — preflight →
+  204 + <code>Access-Control-*</code> без ключа и без достижения эндпоинта; чужой
+  origin → 400; <code>APIKeyMiddleware</code> пропускает OPTIONS; в реальном реестре
+  CORS выше api_key/auth_required/csrf; дефолт origins непустой.</li>
+<li><code>tests/unit/entrypoints/middlewares/test_csrf_after_auth.py</code> — цепочка
+  собирается из <strong>реального реестра</strong>: без ключа → 401; аутентификация
+  прошла, CSRF-токена нет → 403 <code>csrf_token_missing</code>; в реестре
+  <code>csrf &lt; auth_required</code>.</li>
+<li><code>tests/unit/entrypoints/middlewares/test_cors_csrf_order_e2e.py</code> — <strong>реальная
+  цепочка</strong> middleware (реальные настройки и реестр): OPTIONS без ключа →
+  204 + <code>Access-Control-Allow-Origin</code>; preflight с <code>X-CSRF-Token</code> разрешён;
+  эндпоинт не достигается; POST без ключа → 401 без <code>csrf_token_missing</code>;
+  401 читается из браузера (CORS-заголовки есть); POST с валидным
+  API-ключом доходит до эндпоинта (CSRF не мешает token-auth).
+  Тест импортирует все модули пакета <code>middlewares</code> на этапе collection:
+  middleware делает <code>from ...config.settings import settings</code> на уровне
+  модуля, поэтому модуль, впервые импортированный под подменой настроек
+  (внутри другого теста), навсегда получает <code>MagicMock</code> вместо <code>Settings</code> —
+  order-dependent pollution (ADR-0404). Импорт на collection фиксирует
+  реальные настройки и убирает зависимость от порядка запуска файлов.</li>
+<li>Гейты: <code>ruff check</code> по изменённым файлам — чисто;
+  <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> → 41 (baseline не изменился);
+  <code>tools/checks/mypy_budget.py</code> → OK.</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Прод-origins CORS.</strong> Владелец: эксплуатация/безопасность. Критерии:
+   в <code>config_profiles/prod.yml</code> задан явный <code>security.cors_origins</code>
+   (без <code>*</code>), в логах старта нет <code>cors.origins_empty</code>.</li>
+<li><strong>Удаление legacy-алиасов.</strong> Владелец: платформа/frontend. Критерии:
+   после удаления <code>legacy_aliases.py</code> гейт
+   <code>test_api_contract_paths.py</code> зелёный, ни одна страница Streamlit не
+   обращается к <code>/api/v1/{orders,users,files}/*</code>.</li>
+<li><strong>Индекс ADR.</strong> <code>docs/adr/INDEX.md</code> не редактировался (правило
+   кластера) — индекс перегенерируется отдельной операцией
+   (<code>tools/build_adr_index.py</code>).</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0421 — ролевые 403 в admin-эндпоинтах (<code>require_admin</code>).</li>
+<li>ADR-0385 — env-ключи с наследованием (<code>SEC_CORS_ORIGINS</code>).</li>
+<li>ADR-0412 — endpoint-контракты sidecar'ов.</li>
+<li><code>src/backend/entrypoints/api/v1/routers.py</code> — канонический реестр путей v1.</li>
+<li><code>src/backend/entrypoints/middlewares/registry.py</code> — LIFO-семантика
+  <code>order</code> (высокий order = внешний middleware).</li>
+<li><code>src/backend/entrypoints/middlewares/auth_required.py</code> —
+  <code>DEFAULT_PUBLIC_PATH_PREFIXES</code> (источник «public» для auth-guard'а).</li>
+<li><code>src/backend/core/errors.py</code> — <code>build_error_envelope</code> (формат 4xx-ответов).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

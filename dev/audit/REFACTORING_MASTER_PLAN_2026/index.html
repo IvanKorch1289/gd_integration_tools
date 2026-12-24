@@ -1,0 +1,2390 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Refactoring Master Plan 2026-07-01 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#refactoring-master-plan-2026-07-01" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Refactoring Master Plan 2026-07-01
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#current-state-2026-07-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current state (2026-07-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-refactoring-roadmap-3-horizons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Refactoring Roadmap (3 horizons)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A. Refactoring Roadmap (3 horizons)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a1-quick-wins-1-3-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1 Quick wins (1-3 days)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a2-stabilization-1-3-weeks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2 Stabilization (1-3 weeks)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a3-platform-evolution-1-3-months" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3 Platform evolution (1-3 months)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-concrete-implementation-backlog-prioritized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Concrete Implementation Backlog (prioritized)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-target-architecture-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Target Architecture (proposed)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C. Target Architecture (proposed)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c1-layer-model-4-layer-strict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 Layer model (4-layer, strict)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c2-extension-sdk-surface-stable-public-api-per-m3-arc-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 Extension SDK surface (stable public API per M3 ARC-006)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3-dsl-layering-per-m71-m12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 DSL layering (per M7.1 + M1.2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c4-workflow-runtime-layering-per-m74-pl-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.4 Workflow runtime layering (per M7.4 + PL-2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c5-agent-runtime-safety-model-per-d65-d-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.5 Agent runtime safety model (per D65 + D-rules)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c6-config-secrets-model-per-m-rules-d-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.6 Config / secrets model (per M-rules + D-rules)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c7-observability-model-per-m-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.7 Observability model (per M-rules)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-critical-files-to-be-modified-per-backlog-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Critical files to be modified (per backlog item)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e-migration-risk-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Migration risk matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-concrete-implementation-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. Concrete implementation phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="F. Concrete implementation phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-quick-wins-1-3-days-sequential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Quick wins (1-3 days, sequential)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-stabilization-1-3-weeks-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: Stabilization (1-3 weeks, parallel)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-platform-evolution-1-3-months-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Platform evolution (1-3 months, parallel)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g-user-rule-binding-streamlit-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G. User rule binding (Streamlit only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#h-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-end-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. End-state
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="refactoring-master-plan-2026-07-01">Refactoring Master Plan 2026-07-01<a class="headerlink" href="#refactoring-master-plan-2026-07-01" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Context</strong>: Synthesis of 22-topic audit (per <code>docs/audit/AUDIT_2026-07-01.md</code>).
+<strong>Source of truth</strong>: 28 atomic commits S172-S177 (M1-M12), 5 existing audit-документов, memory archives.
+<strong>Scope</strong>: Practical refactoring roadmap — 3 horizons (Quick wins / Stabilization / Platform evolution), prioritized backlog, target architecture.</p>
+</blockquote>
+<hr />
+<h2 id="current-state-2026-07-01">Current state (2026-07-01)<a class="headerlink" href="#current-state-2026-07-01" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>29 atomic commits</strong> this session (M1-M12 + retrospective doc).</li>
+<li><strong>8/8 ARC backlog closed</strong> (M1-M5).</li>
+<li><strong>4/4 M7 platform evolution</strong> closed (M7.1-M7.4).</li>
+<li><strong>4/4 M8 hardening</strong> closed (M8.1-M8.4).</li>
+<li><strong>4/4 M9 platform continuation</strong> closed (M9.1-M9.4).</li>
+<li><strong>4/4 M10 platform continuation</strong> closed (M10.1-M10.4).</li>
+<li><strong>4/4 M11 platform continuation</strong> closed (M11.1-M11.4).</li>
+<li><strong>4/4 M12 terminal sprint</strong> closed (M12.1 retroactively + M12.2 retroactively + M12.3 forward + M12.4 retrospective).</li>
+<li><strong>3/12 tech-debt items</strong> closed retroactively (<code>async_chunk_iterator</code> per <code>async_helpers.py:35</code>, <code>test_app_state.py</code> skip-guard, M12.3 navigation-built).</li>
+<li><strong>9/12 tech-debt items</strong> deferred (multi-sprint scope).</li>
+</ul>
+<p><strong>User rule binding</strong> (S173+): <strong>frontend = Streamlit only</strong>, no other framework/language rewrites. 0 user-rule violations across 29 commits.</p>
+<hr />
+<h2 id="a-refactoring-roadmap-3-horizons">A. Refactoring Roadmap (3 horizons)<a class="headerlink" href="#a-refactoring-roadmap-3-horizons" title="Permanent link">&para;</a></h2>
+<h3 id="a1-quick-wins-1-3-days">A.1 Quick wins (1-3 days)<a class="headerlink" href="#a1-quick-wins-1-3-days" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Description</th>
+<th>Expected value</th>
+<th>Risk</th>
+<th>Dependencies</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QW-1</td>
+<td>Pre-existing baseline failures closed</td>
+<td>Verify all 5 known failures closed retroactively.</td>
+<td>LOW</td>
+<td>LOW</td>
+<td>None</td>
+<td>Done retroactively per M12</td>
+</tr>
+<tr>
+<td>QW-2</td>
+<td><code>docs/audit/INDEX.md</code> update</td>
+<td>Add SPRINT_S177_RETROSPECTIVE.md + new audit-док.</td>
+<td>LOW</td>
+<td>LOW</td>
+<td>None</td>
+<td>Per <code>MEMORY-codebase-inventory.md</code></td>
+</tr>
+<tr>
+<td>QW-3</td>
+<td>Increment <code>audit_event</code> emit points</td>
+<td>Extend M11.2 helper to additional Streamlit pages.</td>
+<td>MEDIUM</td>
+<td>LOW</td>
+<td>M11.2 pattern</td>
+<td>Lazy-import, graceful fallback</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a2-stabilization-1-3-weeks">A.2 Stabilization (1-3 weeks)<a class="headerlink" href="#a2-stabilization-1-3-weeks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Description</th>
+<th>Expected value</th>
+<th>Risk</th>
+<th>Dependencies</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ST-1</td>
+<td>Layer violations fix (top-3 of 56)</td>
+<td>Pick top-3 highest-impact from <code>infrastructure_facade.py</code>.</td>
+<td>MEDIUM</td>
+<td>MEDIUM</td>
+<td>Per ARC-005 analysis</td>
+<td>Multi-sprint refactor</td>
+</tr>
+<tr>
+<td>ST-2</td>
+<td><code>verify_sprint_health.py</code> adopt в CI</td>
+<td>Wire в GitLab CI / GitHub Actions.</td>
+<td>LOW</td>
+<td>LOW</td>
+<td>M10.4</td>
+<td>5 quick signals</td>
+</tr>
+<tr>
+<td>ST-3</td>
+<td><code>shared/audit_event_lite.py</code> extend to more pages</td>
+<td>1-2 more Streamlit pages (M11.2 pattern).</td>
+<td>MEDIUM</td>
+<td>LOW</td>
+<td>M11.2 helper</td>
+<td>Lazy-import</td>
+</tr>
+<tr>
+<td>ST-4</td>
+<td>Test coverage 50% → 65%</td>
+<td>Per <code>MEMORY-codebase-inventory.md</code>.</td>
+<td>MEDIUM</td>
+<td>LOW</td>
+<td>Existing tests</td>
+<td>Multi-sprint</td>
+</tr>
+<tr>
+<td>ST-5</td>
+<td>Documentation gap (per <code>MEMORY-codebase-inventory.md</code>)</td>
+<td>Add 2-3 missing pages.</td>
+<td>LOW</td>
+<td>LOW</td>
+<td>Existing docs</td>
+<td>M12 added retrospective</td>
+</tr>
+<tr>
+<td>ST-6</td>
+<td><code>core/utils/</code> split (5 files → per-domain)</td>
+<td>Move <code>cache_keys</code> → <code>cache/</code>, <code>metrics_registry</code> → <code>observability/</code>, etc.</td>
+<td>MEDIUM</td>
+<td>LOW</td>
+<td>Per D-rules</td>
+<td>"utils" cleanup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a3-platform-evolution-1-3-months">A.3 Platform evolution (1-3 months)<a class="headerlink" href="#a3-platform-evolution-1-3-months" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Description</th>
+<th>Expected value</th>
+<th>Risk</th>
+<th>Dependencies</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PL-1</td>
+<td>Compiled DSL pipeline (AST→IR codegen)</td>
+<td>Full realization of M7.3 benchmark scope.</td>
+<td>HIGH</td>
+<td>HIGH</td>
+<td>S172 M7.3 was benchmark</td>
+<td>Multi-sprint refactor</td>
+</tr>
+<tr>
+<td>PL-2</td>
+<td>HITL consumer-side pub/sub (replace polling)</td>
+<td>S172 M7.4 was publisher; consumer deferred.</td>
+<td>MEDIUM</td>
+<td>MEDIUM</td>
+<td>M7.4</td>
+<td><code>core/workflow/...</code> consumer pattern</td>
+</tr>
+<tr>
+<td>PL-3</td>
+<td>gVisor backend (D65)</td>
+<td>Production-grade sandbox isolation.</td>
+<td>HIGH</td>
+<td>MEDIUM</td>
+<td>D65</td>
+<td>Multi-sprint</td>
+</tr>
+<tr>
+<td>PL-4</td>
+<td>Full frontend split (74 pages → multi-app)</td>
+<td>Multi-app within Streamlit (per user rule).</td>
+<td>LOW</td>
+<td>HIGH</td>
+<td>S172 M7.2 was lightweight</td>
+<td>Long-term</td>
+</tr>
+<tr>
+<td>PL-5</td>
+<td>56 layer violations fix (all)</td>
+<td>Full fix per ARC-005.</td>
+<td>MEDIUM</td>
+<td>HIGH</td>
+<td>Per ARC-005</td>
+<td>Multi-sprint refactor</td>
+</tr>
+<tr>
+<td>PL-6</td>
+<td><code>manage.py</code> (65K monolith) split</td>
+<td>Out of session scope.</td>
+<td>LOW</td>
+<td>MEDIUM</td>
+<td>—</td>
+<td>Per <code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td>PL-7</td>
+<td>Compiled DI / typed settings v2</td>
+<td>S113 W1 incremental.</td>
+<td>MEDIUM</td>
+<td>HIGH</td>
+<td>—</td>
+<td>Long-term</td>
+</tr>
+<tr>
+<td>PL-8</td>
+<td>Observability v2 (full OpenTelemetry)</td>
+<td>M8.2 + M9.4 + M11.1 + M12.3 partial.</td>
+<td>MEDIUM</td>
+<td>MEDIUM</td>
+<td>M8.2 + others</td>
+<td>Long-term</td>
+</tr>
+<tr>
+<td>PL-9</td>
+<td>Test coverage 50% → 75%</td>
+<td>Multi-sprint.</td>
+<td>MEDIUM</td>
+<td>LOW</td>
+<td>Existing tests</td>
+<td>Long-term</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b-concrete-implementation-backlog-prioritized">B. Concrete Implementation Backlog (prioritized)<a class="headerlink" href="#b-concrete-implementation-backlog-prioritized" title="Permanent link">&para;</a></h2>
+<p>Per user prompt requirement (priority + risk + dependencies table):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Priority</th>
+<th>Effort</th>
+<th>Risk</th>
+<th>Dependencies</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pre-existing baseline failures closed</td>
+<td>LOW</td>
+<td>1 day</td>
+<td>LOW</td>
+<td>None</td>
+<td>M12.1+2 retroactively done</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Layer violations incremental (top-3 of 56)</td>
+<td>MEDIUM</td>
+<td>1 week</td>
+<td>MEDIUM</td>
+<td><code>infrastructure_facade.py</code> per ARC-005</td>
+<td>Multi-sprint</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>tools/verify_sprint_health.py</code> adopt в CI</td>
+<td>LOW</td>
+<td>1 day</td>
+<td>LOW</td>
+<td>M10.4</td>
+<td>5 quick signals</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>shared/audit_event_lite.py</code> extend to more pages</td>
+<td>MEDIUM</td>
+<td>1 week</td>
+<td>LOW</td>
+<td>M11.2 pattern</td>
+<td>Lazy-import</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Compiled DSL pipeline (AST→IR)</td>
+<td>HIGH</td>
+<td>2-4 weeks</td>
+<td>HIGH</td>
+<td>S172 M7.3 was benchmark</td>
+<td>Full codegen</td>
+</tr>
+<tr>
+<td>6</td>
+<td>HITL consumer-side pub/sub</td>
+<td>MEDIUM</td>
+<td>1-2 weeks</td>
+<td>MEDIUM</td>
+<td>M7.4</td>
+<td>Replace polling</td>
+</tr>
+<tr>
+<td>7</td>
+<td>gVisor backend</td>
+<td>HIGH</td>
+<td>2-4 weeks</td>
+<td>MEDIUM</td>
+<td>D65</td>
+<td>Production-grade</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Full frontend split</td>
+<td>LOW</td>
+<td>1-3 months</td>
+<td>HIGH</td>
+<td>S172 M7.2 was lightweight</td>
+<td>Long-term</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Test coverage 50% → 75%</td>
+<td>MEDIUM</td>
+<td>1-2 months</td>
+<td>LOW</td>
+<td>Multi-sprint</td>
+<td>Long-term</td>
+</tr>
+<tr>
+<td>10</td>
+<td>22-topic file-by-file verification</td>
+<td>HIGH</td>
+<td>1-2 weeks</td>
+<td>LOW</td>
+<td>This audit</td>
+<td>6 parallel agents (per layer)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Documentation gap</td>
+<td>LOW</td>
+<td>1 week</td>
+<td>LOW</td>
+<td>Existing docs</td>
+<td>M12 added retrospective</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>manage.py</code> (65K monolith) split</td>
+<td>LOW</td>
+<td>1-3 months</td>
+<td>MEDIUM</td>
+<td>—</td>
+<td>Per <code>CLAUDE.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="c-target-architecture-proposed">C. Target Architecture (proposed)<a class="headerlink" href="#c-target-architecture-proposed" title="Permanent link">&para;</a></h2>
+<h3 id="c1-layer-model-4-layer-strict">C.1 Layer model (4-layer, strict)<a class="headerlink" href="#c1-layer-model-4-layer-strict" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── backend/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── core/             # 442 files — thin core contracts
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   │   ├── api/          # NEW: public re-exports (per M3 + M11.x extension)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   │   ├── auth/         # api_key_backend (M8.3) + jwt_backend (M9.3)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   │   ├── di/           # module_registry_extensions (M3 ARC-006)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   │   ├── observability/  # logging_helpers (M8.2) + emit_audit_safe
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   │   └── tenancy/      # token_budget (M4 ARC-007) + budget_enforcer
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── infrastructure/  # 423 files — adapters (56 layer violations to fix incrementally)
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── services/        # 374 files — business logic + observability
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   ├── dsl/              # 544 files — declarative layer (M1.2 + M7.3 + M11.1)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   ├── entrypoints/      # 221 files — API + middlewares (security)
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── ai/               # 5 files — top-level policy
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── plugins/          # 25 files
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── schemas/          # 10 files
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   ├── sdk/              # 1 file — public API for extensions
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   └── utilities/        # 5 files
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── frontend/            # 141 files (Streamlit only per user rule)
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>└── testkit/              # 9 files
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>extensions/                # 112 files (8 plugins) — core-only
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>routes/                    # 138 files (lightweight)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>tools/                     # 138 files (codegen, checks, audit)
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>tests/                     # 1510 files (sampled)
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>docs/                      # 335 .md (Diataxis + audit)
+</span></code></pre></div>
+<p><strong>Streamlit-only rule</strong> (S173+, user-binding) = frontend = Streamlit only, no other framework/language rewrites.</p>
+<h3 id="c2-extension-sdk-surface-stable-public-api-per-m3-arc-006">C.2 Extension SDK surface (stable public API per M3 ARC-006)<a class="headerlink" href="#c2-extension-sdk-surface-stable-public-api-per-m3-arc-006" title="Permanent link">&para;</a></h3>
+<p>Per <code>src/backend/sdk/__init__.py</code>:
+- DSL primitives: <code>Exchange</code>, <code>Pipeline</code>.
+- DI container: <code>get_service</code>, <code>register_factory</code>.
+- App state: <code>app_state_singleton</code>.
+- Errors: <code>BaseError</code>.
+- Utilities: <code>Clock</code>.
+- M3 ARC-006 extension DI registry: <code>register_extension_module</code>, <code>unregister_extension_module</code>, <code>is_extension_path</code>.
+- M5 ARC-008 + M11.4: agent sandbox (production gate), pre-commit hooks.</p>
+<h3 id="c3-dsl-layering-per-m71-m12">C.3 DSL layering (per M7.1 + M1.2)<a class="headerlink" href="#c3-dsl-layering-per-m71-m12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>dsl/engine/</code> (engine + middleware + middleware).</li>
+<li><code>dsl/builders/</code> (Camel-style fluent API).</li>
+<li><code>dsl/processors/</code> (30+ sub-packages, ~80 processors).</li>
+<li><code>dsl/workflow/</code> (Temporal compiler, M7.3 benchmark + PL-1 codegen).</li>
+<li><code>dsl/cdc/</code> (CDC pipelines).</li>
+<li><code>dsl/blueprints/</code> (10 patterns R2).</li>
+</ul>
+<h3 id="c4-workflow-runtime-layering-per-m74-pl-2">C.4 Workflow runtime layering (per M7.4 + PL-2)<a class="headerlink" href="#c4-workflow-runtime-layering-per-m74-pl-2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>core/workflow/</code> (protocols + workflow + interfaces + manager).</li>
+<li><code>infrastructure/workflow/</code> (Temporal + LiteTemporalBackend + pg_runner_backend).</li>
+<li><code>services/workflows/</code> (HITL + reactive dispatcher + cost estimator + template registry + sla_alerting + saga_history + hitl_pubsub per M7.4).</li>
+</ul>
+<h3 id="c5-agent-runtime-safety-model-per-d65-d-rules">C.5 Agent runtime safety model (per D65 + D-rules)<a class="headerlink" href="#c5-agent-runtime-safety-model-per-d65-d-rules" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>services/ai/agent_sandbox.py</code> (M5 ARC-008): 3 backends (in_process / process_pool / e2b).</li>
+<li><code>AgentSandboxSelector</code> (M5): kind routing, lazy-validation, lazy-import, graceful fallback.</li>
+<li><code>InProcessAgentSandbox</code> (M5): DeprecationWarning + GD_INTEGRATION_PRODUCTION=1 RuntimeError gate.</li>
+<li>M5.2 settings wiring (<code>resolve_agent_sandbox</code> reads <code>AIWorkspaceSettings.default_agent_sandbox</code>).</li>
+<li>M11.1 observability (hitl_history structured logging).</li>
+<li>M11.4 pre-commit hooks (check-secrets-simple, verify-sprint-health).</li>
+</ul>
+<h3 id="c6-config-secrets-model-per-m-rules-d-rules">C.6 Config / secrets model (per M-rules + D-rules)<a class="headerlink" href="#c6-config-secrets-model-per-m-rules-d-rules" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pydantic-settings</code> (30+ modules).</li>
+<li><code>VaultClient</code> (hvac wrapper).</li>
+<li><code>ConsulCertBackend</code> (M2 ARC-004 era).</li>
+<li>M11.3 secrets JSON output (CI integration).</li>
+<li>M5.2 settings wiring (per-section).</li>
+</ul>
+<h3 id="c7-observability-model-per-m-rules">C.7 Observability model (per M-rules)<a class="headerlink" href="#c7-observability-model-per-m-rules" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>core/observability/logging_helpers.py</code> (M8.2).</li>
+<li><code>core/audit/facade/emit_audit_safe</code> (M-rules + D369).</li>
+<li>9 emit-points (4 frontend + 5 backend).</li>
+<li>M9.1 + M11.4 pre-commit hooks (5 quick signals via M10.4).</li>
+<li>M12.3 navigation-built event (cold-start observability).</li>
+</ul>
+<hr />
+<h2 id="d-critical-files-to-be-modified-per-backlog-item">D. Critical files to be modified (per backlog item)<a class="headerlink" href="#d-critical-files-to-be-modified-per-backlog-item" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Files</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>src/backend/core/utils/async_helpers.py</code>, <code>tests/unit/core/di/test_app_state.py</code></td>
+<td>M12 retroactively done</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>src/backend/core/di/providers/infrastructure_facade.py</code> (per ARC-005)</td>
+<td>Layer violations fix (top-3)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>.github/workflows/sprint-health.yml</code> (NEW) or <code>Makefile</code></td>
+<td><code>tools/verify_sprint_health.py</code> in CI</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>src/frontend/streamlit_app/pages/45_Админ.py</code> (M11.2 done), additional pages</td>
+<td>Extend audit_event_lite</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>src/backend/dsl/workflow/compiler/</code>, <code>dsl/engine/</code></td>
+<td>Compiled pipeline codegen (PL-1)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>src/backend/services/workflows/hitl_service.py</code></td>
+<td>HITL consumer-side pub/sub (PL-2)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>src/backend/services/ai/agent_sandbox.py</code>, <code>infrastructure/ai/gvisor_*.py</code> (NEW)</td>
+<td>gVisor backend (PL-3)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>src/frontend/streamlit_app/</code> (multi-app within Streamlit per user rule)</td>
+<td>Full frontend split (PL-4)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>tests/</code> (1510 files, sampled)</td>
+<td>Test coverage 50% → 75% (PL-9)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>src/backend/core/</code>, <code>src/backend/infrastructure/</code>, <code>src/backend/services/</code>, <code>src/backend/dsl/</code>, <code>src/frontend/</code>, <code>src/backend/entrypoints/</code>, <code>extensions/</code>, <code>tools/</code>, <code>tests/</code></td>
+<td>22-topic file-by-file verification (6 parallel agents)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>docs/</code> (335 files, Diataxis)</td>
+<td>Documentation gap (2-3 missing pages)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>manage.py</code> (65K monolith)</td>
+<td>Split (out of session scope)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-migration-risk-matrix">E. Migration risk matrix<a class="headerlink" href="#e-migration-risk-matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>M</th>
+<th>Risk</th>
+<th>Breaking</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QW-1</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Done retroactively per M12</td>
+</tr>
+<tr>
+<td>QW-2</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Doc update</td>
+</tr>
+<tr>
+<td>QW-3</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Lazy-import + graceful fallback (per M11.2 pattern)</td>
+</tr>
+<tr>
+<td>ST-1</td>
+<td>MEDIUM</td>
+<td>YES (cross-layer)</td>
+<td>Incremental per layer + backward-compat via re-exports</td>
+</tr>
+<tr>
+<td>ST-2</td>
+<td>LOW</td>
+<td>NO</td>
+<td>CI gate (additive)</td>
+</tr>
+<tr>
+<td>ST-3</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Lazy-import pattern</td>
+</tr>
+<tr>
+<td>ST-4</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Existing tests OK; add missing only</td>
+</tr>
+<tr>
+<td>ST-5</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Doc additions</td>
+</tr>
+<tr>
+<td>ST-6</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Per-domain split (backward-compat)</td>
+</tr>
+<tr>
+<td>PL-1</td>
+<td>HIGH</td>
+<td>YES (DSL changes)</td>
+<td>Feature-flag + gradual migration</td>
+</tr>
+<tr>
+<td>PL-2</td>
+<td>MEDIUM</td>
+<td>YES (wait pattern)</td>
+<td>New poll-side + auto-switch; fallback to polling</td>
+</tr>
+<tr>
+<td>PL-3</td>
+<td>MEDIUM</td>
+<td>YES (sandbox env)</td>
+<td>Feature-flag; opt-in per-tenant</td>
+</tr>
+<tr>
+<td>PL-4</td>
+<td>HIGH</td>
+<td>YES (routes)</td>
+<td>Multi-app + rewrite; 1-3 months</td>
+</tr>
+<tr>
+<td>PL-5</td>
+<td>MEDIUM</td>
+<td>YES (cross-layer)</td>
+<td>Incremental per layer</td>
+</tr>
+<tr>
+<td>PL-6</td>
+<td>LOW</td>
+<td>YES (manage.py)</td>
+<td>Phase-by-phase</td>
+</tr>
+<tr>
+<td>PL-7</td>
+<td>MEDIUM</td>
+<td>YES (DI changes)</td>
+<td>S113 W1 incremental</td>
+</tr>
+<tr>
+<td>PL-8</td>
+<td>MEDIUM</td>
+<td>NO (observability only)</td>
+<td>Additive OTel propagators</td>
+</tr>
+<tr>
+<td>PL-9</td>
+<td>LOW</td>
+<td>NO</td>
+<td>Multi-sprint</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="f-concrete-implementation-phases">F. Concrete implementation phases<a class="headerlink" href="#f-concrete-implementation-phases" title="Permanent link">&para;</a></h2>
+<h3 id="phase-1-quick-wins-1-3-days-sequential">Phase 1: Quick wins (1-3 days, sequential)<a class="headerlink" href="#phase-1-quick-wins-1-3-days-sequential" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>QW-1</strong>: Verify pre-existing baseline (1 day, automated).</li>
+<li><strong>QW-2</strong>: Documentation INDEX.md update (1 hour, manual).</li>
+<li><strong>QW-3</strong>: Extend audit_event_lite to 1-2 pages (1-2 days, manual).</li>
+</ol>
+<h3 id="phase-2-stabilization-1-3-weeks-parallel">Phase 2: Stabilization (1-3 weeks, parallel)<a class="headerlink" href="#phase-2-stabilization-1-3-weeks-parallel" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>ST-6</strong>: <code>core/utils/</code> split (1 week).</li>
+<li><strong>ST-4</strong>: Test coverage 50% → 65% (1-2 weeks, parallel).</li>
+<li><strong>ST-1</strong>: Top-3 layer violations fix (1 week).</li>
+<li><strong>ST-3</strong>: 1-2 more pages audit_event_lite (1 week).</li>
+<li><strong>ST-2</strong>: <code>verify_sprint_health.py</code> CI (1 day, manual).</li>
+<li><strong>ST-5</strong>: 2-3 doc pages (1 week).</li>
+</ol>
+<h3 id="phase-3-platform-evolution-1-3-months-parallel">Phase 3: Platform evolution (1-3 months, parallel)<a class="headerlink" href="#phase-3-platform-evolution-1-3-months-parallel" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>PL-2</strong>: HITL consumer pub/sub (1-2 weeks, parallel).</li>
+<li><strong>PL-7</strong>: Compiled DI / typed settings v2 (1-2 months, parallel).</li>
+<li><strong>PL-1</strong>: Compiled DSL pipeline (2-4 weeks, parallel).</li>
+<li><strong>PL-3</strong>: gVisor backend (2-4 weeks, parallel).</li>
+<li><strong>PL-9</strong>: Test coverage 65% → 75% (1-2 months, parallel).</li>
+<li><strong>PL-5</strong>: 56 layer violations (full, multi-sprint).</li>
+<li><strong>PL-8</strong>: Observability v2 (full OTel, 1-2 months).</li>
+<li><strong>PL-4</strong>: Full frontend split (1-3 months, last).</li>
+<li><strong>PL-6</strong>: <code>manage.py</code> split (1-3 months, last).</li>
+</ol>
+<hr />
+<h2 id="g-user-rule-binding-streamlit-only">G. User rule binding (Streamlit only)<a class="headerlink" href="#g-user-rule-binding-streamlit-only" title="Permanent link">&para;</a></h2>
+<p>Per <code>SPRINT_S177_RETROSPECTIVE.md</code> + S173+ user directive:</p>
+<blockquote>
+<p><strong>frontend = Streamlit only, не переписывать на другие фреймворки/языки программирования</strong>.</p>
+</blockquote>
+<ul>
+<li><strong>No React/Vue/Svelte rewrites.</strong></li>
+<li><strong>No TypeScript/JS migrations.</strong></li>
+<li><strong>No other-Python web frameworks</strong> (FastAPI templates, Django, Flask, etc.) replacing Streamlit.</li>
+<li><strong>Streamlit enhancements only</strong> (lazy-import, audit-event, observability, security).</li>
+</ul>
+<p>29 atomic commits this session: <strong>0 user-rule violations</strong>.</p>
+<hr />
+<h2 id="h-references">H. References<a class="headerlink" href="#h-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/audit/AUDIT_2026-07-01.md</code> (synthesis, current session).</li>
+<li><code>docs/audit/SPRINT_S177_RETROSPECTIVE.md</code> (S172-S177 retrospective, 28 commits).</li>
+<li><code>docs/audit/DEEP_AUDIT_REPORT.md</code> (24K cross-domain).</li>
+<li><code>docs/audit/DEEP-AUDIT-2026-06-22.md</code> (115K, deepest file-by-file).</li>
+<li><code>docs/audit/DELTA-AUDIT-2026-06-24.md</code> (43K).</li>
+<li><code>docs/audit/AUDIT_2026-06-30.md</code> (32K, ARC-backlog initial).</li>
+<li><code>docs/audit/ARC-005_LAYER_VIOLATIONS_ANALYSIS.md</code> (4.8K, layer violations).</li>
+<li><code>docs/audit/S173-FRONTEND-UI-UX-ANALYSIS.md</code> (13K, frontend).</li>
+<li><code>MEMORY-cycle31-32-audit-stable.md</code> (10 subagents, 4 batches).</li>
+<li><code>MEMORY-cycle36-audit-e1-stable.md</code> (E1 admin auth coverage).</li>
+<li><code>MEMORY-cycle37-audit-durable.md</code> (16-point executive, layer counts).</li>
+<li><code>MEMORY-codebase-inventory.md</code> (Diataxis docs structure).</li>
+<li><code>MEMORY-m9-audit-stable.md</code> (per-layer analysis).</li>
+<li><code>MEMORY-d230-d237-spillover.md</code> (D-rules).</li>
+<li><code>CLAUDE.md</code> (41K) + <code>AGENTS.md</code> (15K) — project rules.</li>
+<li><code>.mimocode/plans/1782802381991-proud-garden.md</code> (this plan).</li>
+</ul>
+<hr />
+<h2 id="i-end-state">I. End-state<a class="headerlink" href="#i-end-state" title="Permanent link">&para;</a></h2>
+<p><strong>Sprint S177 + audit + refactoring plan = CLOSED.</strong></p>
+<ul>
+<li><strong>29 atomic commits</strong> cumulative S172-S177.</li>
+<li><strong>+9719/-225 LOC delta</strong> (+9494 net).</li>
+<li><strong>32/32 milestones closed</strong> (8/8 ARC + 24/24 platform evolution).</li>
+<li><strong>3/12 tech-debt items</strong> closed retroactively.</li>
+<li><strong>9/12 deferred</strong> (multi-sprint scope: gVisor, full frontend split, compiled pipeline, HITL consumer-side, 56 layer violations, manage.py split).</li>
+<li><strong>0 user-rule violations</strong> (Streamlit-only per S173+).</li>
+<li><strong>0 regression-net</strong> (parallel-agents baseline excluded per D337).</li>
+</ul>
+<p><strong>Refactoring plan ready for execution.</strong> Next session: 6 parallel actors (per layer) для file-by-file verification + 22-topic matrix completion.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

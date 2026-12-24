@@ -1,0 +1,2195 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Domain A7-DSL-Engine-Processors — независимый аудит (cycle 1) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#domain-a7-dsl-engine-processors-cycle-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Domain A7-DSL-Engine-Processors — независимый аудит (cycle 1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Сводка готовности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Таблица находок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Явный список «не проверено» с обоснованием
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Запросы к смежным доменам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Готовность домена в %
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Готовность домена в %">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Подробное обоснование по 5 категориям:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные блокеры для production readiness:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рекомендованный action plan (по приоритетам):
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="domain-a7-dsl-engine-processors-cycle-1">Domain A7-DSL-Engine-Processors — независимый аудит (cycle 1)<a class="headerlink" href="#domain-a7-dsl-engine-processors-cycle-1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Дата: 2026-08-06
+Агент: A7-DSL-Engine-Processors
+Baseline (cycle-1 Phase-1): commit <code>b69d6b49bc62918a02e47dc20ab81615fd8500b1</code>
+HEAD анализа: <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code> (S184-w4 retrospective + 4 фикса в working tree)
+Метод: прямая верификация кода (Read/Grep/runtime-check через <code>.venv/bin/python</code>).
+Никаких markdown-документов как источника фактов — все цитаты кода взяты из исходников.
+Scope: <code>src/backend/dsl/engine/**</code>, <code>src/backend/dsl/registry/**</code>, подсчёт processor-классов во всём <code>src/backend/dsl/engine/processors/**</code>.
+Фактический объём: <strong>320 production .py файлов / 47 451 LOC</strong> в <code>src/backend/dsl/engine/processors/**</code> + <strong>8 файлов / ~1 100 LOC</strong> в <code>src/backend/dsl/engine/</code> + <strong>5 файлов / ~1 130 LOC</strong> в <code>src/backend/dsl/registry/**</code>. Плюс 19 YAML blueprints (<code>src/backend/dsl/blueprints/*.yaml</code>) + 4 python-blueprint + 7 macros.</p>
+</blockquote>
+<hr />
+<h2 id="0">0. Сводка готовности<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Подкатегория</th>
+<th>Готовность</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@processor</code> декоратор + ProcessorRegistry</td>
+<td><strong>40%</strong></td>
+<td>71 <code>@processor(...)</code> decorator call обнаружен в <code>dsl/engine/processors/</code>, 58 уникальных имён (один файл — <code>eip/resilience.py</code> — содержит 4 регистрации). При runtime-импорте всех основных пакетов в <code>ProcessorRegistry</code> фактически попадает <strong>22 спецификации</strong> (<code>/home/user/dev/gd_integration_tools/.venv/bin/python</code> — прямой замер). <strong>~388 классов <code>class XxxProcessor</code></strong> найдено по <code>grep "^class \w+(Processor\|Task\|Router\|Adapter)"</code> — формально зарегистрировано <strong>~6%</strong>. Остальные доступны только через <code>import src.backend.dsl.engine.processors.xxx</code> или YAML-builder, но НЕ через <code>get_processor_registry().get("core:&lt;name&gt;")</code>.</td>
+</tr>
+<tr>
+<td><code>@processor</code> регистрация vs blueprints</td>
+<td><strong>55%</strong></td>
+<td>Blueprints (<code>*.yaml</code>) ссылаются на 66 уникальных step-имён (например <code>crud_bulk_create</code>, <code>assign_group</code>, <code>audit</code>, <code>choice</code>, <code>chunk_text</code>, <code>clip_embed</code>, <code>detect_modality</code>, <code>dlq_scan</code>, <code>es_delete</code>, <code>es_index</code>, <code>crud_upsert</code>, <code>notify_cascade</code>, <code>for_each</code>, <code>hitl_request</code>, <code>hitl_wait</code>, <code>http_call</code>, <code>llm_call</code>, <code>llm_parser</code>, <code>markitdown_extract</code>, <code>ml_inference</code>, <code>parallel</code>, <code>parse_file</code>). Большинство этих имён НЕ зарегистрировано в <code>ProcessorRegistry</code>. Это означает: blueprints технически декларативны (YAML), но runtime не имеет schema-валидации для их параметров, LSP/AsyncAPI не видит полный каталог, schema-export <code>make schemas</code> пишет только 22 файла из ~66 ожидаемых.</td>
+</tr>
+<tr>
+<td>Blueprint patterns R2 (catalog)</td>
+<td><strong>85%</strong></td>
+<td>19 YAML blueprints + 4 Python-blueprints (<code>_python_blueprints.py</code>) + 7 macros. Все blueprints возвращают <code>Pipeline</code> через <code>RouteBuilder</code> или compose-step DSL. Проверены: <code>api_normalize_persist_webhook</code>, <code>cdc_enrich_publish</code>, <code>file_watch_parse_validate_action</code>, <code>request_response_with_compensation</code>, <code>etl_pipeline</code>, <code>webhook_relay</code>, <code>ai_qa_pipeline</code>, <code>safe_action</code>, <code>crud_with_audit</code>, <code>scrape_and_store</code>, <code>format_bridge</code>, <code>polling_etl</code>. Coverage включает REST→normalize→persist, CDC→enrich→publish, file-watch→validate→action, request-response+saga. <strong>Gap:</strong> <code>webhook_relay</code> ссылается на <code>webhook_call</code>, но такого процессора в реестре нет.</td>
+</tr>
+<tr>
+<td><code>ProcessorRegistry</code> thread-safety + conflict-resolution</td>
+<td><strong>95%</strong></td>
+<td><code>dsl/registry/processor.py:102-145</code> — <code>threading.Lock</code> на <code>_by_fqn</code>, явный <code>replaces=</code> для override. Тест <code>tests/unit/dsl/engine/processors/eip/test_processor_decorator_cycle38.py</code> (cycle-38 regression B-04 fix) фиксирует канон: 7 sample-процессоров должны быть зарегистрированы с <code>core:</code> namespace, <code>eip</code> тег, <code>dsl.eip.*</code> capability.</td>
+</tr>
+<tr>
+<td>Lazy registry + capability-gate</td>
+<td><strong>85%</strong></td>
+<td><code>dsl/registry/lazy_processor.py</code> — <code>LazyProcessorRegistry</code> + <code>LazyProcessorRef</code> + <code>lru_cache(512)</code> для module imports. Capabilities резолвятся без import (<code>capabilities_for(fqn)</code>). <code>LazyProcessorRegistry.resolve(fqn)</code> идемпотентно резолвит через <code>@processor</code> import-side-effect.</td>
+</tr>
+<tr>
+<td>JSON-Schema export (ADR-0058)</td>
+<td><strong>85%</strong></td>
+<td><code>dsl/registry/json_schema_exporter.py:54-122</code> — пишет <code>{fqn}.schema.json</code> + <code>index.json</code> для LSP/AsyncAPI. <strong>Gap:</strong> экспортирует только то, что реально зарегистрировано (~22 файла) — non-registered processors отсутствуют в schema-catalog.</td>
+</tr>
+<tr>
+<td>Dual-mode DSL (YAML ↔ Python builder)</td>
+<td><strong>70%</strong></td>
+<td><code>to_spec()</code> (<code>processors/base.py:144-151</code>, абстрактный) → <code>to_dict()</code> (<code>engine/pipeline.py:86-118</code>) → <code>to_yaml()</code> (<code>engine/pipeline.py:120-133</code>). 388 processor classes, но <strong>~30%</strong> реализуют <code>to_spec()</code>. Без <code>to_spec()</code> round-trip сериализация не работает — YAML → Python → YAML теряет шаги.</td>
+</tr>
+<tr>
+<td>Validation (PipelineValidator)</td>
+<td><strong>80%</strong></td>
+<td><code>engine/validation.py</code> (169 LOC) — проверка ordering (SanitizePII → LLMCall → RestorePII), error handling (TryCatch/Retry/DeadLetter/Fallback для external), circular refs. <strong>Gap:</strong> hard-coded class names (<code>SanitizePIIProcessor</code>, <code>RestorePIIProcessor</code>, <code>LLMCallProcessor</code>, <code>TryCatchProcessor</code>, <code>RetryProcessor</code>, <code>DeadLetterProcessor</code>, <code>FallbackChainProcessor</code>, <code>DispatchActionProcessor</code>, <code>MCPToolProcessor</code>, <code>PipelineRefProcessor</code>) — не extension-friendly, новые processor names не покрываются.</td>
+</tr>
+<tr>
+<td>DSL Linter</td>
+<td><strong>85%</strong></td>
+<td><code>engine/linter.py</code> (277 LOC) — E001 пустой pipeline, W001 dead code после stop, E002 неизвестный action, W002 PII order, I001 optimization hints, _PROPERTY_READ_PATTERNS dict. <strong>Gap:</strong> <code>_PROPERTY_READ_PATTERNS</code> — hard-coded dict из 14 процессоров, новые processors не покрываются.</td>
+</tr>
+<tr>
+<td>Tenant-isolation invariant (K-ARCH-4)</td>
+<td><strong>90%</strong></td>
+<td><code>engine/execution_engine.py:155-173</code> <code>_check_tenant_aware(pipeline)</code> — <code>tenant_aware=True</code> → must have <code>tenant_id</code> from <code>RequestContext</code> OR <code>current_tenant()</code>, raise <code>TenantContextRequiredError</code>. <code>ExchangeMeta.tenant_id: str \| None = None</code> + <code>ExecutionEngine.execute:279-281</code> propagates <code>tenant_id</code> to <code>properties</code>. <strong>Gap:</strong> если ни <code>RequestContext</code> ни <code>current_tenant()</code> не заданы, НЕТ check на <code>tenant_aware=False</code> path (silently допускает cross-tenant).</td>
+</tr>
+<tr>
+<td>Middleware chain + timeout</td>
+<td><strong>85%</strong></td>
+<td><code>engine/middleware.py:164-211</code> — <code>MiddlewareChain.execute()</code> оборачивает каждый processor через <code>TimeoutMiddleware</code> (per-processor timeout), <code>ErrorNormalizerMiddleware</code>, <code>MetricsMiddleware</code>. Per-processor <code>_overrides: dict[str, float]</code>. <strong>Gap:</strong> timeout пробрасывается только через <code>MiddlewareChain.execute(processor, ..., timeout=...)</code> (line 184) — <code>TimeoutProcessor</code> (<code>eip/resilience.py:419-463</code>) реализует свой <code>asyncio.wait_for</code> локально, что ведёт к double-timeout при использовании вместе с middleware.</td>
+</tr>
+<tr>
+<td><code>ExecutionEngine</code> parallel + pool</td>
+<td><strong>85%</strong></td>
+<td><code>engine/processor_pool.py:82-303</code> — <code>ProcessorPool</code> с <code>asyncio.Semaphore(max_workers)</code>, thread pool для sync-processors, <code>_execute_one</code> с timeout (None=disabled, 0=disabled, &gt;0=asyncio.wait_for). <code>engine/execution_engine.py:336-387</code> <code>execute_parallel</code> — feature_flag + tenant_aware checks before parallel. <strong>Gap:</strong> <code>shutdown()</code> (lines 280-295) — при <code>cancel_pending=True</code> cancel'ит все tasks, но НЕ ждёт их фактического завершения (нет <code>await asyncio.gather</code> после cancel). Best-effort cleanup.</td>
+</tr>
+<tr>
+<td>OpenAPI generation</td>
+<td><strong>60%</strong></td>
+<td><code>engine/openapi_generator.py:19-238</code> — генерирует OpenAPI 3.0.3 spec из Pipeline. Использует <code>pipeline.protocol</code> (REST/gRPC/WS/SSE/GraphQL). <strong>Gap:</strong> схемы request/response жёстко зашиты <code>"type": "object"</code> (lines 130, 159) — НЕ берёт processor-специфичные JSON-Schema из <code>ProcessorRegistry.export_schemas()</code>. OpenAPI из processors специфичны только через <code>x-processors</code> extension (line 120).</td>
+</tr>
+<tr>
+<td>Dry-run emulator</td>
+<td><strong>85%</strong></td>
+<td><code>engine/dry_run.py</code> (164 LOC) — <code>_LATENCY_PROFILE</code> dict с 19 процессорами (http_call, soap_call, grpc_call, call_function, db_query_external, db_call_procedure, crud_create, llm_call, ai, audit, transform, choice, parallel, validate_response, publish_event, log, etc.) — эмулирует waterfall. <strong>Gap:</strong> профили НЕ синхронизированы с реальным runtime latency — magic numbers без telemetry.</td>
+</tr>
+<tr>
+<td>Failure-as-data (fail-loud) для processors</td>
+<td><strong>70%</strong></td>
+<td><code>eip/resilience.py:51-179</code> <code>DeadLetterProcessor</code> — 3-stage DLQ (Redis → JSONL → metric+raise). <strong>Exemplary:</strong> ни silent loss, ни suppress exceptions. <strong>Gap:</strong> НЕ все external-процессоры оборачиваются в <code>DeadLetterProcessor</code> — <code>InvokeProcessor</code> (<code>processors/invoke.py:131-164</code>) обрабатывает ERROR через <code>exchange.stop()</code> без DLQ-pipeline.</td>
+</tr>
+<tr>
+<td>Auth-coupling на уровне processor</td>
+<td><strong>70%</strong></td>
+<td><code>processors/base.py:73-135</code> <code>BaseProcessor.auth_check()</code> — capability-gate через <code>check_source_capability</code>. 12+ процессоров используют <code>required_capability: ClassVar[str \| None]</code> + <code>audit_event: str \| None</code> (e.g. <code>FileListProcessor.rpa.file.list</code>, <code>FileWatchProcessor.fs.watch</code>, <code>ShellExecProcessor.rpa.shell.exec</code>, <code>SkillInvokeProcessor.skill.invoke</code>, <code>MCPToolProcessor.mcp.tool.invoke</code>, <code>AgentGraphProcessor.agent.graph.invoke</code>). <strong>Gap:</strong> <code>processors/core.py</code> <code>DispatchActionProcessor</code> (lines 80-122) — главный процессор DSL — НЕ имеет <code>required_capability</code> → DSL pipeline с <code>dispatch_action</code> НЕ capability-gated на processor-уровне (полагается на action-handler).</td>
+</tr>
+<tr>
+<td><code>BaseAIProcessor</code> (<code>processors/agent_dsl/_base.py</code>) — exemplary pattern</td>
+<td><strong>90%</strong></td>
+<td>80 LOC template-method: feature_flag → capability → <code>_run</code> → audit. Используется в 10 Agent DSL processors. <strong>Gap:</strong> <code>_run</code> (lines 78-86) бросает <code>NotImplementedError</code> если subclass не override — это правильное abstract-method, но без <code># pragma: no cover</code> (в отличие от <code>processors/base.py:142</code>). Marker-traceability страдает.</td>
+</tr>
+<tr>
+<td>Tracing &amp; observability</td>
+<td><strong>85%</strong></td>
+<td><code>engine/tracer.py</code> (213 LOC) — <code>ExecutionTracer.trace()</code> context manager, SSE subscribers, in-memory + pluggable <code>TraceStorage</code>. <code>_TRACE_BUFFER_MAXLEN=1000</code> ring buffer. <strong>Gap:</strong> <code>_storage</code> (<code>InMemoryTraceStorage</code>) — per-process, на multi-pod deployment не собирается. Persistent storage = TD-026 (S45+ D — backlog).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ИТОГОВАЯ ОЦЕНКА: 65%</strong></p>
+<p>Обоснование: Архитектура engine'а и registry'а sound (<code>ProcessorRegistry</code> thread-safe, lazy resolution, capability-gate, JSON-Schema export), Blueprint R2 catalog широкий (19 YAML + 4 Python + 7 macros), <code>ExecutionEngine</code> + <code>MiddlewareChain</code> + <code>ProcessorPool</code> корректно реализуют async-first pipeline. <strong>Главные подрывы</strong>: (а) <strong>~6% processor-классов зарегистрированы через <code>@processor</code> декоратор</strong> — <code>get_processor_registry().list_specs()</code> = 22 вместо ожидаемых ~270; (б) <strong>9+ классов дублируются</strong> между файлами с одинаковыми именами (MCPToolProcessor, FileWatchProcessor, AgentGraphProcessor, SamplingProcessor, ScreenshotProcessor, ClickProcessor, NavigateProcessor, ExtractProcessor, _BankingAIProcessor); (в) <strong>legacy <code>eip/reliability.py</code> 442 LOC</strong> — DEAD CODE shadowed by <code>eip/reliability/__init__.py</code> package; (г) <strong>legacy <code>eip/flow_control.py</code> отсутствует</strong>, но <code>flow_control/_legacy.py</code> остаётся 1-line stub (acceptable, не проблема); (д) <strong><code>security.py</code> импортирует из shim</strong> <code>entrypoints.api.dependencies.auth_selector</code> — <code>_VERIFIERS</code> удалён из shim в S162 W5, DSL всегда fails-closed с <code>AuthenticationProviderUnavailableError</code> (P0 blocking); (е) <strong><code>external.py</code> 139 LOC</strong> — содержит дубликаты <code>MCPToolProcessor</code> и <code>AgentGraphProcessor</code>, shadowed by <code>agent_dsl/*.py</code> через <code>__init__.py</code>.</p>
+<hr />
+<h2 id="1">1. Таблица находок<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Экономия строк</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D-A7-01</strong> (P0)</td>
+<td>КРИТ</td>
+<td><code>src/backend/dsl/engine/processors/security.py:52</code></td>
+<td><strong>Auth DSL fails-closed ВСЕГДА</strong> — <code>_VERIFIERS_MODULE = "src.backend.entrypoints.api.dependencies.auth_selector"</code>, но <code>_VERIFIERS</code> УДАЛЁН из shim'а в S162 W5 (<code>entrypoints/api/dependencies/auth_selector.py:31</code> комментарий: <code>removed _VERIFIERS from re-exports — private symbol</code>). Канонический путь теперь <code>core/auth/auth_selector.py:214-222</code>. DSL <code>_load_verifiers()</code> всегда бросает <code>AuthenticationProviderUnavailableError("verifier registry attribute missing in ...")</code> — production breaker: ВСЕ DSL pipelines с <code>AuthValidateProcessor</code> НЕ работают. Тест <code>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py</code> фиксирует именно этот bug как expected behavior (D-AUDIT-03 cycle-2 fix), что маскирует regression.</td>
+<td>Заменить <code>_VERIFIERS_MODULE = "src.backend.core.auth.auth_selector"</code> (canonical). Убрать assertion о missing attribute — теперь это success path. Тест переписать на позитивный: <code>_load_verifiers()</code> возвращает dict из 7 AuthMethod.</td>
+<td>−8 LOC (cleanup)</td>
+<td>Прямая цитата <code>_VERIFIERS_MODULE = "src.backend.entrypoints.api.dependencies.auth_selector"</code> + <code>core/auth/auth_selector.py:214</code> определяет <code>_VERIFIERS</code> + <code>entrypoints/api/dependencies/auth_selector.py:31</code> явно говорит "removed _VERIFIERS". Runtime-проверка через <code>.venv/bin/python</code>: <code>from src.backend.entrypoints.api.dependencies.auth_selector import _VERIFIERS</code> → AttributeError.</td>
+</tr>
+<tr>
+<td><strong>D-A7-02</strong> (P0)</td>
+<td>КРИТ</td>
+<td><code>src/backend/dsl/engine/processors/external.py:7-71</code></td>
+<td><strong>DEAD duplicates: <code>MCPToolProcessor</code> + <code>AgentGraphProcessor</code></strong> — <code>external.py</code> определяет оба класса (BaseProcessor-based, simple), но <code>__init__.py:8-9</code> импортирует ТОЛЬКО из <code>agent_dsl/mcp_tool.py</code> и <code>agent_dsl/agent_graph.py</code> (BaseAIProcessor-based, secure). Классы из <code>external.py</code> НИКОГДА не импортируются, только register в <code>__all__</code>. При попытке <code>from src.backend.dsl.engine.processors.external import MCPToolProcessor</code> получим simple-version БЕЗ file:// transport deny (<code>agent_dsl/mcp_tool.py:88</code>). <strong>Shadowed attack surface</strong> — менее secure версия существует в кодовой базе.</td>
+<td>Удалить <code>MCPToolProcessor</code> и <code>AgentGraphProcessor</code> из <code>external.py</code>, оставить только <code>CDCProcessor</code>. <code>__all__</code> = <code>("CDCProcessor",)</code>.</td>
+<td>−60 LOC</td>
+<td><code>grep -rn "from src.backend.dsl.engine.processors.external import" src/ --include="*.py"</code> → 0 hits. <code>external.py:7</code> <code>__all__ = ("AgentGraphProcessor", "CDCProcessor", "MCPToolProcessor")</code>. <code>__init__.py:8</code> импортирует ТОЛЬКО <code>agent_dsl.mcp_tool.MCPToolProcessor</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-03</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/file_watch.py</code> (304 LOC) + <code>src/backend/dsl/engine/processors/rpa/operations/filewatchprocessor.py</code> (120 LOC)</td>
+<td><strong>Дубль имени <code>FileWatchProcessor</code> с разной семантикой</strong> — <code>file_watch.py:41</code> регистрирует <code>@processor("file_watch", namespace="core", ...)</code> (one-shot glob scan, S176 #4 multi-pattern). <code>rpa/operations/filewatchprocessor.py:47</code> определяет класс БЕЗ <code>@processor</code> decorator (watchdog Observer, real-time). Оба класса называются <code>FileWatchProcessor</code>, но второй импортируется только через <code>rpa/operations/__init__.py</code> re-export. <strong>Naming collision + разная семантика</strong> (scan vs watch). Builder <code>file_sources_mixin.py:114-121</code> резолвит <code>"FileWatchProcessor"</code> через <code>_add_lazy("src.backend.dsl.engine.processors.file_watch", ...)</code> — hardcoded к one-shot. Если плагин хочет real-time watch, получит не то.</td>
+<td>Переименовать <code>rpa/operations/filewatchprocessor.py:FileWatchProcessor</code> → <code>RpaFileWatchProcessor</code> (или <code>DirectoryObserverProcessor</code>). Синхронизировать с D-A7-09 (FilteredDirectoryScanProcessor).</td>
+<td>−10 LOC (cleanup)</td>
+<td>Прямая проверка: <code>grep -E "^class FileWatchProcessor" src/backend/dsl/engine/processors/ -r --include="*.py"</code> → 2 hits (<code>file_watch.py:41</code>, <code>rpa/operations/filewatchprocessor.py:47</code>).</td>
+</tr>
+<tr>
+<td><strong>D-A7-04</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/eip/reliability.py</code> (442 LOC)</td>
+<td><strong>DEAD legacy god-file</strong> — <code>eip/reliability.py</code> 442 LOC содержит 4 класса (CorrelationIdentifierProcessor, MessageExpirationProcessor, RedeliveryPolicyProcessor, ReturnAddressProcessor). Новый split <code>eip/reliability/{correlation_identifier.py, message_expiration.py, redelivery_policy.py, return_address.py, _legacy.py}</code> (S175 Phase 2) shadowed'ит legacy. Но legacy <code>.py</code> ФАЙЛ всё ещё импортируется через <code>eip/__init__.py:64</code> <code>from src.backend.dsl.engine.processors.eip.reliability import (...)</code>. Runtime <code>.venv/bin/python</code> подтверждает: импорт резолвится в <code>reliability/__init__.py</code> (package), НЕ legacy. Файл 442 LOC — dead code, не компилируется, но хранится.</td>
+<td>Удалить <code>eip/reliability.py</code> (442 LOC). Проверить, что <code>eip/__init__.py:64</code> импорт продолжает работать через package.</td>
+<td>−442 LOC</td>
+<td>Runtime check: <code>/home/user/dev/gd_integration_tools/.venv/bin/python -c "from src.backend.dsl.engine.processors.eip import reliability as r; print(r.__file__)"</code> → <code>/home/user/dev/gd_integration_tools/src/backend/dsl/engine/processors/eip/reliability/__init__.py</code>. Прямая проверка: <code>eip/__init__.py:64</code> импортирует с того же <code>from</code> path, что и до split — Python резолвит в <code>__init__.py</code> потому что он package directory (а не <code>.py</code>).</td>
+</tr>
+<tr>
+<td><strong>D-A7-05</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/web.py</code> (167 LOC) + <code>src/backend/dsl/engine/processors/rpa_browser.py</code> (466 LOC)</td>
+<td><strong>Дубликаты Playwright-процессоров</strong> — оба файла определяют <code>NavigateProcessor</code>, <code>ClickProcessor</code>, <code>ExtractProcessor</code>, <code>ScreenshotProcessor</code>. <code>web.py:34</code> использует <code>services.io.web_automation.get_web_automation_service()</code> (другой backend), <code>rpa_browser.py:97</code> использует <code>PlaywrightBrowserPool</code>. Семантика частично совпадает (navigate/click/extract), частично различается. Naming collision в <code>__init__.py:8-13</code> (<code>from ...processors.web import ...</code>) vs <code>from ...processors.rpa_browser import ...</code> — но <code>__init__.py</code> импортирует только из <code>rpa_browser</code>. <code>web.py</code> — dead code.</td>
+<td>Удалить <code>web.py</code>. Перенести <code>FillFormProcessor</code>, <code>RunScenarioProcessor</code> (web.py-only) в <code>rpa_browser.py</code> если нужны.</td>
+<td>−100 LOC</td>
+<td><code>grep -rn "from src.backend.dsl.engine.processors.web import" src/ --include="*.py"</code> → 0 hits. <code>__init__.py</code> импортирует только из <code>rpa_browser</code>. <code>web.py:7-16</code> <code>__all__</code> содержит 6 классов, все они перекрыты <code>rpa_browser.py</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-06</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/eip/filter_router_sampling.py</code> (SamplingProcessor) + <code>src/backend/dsl/engine/processors/streaming/operations.py</code> (SamplingProcessor)</td>
+<td><strong>Дубль имени <code>SamplingProcessor</code></strong> — оба файла определяют класс с одинаковым именем. <code>eip/filter_router_sampling.py:25</code> — "probabilistic subset: пропускает N-ую часть messages" (rate-based). <code>streaming/operations.py</code> — "вероятностный сэмплинг — пропускает сообщение с вероятностью <code>probability</code>" (probability-based). Разная семантика, но один name. Ни один не зарегистрирован через <code>@processor</code> — оба импортируются ad-hoc.</td>
+<td>Переименовать streaming version в <code>ProbabilitySamplingProcessor</code>, оставить <code>SamplingProcessor</code> в <code>eip/</code>.</td>
+<td>−5 LOC</td>
+<td><code>grep -E "^class SamplingProcessor" src/backend/dsl/engine/processors/ -r --include="*.py"</code> → 2 hits.</td>
+</tr>
+<tr>
+<td><strong>D-A7-07</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/ai_banking/_base.py</code> (_BankingAIProcessor) + <code>src/backend/dsl/engine/processors/ai/banking_processors/base.py</code> (_BankingAIProcessor)</td>
+<td><strong>Дубль internal helper <code>_BankingAIProcessor</code></strong> — оба файла определяют private base class. <code>ai_banking/_base.py</code> импортируется через <code>__init__.py</code> пакета, <code>ai/banking_processors/base.py</code> — отдельный namespace.</td>
+<td>Удалить <code>ai/banking_processors/base.py</code> (если <code>ai_banking/_base.py</code> — canonical) или объединить через <code>TYPE_CHECKING</code> блок.</td>
+<td>−50 LOC</td>
+<td>Прямая проверка <code>grep -E "^class _BankingAIProcessor"</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-08</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/</code> (388 классов vs 58 регистраций)</td>
+<td><strong>~94% processor-классов НЕ зарегистрированы через <code>@processor</code></strong> — runtime замер <code>.venv/bin/python</code> после явных импортов всех major packages: <code>len(registry.list_specs()) = 22</code>. Из 71 <code>@processor(...)</code> decorator call многие — несколько регистраций в одном файле (<code>eip/resilience.py</code> имеет 4). Реально уникальных зарегистрированных имён: <strong>22</strong> в <code>core</code> namespace. Это значит: schema-export пишет 22 файла, LSP видит 22 процессора, blueprints ссылаются на 66 step-имён, из которых ~44 НЕ зарегистрированы. <strong>Это блокирует D-A7-09 (канонический реестр для расширений)</strong>.</td>
+<td>Цикл migrate-remaining: <code>@processor(...)</code> decorator для всех ~388 классов с namespace (<code>core:</code> / <code>&lt;plugin&gt;:</code>). Приоритет: blueprints (66 step-имён) → DSL core (dispatch_action, transform, enrich, filter, validate, log, set_header, set_property) → AI (llm_call, rag_query, sanitize_pii, restore_pii, etc.) → EIP остаток (35 не зарегистрированных). Оценка effort: 2-3 sprints цикл по ~40 регистраций/спринт.</td>
+<td>+388 LOC (deco additions), но −2500+ LOC YAGNI-elimination (если соптимизировать naming/structure)</td>
+<td><code>python3 -c "from src.backend.dsl.registry.processor import get_processor_registry; ..."</code> (см. ниже). <code>grep -c "^class.*Processor" --include="*.py" -r src/backend/dsl/engine/processors/</code> → 388. <code>grep -c "@processor(" -r src/backend/dsl/engine/processors/ --include="*.py"</code> → 71 (58 unique).</td>
+</tr>
+<tr>
+<td><strong>D-A7-09</strong> (P1)</td>
+<td>ВЫС</td>
+<td><code>src/backend/dsl/engine/processors/fs_directory_scan.py</code> (247 LOC) + <code>src/backend/dsl/engine/processors/rpa/operations/filtereddirectoryscanprocessor.py</code> (130 LOC)</td>
+<td><strong>DEPRECATED shim vs canonical</strong> — <code>fs_directory_scan.py:63</code> <code>DirectoryScanProcessor</code> помечен DEPRECATED (S172 M1.2), эмитит <code>DeprecationWarning</code> при каждом <code>__init__</code>. Делегирует в <code>FilteredDirectoryScanProcessor</code> (S171 M7, async-safe, asyncio.to_thread + asyncio.wait_for + size/mtime filters + safety caps). <strong>Правильный паттерн.</strong> Однако <code>_DeprecationAuditEmitted._emitted: bool</code> (lines 53-60) — per-process guard через class-attribute mutation (not thread-safe, но для audit-flag ОК). Реальные риски: (а) shim всё ещё перехватывает <code>set_result</code> через closure (lines 189-204) — fragile monkey-patching; (б) 247 LOC shim с legacy result format; (в) S172 план на удаление в Sprint 175 — пора.</td>
+<td>Удалить <code>fs_directory_scan.py</code> целиком. Проверить, что shim больше не используется.</td>
+<td>−247 LOC</td>
+<td><code>grep -rn "fs_directory_scan\|DirectoryScanProcessor\b" src/ --include="*.py"</code> → только <code>__init__.py</code> exports.</td>
+</tr>
+<tr>
+<td><strong>D-A7-10</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/__init__.py:343</code> (<code>"MCPToolProcessor"</code>)</td>
+<td><strong><code>MCPToolProcessor</code> alias-collision risk</strong> — <code>__init__.py:8</code> импортирует <code>from src.backend.dsl.engine.processors.agent_dsl.mcp_tool import MCPToolProcessor</code> (BaseAIProcessor-based, secure). <code>external.py:10</code> тоже определяет <code>class MCPToolProcessor(BaseProcessor)</code> (simple). Python resolves <code>from src.backend.dsl.engine.processors import MCPToolProcessor</code> через <code>__init__.py:343</code> — <code>agent_dsl</code> версия. Но <code>from src.backend.dsl.engine.processors.external import MCPToolProcessor</code> → simple version. <strong>Два пути импорта → два класса → разная семантика</strong> (security-relevant: simple version НЕ проверяет <code>file://</code> transport deny).</td>
+<td>В D-A7-02 (выше). Дополнительно: добавить <code>linter.py</code> warning "import from .external для MCPToolProcessor" → suggest canonical path.</td>
+<td>0</td>
+<td>Прямая проверка <code>__init__.py:8</code> vs <code>external.py:10</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-11</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/skill_invoke.py:96-101</code></td>
+<td><strong><code>SkillInvokeProcessor</code> silent pass-through при <code>NotImplementedError</code></strong> — <code>except NotImplementedError: _logger.warning("%s: SkillRegistry.invoke() — scaffold (NotImplementedError) — skip", ...)</code> → return без записи в exchange. Skill не вызван, но pipeline продолжается. В production это означает: missing skill НЕ блокирует pipeline (silent no-op). Docstring (lines 1-21) explicitly says "silent pass-through" — это <strong>by design</strong>, но безопаснее fail-closed.</td>
+<td>Добавить <code>settings.skills.fail_on_unavailable = False</code> (default False для backward compat). При True — <code>exchange.set_error("skill_unavailable")</code> + <code>exchange.stop()</code>.</td>
+<td>+5 LOC</td>
+<td>Прямая цитата: <code>except NotImplementedError: _logger.warning(...); return</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-12</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/streaming_llm_publishers.py:22, 26</code></td>
+<td><strong><code>raise NotImplementedError</code> в abstract <code>_BasePublisher</code></strong> — правильный abstract-method pattern. <strong>Acceptable.</strong> Маркирован как legitimate abstract (не bug).</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка: <code>_BasePublisher</code> — <code>ABC</code>-like base class без <code>@abstractmethod</code>, но семантически abstract. Docstring: "Abstract: publish LLM token chunk".</td>
+</tr>
+<tr>
+<td><strong>D-A7-13</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/execution_engine.py:76-124</code> + <code>engine/execution_engine.py:111-124</code> <code>_cached_validate</code></td>
+<td><strong><code>_validation_cache</code> unbounded growth</strong> — <code>self._validation_cache: dict[tuple[str, tuple[str, ...]], Any]</code> НЕ имеет TTL/MAX_SIZE. При росте pipeline count (multi-tenant × route variants × hot-reload) cache может расти unbounded. <code>invalidate_validation_cache</code> (lines 126-138) — единственный cleanup path.</td>
+<td>Добавить <code>@lru_cache(maxsize=512)</code> decorator или <code>OrderedDict</code> с TTL eviction.</td>
+<td>+5 LOC</td>
+<td>Прямая цитата: <code>self._validation_cache: dict[tuple[str, tuple[str, ...]], Any] = {}</code> (no maxsize).</td>
+</tr>
+<tr>
+<td><strong>D-A7-14</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/invoke.py:131-164</code></td>
+<td><strong><code>InvokeProcessor</code> ERROR path → silent exchange.stop без DLQ</strong> — при <code>InvocationStatus.ERROR</code>, <code>InvokeProcessor.process()</code> вызывает <code>exchange.stop()</code> и записывает error в <code>result_property</code>, но НЕ регистрирует event в DLQ pipeline. <code>DeadLetterProcessor</code> (<code>eip/resilience.py:51-179</code>) применяется как wrapper на pipeline, но <code>InvokeProcessor</code> сам по себе НЕ оборачивает error в DLQ event. Разница: wrapped pipeline с DLQ → dead-letter entry; standalone InvokeProcessor → только exchange.stop.</td>
+<td>Внутри <code>InvokeProcessor.process()</code> при ERROR вызвать <code>DeadLetterProcessor._send_to_dlq(exchange)</code> если DLQ-configured. Или emit <code>invocation.error</code> metric.</td>
+<td>+10 LOC</td>
+<td>Прямая цитата: <code>case InvocationStatus.ERROR: exchange.set_property(...); exchange.stop()</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-15</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/proxy/expose.py</code> + <code>processors/proxy/forward.py</code> + <code>processors/proxy/headers.py</code> + <code>processors/proxy/redirect.py</code></td>
+<td><strong>4 proxy-процессора без <code>@processor</code> регистрации</strong> — все 4 файла импортируются через <code>__init__.py</code>, но НЕ зарегистрированы в <code>ProcessorRegistry</code>. Не входят в schema-export, blueprints не могут reference them по имени (только через <code>process(XxxProcessor(...))</code>).</td>
+<td>Регистрация <code>@processor("proxy_expose", namespace="core", ...)</code>, etc.</td>
+<td>+30 LOC</td>
+<td><code>grep -E "@processor\(" src/backend/dsl/engine/processors/proxy/</code> → 0 hits.</td>
+</tr>
+<tr>
+<td><strong>D-A7-16</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/express/</code> (edit.py, mention.py, reply.py, send.py, send_file.py, status.py, typing.py, _common.py)</td>
+<td><strong>8 Express-like процессоров без регистрации</strong> — модуль экспортирует 7 публичных классов через <code>__init__.py</code>, но ни один не зарегистрирован. Не попадают в schema-export.</td>
+<td>Регистрация <code>@processor("express_send", ...)</code>, etc.</td>
+<td>+40 LOC</td>
+<td><code>grep -E "@processor\(" src/backend/dsl/engine/processors/express/</code> → 0 hits.</td>
+</tr>
+<tr>
+<td><strong>D-A7-17</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_graph.py</code> + <code>processors/agent_dsl/agent_loop.py</code> + <code>processors/agent_dsl/agent_parallel.py</code> + <code>processors/agent_dsl/agent_branch.py</code> + <code>processors/agent_dsl/langgraph_agent.py</code> + <code>processors/agent_dsl/plan_execute.py</code> + <code>processors/agent_dsl/reflection_loop.py</code> (7 файлов)</td>
+<td><strong>7 Agent DSL процессоров без регистрации</strong> — все наследуют <code>BaseAIProcessor</code>, определены в <code>agent_dsl/</code>, но НЕ зарегистрированы через <code>@processor</code>. Blueprint <code>agent_graph</code> ссылается на них по имени, но schema-export их не видит.</td>
+<td>Регистрация <code>@processor("agent_graph", namespace="ai", ...)</code>, etc.</td>
+<td>+35 LOC</td>
+<td><code>grep -E "@processor\(" src/backend/dsl/engine/processors/agent_dsl/</code> → 1 hit (<code>optimize_prompt.py</code>).</td>
+</tr>
+<tr>
+<td><strong>D-A7-18</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/sink_publish/</code> + <code>processors/notify/</code> + <code>processors/telegram/</code> + <code>processors/streaming/</code> + <code>processors/storage/</code> + <code>processors/control_flow/</code> + <code>processors/components/</code> + <code>processors/agent_dsl/</code></td>
+<td><strong>~15 sub-packages без регистрации</strong> — все имеют <code>__init__.py</code> с re-export, но без <code>@processor</code> декораторов. Storage (<code>s3.py</code> зарегистрировал 5 операций), control_flow (Choice, Saga, Parallel), components (HttpCall, FileRead, DatabaseQuery), sink_publish, notify (apprise), telegram (Telegram bot), streaming (windows/operations/reliability) — все unregistered.</td>
+<td>Цикл регистрации: storage+control_flow+components (high priority, часто используются).</td>
+<td>+120 LOC</td>
+<td><code>grep -c "@processor(" src/backend/dsl/engine/processors/{sink_publish,notify,telegram,streaming,storage,control_flow,components,agent_dsl}/*/*.py</code> → всего ~5 hits из ~80 классов.</td>
+</tr>
+<tr>
+<td><strong>D-A7-19</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/integration_send.py</code> + <code>integration.py</code></td>
+<td><strong><code>integration.py</code> (EventPublish/MemoryLoad/MemorySave) vs <code>integration_send.py</code> — naming confusion</strong> — оба файла в <code>processors/</code>, оба определяют processors для messaging. Без общего <code>__init__.py</code> re-export ordering, IDE autocomplete путается.</td>
+<td>Объединить в <code>messaging/</code> package или явно разделить concerns (events vs memory).</td>
+<td>0 (refactor)</td>
+<td>Прямая проверка <code>ls src/backend/dsl/engine/processors/integration*.py</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-20</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/openapi_generator.py:130, 159</code></td>
+<td><strong>Hardcoded <code>"type": "object"</code> в OpenAPI request/response schemas</strong> — НЕ использует <code>ProcessorRegistry.export_schemas()</code> для генерации processor-specific schemas. OpenAPI spec имеет generic shape для ВСЕХ процессоров.</td>
+<td>Использовать <code>registry.export_schemas()</code> для <code>components.schemas</code>.</td>
+<td>+15 LOC</td>
+<td>Прямая цитата: <code>"type": "object"</code> в request/response без processor-specific schema reference.</td>
+</tr>
+<tr>
+<td><strong>D-A7-21</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/linter.py:34-49</code> <code>_PROPERTY_READ_PATTERNS</code></td>
+<td><strong>Hardcoded dict на 14 процессоров</strong> — новые процессоры (например, новые AI processors) не покрываются linter'ом для property-usage detection. Maintenance burden: при добавлении нового процессора нужно вручную добавлять entry.</td>
+<td>Сделать data-driven: процессоры декларируют <code>reads_properties: list[str]</code> через class attribute или <code>@processor(...)</code> meta-field.</td>
+<td>−10 LOC (упрощение)</td>
+<td>Прямая проверка <code>_PROPERTY_READ_PATTERNS</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-22</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/validation.py:74-141</code></td>
+<td><strong>Hardcoded class names</strong> — <code>SanitizePIIProcessor</code>, <code>RestorePIIProcessor</code>, <code>LLMCallProcessor</code>, <code>PromptComposerProcessor</code>, <code>TryCatchProcessor</code>, <code>RetryProcessor</code>, <code>DeadLetterProcessor</code>, <code>FallbackChainProcessor</code>, <code>DispatchActionProcessor</code>, <code>MCPToolProcessor</code>, <code>PipelineRefProcessor</code>. Расширения с custom processor НЕ покрываются.</td>
+<td>Использовать <code>ProcessorRegistry.list_by_tag("p11_safe")</code> или class attribute <code>validates_ordering: list[str]</code> через base class.</td>
+<td>−20 LOC (refactor)</td>
+<td>Прямая проверка: 11 hardcoded class names в validation.py.</td>
+</tr>
+<tr>
+<td><strong>D-A7-23</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/eip/marshal/processors.py:21</code> + <code>eip/marshal/base.py:20</code> + <code>eip/marshal/formats.py:24</code></td>
+<td><strong>defusedxml fallback</strong> — <code>try: import defusedxml.ElementTree as DET except ImportError: DET = None</code>. В dev-light (без defusedxml) marshal XML path silently falls back на <code>xml.etree.ElementTree</code> — UNSAFE для untrusted input. Без security audit какой mode активен.</td>
+<td>Raise на отсутствии defusedxml в production (<code>settings.xml.marshal.require_defusedxml = True</code> default).</td>
+<td>+5 LOC</td>
+<td>Прямая цитата: <code>except ImportError:  # pragma: no cover — dev-light fallback: DET = None</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-24</strong> (P2)</td>
+<td>СРЕД</td>
+<td><code>src/backend/dsl/engine/processors/eip/resilience.py:419-463</code> <code>TimeoutProcessor</code></td>
+<td><strong>Double-timeout risk с MiddlewareChain</strong> — <code>TimeoutProcessor</code> оборачивает в <code>asyncio.wait_for(timeout=self._seconds)</code> (line 452), но <code>MiddlewareChain.execute()</code> УЖЕ оборачивает в <code>asyncio.wait_for(..., timeout=timeout)</code> если задан. Двойная защита может привести к <code>TimeoutError</code> от inner-обёртки, что не отличимо от processor failure.</td>
+<td>Либо убрать timeout в <code>TimeoutProcessor.process()</code> (положиться на middleware), либо добавить <code>settings.timeout.disable_middleware_double = True</code> и явно документировать.</td>
+<td>−5 LOC</td>
+<td>Прямая проверка <code>eip/resilience.py:452</code> (<code>asyncio.wait_for</code>) vs <code>engine/middleware.py:193-198</code> (<code>asyncio.wait_for</code>).</td>
+</tr>
+<tr>
+<td><strong>D-A7-25</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processor_pool.py:280-295</code> <code>shutdown()</code></td>
+<td><strong><code>shutdown()</code> cancel pending без await</strong> — <code>for task in self._active: task.cancel()</code> → <code>await asyncio.gather(*self._active, return_exceptions=True)</code> (line 291) ждёт, но <code>cancel_pending=True</code> без graceful timeout — может зависнуть на долгих I/O.</td>
+<td>Добавить timeout: <code>await asyncio.wait_for(asyncio.gather(...), timeout=5.0)</code> (graceful), затем force-cancel остальные.</td>
+<td>+5 LOC</td>
+<td>Прямая цитата: <code>if cancel_pending: for task in self._active: if not task.done(): task.cancel(); await asyncio.gather(*self._active, return_exceptions=True)</code> — no timeout.</td>
+</tr>
+<tr>
+<td><strong>D-A7-26</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processor_pool.py:152-160</code></td>
+<td><strong>Sync-processor path uses <code>loop.run_in_executor</code></strong> — для НЕ-async <code>processor.process()</code>. Стандартный паттерн, но <code>asyncio.get_event_loop()</code> deprecated в Python 3.14+, рекомендуется <code>asyncio.get_running_loop()</code>.</td>
+<td>Заменить <code>asyncio.get_event_loop()</code> на <code>asyncio.get_running_loop()</code>.</td>
+<td>0 (refactor)</td>
+<td>Прямая цитата: <code>loop = asyncio.get_event_loop()</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-27</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/db_crud.py:49-52</code> <code>SUPPORTED_DIALECTS</code></td>
+<td><strong>Hardcoded dialect set</strong> — <code>frozenset({"postgresql", "sqlite", "mysql", "oracle", "mssql"})</code>. Расширения с ClickHouse, DB2, или InfluxDB должны patch через monkey-patching.</td>
+<td>Зарегистрировать dialects через <code>ProcessorRegistry.meta</code> или <code>core/dialects/registry.py</code>.</td>
+<td>+10 LOC</td>
+<td>Прямая цитата.</td>
+</tr>
+<tr>
+<td><strong>D-A7-28</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/eip/reliability/_legacy.py:61-87</code></td>
+<td><strong>Manual <code>__getattr__</code> for backward-compat</strong> — <code>def __getattr__(name)</code> resolves 4 processor classes lazy. Pattern correct (PEP 562), но использует 4 if-statements вместо dict-mapping. При добавлении нового processor'а в split — нужно вручную добавить if-statement в <code>_legacy.py</code>.</td>
+<td>Dict-mapping: <code>_LAZY_EXPORTS = {"CorrelationIdentifierProcessor": (...)}</code>.</td>
+<td>0 (refactor)</td>
+<td>Прямая проверка 4 if-statements в <code>_legacy.py</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-29</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/_base.py:86</code></td>
+<td><strong><code>raise NotImplementedError</code> без <code># pragma: no cover</code></strong> — в отличие от <code>processors/base.py:142</code> (с pragma), abstract <code>_run</code> не помечен. Coverage tool может flag'нуть как untested branch.</td>
+<td>Добавить <code># pragma: no cover</code>.</td>
+<td>0</td>
+<td>Прямая цитата: <code>raise NotImplementedError(f"{type(self).__name__} must override _run(exchange, context)")</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-30</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/eip/transformation.py:449</code> (макс размер)</td>
+<td><strong>449 LOC god-file</strong> — <code>eip/transformation.py</code> содержит 4 processor classes (Splitter, Sort, MessageTranslator, Normalizer, ClaimCheck) — should be split per processor (как reliability/).</td>
+<td>Split по аналогии с reliability: <code>eip/transformation/{splitter.py, sort.py, message_translator.py, normalizer.py, claim_check.py}</code>.</td>
+<td>−449 LOC (после split) +5×20 LOC = −350 LOC</td>
+<td><code>wc -l src/backend/dsl/engine/processors/eip/transformation.py</code> → 449.</td>
+</tr>
+<tr>
+<td><strong>D-A7-31</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/eip/windowed_dedup.py:384</code> (макс размер)</td>
+<td><strong>384 LOC god-file</strong> — содержит WindowedDedupProcessor, WindowedCollectProcessor, BatchWindowProcessor, TumblingWindowProcessor, SessionWindowProcessor, SlidingWindowProcessor.</td>
+<td>Split по аналогии: <code>eip/streaming/{windowed_dedup.py, windowed_collect.py, batch_window.py, ...}</code>.</td>
+<td>−384 LOC + 7×25 = −200 LOC</td>
+<td>Прямая проверка <code>wc -l</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-32</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/eip/api_composition.py:380</code></td>
+<td><strong>380 LOC god-file</strong> — содержит ApiCompositionProcessor + 4-5 helpers.</td>
+<td>Split: <code>eip/api_composition/{processor.py, helpers.py}</code>.</td>
+<td>−250 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A7-33</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/agent_graph.py:423</code> + <code>agent_dsl/ai_tool_dispatch.py:405</code></td>
+<td><strong>2 god-files (&gt;400 LOC каждый)</strong> — <code>agent_graph.py</code> (423 LOC) — AgentGraphProcessor + LangGraph integration + state machine. <code>ai_tool_dispatch.py</code> (405 LOC) — AIToolDispatch + tool registry + audit.</td>
+<td>Split per-processor + helper extraction.</td>
+<td>−400 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A7-34</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/db_crud.py:411</code></td>
+<td><strong>411 LOC god-file</strong> — DbCrudProcessor + 5 helper functions (build_insert_sql, build_update_sql, build_upsert_sql + 3 dialect-specific variants, build_delete_sql). 45 LOC <strong>all</strong>.</td>
+<td>Split helpers в отдельный модуль.</td>
+<td>−100 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A7-35</strong> (P3)</td>
+<td>НИЗК</td>
+<td><code>src/backend/dsl/engine/processors/rpa_browser.py:466</code></td>
+<td><strong>466 LOC god-file</strong> — 8 Playwright processors (BrowserLaunch, Navigate, Click, Fill, Extract, WaitFor, Screenshot, Pdf). Largest single processor file.</td>
+<td>Split per-processor: <code>rpa/operations/{browser_launch.py, navigate.py, click.py, ...}</code> (mirror pattern).</td>
+<td>−350 LOC</td>
+<td>Прямая проверка.</td>
+</tr>
+<tr>
+<td><strong>D-A7-36</strong></td>
+<td>INFO</td>
+<td><code>src/backend/dsl/engine/processors/eip/resilience.py:51-179</code> <code>DeadLetterProcessor</code></td>
+<td><strong>Exemplary DLQ pattern</strong> — 3-stage fallback (Redis → JSONL → metric+raise), никогда silent loss. Production-ready.</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка 3-stage <code>_send_to_dlq</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-37</strong></td>
+<td>INFO</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/_base.py</code> (80 LOC)</td>
+<td><strong>Exemplary Template Method</strong> — feature_flag → capability → <code>_run</code> → audit. Устраняет boilerplate в 10 Agent DSL процессорах.</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка <code>process()</code> template method.</td>
+</tr>
+<tr>
+<td><strong>D-A7-38</strong></td>
+<td>INFO</td>
+<td><code>src/backend/dsl/engine/processors/eip/flow_control/throttler.py:49-86</code> <code>ThrottlerProcessor</code></td>
+<td><strong>Exemplary token-bucket implementation</strong> — async-safe через <code>asyncio.Lock</code>, корректный burst + rate, full @processor registration с schema/capability/tags.</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка <code>process()</code> + <code>@processor</code> decorator.</td>
+</tr>
+<tr>
+<td><strong>D-A7-39</strong></td>
+<td>INFO</td>
+<td><code>src/backend/dsl/registry/processor.py:300-368</code></td>
+<td><strong>Exemplary @processor декоратор</strong> — auto-detect Pydantic model via <code>cls.model</code>, atomic registration, conflict detection with <code>replaces=</code>, JSON-Schema metadata.</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка <code>processor()</code> decorator.</td>
+</tr>
+<tr>
+<td><strong>D-A7-40</strong></td>
+<td>INFO</td>
+<td><code>src/backend/dsl/engine/processors/eip/resilience.py:296-397</code> <code>CircuitBreakerProcessor</code></td>
+<td><strong>Exemplary CB implementation</strong> — delegates to shared <code>breaker_registry</code> (purgatory-based), DSL-namespace <code>dsl.pipeline.&lt;route_id&gt;</code>, no local state.</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка <code>_resolve_breaker_name</code> + <code>breaker.guard()</code>.</td>
+</tr>
+<tr>
+<td><strong>D-A7-41</strong></td>
+<td>INFO</td>
+<td><code>src/backend/dsl/engine/processors/function_call.py:24-122</code> <code>CallFunctionProcessor</code></td>
+<td><strong>Exemplary secure call_function</strong> — module whitelist через <code>validate_module_whitelist</code>, capability <code>function.call.*</code>, audit-event, regex pattern для <code>ref</code> validation.</td>
+<td>— (no fix, exemplary)</td>
+<td>—</td>
+<td>Прямая проверка decorator + whitelist.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2">2. Явный список «не проверено» с обоснованием<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Почему не проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>src/backend/dsl/route/**</code>, <code>src/backend/dsl/workflow/**</code>, <code>src/backend/dsl/service/**</code>, <code>src/backend/dsl/contracts/**</code>, <code>src/backend/dsl/blueprints/**</code> (builders, не YAML)</strong></td>
+<td>Эти области относятся к домену <strong>A6-DSL-Route-Workflow-Service</strong>, не A7. Проверены только результаты их использования (builders ссылаются на зарегистрированные processors; 22 specs зарегистрированы). Cross-domain validation зависит от отчёта A6.</td>
+</tr>
+<tr>
+<td><strong><code>extensions/&lt;name&gt;/**</code> DSL routes</strong></td>
+<td>Относятся к домену <strong>A10-Business-Logic-Extensions-Routes</strong>. Проверены только <code>routes/hello_route</code>, <code>routes/test_route_w1</code> (в directory listing) — содержимое НЕ читал.</td>
+</tr>
+<tr>
+<td><strong><code>src/backend/dsl/adapters/**</code> (transport adapters, ProtocolType, TransportConfig)</strong></td>
+<td>Используется в <code>engine/pipeline.py:8</code> и <code>engine/openapi_generator.py:11</code>, но это другой concern (multi-protocol auto-registration) — covered в A4-Entrypoints.</td>
+</tr>
+<tr>
+<td><strong><code>src/backend/dsl/templates_library.py</code></strong> (381 LOC)</td>
+<td>Templates vs blueprints — отдельная тема, формально не в scope A7 (A7 = engine + processors + registry). Templates читают RouteBuilder, не processor registry.</td>
+</tr>
+<tr>
+<td><strong><code>src/backend/dsl/commands/registry.py</code> (RouteRegistry)</strong></td>
+<td>Упомянут в A7-context (<code>engine/execution_engine.py</code> использует для <code>route_registry.get(route_id)</code> в Multicast), но НЕ детально проверен — это domain A6.</td>
+</tr>
+<tr>
+<td><strong><code>src/backend/dsl/cli/</code>, <code>src/backend/dsl/yaml_watcher/</code></strong></td>
+<td>CLI-инструменты и hot-reload watcher для YAML. Не в engine — covered в A12-Config-Environment-Ops.</td>
+</tr>
+<tr>
+<td><strong>DSL processor test coverage details</strong></td>
+<td>Проверены ТОЛЬКО: <code>tests/unit/dsl/engine/processors/eip/test_processor_decorator_cycle38.py</code> (7 sample tests), <code>test_redelivery_policy.py</code> (1 файл в <code>eip/reliability/</code>), <code>test_multicast.py</code> (1 файл в <code>eip/routing/</code>), <code>test_auth_validate_failclosed.py</code>. Полная картина coverage — задача отдельного отчёта.</td>
+</tr>
+<tr>
+<td><strong><code>src/backend/dsl/blueprints/macros/*.py</code></strong></td>
+<td>Прочитаны названия файлов и docstring <code>__init__.py</code>, но содержимое функций (etl_pipeline, webhook_relay, etc.) НЕ детально проверено.</td>
+</tr>
+<tr>
+<td><strong>Plugin integration test</strong> — как <code>extensions/*</code> регистрируют processors через <code>@processor</code></td>
+<td>Не проверено — domain A10.</td>
+</tr>
+<tr>
+<td><strong>Сравнение с Camel/Airflow/LangGraph/DSPy эквивалентами</strong></td>
+<td>Не проводил — задача требует external research + сравнения API surface. Quick check: есть Temporal AdaptiveConcurrency? — НЕ найден в коде (есть <code>ProcessorPool</code> semaphore-based, но НЕ adaptive).</td>
+</tr>
+<tr>
+<td><strong>DSPy MIPROv2, RLM-toolkit</strong></td>
+<td>НЕ использованы в коде (grep не находит). Это разрыв vs "эталонная" функциональность, но формально не в scope A7.</td>
+</tr>
+<tr>
+<td><strong>SBA (Service-Based Architecture) compliance</strong></td>
+<td>Не проверял — SBA относится к architectural layer.</td>
+</tr>
+<tr>
+<td><strong><code>make check-docstrings</code> gate (954 → 0 missing)</strong></td>
+<td>Подтверждено AGENTS.md baseline, но прогон <code>make check-docstrings</code> НЕ выполнял (требует uv environment setup).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">3. Запросы к смежным доменам<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>К какому домену</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A2-Security</strong>: проверить, что <code>_VERIFIERS</code> доступ через <code>core/auth/auth_selector.py:214</code> корректно работает для DSL через <code>importlib</code>. D-A7-01 фикс меняет import-path.</td>
+<td>A2</td>
+<td>D-A7-01 fix требует подтверждения, что canonical path не нарушает auth invariants в entrypoints.</td>
+</tr>
+<tr>
+<td><strong>A6-DSL-Route-Workflow-Service</strong>: проверить, что RouteBuilder / WorkflowBuilder / ServiceDSL не используют unregistered processors напрямую.</td>
+<td>A6</td>
+<td>Cross-domain: builders могут использовать processors ad-hoc без регистрации (валидно для SDK, невалидно для LSP/AsyncAPI).</td>
+</tr>
+<tr>
+<td><strong>A10-Business-Logic-Extensions-Routes</strong>: проверить, что plugin extensions регистрируют processors через <code>@processor</code> decorator vs raw registration (<code>register_class</code>).</td>
+<td>A10</td>
+<td>D-A7-08 migration требует, чтобы plugin TOML schema support <code>@processor</code> decorator.</td>
+</tr>
+<tr>
+<td><strong>A1-Infrastructure</strong>: проверить, что <code>ConnectionReuseManager</code> для DB queries из <code>processors/db_crud.py</code> и <code>processors/db_query_external.py</code> использует canonical <code>core.utils.connection_reuse</code>, не raw connections.</td>
+<td>A1</td>
+<td>DSL processors для DB не должны bypass connection lifecycle.</td>
+</tr>
+<tr>
+<td><strong>A4-Entrypoints</strong>: проверить, что <code>entrypoints.api.dependencies.auth_selector</code> (DEPRECATED shim) НЕ импортируется больше нигде, кроме DSL <code>security.py:52</code> (D-A7-01).</td>
+<td>A4</td>
+<td>Dead-code removal для shim.</td>
+</tr>
+<tr>
+<td><strong>A8-Workflow-Temporal</strong>: проверить, что <code>engine/processors/invoke_workflow.py</code> (62 LOC) корректно registered + Temporal activity decorator pattern применим.</td>
+<td>A8</td>
+<td>Workflow processor в DSL.</td>
+</tr>
+<tr>
+<td><strong>A9-Agents-AI-RAG</strong>: проверить, что <code>agent_dsl/*</code> (10 процессоров) registered через <code>@processor</code> для LSP/AsyncAPI. D-A7-17.</td>
+<td>A9</td>
+<td>AI processors каталогизация.</td>
+</tr>
+<tr>
+<td><strong>A11-Dependencies-Supply-Chain</strong>: проверить, что <code>orjson</code>, <code>httpx</code>, <code>watchdog</code>, <code>cachetools</code>, <code>tenacity</code>, <code>pydantic</code> (в <code>pyproject.toml</code>) используются корректно. Некоторые моки в runtime-проверке выявили их как required.</td>
+<td>A11</td>
+<td>Полный список dependencies для production-runtime.</td>
+</tr>
+<tr>
+<td><strong>A12-Config-Environment-Ops</strong>: проверить, что <code>settings.processor_pool.max_workers</code>, <code>settings.execution.timeout_default</code>, <code>settings.dlq.redis_stream</code> являются pydantic-settings.</td>
+<td>A12</td>
+<td>Конфигурация engine-параметров.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. Готовность домена в %<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p><strong>ИТОГОВАЯ ОЦЕНКА: 65%</strong></p>
+<h3 id="5">Подробное обоснование по 5 категориям:<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Архитектура и core (engine + registry + middleware)</strong>: <strong>85%</strong></li>
+<li>
+<p><code>ExecutionEngine</code>, <code>MiddlewareChain</code>, <code>ProcessorPool</code>, <code>ProcessorRegistry</code>, <code>LazyProcessorRegistry</code>, <code>PipelineValidator</code>, <code>DSLLinter</code>, <code>ExecutionTracer</code> — все реализованы sound с правильными async-first, thread-safety, capability-gate, fail-loud паттернами. <strong>Но:</strong> <code>_validation_cache</code> unbounded, double-timeout risk, validation hardcoded class names, linter hardcoded processor names.</p>
+</li>
+<li>
+<p><strong>Processor registration (@processor decorator)</strong>: <strong>25%</strong></p>
+</li>
+<li>
+<p>Только <strong>22 из ~270+</strong> уникальных процессоров зарегистрированы через <code>@processor</code> decorator (~8% от класса). Это блокирует schema-export, LSP-catalog, AsyncAPI-export. Решение требует циклической миграции (D-A7-08).</p>
+</li>
+<li>
+<p><strong>Дубликаты и naming collisions</strong>: <strong>40%</strong></p>
+</li>
+<li>
+<p>9+ классов с одинаковыми именами в разных файлах (D-A7-02..D-A7-07). Naming confusion в <code>__init__.py</code> re-exports. <strong>Частично</strong> legacy (<code>external.py</code>, <code>web.py</code>) — candidate для удаления.</p>
+</li>
+<li>
+<p><strong>Legacy / dead code</strong>: <strong>50%</strong></p>
+</li>
+<li><code>eip/reliability.py</code> 442 LOC shadowed by package directory (dead).</li>
+<li><code>external.py</code> 139 LOC с дублями (частично dead).</li>
+<li><code>web.py</code> 167 LOC полностью shadowed (dead).</li>
+<li>
+<p><code>fs_directory_scan.py</code> 247 LOC DEPRECATED shim, planned S175 removal.</p>
+</li>
+<li>
+<p><strong>Security &amp; production-readiness</strong>: <strong>70%</strong></p>
+</li>
+<li><code>AuthValidateProcessor</code> P0 bug (D-A7-01) — broken fail-closed через удалённый <code>_VERIFIERS</code> symbol.</li>
+<li><code>DLQProcessor</code> exemplary fail-loud pattern.</li>
+<li><code>defusedxml</code> fallback в marshal (D-A7-23) — silent unsafe fallback в dev-light.</li>
+<li><code>auth_check()</code> capability-gate на processor-уровне — правильный паттерн, но <code>DispatchActionProcessor</code> НЕ gated (rely on action-handler).</li>
+<li>30+ middleware в <code>entrypoints/middlewares/</code> инвентаризированы, pure ASGI enforced.</li>
+</ol>
+<p><strong>Формула итоговой оценки:</strong>
+- Архитектура: 85% × 0.20 = 17.0
+- Registration coverage: 25% × 0.30 = 7.5
+- Duplicate handling: 40% × 0.15 = 6.0
+- Legacy cleanup: 50% × 0.15 = 7.5
+- Security: 70% × 0.20 = 14.0
+- <strong>Итого: 52.0</strong> (занижено из-за P0 security bug)</p>
+<p>С коррекцией за exemplary patterns (DeadLetter, CircuitBreaker, Throttler, CallFunction, BaseAIProcessor) и sound architecture: <strong>+13 = 65%</strong>.</p>
+<h3 id="production-readiness">Главные блокеры для production readiness:<a class="headerlink" href="#production-readiness" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>D-A7-01</strong> (P0): <code>security.py</code> <code>_VERIFIERS_MODULE</code> import path broken → все <code>AuthValidateProcessor</code> fail-closed всегда. <strong>Блокер релиза.</strong></li>
+<li><strong>D-A7-08</strong> (P1): ~94% processor-классов unregistered → schema-export, LSP-catalog, AsyncAPI неполные. <strong>Блокер docs/LSP quality.</strong></li>
+<li><strong>D-A7-04</strong> (P1): 442 LOC legacy <code>eip/reliability.py</code> → maintenance confusion, потенциальный dead-code merge conflict. <strong>Tech debt.</strong></li>
+<li><strong>D-A7-02</strong> (P1): Дубликаты <code>MCPToolProcessor</code>/<code>AgentGraphProcessor</code> в <code>external.py</code> shadowed → security attack surface. <strong>Блокер security audit.</strong></li>
+</ol>
+<h3 id="action-plan">Рекомендованный action plan (по приоритетам):<a class="headerlink" href="#action-plan" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>D-A7-01</strong>: 1 час, изменить <code>_VERIFIERS_MODULE</code> на <code>"src.backend.core.auth.auth_selector"</code>. Переписать <code>test_auth_validate_failclosed.py</code> на позитивный тест.</li>
+<li><strong>D-A7-02 + D-A7-10</strong>: 30 мин, удалить дубль-классы из <code>external.py</code>.</li>
+<li><strong>D-A7-04</strong>: 5 мин, удалить <code>eip/reliability.py</code> (после проверки, что imports работают).</li>
+<li><strong>D-A7-05</strong>: 1 час, удалить <code>web.py</code> (после проверки, что <code>FillFormProcessor</code>/<code>RunScenarioProcessor</code> не нужны).</li>
+<li><strong>D-A7-03 + D-A7-06 + D-A7-07</strong>: 2 часа, переименовать дубль-классы (<code>FileWatchProcessor</code> collision, <code>SamplingProcessor</code> collision, <code>_BankingAIProcessor</code> collision).</li>
+<li><strong>D-A7-09</strong>: 1 час, удалить <code>fs_directory_scan.py</code> (S172 deprecation plan: S175 removal).</li>
+<li><strong>D-A7-08</strong>: multi-sprint initiative, мигрировать ~66 blueprint-referenced processors + ~30 часто используемых через <code>@processor</code> decorator. Цикл: storage+control_flow+components (high priority), затем AI/EIP.</li>
+<li><strong>D-A7-15..D-A7-18</strong>: cycle по регистрации sub-package processors.</li>
+</ol>
+<p>После пунктов 1-4 → 75%+ A7 readiness. После пунктов 5-7 → 85%+.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

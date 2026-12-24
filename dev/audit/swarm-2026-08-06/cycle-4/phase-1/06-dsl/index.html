@@ -1,0 +1,2025 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>DSL Domain — Cycle 4, Phase 1 (Audit) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dsl-domain-cycle-4-phase-1-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DSL Domain — Cycle 4, Phase 1 (Audit)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope / что НЕ проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-evidence-domain-p0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed evidence (на критичных DOMAIN-P0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed evidence (на критичных DOMAIN-P0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-xxe-fallback-xmldataformat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 — XXE fallback в XmlDataFormat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-scriptrunner-rce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 — ScriptRunner RCE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-pickledataformat-rce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 — PickleDataFormat RCE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-004-pii-erasure-silent-fail-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-004 — PII erasure silent fail-OPEN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycle-123-residuals-verified-mutated-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle-1+2+3 residuals (verified / mutated / resolved)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dsl-domain-cycle-4-phase-1-audit">DSL Domain — Cycle 4, Phase 1 (Audit)<a class="headerlink" href="#dsl-domain-cycle-4-phase-1-audit" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Дата: 2026-08-06</li>
+<li>HEAD на старте аудита: <code>22e08a0d</code> (cycle-4 reapply, +1 поверх cycle-3 baseline)</li>
+<li>HEAD в конце аудита: <code>baf54d95</code> (содержит <code>22e08a0d</code> + 3 downstream-коммита вне scope данного раунда)</li>
+<li>Скоуп: <code>src/backend/dsl/**</code> + <code>tests/unit/dsl/**</code> и связанные tests/unit/dsl/processors/security, tests/unit/dsl/engine/test_*.</li>
+<li>Исключено из раунда: <code>src/backend/dsl/agents/**</code>, <code>src/backend/dsl/workflow/**</code>,
+  <code>src/backend/dsl/engine/processors/agent_dsl/**</code>, <code>src/backend/dsl/engine/processors/workflow/**</code>,
+  <code>src/backend/dsl/engine/processors/rag*</code> (per задаче).</li>
+<li>Дополнительные файлы вне <code>tests/unit/dsl/</code>, но связанные с allowlist/кодом, читались read-only
+  и не подразумевают расширения скоупа:
+  <code>tests/unit/extensions/credit_pipeline/test_scoring_fail_closed.py</code> — <strong>не проверено</strong>;
+  <code>tests/unit/entrypoints/cdc/test_management_endpoints_auth.py</code> — <strong>не проверено</strong>;
+  <code>tests/unit/infrastructure/cache/rag/**</code> — <strong>не проверено</strong> (rag outside scope);
+  <code>tests/unit/core/config/features/**</code> — <strong>не проверено</strong> (вне DSL domain).</li>
+</ul>
+<h2 id="scope">Scope / что НЕ проверено<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Reports of other agents (cycle-1/2/3 markdown, <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>,
+  <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code>) — <strong>не прочитаны</strong> per задаче.</li>
+<li>Только AGENTS.md root использован как обязательные правила; BASELINE.md — для baseline-чисел.</li>
+<li><code>extensions/&lt;name&gt;/</code> (бизнес-логика) — не скоуп DSL-аудита; не проверялось.</li>
+<li>Workflow/agent_dsl/rag* — вне scope; <strong>не проверено</strong> (Y).</li>
+<li><code>src/backend/dsl/builders/base/_protocol.py</code> и transport/* mixin-протоколы —
+  <strong>не проверено</strong> (read-only time-budget; не входит в критический hot-path; не оказывает
+  прямого влияния на безопасность DSL).</li>
+<li><code>src/backend/dsl/engine/processors/ai/*</code>, <code>src/backend/dsl/engine/processors/ai_banking/*</code> —
+  частично прочитаны через grep; полное чтение — <strong>не проверено</strong> (вне основных
+  security-critical DSL-процессоров).</li>
+<li><code>src/backend/dsl/engine/processors/rpa/operations/*</code> (filtered/scan/decrypt/...) —
+  через grep; полное чтение каждого — <strong>не проверено</strong>.</li>
+<li><code>src/backend/dsl/engine/processors/format_convert/{encodings,specialized}.py</code> — <strong>не проверено</strong>.</li>
+<li><code>src/backend/dsl/engine/processors/streaming_llm_publishers.py</code> — частично
+  прочитан (scaffold-абстракции <code>_BasePublisher</code> с <code>NotImplementedError</code> — намеренно,
+  для подклассов; задокументировано как «abstract»).</li>
+</ul>
+<h2 id="verified-strengths">Verified strengths<a class="headerlink" href="#verified-strengths" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>T-1.4 (multicast + redelivery)</strong> подтверждены в HEAD через
+  <code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/eip/{routing/test_multicast,reliability/test_redelivery_policy}.py</code>:
+  <code>15 passed in 3.06s</code>. Регрессионный канон зафиксирован: <code>ExecutionEngine()</code> собирается без
+  <code>route_registry</code> kwarg; <code>except (TypeError, ValueError):</code> — Python-3 syntax; <code>MulticastRoutesProcessor</code>
+  использует <code>route_registry</code> module-level lookup, а не инстанс; <code>first_success</code> отменяет
+  pending-таски; <code>on_error='fail'</code> фейлит exchange; unknown route → запись в <code>multicast_route_errors</code>.</li>
+<li><strong>T-W1-08 (auth cycle-2 fix)</strong> — <code>AuthenticationProviderUnavailableError</code> импортируется, реальный
+  fail-closed путь работает (canonical <code>_VERIFIERS_MODULE</code> указывает на <code>core.auth.auth_selector</code>).
+  36/36 PASS (auth/scan/pii_erase regression pack).</li>
+<li><strong>ScanFile fail-open semantics</strong> — <code>ScanFileProcessor.process</code> при недоступности AV-бэкенда
+  и <code>on_threat='fail'</code> НЕ пропускает: <code>exchange.fail("ScanFileProcessor: AV-бэкенд недоступен: ...")</code>
+  (<code>src/backend/dsl/engine/processors/scan_file.py:96</code>). Также корректно обрабатываются
+  edge-cases: пустой <code>s3_key_from</code>+<code>data_property</code> (constructor ValueError), <code>data_property</code> в виде
+  str/bytes, S3 fallback при исключении, отсутствие payload.</li>
+<li><strong>XXE fallback</strong> — <code>XmlDataFormat.unmarshal</code> использует <code>defusedxml.ElementTree.fromstring</code>
+  при наличии <code>defusedxml</code>; fallback на stdlib <code>ET.fromstring</code> только под <code>pragma: no cover — dev-light
+  path</code> с явным комментарием «caller is responsible for accepting the residual risk»
+  (<code>src/backend/dsl/engine/processors/eip/marshal/formats.py:130-139</code>). Stdlib <code>xml.etree.ElementTree</code>
+  дополнительно ужесточён в <code>WafCheckProcessor</code> regex-паттерном <code>(r"(?i)&lt;!ENTITY", "xxe_entity")</code>
+  на payload уровне. <strong>Но</strong>: <code>XmlDataFormat.marshal</code> пишет XML через stdlib (что безопасно — мы
+  генерируем XML из dict, никогда не парсим untrusted-input в marshal-пути). Логика симметрична
+  с <code>bpmn_importer.py:55</code> (defusedxml hard-imported; см. примечание Y).</li>
+<li><strong>PII erasure entity_type whitelist</strong> — <code>_validate_entity_type</code> отбивает SQL-инъекцию через
+  regex <code>^[A-Za-z_][A-Za-z0-9_]*$</code> (<code>pii_erase.py:53-67</code>), regression-тест
+  <code>test_invalid_scope_rejected_before_sql</code> подтверждает, что опасный scope НЕ доходит до
+  <code>session.execute()</code> (PASS).</li>
+<li><strong>Tenant-aware gate (K-ARCH-4)</strong> — <code>ExecutionEngine._check_tenant_aware</code> корректно
+  блокирует pipeline с <code>tenant_aware=True</code> при отсутствии tenant_id и соблюдает приоритет
+  <code>RequestContext.tenant_id</code> над <code>TenantContext</code>. 6/6 PASS в <code>test_tenant_aware_execution.py</code>.</li>
+<li><strong>Exchange finalizers / clone-isolation</strong> — <code>add_finalizer</code> / <code>run_finalizers</code> LIFO,
+  изоляция ошибок в одном finalizer, idempotency; <code>clone()</code> НЕ наследует <code>_finalizers</code>
+  (no double-release). 7/7 PASS.</li>
+<li><strong>Webhook signature</strong> — <code>WebhookSignatureProcessor</code> использует <code>standardwebhooks.Webhook.verify</code>
+  при доступности библиотеки; HMAC-SHA256 fallback (<code>_verify_manual</code>) использует
+  <code>hmac.compare_digest</code> (timing-safe); <code>on_error</code> политика <code>fail|dlq|warn</code> валидируется в
+  конструкторе.</li>
+<li><strong>WAF DSL</strong> — <code>WafCheckProcessor</code> покрывает OWASP CRS 23/932/941/942 через regex-паттерны,
+  <code>action='block'</code> вызывает <code>exchange.stop()</code> (no raise — DSL convention).</li>
+<li><strong>Route validation</strong> — <code>PipelineValidator</code> ловит <code>RestorePIIProcessor</code> без предшествующего
+  <code>SanitizePIIProcessor</code>, circular route references, отсутствие error-handling на pipeline
+  с external calls (warning).</li>
+</ul>
+<h2 id="findings-table">Findings table<a class="headerlink" href="#findings-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Файл:строка</th>
+<th>Evidence</th>
+<th>Impact</th>
+<th>Рекомендация</th>
+<th>Тест-критерий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/eip/marshal/formats.py:91-140</code> (<code>XmlDataFormat.unmarshal</code>)</td>
+<td>Stdlib-fallback <code>ET.fromstring(data)  # noqa: S314</code> под <code>pragma: no cover — dev-light path</code>. Если <code>defusedxml</code> отсутствует (dev-light), XXE через <code>&lt;!ENTITY&gt;</code> / <code>SYSTEM file://</code> пройдёт.</td>
+<td>XXE на unmarshal untrusted XML (file read, SSRF, DoS через billion-laughs).</td>
+<td>Заменить lazy-try на <code>defusedxml</code> как hard import; <code>pyproject.toml</code> уже содержит <code>defusedxml</code> (см. <code>bpmn_importer.py:55</code> который это уже требует); удалить pragma-fallback.</td>
+<td>Unit: <code>ET is None</code> → unmarshal поднимает <code>ImportError</code>/fail; интеграция: <code>XmlDataFormat</code> отбивает DOCTYPE/ENTITY payload.</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/script_runner.py:46-152</code> (<code>ScriptRunnerProcessor</code>)</td>
+<td>DSL-шаг <code>script_runner</code> исполняет произвольный user-supplied код (<code>self._code</code> пишется в <code>tempfile.NamedTemporaryFile</code> → <code>create_subprocess_exec(interpreter, tmp_path, ...)</code>). По default <code>allowed_languages</code> не задано, <code>interpreter</code> тоже → исполняется <strong>любой</strong> <code>language</code> из <code>_DEFAULT_INTERPRETERS</code> (<code>python/node/ruby/shell</code>). Наследует <code>os.environ</code> целиком, что протекает в дочерний процесс (creds, vault-token, etc.).</td>
+<td>Arbitrary code execution на узле; через DSL-маршрут из tenant-isolation обхода. RCE на production-роуте с <code>script_runner</code>.</td>
+<td><code>language='python'</code> only + <code>allowed_languages</code> обязателен; <code>env=None</code> (не наследовать <code>os.environ</code>); минимальный safe-env (PATH, LANG); <code>interpreter</code> whitelisted по абсолютному пути; cap timeout=10s default; capability <code>script_runner.execute</code>; аудит event.</td>
+<td>Unit: <code>ScriptRunnerProcessor(language="bash")</code> (не в default) → fail; <code>env={}</code> не leak'ает <code>os.environ['SECRET']</code>; integration: capability <code>script_runner.execute</code> denied → exchange.fail.</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-003</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/eip/marshal/formats.py:236-272</code> (<code>PickleDataFormat.unmarshal</code>)</td>
+<td><code>obj = pickle.loads(data)  # noqa: S301</code>. Только текстовый комментарий «TRUSTED ONLY» в docstring. В DSL-роуте с <code>unmarshal</code> формата <code>pickle</code> от untrusted producer (HTTP webhook, MQ payload) → arbitrary code execution.</td>
+<td>Arbitrary code execution на узле через pickle payload. RCE в production при компрометации MQ/HTTP producer.</td>
+<td>Полностью <strong>удалить</strong> <code>PickleDataFormat</code> из public surface (или перенести в <code>extensions/dev_tools/</code> как opt-in); если оставить — обернуть в <code>hmac.verify(payload, signature)</code> required-by-default; capability <code>marshal.pickle.unmarshal</code>; audit event.</td>
+<td>Unit: импорт <code>PickleDataFormat</code> помечен deprecation/removed; integration: <code>UnmarshalProcessor(PickleDataFormat())</code> отбивает unsigned payload.</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-004</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/security/pii_erase.py:139-228</code> (<code>PiiEraseProcessor.process</code>)</td>
+<td>Шаги <code>_delete_vectors</code> и <code>_anonymize_db</code> обёрнуты в <code>try/except Exception → _logger.warning</code> без <code>exchange.fail</code>. Любая ошибка (DB timeout, vector store down) → pipeline продолжается, PII остаётся. <code>side_effect=SIDE_EFFECTING</code>, <code>compensatable=False</code> — irreversible при ошибке.</td>
+<td>Data-loss против compliance: PII не удалено, audit «completed» записан, регуляторный провал (152-ФЗ/GDPR).</td>
+<td><code>exchange.fail("PII erasure: vector/DB step failed")</code> при exception (или явный retry-then-fail); отдельный <code>exchange.set_property("pii_erasure_partial", True)</code> для раздельной обработки; required <code>handle_processor_error</code> на критических шагах.</td>
+<td>Unit: mock <code>_delete_vectors</code> raise → exchange.status=failed, error содержит «PII erasure».</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/external.py:1-100</code> (после <code>baf54d95</code> — только <code>CDCProcessor</code> остался)</td>
+<td><code>CDCProcessor</code> импортирует <code>src.backend.infrastructure.cdc</code> (через <code>from src.backend.infrastructure.cdc...</code>) — это layer violation <code>dsl → infrastructure</code> (DSL должен импортировать <code>core</code> (контракты) + infrastructure через registries). См. <code>AGENTS.md</code>/python-dev: прямой импорт infrastructure из DSL запрещён.</td>
+<td>Layer-boundary bypass; dsl-bound-testability падает (нельзя mockнуть без мок-инфраструктуры).</td>
+<td>Вынести <code>CDCProcessor</code> в <code>extensions/cdc/</code> (бизнес-логика CDC — domain-specific) или импортировать через registry; следовать правилу <code>core/protocols</code> + capability-checked facade.</td>
+<td>Layer-check: <code>python tools/check_layers.py --root src</code> → 0 violation на <code>external.py</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-002</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/function_call.py:194</code></td>
+<td><code>gate.check(plugin, f"function.call.{module_name}", None)</code> ловит <code>AttributeError → return</code> (no-op). Если <code>gate</code> имеет другой API (например, async <code>check</code> в новой версии capability facade) — silently fail-OPEN.</td>
+<td>Auth bypass: <code>function.call.&lt;module&gt;</code> capability не проверяется → неавторизованный module call в production.</td>
+<td>Использовать <code>hasattr</code>/<code>callable</code> gate перед <code>await gate.check(...)</code>; явный <code>CapabilityDeniedError</code> при отсутствии метода; capability-check через typed-protocol.</td>
+<td>Unit: <code>gate</code> без <code>check</code> → <code>CapabilityDeniedError</code> (не silent return).</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/scan_file.py:78-120</code> (<code>ScanFileProcessor.process</code>)</td>
+<td><code>self._record_metric</code> обёрнут в <code>try/except Exception: pass</code> (<code>scan_file.py:154-161</code>) — observability best-effort, но при <code>import</code> ошибке в тестах метрика не видна. Не критично, но в проде при падении <code>record_antivirus_scan</code> (exporter down) — никто не узнает, что scan не учтён.</td>
+<td>Blind spot: метрика <code>antivirus_scan</code> не видна в проде → аудит AV-покрытия сломается.</td>
+<td>Логировать warning вместо <code>pass</code>; метрика через <code>try/except Exception → _logger.warning</code> (как в других местах).</td>
+<td>Unit: <code>record_antivirus_scan</code> raise → warning в логе, exchange status не меняется.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-004</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/security/pii_erase.py:60-67</code> (<code>_validate_entity_type</code>)</td>
+<td>Regex <code>^[A-Za-z_][A-Za-z0-9_]*$</code> whitelists valid identifier, но <code>scope</code> формат «entity_type:entity_id» split'ится до whitelist-check. Если <code>entity_type</code> пустая (<code>:user</code> или <code>:</code>) — <code>split(':', 1)</code> → <code>("", "user")</code> / <code>("", "")</code> — <code>re.fullmatch("")</code> не пройдёт, но ошибка скрыта в <code>try/except Exception</code> (<code>_anonymize_db:283-285</code> → <code>return 0</code> silently).</td>
+<td>Скрытый data-loss: invalid scope → silently 0 удалено, PII остаётся, audit «completed».</td>
+<td>Raise ValueError (не <code>return 0</code>); propagate через outer try/except → <code>exchange.fail</code>.</td>
+<td>Unit: <code>scope=":user"</code> → exchange.fail.</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-005</td>
+<td>P1</td>
+<td><code>src/backend/dsl/engine/processors/web.py:19-166</code> (<code>NavigateProcessor</code>/<code>ClickProcessor</code>/...)</td>
+<td><code>from src.backend.services.io.web_automation import get_web_automation_service</code> — <code>dsl → services</code> layer violation. Тот же pattern что в <code>external.py:CDCProcessor</code> (см. DOMAIN-P1-001).</td>
+<td>Layer boundary bypass для всех 6 web-processor'ов.</td>
+<td>Перенести web automation в <code>extensions/rpa_browser/</code> или вынести в <code>core/services</code> через facade с capability-check.</td>
+<td>Layer-check: 0 violation на <code>processors/web.py</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/streaming_llm_publishers.py:17-26</code> (<code>_BasePublisher</code>)</td>
+<td><code>NotImplementedError</code> в abstract base — корректный ABC-pattern. <strong>Но</strong>: <code>_BasePublisher</code> не помечен <code>ABC</code> + <code>@abstractmethod</code>, контракт держится на соглашении. Наследник может забыть переопределить — silent no-op (subclass без <code>publish_chunk</code>/<code>publish_done</code> → AttributeError в runtime).</td>
+<td>Stale subclass bug: <code>SSEPublisher</code> переименовали, а клиент ссылается на старое имя → AttributeError.</td>
+<td><code>@abstractmethod</code> декоратор + <code>ABC</code>; mypy strict-mode catching.</td>
+<td>Unit: создать <code>class _Empty(_BasePublisher): pass</code> → TypeError при инстанции.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/fs_directory_scan.py:1-247</code> (<code>DirectoryScanProcessor</code>)</td>
+<td><code>class _DeprecationAuditEmitted</code> с одним class-level <code>_emitted: bool</code> — глобальный side-effect-guard, непотокобезопасен (multi-event-loop / multi-tenant не различает); <code>warnings.warn(..., DeprecationWarning)</code> в <code>__init__</code> — spammy при большом кол-ве instance'ов.</td>
+<td>Audit-emit может пропуститься в multi-tenant сценарии (1 tenant заберёт флаг → остальные не получат сигнал).</td>
+<td><code>threading.Lock</code> на guard, или per-tenant guard; <code>warnings.warn</code> с <code>stacklevel</code> корректный, но подавить при <code>__init__</code> если процессор — internal shim.</td>
+<td>Unit: 2 инстанса в разных event loops → обе эмитят.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/zip_archive.py:135-145</code> (<code>ZipArchiveProcessor.process</code>)</td>
+<td><code>from src.backend.core.config.features import feature_flags</code> обёрнут в <code>try/except Exception: pass</code> — если <code>feature_flags.proc_zip_archive</code> не определён → silent default-off (best-effort). Не критично, но: 2+ processor'а дублируют этот pattern (см. <code>webhook_signature.py:148-154</code>) — копипаст.</td>
+<td>Dead code через feature flag-шимы: <code>proc_zip_archive</code>/<code>proc_webhook_signature</code> не видны в production-конфиге, но обработчик всё равно создаётся.</td>
+<td>Вынести в helper <code>_feature_flag_active(name: str) -&gt; bool</code> в <code>processors/base.py</code>; устранить копипаст.</td>
+<td>Unit: 2 processor'а используют helper, без копипаста.</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-004</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/jdbc_query.py:107-138</code> (<code>JdbcQueryProcessor.process</code>)</td>
+<td><code>session.execute(text(self._sql), params)</code> — SQL через bind-parameters, но <code>_validate_sql</code> блокирует только <code>DROP/ALTER/TRUNCATE/CREATE/GRANT/REVOKE</code> и multi-statement. Допускает <code>SELECT * FROM users WHERE id = 1 OR 1=1</code> (UNION-based, time-based blind SQLi в read-only DB). <code>params_from='headers'</code> берёт ВСЕ заголовки как bind params — <code>headers['id']</code> → <code>:id</code> placeholder.</td>
+<td>SSRF/read-amplification: malicious client поставляет headers <code>{"id": "1 OR 1=1"}</code> → bind param защищает, но если placeholder отсутствует — injection.</td>
+<td>Whitelist допустимых SQL-операций (только <code>SELECT</code> для read-only profile); <code>params_from='headers'</code> валидировать что param-name объявлен в SQL.</td>
+<td>Unit: <code>params_from='headers'</code> + SQL без placeholder → exchange.fail.</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/rate_convert.py:170</code> / <code>geo.py:153</code> / <code>pdf_template.py:154</code> (pass-stubs)</td>
+<td>Множество <code>except Exception: pass</code> в pass-stub helper'ах; см. grep-результаты ниже. Не критично, но: best-practice — <code>_logger.debug("skip: %s", exc)</code>.</td>
+<td>Лог-шум или нет — нет observability когда helper тихо skipает.</td>
+<td><code>_logger.debug</code> в этих местах (Ponytail: комментарий «deliberate skip — see usage»).</td>
+<td>grep-changed: 0 <code>except Exception: pass</code> без <code>_logger</code> в этих файлах.</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-002</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/format_convert/data_formats.py:61-64</code> (<code>_xml_to_dict_stdlib</code>)</td>
+<td>Stdlib <code>ET.fromstring(xml_string)  # noqa: S314</code> — прямой парс untrusted XML без defusedxml-fallback. <code>FormatConvertProcessor</code> используется в <code>format_convert</code> (Camel-like), потенциально обрабатывает webhook-payload.</td>
+<td>XXE поверх format_convert (mirror of DOMAIN-P0-001, но в другом module).</td>
+<td>Заменить на <code>defusedxml.ElementTree</code> (уже в deps).</td>
+<td>Unit: <code>ET.fromstring</code> → <code>defusedxml.ElementTree.fromstring</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-003</td>
+<td>P3</td>
+<td><code>src/backend/dsl/engine/processors/ai/{cache_processor.py,cachewrite_processor.py,reranker.py}</code> (<code>pass</code>-stubs)</td>
+<td>grep: <code>pass</code> в <code>except</code>-block без логирования; часть — намеренный fall-through (<code>pca_vector_reranker</code>? — не проверено).</td>
+<td>Низкий observability при ошибках AI-cache.</td>
+<td>Индивидуальный review, см. <code>tests/unit/dsl/processors/test_data_lineage.py</code> (Y).</td>
+<td>Каждый <code>except: pass</code> заменён на <code>except: _logger.debug</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-001</td>
+<td>P4</td>
+<td><code>src/backend/dsl/engine/processors/</code> — gap to Camel/Airflow</td>
+<td>Не вижу в DSL нативных процессоров для Camel <code>ControlBus</code>, <code>WireTap</code> (есть но в <code>eip/flow_control/wire_tap.py</code> — Y), <code>IdempotentConsumer</code> (есть <code>idempotency.py</code> — Y).</td>
+<td>Coverage gap в Camel EIP surface.</td>
+<td>Не блокер; только если бизнес-требования расширятся.</td>
+<td>Не делать без бизнес-обоснования (Ponytail: YAGNI).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="detailed-evidence-domain-p0">Detailed evidence (на критичных DOMAIN-P0)<a class="headerlink" href="#detailed-evidence-domain-p0" title="Permanent link">&para;</a></h2>
+<h3 id="domain-p0-001-xxe-fallback-xmldataformat">DOMAIN-P0-001 — XXE fallback в XmlDataFormat<a class="headerlink" href="#domain-p0-001-xxe-fallback-xmldataformat" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># src/backend/dsl/engine/processors/eip/marshal/formats.py:130-139</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">if</span> <span class="n">DET</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">root</span> <span class="o">=</span> <span class="n">DET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">else</span><span class="p">:</span>  <span class="c1"># pragma: no cover — dev-light path</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># noqa: S314 — see SECURITY above</span>
+</span></code></pre></div>
+<p><code>DET</code> = <code>defusedxml.ElementTree</code> импортируется через <code>try/except ImportError</code> на строке 22-25.
+Если <code>defusedxml</code> не установлен (<code>dev-light</code> профиль), <code>DET = None</code> → unmarshal-путь
+использует stdlib <code>ET.fromstring</code>. На Python 3.14 stdlib <code>ET</code> НЕ защищает от XXE по
+умолчанию (только <code>defusedxml</code>/lxml с <code>resolve_entities=False</code>).</p>
+<p>Down-stream потребитель <code>XmlDataFormat</code> — <code>UnmarshalProcessor.process</code> (formats.py:151)
+и <code>tests/unit/dsl/engine/processors/eip/test_s56_w1_eip_gap_closure.py:267-281</code>
+(где <code>unmarshal</code> доверяет содержимому — roundtrip в тестах, но в проде источник —
+untrusted XML).</p>
+<p><code>bpmn_importer.py:55</code> уже hard-imports <code>defusedxml.ElementTree</code>; значит dep доступна,
+но lazy-try в <code>formats.py</code> создаёт неоправданный fail-open канал.</p>
+<h3 id="domain-p0-002-scriptrunner-rce">DOMAIN-P0-002 — ScriptRunner RCE<a class="headerlink" href="#domain-p0-002-scriptrunner-rce" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># src/backend/dsl/engine/processors/script_runner.py:46-152</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">ScriptRunnerProcessor</span><span class="p">(</span><span class="n">BaseProcessor</span><span class="p">):</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">side_effect</span> <span class="o">=</span> <span class="n">SideEffectKind</span><span class="o">.</span><span class="n">SIDE_EFFECTING</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">compensatable</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">language</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">timeout_seconds</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">allowed_languages</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">):</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="o">...</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="c1"># default allowed_languages=None → ALL from _DEFAULT_INTERPRETERS</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="c1"># (python, node, ruby, shell — RCE на каждый)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_allowed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">allowed_languages</span><span class="p">)</span> <span class="k">if</span> <span class="n">allowed_languages</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="o">...</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># строка 110-112 — ВЕСЬ env процесса</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">proc</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_subprocess_exec</span><span class="p">(</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="n">interpreter</span><span class="p">,</span> <span class="n">tmp_path</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span>  <span class="c1"># дочерний процесс видит VAULT_TOKEN, DB creds, etc.</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p>Хотя <code>required_capability</code> НЕ задан, DSL-роут с <code>script_runner</code> уже доступен —
+<code>__init__</code> с <code>language='python'</code>, <code>code='import os; os.system("rm -rf /")'</code> пройдёт валидацию
+(<code>allowed=None</code>), создаст <code>tmp.py</code> и выполнит. <code>os.unlink(tmp_path)</code> в <code>finally</code> —
+cleanup, но data exfiltration уже произошла.</p>
+<h3 id="domain-p0-003-pickledataformat-rce">DOMAIN-P0-003 — PickleDataFormat RCE<a class="headerlink" href="#domain-p0-003-pickledataformat-rce" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># src/backend/dsl/engine/processors/eip/marshal/formats.py:236-272</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">PickleDataFormat</span><span class="p">(</span><span class="n">DataFormat</span><span class="p">):</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="sd">"""Pickle via stdlib. Только для trusted data (security warning)."""</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="o">...</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">unmarshal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">target_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">obj</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># noqa: S301 — see SECURITY above</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="o">...</span>
+</span></code></pre></div>
+<p><code>UnmarshalProcessor(PickleDataFormat())</code> (test_s56_w1_eip_gap_closure.py:312)
+производит pickle roundtrip в тестах; в проде любой DSL-роут с <code>format: pickle</code> →
+<code>pickle.loads</code> от untrusted producer (HTTP webhook, MQ payload, S3-stored) =
+arbitrary code execution. Standard Python warning S301.</p>
+<h3 id="domain-p0-004-pii-erasure-silent-fail-open">DOMAIN-P0-004 — PII erasure silent fail-OPEN<a class="headerlink" href="#domain-p0-004-pii-erasure-silent-fail-open" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># src/backend/dsl/engine/processors/security/pii_erase.py:160-184</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># Step 2: vector store deletion</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="o">...</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">if</span> <span class="n">cap_facade</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="s2">"dsl"</span><span class="p">,</span> <span class="s2">"ai.memory.delete"</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_scope</span><span class="p">):</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="n">vectors_deleted</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_delete_vectors</span><span class="p">(</span><span class="n">erasure_id</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"vector deletion skipped: capability denied"</span><span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"vector deletion failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>  <span class="c1"># → silently return</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1"># Step 3: DB anonymization</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="o">...</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="k">if</span> <span class="n">cap_facade</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="s2">"dsl"</span><span class="p">,</span> <span class="s2">"pii.audit"</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_scope</span><span class="p">):</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        <span class="n">records_anonymized</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_anonymize_db</span><span class="p">(</span><span class="n">erasure_id</span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"DB anonymization failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>  <span class="c1"># → silently return</span>
+</span></code></pre></div>
+<p>После обоих <code>try/except</code> (включая <code>BaseException</code>? — нет, <code>Exception</code>),
+<code>result = ErasureResult(..., vectors_deleted=0, records_anonymized=0, ...)</code> →
+<code>exchange.set_property("pii_erasure_result", result)</code> → шаг 4 эмитит
+<code>pii.erasure.completed</code> с <code>vectors_deleted=0, records_anonymized=0</code>.
+PII остаётся в storage, audit говорит «completed».</p>
+<p><code>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py:60-103</code>
+тестирует SQL-инъекцию whitelist, но <strong>НЕ тестирует data-loss на исключении</strong>.</p>
+<h2 id="cycle-123-residuals-verified-mutated-resolved">Cycle-1+2+3 residuals (verified / mutated / resolved)<a class="headerlink" href="#cycle-123-residuals-verified-mutated-resolved" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>T-1.4 (multicast + redelivery)</strong> — RESOLVED. Подтверждено в HEAD <code>22e08a0d</code> (коммит
+  <code>22e08a0d</code> reapply): <code>15 passed</code> в <code>tests/unit/dsl/engine/processors/eip/{routing/test_multicast,reliability/test_redelivery_policy}.py</code>.</li>
+<li><strong>T-1.5 (policy_mixin / gateway_adapter)</strong> — RESOLVED (вне DSL scope, не перепроверял, baseline claims).</li>
+<li><strong>T-3.1 (cachetools TTLCache)</strong> — RESOLVED (вне DSL scope).</li>
+<li><strong>T-W1-01 (AuthenticationProviderUnavailableError)</strong> — RESOLVED + MUTATED.
+  В HEAD <code>c3ff7bec</code> (kimi@local, после baseline) <code>_VERIFIERS_MODULE</code> переключён
+  с DEPRECATED <code>entrypoints.api.dependencies.auth_selector</code> на canonical
+  <code>core.auth.auth_selector</code>. 7 verifiers загружаются (TestAuthValidateCanonicalPath).
+  В <code>baf54d95</code> (последующий коммит) дополнительно удалены <code>MCPToolProcessor/AgentGraphProcessor</code>
+  shadow из <code>external.py</code> (security attack surface). Auth — <code>baf54d95</code>'s canonical path
+  работает. Smoke: 7/7 PASS в <code>test_auth_validate_failclosed.py</code>.</li>
+<li><strong>T-W1-05 (cdc_routes auth)</strong> — RESOLVED (вне DSL scope).</li>
+<li><strong>T-W1-08 (credit_pipeline fail-closed)</strong> — RESOLVED (вне DSL scope).</li>
+<li><strong>T-02 (pip-audit-allowlist 35→27)</strong> — RESOLVED.</li>
+<li><strong>T-03 (streamlit pin)</strong> — RESOLVED.</li>
+<li><strong>T-04/T-05/T-06/T-08/T-09/T-10/T-11 cycle-3 carryovers</strong> — not re-verified (вне DSL scope).</li>
+<li><strong>T-1.1 (composition root)</strong> — RESIDUAL (вне DSL scope).</li>
+<li><strong>T-1.2 (SSE/HITL auth 8 xfailed)</strong> — RESIDUAL (вне DSL scope; не перепроверял).</li>
+<li><strong>T-1.3 (MQ DLQ data-loss)</strong> — RESIDUAL (вне DSL scope; см. DOMAIN-P0-004 mirror — same pattern
+  в <code>PiiEraseProcessor</code> уже зафиксирован).</li>
+<li><strong>T-2.1 (reverse-layer cleanup)</strong> — RESOLVED частично: в HEAD <code>baf54d95</code> <code>external.py</code> убрал
+  MCPTool/AgentGraph shadows (<code>-63 LOC</code>). <code>web.py</code> (web automation) ещё содержит
+  <code>dsl → services</code> violation (DOMAIN-P1-005). External <code>CDCProcessor</code> остался (DOMAIN-P1-001).</li>
+<li><strong>T-4.1 (text-RAG E2E)</strong> — RESIDUAL (rag* out of scope, не перепроверял).</li>
+<li><strong>T-W1-02..04, T-W1-06..07, T-W2-01..04, T-W3-01, T-W4-01 cycle-2 carryovers</strong> — вне DSL scope;
+  не перепроверял.</li>
+<li><strong>Pre-existing residual <code>gateway_adapter.py:128-129</code></strong> — RESIDUAL (вне DSL scope; baseline
+  claims cycle-1 critic flagged, cycle-2/3/4 plans do not rewrite).</li>
+</ul>
+<h2 id="contradictions-overlaps-to-flag">Contradictions / overlaps to flag<a class="headerlink" href="#contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>defusedxml inconsistency</strong> — <code>bpmn_importer.py:55</code> hard-imports <code>defusedxml</code>,
+   <code>formats.py:22-25</code> lazy-try. <strong>Тот же dependency, разные подходы</strong>. Recommend:
+   canonicalize на hard-import.</li>
+<li><strong>Multi-source XXE protection</strong> — <code>WafCheckProcessor</code> ловит XXE regex-паттерном,
+   <code>XmlDataFormat</code> ловит через defusedxml, <code>bpmn_importer</code> тоже через defusedxml.
+   3 разных подхода. Рекомендация: helper <code>_safe_xml_parse(data) -&gt; ET.Element</code> в
+   <code>core/utils</code> (использовать во всех трёх местах).</li>
+<li><strong><code>except Exception: pass</code> дублирование</strong> — 30+ мест в processors/ (см. grep ниже).
+   Не все критичны, но в <code>webhook_signature.py:153, 184</code>, <code>zip_archive.py:144</code>,
+   <code>scan_file.py:161</code> (metric), <code>pii_erase.py:172, 183, 261, 321, 357</code> — observable
+   silent failures (см. DOMAIN-P0-004).</li>
+<li><strong>fail-closed pattern</strong> — <code>security.py:145-152</code> правильно использует
+   <code>AuthenticationProviderUnavailableError</code>; <code>pii_erase.py:172, 183</code> имеет <code>try/except
+   Exception → warning</code> без fail — <strong>нарушение того же принципа в смежном модуле</strong>.</li>
+</ol>
+<h2 id="readiness-score-0100">Readiness score 0–100<a class="headerlink" href="#readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Formula</strong> (Ponytail-style, не превышать 100 при P0/P1):
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>score = base(100)
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  - P0 * 25
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  - P1 * 10
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  - P2 * 3
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  - P3 * 1
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  - P4 * 0.5
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  - cap(0..100)
+</span></code></pre></div></p>
+<p><strong>Computed</strong> (cycle-4 Phase-1 DSL scope):
+- base = 100
+- 4 P0 → -100 → floor 0
+- 5 P1 → -50
+- 4 P2 → -12
+- 3 P3 → -3
+- 1 P4 → -0.5</p>
+<p>Raw: <code>100 - 100 - 50 - 12 - 3 - 0.5 = -65.5</code>, capped at <strong>0</strong>.</p>
+<p><strong>Обоснование</strong> (cycle-4 reset):
+- 4 P0 в DSL scope (XXE-fallback, ScriptRunner RCE, Pickle RCE, PII silent fail) —
+  это blocker'ы уровня production sign-off. Любой из них — critical RCE или
+  data-loss/152-ФЗ провал.
+- 5 P1 (layer violations + auth-capability silent fall-through + silent
+  metric/metric-log) — должны быть устранены до production rollout.
+- 4 P2 / 3 P3 — cleanup, не блокеры, но best-effort и Ponytail-skim.</p>
+<p>При наличии P0/P1, по правилу "оценка ≥80 запрещена", readiness = <strong>0</strong>.</p>
+<h2 id="recommended-next-tasks">Recommended next tasks<a class="headerlink" href="#recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<p>В порядке убывания critical (P0→P4):</p>
+<ol>
+<li><strong>DOMAIN-P0-002 (ScriptRunner)</strong> — убрать <code>language</code> default; обязать <code>allowed_languages</code>;
+   очистить <code>env</code>; добавить <code>required_capability='script_runner.execute'</code>; default timeout
+   снизить до 10s. <strong>Файлы</strong>: <code>src/backend/dsl/engine/processors/script_runner.py:46-152</code>,
+   <code>src/backend/dsl/builders/integration_core/utils_mixin.py</code> (если есть script-builder).</li>
+<li><strong>DOMAIN-P0-003 (PickleDataFormat)</strong> — удалить <code>PickleDataFormat</code> из public surface
+   или перенести в opt-in <code>extensions/dev_tools/</code>. <strong>Файлы</strong>:
+   <code>src/backend/dsl/engine/processors/eip/marshal/{formats,__init__,processors}.py</code>,
+   <code>src/backend/dsl/engine/processors/eip/__init__.py:57,147</code>.</li>
+<li><strong>DOMAIN-P0-001 (XXE-fallback)</strong> — заменить lazy-try на hard-import <code>defusedxml</code>.
+   <strong>Файлы</strong>:
+   <code>src/backend/dsl/engine/processors/eip/marshal/{formats.py:22-25, base.py:18-21, processors.py:19-22}.py</code>.</li>
+<li><strong>DOMAIN-P0-004 (PII silent fail)</strong> — <code>exchange.fail</code> на критических шагах; добавить
+   regression-тест на исключение. <strong>Файлы</strong>:
+   <code>src/backend/dsl/engine/processors/security/pii_erase.py:139-228</code>,
+   <code>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py</code> (добавить
+   <code>test_vector_deletion_failure_fails_exchange</code>).</li>
+<li><strong>DOMAIN-P1-001/005 (layer violations)</strong> — перенести <code>CDCProcessor</code> (external.py) и
+   web automation (web.py) в extensions. <strong>Файлы</strong>:
+   <code>src/backend/dsl/engine/processors/{external.py, web.py}</code>.</li>
+<li><strong>DOMAIN-P1-002 (capability silent fall-through)</strong> — typed protocol для <code>CapabilityGate</code>;
+   <code>CapabilityDeniedError</code> при отсутствии метода. <strong>Файл</strong>:
+   <code>src/backend/dsl/engine/processors/function_call.py:194</code>.</li>
+</ol>
+<h2 id="commands-run">Commands run<a class="headerlink" href="#commands-run" title="Permanent link">&para;</a></h2>
+<p>Все команды выполнены через <code>.venv/bin/python</code> (system Python НЕ использовался).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># baseline</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w">                           </span><span class="c1"># 22e08a0d (start) → baf54d95 (end)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># T-1.4 verification (required by task)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/eip/<span class="o">{</span>routing/test_multicast,reliability/test_redelivery_policy<span class="o">}</span>.py<span class="w"> </span>-q
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># → 15 passed in 3.06s</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># regression pack (DSL scope, included by task)</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span>tests/unit/dsl/processors/security/test_auth_validate_failclosed.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">  </span>tests/unit/dsl/wave11/test_scan_file_processor.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_pii_erase_entity_validation.py<span class="w"> </span>-q
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="c1"># → 36 passed in 2.82s</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="c1"># broader DSL scope smoke</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">  </span>tests/unit/dsl/engine/processors/eip/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">  </span>tests/unit/dsl/engine/test_exchange_finalizers.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">  </span>tests/unit/dsl/engine/test_tenant_aware_execution.py<span class="w"> </span>-q<span class="w"> </span>--no-header
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="c1"># → 354 passed, 1 warning in 9.79s</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="c1"># warning: WireTapProcessor._run_tap coroutine never awaited (eip/flow_control)</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="c1"># — non-blocking, но кандидат на DOMAIN-P2 (Ponytail pass).</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="c1"># specific commits inspected</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>git<span class="w"> </span>show<span class="w"> </span>--format<span class="o">=</span>fuller<span class="w"> </span>--stat<span class="w"> </span>22e08a0d<span class="w">  </span><span class="c1"># cycle-4 reapply (8 source fixes)</span>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>git<span class="w"> </span>show<span class="w"> </span>--format<span class="o">=</span>fuller<span class="w"> </span>--stat<span class="w"> </span>c3ff7bec<span class="w">  </span><span class="c1"># post-baseline: auth canonical</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>git<span class="w"> </span>show<span class="w"> </span>--format<span class="o">=</span>fuller<span class="w"> </span>--stat<span class="w"> </span>e96dda55<span class="w">  </span><span class="c1"># post-baseline: eip/reliability.py -442 LOC</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>git<span class="w"> </span>show<span class="w"> </span>--format<span class="o">=</span>fuller<span class="w"> </span>--stat<span class="w"> </span>baf54d95<span class="w">  </span><span class="c1"># post-baseline: external.py shadow removal</span>
+</span></code></pre></div>
+<p><strong>OUT OF SCOPE — NOT RUN</strong> (per task):
+- <code>.venv/bin/python -m pytest tests/unit/dsl/agents/</code>
+- <code>.venv/bin/python -m pytest tests/unit/dsl/workflow/</code>
+- <code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/agent_dsl/</code>
+- <code>.venv/bin/python -m pytest tests/unit/dsl/engine/processors/workflow/</code>
+- <code>.venv/bin/python -m pytest tests/unit/dsl/processors/rag*/</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

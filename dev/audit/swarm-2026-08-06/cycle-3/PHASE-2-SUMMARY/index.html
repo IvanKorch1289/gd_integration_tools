@@ -1,0 +1,5570 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 3 — Phase 2 — Сводный summary по Phase 1 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-3-phase-2-summary-phase-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 3 — Phase 2 — Сводный summary по Phase 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-executive-summary-gate-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Executive summary и gate-status
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Executive summary и gate-status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Краткое резюме
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-gate-status-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Gate-status по 12 доменам
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-visual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Сводная карта готовности (visual)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-5-test-masking-issues-cycle-2-phase-2-53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Консенсус по 5+ test-masking issues из cycle 2 PHASE-2 §5.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-12-readiness-strengths-blockers-residuals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Таблица всех 12 доменов (readiness + strengths + blockers + residuals + не проверено)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Таблица всех 12 доменов (readiness + strengths + blockers + residuals + не проверено)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01 — Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        02 — Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        03 — Services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-entrypoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        04 — Entrypoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#05-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        05 — API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#06-dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        06 — DSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#07-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        07 — Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#08-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        08 — Agents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#09-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        09 — RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-business-logic-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10 — Business-logic (extensions/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11 — Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-settings-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12 — Settings-Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Нормализованный реестр findings P0→P4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Нормализованный реестр findings P0→P4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-p0-security-data-loss-race-fail-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 P0 — security / data-loss / race / fail-open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-p1-architecture-layers-test-infra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 P1 — architecture / layers / test-infra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-p2-dead-code-stubs-minor-security-hygiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 P2 — dead code / stubs / minor security hygiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-p3-library-replacement-candidates-minor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 P3 — library replacement candidates / minor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-p4-organic-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 P4 — organic features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Глобальная статистика
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Приоритизация (по impact)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Приоритизация (по impact)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-a-data-loss-security-gate-race-condition-sprint-sign-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier A — Data-loss / Security gate / Race condition (блокеры sprint sign-off)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-b-architecture-layers-fail-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier B — Architecture / Layers / Fail-mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-c-dead-code-stubs-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier C — Dead code / Stubs / Cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-d-library-replacement-organic-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier D — Library replacement / Organic features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-e-pre-existing-cycle-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier E — Pre-existing не атрибутируется cycle 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Противоречия между cycle-3 отчётами
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Противоречия между cycle-3 отчётами">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c-1-system-python-vs-venvbinpython-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-1: System Python vs .venv/bin/python environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-2-workflowflags-defaults-vs-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-2: WorkflowFlags defaults vs descriptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-3-test-masking-tm-1-mq-subscribers-fault-mask-severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-3: test-masking TM-1 (MQ subscribers) — fault-mask severity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-4-audit-dlq-wiring-cdc-vs-clickhouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-4: Audit DLQ wiring — CDC vs ClickHouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-5-compose-resource-limits-severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-5: compose resource limits severity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-6-data_quality-dataclass-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-6: data_quality dataclass scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-7-osint-fail-open-banking-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-7: OSINT fail-OPEN banking-context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-8-workflow-temporal-lifecycle-vs-pg_runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-8: Workflow Temporal lifecycle vs pg_runner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-9-dslengineprocessorsscan_file-fail-open-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-9: dsl/engine/processors/scan_file fail-open default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-10-cycle-2-t-w3-01-tenacity-verified-vs-partial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-10: Cycle 2 / T-W3-01 (tenacity) — VERIFIED vs PARTIAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-11-pre-existing-test-failures-vs-cycle-3-attribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-11: Pre-existing test failures vs Cycle 3 attribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-12-workflow-registry-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-12: Workflow registry naming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-13-sagas-imports-vs-orders_dsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-13: SAGAS imports vs orders_dsl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-14-_inmemoryjwtblacklist-ttl-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-14: _InMemoryJwtBlacklist TTL limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-15-agent-graph-tool-filtering-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-15: agent graph tool filtering default
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Кандидатный минимальный набор задач Фазы 3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Кандидатный минимальный набор задач Фазы 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-1-composition-root-di" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-1: Composition Root DI (высокая связанность)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-2-fail-open-silent-data-loss-data-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-2: Fail-open / Silent data-loss (data integrity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-3-test-masking-5-issues-structural" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-3: Test-masking (5+ issues, structural)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-4-workflow-dsl-registration-temporal-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-4: Workflow DSL registration + Temporal wiring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-5-settings-config-cve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-5: Settings / Config / CVE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-6-library-replacement-minor-tier-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-6: Library replacement / Minor (Tier D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-7-agent-dsl-rag-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-7: Agent DSL / RAG cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-8-api-transport-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-8: API + Transport parity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-9-extensions-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-9: Extensions cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workstream-ws-10-pre-existing-test-fixes-developer-commit-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workstream WS-10: Pre-existing test fixes (developer commit step)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-workstreams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent workstreams (можно запускать параллельно)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-library-replacement-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Library replacement table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-organic-feature-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Organic feature table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-p0p1-80" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Итог: какие P0/P1 блокируют порог ≥80 для каждого домена
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents-vs-cycles-attribution-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приложение: agents vs cycles attribution matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Подпись
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-3-phase-2-summary-phase-1">Cycle 3 — Phase 2 — Сводный summary по Phase 1<a class="headerlink" href="#cycle-3-phase-2-summary-phase-1" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Дата:</strong> 2026-08-06</li>
+<li><strong>HEAD:</strong> <code>7f3d94a388199c136bd7b90fa73d3b5a1217d4f7</code> (cycle retrospective commit)</li>
+<li><strong>Автор:</strong> Phase 2 summarizer (read-only, никаких правок source/configs/lockfiles)</li>
+<li><strong>Источник:</strong> только <code>docs/audit/swarm-2026-08-06/cycle-3/BASELINE.md</code> и
+  <code>docs/audit/swarm-2026-08-06/cycle-3/phase-1/01..12-*.md</code>. Cycle-1/cycle-2 markdown,
+  <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>KNOWN_ISSUES.md</code> НЕ читались; любые прямые ссылки на эти
+  источники помечены как «не проверено».</li>
+</ul>
+<blockquote>
+<p><strong>Предупреждение о методологии.</strong> Аналитики использовали <strong>разные формулы
+readiness</strong> (домен services: 15·P0+8·P1+...; домен settings: 25·P0+10·P1+...;
+домен extensions: 100·passed/total − 5·P0 − 3·P1 − ...; домен workflow:
+20·P0+8·P1+...). Поэтому scores <strong>несопоставимы между доменами</strong> и используются
+ниже <strong>только как self-assessment</strong> конкретного аналитика. Агрегировать
+scores в «overall» нельзя.</p>
+</blockquote>
+<hr />
+<h2 id="1-executive-summary-gate-status">1. Executive summary и gate-status<a class="headerlink" href="#1-executive-summary-gate-status" title="Permanent link">&para;</a></h2>
+<h3 id="11">1.1 Краткое резюме<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>12 независимых аналитиков Phase 1 исследовали свои домены <strong>read-only</strong> через
+<code>.venv/bin/python -m pytest</code> (НЕ system Python, что было ошибкой reviewer cycle 2).
+HEAD <code>7f3d94a3</code> — baseline-инварианты у всех совпадают:</p>
+<table>
+<thead>
+<tr>
+<th>Baseline-инвариант</th>
+<th style="text-align: right;">Значение</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker (new/legacy)</td>
+<td style="text-align: right;"><code>0 / 175</code> (2274 файлов)</td>
+<td>cycle-3 BASELINE + 01/05/06/10/11 подтвердили</td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td style="text-align: right;">35 active CVE/GHSA/PYSEC IDs</td>
+<td>BASELINE + 02/11/12 подтвердили</td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td style="text-align: right;">0 missing (838 файлов)</td>
+<td>BASELINE</td>
+</tr>
+<tr>
+<td>Python interpreter</td>
+<td style="text-align: right;"><code>.venv/bin/python</code> 3.14.0</td>
+<td>все 12 отчётов</td>
+</tr>
+<tr>
+<td>Pre-existing drift</td>
+<td style="text-align: right;">uv.lock −15 svcs, <code>pip-audit.json</code>, <code>.blue_green.state</code></td>
+<td>НЕ атрибутируется рою</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ключевая находка цикла 3:</strong> cycle-1/cycle-2 фиксы <strong>НЕ все дошли до production</strong>;
+многие «зелёные тесты» маскируют runtime-failures. 4 test-masking issues из cycle 2
+PHASE-2 §5.3 <strong>подтверждены в cycle 3</strong> (см. §1.4).</p>
+<p><strong>Critical findings (≥P0 data-loss/security/race/fail-open):</strong> обнаружено
+<strong>~30 P0</strong> в 11 из 12 доменов (домен «settings» имеет 0 новых P0 — все RESIDUAL
+cycle-2). Основные категории:</p>
+<ol>
+<li><strong>Composition root DI gaps</strong> — <code>cdc</code>, <code>audit</code>, <code>admin</code> singletons не
+   зарегистрированы как <code>dlq_writer_guard</code> (cross-domain corroboration: 01, 03,
+   workflow — все отмечают одну и ту же категорию).</li>
+<li><strong>Fail-open / silent data-loss</strong> — OSINT (<code>raw_text=prompt</code> template),
+   PII (<code>mask → return original text</code>), admin (<code>AuthZ unavailable → allow</code>),
+   audit data-loss (<code>emit_capability_check</code> не awaited → coroutine GC'd).</li>
+<li><strong>Test-masking</strong> — <code>cycle 2 PHASE-2 §5.3</code> issues подтверждены в 5+ местах.</li>
+<li><strong>Workflow Temporal lifecycle</strong> — <code>bridge.decorate()</code> и <code>TemporalWorkerPool</code>
+   не вызываются ни в одном production call-site; ADR-045 «Temporal = default»
+   не реализован.</li>
+<li><strong>Config / CVE drift</strong> — 4-way enforcement разрыв между Makefile / GitHub
+   workflow / GitLab CI / <code>pip_audit_gate.py</code>; 8 stale CVE в allowlist.</li>
+</ol>
+<h3 id="12-gate-status-12">1.2 Gate-status по 12 доменам<a class="headerlink" href="#12-gate-status-12" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Домен</th>
+<th>Readiness (self-assessment)</th>
+<th style="text-align: center;">Cap-rule «≥80 запрещён при P0/P1»</th>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+<th style="text-align: right;">P4</th>
+<th style="text-align: right;">Total</th>
+<th>Блокирующие P0/P1 находки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>infrastructure</td>
+<td>72 / 100 (raw=72)</td>
+<td style="text-align: center;">cap=79</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td>test-infra sink/DLQ conftest не grants <code>dlq.write</code> (~40 failing tests)</td>
+</tr>
+<tr>
+<td>02</td>
+<td>security</td>
+<td>0 / 100 (clamped)</td>
+<td style="text-align: center;">cap=79</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td>validate_sql drop, AuthValidateProcessor permanent fail-closed, capability audit data-loss</td>
+</tr>
+<tr>
+<td>03</td>
+<td>services</td>
+<td>0 / 100 (clamped)</td>
+<td style="text-align: center;">cap=79</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td>TenantFacade TypeError, admin audit_callback unwired, audit DLQ unwired, PII fail-open, admin AuthZ fail-open</td>
+</tr>
+<tr>
+<td>04</td>
+<td>entrypoints</td>
+<td>0 / 100 (clamped)</td>
+<td style="text-align: center;">cap=79</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td>SSE principal/permissions не пробрасываются (8 xfailed tests), MQ subscribers ACK vs DLQ (redelivery-loop)</td>
+</tr>
+<tr>
+<td>05</td>
+<td>api</td>
+<td>19 / 100</td>
+<td style="text-align: center;">cap=60</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14</td>
+<td>HITL authz missing, admin_cron arbitrary RCE (<code>os:system</code> accepted), generator/setup.py broken import</td>
+</tr>
+<tr>
+<td>06</td>
+<td>dsl</td>
+<td>25.5 / 100</td>
+<td style="text-align: center;">cap=75</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td>ScanFile fail-open (RESIDUAL), XML XXE fallback (<code>_xml_to_dict_stdlib</code> billion-laughs подтверждён), WAF dotted-path semantic bug</td>
+</tr>
+<tr>
+<td>07</td>
+<td>workflow</td>
+<td>0 / 100 (floor)</td>
+<td style="text-align: center;">cap=79</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+<td>Temporal-based path полностью сломан (ActivityBridge.decorate + TemporalWorkerPool не вызываются), WorkflowFlags docstring lie, 4 processors без <code>@processor</code>, cancel vs invoke sync semantics</td>
+</tr>
+<tr>
+<td>08</td>
+<td>agents</td>
+<td>20 / 100 (risk-adjusted)</td>
+<td style="text-align: center;">&lt;80</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td>AI service factory = <code>raise NotImplementedError</code> (зарегистрирован как <code>ai</code> getter), <code>AGENT_TOOL_POLICY_FAIL_OPEN</code>, gateway vs chat model split</td>
+</tr>
+<tr>
+<td>09</td>
+<td>rag</td>
+<td>24 / 100</td>
+<td style="text-align: center;">&lt;80</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td><code>_maybe_mask_pii</code> SystemExit bypass (production 500 на отсутствии spacy-model), RagCachePrewarmer broken (<code>RAGService</code> не имеет <code>.query()</code>), <code>get_rag_service</code> fallback dead code + missing module, multimodal E2E failing</td>
+</tr>
+<tr>
+<td>10</td>
+<td>business-logic</td>
+<td>79 / 100</td>
+<td style="text-align: center;">&lt;80 (raw 78.8)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td>Dead saga imports (<code>extensions.{orders.workflows.orders_saga, payments_saga}</code> отсутствуют); OSINT fail-OPEN (banking)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>dependencies</td>
+<td>35 / 100</td>
+<td style="text-align: center;">&lt;80</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td>8 stale CVE в active allowlist, <code>streamlit&gt;=1.58.0</code> без upper bound, 4-way CVE drift между 4 enforcement точками</td>
+</tr>
+<tr>
+<td>12</td>
+<td>settings-environment</td>
+<td>65 / 100</td>
+<td style="text-align: center;">&lt;80</td>
+<td style="text-align: right;">0 new (4 RESIDUAL)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td>Hardcoded <code>task_registry.shutdown_all(timeout=10)</code> (k8s grace budget 30−15=15s), compose без CPU/memory limits (RESIDUAL cycle-2)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>12 доменов</td>
+<td><strong>несопоставимо</strong> (разные формулы)</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: right;"><strong>29</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
+<td style="text-align: right;"><strong>38</strong></td>
+<td style="text-align: right;"><strong>22</strong></td>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;"><strong>130</strong></td>
+<td>См. §3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Примечание.</strong> Counts P0..P4 в колонках 8–12 — самосчёт аналитика; cross-check
+с §3 показывает, что <strong>cross-domain corroboration</strong> одного и того же root cause
+не уменьшает общий счётчик. Это сделано намеренно: каждый отчёт — самостоятельный
+witness.</p>
+</blockquote>
+<h3 id="13-visual">1.3 Сводная карта готовности (visual)<a class="headerlink" href="#13-visual" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Домен                   ≥80?     Cap-violating P0/P1
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>─────────────────────────────────────────────────────────────────
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>01 infrastructure        ✗       1 P1 (test-infra gap)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>02 security              ✗       3 P0 + 2 P1
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>03 services              ✗       5 P0 + 4 P1
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>04 entrypoints           ✗       2 P0 + 5 P1
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>05 api                   ✗       3 P0 + 3 P1
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>06 dsl                   ✗       3 P0 + 3 P1
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>07 workflow              ✗       5 P0 + 3 P1
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>08 agents                ✗       3 P0 + 2 P1
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>09 rag                   ✗       4 P0 + 2 P1
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>10 business-logic        ✗       1 P0 + 2 P1
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>11 dependencies          ✗       3 P0 + 2 P1
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>12 settings              ✓       0 NEW P0/P1
+</span></code></pre></div>
+<p><strong>Вердикт:</strong> <strong>11 из 12 доменов</strong> заблокированы P0/P1 против порога ≥80. Домен
+<code>settings-environment</code> <strong>не имеет новых P0/P1</strong> (все его P0/P1 — RESIDUAL cycle-2),
+но требует cleanup (RESIDUAL compose + hardcoded timeout).</p>
+<h3 id="14-5-test-masking-issues-cycle-2-phase-2-53">1.4 Консенсус по 5+ test-masking issues из cycle 2 PHASE-2 §5.3<a class="headerlink" href="#14-5-test-masking-issues-cycle-2-phase-2-53" title="Permanent link">&para;</a></h3>
+<p>Cycle-2 PHASE-2 §5.3 зафиксировал наличие ≥5 test-masking проблем (см. BASELINE).
+Cycle-3 <strong>подтверждает</strong> следующие (явный консенсус — см. §3 cross-domain register
+для evidence из нескольких источников):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test-masking issue</th>
+<th>Cycle-2 статус</th>
+<th>Cycle-3 подтверждение</th>
+<th>Источники в cycle-3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TM-1</td>
+<td>MQ subscribers: <code>logger.error.assert_called()</code> без проверки ack/nack/DLQ handoff → masks infinite-redelivery-loop</td>
+<td>CONFIRMED cycle 2</td>
+<td><strong>CONFIRMED</strong> (entrypoints DOMAIN-P0-002; runtime подтверждено)</td>
+<td>04-entrypoints, 09-rag (RAG-P1-002 связан)</td>
+</tr>
+<tr>
+<td>TM-2</td>
+<td>TenantFacade <code>test_with_tenant_restores_previous</code> — deselected/exit 1, masks TypeError</td>
+<td>CONFIRMED cycle 2</td>
+<td><strong>CONFIRMED</strong> (services DOMAIN-P0-001, <code>tests/unit/services/test_facades.py::TestTenantFacade::test_with_tenant_restores_previous</code> exit 1)</td>
+<td>03-services</td>
+</tr>
+<tr>
+<td>TM-3</td>
+<td>DSL <code>_emit_audit</code> → coroutine <code>AuditService.emit</code> GC'd (1774 RuntimeWarnings)</td>
+<td>CONFIRMED cycle 2</td>
+<td><strong>CONFIRMED</strong> (security DOMAIN-P0-003; runtime warnings зафиксированы)</td>
+<td>02-security, 08-agents (parallel observation)</td>
+</tr>
+<tr>
+<td>TM-4</td>
+<td>TemporalWorkerPool.register_worker тесты через AsyncMock-only, не поднимают реальный Worker</td>
+<td>CONFIRMED cycle 2</td>
+<td><strong>CONFIRMED</strong> (workflow DOMAIN-WF-P0-003+P0-004)</td>
+<td>07-workflow</td>
+</tr>
+<tr>
+<td>TM-5</td>
+<td>Agent graph live LangGraph execution пропускается, маскируя kwargs mismatch</td>
+<td>CONFIRMED cycle 2</td>
+<td><strong>CONFIRMED</strong> (agents DOMAIN-P1-001)</td>
+<td>08-agents</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Консенсус:</strong> все 5 test-masking issues из cycle 2 PHASE-2 §5.3 <strong>остаются в
+силе в cycle 3</strong>. Ни один из них не был фактически устранён — тесты продолжают
+проходить, но маскируют runtime-failures. Это <strong>главный структурный долг</strong>,
+который архитектор должен решить (см. §6 «Минимальный набор Фазы 3»).</p>
+<p>Дополнительные test-masking кандидаты (открыты в cycle 3, <strong>нужна верификация
+разработчиком</strong>):
+- <code>tests/unit/infrastructure/database/test_smart_session_manager.py::test_read_routes_to_replica</code>
+  (01-P3-NEW-001) — primary.calls=1 потому что lag-budget routing идёт через
+  primary; тест написан до S19 W1.
+- <code>tests/unit/dsl/eip/test_multicast_routes.py</code> (DSL-P2-002) — duplicate
+  test-file с устаревшим <code>_engine_factory(*, route_registry=)</code> patch.
+- <code>tests/unit/dsl/builders/test_eventbus_facade_wiring.py::test_handles_import_error</code>
+  (06-P3 observed) — fixture drift (ищет <code>infrastructure_facade</code>, production
+  использует <code>infrastructure_locator</code>).</p>
+<hr />
+<h2 id="2-12-readiness-strengths-blockers-residuals">2. Таблица всех 12 доменов (readiness + strengths + blockers + residuals + не проверено)<a class="headerlink" href="#2-12-readiness-strengths-blockers-residuals" title="Permanent link">&para;</a></h2>
+<h3 id="01-infrastructure">01 — Infrastructure<a class="headerlink" href="#01-infrastructure" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 72 / 100 (raw=72, cap=79). Блокирует P1.</li>
+<li><strong>Verified strengths (12):</strong></li>
+<li>Layer checker 175 legacy / 0 new (2274 файлов) — confirmed.</li>
+<li>T-3.1 cachetools.TTLCache — RESOLVED в working tree.</li>
+<li>B-17 CDC DLQ fail-loud — runtime-verified (13/13 tests PASS).</li>
+<li>CDC adapter 7/7 PASS.</li>
+<li>CompensatingDriverWorker 6/6 PASS.</li>
+<li>Cache infra 60/60 PASS.</li>
+<li>Resilience + observability 191/191 PASS.</li>
+<li>Messaging 28/28 PASS (без outbox/dlq).</li>
+<li>Storage 60/60 PASS (без s3.py — запрет).</li>
+<li>Sources 139/139 PASS + 2 skip.</li>
+<li>Composition root CDC wiring explicit + observable + idempotent.</li>
+<li>35 active security IDs — стабильно.</li>
+<li><strong>Blockers:</strong></li>
+<li>P1: <code>tests/unit/infrastructure/sinks/conftest.py</code> + <code>messaging/dlq/conftest.py</code>
+    не grants <code>dlq.write</code> / <code>file.write</code> / <code>ws.send</code> / etc. для тестов с
+    <code>@require_capability</code>-decorated sinks и DLQ writers (~40 failing tests).</li>
+<li>P2: <code>compensating_driver.py:118</code> pure dead code (<code>repo = self._session_factory.__class__.__module__</code>).</li>
+<li>P3: <code>test_smart_session_manager.py::test_read_routes_to_replica</code> test
+    drift (primary.calls=1 из-за intentional lag-budget routing).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус | Док-во |
+  |---|---|---|
+  | T-3.1 cachetools | RESOLVED ✓ | git diff + 10/10 tests |
+  | 01-P0-001 CDC DLQ | RESOLVED ✓ | B-02+B-17 wiring verified |
+  | T-W1-04 composition DI | RESOLVED ✓ | = 01-P0-001 |
+  | T-W2-01..04 layers | CONFIRMED ✓ | 175/0 |
+  | T-W3-01 tenacity | PARTIAL | tenacity 9.0.0 installed, custom loop сохранён by-design |
+  | 01-P1-001 test-infra | MUTATED → 01-P1-NEW-001 | та же root cause, переформулирована |
+  | 01-P1-002..003 | UNVERIFIED | без cycle-2 markdown |</li>
+<li><strong>Не проверено:</strong> <code>storage/s3.py</code> (запрет); <code>tenant_filter.py</code> (deprecated shim);
+  outbox test failures (9 fails — pre-existing TypeError); eventing test
+  failure (auth-message drift, last touch 6f28ff30).</li>
+</ul>
+<h3 id="02-security">02 — Security<a class="headerlink" href="#02-security" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 0 / 100 (clamped). Блокируют 3 P0 + 2 P1.</li>
+<li><strong>Verified strengths (10):</strong></li>
+<li>T-W1-01 RESOLVED — <code>AuthValidateProcessor</code> fail-closed verified.</li>
+<li>Cycle-2 P1-001..003 closed — capability + policy deny&gt;allow.</li>
+<li>OPA runtime 14/14 tests pass.</li>
+<li>Cycle-2 dual-emit в CapabilityGate audit path.</li>
+<li>JWT weak-secret gate (RFC 7518 compliance).</li>
+<li>JWT blacklist: per-jti + batch revoke-before fail-closed.</li>
+<li>Auth middleware — defense-in-depth, pure ASGI.</li>
+<li>AuthorizationGateway deny-by-default (cycle-33 B-01).</li>
+<li>TLS CERT_NONE guard regression test (4 passed).</li>
+<li>YAML safe-load injection guard (4 passed).</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001 RESIDUAL: <code>AgentSecurityFacade.validate_sql</code> silently drops
+    <code>policy_override</code> (kwargs NEVER forwarded to framework, + framework
+    <code>validate_sql</code> doesn't accept context).</li>
+<li>P0-002 NEW: <code>AuthValidateProcessor</code> permanently fail-closed в production
+    (<code>_VERIFIERS_MODULE = "entrypoints.api.dependencies.auth_selector"</code>, но
+    shim удалил <code>_VERIFIERS</code> per S162 W5 → всегда <code>AuthenticationProviderUnavailableError</code>).</li>
+<li>P0-003 NEW: Capability audit data-loss — <code>emit_capability_check(...)</code> в
+    <code>audit_mixin.py:90</code> НЕ awaited → coroutine GC'd silently (1774 RuntimeWarnings).</li>
+<li>P1-001 NEW: 6 hit <code>services/*</code> → <code>infrastructure/*</code> lazy imports
+    (informational, layer-checker разрешает — backward-compat pattern).</li>
+<li>P1-002 RESIDUAL: 5 entrypoints файлов импортируют deprecated shim
+    <code>entrypoints.api.dependencies.auth_selector</code> (<code>auth_required.py:177</code>,
+    <code>webhook/handler.py:38</code>, <code>ai_stream.py:27</code>, <code>langmem_admin.py:14</code>,
+    <code>ai_costs.py:18</code>).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус | Док-во |
+  |---|---|---|
+  | DOMAIN-P0-001 (cycle-1) | RESIDUAL | runtime <code>inspect.getsource</code> confirmed |
+  | DOMAIN-P0-002 (cycle-1) | RESIDUAL | runtime <code>hasattr(shim, '_VERIFIERS') = False</code> |
+  | DOMAIN-P1-001..003 (cycle-2) | RESOLVED ✓ | S-02, S-03, S-04 |
+  | T-W1-01 (cycle-2) | PARTIALLY RESOLVED | tests pass, runtime broken (см. P0-002) |</li>
+<li><strong>Не проверено:</strong> cycle-1/cycle-2 markdown, <code>KNOWN_ISSUES.md</code>, 5 pre-existing
+  failures в <code>test_gateway_pipeline_mixin.py</code> (вне scope).</li>
+</ul>
+<h3 id="03-services">03 — Services<a class="headerlink" href="#03-services" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 0 / 100 (clamped). Блокируют 5 P0 + 4 P1.</li>
+<li><strong>Verified strengths (16):</strong> capability-checked facades (R174), tiered cache
+  fallback, idempotency с явным fail-mode, async-first + <code>asyncio.to_thread</code>
+  для CPU-bound (pytesseract), EIP-pattern processors, composition-root DI
+  singleton pattern, resilience patterns (circuit breaker + retry), webhook
+  relay Redis DLQ с fallback, schema-registry lock-free контракт,
+  audit-replay в services (reverse-layer RESIDUAL fixed), reverse-layer shims
+  (skb+files) корректные, ClickHouse DLQ unification, workflow audit через
+  bulk-writer, PII-mask с audit-event, billing fail-mode явный,
+  NotificationsFacade graceful degradation.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001: <code>TenantFacade.with_tenant</code> raises <code>TypeError: CapabilityTenant.__init__() got an unexpected keyword argument 'tenant_id'</code> (runtime подтверждён).</li>
+<li>P0-002: <code>services/admin/audit.py:60-62</code> + composition root — <code>set_audit_callback</code> нигде не вызывается → <code>emit_admin_action</code> молча no-op (compliance gap).</li>
+<li>P0-003: <code>ClickHouseAuditService._send_to_dlq</code> silent_loss priority 3 + composition root не wire'ит <code>set_dlq_writer</code> для audit singleton (analog of B-17 для CDC).</li>
+<li>P0-004: <code>PIIFacade.mask()</code> / <code>tokenize()</code> возвращают original text при exception — fail-OPEN на sensitive data (152-ФЗ, GDPR Art. 32).</li>
+<li>P0-005: <code>AdminService._authorize</code> fail-OPEN при AuthZ unavailable.</li>
+<li>P1-001: data_quality dataclasses 5-way duplication (<code>DQSeverity</code>,
+    <code>DQViolation</code>, <code>DQCheckResult</code>, <code>DQRule</code> объявлены в 5 файлах →
+    <code>id()</code> разные → <code>isinstance</code> cross-import сломано).</li>
+<li>P1-002: data_quality check vs remediate inconsistency (<code>regex</code> vs <code>regex_match</code>, <code>allowed</code> vs <code>values</code>).</li>
+<li>P1-003: 3 callers импортируют из <code>services.io.files</code> shim (DeprecationWarning spam).</li>
+<li>P1-004: <code>CronDashboardService.get_success_rate</code> ambiguous 0.0 (неотличимо от no-data vs 100% failure).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | T-2.1 reverse-layer cleanup | RESIDUAL (verified) — <code>services/audit/replay_query.py</code> перенесён, но <code>files.py</code> shim имеет 3 callers |
+  | T-W1-04 composition root DI | RELATED → DOMAIN-P0-003 (audit singleton не wire'ит dlq_writer) |
+  | T-W2-01..04 layer track | PARTIAL |</li>
+<li><strong>Не проверено:</strong> полный код <code>jupyter/execution_service/e2b_backend.py</code>,
+  <code>plugins/loader/loading/*</code>, конкретные lock-free гарантии schema-registry,
+  реальные env-переменные.</li>
+</ul>
+<h3 id="04-entrypoints">04 — Entrypoints<a class="headerlink" href="#04-entrypoints" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 0 / 100 (clamped). Блокируют 2 P0 + 5 P1.</li>
+<li><strong>Verified strengths (12):</strong> CDC + Filewatcher admin guard (T-W1-05 RESOLVED);
+  GraphQL — gold standard principal/permissions; SOAP — partial parity; WS
+  handshake auth; WebhookSignatureMiddleware fail-closed; WS handshake auth
+  requirement (S172 M1.1); CDC DLQ-writer wiring (B-17 pattern);
+  capability-checked facade layer; SSE PII-streaming через facade; Wave 1.5
+  unified bridge; stream subscribers — happy path; WebhookSource parity.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001: SSE <code>/events/invoke</code> (<code>handler.py:188-246</code>) НЕ пробрасывает
+    <code>principal</code>/<code>permissions</code> в <code>dispatch_action_or_dsl</code> → bridge получает
+    defaults (<code>""</code>, <code>()</code>); 8 xfailed тестов в
+    <code>test_handler_auth_propagation.py</code> (RESIDUAL cycle-1 T-1.2 / cycle-2
+    T-W1-07).</li>
+<li>P0-002: MQ subscribers (<code>stream/subscribers.py:33-50</code> +
+    <code>invoker_subscribers.py:69-93</code>) <code>except Exception</code> → <code>logger.error</code> →
+    нет <code>msg.ack()</code> / <code>msg.nack()</code> / DLQ handoff. Faststream default =
+    infinite redelivery-loop. Tests mask: проверяют только
+    <code>logger.error.assert_called()</code>.</li>
+<li>P1-001: WS <code>/ws</code> и <code>/ws/invocations</code> authenticated, но не пробрасывают
+    principal/permissions в <code>dispatch_action_or_dsl</code> / <code>invoker.invoke</code>.</li>
+<li>P1-002: Inbound webhook (<code>webhook/handler.py:182-194</code>) — same.</li>
+<li>P1-003: Express (BotX) <code>router.py:198-217</code> — same.</li>
+<li>P1-004: gRPC <code>InvokerGRPCServicer.Invoke</code> + <code>auto_servicer.py:125-164</code> —
+    не принимают principal из metadata / mTLS peer.</li>
+<li>P1-005: GraphQL <code>schema.py:46-50</code> — 5 top-level <code>from src.backend.dsl</code>
+    imports (тест ожидает 4) — pre-existing test failure (стилистика).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | T-W1-05 (CDC+Filewatcher admin) | RESOLVED ✓ |
+  | T-W1-03 (MQ subscribers) | RESIDUAL (= DOMAIN-P0-002) |
+  | T-W1-07 (SSE principal) | RESIDUAL (= DOMAIN-P0-001) |
+  | T-1.2 (cycle-1 SSE/HITL auth) | RESIDUAL |
+  | T-1.3 (cycle-1 MQ DLQ data-loss) | RESIDUAL |</li>
+<li><strong>Не проверено:</strong> <code>entrypoints/mcp/</code> полностью, <code>entrypoints/api/**</code> (вне scope),
+  production-only smoke-test <code>mark_cdc_dlq_writer_wired</code>.</li>
+</ul>
+<h3 id="05-api">05 — API<a class="headerlink" href="#05-api" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 19 / 100. Блокируют 3 P0 + 3 P1.</li>
+<li><strong>Verified strengths (10):</strong> AuthRequiredMiddleware defense-in-depth,
+  22 admin_* endpoint-файла с <code>require_admin(...)</code>, CSRF/Rpa/PII/ai_tool
+  middlewares, ActionRouterBuilder declarative, schemas/BaseSchema, HitlService
+  async-first, login flow, ai_stream Depends(require_auth), 124 endpoint
+  tests passed (9 xfailed RAG PII / AgentMemory tenant scope DEFER),
+  21/21 mobile BFF tests passed.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001 RESIDUAL: HITL <code>hitl.py:24</code> router без Depends/auth guards —
+    только global auth (DeprecationWarning, cross-tenant data leak, op
+    integrity compromise).</li>
+<li>P0-002 RESIDUAL ESCALATED: <code>admin_cron.py:86-94</code> <code>_resolve_callable</code> —
+    Pydantic regex <code>^[\w.]+:[\w]+$</code> пускает <code>os:system</code>,
+    <code>subprocess:check_output</code> без whitelist → admin OPERATOR может
+    зарегистрировать arbitrary callable, RCE на cron tick.</li>
+<li>P0-003 RESIDUAL: <code>generator/setup.py:12-14</code> broken import
+    <code>src.backend.workflows.workflows_service</code> — модуль не существует
+    (<code>find src/backend/workflows</code> пусто, директория удалена в S168 W12 P2-7).
+    Тесты passes через <code>sys.modules</code> monkey-patch.</li>
+<li>P1-001 RESIDUAL: <code>admin_nats.py:63-75</code> <code>importlib.import_module</code>
+    bypasses layer-checker (entrypoints → infrastructure запрещён статически).</li>
+<li>P1-002 NEW: <code>generator/setup.py</code> целиком — dead code, только тесты.</li>
+<li>P1-003 NEW: <code>admin_cron.py:48-56</code> Pydantic regex — даже после RCE fix,
+    любая admin role может регистрировать arbitrary callable без
+    <code>_CRON_PUBLISHER</code> роли.</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | API-P0-001 (cycle-2) | RESIDUAL (= API-P0-001) |
+  | API-P0-003 (cycle-2) | RESIDUAL (= API-P0-003) |
+  | API-P0-004 (cycle-2) | RESIDUAL (= API-P0-001 HITL) |
+  | API-P0-005 (cycle-2 Mobile BFF) | MUTATED P0→P2 (security concern → dead code concern) |
+  | API-P1-010 (cycle-2) | ESCALATED → API-P0-002 |
+  | API-P1-001 (cycle-2 admin_nats) | RESIDUAL (= API-P1-001) |</li>
+<li><strong>Не проверено:</strong> cycle-1/cycle-2 markdown, <code>auth_selector</code>/<code>auth</code> dependencies
+  beyond verified subset.</li>
+</ul>
+<h3 id="06-dsl">06 — DSL<a class="headerlink" href="#06-dsl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 25.5 / 100 (cap 75 при P0/P1). Блокируют 3 P0 + 3 P1.</li>
+<li><strong>Verified strengths (6):</strong> T-1.4 multicast + redelivery RESOLVED (15/15);
+  EIP-маршрутизация 342/342; builders 510 passed, 1 failed
+  (test-fixture drift eventbus); layer checker 175/0; документация/naming;
+  XML-защита BPMN-импортёра (defusedxml).</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001 RESIDUAL: <code>scan_file.py:78-120</code> <code>except Exception</code> +
+    <code>on_threat='warn'</code> → exchange продолжается без AV скана
+    (default <code>'fail'</code> fail-closed, но при <code>'warn'</code> opt-in — fail-open).</li>
+<li>P0-002 RESIDUAL: <code>marshal/formats.py:139</code> fallback <code>ET.fromstring</code> при
+    отсутствии defusedxml → billion-laughs DoS (dead path в prod,
+    defusedxml 0.7.1 установлен).</li>
+<li>P0-003 RESIDUAL: <code>format_convert/data_formats.py:61-66</code>
+    <code>_xml_to_dict_stdlib()</code> → billion-laughs <strong>active vuln in fallback</strong>
+    (196608 chars confirmed); дублируется в <code>encodings.py:63-66</code> +
+    <code>specialized.py:61-64</code>.</li>
+<li>P1-001 NEW: <code>idempotency.py:47-48</code> <code>IdempotentConsumerProcessor</code>
+    Redis error → passes без dedup.</li>
+<li>P1-002 NEW: <code>windowed_dedup.py:131-134, 303-306</code> <code>WindowedDedupProcessor</code><ul>
+<li><code>WindowedCollectProcessor</code> — same fail-open pattern.</li>
+</ul>
+</li>
+<li>P1-003 NEW: <code>waf_check.py:97-103</code> <code>source_property='foo.bar'</code> —
+    читает body, не <code>body.foo.bar</code> (semantic bug, silent security miss).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | DSL-P0-001 (cycle-2 scan_file AV) | RESIDUAL |
+  | DSL-P0-002 (cycle-2 marshal XXE) | RESIDUAL (dead in prod) |
+  | DSL-P0-003 (cycle-2 format_convert) | RESIDUAL + active in fallback |
+  | DSL-P1-001..010 (cycle-2) | частично verified (3 candidates найдены) |
+  | DSL-P2-001 (cycle-2) | NEW расширяет (XML helpers 3-way duplication) |
+  | DSL-P3-001 (cycle-2) | verified в §4.2 DSL-P3-001 |</li>
+<li><strong>Не проверено:</strong> <code>dsl/workflow/</code> compiler-логика полностью, <code>dsl/agents/</code>,
+  <code>rag*</code> processors, <code>rpa/</code>, <code>ai/</code>, <code>telegram/*</code> (бизнес-callable methods).</li>
+</ul>
+<h3 id="07-workflow">07 — Workflow<a class="headerlink" href="#07-workflow" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 0 / 100 (floor). Блокируют 5 P0 + 3 P1.</li>
+<li><strong>Verified strengths (17):</strong> WorkflowDeclaration Pydantic v2 schema,
+  WorkflowBuilder fluent + 6 mixins, SagaBuilder + compensate_map validator,
+  ActivityDeclaration capability tuple, compile_workflow dynamic Temporal
+  class generation (B-15 fix), WorkflowCompilerRegistry, TemporalBackend
+  Protocol 1:1, WorkflowHandle run_id валидация, await_completion typed
+  mapping, DSLStepExecutor + DurableWorkflowRunner, CompensatingDriverWorker,
+  YAML round-trip safe-only, BPMN importer XXE-safe, WorkflowLauncher
+  SemVer resolution, WorkflowVersionRegistry strict-mode, HITL signal-store
+  Redis, WorkflowAuditSink + cancel audit emit, Saga runner interrupt-safe.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001: <code>WorkflowFlags</code> docstring обещает "default-OFF" для 4 флагов,
+    реальный default = <code>True</code> (config lie → silent operator surprise).</li>
+<li>P0-002: 4 процессора без <code>@processor</code> декоратора
+    (<code>workflow_convert.py</code>, <code>workflow_subprocess.py</code>,
+    <code>best_practices/claim_check.py</code>, <code>best_practices/continue_as_new.py</code>) —
+    YAML/builder <code>.workflow_*()</code> ломаются.</li>
+<li>P0-003: <code>ActivityBridge.decorate()</code> нигде не вызывается → Temporal
+    Worker <code>register_activity</code> упадёт с <code>AttributeError</code>.</li>
+<li>P0-004: <code>TemporalWorkerPool</code> определён, но нигде не инстанцируется
+    в production (только type hints). Temporal-based path полностью сломан.</li>
+<li>P0-005: <code>cancel_workflow</code> пишет только в <code>result_property</code>,
+    <code>invoke_workflow(mode=sync)</code> пишет и в body, и в property —
+    inconsistent sync semantics.</li>
+<li>P1-001: <code>invoke_workflow.py:143, 156</code> bare <code>except Exception</code> —
+    swallowing версионных ошибок без лога.</li>
+<li>P1-002: <code>cancel_workflow.py:146-148</code> <code>WorkflowHandle(workflow_id=wf_id, run_id=wf_id)</code> —
+    Temporal различает workflow_id и run_id.</li>
+<li>P1-003: <code>WorkflowHandle</code> Protocol vs Temporal handle semantics —
+    cross-layer coupling размыт.</li>
+<li><strong>Cycle-1/2 residuals:</strong> cycle-2 T-W1-02..04, T-W1-06..07, T-W2-01..04,
+  T-W3-01, T-W4-01 — все НЕ ПРОВЕРЕНЫ (cycle-2 markdown запрещён); из
+  контекста BASELINE: T-W3-01 tenacity library replacement RESOLVED
+  (10-dependencies подтверждает).</li>
+<li><strong>Не проверено:</strong> production runtime Temporal worker (нет live), workflow
+  dynamic semantics, specific async contexts.</li>
+</ul>
+<h3 id="08-agents">08 — Agents<a class="headerlink" href="#08-agents" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 20 / 100 (risk-adjusted). Блокируют 3 P0 + 2 P1.</li>
+<li><strong>Verified strengths (8):</strong> T-1.5 policy_mixin + gateway_adapter RESOLVED;
+  agent policy tests 5/5; agent graph tool filtering fail-closed by default;
+  process isolation default; agent security detector tests 29/29; agent DSL
+  structural tests 39/39; agent registry TOML parsing; <code>build_and_run_agent</code>
+  ai_gateway_enforce=True preflight.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001: <code>services/ai/ai_agent/__init__.py:109-111</code> <code>get_ai_agent_service()</code>
+    безусловно raises <code>NotImplementedError</code>, но зарегистрирован как
+    <code>"ai"</code> service и используется для <code>ai.search_web</code>, <code>ai.parse_webpage</code>,
+    <code>ai.chat</code>, <code>ai.run_agent</code> → runtime fail.</li>
+<li>P0-002: <code>agent_graph.py:307-319,327,335</code> <code>AGENT_TOOL_POLICY_FAIL_OPEN=true</code>
+    deliberate fail-open security escape hatch (test explicitly proves).</li>
+<li>P0-003: <code>ai_graph.py:180-196</code> <code>get_ai_gateway()</code> resolved but
+    not passed to <code>build_chat_model</code>; line 199 passes independent
+    <code>gateway</code> argument → split composition path.</li>
+<li>P1-001: <code>ai_graph.py:220-221</code> <code>create_react_agent(max_iterations=10)</code> —
+    <code>build_and_run_agent</code> не имеет <code>max_iterations</code> параметра (API mismatch,
+    skipped live LangGraph test masks).</li>
+<li>P1-002: <code>agent_sandbox.py:137-138</code> in-process sandbox audit emission
+    catches every exception and silently <code>pass</code>es (security observability gap).</li>
+<li><strong>Cycle-1/2 residuals:</strong> T-1.5 verified RESOLVED; P0-003..006, P1-001..004,
+  P2-001..002, P3-001, P4-001 — exact prior evidence не проверено (no cycle-2
+  markdown); current code does independently expose new blockers above.</li>
+<li><strong>Не проверено:</strong> dependency license/maintenance metrics, LOC deltas for
+  library replacement, live LangGraph runtime, exact cycle-2 finding text.</li>
+</ul>
+<h3 id="09-rag">09 — RAG<a class="headerlink" href="#09-rag" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 24 / 100. Блокируют 4 P0 + 2 P1.</li>
+<li><strong>Verified strengths (14):</strong> <code>rag_service/__init__.py</code> корректный
+  composition-root pattern; RAGService (4 mixin'а, 13 методов); tenant
+  isolation (S2.6); embedding provenance (B3.5); source attribution (B3.3);
+  ThreeTierRagCache facade; PII retrieval-mask opt-in; adaptive RAG
+  strategy selection; EIP/Camel-like DSL integration; API via ActionRouterBuilder;
+  RAGAS eval pipeline; ingest state store; chunker fingerprint;
+  EmbeddingVectorCache via cachetools.TTLCache.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001: <code>rag_ingest_service.py:207-226</code> <code>_maybe_mask_pii</code> ловит только
+    <code>Exception</code>, но <code>spacy.cli.download</code> → <code>SystemExit(1)</code> (BaseException)
+    → bypasses catch → production 500 на каждом ingest при отсутствии
+    <code>ru_core_news_lg</code>.</li>
+<li>P0-002: <code>rag_cache_prewarmer.py:69,73</code> вызывает <code>self._rag.query(...)</code>,
+    но <code>RAGService</code> <strong>не имеет метода <code>.query()</code></strong> → runtime <code>AttributeError</code>
+    → swallowed → <code>loaded=0</code> в production pre-warm.</li>
+<li>P0-003: <code>rag_service/__init__.py:60-72</code> <code>get_rag_service</code> — wrapped-function
+    fallback никогда не вызывается decorator'ом (decorator signature
+    <code>app_state_singleton(attr, factory=)</code>); <code>InMemoryVectorStore</code> import —
+    модуль НЕ существует.</li>
+<li>P0-004: <code>tests/e2e/test_multimodal_rag_e2e.py:255-340</code> — 2/3 E2E-тестов
+    FAILING (image/audio ingest без <code>tenant_id</code>, search с <code>tenant_id="e2e"</code>
+    → filter mismatch → 0 hits). Pre-existing, не cycle-3 regression.</li>
+<li>P1-001: <code>rag_query_stats.py:78-85</code> byte/str lookup — проверка типа
+    первого ключа, не текущего → edge-case silent data-loss.</li>
+<li>P1-002: <code>rag_ingest_service.py:118-140</code> <code>_run</code> loop — <code>except Exception</code>
+    не ловит BaseException из <code>_maybe_mask_pii</code> → batch-ingest data-loss.</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | Cycle-2 RAG-P0-001 (PII fail-open) | VERIFIED RESIDUAL (= RAG-P0-001) |
+  | Cycle-2 RAG-P0-002 (Prewarmer runtime) | VERIFIED RESIDUAL (= RAG-P0-002) |
+  | Cycle-2 T-W4-01 (text-RAG E2E) | VERIFIED RESIDUAL (= RAG-P4-001) |
+  | Cycle-1 T-4.1 (text-RAG E2E) | VERIFIED RESIDUAL (= RAG-P4-001) |
+  | Cycle-2 P2-001 (chunker dead code) | MUTATED → RAG-P3-001 |
+  | Cycle-2 P1-001 (layer violation) | MUTATED → no violation |</li>
+<li><strong>Не проверено:</strong> <code>services/ai/rag/multimodal/</code> internals (только контекст для E2E),
+  <code>services/ai/rag/{classifier,dense_retriever,...}</code>, agent layer, prod load.</li>
+</ul>
+<h3 id="10-business-logic-extensions">10 — Business-logic (extensions/)<a class="headerlink" href="#10-business-logic-extensions" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 79 / 100 (raw 78.8). Блокируют 1 P0 + 2 P1.</li>
+<li><strong>Verified strengths (7):</strong> T-W1-08 credit scoring fail-closed RESOLVED
+  (3/3 PASSED, full unit suite 13/13 PASSED); layer discipline (0 hits
+  <code>from src.backend.{infrastructure,services,entrypoints}</code> в extensions/);
+  plugin lifecycle hooks (35 tests PASSED); schemas-only extensions корректны;
+  Pydantic валидация domain-моделей (4/4 PASSED); OSINT domain структура
+  валидна (15/17 PASSED); banking helpers в core доступны.</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001: <code>src/backend/plugins/composition/workflow_setup.py:76-82</code> —
+    dead saga imports (<code>extensions.core_entities.orders.workflows.orders_saga</code>,
+    <code>extensions.credit_pipeline.workflows.payments_saga</code>) — модули
+    отсутствуют. Cross-scope blocker: cycle-2 P0-002 MUTATED.</li>
+<li>P1-001: <code>extensions/osint_agent/functions/osint_workflow.py:306-313, 333-334</code>
+    OSINT fail-OPEN на LLM-down — возвращает prompt template как "report"
+    (banking-context risk, нет <code>data_source</code> маркера).</li>
+<li>P1-002: <code>core/config/features/plugins.py:41-52</code> <code>credit_pipeline_v2</code>
+    default=True противоречит description "default-OFF" и test-assertion
+    (блокирует <code>test_credit_pipeline_v2_flag.py</code>).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | T-1.1 composition root | VERIFIED OK в extensions scope (НЕ воспроизводится) |
+  | T-2.1 reverse-layer cleanup | VERIFIED в extensions |
+  | T-W1-08 credit scoring fail-closed | <strong>VERIFIED RESOLVED</strong> |
+  | P0-002 (cycle-2 dead saga imports) | MUTATED → BL-P0-001 |
+  | P0-004 (cycle-2 OSINT fail-OPEN) | RESIDUAL → BL-P1-001 |</li>
+<li><strong>Не проверено:</strong> src/backend/** (вне scope), workflow runtime semantics
+  (LiteTemporalBackend / Temporal), 5 pre-existing failures в
+  <code>test_gateway_pipeline_mixin.py</code>.</li>
+</ul>
+<h3 id="11-dependencies">11 — Dependencies<a class="headerlink" href="#11-dependencies" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 35 / 100. Блокируют 3 P0 + 2 P1.</li>
+<li><strong>Verified strengths (4):</strong> uv.lock + resolver (680 packages); 27+
+  layer-aware extras; fail-closed security allowlist pipeline (35 active IDs,
+  <code>make audit-deps</code> dynamic read); test-time runtime verification (51 passed).</li>
+<li><strong>Blockers:</strong></li>
+<li>P0-001 RESIDUAL: 8 stale CVE IDs в active allowlist (installed ≥
+    fix-version): <code>PYSEC-2026-161</code> (starlette 1.3.1 ≥ 1.0.1),
+    <code>CVE-2026-46645</code> (sqladmin 0.30.0 ≥ 0.25.1), <code>CVE-2026-45739</code>
+    (strawberry-graphql 0.323.2 ≥ 0.315.4), <code>GHSA-mv93-w799-cj2w</code>
+    (gitpython 3.1.58 ≥ 3.1.50), <code>PYSEC-2026-142/141</code> (urllib3 2.7.0 ≥ 2.7.0),
+    <code>CVE-2026-45409</code> (idna 3.18 ≥ 3.15), <code>PYSEC-2026-87</code> (lxml 6.1.1 ≥ 6.1.0).</li>
+<li>P0-002 RESIDUAL: <code>pyproject.toml:137</code> <code>streamlit&gt;=1.58.0</code> без upper bound
+    (только это место в core deps).</li>
+<li>P0-003 RESIDUAL: 4-way CVE drift между 4 enforcement точками —
+    Makefile (35), GitHub workflow (2), GitLab CI (1), <code>pip_audit_gate.py</code>
+    IGNORED_VULNS (1).</li>
+<li>P1-001: <code>deptry</code> и <code>creosote</code> НЕ вызываются ни в одном
+    <code>.github/workflows/*.yml</code> — drift в <code>testkit/</code> (moto, boto3 — DEP001)
+    и <code>tools/</code> (clickhouse_connect — DEP001) не ловится в CI.</li>
+<li>P1-002: <code>pip_audit_gate.py:18-21</code> stale comments —
+    <code>PYSEC-2026-161 (starlette) FIXED in s30/w1</code> (false: всё ещё active),
+    <code>CVE-2025-69872 (diskcache) REMOVED in s170</code> (false: diskcache 5.6.3
+    всё ещё installed, JSONDisk cache не существует).</li>
+<li><strong>Cycle-1/2 residuals:</strong>
+  | ID | Статус |
+  |---|---|
+  | T-W3-01 (tenacity) | RESOLVED ✓ (tenacity 9.0.0+ pinned, 7+ import sites) |
+  | P0-001 (cycle-2 4-way CVE drift + 9 CVE fixed) | RESIDUAL (= DEPS-P0-001+P0-003) |
+  | P0-002 (cycle-2 hardcoded IGNORED_VULNS) | RESIDUAL (= DEPS-P1-002) |
+  | P0-004 (cycle-2 streamlit no upper) | RESIDUAL (= DEPS-P0-002) |</li>
+<li><strong>Не проверено:</strong> online <code>pip-audit</code> (PyPI JSON API timeout — network restricted);
+  CycloneDX SBOM; cosign подписи; trivy/gitleaks/OWASP ZAP.</li>
+</ul>
+<h3 id="12-settings-environment">12 — Settings-Environment<a class="headerlink" href="#12-settings-environment" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Readiness:</strong> 65 / 100 (raw 60 + 5 strengths). 0 NEW P0/P1.</li>
+<li><strong>Verified strengths (14):</strong> STR-01 Granian CLI эмитит <code>--shutdown-timeout N</code>
+  (cycle-2 P0-001 RESIDUAL FIXED); STR-02 Granian singleton runtime; STR-03
+  multi-source loader; STR-04 fail-closed NotImplementedError; STR-05 debug_mode
+  fail-closed; STR-06 hot-reload watcher; STR-07 Vault/Consul fail-silent; STR-08
+  k8s+Helm resource limits; STR-09 ConfigValidator severity CRITICAL/WARNING;
+  STR-10 35 active IDs; STR-11 438 settings tests passed; STR-12 granian_runner
+  dry-run; STR-13 credit_pipeline fail-closed; STR-14 BaseSettingsWithLoader
+  <code>extra="forbid"</code>.</li>
+<li><strong>Blockers (все RESIDUAL cycle-2):</strong></li>
+<li>P0 RESIDUAL: compose без CPU/memory limits (5 compose-файлов, 0
+    <code>deploy.resources.limits</code>, asymmetry с k8s+helm).</li>
+<li>P0 RESIDUAL: hardcoded <code>task_registry.shutdown_all(timeout=10)</code> в
+    <code>shutdown.py:199</code> (k8s grace budget 30−15=15s, hardcode съедает 2/3).</li>
+<li>P0 MUTATED: Granian CLI flag (cycle-2 P0-001) — <strong>FIXED</strong> (6/6 tests).</li>
+<li>P0 MUTATED: duplicate shutdown-timeout (cycle-2 P0-002) —
+    PARTIAL (семантический dup остаётся, runtime-эффект отсутствует,
+    uvicorn/granian mutually exclusive).</li>
+<li>P1-001: Duplicate Granian config surface (<code>app_base.py:72-163</code> ↔
+    <code>granian_tuning.py:43-225</code>), два runtime paths.</li>
+<li>P1-002: <code>tools/config_audit.py:36</code> сканирует несуществующий
+    <code>src/core/config/</code> вместо <code>src/backend/core/config/</code> — audit tool
+    полностью нерабочий (pre-existing).</li>
+<li>P2-001: Docstring hardcode <code>timeout=10</code> в <code>task_registry.py:17</code>.</li>
+<li>P2-002: Bare <code>except Exception</code> в feature-flag lookup <code>granian_tuning.py:174</code>.</li>
+<li>P2-003, P2-004: pre-existing test failures (НЕ cycle-3 swarm).</li>
+<li><strong>Cycle-1/2 residuals:</strong> cycle-2 P0-001 (Granian CLI flag) MUTATED→FIXED;
+  cycle-2 P0-002 (duplicate shutdown-timeout) MUTATED→PARTIAL;
+  cycle-2 P0-003 (compose limits) RESIDUAL; cycle-2 P0-004 (hardcoded
+  timeout) RESIDUAL.</li>
+<li><strong>Не проверено:</strong> <code>.env</code>, <code>.env.*</code>, <code>secrets/**</code> (запрещены AGENTS.md),
+  cycle-1/cycle-2 markdown, полный код scaling/* (только сигнатуры).</li>
+</ul>
+<hr />
+<h2 id="3-findings-p0p4">3. Нормализованный реестр findings P0→P4<a class="headerlink" href="#3-findings-p0p4" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Конвенция.</strong> Глобальный ключ: <code>&lt;domain&gt;:&lt;original-id&gt;</code>. Source path/line
+и evidence взяты из соответствующего phase-1 отчёта. Cross-domain
+corroboration: одна и та же root cause упомянута в нескольких доменах —
+собраны источники, но <strong>не дублированы</strong> в общем счётчике.</p>
+</blockquote>
+<h3 id="31-p0-security-data-loss-race-fail-open">3.1 P0 — security / data-loss / race / fail-open<a class="headerlink" href="#31-p0-security-data-loss-race-fail-open" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Global key</th>
+<th>Original ID (per domain)</th>
+<th>Original path:line</th>
+<th>Status</th>
+<th>Cross-domain corroboration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>security:DOMAIN-P0-001</strong></td>
+<td>security:DOMAIN-P0-001</td>
+<td><code>services/agent_security/facade.py:121-133</code> + <code>core/ai/security/agent_security.py:572-585</code></td>
+<td>RESIDUAL cycle-1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>security:DOMAIN-P0-002</strong></td>
+<td>security:DOMAIN-P0-002</td>
+<td><code>dsl/engine/processors/security.py:52,55-89</code></td>
+<td>NEW (cycle-2 fix T-W1-01 закрыл только test, не runtime)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>security:DOMAIN-P0-003</strong></td>
+<td>security:DOMAIN-P0-003</td>
+<td><code>core/security/capabilities/gate/audit_mixin.py:88-99</code></td>
+<td>NEW (test-masking, см. TM-3)</td>
+<td>agents (audit data-loss parallel observation, DOMAIN-P1-002 in-process sandbox <code>pass</code>)</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P0-001</strong></td>
+<td>services:DOMAIN-P0-001</td>
+<td><code>services/tenancy/facade.py:116</code></td>
+<td>NEW</td>
+<td>entrypoints (test-masking TM-2 cycle-2)</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P0-002</strong></td>
+<td>services:DOMAIN-P0-002</td>
+<td><code>services/admin/audit.py:60-62</code> + composition root отсутствует</td>
+<td>NEW</td>
+<td>api (admin endpoints, security observability)</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P0-003</strong></td>
+<td>services:DOMAIN-P0-003</td>
+<td><code>services/audit/clickhouse_audit_service/service.py:222-223</code> + composition root</td>
+<td>NEW</td>
+<td>infrastructure (B-17 cycle 37 CDC DLQ-wiring pattern — model for fix); workflow (T-W1-04 RELATED)</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P0-004</strong></td>
+<td>services:DOMAIN-P0-004</td>
+<td><code>services/pii/facade.py:67-71, 96-101</code></td>
+<td>NEW (fail-open sensitive data)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P0-005</strong></td>
+<td>services:DOMAIN-P0-005</td>
+<td><code>services/admin/api.py:97-102</code></td>
+<td>NEW (fail-open)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P0-001</strong></td>
+<td>entrypoints:DOMAIN-P0-001</td>
+<td><code>entrypoints/sse/handler.py:188-246</code></td>
+<td>RESIDUAL cycle-1/cycle-2</td>
+<td>security (AuthValidateProcessor fails closed — different mechanism, same effect: principal not propagated)</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P0-002</strong></td>
+<td>entrypoints:DOMAIN-P0-002</td>
+<td><code>entrypoints/stream/subscribers.py:33-50</code> + <code>invoker_subscribers.py:69-93</code></td>
+<td>RESIDUAL cycle-2 (T-W1-03)</td>
+<td>infrastructure (B-17 DLQ-writer guard pattern для MQ); test-masking TM-1 cycle-2</td>
+</tr>
+<tr>
+<td><strong>api:API-P0-001</strong></td>
+<td>api:API-P0-001</td>
+<td><code>entrypoints/api/v1/endpoints/hitl.py:24</code></td>
+<td>RESIDUAL cycle-2 (API-P0-004)</td>
+<td>entrypoints (SSE/HITL auth same root cause family)</td>
+</tr>
+<tr>
+<td><strong>api:API-P0-002</strong></td>
+<td>api:API-P0-002</td>
+<td><code>entrypoints/api/v1/endpoints/admin_cron.py:86-94</code></td>
+<td>RESIDUAL cycle-2 ESCALATED P1→P0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>api:API-P0-003</strong></td>
+<td>api:API-P0-003</td>
+<td><code>entrypoints/api/generator/setup.py:12-14</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P0-001</strong></td>
+<td>dsl:DSL-P0-001</td>
+<td><code>dsl/engine/processors/scan_file.py:78-120</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P0-002</strong></td>
+<td>dsl:DSL-P0-002</td>
+<td><code>dsl/engine/processors/eip/marshal/formats.py:139</code></td>
+<td>RESIDUAL cycle-2 (dead path in prod)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P0-003</strong></td>
+<td>dsl:DSL-P0-003</td>
+<td><code>dsl/engine/processors/format_convert/data_formats.py:63</code> (+ duplicates)</td>
+<td>RESIDUAL cycle-2 (active vuln in fallback)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P0-001</strong></td>
+<td>workflow:DOMAIN-WF-P0-001</td>
+<td><code>core/config/features/workflow.py:32-72</code></td>
+<td>NEW (config lie)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P0-002</strong></td>
+<td>workflow:DOMAIN-WF-P0-002</td>
+<td><code>dsl/engine/processors/workflow/{workflow_convert.py:23, workflow_subprocess.py:56, best_practices/claim_check.py:43, best_practices/continue_as_new.py:29}</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P0-003</strong></td>
+<td>workflow:DOMAIN-WF-P0-003</td>
+<td><code>dsl/workflow/compiler/activity_bridge.py:288-305</code></td>
+<td>NEW (Temporal wiring broken)</td>
+<td>workflow:DOMAIN-WF-P0-004 (TemporalWorkerPool never instantiated — same root cause family); test-masking TM-4 cycle-2</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P0-004</strong></td>
+<td>workflow:DOMAIN-WF-P0-004</td>
+<td><code>infrastructure/workflow/temporal_client.py:227-321</code></td>
+<td>NEW</td>
+<td>workflow:DOMAIN-WF-P0-003</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P0-005</strong></td>
+<td>workflow:DOMAIN-WF-P0-005</td>
+<td><code>dsl/engine/processors/cancel_workflow.py:171-174</code> vs <code>invoke_workflow.py:213-214</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>agents:DOMAIN-P0-001</strong></td>
+<td>agents:DOMAIN-P0-001</td>
+<td><code>services/ai/ai_agent/__init__.py:109-111</code></td>
+<td>NEW (composition root gap)</td>
+<td>workflow (T-W1-04 RELATED pattern)</td>
+</tr>
+<tr>
+<td><strong>agents:DOMAIN-P0-002</strong></td>
+<td>agents:DOMAIN-P0-002</td>
+<td><code>dsl/engine/processors/agent_dsl/agent_graph.py:307-319,327,335</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>agents:DOMAIN-P0-003</strong></td>
+<td>agents:DOMAIN-P0-003</td>
+<td><code>services/ai/ai_graph.py:180-196</code></td>
+<td>NEW (gateway split)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P0-001</strong></td>
+<td>rag:RAG-P0-001</td>
+<td><code>services/ai/rag_ingest_service.py:207-226</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>rag:RAG-P1-002 (BaseException bypass cascade)</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P0-002</strong></td>
+<td>rag:RAG-P0-002</td>
+<td><code>services/ai/rag_cache_prewarmer.py:69,73</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P0-003</strong></td>
+<td>rag:RAG-P0-003</td>
+<td><code>services/ai/rag_service/__init__.py:60-72</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P0-004</strong></td>
+<td>rag:RAG-P0-004</td>
+<td><code>tests/e2e/test_multimodal_rag_e2e.py:255-340</code></td>
+<td>PRE-EXISTING (2/3 failing)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>business-logic:BL-P0-001</strong></td>
+<td>business-logic:BL-P0-001</td>
+<td><code>src/backend/plugins/composition/workflow_setup.py:76-82</code></td>
+<td>RESIDUAL cycle-2 MUTATED (dead imports в src + модули отсутствуют в extensions)</td>
+<td>workflow (related saga DSL gap)</td>
+</tr>
+<tr>
+<td><strong>dependencies:DEPS-P0-001</strong></td>
+<td>dependencies:DEPS-P0-001</td>
+<td><code>.security/pip-audit-allowlist.txt:65,67,69,71,74,76,79</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dependencies:DEPS-P0-002</strong></td>
+<td>dependencies:DEPS-P0-002</td>
+<td><code>pyproject.toml:137</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dependencies:DEPS-P0-003</strong></td>
+<td>dependencies:DEPS-P0-003</td>
+<td><code>.github/workflows/security.yml</code> vs <code>.gitlab/ci/.gitlab-ci.yml</code> vs <code>tools/pip_audit_gate.py</code> vs <code>make/security.mk</code></td>
+<td>RESIDUAL cycle-2 (4-way drift)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P0-001</strong></td>
+<td>settings:DOMAIN-P0-001</td>
+<td><code>ops/compose/docker-compose*.yml</code> (5 файлов)</td>
+<td>RESIDUAL cycle-2</td>
+<td>settings:DOMAIN-P4-001 (same root, downgraded для dev/staging)</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P0-002</strong></td>
+<td>settings:DOMAIN-P0-002</td>
+<td><code>src/backend/plugins/composition/lifecycle/shutdown.py:199</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>settings:DOMAIN-P2-001 (duplicate hardcode в docstring)</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P0-003</strong></td>
+<td>settings:DOMAIN-P0-003</td>
+<td><code>src/backend/core/scaling/granian_tuning.py:222-223</code></td>
+<td>RESIDUAL cycle-2 → <strong>FIXED</strong> (cycle 3)</td>
+<td>settings:DOMAIN-P0-004 (related)</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P0-004</strong></td>
+<td>settings:DOMAIN-P0-004</td>
+<td><code>app_base.py:115</code> + <code>granian_tuning.py:125</code></td>
+<td>RESIDUAL cycle-2 → MUTATED PARTIAL</td>
+<td>settings:DOMAIN-P1-001 (overlap with Granian config surface)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total P0:</strong> 36 (incl. settings 4 RESIDUAL+2 mutated). Домен <code>infrastructure</code> — 0 P0.</p>
+<h3 id="32-p1-architecture-layers-test-infra">3.2 P1 — architecture / layers / test-infra<a class="headerlink" href="#32-p1-architecture-layers-test-infra" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Global key</th>
+<th>Original ID</th>
+<th>Path:line</th>
+<th>Status</th>
+<th>Cross-domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>infrastructure:01-P1-NEW-001</strong></td>
+<td>infrastructure:01-P1-NEW-001</td>
+<td><code>tests/unit/infrastructure/sinks/conftest.py:1-28</code> + 9 sinks + 3 dlq writers</td>
+<td>NEW</td>
+<td>(test infra gap, единственный P1 в infra)</td>
+</tr>
+<tr>
+<td><strong>security:DOMAIN-P1-001</strong></td>
+<td>security:DOMAIN-P1-001</td>
+<td><code>services/{security,authorization}/*.py</code> + <code>services/auth/ad_directory_client/client.py</code> (lazy imports infrastructure)</td>
+<td>NEW (informational, layer-checker permits)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>security:DOMAIN-P1-002</strong></td>
+<td>security:DOMAIN-P1-002</td>
+<td><code>entrypoints/{middlewares/auth_required.py:177, webhook/handler.py:38, api/v1/endpoints/{ai_stream:27, langmem_admin:14, ai_costs:18}}.py</code></td>
+<td>RESIDUAL cycle-1 (DOMAIN-P0-002)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P1-001</strong></td>
+<td>services:DOMAIN-P1-001</td>
+<td><code>services/ops/data_quality/{__init__.py, apply_mixin.py, check_mixin.py, schema_mixin.py, rule_mgmt_mixin.py}</code></td>
+<td>NEW (dataclass 5-way duplication)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P1-002</strong></td>
+<td>services:DOMAIN-P1-002</td>
+<td><code>services/ops/data_quality/check_mixin.py:80-160</code> vs <code>apply_mixin.py:370-401</code></td>
+<td>NEW (check vs remediate inconsistency)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P1-003</strong></td>
+<td>services:DOMAIN-P1-003</td>
+<td><code>src/backend/plugins/composition/service_setup.py:202</code>, <code>src/backend/dsl/commands/setup/registers_domains.py:70</code>, <code>src/backend/entrypoints/api/v1/endpoints/files.py:20</code></td>
+<td>NEW (3 callers из <code>services.io.files</code> shim)</td>
+<td>business-logic:BL-P2-005 (related scaffold)</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P1-004</strong></td>
+<td>services:DOMAIN-P1-004</td>
+<td><code>services/scheduler/cron_dashboard_service.py:110-137</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P1-001</strong></td>
+<td>entrypoints:DOMAIN-P1-001</td>
+<td><code>entrypoints/websocket/{ws_handler.py:286-294, ws_invocations.py:146-158}</code></td>
+<td>NEW (principal/permissions parity WS)</td>
+<td>entrypoints:DOMAIN-P1-002..004 (parity pattern across transports)</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P1-002</strong></td>
+<td>entrypoints:DOMAIN-P1-002</td>
+<td><code>entrypoints/webhook/handler.py:182-194</code></td>
+<td>NEW (parity webhook)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P1-003</strong></td>
+<td>entrypoints:DOMAIN-P1-003</td>
+<td><code>entrypoints/express/router.py:198-217</code></td>
+<td>NEW (parity Express)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P1-004</strong></td>
+<td>entrypoints:DOMAIN-P1-004</td>
+<td><code>entrypoints/grpc/grpc_server/invoker.py:105-124</code> + <code>grpc/auto_servicer.py:125-164</code></td>
+<td>NEW (parity gRPC)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>entrypoints:DOMAIN-P1-005</strong></td>
+<td>entrypoints:DOMAIN-P1-005</td>
+<td><code>entrypoints/graphql/schema.py:46-50</code></td>
+<td>NEW (5 imports vs expected 4)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>api:API-P1-001</strong></td>
+<td>api:API-P1-001</td>
+<td><code>entrypoints/api/v1/endpoints/admin_nats.py:63-75</code></td>
+<td>RESIDUAL cycle-2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>api:API-P1-002</strong></td>
+<td>api:API-P1-002</td>
+<td><code>entrypoints/api/generator/setup.py</code> целиком</td>
+<td>NEW (dead code)</td>
+<td>api:API-P0-003 (related broken import)</td>
+</tr>
+<tr>
+<td><strong>api:API-P1-003</strong></td>
+<td>api:API-P1-003</td>
+<td><code>entrypoints/api/v1/endpoints/admin_cron.py:48-56</code></td>
+<td>NEW (whitelist отсутствует)</td>
+<td>api:API-P0-002 (same admin_cron scope)</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P1-001</strong></td>
+<td>dsl:DSL-P1-001</td>
+<td><code>dsl/engine/processors/eip/idempotency.py:47-48</code></td>
+<td>NEW (fail-open idempotency)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P1-002</strong></td>
+<td>dsl:DSL-P1-002</td>
+<td><code>dsl/engine/processors/eip/windowed_dedup.py:131-134, 303-306</code></td>
+<td>NEW (fail-open dedup)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P1-003</strong></td>
+<td>dsl:DSL-P1-003</td>
+<td><code>dsl/engine/processors/waf_check.py:97-103</code></td>
+<td>NEW (semantic bug)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P1-001</strong></td>
+<td>workflow:DOMAIN-WF-P1-001</td>
+<td><code>dsl/engine/processors/invoke_workflow.py:143, 156</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P1-002</strong></td>
+<td>workflow:DOMAIN-WF-P1-002</td>
+<td><code>dsl/engine/processors/cancel_workflow.py:146-148</code></td>
+<td>NEW</td>
+<td>workflow:DOMAIN-WF-P1-003 (WorkflowHandle semantics)</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P1-003</strong></td>
+<td>workflow:DOMAIN-WF-P1-003</td>
+<td><code>core/workflow/backend.py:WorkflowHandle</code></td>
+<td>NEW (Protocol vs Temporal semantics)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>agents:DOMAIN-P1-001</strong></td>
+<td>agents:DOMAIN-P1-001</td>
+<td><code>services/ai/ai_graph.py:220-221</code></td>
+<td>NEW (API mismatch + test-masking)</td>
+<td>test-masking TM-5 cycle-2</td>
+</tr>
+<tr>
+<td><strong>agents:DOMAIN-P1-002</strong></td>
+<td>agents:DOMAIN-P1-002</td>
+<td><code>services/ai/agent_sandbox.py:137-138</code></td>
+<td>NEW (in-process audit <code>pass</code>)</td>
+<td>security:DOMAIN-P0-003 (parallel <code>emit_capability_check</code> not awaited)</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P1-001</strong></td>
+<td>rag:RAG-P1-001</td>
+<td><code>services/ai/rag_query_stats.py:78-85</code></td>
+<td>NEW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P1-002</strong></td>
+<td>rag:RAG-P1-002</td>
+<td><code>services/ai/rag_ingest_service.py:118-140</code></td>
+<td>NEW (BaseException bypass cascade)</td>
+<td>rag:RAG-P0-001 (cascade)</td>
+</tr>
+<tr>
+<td><strong>business-logic:BL-P1-001</strong></td>
+<td>business-logic:BL-P1-001</td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:306-313, 333-334</code></td>
+<td>RESIDUAL cycle-2 (P0-004)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>business-logic:BL-P1-002</strong></td>
+<td>business-logic:BL-P1-002</td>
+<td><code>src/backend/core/config/features/plugins.py:41-52</code></td>
+<td>NEW (default vs description drift)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dependencies:DEPS-P1-001</strong></td>
+<td>dependencies:DEPS-P1-001</td>
+<td><code>tools/checks/check_supply_chain.py:1-216</code> + workflows</td>
+<td>NEW (deptry/creosote не в CI)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>dependencies:DEPS-P1-002</strong></td>
+<td>dependencies:DEPS-P1-002</td>
+<td><code>tools/pip_audit_gate.py:18-21</code></td>
+<td>RESIDUAL cycle-2 (stale comments)</td>
+<td>dependencies:DEPS-P0-003 (same family 4-way drift)</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P1-001</strong></td>
+<td>settings:DOMAIN-P1-001</td>
+<td><code>app_base.py:72-163</code> ↔ <code>granian_tuning.py:43-225</code></td>
+<td>NEW (Gran config surface dup)</td>
+<td>settings:DOMAIN-P0-004 (related)</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P1-002</strong></td>
+<td>settings:DOMAIN-P1-002</td>
+<td><code>tools/config_audit.py:36</code></td>
+<td>NEW (audit tool scans wrong path)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total P1:</strong> 30.</p>
+<h3 id="33-p2-dead-code-stubs-minor-security-hygiene">3.3 P2 — dead code / stubs / minor security hygiene<a class="headerlink" href="#33-p2-dead-code-stubs-minor-security-hygiene" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Counts</th>
+<th>Notable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>infrastructure</td>
+<td>1</td>
+<td>compensating_driver.py:118 dead placeholder</td>
+</tr>
+<tr>
+<td>security</td>
+<td>1</td>
+<td>JWT in-memory blacklist 24h clamped TTL</td>
+</tr>
+<tr>
+<td>services</td>
+<td>3</td>
+<td>admin endpoints return []; QuotasService stub; DLQ silent_loss docstring</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td>7</td>
+<td>silent pass metrics, f-string+exc_info, system-source principal, faststream deprecation, IMAP/Scheduler/Filewatcher/MQTT</td>
+</tr>
+<tr>
+<td>api</td>
+<td>3</td>
+<td>Mobile BFF dead code, versioning.py dead code, empty schema namespaces</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td>2</td>
+<td>XML helpers triplication, duplicate test file</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>6</td>
+<td>ContinueAsNewHandler dead, run_workflow_by_id stub, stub docstrings, misleading name, docstring/code mismatch, WorkflowVersionRegistry без RLock</td>
+</tr>
+<tr>
+<td>agents</td>
+<td>2</td>
+<td>AgentRegistry hot-reload scaffold; cleanup classification (DOMAIN-P2-002 = DOMAIN-P0-001 dual)</td>
+</tr>
+<tr>
+<td>rag</td>
+<td>2</td>
+<td>dead <code>pass</code> statements в TYPE_CHECKING; pii_mask_on_ingest default-OFF + RAG-P0-001 cascade</td>
+</tr>
+<tr>
+<td>business-logic</td>
+<td>7</td>
+<td>YAML reference broken, test fixtures stale, validate_inn None, dead dataclasses, scaffold <strong>init</strong>, layer-violation via importlib, noop compensation</td>
+</tr>
+<tr>
+<td>dependencies</td>
+<td>2</td>
+<td>Sphinx requirements.txt deprecated; 7 deps без upper bound</td>
+</tr>
+<tr>
+<td>settings</td>
+<td>4</td>
+<td>Docstring hardcode timeout, bare except, 2 pre-existing test failures</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total P2:</strong> ~40 (точные counts: см. §1.2).</p>
+<h3 id="34-p3-library-replacement-candidates-minor">3.4 P3 — library replacement candidates / minor<a class="headerlink" href="#34-p3-library-replacement-candidates-minor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Counts</th>
+<th>Notable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>infrastructure</td>
+<td>1</td>
+<td>test_smart_session_manager lag-check test drift</td>
+</tr>
+<tr>
+<td>security</td>
+<td>2</td>
+<td><code>verify_signature</code> facade (no replacement); <code>_InMemoryJwtBlacklist</code> cachetools (already optimal)</td>
+</tr>
+<tr>
+<td>services</td>
+<td>2</td>
+<td><code>_apply_json_schema</code> → <code>Draft202012Validator.validate</code> (jsonschema installed); apprise (negative, no replacement)</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td>1</td>
+<td>узкий exception handling в MQ subscribers</td>
+</tr>
+<tr>
+<td>api</td>
+<td>3</td>
+<td>auto_register tests, OpenAPI gaps, dynamic resolve_module</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td>2</td>
+<td>XML helpers consolidation; <code>_legacy.py</code> deprecation warning</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>3</td>
+<td>DurableWorkflowRunner reimpl, SagaDeclaration validator duplication, <code>_exception_to_result</code> Temporal SDK overlap</td>
+</tr>
+<tr>
+<td>agents</td>
+<td>1</td>
+<td><code>StructuredTool</code> adapter (no replacement, negative)</td>
+</tr>
+<tr>
+<td>rag</td>
+<td>2</td>
+<td><code>chunk_text</code> → RecursiveChunker; NDCG@k non-standard</td>
+</tr>
+<tr>
+<td>business-logic</td>
+<td>2</td>
+<td>INN validator library candidate; BaseExternalAPIClient/tenacity/httpx-retries</td>
+</tr>
+<tr>
+<td>dependencies</td>
+<td>2</td>
+<td>deptry без config (289 issues); missing deps в tools/testkit</td>
+</tr>
+<tr>
+<td>settings</td>
+<td>2</td>
+<td>pydantic-settings (already optimal); watchfiles (already optimal)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total P3:</strong> ~24.</p>
+<h3 id="35-p4-organic-features">3.5 P4 — organic features<a class="headerlink" href="#35-p4-organic-features" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Counts</th>
+<th>Notable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>security</td>
+<td>1</td>
+<td>DSL <code>agent_security_policy</code> declarative override</td>
+</tr>
+<tr>
+<td>services</td>
+<td>2</td>
+<td>(negative) 8 check types + 4 jupyter backends already exist</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>api</td>
+<td>2</td>
+<td>invocations OpenAPI idempotency-key; OpenAPI/AsyncAPI integration</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td>1</td>
+<td>recipient_list timeout per-step</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>3</td>
+<td>cron/schedule DSL; parallel/fan-out; with_timeout per-step</td>
+</tr>
+<tr>
+<td>agents</td>
+<td>1</td>
+<td>LangGraph session resume + durable checkpoint contract tests</td>
+</tr>
+<tr>
+<td>rag</td>
+<td>2</td>
+<td>test_text_rag_e2e.py missing; multimodel_rag_enabled vs full flags merge</td>
+</tr>
+<tr>
+<td>business-logic</td>
+<td>1</td>
+<td>real ML scoring (Sprint 8+ backlog)</td>
+</tr>
+<tr>
+<td>dependencies</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>settings</td>
+<td>1</td>
+<td>compose resource limits (same as P0-001)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total P4:</strong> ~13.</p>
+<h3 id="36">3.6 Глобальная статистика<a class="headerlink" href="#36" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th style="text-align: right;">Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0</strong></td>
+<td style="text-align: right;">36</td>
+<td>security/data-loss/race/fail-open; 11 доменов (все кроме infrastructure)</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td style="text-align: right;">30</td>
+<td>architecture / layers / test-infra; 12 доменов</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td style="text-align: right;">~40</td>
+<td>dead code / stubs / hygiene</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td style="text-align: right;">~24</td>
+<td>library replacement (большинство negative)</td>
+</tr>
+<tr>
+<td><strong>P4</strong></td>
+<td style="text-align: right;">~13</td>
+<td>organic features (большинство backlog)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>~143</strong></td>
+<td>Самостоятельные witness-счётчики per analyst. <strong>НЕ агрегировать</strong> (cross-domain corroboration не уменьшает counts)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-impact">4. Приоритизация (по impact)<a class="headerlink" href="#4-impact" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Приоритеты <strong>НЕ</strong> по P0..P4 тегу, а по фактическому production impact.</p>
+</blockquote>
+<h3 id="tier-a-data-loss-security-gate-race-condition-sprint-sign-off">Tier A — Data-loss / Security gate / Race condition (блокеры sprint sign-off)<a class="headerlink" href="#tier-a-data-loss-security-gate-race-condition-sprint-sign-off" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Root cause</th>
+<th>Affected surface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><strong>services:DOMAIN-P0-001</strong> (TenantFacade TypeError)</td>
+<td><code>CapabilityTenant.__init__(id, principal, scope_glob)</code> vs facade passes <code>tenant_id=</code></td>
+<td>All DSL processors using tenant-scoping</td>
+</tr>
+<tr>
+<td>A2</td>
+<td><strong>services:DOMAIN-P0-002</strong> (admin audit_callback unwired)</td>
+<td><code>set_audit_callback</code> grep = 0 hits in composition root</td>
+<td>All admin actions: toggle_feature_flag, list_active_sessions, get_audit_log</td>
+</tr>
+<tr>
+<td>A3</td>
+<td><strong>services:DOMAIN-P0-003</strong> (audit DLQ unwired)</td>
+<td><code>audit_singleton.set_dlq_writer</code> grep = 0 hits; silent_loss path 3 in prod</td>
+<td>ClickHouseAuditService on outage → silent loss</td>
+</tr>
+<tr>
+<td>A4</td>
+<td><strong>services:DOMAIN-P0-004</strong> (PII fail-open)</td>
+<td><code>mask()</code> returns original text on Exception</td>
+<td>All PII-masked responses (banking, GDPR Art. 32, 152-ФЗ)</td>
+</tr>
+<tr>
+<td>A5</td>
+<td><strong>services:DOMAIN-P0-005</strong> (admin AuthZ fail-open)</td>
+<td><code>_authorize</code> returns on AuthZ unavailable</td>
+<td>All admin endpoints (compliance gate)</td>
+</tr>
+<tr>
+<td>A6</td>
+<td><strong>security:DOMAIN-P0-001</strong> (validate_sql drop)</td>
+<td>facade mutates kwargs but doesn't forward; framework doesn't accept context</td>
+<td>Per-workflow SQL policy override (banking compliance)</td>
+</tr>
+<tr>
+<td>A7</td>
+<td><strong>security:DOMAIN-P0-002</strong> (AuthValidateProcessor permanent fail-closed)</td>
+<td><code>_VERIFIERS_MODULE</code> points to shim without <code>_VERIFIERS</code></td>
+<td>ALL DSL routes with <code>auth_validate: {methods: [jwt/api_key/saml/mtls]}</code></td>
+</tr>
+<tr>
+<td>A8</td>
+<td><strong>security:DOMAIN-P0-003</strong> (capability audit data-loss)</td>
+<td><code>emit_capability_check</code> not awaited → coroutine GC'd</td>
+<td>All capability-check audit events</td>
+</tr>
+<tr>
+<td>A9</td>
+<td><strong>entrypoints:DOMAIN-P0-001</strong> (SSE principal not propagated)</td>
+<td><code>dispatch_action_or_dsl</code> called without auth context</td>
+<td>All SSE <code>/events/invoke</code> requests (8 xfailed tests)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td><strong>entrypoints:DOMAIN-P0-002</strong> (MQ subscribers ACK vs DLQ)</td>
+<td><code>except Exception → logger.error</code> без ack/nack/DLQ</td>
+<td>Redis Streams + RabbitMQ (infinite redelivery-loop risk)</td>
+</tr>
+<tr>
+<td>A11</td>
+<td><strong>api:API-P0-001</strong> (HITL authz missing)</td>
+<td><code>router = APIRouter()</code> без Depends</td>
+<td>All HITL endpoints (cross-tenant data leak, op integrity compromise)</td>
+</tr>
+<tr>
+<td>A12</td>
+<td><strong>api:API-P0-002</strong> (admin_cron arbitrary RCE)</td>
+<td>Pydantic regex пускает <code>os:system</code></td>
+<td>Admin OPERATOR can register arbitrary callable, RCE on cron tick</td>
+</tr>
+<tr>
+<td>A13</td>
+<td><strong>workflow:DOMAIN-WF-P0-003</strong> + <strong>P0-004</strong> (Temporal path completely broken)</td>
+<td><code>bridge.decorate()</code> + <code>TemporalWorkerPool</code> не инстанцируются</td>
+<td>ALL Temporal-based workflows in production (ADR-045 promised Temporal = default)</td>
+</tr>
+<tr>
+<td>A14</td>
+<td><strong>workflow:DOMAIN-WF-P0-001</strong> (WorkflowFlags docstring lie)</td>
+<td>4 flags default=True but description "default-OFF"</td>
+<td>Operator surprise → BPMN/gateway compiler half-baked code active by default</td>
+</tr>
+<tr>
+<td>A15</td>
+<td><strong>workflow:DOMAIN-WF-P0-002</strong> (4 processors без <code>@processor</code>)</td>
+<td>DSL registration gap</td>
+<td>YAML/builder <code>.workflow_convert()</code>/<code>.workflow_subprocess()</code>/<code>.workflow_claim_check()</code>/<code>.workflow_continue_as_new()</code> — KeyError на lookup</td>
+</tr>
+<tr>
+<td>A16</td>
+<td><strong>agents:DOMAIN-P0-001</strong> (AI service factory <code>raise NotImplementedError</code>)</td>
+<td><code>get_ai_agent_service</code> registered как <code>"ai"</code> getter</td>
+<td>4 registered AI actions (<code>ai.search_web</code>, <code>ai.parse_webpage</code>, <code>ai.chat</code>, <code>ai.run_agent</code>) — runtime fail</td>
+</tr>
+<tr>
+<td>A17</td>
+<td><strong>agents:DOMAIN-P0-002</strong> (<code>AGENT_TOOL_POLICY_FAIL_OPEN</code> escape hatch)</td>
+<td>Environment override allows all tools when policy absent</td>
+<td>All agent tool invocations (security escape hatch)</td>
+</tr>
+<tr>
+<td>A18</td>
+<td><strong>agents:DOMAIN-P0-003</strong> (gateway vs chat model split)</td>
+<td><code>get_ai_gateway()</code> resolved but not passed to <code>build_chat_model</code></td>
+<td>All LangGraph chat model constructions (enforcement bypass)</td>
+</tr>
+<tr>
+<td>A19</td>
+<td><strong>rag:RAG-P0-001</strong> (PII SystemExit bypass)</td>
+<td><code>_maybe_mask_pii</code> catches <code>Exception</code> but spacy raises <code>SystemExit</code> (BaseException)</td>
+<td>Every ingest → HTTP 500 if <code>ru_core_news_lg</code> missing (default config)</td>
+</tr>
+<tr>
+<td>A20</td>
+<td><strong>rag:RAG-P0-002</strong> (RagCachePrewarmer runtime broken)</td>
+<td><code>RAGService.query()</code> doesn't exist; <code>RAGService</code> has <code>augment_prompt</code>, <code>search</code></td>
+<td>L2 semantic cache pre-warm on startup — silent <code>loaded=0</code> in prod</td>
+</tr>
+<tr>
+<td>A21</td>
+<td><strong>rag:RAG-P0-003</strong> (<code>get_rag_service</code> fallback dead + missing module)</td>
+<td><code>app_state_singleton(attr, factory=)</code> only calls factory; <code>InMemoryVectorStore</code> import → module not found</td>
+<td>All unit-tests outside FastAPI context</td>
+</tr>
+<tr>
+<td>A22</td>
+<td><strong>business-logic:BL-P0-001</strong> (dead saga imports)</td>
+<td><code>extensions.{orders.workflows.orders_saga, credit_pipeline.workflows.payments_saga}</code> imports — modules don't exist</td>
+<td><code>WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED=true</code> → crash</td>
+</tr>
+<tr>
+<td>A23</td>
+<td><strong>dependencies:DEPS-P0-001</strong> (8 stale CVE в allowlist)</td>
+<td>Installed ≥ fix-version, но CVE ID остался active</td>
+<td>Real CVE может пройти незамеченным из-за noise</td>
+</tr>
+<tr>
+<td>A24</td>
+<td><strong>dependencies:DEPS-P0-002</strong> (streamlit без upper bound)</td>
+<td><code>streamlit&gt;=1.58.0</code> — no <code>&lt;2.0.0</code></td>
+<td>Streamlit 2.x breaking changes → 95 streamlit imports → runtime fail</td>
+</tr>
+<tr>
+<td>A25</td>
+<td><strong>dependencies:DEPS-P0-003</strong> (4-way CVE drift)</td>
+<td>Makefile 35 / GH workflow 2 / GL CI 1 / gate 1</td>
+<td>GitLab CI fails on PR без ignore, GH passes; inconsistent enforcement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-b-architecture-layers-fail-mode">Tier B — Architecture / Layers / Fail-mode<a class="headerlink" href="#tier-b-architecture-layers-fail-mode" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td><strong>infrastructure:01-P1-NEW-001</strong> (test-infra sink/DLQ conftest)</td>
+<td>~40 failing tests; hides production fail-closed semantics</td>
+</tr>
+<tr>
+<td>B2</td>
+<td><strong>api:API-P0-003</strong> + <strong>P1-002</strong> (generator/setup.py broken + dead code)</td>
+<td>Trap for future developers</td>
+</tr>
+<tr>
+<td>B3</td>
+<td><strong>api:API-P1-001</strong> (admin_nats importlib bypass)</td>
+<td>Layer policy bypass через dynamic import</td>
+</tr>
+<tr>
+<td>B4</td>
+<td><strong>dsl:DSL-P0-003</strong> (<code>_xml_to_dict_stdlib</code> billion-laughs active in fallback)</td>
+<td>Dead path in prod (xmltodict present), but latent vuln</td>
+</tr>
+<tr>
+<td>B5</td>
+<td><strong>dsl:DSL-P1-003</strong> (<code>waf_check</code> semantic bug)</td>
+<td><code>source_property='foo.bar'</code> читает body, не nested path</td>
+</tr>
+<tr>
+<td>B6</td>
+<td><strong>entrypoints:DOMAIN-P1-001..004</strong> (transport parity)</td>
+<td>WS/Webhook/Express/gRPC — principal/permissions не пробрасываются</td>
+</tr>
+<tr>
+<td>B7</td>
+<td><strong>services:DOMAIN-P1-001</strong> + <strong>P1-002</strong> (data_quality dataclasses 5-way dup + check/remediate inconsistency)</td>
+<td>Type-incompatibility risk; latent bugs</td>
+</tr>
+<tr>
+<td>B8</td>
+<td><strong>services:DOMAIN-P1-003</strong> (3 callers из shim)</td>
+<td>DeprecationWarning spam</td>
+</tr>
+<tr>
+<td>B9</td>
+<td><strong>services:DOMAIN-P1-004</strong> (<code>CronDashboardService.get_success_rate</code> ambiguous 0.0)</td>
+<td>Operator не различает no-data vs 100% failure</td>
+</tr>
+<tr>
+<td>B10</td>
+<td><strong>security:DOMAIN-P1-002</strong> (5 entrypoints импортируют deprecated shim)</td>
+<td>DeprecationWarning каждый request к <code>/api/v1/ai_stream</code> etc.</td>
+</tr>
+<tr>
+<td>B11</td>
+<td><strong>workflow:DOMAIN-WF-P0-005</strong> (cancel vs invoke sync semantics)</td>
+<td>Downstream <code>body</code> пустой при cancel</td>
+</tr>
+<tr>
+<td>B12</td>
+<td><strong>workflow:DOMAIN-WF-P1-001..003</strong> (silent exceptions + WorkflowHandle)</td>
+<td>Diagnostics, Temporal/pg-runner mismatch</td>
+</tr>
+<tr>
+<td>B13</td>
+<td><strong>agents:DOMAIN-P1-001</strong> (<code>build_and_run_agent</code> kwargs mismatch)</td>
+<td>Live LangGraph execution masked</td>
+</tr>
+<tr>
+<td>B14</td>
+<td><strong>agents:DOMAIN-P1-002</strong> (in-process sandbox audit <code>pass</code>)</td>
+<td>Security observability gap</td>
+</tr>
+<tr>
+<td>B15</td>
+<td><strong>rag:RAG-P1-001</strong> (rag_query_stats byte/str lookup)</td>
+<td>Redis mixed-mode silent data-loss</td>
+</tr>
+<tr>
+<td>B16</td>
+<td><strong>rag:RAG-P1-002</strong> (<code>_run</code> loop BaseException cascade)</td>
+<td>Batch-ingest data-loss при одном PII-bad файле</td>
+</tr>
+<tr>
+<td>B17</td>
+<td><strong>business-logic:BL-P1-001</strong> (OSINT fail-OPEN)</td>
+<td>Banking risk — prompt template как "report"</td>
+</tr>
+<tr>
+<td>B18</td>
+<td><strong>business-logic:BL-P1-002</strong> (credit_pipeline_v2 flag drift)</td>
+<td>Test suite блокируется (<code>assert True is False</code>)</td>
+</tr>
+<tr>
+<td>B19</td>
+<td><strong>settings:DOMAIN-P1-001</strong> (Granian config surface dup)</td>
+<td>Drift risk между app_base и granian_tuning</td>
+</tr>
+<tr>
+<td>B20</td>
+<td><strong>settings:DOMAIN-P1-002</strong> (<code>config_audit.py</code> scans wrong path)</td>
+<td>Audit tool полностью нерабочий (pre-existing)</td>
+</tr>
+<tr>
+<td>B21</td>
+<td><strong>dependencies:DEPS-P1-001</strong> (deptry/creosote не в CI)</td>
+<td>DEP001 drift в testkit/tools накапливается незаметно</td>
+</tr>
+<tr>
+<td>B22</td>
+<td><strong>dependencies:DEPS-P1-002</strong> (<code>pip_audit_gate.py</code> stale comments)</td>
+<td>Misleading docs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-c-dead-code-stubs-cleanup">Tier C — Dead code / Stubs / Cleanup<a class="headerlink" href="#tier-c-dead-code-stubs-cleanup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL/XML</td>
+<td>DSL-P2-001 (XML helpers triplication), DSL-P2-002 (duplicate test file), DSL-P3-001 (consolidation)</td>
+</tr>
+<tr>
+<td>DSL/legacy</td>
+<td>DSL-P3-002 (<code>_legacy.py</code> deprecation), DSL-P4-001 (recipient_list timeout)</td>
+</tr>
+<tr>
+<td>Workflow stubs</td>
+<td>DOMAIN-WF-P2-001..006 (ContinueAsNewHandler dead, run_workflow_by_id stub, stub docstrings, misleading name, docstring/code mismatch, registry без RLock)</td>
+</tr>
+<tr>
+<td>Agents stubs</td>
+<td>DOMAIN-P2-001 (AgentRegistry hot-reload scaffold), DOMAIN-P2-002 (cleanup = DOMAIN-P0-001 dual)</td>
+</tr>
+<tr>
+<td>RAG stubs</td>
+<td>RAG-P2-001 (dead <code>pass</code>), RAG-P2-002 (pii_mask_on_ingest default-OFF cascade)</td>
+</tr>
+<tr>
+<td>Extensions stubs</td>
+<td>BL-P2-001..007 (YAML ref broken, test fixtures, validate_inn None, dead dataclasses, scaffold <strong>init</strong>, layer-violation via importlib, noop compensation)</td>
+</tr>
+<tr>
+<td>Settings stubs</td>
+<td>DOMAIN-P2-001 (docstring hardcode), DOMAIN-P2-002 (bare except), DOMAIN-P2-003/P2-004 (pre-existing test failures)</td>
+</tr>
+<tr>
+<td>Deps cleanup</td>
+<td>DEPS-P2-001 (Sphinx deprecated), DEPS-P2-002 (7 deps без upper), DEPS-P3-001 (deptry config), DEPS-P3-002 (moto/boto3)</td>
+</tr>
+<tr>
+<td>Infra dead</td>
+<td>01-P2-NEW-001 (compensating_driver placeholder)</td>
+</tr>
+<tr>
+<td>Services dead</td>
+<td>DOMAIN-P2-001 (admin endpoints return []), DOMAIN-P2-002 (QuotasService stub), DOMAIN-P2-003 (DLQ silent_loss docstring)</td>
+</tr>
+<tr>
+<td>API dead</td>
+<td>API-P2-001 (Mobile BFF), API-P2-002 (versioning.py), API-P2-003 (empty schema namespaces)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-d-library-replacement-organic-features">Tier D — Library replacement / Organic features<a class="headerlink" href="#tier-d-library-replacement-organic-features" title="Permanent link">&para;</a></h3>
+<p>См. §7 (Library replacement) и §8 (Organic features) — оба negative
+(большинство уже optimal; replacements не рекомендуются).</p>
+<h3 id="tier-e-pre-existing-cycle-3">Tier E — Pre-existing не атрибутируется cycle 3<a class="headerlink" href="#tier-e-pre-existing-cycle-3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services/ai/gateway_adapter.py:128-129</code> <code>except Exception: pass</code></td>
+<td>BASELINE (cycle-1 critic flagged)</td>
+</tr>
+<tr>
+<td>5 pre-existing failures в <code>test_gateway_pipeline_mixin.py</code> (spacy/feature flag)</td>
+<td>BASELINE</td>
+</tr>
+<tr>
+<td>uv.lock −15 svcs, <code>pip-audit.json</code>, <code>.blue_green.state</code></td>
+<td>BASELINE (pre-existing drift)</td>
+</tr>
+<tr>
+<td>Pre-existing ruff I001+W292 в cycle-2 test files</td>
+<td>BASELINE</td>
+</tr>
+<tr>
+<td>Pre-existing ruff line-length <code>test_scoring_fail_closed.py:32</code></td>
+<td>BASELINE</td>
+</tr>
+<tr>
+<td><code>test_features_experimental.py::test_experimental_flags_instantiates</code></td>
+<td>settings DOMAIN-P2-003</td>
+</tr>
+<tr>
+<td><code>test_hot_reload.py::test_start_disabled_in_prod</code></td>
+<td>settings DOMAIN-P2-004</td>
+</tr>
+<tr>
+<td><code>test_credit_pipeline_v2_flag_exists_and_default_off</code></td>
+<td>business-logic BL-P1-002</td>
+</tr>
+<tr>
+<td><code>test_valid_12_digit_inn</code> stale fixture, <code>test_none_inn</code> production bug</td>
+<td>business-logic BL-P2-002/P2-003</td>
+</tr>
+<tr>
+<td><code>test_mqtt_handler::test_defaults</code>, <code>test_stop_cancels_task</code> AsyncMock mismatch</td>
+<td>entrypoints (pre-existing)</td>
+</tr>
+<tr>
+<td><code>test_extensions_layer_linter_clean</code> (3 NEW extensions violations)</td>
+<td>infrastructure (out of scope)</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/messaging/outbox/*</code> (9 fails — pre-existing TypeError)</td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/database/test_tenant_filter.py</code> (deprecated shim)</td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/eventing/test_inbox.py</code> (auth-message drift)</td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/cdc/test_cdc_status_docs_s7w2.py</code> (markdown content)</td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/database/test_smart_session_manager.py::test_read_routes_to_replica</code> (S19 W1 lag-check drift)</td>
+<td>infrastructure 01-P3-NEW-001</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/security/test_vault_secrets.py::test_reauth_on_forbidden</code></td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/clients/transport/test_http_no_circuit_breaker.py::TestLayerLinterNoRegression::test_extensions_layer_linter_clean</code></td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td><code>tests/unit/infrastructure/database/test_smart_session_manager.py::test_read_routes_to_replica</code></td>
+<td>infrastructure</td>
+</tr>
+<tr>
+<td>5 pre-existing failures в <code>test_gateway_pipeline_mixin.py</code></td>
+<td>settings pre-existing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-cycle-3">5. Противоречия между cycle-3 отчётами<a class="headerlink" href="#5-cycle-3" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Явные конфликты, которые <strong>не разрешаются</strong> чтением source (запрещено
+инструкцией). Помечены «нужна верификация разработчиком/архитектором».</p>
+</blockquote>
+<h3 id="c-1-system-python-vs-venvbinpython-environment">C-1: System Python vs <code>.venv/bin/python</code> environment<a class="headerlink" href="#c-1-system-python-vs-venvbinpython-environment" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong> reviewer cycle 2 принял <code>ModuleNotFoundError</code> за pre-existing
+environment state; cycle 3 BASELINE + все 12 аналитиков подтверждают, что
+<code>.venv/bin/python</code> имеет все нужные пакеты (<code>prometheus_client</code>, <code>fastapi</code>,
+<code>hypothesis</code>), а system Python НЕ имеет. Reviewer использовал system Python
+ошибочно.
+<strong>Разрешение:</strong> BASELINE.md строка 10 + 12 отчётов (все использовали <code>.venv/bin/python</code>)
+→ reviewer был неправ. Не влияет на findings.</p>
+<h3 id="c-2-workflowflags-defaults-vs-descriptions">C-2: WorkflowFlags defaults vs descriptions<a class="headerlink" href="#c-2-workflowflags-defaults-vs-descriptions" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- workflow (07): docstring обещает "default-OFF" для 4 флагов (<code>workflow_legacy_disabled</code>,
+  <code>workflow_yaml_round_trip</code>, <code>workflow_bpmn_import</code>, <code>workflow_gateways_enabled</code>),
+  реальный default = <code>True</code>. P0 finding.
+- business-logic (10): <code>credit_pipeline_v2</code> default=True противоречит description
+  "default-OFF" + test asserts default=False. P1 finding (test suite fails).
+<strong>Связь:</strong> оба про <strong>тот же antipattern</strong> — Pydantic default не соответствует
+description. Но разный severity, т.к. workflow flags влияют на BPMN/gateway
+compiler (полуготовый код), а <code>credit_pipeline_v2</code> защищает legacy fallback
+(skb.py уже real impl).
+<strong>Разрешение:</strong> нужна верификация архитектором — какой template выбрать для
+new feature flags (default=True или default=False)? Cycle 2 B-AUDIT предполагал
+default=False, cycle 3 codebase показывает default=True. Conflict suggests
+системного решения нет.</p>
+<h3 id="c-3-test-masking-tm-1-mq-subscribers-fault-mask-severity">C-3: test-masking TM-1 (MQ subscribers) — fault-mask severity<a class="headerlink" href="#c-3-test-masking-tm-1-mq-subscribers-fault-mask-severity" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- entrypoints (04) DOMAIN-P0-002: P0 fail-loud security/data-loss risk (infinite
+  redelivery-loop).
+- infrastructure (01): B-17 cycle 37 fix ВЫПОЛНЕН для CDC — DLQ-writer guard
+  + composition wiring. Test-masking для CDC ЗАКРЫТ (13/13 PASS + real-runtime
+  sanity).
+<strong>Связь:</strong> MQ subscribers должны следовать B-17 pattern (DLQWriterGuard + DI),
+но entrypoints (04) подтверждает, что pattern НЕ применён к MQ. Это разные
+messaging surfaces; разный status.
+<strong>Разрешение:</strong> нужна верификация, что cycle 3 не пропустил аналогичный
+wiring для MQ subscribers вне scope entrypoints (messaging/). Из текущих
+отчётов — <strong>не подтверждено, что MQ wiring отсутствует полностью</strong>, только
+что entrypoints handlers <code>except Exception</code> без ack/nack/DLQ.</p>
+<h3 id="c-4-audit-dlq-wiring-cdc-vs-clickhouse">C-4: Audit DLQ wiring — CDC vs ClickHouse<a class="headerlink" href="#c-4-audit-dlq-wiring-cdc-vs-clickhouse" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- infrastructure (01) B-17: CDC DLQ-writer wired, 13/13 cycle-37 tests PASS,
+  <code>cdc_dlq_writer_guard</code> exists.
+- services (03) DOMAIN-P0-003: ClickHouse audit DLQ-writer <strong>NOT wired</strong> —
+  composition root grep = 0 hits for <code>audit.*set_dlq_writer</code>. silent_loss
+  path 3 in prod.
+<strong>Связь:</strong> оба singleton services, оба имеют DLQ concept, разный status.
+<strong>Разрешение:</strong> очевидно — services (03) находка валидна (composition root
+должен повторить B-17 pattern для audit). Cycle 3 не воспроизводил
+composition root в scope infrastructure, поэтому не видит этот gap.</p>
+<h3 id="c-5-compose-resource-limits-severity">C-5: compose resource limits severity<a class="headerlink" href="#c-5-compose-resource-limits-severity" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- settings (12) DOMAIN-P0-001: P0 (compose без CPU/memory limits).
+- settings (12) DOMAIN-P4-001: P4 (same gap, downgraded до feature).
+<strong>Внутренний конфликт одного домена.</strong> Self-priority drift.
+<strong>Разрешение:</strong> нужна верификация — compose prod-критичный или dev-only?
+settings (12) сам рекомендует downgrade до P3 если compose — только dev.
+Финальная рекомендация: <strong>downgrade до P3</strong> (cosmetic, не блокер), т.к.
+prod = k8s/helm (уже есть limits).</p>
+<h3 id="c-6-data_quality-dataclass-scope">C-6: data_quality dataclass scope<a class="headerlink" href="#c-6-data_quality-dataclass-scope" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- services (03) DOMAIN-P1-001: dataclass 5-way duplication — <code>id()</code> разные
+  → <code>isinstance(v, DQViolation)</code> сломано для cross-import.
+<strong>Не conflict per se, но связан:</strong>
+- dsl (06) не отмечает data_quality; agents (08) не использует data_quality
+  validators; workflow (07) использует saga DSL (forward+compensate), не
+  DQ-validation.
+<strong>Связь:</strong> Это <strong>in-domain latent bug</strong> (P1 в services), не cross-domain.
+Но важно: type-incompatibility может сломать extension-ы, которые импортируют
+DQViolation из другого модуля.
+<strong>Разрешение:</strong> нужна верификация, какие extensions используют data_quality.</p>
+<h3 id="c-7-osint-fail-open-banking-context">C-7: OSINT fail-OPEN banking-context<a class="headerlink" href="#c-7-osint-fail-open-banking-context" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- business-logic (10) BL-P1-001: P1 — OSINT fail-OPEN на LLM-down,
+  banking-context risk. Cycle 2 P0-004 → cycle 3 RESIDUAL.
+- security (02): НЕ отмечает OSINT отдельно; AI safety policy в
+  <code>agent_basic.yaml</code> + <code>credit_check_strict.yaml</code> НЕ упоминает OSINT.
+<strong>Связь:</strong> OSINT вызывается из credit_pipeline (banking), но security
+domain не проводит аудит extension OSINT. Blind spot.
+<strong>Разрешение:</strong> нужна верификация архитектором — нужен ли cross-extension
+audit для банковских use cases? AGENTS.md упоминает "extensions/<name>/"
+как business logic, но security P0 должны покрывать banking-context.</p>
+<h3 id="c-8-workflow-temporal-lifecycle-vs-pg_runner">C-8: Workflow Temporal lifecycle vs pg_runner<a class="headerlink" href="#c-8-workflow-temporal-lifecycle-vs-pg_runner" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- workflow (07) DOMAIN-WF-P0-003+P0-004: Temporal path полностью сломан,
+  ADR-045 promised Temporal = default.
+- workflow (07) Strengths: DSLStepExecutor + DurableWorkflowRunner (pg-runner
+  backend) работает корректно.
+- workflow (07) Conclusion: "Production-ready только для pg_runner backend".
+<strong>Связь:</strong> ADR-045 vs reality. Cycle 3 не разрешает, какой backend production.
+<strong>Разрешение:</strong> нужна верификация архитектором — является ли Temporal
+production target? Если да, P0-003+P0-004 блокеры. Если pg_runner is
+production, то Temporal = YAGNI (P3 remove, как cycle 2 P0-005 решение
+для <code>DOMAIN-WF-P3-001</code> library replacement).</p>
+<h3 id="c-9-dslengineprocessorsscan_file-fail-open-default">C-9: dsl/engine/processors/scan_file fail-open default<a class="headerlink" href="#c-9-dslengineprocessorsscan_file-fail-open-default" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- dsl (06) DSL-P0-001: P0 RESIDUAL — <code>on_threat='warn'</code> mode = fail-open
+  (default <code>'fail'</code> = fail-closed).
+- services (03): нет соответствующего finding (scanner не в scope services).
+- security (02): нет finding для AV scanner (нет in-scope virus scanning
+  module).
+<strong>Связь:</strong> Разный security posture по умолчанию в разных domains.
+<strong>Разрешение:</strong> нужна верификация — какой default для <code>on_threat</code> рекомендуется?
+Cycle 3 код: <code>on_threat='fail'</code> (fail-closed). DSL-P0-001 рекомендация —
+документировать operational risk.</p>
+<h3 id="c-10-cycle-2-t-w3-01-tenacity-verified-vs-partial">C-10: Cycle 2 / T-W3-01 (tenacity) — VERIFIED vs PARTIAL<a class="headerlink" href="#c-10-cycle-2-t-w3-01-tenacity-verified-vs-partial" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- infrastructure (01) T-W3-01: PARTIAL — tenacity 9.0.0 installed,
+  custom loop сохранён by-design в outbox dispatcher.
+- dependencies (11) §1.1 + §3 verified: RESOLVED ✓ — <code>tenacity&gt;=9.0.0,&lt;10.0.0</code>,
+  7+ import sites, installed 9.1.4.
+<strong>Связь:</strong> оба правы, но scope разный:
+- dependencies: package installed and pinned.
+- infrastructure: outbox dispatcher использует custom exponential backoff
+  <strong>by design</strong> (per-attempt state preservation), не кандидат на замену.
+<strong>Разрешение:</strong> НЕТ конфликта. T-W3-01 закрыт для большинства use-cases,
+но outbox dispatcher остаётся by-design custom. RESIDUAL в узком смысле.</p>
+<h3 id="c-11-pre-existing-test-failures-vs-cycle-3-attribution">C-11: Pre-existing test failures vs Cycle 3 attribution<a class="headerlink" href="#c-11-pre-existing-test-failures-vs-cycle-3-attribution" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- BASELINE.md line 32-39: список pre-existing failures (5 в <code>test_gateway_pipeline_mixin.py</code>,
+  1 ruff, 1 line-length, 9 outbox, 4 tenant_filter, 2 inbox, 4 cdc_status_docs,
+  1 smart_session_manager test_read_routes_to_replica).
+- Разные cycle-3 аналитики:
+  - 02-security: 5 fails в <code>test_gateway_pipeline_mixin.py</code> НЕ его scope.
+  - 01-infrastructure: те же fails НЕ его scope (но listed 01-P3-NEW-001).
+  - 12-settings: 2 pre-existing (DOMAIN-P2-003, P2-004) НЕ этому swarm.
+- BASELINE line 5: "14 modified files (cycle-1 uncommitted: 5 source + 4 test + 1 preflight;
+  cycle-2 uncommitted: 4 source + 2 test + 1 audit doc)" — НЕ атрибутируются
+  рою cycle 3.
+<strong>Разрешение:</strong> нужно developer commit step перед cycle 3 → cycle 4 attribution.
+Cycle 3 swarm НЕ должен их ровнить.</p>
+<h3 id="c-12-workflow-registry-naming">C-12: Workflow registry naming<a class="headerlink" href="#c-12-workflow-registry-naming" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- workflow (07) §5.2: 3 разных registry с похожими именами (<code>WorkflowRegistry</code>,
+  <code>WorkflowDescriptorRegistry</code>, <code>WorkflowCompilerRegistry</code>). Naming collision.
+- infrastructure (01): <code>cache/rag/embedding_cache.py</code> уже использует
+  <code>cachetools.TTLCache</code> (cycle 1/T-3.1 RESOLVED) — naming convention OK.
+<strong>Связь:</strong> Cognitive load vs cross-domain consistency.
+<strong>Разрешение:</strong> нужна верификация архитектором — целесообразен ли rename
+в <code>WorkflowDescriptorRegistry</code> (workflow §5.2 рекомендация).</p>
+<h3 id="c-13-sagas-imports-vs-orders_dsl">C-13: SAGAS imports vs orders_dsl<a class="headerlink" href="#c-13-sagas-imports-vs-orders_dsl" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- business-logic (10) BL-P0-001: <code>extensions.{orders.workflows.orders_saga,
+  credit_pipeline.workflows.payments_saga}</code> отсутствуют в extensions/.
+- workflow (07) §2 strengths: <code>extensions/core_entities/orders/workflows/orders_dsl.py</code>
+  — saga DSL через <code>WorkflowBuilder().saga().forward().compensate()</code> —
+  5 workflows.
+<strong>Связь:</strong> extensions/core_entities/orders использует <code>orders_dsl.py</code>, не
+<code>orders_saga.py</code>. Composition root импортирует <code>orders_saga</code> (dead), но
+<code>orders_dsl</code> содержит реальные saga builders.
+<strong>Разрешение:</strong> нужна верификация архитектором — обновить composition root
+import на <code>orders_dsl.build_all_order_workflows()</code> или удалить dead imports.</p>
+<h3 id="c-14-_inmemoryjwtblacklist-ttl-limit">C-14: <code>_InMemoryJwtBlacklist</code> TTL limit<a class="headerlink" href="#c-14-_inmemoryjwtblacklist-ttl-limit" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- security (02) DOMAIN-P2-001: P2 — <code>_InMemoryJwtBlacklist.ttl=86400</code> fixed,
+  long-lived service-tokens (&gt; 24h) теряются.
+- security (02) DOMAIN-P3-002: P3 (informational) — cachetools already optimal.
+<strong>Внутренний конфликт одного домена:</strong> P2 vs P3 для одного и того же кода.
+<strong>Разрешение:</strong> нужна верификация — насколько real risk? Production = Redis
+backend (<code>_create_jwt_blacklist</code> line 79-103), in-memory = fallback. Если
+fallback активен только в dev → P3. Если in prod → P2.</p>
+<h3 id="c-15-agent-graph-tool-filtering-default">C-15: agent graph tool filtering default<a class="headerlink" href="#c-15-agent-graph-tool-filtering-default" title="Permanent link">&para;</a></h3>
+<p><strong>Конфликт:</strong>
+- agents (08) Strength #3: "Agent graph tool filtering is fail-closed by default"
+  (verified by <code>test_no_policy_fail_open_via_env</code>).
+- agents (08) DOMAIN-P0-002: <code>AGENT_TOOL_POLICY_FAIL_OPEN=true</code> deliberate
+  fail-open — test explicitly proves.
+<strong>Связь:</strong> Default = fail-closed, environment override = fail-open. Спор —
+является ли environment override «intentional opt-in» (strength) или
+«security escape hatch» (P0)?
+<strong>Разрешение:</strong> нужна верификация — production config rejects
+<code>AGENT_TOOL_POLICY_FAIL_OPEN</code>? Если нет — P0 валиден. Если да — P3.</p>
+<hr />
+<h2 id="6-3">6. Кандидатный минимальный набор задач Фазы 3<a class="headerlink" href="#6-3" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Группировка</strong> по atomic fix unit. Dependencies отмечены явно. Independent
+workstreams отмечены явно. <strong>Не проектирую diff вместо архитектора</strong> —
+только work-breakdown и приоритизация.</p>
+</blockquote>
+<h3 id="workstream-ws-1-composition-root-di">Workstream WS-1: Composition Root DI (высокая связанность)<a class="headerlink" href="#workstream-ws-1-composition-root-di" title="Permanent link">&para;</a></h3>
+<p><strong>Atomic fixes (все требуют правок в <code>src/backend/plugins/composition/</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-1.1</td>
+<td><strong>services:DOMAIN-P0-003</strong> Audit DLQ-wiring — добавить <code>audit_singleton.set_dlq_writer(inbox_dlq_writer)</code> в composition root + создать <code>_audit_dlq_writer_guard.py</code> по аналогии с <code>cdc_dlq_writer_guard.py</code></td>
+<td><strong>Инвариант:</strong> WS-1.2 (CDC DLQ pattern reference)</td>
+<td>Cross-domain (infrastructure + services)</td>
+</tr>
+<tr>
+<td>WS-1.2</td>
+<td><strong>services:DOMAIN-P0-002</strong> Admin <code>set_audit_callback</code> wiring в composition root</td>
+<td>None</td>
+<td>NEW composition wiring</td>
+</tr>
+<tr>
+<td>WS-1.3</td>
+<td><strong>agents:DOMAIN-P0-001</strong> AI service factory — заменить placeholder <code>raise NotImplementedError</code> на canonical DI slot или singleton factory</td>
+<td>None</td>
+<td>Composition root gap</td>
+</tr>
+<tr>
+<td>WS-1.4</td>
+<td><strong>business-logic:BL-P0-001</strong> Dead saga imports — либо удалить блок <code>from extensions....saga import</code>, либо создать extension stubs</td>
+<td>None</td>
+<td>Cross-domain (workflow + business-logic)</td>
+</tr>
+<tr>
+<td>WS-1.5</td>
+<td><strong>workflow:DOMAIN-WF-P0-003</strong> + <strong>P0-004</strong> Temporal Worker lifecycle — создать <code>infrastructure/workflow/worker_runtime.py</code> с инстанциацией <code>TemporalWorkerPool</code> + <code>ActivityBridge.decorate()</code></td>
+<td>ADR-045 verification (разработчик)</td>
+<td>HIGH effort, HIGH risk</td>
+</tr>
+<tr>
+<td>WS-1.6</td>
+<td><strong>api:API-P1-001</strong> admin_nats importlib bypass — перенести <code>nats_metrics.py</code> из <code>infrastructure/observability/</code> в <code>services/observability/</code> + статический import</td>
+<td>None</td>
+<td>Cleanup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Independent workstream:</strong> все WS-1.* затрагивают composition root, можно
+объединить в один Sprint 37 fix-wave.</p>
+<h3 id="workstream-ws-2-fail-open-silent-data-loss-data-integrity">Workstream WS-2: Fail-open / Silent data-loss (data integrity)<a class="headerlink" href="#workstream-ws-2-fail-open-silent-data-loss-data-integrity" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-2.1</td>
+<td><strong>services:DOMAIN-P0-004</strong> PII mask fail-open → <code>raise PIIMaskError</code> или marker return</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.2</td>
+<td><strong>services:DOMAIN-P0-005</strong> Admin <code>_authorize</code> fail-open → <code>raise AdminAuthorizationError</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.3</td>
+<td><strong>services:DOMAIN-P0-001</strong> TenantFacade <code>with_tenant</code> kwargs fix (id=..., principal=...)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.4</td>
+<td><strong>security:DOMAIN-P0-001</strong> validate_sql — facade пробрасывает context + framework принимает policy_override</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.5</td>
+<td><strong>security:DOMAIN-P0-002</strong> AuthValidateProcessor <code>_VERIFIERS_MODULE</code> → <code>core.auth.auth_selector</code> (canonical)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.6</td>
+<td><strong>security:DOMAIN-P0-003</strong> Capability audit data-loss → <code>_emit_audit</code> async + <code>await emit_capability_check(...)</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.7</td>
+<td><strong>api:API-P0-001</strong> HITL authz — добавить <code>Depends(require_permission("hitl.resolve"))</code> + tenant context filtering</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.8</td>
+<td><strong>api:API-P0-002</strong> admin_cron RCE — добавить <code>ALLOWED_CALLABLE_PREFIXES</code> whitelist + <code>_CRON_PUBLISHER</code> роль</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-2.9</td>
+<td><strong>rag:RAG-P0-001</strong> + <strong>RAG-P1-002</strong> <code>_maybe_mask_pii</code> <code>except Exception</code> → <code>except (Exception, SystemExit)</code> + fallback на <code>AIDataSanitizer.legacy</code></td>
+<td>None (связано с rag:RAG-P1-002 cascade)</td>
+</tr>
+<tr>
+<td>WS-2.10</td>
+<td><strong>business-logic:BL-P1-001</strong> OSINT fail-OPEN — <code>report["data_source"] = "real"/"fallback"/"empty"</code> + raise на полный fallback</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Independent workstream:</strong> 10 atomic fixes, ~6-8h effort суммарно.</p>
+<h3 id="workstream-ws-3-test-masking-5-issues-structural">Workstream WS-3: Test-masking (5+ issues, structural)<a class="headerlink" href="#workstream-ws-3-test-masking-5-issues-structural" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Эти fixes должны быть сделаны подряд, иначе regression coverage остаётся
+фиктивной.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-3.1</td>
+<td><strong>TM-1</strong> MQ subscribers ACK vs DLQ — добавить DLQWriterGuard для MQ (по аналогии с CDC) + test assertions на <code>msg.ack()</code> called + DLQ message published</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-3.2</td>
+<td><strong>TM-2</strong> TenantFacade — <code>tests/unit/services/test_facades.py::TestTenantFacade::test_with_tenant_restores_previous</code> — fix capability kwargs + re-enable test</td>
+<td>WS-2.3</td>
+</tr>
+<tr>
+<td>WS-3.3</td>
+<td><strong>TM-3</strong> DSL <code>_emit_audit</code> coroutine — добавить test <code>test_audit_mixin_does_not_drop_coroutine</code> + AsyncMock-based assertion на awaited</td>
+<td>WS-2.6</td>
+</tr>
+<tr>
+<td>WS-3.4</td>
+<td><strong>TM-4</strong> TemporalWorkerPool — добавить integration test с <code>WorkflowEnvironment.start_local()</code></td>
+<td>WS-1.5</td>
+</tr>
+<tr>
+<td>WS-3.5</td>
+<td><strong>TM-5</strong> Agent graph live LangGraph — добавить runtime test с LangGraph installed</td>
+<td>None (требует pyproject установки)</td>
+</tr>
+<tr>
+<td>WS-3.6</td>
+<td><strong>rag:RAG-P0-004</strong> Multimodal E2E — fix test (ingest с <code>tenant_id="e2e"</code>)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-3.7</td>
+<td><strong>dsl:DSL-P2-002</strong> Delete duplicate <code>tests/unit/dsl/eip/test_multicast_routes.py</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-3.8</td>
+<td><strong>infra:01-P3-NEW-001</strong> smart_session_manager — <code>monkeypatch.setattr(sm, "_update_lag_status", AsyncMock())</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Independent workstream:</strong> каждый test-masking fix самостоятелен; рекомендуется
+батч WS-3.1 + WS-3.2 + WS-3.3 + WS-3.7 в один PR, WS-3.4 отдельно.</p>
+<h3 id="workstream-ws-4-workflow-dsl-registration-temporal-wiring">Workstream WS-4: Workflow DSL registration + Temporal wiring<a class="headerlink" href="#workstream-ws-4-workflow-dsl-registration-temporal-wiring" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-4.1</td>
+<td><strong>workflow:DOMAIN-WF-P0-002</strong> Добавить <code>@processor(...)</code> к 4 классам (<code>workflow_convert</code>, <code>workflow_subprocess</code>, <code>workflow_claim_check</code>, <code>workflow_continue_as_new</code>)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-4.2</td>
+<td><strong>workflow:DOMAIN-WF-P0-001</strong> <code>WorkflowFlags</code> defaults → <code>False</code> + обновить descriptions</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-4.3</td>
+<td><strong>workflow:DOMAIN-WF-P0-005</strong> <code>cancel_workflow</code> добавить <code>exchange.set_out(...)</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-4.4</td>
+<td><strong>workflow:DOMAIN-WF-P1-001</strong> <code>invoke_workflow.py</code> типизированные exception catches + логирование</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-4.5</td>
+<td><strong>workflow:DOMAIN-WF-P1-002</strong> <code>cancel_workflow</code> принять optional <code>run_id</code> параметр</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Independent workstream:</strong> atomic, ~2-3h effort суммарно.</p>
+<h3 id="workstream-ws-5-settings-config-cve">Workstream WS-5: Settings / Config / CVE<a class="headerlink" href="#workstream-ws-5-settings-config-cve" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-5.1</td>
+<td><strong>dependencies:DEPS-P0-001</strong> Удалить 8 stale CVE из <code>.security/pip-audit-allowlist.txt</code> (L65, 67, 69, 71, 74, 76, 79) + <code>IGNORED_VULNS</code> PYSEC-2026-87 из <code>tools/pip_audit_gate.py</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.2</td>
+<td><strong>dependencies:DEPS-P0-002</strong> <code>pyproject.toml:137</code> <code>streamlit&gt;=1.58.0,&lt;2.0.0</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.3</td>
+<td><strong>dependencies:DEPS-P0-003</strong> Unify 4 CVE enforcement sites на <code>.security/pip-audit-allowlist.txt</code> (Makefile pattern)</td>
+<td>WS-5.1</td>
+</tr>
+<tr>
+<td>WS-5.4</td>
+<td><strong>dependencies:DEPS-P1-001</strong> Add <code>deptry</code> job to <code>.github/workflows/lint.yml</code> (non-blocking)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.5</td>
+<td><strong>dependencies:DEPS-P1-002</strong> Удалить L18-21 stale comments в <code>pip_audit_gate.py</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.6</td>
+<td><strong>settings:DOMAIN-P0-002</strong> <code>shutdown.py:199</code> параметризовать <code>timeout</code> через <code>settings.app.graceful_shutdown_timeout</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.7</td>
+<td><strong>settings:DOMAIN-P0-001</strong> Compose <code>deploy.resources.limits</code> (или downgrade до P3, см. C-5)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.8</td>
+<td><strong>settings:DOMAIN-P1-001</strong> Консолидировать Granian config surface</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-5.9</td>
+<td><strong>settings:DOMAIN-P1-002</strong> <code>tools/config_audit.py:36</code> — <code>CONFIG_DIR = ROOT / "src" / "backend" / "core" / "config"</code> (1-line fix)</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Independent workstream:</strong> WS-5.1 → WS-5.3 (зависимость); WS-5.6, WS-5.7, WS-5.8
+можно делать независимо.</p>
+<h3 id="workstream-ws-6-library-replacement-minor-tier-d">Workstream WS-6: Library replacement / Minor (Tier D)<a class="headerlink" href="#workstream-ws-6-library-replacement-minor-tier-d" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-6.1</td>
+<td><strong>infrastructure:01-P1-NEW-001</strong> Test-infra sink/DLQ conftest — autouse fixture grants <code>dlq.write</code>/<code>file.write</code>/etc. для тестов</td>
+<td>None (HIGH impact, ~40 failing tests)</td>
+</tr>
+<tr>
+<td>WS-6.2</td>
+<td><strong>services:DOMAIN-P3-001</strong> <code>_apply_json_schema</code> → <code>Draft202012Validator.validate</code> (jsonschema 4.26.0 уже installed)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.3</td>
+<td><strong>services:DOMAIN-P1-001</strong> Data_quality dataclasses → <code>_types.py</code> consolidation</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.4</td>
+<td><strong>services:DOMAIN-P1-002</strong> Data_quality check vs remediate unification</td>
+<td>WS-6.3</td>
+</tr>
+<tr>
+<td>WS-6.5</td>
+<td><strong>services:DOMAIN-P1-003</strong> Migrate 3 callers из <code>services.io.files</code> shim → <code>extensions.core_entities.files.services.files</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.6</td>
+<td><strong>services:DOMAIN-P1-004</strong> <code>CronDashboardService.get_success_rate</code> — return <code>Optional[float]</code> или tuple</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.7</td>
+<td><strong>dsl:DSL-P0-003</strong> <code>_xml_to_dict_stdlib</code> → defusedxml drop-in (или удалить функцию)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.8</td>
+<td><strong>dsl:DSL-P1-001..002</strong> <code>IdempotentConsumerProcessor</code>, <code>WindowedDedupProcessor</code> — <code>fail_closed: bool = True</code> parameter</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.9</td>
+<td><strong>dsl:DSL-P1-003</strong> <code>waf_check.py:97-103</code> — always resolve dotted-path</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.10</td>
+<td><strong>infrastructure:01-P2-NEW-001</strong> Удалить <code>compensating_driver.py:118</code> dead placeholder</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.11</td>
+<td><strong>api:API-P0-003</strong> Удалить <code>setup.py</code> + <code>test_setup.py</code> (dead code, broken import)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-6.12</td>
+<td><strong>api:API-P2-001..003</strong> Удалить Mobile BFF / versioning.py / schema namespaces</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Independent workstream:</strong> каждый фикс самостоятелен; батчами по домену.</p>
+<h3 id="workstream-ws-7-agent-dsl-rag-cleanup">Workstream WS-7: Agent DSL / RAG cleanup<a class="headerlink" href="#workstream-ws-7-agent-dsl-rag-cleanup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-7.1</td>
+<td><strong>agents:DOMAIN-P0-002</strong> Remove/restrict <code>AGENT_TOOL_POLICY_FAIL_OPEN</code> в production</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.2</td>
+<td><strong>agents:DOMAIN-P0-003</strong> Pass resolved gateway to <code>build_chat_model</code> (или unified contract)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.3</td>
+<td><strong>agents:DOMAIN-P1-001</strong> Fix <code>langgraph_agent.py:74-78</code> kwargs (<code>query=...</code> → <code>prompt=...</code>, <code>max_iterations=...</code> → supported recursion limit)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.4</td>
+<td><strong>agents:DOMAIN-P1-002</strong> Repair in-process sandbox audit coroutine handling</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.5</td>
+<td><strong>agents:DOMAIN-P2-001</strong> Remove or implement AgentRegistry hot reload</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.6</td>
+<td><strong>rag:RAG-P0-002</strong> Replace <code>rag.query()</code> → <code>rag.augment_prompt()</code> (или удалить <code>RagCachePrewarmer</code> как dead code)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.7</td>
+<td><strong>rag:RAG-P0-003</strong> Replace wrapped-function fallback на <code>factory=_default_rag_service_factory</code> + создать <code>core/vector_store/memory.py:InMemoryVectorStore</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.8</td>
+<td><strong>rag:RAG-P1-001</strong> Fix rag_query_stats byte/str lookup</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.9</td>
+<td><strong>rag:RAG-P3-001</strong> Replace custom <code>chunk_text</code> → <code>RecursiveChunker</code> из <code>services/ai/chunkers/</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-7.10</td>
+<td><strong>rag:RAG-P4-001</strong> Create <code>tests/e2e/test_text_rag_e2e.py</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h3 id="workstream-ws-8-api-transport-parity">Workstream WS-8: API + Transport parity<a class="headerlink" href="#workstream-ws-8-api-transport-parity" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-8.1</td>
+<td><strong>entrypoints:DOMAIN-P0-001</strong> SSE <code>/events/invoke</code> principal/permissions propagation (8 xfailed tests)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.2</td>
+<td><strong>entrypoints:DOMAIN-P1-001..004</strong> WS/Webhook/Express/gRPC — same propagation</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.3</td>
+<td><strong>entrypoints:DOMAIN-P1-005</strong> GraphQL 5 imports — accept as S168 W11 P2-4 decision</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.4</td>
+<td><strong>entrypoints:DOMAIN-P3-001</strong> MQ subscribers <code>except Exception</code> + warning log</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.5</td>
+<td><strong>api:API-P3-001</strong> Auto_register tests fix (правильная iteration через nested routes)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.6</td>
+<td><strong>api:API-P3-002</strong> Auto_register <code>response_model</code> + dynamic <code>body_model</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.7</td>
+<td><strong>api:API-P1-002</strong> Delete <code>generator/setup.py</code> (dead code)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-8.8</td>
+<td><strong>api:API-P1-003</strong> Add <code>_CRON_PUBLISHER</code> role</td>
+<td>WS-2.8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="workstream-ws-9-extensions-cleanup">Workstream WS-9: Extensions cleanup<a class="headerlink" href="#workstream-ws-9-extensions-cleanup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Deps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-9.1</td>
+<td><strong>business-logic:BL-P1-002</strong> <code>credit_pipeline_v2</code> default consistency (False or update doc/test)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-9.2</td>
+<td><strong>business-logic:BL-P2-001</strong> Workflow YAML references — delete or stub <code>fetch_for_workflow</code> / <code>emit_decision</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-9.3</td>
+<td><strong>business-logic:BL-P2-002</strong> Replace stale test fixture "770708389307" → valid INN12</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-9.4</td>
+<td><strong>business-logic:BL-P2-003</strong> <code>validate_inn(None)</code> guard</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-9.5</td>
+<td><strong>business-logic:BL-P2-004</strong> Delete <code>CompanyInfo</code> + <code>OsintReport</code> dead dataclasses</td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-9.6</td>
+<td><strong>business-logic:BL-P2-005</strong> Clean 4 scaffold-only <code>__init__.py</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>WS-9.7</td>
+<td><strong>business-logic:BL-P2-006</strong> Replace lazy <code>_S3_MOD</code> с capability facade</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h3 id="workstream-ws-10-pre-existing-test-fixes-developer-commit-step">Workstream WS-10: Pre-existing test fixes (developer commit step)<a class="headerlink" href="#workstream-ws-10-pre-existing-test-fixes-developer-commit-step" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fix</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-10.1</td>
+<td><code>test_features_experimental.py::test_experimental_flags_instantiates</code></td>
+<td>settings DOMAIN-P2-003, <strong>NOT cycle-3 swarm</strong></td>
+</tr>
+<tr>
+<td>WS-10.2</td>
+<td><code>test_hot_reload.py::test_start_disabled_in_prod</code></td>
+<td>settings DOMAIN-P2-004</td>
+</tr>
+<tr>
+<td>WS-10.3</td>
+<td><code>test_credit_pipeline_v2_flag_exists_and_default_off</code></td>
+<td>business-logic BL-P1-002</td>
+</tr>
+<tr>
+<td>WS-10.4</td>
+<td><code>test_valid_12_digit_inn</code>, <code>test_none_inn</code></td>
+<td>business-logic BL-P2-002/P2-003</td>
+</tr>
+<tr>
+<td>WS-10.5</td>
+<td><code>test_mqtt_handler::test_defaults</code>, <code>test_stop_cancels_task</code></td>
+<td>entrypoints (pre-existing)</td>
+</tr>
+<tr>
+<td>WS-10.6</td>
+<td>5 failures в <code>test_gateway_pipeline_mixin.py</code> (spacy/feature flag)</td>
+<td>BASELINE — не атрибутируется cycle 3</td>
+</tr>
+<tr>
+<td>WS-10.7</td>
+<td>9 outbox test failures (<code>TypeError: lambda takes 0 positional arguments</code>)</td>
+<td>BASELINE — pre-existing</td>
+</tr>
+<tr>
+<td>WS-10.8</td>
+<td>4 tenant_filter test failures (deprecated shim)</td>
+<td>BASELINE — pre-existing</td>
+</tr>
+<tr>
+<td>WS-10.9</td>
+<td>2 inbox test failures (auth-message drift, last touch 6f28ff30)</td>
+<td>BASELINE — pre-existing</td>
+</tr>
+<tr>
+<td>WS-10.10</td>
+<td>4 cdc_status_docs failures (markdown content)</td>
+<td>BASELINE — pre-existing</td>
+</tr>
+<tr>
+<td>WS-10.11</td>
+<td>1 <code>test_vault_secrets.py::test_reauth_on_forbidden</code></td>
+<td>BASELINE — pre-existing</td>
+</tr>
+<tr>
+<td>WS-10.12</td>
+<td>1 <code>test_http_no_circuit_breaker.py::test_extensions_layer_linter_clean</code></td>
+<td>BASELINE — pre-existing</td>
+</tr>
+<tr>
+<td>WS-10.13</td>
+<td>Pre-existing ruff I001+W292 в cycle-2 test files</td>
+<td>BASELINE — auto-fixable</td>
+</tr>
+<tr>
+<td>WS-10.14</td>
+<td>Pre-existing ruff line-length <code>test_scoring_fail_closed.py:32</code></td>
+<td>BASELINE — auto-fixable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="independent-workstreams">Independent workstreams (можно запускать параллельно)<a class="headerlink" href="#independent-workstreams" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>WS-1</strong> (Composition root) — high coupling, но atomic per fix</li>
+<li><strong>WS-2</strong> (Fail-open) — independent per fix</li>
+<li><strong>WS-5</strong> (Settings/Config/CVE) — independent per fix (WS-5.1 → WS-5.3 sequential)</li>
+<li><strong>WS-6</strong> (Library replacement) — independent per fix</li>
+<li><strong>WS-7</strong> (Agent DSL / RAG) — independent per fix</li>
+<li><strong>WS-8</strong> (API + Transport parity) — WS-8.8 зависит от WS-2.8</li>
+<li><strong>WS-9</strong> (Extensions cleanup) — fully independent</li>
+<li><strong>WS-10</strong> (Pre-existing) — fully independent (developer commit step)</li>
+</ul>
+<p><strong>Рекомендуемая последовательность Sprint 37 fix-wave:</strong></p>
+<ol>
+<li><strong>WS-2</strong> (10 fixes, ~6-8h, разные модули) — fail-open / data integrity</li>
+<li><strong>WS-1</strong> (6 fixes, ~10h, composition root) — после WS-2 (composition root
+   часто требует fail-closed в facade)</li>
+<li><strong>WS-5.1 + WS-5.2 + WS-5.3</strong> (CVE cleanup, ~3h) — security gate</li>
+<li><strong>WS-6.1</strong> (test-infra conftest, ~1h, HIGH impact ~40 failing tests) —
+   visibility для WS-3</li>
+<li><strong>WS-3</strong> (test-masking, ~6-8h, ~8 fixes) — после WS-6.1</li>
+<li><strong>WS-7.1 + WS-7.2</strong> (agent security, ~3h) — fail-open + gateway split</li>
+<li><strong>WS-4</strong> (workflow DSL registration, ~3h) — после WS-1.5 (Temporal lifecycle)</li>
+<li><strong>WS-8</strong> (transport parity, ~5h) — independent</li>
+<li><strong>WS-9</strong> (extensions cleanup, ~3h) — independent</li>
+<li><strong>WS-6.2..6.12 + WS-7.3..7.10</strong> (cleanup, ~6h) — independent</li>
+</ol>
+<p><strong>Sprint 38+</strong>: WS-1.5 (Temporal lifecycle, ~5d, HIGH risk) — отдельный sprint
+после решения по ADR-045.</p>
+<hr />
+<h2 id="7-library-replacement-table">7. Library replacement table<a class="headerlink" href="#7-library-replacement-table" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Из отчётов 01 (infrastructure), 03 (services), 06 (dsl), 08 (agents),
+09 (rag), 10 (extensions), 11 (dependencies). <strong>LOC reduction</strong> — оценка
+аналитика (не верифицировано source-side per инструкции).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Cited custom code</th>
+<th>Installed status (per report)</th>
+<th>License / maintenance</th>
+<th>Expected LOC reduction</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cachetools</code></td>
+<td><code>dict + time.monotonic()</code> в <code>cache/rag/embedding_cache.py</code> (cycle 1/T-3.1)</td>
+<td>✓ installed v7.1.7 (infra)</td>
+<td>BSD-3-Clause, active (Astral/similar)</td>
+<td>−20/+30 net (cycle-1 verified)</td>
+<td><strong>APPLIED ✓</strong> (cycle 1/T-3.1 RESOLVED в working tree, 10/10 tests PASSED)</td>
+</tr>
+<tr>
+<td><code>cachetools.TTLCache</code></td>
+<td>Custom TTL/RW-lock в <code>_InMemoryJwtBlacklist</code> (security:DOMAIN-P3-002)</td>
+<td>✓ installed</td>
+<td>BSD-3-Clause, active</td>
+<td>≈ 0 (already optimal)</td>
+<td><strong>NO-OP</strong> (negative finding)</td>
+</tr>
+<tr>
+<td><code>tenacity</code></td>
+<td>In-line exponential backoff в <code>outbox/dispatcher.py:273-313</code> (cycle 2/T-W3-01)</td>
+<td>✓ installed 9.1.4</td>
+<td>Apache-2.0, active (Julien Danjou + maintainers)</td>
+<td>~−40 LOC if applied to outbox dispatcher</td>
+<td><strong>PARTIAL</strong> — applied в 7+ sites, но outbox dispatcher сохранён by-design (per-attempt state preservation, transactional safety). Cycle 2 P0 RESOLVED для большинства use-cases, RESIDUAL для outbox</td>
+</tr>
+<tr>
+<td><code>cachetools.TTLCache</code></td>
+<td>TTL-cache в <code>embedding_cache.py</code> (RAG)</td>
+<td>✓ installed</td>
+<td>BSD-3-Clause, active</td>
+<td>≈ 0 (already optimal, Sprint 86)</td>
+<td><strong>APPLIED ✓</strong> (cited as positive example в RAG-P3-001)</td>
+</tr>
+<tr>
+<td><code>jsonschema.Draft202012Validator</code></td>
+<td>Custom <code>_apply_json_schema</code> в <code>services/ops/data_quality/apply_mixin.py:315-346</code> (services:DOMAIN-P3-001)</td>
+<td>✓ installed 4.26.0 (services)</td>
+<td>MIT, active (python-jsonschema org)</td>
+<td>~−25 LOC</td>
+<td><strong>RECOMMENDED</strong> — <code>_apply_json_schema</code> → <code>Draft202012Validator.validate</code> (already used в <code>schema_registry/registry.py:266</code>)</td>
+</tr>
+<tr>
+<td><code>apprise</code></td>
+<td>Custom multi-channel notifications в <code>services/notifications/apprise_service.py</code> (services:DOMAIN-P3-002)</td>
+<td>✓ installed</td>
+<td>MIT, active (100+ backends)</td>
+<td>n/a</td>
+<td><strong>NO-OP</strong> (negative finding, no replacement)</td>
+</tr>
+<tr>
+<td><code>langgraph</code> / <code>langchain</code></td>
+<td>Custom <code>StructuredTool</code> adapter в <code>services/ai/ai_graph.py:35-76</code> (agents:DOMAIN-P3-001)</td>
+<td>✓ installed (pyproject)</td>
+<td>MIT, active</td>
+<td>n/a</td>
+<td><strong>NO-OP</strong> (negative finding, project-specific ActionHandlerRegistry contract)</td>
+</tr>
+<tr>
+<td><code>RecursiveChunker</code> (internal)</td>
+<td>Custom <code>chunk_text</code> в <code>services/ai/rag_service/ingest_mixin.py:35-48</code> (rag:RAG-P3-001)</td>
+<td>✓ available (<code>services/ai/chunkers/</code>)</td>
+<td>Internal (Sprint 36+)</td>
+<td>~+50 LOC net (use existing chunker)</td>
+<td><strong>RECOMMENDED</strong> — replace custom byte-chunking with <code>get_chunker(strategy, ...)</code></td>
+</tr>
+<tr>
+<td><code>python-inn</code> / <code>validators</code></td>
+<td>Custom <code>validate_inn</code> в <code>dsl/helpers/banking.py:31-43</code> (business-logic:BL-P3-001)</td>
+<td><strong>NOT VERIFIED</strong> в pyproject</td>
+<td>(unknown — needs verification)</td>
+<td>≈ 0 (12 LOC custom vs 3rd-party dep + edge cases)</td>
+<td><strong>NOT RECOMMENDED</strong> — current impl OK after BL-P2-003 None guard fix</td>
+</tr>
+<tr>
+<td><code>httpx-retries</code> / <code>tenacity</code></td>
+<td>Hand-rolled <code>BaseExternalAPIClient</code> в <code>extensions/credit_pipeline/services/clients/skb.py:27-133</code> (business-logic:BL-P3-002)</td>
+<td>tenacity ✓ installed (9.1.4), httpx-retries — <strong>NOT VERIFIED</strong></td>
+<td>tenacity Apache-2.0 (verified)</td>
+<td>≈ 0 (BaseExternalAPIClient already abstraction per R-V15-13)</td>
+<td><strong>NOT RECOMMENDED</strong> — risk несовместимости с другими extensions</td>
+</tr>
+<tr>
+<td><code>pydantic-settings</code></td>
+<td>Custom settings loader (settings:DOMAIN-P3-001)</td>
+<td>✓ installed v2.13</td>
+<td>MIT, active</td>
+<td>n/a</td>
+<td><strong>NO-OP</strong> (industrial standard)</td>
+</tr>
+<tr>
+<td><code>watchfiles</code></td>
+<td>Custom polling для hot-reload (settings:DOMAIN-P3-002)</td>
+<td>✓ installed</td>
+<td>MIT, active (Astral)</td>
+<td>n/a</td>
+<td><strong>NO-OP</strong> (native FS events + debounce, stdlib equivalent is polling-based)</td>
+</tr>
+<tr>
+<td><code>defusedxml</code></td>
+<td>Custom fallback <code>ET.fromstring</code> в DSL marshal/format_convert (DSL-P0-002/P0-003)</td>
+<td>✓ installed 0.7.1 (DSL)</td>
+<td>BSD-3-Clause, active</td>
+<td>≈ 0 (replace or delete fallback)</td>
+<td><strong>RECOMMENDED</strong> — drop-in или удалить fallback (defusedxml — required dep)</td>
+</tr>
+<tr>
+<td><code>xmltodict</code></td>
+<td>Custom <code>_xml_to_dict_stdlib</code> (DSL-P0-003)</td>
+<td>✓ installed 0.15.1</td>
+<td>MIT, active</td>
+<td>≈ 0 (xmltodict — required, fallback dead)</td>
+<td><strong>RECOMMENDED</strong> — delete fallback function</td>
+</tr>
+<tr>
+<td><code>temporalio</code></td>
+<td>Custom <code>DurableWorkflowRunner</code> в <code>infrastructure/workflow/runner.py:153-461</code> (workflow:DOMAIN-WF-P3-001)</td>
+<td>✓ installed (mentioned в pyproject, but compiler tests skip when not installed)</td>
+<td>MIT, active</td>
+<td>~−461 LOC (thin wrapper вокруг LiteTemporalBackend)</td>
+<td><strong>RECOMMENDED WITH CAUTION</strong> — cycle 2 P0-005 deferred; ADR-045 verification needed</td>
+</tr>
+<tr>
+<td><code>packaging.specifiers</code> + <code>packaging.version</code></td>
+<td>Custom <code>compensate_map</code> validator в <code>dsl/workflow/spec/activity_declarations.py:86-109</code> (workflow:DOMAIN-WF-P3-002)</td>
+<td>✓ installed (WorkflowLauncher already uses)</td>
+<td>Apache-2.0 / BSD-3</td>
+<td>~−20 LOC</td>
+<td><strong>RECOMMENDED</strong> — simplify validator</td>
+</tr>
+<tr>
+<td><code>temporalio.exceptions</code></td>
+<td>Custom <code>_exception_to_result</code> в <code>infrastructure/workflow/temporal_backend.py:317-368</code> (workflow:DOMAIN-WF-P3-003)</td>
+<td>✓ installed</td>
+<td>MIT, active</td>
+<td>~−50 LOC</td>
+<td><strong>RECOMMENDED</strong> — Temporal SDK ≥1.20 typed mapping</td>
+</tr>
+<tr>
+<td><code>lxml</code> / <code>xml.etree.ElementTree</code></td>
+<td>Cycle 2 P0-002 RESOLVED (lxml CVE fixed в 6.1.1)</td>
+<td>✓ installed 6.1.1</td>
+<td>BSD-3-Clause, active</td>
+<td>n/a</td>
+<td><strong>NO-OP</strong> (CVE fixed)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary:</strong></p>
+<ul>
+<li><strong>3 APPLIED</strong>: cachetools (cycle 1), tenacity (cycle 2 partial), EmbeddingVectorCache via cachetools (RAG Sprint 86)</li>
+<li><strong>4 RECOMMENDED</strong>: jsonschema (services), RecursiveChunker (RAG), defusedxml (DSL), temporalio (workflow — needs ADR)</li>
+<li><strong>7 NO-OP / negative</strong>: apprise, langgraph, pydantic-settings, watchfiles, python-inn, httpx-retries, tenacy for BaseExternalAPIClient</li>
+<li><strong>2 needs verification</strong>: python-inn, httpx-retries (NOT VERIFIED в pyproject)</li>
+<li><strong>1 partial</strong>: tenacity (custom loop in outbox dispatcher by-design)</li>
+</ul>
+<hr />
+<h2 id="8-organic-feature-table">8. Organic feature table<a class="headerlink" href="#8-organic-feature-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Benefit</th>
+<th>Architecture fit</th>
+<th>Evidence</th>
+<th>Defer/plan recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>security:DOMAIN-P4-001</strong> DSL <code>agent_security_policy</code></td>
+<td>Per-workflow policy override в declarative form</td>
+<td>DSL processor pattern (<code>BaseProcessor</code>)</td>
+<td><code>dsl/builders/security.py:37-40</code> currently Python API only</td>
+<td><strong>DEFER</strong> (YAGNI, DSL <code>agent_security_check</code> already exists; only if explicit demand)</td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P4-001</strong> (negative) — нет new feature for adding</td>
+<td>n/a</td>
+<td>Camel/Airflow style — already 8 check types</td>
+<td>services (03) — explicit "no candidate"</td>
+<td><strong>NEGATIVE</strong></td>
+</tr>
+<tr>
+<td><strong>services:DOMAIN-P4-002</strong> (negative) — Jupyter 4 backends already</td>
+<td>n/a</td>
+<td>Camel-style factory</td>
+<td>services (03)</td>
+<td><strong>NEGATIVE</strong></td>
+</tr>
+<tr>
+<td><strong>api:API-P4-001</strong> invocations OpenAPI Idempotency-Key</td>
+<td>Surface в OpenAPI для consumer clarity</td>
+<td>FastAPI <code>parameters</code> schema</td>
+<td><code>entrypoints/api/v1/endpoints/invocations.py</code> — relies на middleware</td>
+<td><strong>PLAN (Sprint 38+)</strong> — low effort, organic improvement</td>
+</tr>
+<tr>
+<td><strong>api:API-P4-002</strong> OpenAPI / AsyncAPI integration</td>
+<td>Per-endpoint summaries → processor catalog</td>
+<td>FastAPI OpenAPI hooks</td>
+<td><code>/api/v1/dsl/processors/catalog</code> + <code>/asyncapi</code> exist</td>
+<td><strong>DEFER</strong> — backlog</td>
+</tr>
+<tr>
+<td><strong>dsl:DSL-P4-001</strong> recipient_list <code>timeout</code> per-step</td>
+<td>Latency protection для sequential recipient routing</td>
+<td><code>asyncio.wait_for</code> + config</td>
+<td><code>dsl/engine/processors/eip/routing/recipient_list.py:50-86</code></td>
+<td><strong>PLAN (Sprint 37+)</strong> — low effort</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P4-001</strong> cron/schedule DSL step</td>
+<td>Declarative time-triggered workflows (vs sensor poll)</td>
+<td>Camel-style</td>
+<td><code>dsl/workflow/builder/__init__.py</code> — no cron/schedule/at()</td>
+<td><strong>PLAN (Sprint 38+)</strong> — moderate effort, real use case</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P4-002</strong> parallel/fan-out DSL step</td>
+<td>Concurrent workflow branches (vs Saga sequential)</td>
+<td>Camel <code>multicast</code>/<code>aggregate</code></td>
+<td><code>dsl/workflow/builder/__init__.py</code> — 17 methods, no parallel()</td>
+<td><strong>PLAN (Sprint 38+)</strong> — moderate effort</td>
+</tr>
+<tr>
+<td><strong>workflow:DOMAIN-WF-P4-003</strong> <code>with_timeout</code> builder method</td>
+<td>Per-step timeout (vs activity-level only)</td>
+<td>Step-level decorator</td>
+<td><code>dsl/workflow/builder/__init__.py</code> — has <code>default_timeout</code>, no <code>with_timeout</code></td>
+<td><strong>PLAN (Sprint 38+)</strong> — moderate effort</td>
+</tr>
+<tr>
+<td><strong>agents:DOMAIN-P4-001</strong> LangGraph session resume + durable checkpoint</td>
+<td>Contract tests для supported behavior</td>
+<td>Live integration test</td>
+<td>LangGraph installed in pyproject</td>
+<td><strong>DEFER (post-Sprint 37 wiring fix)</strong> — only after runtime deterministic</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P4-001</strong> Create <code>tests/e2e/test_text_rag_e2e.py</code></td>
+<td>Coverage для text-only RAG (multimodal broken per RAG-P0-004)</td>
+<td>Ponytail ~120 LOC</td>
+<td>cycle 1/T-4.1 deferred, cycle 2/T-W4-01 deferred</td>
+<td><strong>PLAN (Sprint 37+)</strong> — moderate effort, structural debt</td>
+</tr>
+<tr>
+<td><strong>rag:RAG-P4-002</strong> Document <code>multimodal_rag_enabled</code> vs <code>multimodal_rag_full</code></td>
+<td>Feature-flag semantic clarity</td>
+<td>Doc-only or merge flags</td>
+<td><code>_legacy.py:119-127</code> + <code>core/config/features/ai_rag.py:101</code></td>
+<td><strong>PLAN (Sprint 37+)</strong> — XS effort</td>
+</tr>
+<tr>
+<td><strong>business-logic:BL-P4-001</strong> scoring_agent real ML model</td>
+<td>Replace rule-based placeholder</td>
+<td>Sprint 8+ backlog (per docstring)</td>
+<td><code>extensions/credit_pipeline/agents/__init__.py:54-138</code></td>
+<td><strong>DEFER (Sprint 8+)</strong> — long-term roadmap</td>
+</tr>
+<tr>
+<td><strong>settings:DOMAIN-P4-001</strong> Compose resource limits</td>
+<td>Same as P0-001, downgraded для dev/staging parity</td>
+<td>k8s+helm has limits</td>
+<td><code>ops/compose/*.yml</code></td>
+<td><strong>PLAN (Sprint 37+)</strong> — low effort; downgrade до P3 если compose только dev</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary:</strong></p>
+<ul>
+<li><strong>3 NEGATIVE</strong> (services:DOMAIN-P4-001/002, agents:DOMAIN-P4-001 defer) — уже покрыто или deferred</li>
+<li><strong>5 PLAN (Sprint 37+)</strong> — low-to-moderate effort, real use cases:</li>
+<li>api:API-P4-001 (invocations OpenAPI)</li>
+<li>dsl:DSL-P4-001 (recipient_list timeout)</li>
+<li>rag:RAG-P4-001 (text-RAG E2E) — <strong>CRITICAL: structural debt</strong></li>
+<li>rag:RAG-P4-002 (multimodal_rag flag doc)</li>
+<li>settings:DOMAIN-P4-001 (compose limits)</li>
+<li><strong>5 PLAN (Sprint 38+)</strong> — moderate effort:</li>
+<li>workflow:DOMAIN-WF-P4-001 (cron/schedule DSL)</li>
+<li>workflow:DOMAIN-WF-P4-002 (parallel/fan-out)</li>
+<li>workflow:DOMAIN-WF-P4-003 (with_timeout)</li>
+<li><strong>2 DEFER</strong>:</li>
+<li>security:DOMAIN-P4-001 (YAGNI)</li>
+<li>business-logic:BL-P4-001 (real ML — Sprint 8+)</li>
+<li><strong>1 DEFER (post-Sprint 37)</strong>:</li>
+<li>agents:DOMAIN-P4-001 (LangGraph contract tests)</li>
+</ul>
+<hr />
+<h2 id="9-p0p1-80">9. Итог: какие P0/P1 блокируют порог ≥80 для каждого домена<a class="headerlink" href="#9-p0p1-80" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Scores в этой секции — <strong>self-assessment</strong> аналитика (разные формулы),
+только как witness of readiness. Не суммировать и не усреднять.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th style="text-align: center;">Cap-rule satisfied?</th>
+<th>Blocking P0</th>
+<th>Blocking P1</th>
+<th>Sprint 37 minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>01 infrastructure</strong></td>
+<td style="text-align: center;">✗</td>
+<td>—</td>
+<td>01-P1-NEW-001 (sink/DLQ test-infra conftest — ~40 failing tests)</td>
+<td>Add autouse fixture grants <code>dlq.write</code>/<code>file.write</code>/etc.</td>
+</tr>
+<tr>
+<td><strong>02 security</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DOMAIN-P0-001 (validate_sql drop), P0-002 (AuthValidateProcessor permanent fail-closed), P0-003 (capability audit data-loss)</td>
+<td>DOMAIN-P1-002 (5 entrypoints deprecated shim imports)</td>
+<td>Fix all 4 — fix is small (kwargs propagation + decorator signature + async <code>_emit_audit</code> + 5 import replacements)</td>
+</tr>
+<tr>
+<td><strong>03 services</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DOMAIN-P0-001 (TenantFacade TypeError), P0-002 (admin audit_callback unwired), P0-003 (audit DLQ unwired), P0-004 (PII fail-open), P0-005 (admin AuthZ fail-open)</td>
+<td>DOMAIN-P1-001 (data_quality dataclasses 5-way dup), P1-002 (check vs remediate), P1-003 (3 shim callers), P1-004 (cron dashboard ambiguous)</td>
+<td>Composition root wiring (P0-002, P0-003) + fail-open → fail-closed (P0-001, P0-004, P0-005) + data_quality consolidation (P1-001, P1-002)</td>
+</tr>
+<tr>
+<td><strong>04 entrypoints</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DOMAIN-P0-001 (SSE principal/permissions), P0-002 (MQ subscribers ACK vs DLQ)</td>
+<td>DOMAIN-P1-001..004 (transport parity WS/Webhook/Express/gRPC)</td>
+<td>Fix SSE principal + MQ DLQ handoff + 4 transport parity fixes</td>
+</tr>
+<tr>
+<td><strong>05 api</strong></td>
+<td style="text-align: center;">✗</td>
+<td>API-P0-001 (HITL authz), API-P0-002 (admin_cron RCE), API-P0-003 (generator/setup.py broken import)</td>
+<td>API-P1-001 (admin_nats importlib), P1-002 (generator/setup.py dead code), P1-003 (admin_cron whitelist)</td>
+<td>HITL Depends + admin_cron whitelist + delete generator/setup.py</td>
+</tr>
+<tr>
+<td><strong>06 dsl</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DSL-P0-001 (ScanFile fail-open), P0-002 (marshal XXE fallback), P0-003 (format_convert XML fallback active vuln)</td>
+<td>DSL-P1-001..003 (idempotency/dedup fail-open + waf_check semantic)</td>
+<td>XML helpers consolidation (defusedxml) + <code>fail_closed=True</code> params + waf_check dotted-path fix</td>
+</tr>
+<tr>
+<td><strong>07 workflow</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DOMAIN-WF-P0-001 (WorkflowFlags docstring lie), P0-002 (4 processors без <code>@processor</code>), P0-003 (ActivityBridge.decorate не вызывается), P0-004 (TemporalWorkerPool не инстанцируется), P0-005 (cancel vs invoke sync semantics)</td>
+<td>DOMAIN-WF-P1-001 (silent exceptions), P1-002 (WorkflowHandle kwargs), P1-003 (Protocol vs Temporal)</td>
+<td>composition fix (P0-002, P0-003, P0-004 — Sprint 38+ для P0-004) + flags defaults (P0-001) + sync semantics (P0-005)</td>
+</tr>
+<tr>
+<td><strong>08 agents</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DOMAIN-P0-001 (AI service factory NotImplementedError), P0-002 (AGENT_TOOL_POLICY_FAIL_OPEN), P0-003 (gateway vs chat model split)</td>
+<td>DOMAIN-P1-001 (build_and_run_agent kwargs mismatch), P1-002 (sandbox audit <code>pass</code>)</td>
+<td>Composition root fix + remove fail-open env override + gateway unification + kwargs fix + sandbox audit fix</td>
+</tr>
+<tr>
+<td><strong>09 rag</strong></td>
+<td style="text-align: center;">✗</td>
+<td>RAG-P0-001 (SystemExit bypass), P0-002 (RagCachePrewarmer broken), P0-003 (get_rag_service fallback dead), P0-004 (multimodal E2E failing)</td>
+<td>RAG-P1-001 (rag_query_stats byte/str), P1-002 (_run BaseException cascade)</td>
+<td>PII <code>except (Exception, SystemExit)</code> + Prewarmer replace <code>query()</code> → <code>augment_prompt()</code> + factory pattern + multimodal E2E fix</td>
+</tr>
+<tr>
+<td><strong>10 business-logic</strong></td>
+<td style="text-align: center;">✗</td>
+<td>BL-P0-001 (dead saga imports)</td>
+<td>BL-P1-001 (OSINT fail-OPEN banking), P1-002 (credit_pipeline_v2 default drift)</td>
+<td>Remove dead saga imports + OSINT data_source marker + flag default consistency</td>
+</tr>
+<tr>
+<td><strong>11 dependencies</strong></td>
+<td style="text-align: center;">✗</td>
+<td>DEPS-P0-001 (8 stale CVE), P0-002 (streamlit без upper), P0-003 (4-way CVE drift)</td>
+<td>DEPS-P1-001 (deptry/creosote не в CI), P1-002 (stale comments)</td>
+<td>Cleanup 8 stale CVE + streamlit pin + unify 4 CVE enforcement sites</td>
+</tr>
+<tr>
+<td><strong>12 settings</strong></td>
+<td style="text-align: center;">✓ (no NEW P0/P1)</td>
+<td>(all RESIDUAL cycle-2)</td>
+<td>DOMAIN-P1-001 (Granian config surface dup), P1-002 (config_audit.py wrong path)</td>
+<td>Compose limits (P0) + hardcoded timeout (P0) + Granian consolidation + config_audit fix</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong></p>
+<ul>
+<li><strong>11 доменов</strong> имеют <strong>active P0/P1 blockers</strong> против порога ≥80.</li>
+<li><strong>Домен 12 (settings)</strong> имеет 0 NEW P0/P1, но требует cleanup RESIDUAL cycle-2
+  (P0 compose + P0 hardcoded timeout — dev experience, не production blocker).</li>
+<li><strong>5+ test-masking issues</strong> из cycle 2 PHASE-2 §5.3 <strong>подтверждены в cycle 3</strong>
+  (консенсус; см. §1.4).</li>
+<li><strong>Приоритет Sprint 37 fix-wave</strong> (см. §6): WS-2 (fail-open) → WS-1
+  (composition root) → WS-5 (CVE cleanup) → WS-6.1 (test-infra) → WS-3
+  (test-masking) → WS-7 (agent/RAG critical) → WS-4 (workflow DSL) →
+  WS-8 (transport parity) → WS-9 (extensions cleanup) → WS-6 (minor).</li>
+<li><strong>WS-1.5 (Temporal Worker lifecycle)</strong> — Sprint 38+ (требует ADR-045
+  verification, HIGH risk, ~5d).</li>
+<li><strong>WS-10 (pre-existing test failures)</strong> — developer commit step, не cycle-3
+  swarm attribution.</li>
+</ul>
+<hr />
+<h2 id="agents-vs-cycles-attribution-matrix">Приложение: agents vs cycles attribution matrix<a class="headerlink" href="#agents-vs-cycles-attribution-matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th style="text-align: center;">T-1.1</th>
+<th style="text-align: center;">T-1.2</th>
+<th style="text-align: center;">T-1.3</th>
+<th style="text-align: center;">T-1.4</th>
+<th style="text-align: center;">T-1.5</th>
+<th style="text-align: center;">T-2.1</th>
+<th style="text-align: center;">T-3.1</th>
+<th style="text-align: center;">T-4.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reported (verified)</td>
+<td style="text-align: center;">extension ok</td>
+<td style="text-align: center;">SSE auth RESIDUAL</td>
+<td style="text-align: center;">MQ DLQ RESIDUAL</td>
+<td style="text-align: center;">EIP RESOLVED ✓</td>
+<td style="text-align: center;">policy_mixin RESOLVED ✓</td>
+<td style="text-align: center;">extensions clean</td>
+<td style="text-align: center;">cachetools RESOLVED ✓</td>
+<td style="text-align: center;">text-RAG RESIDUAL</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cycle-2</th>
+<th style="text-align: center;">T-W1-01</th>
+<th style="text-align: center;">T-W1-02</th>
+<th style="text-align: center;">T-W1-03</th>
+<th style="text-align: center;">T-W1-04</th>
+<th style="text-align: center;">T-W1-05</th>
+<th style="text-align: center;">T-W1-06</th>
+<th style="text-align: center;">T-W1-07</th>
+<th style="text-align: center;">T-W1-08</th>
+<th style="text-align: center;">T-W2-*</th>
+<th style="text-align: center;">T-W3-01</th>
+<th style="text-align: center;">T-W4-01</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reported (verified)</td>
+<td style="text-align: center;">PARTIAL (test ok, runtime fail)</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">RESIDUAL (= DOMAIN-P0-002)</td>
+<td style="text-align: center;">RELATED (= DOMAIN-P0-003)</td>
+<td style="text-align: center;">RESOLVED ✓</td>
+<td style="text-align: center;">n/a (RAG)</td>
+<td style="text-align: center;">RESIDUAL (= DOMAIN-P0-001 SSE)</td>
+<td style="text-align: center;">RESOLVED ✓ (extensions)</td>
+<td style="text-align: center;">layer track CONFIRMED</td>
+<td style="text-align: center;">tenacity RESOLVED ✓</td>
+<td style="text-align: center;">text-RAG RESIDUAL</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cycle-3</th>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+<th style="text-align: right;">P4</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 infrastructure</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>cap 79 (P1)</td>
+</tr>
+<tr>
+<td>02 security</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>0 (clamped)</td>
+</tr>
+<tr>
+<td>03 services</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>0 (clamped)</td>
+</tr>
+<tr>
+<td>04 entrypoints</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>0 (clamped)</td>
+</tr>
+<tr>
+<td>05 api</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>19</td>
+</tr>
+<tr>
+<td>06 dsl</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>25.5</td>
+</tr>
+<tr>
+<td>07 workflow</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td>0 (floor)</td>
+</tr>
+<tr>
+<td>08 agents</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>20</td>
+</tr>
+<tr>
+<td>09 rag</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>24</td>
+</tr>
+<tr>
+<td>10 business-logic</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>79</td>
+</tr>
+<tr>
+<td>11 dependencies</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>35</td>
+</tr>
+<tr>
+<td>12 settings</td>
+<td style="text-align: right;">0 NEW (4 RESIDUAL)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>65</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">Подпись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Никакие файлы source/configs/lockfiles/allowlists не модифицировались.</strong></li>
+<li><strong>Единственный артефакт записи — этот файл.</strong></li>
+<li><strong>Cycle-1/cycle-2 markdown, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>KNOWN_ISSUES.md</code> НЕ
+  читались.</strong></li>
+<li><strong>Численные assertions — только из runtime-проверок phase-1 аналитиков.</strong></li>
+<li><strong>Scores per domain — self-assessment с разными формулами; не агрегировать.</strong></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2628 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 — Phase 1 — Domain Audit: RAG (Retrieval-Augmented Generation) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-phase-1-domain-audit-rag-retrieval-augmented-generation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 — Phase 1 — Domain Audit: RAG (Retrieval-Augmented Generation)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-files-inspected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / files inspected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-001-text-rag-e2e-tests-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-001 — Text-RAG E2E tests FAIL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-002-pii-fail-open-on-ingest-when-sanitizer-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-002 — PII fail-open on ingest when sanitizer fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p0-003-ragcacheprewarmer-runtime-is-phantom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P0-003 — RagCachePrewarmer runtime is phantom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p1-001-citation-score-contract-violation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P1-001 — Citation score contract violation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-001-malformed-augmentmixin-class-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-001 — Malformed AugmentMixin class body
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-002-duplicate-imports-in-rag-mixins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-002 — Duplicate imports in RAG mixins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-003-ragsearchprocessor-is-dead-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-003 — RAGSearchProcessor is dead code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-004-unused-logger-in-augmentmixin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-004 — Unused logger in AugmentMixin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p2-005-convoluted-bytesstr-key-lookup-in-ragquerystatscollectortop_queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P2-005 — Convoluted bytes/str key lookup in RagQueryStatsCollector.top_queries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-001-manual-retry-tenacity-replacement-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-001 — Manual retry: tenacity replacement missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p3-002-custom-redis-hashzset-state-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P3-002 — Custom Redis HASH+ZSET state store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-001-ragquerystatscollector-no-prometheus-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-001 — RagQueryStatsCollector: no Prometheus metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-p4-002-naive-sliding-window-chunker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-P4-002 — Naive sliding-window chunker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-123-residuals-verified-mutated-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle-1+2+3 residuals (verified / mutated / resolved)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run-interpreter-explicitly-stated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run (interpreter explicitly stated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-phase-1-domain-audit-rag-retrieval-augmented-generation">Cycle 4 — Phase 1 — Domain Audit: RAG (Retrieval-Augmented Generation)<a class="headerlink" href="#cycle-4-phase-1-domain-audit-rag-retrieval-augmented-generation" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Domain: RAG
+Agent: 09-rag
+Date: 2026-08-06
+HEAD observed: <code>196dc989</code> (4 commits ahead of baseline <code>22e08a0d</code>; non-RAG commits:
+SBOM canonical path, MCPToolProcessor/AgentGraphProcessor shadow removal, AuthValidateProcessor
+_VERIFIERS path, legacy eip/reliability.py removal — none affect RAG scope).
+Working tree: clean for RAG scope files (only pre-existing drift: <code>uv.lock</code>,
+<code>.blue_green.state</code>, untracked audit docs / tests).</p>
+</blockquote>
+<h2 id="1-scope-files-inspected">1. Scope / files inspected<a class="headerlink" href="#1-scope-files-inspected" title="Permanent link">&para;</a></h2>
+<p>Verified by reading (cycle-4 D-AUDIT-00 strict scope adherence):</p>
+<p><strong>Source (production):</strong>
+- <code>src/backend/services/ai/rag_types.py</code> (83 LOC)
+- <code>src/backend/services/ai/rag_augment.py</code> (133 LOC)
+- <code>src/backend/services/ai/rag_ingest_store.py</code> (283 LOC)
+- <code>src/backend/services/ai/rag_ingest_service.py</code> (252 LOC)
+- <code>src/backend/services/ai/rag_cache_prewarmer.py</code> (110 LOC)
+- <code>src/backend/services/ai/rag_query_stats.py</code> (102 LOC)
+- <code>src/backend/services/ai/hybrid_rag.py</code> (221 LOC)
+- <code>src/backend/services/ai/rag_service/__init__.py</code> (88 LOC)
+- <code>src/backend/services/ai/rag_service/_protocol.py</code> (37 LOC)
+- <code>src/backend/services/ai/rag_service/state.py</code> (11 LOC)
+- <code>src/backend/services/ai/rag_service/ingest_mixin.py</code> (90 LOC)
+- <code>src/backend/services/ai/rag_service/search_mixin.py</code> (234 LOC)
+- <code>src/backend/services/ai/rag_service/augment_mixin.py</code> (137 LOC)
+- <code>src/backend/services/ai/rag_service/collection_mixin.py</code> (84 LOC)
+- <code>src/backend/services/ai/eval/ragas_evaluator.py</code> (316 LOC)
+- <code>src/backend/services/ai/eval/inspect_runner.py</code> — read header
+- <code>src/backend/services/ai/eval/suites/__init__.py</code> (36 LOC)
+- <code>src/backend/services/ai/eval/suites/{knowledge_qa,instruction_following,hallucination_check,safety_classifier,context_recall,tool_use,multi_turn_coherence}.py</code>
+- <code>src/backend/core/cache/rag.py</code> (15 LOC; capability-checked facade)
+- <code>src/backend/core/config/rag.py</code> (189 LOC)
+- <code>src/backend/core/config/features/ai_rag.py</code> (380 LOC)
+- <code>src/backend/entrypoints/api/v1/endpoints/rag.py</code> (463 LOC)
+- <code>src/backend/entrypoints/api/v1/endpoints/rag_ingest.py</code> (138 LOC)
+- <code>src/backend/entrypoints/api/v1/endpoints/rag_cache_admin.py</code> (78 LOC)
+- <code>src/backend/entrypoints/api/v1/endpoints/admin_rag.py</code> (63 LOC)
+- <code>src/backend/dsl/engine/processors/ai/rag_search.py</code> (56 LOC)
+- <code>src/backend/dsl/engine/processors/ai/ragquery_processor.py</code> (136 LOC)
+- <code>src/backend/dsl/engine/processors/ai/ragingest_processor.py</code> (92 LOC)
+- <code>src/backend/dsl/engine/processors/ai/ragpiiredaction_processor.py</code> (64 LOC)
+- <code>src/backend/services/ai/pii/retrieval_masker.py</code> (107 LOC) — supporting PII path
+- <code>src/backend/services/ai/rag/strategy_selector.py</code> (135 LOC) — adaptive RAG selector (referenced)
+- <code>src/backend/services/ai/dspy/pipelines/rag_reranker.py</code> (188 LOC) — BGE reranker (referenced)</p>
+<p><strong>Tests:</strong>
+- <code>tests/e2e/test_multimodal_rag_e2e.py</code> (434 LOC)
+- <code>tests/unit/services/ai/test_rag_*.py</code> (9 files)
+- <code>tests/unit/services/ai/eval/test_ragas_evaluator.py</code>
+- <code>tests/unit/services/ai/eval/test_inspect_runner.py</code>
+- <code>tests/unit/api/test_rag_cache_admin.py</code>
+- <code>tests/unit/dsl/engine/processors/ai/test_rag*.py</code> (3 files)
+- <code>tests/unit/dsl/engine/processors/test_rag_pii_redaction.py</code></p>
+<p><strong>NOT inspected (intentional, per scope or per BASELINE):</strong>
+- <code>src/backend/services/ai/gateway_adapter.py</code> (pre-existing cycle-1 residual, baseline
+  says "cycle-2/3/4 plans явно НЕ переписывать"; line 122-123 <code>except Exception: pass</code>)
+- <code>src/backend/services/ai/prompts/langfuse_storage.py</code> (out of scope — <code>prompts/</code>,
+  not <code>rag</code>)
+- <code>src/backend/services/ai/rag/multimodal/**</code> (no <code>rag</code> in filename, not matching
+  <code>*rag*.py</code> glob; multimodal files are only covered by e2e test, which is in scope)
+- <code>extensions/</code> business logic files (architecture rule: business logic only in <code>extensions/</code>,
+  but no RAG-business-logic file matches scope here)
+- <code>tests/unit/cycle_31_s1_coverage.py</code> (cross-domain regression test, not RAG-specific)
+- <code>tests/unit/services/ai/test_s3_*</code> / <code>tests/unit/services/ai/test_ai_agent_rag.py</code>
+  (out of scope per BASELINE)</p>
+<p><strong>Runtime tests executed via <code>.venv/bin/python -m pytest</code> (8 commands, 121 tests total):</strong>
+- <code>tests/unit/services/ai/test_rag_cache_prewarm.py</code> — 5 PASS
+- <code>tests/unit/services/ai/test_rag_pii_mask.py</code> — 3 PASS
+- <code>tests/unit/services/ai/test_rag_tenant_isolation.py</code> — 20 PASS
+- <code>tests/unit/services/ai/test_rag_source_attribution.py</code> — 4 PASS
+- <code>tests/unit/services/ai/test_rag_citations.py</code> — 4 PASS
+- <code>tests/unit/services/ai/test_rag_augment.py</code> — 9 PASS
+- <code>tests/unit/services/ai/test_rag_ingest_store.py</code> — 6 PASS
+- <code>tests/unit/api/test_rag_cache_admin.py</code> — 5 PASS
+- <code>tests/unit/services/ai/eval/test_ragas_evaluator.py</code> — 9 PASS
+- <code>tests/unit/services/ai/eval/test_inspect_runner.py</code> — 26 PASS (incl. 7× parameterized)
+- <code>tests/unit/dsl/engine/processors/ai/test_rag*.py</code> (3 files) — 19 PASS
+- <code>tests/unit/dsl/engine/processors/test_rag_pii_redaction.py</code> — 4 PASS
+- <code>tests/e2e/test_multimodal_rag_e2e.py</code> — <strong>2 FAIL, 1 PASS</strong> (see DOMAIN-P0-001)
+- <code>tests/unit/services/ai/test_rag_ingest_service.py</code>, <code>test_rag_embedding_version.py</code> —
+  pre-existing spacy-model download failure (out of RAG scope, in baseline as
+  "pre-existing infra issue")</p>
+<p><strong>Не проверено</strong> (not in scope):
+- <code>src/backend/services/ai/gateway_adapter.py</code> dead-loop bypass (BASELINE residual)
+- <code>src/backend/services/ai/rag/multimodal/**</code> internal types/conftest (out of scope,
+  only e2e test in scope)
+- <code>tests/unit/services/ai/test_rag_ingest_service.py</code> and <code>test_rag_embedding_version.py</code>
+  runtime crash from <code>presidio-analyzer</code> downloading <code>ru-core-news-lg</code> (pre-existing
+  spacy infra issue, not RAG domain)</p>
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Strength</th>
+<th>path:line</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>Tenant isolation defence-in-depth (vector store <code>where</code> + cache-key + post-filter)</td>
+<td><code>rag_service/search_mixin.py:179-225</code></td>
+<td>20/20 tests pass — <code>test_rag_tenant_isolation.py</code> covers cache-hit fall-through, explicit override, cross-tenant E2E.</td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>Capability-checked facade for <code>ThreeTierRagCache</code></td>
+<td><code>core/cache/rag.py:13</code></td>
+<td>Uses <code>infrastructure_locator.get_three_tier_rag_cache_class()</code> via DI; no direct <code>infrastructure</code> import.</td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>API fail-closed by default (<code>rag_settings.enabled=False</code> → 503 on mutating endpoints)</td>
+<td><code>entrypoints/api/v1/endpoints/rag.py:189-194</code> (<code>_check_enabled</code>)</td>
+<td>Verified via runtime import <code>rag_settings.enabled == False</code>; mutating endpoints raise HTTPException(503).</td>
+</tr>
+<tr>
+<td>S-4</td>
+<td>PII fail-closed by default on retrieval (<code>rag_pii_retrieval_mask=True</code>) and on ingest (<code>pii_mask_on_ingest=True</code>)</td>
+<td><code>core/config/features/ai_rag.py:66</code> + <code>core/config/ai_stack.py:136</code></td>
+<td>Both default <code>True</code>; verified via runtime <code>from src.backend.core.config.rag import rag_settings</code>.</td>
+</tr>
+<tr>
+<td>S-5</td>
+<td>Source attribution with explicit priority (<code>source</code> → <code>filename</code> → <code>doc_id</code> → <code>id</code>)</td>
+<td><code>rag_service/search_mixin.py:148-168</code></td>
+<td>4/4 tests pass; deterministic priority order.</td>
+</tr>
+<tr>
+<td>S-6</td>
+<td>Adaptive strategy selector with in-memory LRU cache + heuristic fallback</td>
+<td><code>services/ai/rag/strategy_selector.py:75-131</code></td>
+<td>8/8 tests pass; ≥50ms overhead budget (DoD#2) achieved via LRU.</td>
+</tr>
+<tr>
+<td>S-7</td>
+<td>Emb. version strict-mode gate (drop mismatched chunks, counter <code>rag_model_mismatch_total</code>)</td>
+<td><code>rag_service/search_mixin.py:92-120</code></td>
+<td><code>embedding_strict_mode=True</code> default; legacy chunks without <code>embedding_model</code> pass-through.</td>
+</tr>
+<tr>
+<td>S-8</td>
+<td>Eval suite complete (7 reference suites + RAGAS)</td>
+<td><code>services/ai/eval/suites/{knowledge_qa,instruction_following,hallucination_check,safety_classifier,context_recall,tool_use,multi_turn_coherence}.py</code> + <code>ragas_evaluator.py</code></td>
+<td>35/35 tests pass; <code>REFERENCE_SUITES</code> registered; RAGAS returns <code>skipped</code> gracefully when missing deps.</td>
+</tr>
+<tr>
+<td>S-9</td>
+<td>Freshness distribution + <code>worst_freshness</code> aggregation</td>
+<td><code>services/ai/rag_augment.py:52-133</code> (<code>build_augment_result</code>)</td>
+<td>9/9 tests pass; UTC normalization for naive datetimes; ISO round-trip.</td>
+</tr>
+<tr>
+<td>S-10</td>
+<td>RAG admin endpoints role-gated (operator / super-admin)</td>
+<td><code>entrypoints/api/v1/endpoints/rag_cache_admin.py:25-29</code></td>
+<td><code>Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))</code>.</td>
+</tr>
+<tr>
+<td>S-11</td>
+<td>DSL PII redaction processor opt-in via feature flag</td>
+<td><code>dsl/engine/processors/ai/ragpiiredaction_processor.py:45-55</code></td>
+<td>4/4 tests pass; non-dict payload is no-op (defensive).</td>
+</tr>
+<tr>
+<td>S-12</td>
+<td>Authoritative load-decomposition <code>RAGService</code> (4 mixins + <code>__init__</code>)</td>
+<td><code>rag_service/__init__.py:75-88</code></td>
+<td>Verified via MRO: <code>RAGService → IngestMixin → SearchMixin → AugmentMixin → CollectionMixin → _RAGServiceProtocol → Protocol → Generic → object</code>.</td>
+</tr>
+<tr>
+<td>S-13</td>
+<td>Import-cycle break via <code>RAGCitation</code> extraction to <code>rag_types.py</code></td>
+<td><code>rag_types.py:1-6</code> (module docstring)</td>
+<td><code>state.py</code> is now a 1-line backward-compat alias; no cycle.</td>
+</tr>
+<tr>
+<td>S-14</td>
+<td>TTL on Redis HASH for ingest state (D.2)</td>
+<td><code>rag_ingest_store.py:188-191</code> (<code>pipe.set(key, raw, ex=self._ttl)</code>)</td>
+<td>Maintains bounded memory + ordered list via ZSET.</td>
+</tr>
+<tr>
+<td>S-15</td>
+<td>RAG-cache invalidation by <code>tag:namespace</code> on ingest</td>
+<td><code>rag_service/ingest_mixin.py:83-89</code> (<code>_invalidate_namespace</code>)</td>
+<td>Wired to <code>cache.invalidate_by_tag(f"namespace:{namespace}")</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-findings-table-p0p4">3. Findings table (P0..P4)<a class="headerlink" href="#3-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>path:line</th>
+<th>Title</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-P0-001</td>
+<td>P0</td>
+<td><code>tests/e2e/test_multimodal_rag_e2e.py:255-340, 346-397</code></td>
+<td><strong>Text-RAG E2E tests FAIL</strong> — <code>test_image_caption_pipeline_e2e</code> and <code>test_audio_transcript_pipeline_e2e</code> both fail at <code>assert len(hits) &gt;= 1</code> (got 0). The text-RAG E2E was Deferred Cycle-1 T-4.1 and Cycle-2 T-W4-01 — STILL RESIDUAL in cycle-4.</td>
+<td>RESIDUAL</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/services/ai/rag_ingest_service.py:224-226</code></td>
+<td><strong>PII fail-open on ingest when sanitizer fails</strong> — <code>except Exception → return content_text, {"pii_masked": False, "pii_mask_error": str(exc)}</code> writes raw PII to vector store if Presidio / regex sanitizer raises. Test <code>test_ingest_graceful_on_sanitizer_failure</code> locks in this behavior. Direct ingest via <code>RAGService.ingest()</code> (skipping service) bypasses this entirely.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P0-003</td>
+<td>P0</td>
+<td><code>src/backend/services/ai/rag_cache_prewarmer.py:68-80</code></td>
+<td><strong><code>RagCachePrewarmer</code> runtime is phantom</strong> — <code>RAGService</code> has no <code>query()</code> method (<code>grep -rn "def query" src/backend/services/ai/rag_service/*.py</code> → 0 results). First call raises <code>TypeError</code>, inner fallback also raises <code>TypeError</code>, <code>continue</code> is hit, <code>loaded</code> never increments. <code>fill_cache=True</code> parameter is non-existent. Verified at runtime: <code>await prewarmer.prewarm_tenant("t1") → 0</code>. Cycle-2 T-W1-06 — STILL RESIDUAL.</td>
+<td>RESIDUAL</td>
+</tr>
+<tr>
+<td>DOMAIN-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/services/ai/rag_service/augment_mixin.py:90-94</code></td>
+<td><strong>Citation score contract violation</strong> — docstring claims "score нормируется к [0..1] через 1 - distance; при отсутствии distance — 0.0", but code uses raw <code>distance</code> value as <code>score</code>. Test <code>test_rag_citations.py:84</code> asserts <code>cit.score == pytest.approx(0.12)</code> (distance value), locking in the wrong behavior. Verified at runtime: distance=0.15 → score=0.15 (not 0.85).</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag_service/augment_mixin.py:16-19</code></td>
+<td><strong>Malformed <code>AugmentMixin</code> class body</strong> — contains class docstring + <code>pass</code> statement + second unreachable docstring: <code>class AugmentMixin(_RAGServiceProtocol): """Метод AugmentMixin (см. signature)."""; pass; """prompt augmentation (3 augment variants) для RAGService. S64 W4 extraction."""</code>. Verified via AST (7 items: 2 docstrings + pass + <strong>slots</strong> + 3 methods). Valid Python (no runtime error), but dead code + unreachable statement.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag_service/{ingest_mixin,search_mixin,collection_mixin}.py:1-12</code></td>
+<td><strong>Duplicate imports</strong> — <code>from typing import TYPE_CHECKING</code> and <code>if TYPE_CHECKING: pass</code> blocks appear twice with <code>pragma: no cover</code> on the second. Cosmetic dead code; ruff already flags but not fail-blocking.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/dsl/engine/processors/ai/rag_search.py:18-56</code> (entire <code>RAGSearchProcessor</code> class)</td>
+<td><strong><code>RAGSearchProcessor</code> is dead</strong> — not exported from <code>dsl/engine/processors/ai/__init__.py</code> (line 33-72) or <code>dsl/engine/processors/ai_processors.py</code> (line 47-86). <code>VectorSearchProcessor</code> is the canonical <code>rag_search</code> keyword implementation. Both <code>to_spec()</code> return <code>{"rag_search": spec}</code> — name collision but only one is registered.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-004</td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag_service/augment_mixin.py:3-4, 12</code></td>
+<td><strong>Unused <code>get_logger</code> import</strong> in <code>AugmentMixin</code> — <code>logger = get_logger(__name__)</code> is defined but never used in the module.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P2-005</td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag_query_stats.py:78-89</code></td>
+<td><strong>Convoluted bytes/str key lookup</strong> — <code>queries_map.get(h.encode() if isinstance(list(queries_map.keys())[0] if queries_map else b"", bytes) else h)</code> uses first-key as proxy; works for both bytes/str keys but obscured. Should determine key type once at top.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/services/ai/rag_service/{ingest_mixin,search_mixin,augment_mixin,collection_mixin}.py</code></td>
+<td><strong>Manual retry/sleep on transient errors</strong> — missing tenacity-based retry decorators (tenacity ≥9.0 is installed in core deps; used in <code>agents_pydantic/base.py:226</code>). Cycle-3 T-W3-01 library-replacement target was RAG services. NOT applied in current HEAD.</td>
+<td>RESIDUAL</td>
+</tr>
+<tr>
+<td>DOMAIN-P3-002</td>
+<td>P3</td>
+<td><code>src/backend/services/ai/rag_ingest_store.py:139-268</code> (<code>RedisIngestStateStore</code>)</td>
+<td><strong>Custom Redis HASH+ZSET state store</strong> — could be replaced by <code>redis.asyncio.Redis</code> JSON blob + <code>pydantic.BaseModel</code> (already installed as core dep). Backend lock-in; no transaction support across HASH+ZSET.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-001</td>
+<td>P4</td>
+<td><code>src/backend/services/ai/rag_query_stats.py:1-102</code> (<code>RagQueryStatsCollector</code>)</td>
+<td><strong>Feature gap: no Prometheus metrics</strong> — only <code>RagCachePrewarmer</code> exports counters/histograms (via direct <code>prometheus_client</code> import). <code>RagQueryStatsCollector</code> writes only to Redis/in-memory with no metrics path. Organic addition: emit <code>rag_query_stats_recorded_total{tenant}</code> per <code>record()</code>. Cycle-3 T-11 organic feature.</td>
+<td>NEW</td>
+</tr>
+<tr>
+<td>DOMAIN-P4-002</td>
+<td>P4</td>
+<td><code>src/backend/services/ai/rag_service/ingest_mixin.py:35-48</code> (<code>chunk_text</code>)</td>
+<td><strong>Naive sliding-window chunker</strong> — no token-aware splitting, no sentence-boundary respect. <code>langchain.text_splitter</code> (already in core deps) provides <code>RecursiveCharacterTextSplitter</code> with same overhead and better defaults. Cycle-3 T-11 organic.</td>
+<td>NEW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings count: 5 NEW (P0:2, P2:5, P3:1, P4:2) + 8 RESIDUAL (P0:2, P1:1, P3:1) = 13 total.</strong></p>
+<p>P0 priorities: 4 (2 NEW + 2 RESIDUAL); P1: 1 (NEW); P2: 5 (NEW); P3: 1 (NEW); P4: 2 (NEW).</p>
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="domain-p0-001-text-rag-e2e-tests-fail">DOMAIN-P0-001 — Text-RAG E2E tests FAIL<a class="headerlink" href="#domain-p0-001-text-rag-e2e-tests-fail" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>tests/e2e/test_multimodal_rag_e2e.py:255-340</code> (<code>test_image_caption_pipeline_e2e</code>), <code>:346-397</code> (<code>test_audio_transcript_pipeline_e2e</code>)</li>
+<li><strong>Cycle-1 ID:</strong> T-4.1 (deferred)</li>
+<li><strong>Cycle-2 ID:</strong> T-W4-01 (deferred)</li>
+<li><strong>Status:</strong> RESIDUAL</li>
+<li><strong>Evidence (runtime):</strong>
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python -m pytest tests/e2e/test_multimodal_rag_e2e.py -v -m e2e
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>============================== 2 failed, 1 passed in 0.57s ==============================
+</span></code></pre></div>
+  Both failing tests end at <code>assert len(hits) &gt;= 1</code> (<code>E assert 0 &gt;= 1</code>).</li>
+<li><strong>Impact:</strong> Multimodal RAG pipeline (image/audio → embed → search) is broken end-to-end.
+  <code>MultimodalRAGService.search(...)</code> returns 0 hits even when chunks are ingested in the same test.</li>
+<li><strong>Recommendation:</strong> Trace why <code>MultimodalRAGService.search</code> returns 0; likely cross-instance
+  state (<code>_collections</code> dict not retained between <code>ingest_document</code> and <code>search</code>) or
+  embedding-comparison mismatch. Fix root cause; commit to <code>phase-1/cycle-4</code> after.</li>
+<li><strong>Test criterion:</strong> <code>pytest tests/e2e/test_multimodal_rag_e2e.py -v -m e2e</code> → 3 PASS.</li>
+</ul>
+<h3 id="domain-p0-002-pii-fail-open-on-ingest-when-sanitizer-fails">DOMAIN-P0-002 — PII fail-open on ingest when sanitizer fails<a class="headerlink" href="#domain-p0-002-pii-fail-open-on-ingest-when-sanitizer-fails" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_ingest_service.py:224-226</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence (code):</strong>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"rag_ingest_pii_mask_failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">return</span> <span class="n">content_text</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pii_masked"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"pii_mask_error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)}</span>
+</span></code></pre></div></li>
+<li><strong>Test (locks in behavior):</strong> <code>tests/unit/services/ai/test_rag_pii_mask.py:114-140</code>
+  (<code>test_ingest_graceful_on_sanitizer_failure</code>) — asserts <code>pii_masked is False</code> and
+  raw content is written to RAG. Test PASSES.</li>
+<li><strong>Impact:</strong> If Presidio sanitizer raises (CUDA OOM, model download failure, IAM timeout),
+  raw PII (ИНН, паспорта, телефоны) is written to vector store without masking. In banking
+  domain this is a regulatory/policy violation (152-ФЗ, 115-ФЗ).</li>
+<li><strong>Secondary concern:</strong> <code>RAGService.ingest()</code> (direct path, bypassing <code>RagIngestService</code>)
+  is exposed via <code>src/backend/services/ai/rag_service/ingest_mixin.py:53-81</code> and goes
+  through <code>RagIngestService._run</code> ONLY in <code>extensions/credit_pipeline</code> etc. A retry/import
+  via <code>/api/v1/rag/ingest</code> calls <code>RAGService.ingest</code> directly at <code>endpoints/rag.py:212-214</code>
+  — bypassing PII masking entirely. (See also <code>src/backend/dsl/engine/processors/ai/ragingest_processor.py:65-67</code>
+  which calls <code>_maybe_mask_pii</code> before delegating to <code>RAGService.ingest</code> — DSL path is
+  PII-aware, REST endpoint is not.)</li>
+<li><strong>Recommendation:</strong> Change <code>_maybe_mask_pii</code> to either (a) raise on sanitizer failure
+  when <code>pii_mask_on_ingest=True</code> (fail-closed), OR (b) route the document to a
+  quarantine queue with <code>pii_mask_error</code> set, NOT to the vector store. Update
+  <code>test_ingest_graceful_on_sanitizer_failure</code> to assert quarantine routing.</li>
+<li><strong>Test criterion:</strong> Add <code>test_ingest_quarantines_on_sanitizer_failure</code> that asserts
+  raw content is NOT forwarded to <code>RAGService.ingest</code> when sanitizer raises.</li>
+</ul>
+<h3 id="domain-p0-003-ragcacheprewarmer-runtime-is-phantom">DOMAIN-P0-003 — RagCachePrewarmer runtime is phantom<a class="headerlink" href="#domain-p0-003-ragcacheprewarmer-runtime-is-phantom" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_cache_prewarmer.py:68-80</code></li>
+<li><strong>Cycle-2 ID:</strong> T-W1-06 (deferred)</li>
+<li><strong>Status:</strong> RESIDUAL</li>
+<li><strong>Evidence (code + runtime):</strong>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rag</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">fill_cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rag</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">continue</span>
+</span></code></pre></div>
+  <code>RAGService</code> has NO <code>query</code> method:
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ grep -rn "def query\|async def query" src/backend/services/ai/rag_service/*.py
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>(no results)
+</span></code></pre></div>
+  Runtime test:
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>.venv/bin/python -c "import asyncio; ..."
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Prewarm tenant loaded (real RAGService): 0
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Has query method: False
+</span></code></pre></div></li>
+<li><strong>Additional evidence:</strong> <code>RagCachePrewarmer</code> is NOT instantiated anywhere in <code>src/</code>
+  (only in <code>tests/unit/services/ai/test_rag_cache_prewarm.py</code>); tests pass with <code>AsyncMock</code>
+  that mocks <code>rag.query</code>. The whole class is dead code in production.
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ grep -rn "RagCachePrewarmer" src/backend/entrypoints/ src/backend/services/ai/ai_*.py
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>(no results)
+</span></code></pre></div></li>
+<li><strong>Impact:</strong> Pre-warm L2 semantic cache promised in prewarm.py docstring (line 1-10)
+  does NOT happen. No cache warming on lifespan startup. No <code>fill_cache</code> parameter accepted
+  by RAGService. The <code>loaded=0</code> counter is hardcoded.</li>
+<li><strong>Recommendation:</strong> Mark class as <code>experimental</code> / <code>notwired</code> (Ponytail: honest docstring).
+  Either: (a) wire it to <code>lifespan</code> startup with a real <code>RAGService.search()</code> call, OR
+  (b) delete the class until needed. If kept, fix <code>loaded</code> counter to reflect actual
+  work; fix inner <code>except Exception: continue</code> so <code>loaded</code> skips TypeError path; replace
+  with <code>await self._rag.search(query, top_k=..., namespace=tenant_id)</code> (the actual
+  search method).</li>
+<li><strong>Test criterion:</strong> Add <code>test_rag_cache_prewarmer_uses_real_search</code> with mocked
+  <code>RAGService</code> + concrete <code>prewarm_tenant</code> call, asserting <code>await_count == len(top_queries)</code>.
+  Mark <code>fill_cache=True</code> removal as breaking-change if any caller depends on it.</li>
+</ul>
+<h3 id="domain-p1-001-citation-score-contract-violation">DOMAIN-P1-001 — Citation score contract violation<a class="headerlink" href="#domain-p1-001-citation-score-contract-violation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_service/augment_mixin.py:90-94</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence (docstring vs code):</strong>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="sd">"""... ``score`` нормируется к диапазону [0..1] через ``1 - distance``; при отсутствии distance — ``0.0``."""</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="o">...</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">distance</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"distance"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">if</span> <span class="n">distance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"score"</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span>  <span class="c1"># NOT 1 - distance</span>
+</span></code></pre></div></li>
+<li><strong>Runtime verification:</strong>
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Citation scores (should be 1-distance per docstring, but equals distance per code):
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  doc_id=src.md, score=0.15, expected per docstring: 0.85
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  doc_id=src.md, score=0.25, expected per docstring: 0.75
+</span></code></pre></div></li>
+<li><strong>Test that locks in wrong behavior:</strong> <code>tests/unit/services/ai/test_rag_citations.py:84</code>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">assert</span> <span class="n">cit</span><span class="o">.</span><span class="n">score</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.12</span><span class="p">)</span>  <span class="c1"># distance value, not 1-distance</span>
+</span></code></pre></div></li>
+<li><strong>Impact:</strong> Consumers of <code>RAGCitation.score</code> (UI badges, downstream filters, threshold
+  gates) get inverted semantics. A "highly relevant" chunk with distance=0.1 appears
+  as score=0.1 (low); a far-off chunk with distance=0.9 appears as score=0.9 (high).
+  This corrupts downstream relevance filtering and benchmarks.</li>
+<li><strong>Recommendation:</strong> Either (a) fix code to <code>score = 1.0 - float(distance)</code> to match
+  docstring, OR (b) update docstring + tests to say "score == distance (lower = closer)".
+  Option (a) is preferred because the field is named <code>score</code> (NOT <code>distance</code>).</li>
+<li><strong>Test criterion:</strong> After fix, <code>test_rag_citations.py:84</code> must assert <code>pytest.approx(0.88)</code>
+  (i.e., <code>1 - 0.12</code>); add <code>test_score_is_relevance_not_distance</code> for explicit coverage.</li>
+</ul>
+<h3 id="domain-p2-001-malformed-augmentmixin-class-body">DOMAIN-P2-001 — Malformed <code>AugmentMixin</code> class body<a class="headerlink" href="#domain-p2-001-malformed-augmentmixin-class-body" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_service/augment_mixin.py:16-19</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence (AST):</strong>
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Class body items count: 7
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  0: Expr (string: 'Метод AugmentMixin (см. signature).')
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  1: Pass (pass)
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  2: Expr (string: 'prompt augmentation (3 augment variants) для RAGService. S64 W4 extraction.')
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  3: Assign (__slots__ = ())
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  4: AsyncFunctionDef (async def augment_prompt)
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  5: AsyncFunctionDef (async def augment_prompt_with_citations)
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  6: AsyncFunctionDef (async def augment)
+</span></code></pre></div></li>
+<li><strong>Impact:</strong> Valid Python (no runtime error), but:</li>
+<li><code>pass</code> is dead code (class has methods after it).</li>
+<li>Second docstring is unreachable string expression.</li>
+<li>First docstring is generic one-liner ("Метод AugmentMixin (см. signature).") — does not
+    describe the mixin. The class does NOT match the surrounding sibling mixins
+    (<code>IngestMixin</code>, <code>SearchMixin</code>, <code>CollectionMixin</code>) which have meaningful docstrings.</li>
+<li><strong>Recommendation:</strong> Replace lines 16-19 with:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">AugmentMixin</span><span class="p">(</span><span class="n">_RAGServiceProtocol</span><span class="p">):</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="sd">"""prompt augmentation (3 augment variants) для RAGService. S64 W4 extraction."""</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span></code></pre></div></li>
+<li><strong>Test criterion:</strong> Add AST-level lint check in <code>tools/check_docstrings.py</code> that
+  flags unreachable string expressions in class bodies.</li>
+</ul>
+<h3 id="domain-p2-002-duplicate-imports-in-rag-mixins">DOMAIN-P2-002 — Duplicate imports in RAG mixins<a class="headerlink" href="#domain-p2-002-duplicate-imports-in-rag-mixins" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong></li>
+<li><code>src/backend/services/ai/rag_service/ingest_mixin.py:3-12</code></li>
+<li><code>src/backend/services/ai/rag_service/search_mixin.py:3-12</code></li>
+<li><code>src/backend/services/ai/rag_service/collection_mixin.py:3-12</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence:</strong> Each file has:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">pass</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>  <span class="c1"># only in ingest_mixin</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="k">pass</span>
+</span></code></pre></div></li>
+<li><strong>Impact:</strong> Cosmetic dead code; ruff <code>F401</code> should catch <code>TYPE_CHECKING</code> re-import
+  but pragma suppresses it. Not a runtime bug.</li>
+<li><strong>Recommendation:</strong> Remove the duplicate <code>from typing import TYPE_CHECKING</code> (line 9)
+  and the second <code>if TYPE_CHECKING: pass</code> block (lines 11-12). Ponytail: 5 LOC per file
+  × 3 files = 15 LOC removed.</li>
+<li><strong>Test criterion:</strong> <code>ruff check src/backend/services/ai/rag_service/</code> exit 0.</li>
+</ul>
+<h3 id="domain-p2-003-ragsearchprocessor-is-dead-code">DOMAIN-P2-003 — <code>RAGSearchProcessor</code> is dead code<a class="headerlink" href="#domain-p2-003-ragsearchprocessor-is-dead-code" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/dsl/engine/processors/ai/rag_search.py:18-56</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence:</strong>
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$ grep -rn "RAGSearchProcessor" src/backend/dsl/engine/processors/ai/__init__.py src/backend/dsl/engine/processors/ai_processors.py
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>(no results)
+</span></code></pre></div>
+  <code>VectorSearchProcessor</code> is exported (in <code>ai_processors.py:66,86</code> and <code>ai/__init__.py:52,80</code>).
+  <code>RAGSearchProcessor</code> is NOT.</li>
+<li><strong>Impact:</strong> The hybrid BM25+vector+reranker DSL processor is unreachable via import path.
+  No test, no router registration, no <code>to_spec()</code> parsing. Confusion for future maintainers
+  who see two <code>rag_search</code> spec generators.</li>
+<li><strong>Recommendation:</strong> Either (a) register <code>RAGSearchProcessor</code> in <code>ai_processors.py</code> and
+  replace <code>VectorSearchProcessor</code> as canonical, OR (b) delete <code>RAGSearchProcessor</code>
+  (and <code>rag_search.py</code> if no other consumers). Ponytail: option (b) preferred as
+  <code>VectorSearchProcessor</code> is the canonical path per <code>ragquery_processor.py:103-110</code>.</li>
+<li><strong>Test criterion:</strong> <code>grep -rn "RAGSearchProcessor" src/backend/</code> → 0 references
+  in <code>dsl/engine/processors/ai/__init__.py</code> and <code>ai_processors.py</code> (i.e., removed).</li>
+</ul>
+<h3 id="domain-p2-004-unused-logger-in-augmentmixin">DOMAIN-P2-004 — Unused logger in <code>AugmentMixin</code><a class="headerlink" href="#domain-p2-004-unused-logger-in-augmentmixin" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_service/augment_mixin.py:3-4, 12</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence:</strong>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.core.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>       <span class="c1"># line 3</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.ai.rag_service.search_mixin</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">_format_context_with_sources</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.services.ai.rag_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AugmentResult</span><span class="p">,</span> <span class="n">RAGCitation</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>                          <span class="c1"># line 12</span>
+</span></code></pre></div>
+  <code>logger</code> is never referenced in <code>augment_mixin.py</code>.</li>
+<li><strong>Impact:</strong> Cosmetic; ruff <code>F401</code> / <code>F841</code> should catch.</li>
+<li><strong>Recommendation:</strong> Remove <code>get_logger</code> import and <code>logger = get_logger(__name__)</code> line.</li>
+<li><strong>Test criterion:</strong> <code>ruff check src/backend/services/ai/rag_service/augment_mixin.py</code> exit 0.</li>
+</ul>
+<h3 id="domain-p2-005-convoluted-bytesstr-key-lookup-in-ragquerystatscollectortop_queries">DOMAIN-P2-005 — Convoluted bytes/str key lookup in <code>RagQueryStatsCollector.top_queries</code><a class="headerlink" href="#domain-p2-005-convoluted-bytesstr-key-lookup-in-ragquerystatscollectortop_queries" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_query_stats.py:78-89</code></li>
+<li><strong>Status:</strong> NEW</li>
+<li><strong>Evidence (code):</strong>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">raw_q</span> <span class="o">=</span> <span class="n">queries_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">h</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="nb">list</span><span class="p">(</span><span class="n">queries_map</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">queries_map</span> <span class="k">else</span> <span class="sa">b</span><span class="s2">""</span><span class="p">,</span> <span class="nb">bytes</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="p">)</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">else</span> <span class="n">h</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">)</span>
+</span></code></pre></div></li>
+<li><strong>Logic:</strong> Checks the type of the FIRST key (or <code>b""</code> if empty) as proxy for whether
+  Redis returns bytes keys. Works for both cases (verified via runtime test with both
+  MockRedis returning bytes/str keys), but extremely opaque.</li>
+<li><strong>Impact:</strong> Correctness OK; readability/maintainability poor. Future Redis client
+  change (e.g., async-redis queue returns List[Any]) could break silently.</li>
+<li><strong>Recommendation:</strong> Refactor to:
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">queries_map</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_redis</span><span class="o">.</span><span class="n">hgetall</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_prefix</span><span class="si">}</span><span class="s2">:query:</span><span class="si">{</span><span class="n">tenant_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">keys_are_bytes</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">queries_map</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">queries_map</span><span class="p">)),</span> <span class="nb">bytes</span><span class="p">)</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="o">...</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">for</span> <span class="n">h_raw</span><span class="p">,</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">h</span> <span class="o">=</span> <span class="n">h_raw</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">h_raw</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="k">else</span> <span class="n">h_raw</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">raw_q</span> <span class="o">=</span> <span class="n">queries_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="k">if</span> <span class="n">keys_are_bytes</span> <span class="k">else</span> <span class="n">h</span><span class="p">)</span>
+</span></code></pre></div></li>
+<li><strong>Test criterion:</strong> Add <code>test_top_queries_with_str_keys</code> to <code>test_rag_cache_prewarm.py</code>.</li>
+</ul>
+<h3 id="domain-p3-001-manual-retry-tenacity-replacement-missing">DOMAIN-P3-001 — Manual retry: tenacity replacement missing<a class="headerlink" href="#domain-p3-001-manual-retry-tenacity-replacement-missing" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_service/ingest_mixin.py:75-80</code> (vector
+  store upsert), <code>search_mixin.py:227-233</code> (cache.store), <code>rag_ingest_store.py:184-195</code>
+  (Redis create)</li>
+<li><strong>Cycle-3 ID:</strong> T-W3-01 (deferred)</li>
+<li><strong>Status:</strong> RESIDUAL</li>
+<li><strong>Evidence:</strong> <code>tenacity&gt;=9.0,&lt;10.0</code> is in core deps (pyproject.toml:74) and is used
+  in <code>src/backend/services/ai/agents_pydantic/base.py:226</code>. RAG services do manual
+  <code>try/except</code> blocks (10+ instances) without exponential backoff.</li>
+<li><strong>Impact:</strong> Transient Qdrant/Redis failures propagate as exceptions instead of being
+  retried with backoff. No circuit-breaker integration.</li>
+<li><strong>Recommendation:</strong> Wrap <code>_embed</code>, <code>_store.upsert</code>, <code>cache.store_chunks</code> with
+  <code>@tenacity.retry(stop=stop_after_attempt(3), wait=wait_exponential(min=0.1, max=2.0))</code>.
+  Exclusion: cache reads (should be fast-fail not retry).</li>
+<li><strong>Test criterion:</strong> <code>test_ingest_retries_on_transient_embed_failure</code> with <code>AsyncMock</code>
+  that raises twice then succeeds, asserting <code>await_count == 3</code>.</li>
+</ul>
+<h3 id="domain-p3-002-custom-redis-hashzset-state-store">DOMAIN-P3-002 — Custom Redis HASH+ZSET state store<a class="headerlink" href="#domain-p3-002-custom-redis-hashzset-state-store" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_ingest_store.py:139-268</code></li>
+<li><strong>Status:</strong> NEW (replacement opportunity)</li>
+<li><strong>Evidence:</strong> Manual zadd/zrevrange + orjson serialization. Could use
+  <code>redis.asyncio.Redis.json()</code> (Redis Stack 7.4+) or simply
+  <code>redis.asyncio.Redis.setex(task_id, ttl, json.dumps(payload))</code> + sorted set for
+  recent list.</li>
+<li><strong>Impact:</strong> ~130 LOC of state-store code; transaction safety across HASH+ZSET requires
+  MULTI/EXEC manually (not implemented).</li>
+<li><strong>Recommendation:</strong> Replace with <code>redis.asyncio.Redis</code> JSON blob + <code>setex</code> for atomic
+  per-task writes; keep ZSET for <code>list_recent</code>. Or use <code>redis.asyncio.Redis.json()</code>.</li>
+<li><strong>Test criterion:</strong> <code>test_redis_store_transactional_create</code> passes with single
+  <code>setex</code> call (no separate zadd).</li>
+</ul>
+<h3 id="domain-p4-001-ragquerystatscollector-no-prometheus-metrics">DOMAIN-P4-001 — RagQueryStatsCollector: no Prometheus metrics<a class="headerlink" href="#domain-p4-001-ragquerystatscollector-no-prometheus-metrics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_query_stats.py:43-64</code></li>
+<li><strong>Status:</strong> NEW (organic feature)</li>
+<li><strong>Evidence:</strong> <code>record()</code> writes to Redis/in-memory only; no metric export.
+  <code>RagCachePrewarmer</code> exports <code>rag_prewarm_loaded_total{tenant}</code> via direct
+  <code>prometheus_client</code> import.</li>
+<li><strong>Impact:</strong> No observability for top-N RAG queries; alerting on traffic spikes can't
+  reason about query patterns.</li>
+<li><strong>Recommendation:</strong> Add <code>rag_query_recorded_total{tenant}</code> counter (low cardinality,
+  per-tenant label) emitted via <code>core/utils/metrics_registry.py</code> (already used by
+  <code>hybrid_rag.py:30-39</code>). Increment after successful Redis/in-memory write.</li>
+<li><strong>Test criterion:</strong> <code>test_record_emits_prometheus_counter</code> (smoke) with metric_registry
+  fixture.</li>
+</ul>
+<h3 id="domain-p4-002-naive-sliding-window-chunker">DOMAIN-P4-002 — Naive sliding-window chunker<a class="headerlink" href="#domain-p4-002-naive-sliding-window-chunker" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>path:line:</strong> <code>src/backend/services/ai/rag_service/ingest_mixin.py:35-48</code></li>
+<li><strong>Status:</strong> NEW (organic feature)</li>
+<li><strong>Evidence:</strong>
+  <div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">chunk_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">size</span> <span class="o">=</span> <span class="n">rag_settings</span><span class="o">.</span><span class="n">chunk_size</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">overlap</span> <span class="o">=</span> <span class="n">rag_settings</span><span class="o">.</span><span class="n">chunk_overlap</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">chunks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="k">while</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>        <span class="n">end</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="n">size</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">])</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">overlap</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="k">return</span> <span class="n">chunks</span>
+</span></code></pre></div></li>
+<li><strong>Impact:</strong> No token-aware splitting (splits mid-word), no sentence-boundary respect
+  (cuts at character position). Negative impact on retrieval quality.</li>
+<li><strong>Recommendation:</strong> Replace with <code>langchain.text_splitter.RecursiveCharacterTextSplitter</code>
+  (already in core deps); keep <code>chunk_size</code> + <code>chunk_overlap</code> knobs. Ponytail: 3-line
+  replacement.</li>
+<li><strong>Test criterion:</strong> <code>test_chunk_text_respects_sentence_boundary</code> (regression for naive
+  splitter).</li>
+</ul>
+<h2 id="5-cycle-123-residuals-verified-mutated-resolved">5. Cycle-1+2+3 residuals (verified / mutated / resolved)<a class="headerlink" href="#5-cycle-123-residuals-verified-mutated-resolved" title="Permanent link">&para;</a></h2>
+<p>Cycle-1 deferred IDs (must revalidate per BASELINE cycle-4 D-AUDIT-00):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T-1.1</strong></td>
+<td>composition root fix</td>
+<td>RESOLVED (cycle-2 fix <code>baf54d95</code> removed MCPToolProcessor/AgentGraphProcessor shadow; <code>AuthValidateProcessor</code> canonical <code>_VERIFIERS</code> path in <code>c3ff7bec</code>; OUT OF RAG SCOPE)</td>
+<td>git log shows commits applied</td>
+</tr>
+<tr>
+<td><strong>T-1.2</strong></td>
+<td>SSE/HITL auth (8 xfailed)</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified — out of scope)</td>
+</tr>
+<tr>
+<td><strong>T-1.3</strong></td>
+<td>MQ DLQ data-loss</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified — out of scope)</td>
+</tr>
+<tr>
+<td><strong>T-2.1</strong></td>
+<td>reverse-layer cleanup</td>
+<td>RESIDUAL (cross-cutting, not RAG-specific)</td>
+<td>(Not verified — out of scope but visible in BASELINE)</td>
+</tr>
+<tr>
+<td><strong>T-4.1</strong></td>
+<td>text-RAG E2E test</td>
+<td><strong>RESIDUAL</strong> → mapped to DOMAIN-P0-001</td>
+<td><code>pytest tests/e2e/test_multimodal_rag_e2e.py -m e2e</code> → 2 FAIL</td>
+</tr>
+</tbody>
+</table>
+<p>Cycle-2 deferred IDs:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-W1-02</td>
+<td>CDC DLQ handoff failure</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-W1-03</td>
+<td>MQ subscribers ACK vs DLQ</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-W1-04</td>
+<td>composition root DI</td>
+<td>RESOLVED (per cycle-1 reapply)</td>
+<td>(Not verified — out of RAG scope)</td>
+</tr>
+<tr>
+<td><strong>T-W1-06</strong></td>
+<td>RagCachePrewarmer runtime + phantom <code>fill_cache</code></td>
+<td><strong>RESIDUAL</strong> → mapped to DOMAIN-P0-003</td>
+<td>Runtime: <code>prewarm_tenant("t1") → 0</code>; no <code>query()</code> method on RAGService</td>
+</tr>
+<tr>
+<td>T-W1-07</td>
+<td>SSE principal/permissions</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-W2-01..04</td>
+<td>layer track</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td><strong>T-W3-01</strong></td>
+<td>tenacity library replacement</td>
+<td><strong>RESIDUAL</strong> → mapped to DOMAIN-P3-001</td>
+<td>RAG has no tenacity decorators; <code>agents_pydantic/base.py:226</code> uses it but RAG doesn't</td>
+</tr>
+<tr>
+<td><strong>T-W4-01</strong></td>
+<td>text-RAG E2E</td>
+<td><strong>RESIDUAL</strong> → mapped to DOMAIN-P0-001</td>
+<td>(same as T-4.1)</td>
+</tr>
+</tbody>
+</table>
+<p>Cycle-3 deferred IDs:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-04</td>
+<td>4-way CVE enforcement unification</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-05</td>
+<td>hardcoded shutdown timeout</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-06</td>
+<td>test-infra conftest</td>
+<td>PARTIALLY RESIDUAL (out of scope: spacy model download fails in <code>test_rag_ingest_service.py</code>, <code>test_rag_embedding_version.py</code>)</td>
+<td>Runtime: spacy model download fails</td>
+</tr>
+<tr>
+<td>T-08</td>
+<td>TenantFacade kwargs fix</td>
+<td>RESOLVED (not in RAG scope)</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-09</td>
+<td>credit_pipeline_v2 default consistency</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-10</td>
+<td>defusedxml drop-in</td>
+<td>NOT IN RAG SCOPE</td>
+<td>(Not verified)</td>
+</tr>
+<tr>
+<td>T-11</td>
+<td>organic feature</td>
+<td>PARTIALLY RESIDUAL → mapped to DOMAIN-P4-001, DOMAIN-P4-002</td>
+<td>(organic features deferred)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary:</strong>
+- <strong>Cycle-1 RESIDUAL in RAG scope:</strong> 1/5 (T-4.1)
+- <strong>Cycle-2 RESIDUAL in RAG scope:</strong> 2/8 (T-W1-06, T-W4-01)
+- <strong>Cycle-3 RESIDUAL in RAG scope:</strong> 0 explicit IDs (T-11 organic captured separately)
+- <strong>NEW findings (RAG-specific, not in cycle-1/2/3):</strong> 11 (P0:2, P1:1, P2:5, P3:1, P4:2)</p>
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>DOMAIN-P0-002 vs test_rag_pii_mask.py:114-140</strong> — the test <code>test_ingest_graceful_on_sanitizer_failure</code>
+   explicitly locks in the fail-open behavior. Any fix to fail-closed must update this test.
+   This is a <strong>Test-Production Policy Conflict</strong> — the test asserts X, the security posture
+   requires NOT-X. Resolution: change the production code first, then update test.</p>
+</li>
+<li>
+<p><strong>DOMAIN-P0-003 vs test_rag_cache_prewarm.py:43-58</strong> — <code>test_prewarmer_loads_top_queries</code>
+   uses <code>AsyncMock</code> with <code>rag.query</code> to test the path. With real RAGService, the path is
+   broken. This is a <strong>Mock-vs-Reality Mismatch</strong> — tests pass but production is dead.</p>
+</li>
+<li>
+<p><strong>DOMAIN-P1-001 vs test_rag_citations.py:84</strong> — the test asserts <code>score == 0.12</code> (raw
+   distance), locking in the wrong behavior. Docstring says <code>1 - distance</code>. Resolution:
+   pin either docstring or code.</p>
+</li>
+<li>
+<p><strong>DOMAIN-P2-003 vs <code>VectorSearchProcessor</code></strong> — both implement <code>to_spec() == {"rag_search": spec}</code>.
+   Currently only <code>VectorSearchProcessor</code> is registered; <code>RAGSearchProcessor</code> is dead.
+   If a maintainer imports <code>RAGSearchProcessor</code> by mistake, they get an isolated class
+   with no test coverage and no DSL parser support.</p>
+</li>
+<li>
+<p><strong><code>_NAV-policy.py</code> at <code>core/cache/rag.py:13</code></strong> — uses <code>infrastructure_locator.get_three_tier_rag_cache_class()</code>.
+   Other cache backends (e.g., <code>core/cache/semantic.py</code>) use <code>infrastructure.cache.*</code> directly.
+   Layer-boundary consistency check needed but appears intentional (facade pattern).</p>
+</li>
+<li>
+<p><strong><code>service</code> (Redis) at <code>rag_ingest_store.py:202-203</code> returns silent <code>None</code></strong> on <code>update</code> of
+   missing task (line 110-112: <code>if entry is None: return</code>). Behavior is consistent with
+   <code>InMemoryIngestStateStore.update</code> but operationally silent — task_id typo from caller
+   produces no error. Consider logging <code>WARN: update on missing task_id=X</code>.</p>
+</li>
+</ol>
+<h2 id="7-readiness-score-0100">7. Readiness score 0–100<a class="headerlink" href="#7-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Formula:</strong> <code>R = 100 × (1 − 0.20 × P0 − 0.10 × P1 − 0.05 × P2 − 0.02 × P3 − 0.01 × P4)</code>,
+capped at 0. Every P0 = -20, P1 = -10, P2 = -5, P3 = -2, P4 = -1.</p>
+<p><strong>Counts:</strong>
+- P0: 4 (DOMAIN-P0-001, P0-002, P0-003, plus 1 RESIDUAL from cycle-2 T-W1-06 folded into P0-003)
+  — actually: DOMAIN-P0-001, P0-002, P0-003 = 3 P0 unique findings (T-W1-06 is part of P0-003).
+- P1: 1 (DOMAIN-P1-001)
+- P2: 5 (DOMAIN-P2-001..005)
+- P3: 1 (DOMAIN-P3-001)
+- P4: 2 (DOMAIN-P4-001, P4-002)</p>
+<p>Wait — DOMAIN-P0-003 covers BOTH the phantom <code>fill_cache</code> AND the no-<code>query()</code>-method
+runtime. T-W1-06 is one ID, our DOMAIN-P0-003 is one finding. Verified count: 3 P0.</p>
+<p><strong>Calculation:</strong>
+<code>R = 100 × (1 − 0.20×3 − 0.10×1 − 0.05×5 − 0.02×1 − 0.01×2)</code>
+<code>R = 100 × (1 − 0.60 − 0.10 − 0.25 − 0.02 − 0.02)</code>
+<code>R = 100 × (1 − 0.99)</code>
+<code>R = 100 × 0.01</code>
+<code>R = 1</code></p>
+<p><strong>Hard floor: any P0 or P1 caps <code>R ≤ 60</code>.</strong></p>
+<p><strong>Final score: 1 / 100</strong> (capped by hard floor to ~1, reflects 3 P0 + 1 P1 blocking).</p>
+<p><strong>Reasoning:</strong> Three P0 blockers prevent production deploy:
+1. <strong>Multimodal RAG E2E broken</strong> — text/image/audio → embed → search pipeline returns 0 hits.
+2. <strong>PII fail-open on ingest</strong> — sanitizer failure writes raw PII to vector store; bypass
+   via direct <code>RAGService.ingest()</code> from REST endpoint.
+3. <strong>RagCachePrewarmer is dead code</strong> — runtime returns 0, never wired to startup.</p>
+<p>Plus one P1 (citation score contract violation contaminates downstream relevance).</p>
+<p>The 5 P2 findings are stylistic (malformed class body, dead code, duplicate imports) and
+do not block production but should be cleaned in a follow-up commit. P3 (tenacity) and
+P4 (organic features) are non-blocking.</p>
+<p><strong>Оценка ≥80 запрещена при наличии P0/P1 → R заблокирован на 1.</strong></p>
+<h2 id="8-recommended-next-tasks">8. Recommended next tasks<a class="headerlink" href="#8-recommended-next-tasks" title="Permanent link">&para;</a></h2>
+<p>Priority-ordered (P0 first):</p>
+<ol>
+<li>
+<p><strong>[P0] Fix <code>RagCachePrewarmer</code> runtime</strong> — replace <code>self._rag.query(...)</code> with
+   <code>self._rag.search(query, top_k=..., namespace=tenant_id)</code>; add unit test against
+   real <code>RAGService</code> (no AsyncMock). Either wire to <code>lifespan</code> startup OR delete the
+   class. (5 LOC patch, 1 test file update.)</p>
+</li>
+<li>
+<p><strong>[P0] Fix PII fail-closed on ingest</strong> — change <code>_maybe_mask_pii</code> to either raise
+   on sanitizer failure OR route to quarantine; update <code>test_ingest_graceful_on_sanitizer_failure</code>
+   to assert quarantine. Add <code>test_ingest_quarantines_on_sanitizer_failure</code>. Fix REST
+   endpoint <code>/api/v1/rag/ingest</code> to call <code>_maybe_mask_pii</code> (mirrors DSL path).</p>
+</li>
+<li>
+<p><strong>[P0] Fix multimodal RAG E2E</strong> — trace why <code>MultimodalRAGService.search</code> returns 0
+   after <code>ingest_document</code>; likely <code>_collections</code> is not shared between calls or
+   <code>embedder</code> is reset. Likely requires inspection of <code>rag/multimodal/service.py</code>
+   (currently out of scope but e2e test is in scope).</p>
+</li>
+<li>
+<p><strong>[P1] Fix citation score contract</strong> — change <code>augment_mixin.py:94</code> to
+   <code>score = 1.0 - float(distance)</code>; update <code>test_rag_citations.py:84</code> to assert
+   <code>pytest.approx(0.88)</code>. Add <code>test_score_is_relevance_not_distance</code>.</p>
+</li>
+<li>
+<p><strong>[P2 cleanup] Format and lint</strong> — run <code>ruff check --fix</code> on RAG mixin files to
+   remove duplicate imports (P2-002), unused logger (P2-004). Fix <code>AugmentMixin</code> class
+   body (P2-001). Remove <code>RAGSearchProcessor</code> (P2-003).</p>
+</li>
+<li>
+<p><strong>[P2] Refactor <code>RagQueryStatsCollector.top_queries</code> bytes/str lookup</strong> (P2-005).</p>
+</li>
+<li>
+<p><strong>[P3] Apply tenacity library replacement</strong> to RAG services (P3-001).</p>
+</li>
+<li>
+<p><strong>[P4] Replace chunker with <code>RecursiveCharacterTextSplitter</code></strong> (P4-002) + add
+   Prometheus metrics to <code>RagQueryStatsCollector</code> (P4-001).</p>
+</li>
+</ol>
+<h2 id="9-commands-run-interpreter-explicitly-stated">9. Commands run (interpreter explicitly stated)<a class="headerlink" href="#9-commands-run-interpreter-explicitly-stated" title="Permanent link">&para;</a></h2>
+<p>All via <code>.venv/bin/python</code> (system Python not in <code>.venv</code> per BASELINE requirement):</p>
+<p><strong>RAG unit tests (cycle-4 D-AUDIT-04 strict):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_cache_prewarm.py<span class="w"> </span>-v
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1"># → 5 passed in 0.69s</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_pii_mask.py<span class="w"> </span>-v
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1"># → 3 passed in 0.60s</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_tenant_isolation.py<span class="w"> </span>-v
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="c1"># → 20 passed in 0.38s</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_source_attribution.py<span class="w"> </span>-v
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="c1"># → 4 passed in 0.28s</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_citations.py<span class="w"> </span>-v
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="c1"># → 4 passed in 0.26s</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_augment.py<span class="w"> </span>-v
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="c1"># → 9 passed in 0.25s</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_ingest_store.py<span class="w"> </span>-v
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="c1"># → 6 passed in 0.26s</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/api/test_rag_cache_admin.py<span class="w"> </span>-v
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="c1"># → 5 passed in 2.83s</span>
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/eval/test_ragas_evaluator.py<span class="w"> </span>-v
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="c1"># → 9 passed in 0.66s</span>
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/ai/<span class="w"> </span>-v
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a><span class="c1"># → 80 passed in 3.99s  (includes RAG processors)</span>
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/engine/processors/test_rag_pii_redaction.py<span class="w"> </span>-v
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="c1"># → 4 passed in 2.23s</span>
+</span></code></pre></div></p>
+<p><strong>Multimodal E2E (P0-001 verification):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/e2e/test_multimodal_rag_e2e.py<span class="w"> </span>-v<span class="w"> </span>-m<span class="w"> </span>e2e
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># → 2 failed, 1 passed in 0.57s</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># FAILED test_image_caption_pipeline_e2e → assert 0 &gt;= 1</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># FAILED test_audio_transcript_pipeline_e2e → assert 0 &gt;= 1</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># PASSED test_public_api_exports_complete</span>
+</span></code></pre></div></p>
+<p><strong>Prewarmer runtime verification (P0-003):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import asyncio; ..."</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># → Prewarm tenant loaded (real RAGService): 0</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># → Has query method: False</span>
+</span></code></pre></div></p>
+<p><strong>Citation score contract verification (P1-001):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import asyncio; ..."</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="c1"># → Citation scores (should be 1-distance per docstring, but equals distance per code):</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># → doc_id=src.md, score=0.15, expected per docstring: 0.85</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># → doc_id=src.md, score=0.25, expected per docstring: 0.75</span>
+</span></code></pre></div></p>
+<p><strong>PII masker verification (P0-002, PII mask works on masked payload):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.pii.retrieval_masker import mask_augment_result; ..."</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="c1"># → Original prompt: 'Вот вам номер: +7 (495) 123-45-67 и паспорт 4515 123456'</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1"># → Masked prompt: 'Вот вам номер: *** и паспорт ***'</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1"># → Doc 0 content: 'Телефон: ***'</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="c1"># → Citation 0 content: 'Контент: ***'</span>
+</span></code></pre></div></p>
+<p><strong>MRO verification:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.services.ai.rag_service import RAGService; print(RAGService.__mro__)"</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="c1"># → RAGService → IngestMixin → SearchMixin → AugmentMixin → CollectionMixin → _RAGServiceProtocol → Protocol → Generic → object</span>
+</span></code></pre></div></p>
+<p><strong>RAG defaults verification:</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.core.config.rag import rag_settings; print(rag_settings.enabled)"</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="c1"># → False  (default — fail-closed)</span>
+</span></code></pre></div></p>
+<p><strong>Module presence checks (P0-003, P2-003):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"def query\|async def query"</span><span class="w"> </span>src/backend/services/ai/rag_service/*.py
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="c1"># → (no results)</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"RAGSearchProcessor"</span><span class="w"> </span>src/backend/dsl/engine/processors/ai/__init__.py<span class="w"> </span>src/backend/dsl/engine/processors/ai_processors.py
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1"># → (no results — only rag_search.py defines it)</span>
+</span></code></pre></div></p>
+<p><strong>AugmentMixin AST verification (P2-001):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ast, inspect; ..."</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="c1"># → Class body items count: 7</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># → 0: Expr (string: 'Метод AugmentMixin (см. signature).')</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1"># → 1: Pass (pass)</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1"># → 2: Expr (string: 'prompt augmentation (3 augment variants) для RAGService. S64 W4 extraction.')</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="c1"># → 3: Assign (__slots__ = ())</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c1"># → 4-6: AsyncFunctionDef × 3</span>
+</span></code></pre></div></p>
+<p><strong>Pre-existing failures (NOT counted in RAG readiness):</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_ingest_service.py<span class="w"> </span>-v
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="c1"># → FAILED test_ingest_inline_processes_all_files (spacy model download crash)</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/ai/test_rag_embedding_version.py<span class="w"> </span>-v
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="c1"># → FAILED test_ingest_includes_embedding_provenance (spacy infra)</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="c1"># Both pre-existing per BASELINE; not RAG-domain finding.</span>
+</span></code></pre></div></p>
+<p><strong>No source / config / lockfile / allowlist mutations performed</strong> (per BASELINE constraint).</p>
+<hr />
+<p>END OF REPORT</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

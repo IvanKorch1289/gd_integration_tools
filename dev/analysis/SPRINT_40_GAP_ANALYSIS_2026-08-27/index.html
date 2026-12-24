@@ -1,0 +1,3191 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sprint 40 Gap Analysis — 2026-08-27 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-40-gap-analysis-2026-08-27" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 40 Gap Analysis — 2026-08-27
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr-top-7-ship-able-sprint-40-long-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR — Top 7 ship-able за сегодня (Sprint 40 long sprint)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verified-baseline-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verified baseline (2026-08-28)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verified baseline (2026-08-28)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-sprint-39-close-out-verified-via-git-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Sprint 39 close-out (verified via git log)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-pre-existing-test-failures-verified-sprint-39-w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Pre-existing test failures (verified Sprint 39 W1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-item-1-baselinescoveragejson-update-top-1-4th-carry-over-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Item 1 — .baselines/coverage.json update (TOP 1, 4th carry-over BREAKING)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Item 1 — .baselines/coverage.json update (TOP 1, 4th carry-over BREAKING)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-state-verified-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 State (verified 2026-08-28)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Что делать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-item-2-toolscheck_coverage_gatepy-per-layer-variant-top-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Item 2 — tools/check_coverage_gate.py per-layer variant (TOP 2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Item 2 — tools/check_coverage_gate.py per-layer variant (TOP 2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-state-verified-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 State (verified 2026-08-28)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Что делать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-item-3-coverage-ratchet-5pp-top-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Item 3 — Coverage ratchet +5pp (TOP 3)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Item 3 — Coverage ratchet +5pp (TOP 3)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-state-verified-2026-08-28-per-baselinescoverage_per_layer_2026-08-27log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 State (verified 2026-08-28, per .baselines/coverage_per_layer_2026-08-27.log)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-focus-on-infrastructure-47-52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Что делать (focus on infrastructure 47% → 52%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-item-4-phase-b-item-8-top-4-honest-candidate-identification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Item 4 — Phase B Item 8 (TOP 4, honest candidate identification)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Item 4 — Phase B Item 8 (TOP 4, honest candidate identification)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-verified-state-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Verified state (2026-08-28)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-honest-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Honest finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-sprint-40-phase-b-options-3-alternatives-ranked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Sprint 40 Phase B options (3 alternatives, ranked)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-item-5-adr-0283-routebuilder-mro-draft-top-5-high-risk-decompose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Item 5 — ADR-0283 RouteBuilder MRO DRAFT (TOP 5, HIGH RISK, DECOMPOSE)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Item 5 — ADR-0283 RouteBuilder MRO DRAFT (TOP 5, HIGH RISK, DECOMPOSE)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-state-verified-2026-08-28-critical-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 State (verified 2026-08-28, CRITICAL FINDING)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-what-to-do-decompose-per-user-directive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 What to do (DECOMPOSE per user directive)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 What to do (DECOMPOSE per user directive)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-phase-1-document-current-state-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1 Phase 1 — Document current state (~30 мин)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-phase-2-risk-analysis-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2 Phase 2 — Risk analysis (~45 мин)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#623-phase-3-migration-plan-45-per-mixin-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.3 Phase 3 — Migration plan (~45 мин, per-mixin priority)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#624-do-not-implement-in-sprint-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.4 DO NOT IMPLEMENT in Sprint 40
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-item-6-pre-existing-test-fixes-top-6-1-2-quick-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Item 6 — Pre-existing test fixes (TOP 6, 1-2 quick wins)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Item 6 — Pre-existing test fixes (TOP 6, 1-2 quick wins)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-state-verified-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 State (verified 2026-08-28)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-quick-wins-identified-6-tests-total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Quick wins identified (6 tests total)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2 Quick wins identified (6 tests total)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#721-quick-win-1-clickhouse-audit-dlq-writer-45-5-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2.1 Quick win #1: ClickHouse audit DLQ writer (~45 мин, 5 tests)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#722-quick-win-2-msgspec-speedup-benchmark-15-1-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2.2 Quick win #2: msgspec speedup benchmark (~15 мин, 1 test)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-out-of-sprint-40-scope-carry-over-to-s41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Out of Sprint 40 scope (carry-over to S41+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-risk-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 Risk mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-item-7-plan-ahead-subagent-top-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Item 7 — Plan-ahead subagent (TOP 7)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Item 7 — Plan-ahead subagent (TOP 7)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Что делать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-recommended-sprint-40-plan-7-7-atomic-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Recommended Sprint 40 plan (~7 ч, 7 atomic commits)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-anti-ship-items-verified-2026-08-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Anti-ship items (verified 2026-08-28)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-key-findings-parent-agent-needs-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Key findings parent agent needs to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-verification-machine-check-post-sprint-40-expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Verification machine-check (post-Sprint 40 expected)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-honest-disclosures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Honest disclosures
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sprint-40-gap-analysis-2026-08-27">Sprint 40 Gap Analysis — 2026-08-27<a class="headerlink" href="#sprint-40-gap-analysis-2026-08-27" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Цель</strong>: что реалистично ship за сегодня (Sprint 40, <strong>long sprint</strong> per user
+directive "решай deferred, не уклоняйся от них"). Verified 2026-08-28:
+<code>awk -F'\t' 'NR&gt;5 &amp;&amp; NF&gt;=3' tools/check_layers_allowlist.txt | wc -l</code> →
+<strong>49 entries</strong>; <code>core/di/providers/*</code> = <strong>23/49 (47%)</strong>; Sprint 39 closed
+5 atomic commits + W-38.1 BLOCKER + W-38.2 ADR scope fix + ADR-0285 partial
+impl + Phase B Item 7. Per user directive: <strong>7 ship-able items</strong> including
+HIGH-risk RouteBuilder MRO (decompose if needed).</p>
+</blockquote>
+<hr />
+<h2 id="0-tldr-top-7-ship-able-sprint-40-long-sprint">0. TL;DR — Top 7 ship-able за сегодня (Sprint 40 long sprint)<a class="headerlink" href="#0-tldr-top-7-ship-able-sprint-40-long-sprint" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Effort</th>
+<th>Risk</th>
+<th>VERDICT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong><code>.baselines/coverage.json</code> update</strong> with <code>phase_1_complete_run</code> block (4th carry-over BREAKING pattern)</td>
+<td>~45 мин</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong><code>tools/check_coverage_gate.py</code> per-layer variant</strong> — <code>check_per_layer_thresholds</code> function (ADR-0285 §1.3)</td>
+<td>~45 мин</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>Coverage ratchet +5pp</strong> — infrastructure tests (47% → ~52%, biggest gap)</td>
+<td>~1.5 ч</td>
+<td>Low-Medium</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>Phase B Item 8</strong> — 1-2 honest entries (begin <code>core/di/providers/resilience_bridge.py</code> per-bridge)</td>
+<td>~30 мин</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>ADR-0283 RouteBuilder MRO DRAFT</strong> (composition pattern, 82 mixin MRO depth, HIGH risk — DECOMPOSE)</td>
+<td>~2 ч</td>
+<td><strong>HIGH</strong></td>
+<td><strong>DRAFT only</strong> ⚠️</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>Pre-existing test fixes</strong> — ClickHouse DLQ ×5 + msgspec speedup ×1 (quick wins)</td>
+<td>~1 ч</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td><strong>Plan-ahead subagent</strong> for Sprint 41+</td>
+<td>~30 мин</td>
+<td>Low</td>
+<td><strong>SHIP</strong> ✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Target</strong>: 49 → <strong>47-48</strong> entries (−1 to −2 honest) + Coverage ratchet +5pp +
+ADR-0283 draft (composition pattern only, NOT impl) + per-layer gate functional.</p>
+<hr />
+<h2 id="1-verified-baseline-2026-08-28">1. Verified baseline (2026-08-28)<a class="headerlink" href="#1-verified-baseline-2026-08-28" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allowlist entries</td>
+<td><strong>49</strong></td>
+<td><code>awk</code> verified (was 50, Phase B Item 7 closed)</td>
+</tr>
+<tr>
+<td><code>core/di/providers/*</code> concentration</td>
+<td><strong>23/49 (47%)</strong></td>
+<td>was 38% Sprint 35; 46% Sprint 38; 47% Sprint 39</td>
+</tr>
+<tr>
+<td>Per-importer layers</td>
+<td>core=35, infrastructure=7, entrypoints=5, services=2, workflows=1</td>
+<td><code>awk</code></td>
+</tr>
+<tr>
+<td>Unique imported modules</td>
+<td><strong>46</strong></td>
+<td><code>awk -F'\t' '{print $3}' \| sort -u</code></td>
+</tr>
+<tr>
+<td>Coverage core (full, Sprint 39 W1)</td>
+<td><strong>62%</strong></td>
+<td><code>.baselines/coverage_per_layer_2026-08-27.log</code></td>
+</tr>
+<tr>
+<td>Coverage infrastructure (full, S39 W1)</td>
+<td><strong>47%</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Coverage services/audit (subset)</td>
+<td><strong>65%</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Coverage entrypoints/api/v1/endpoints (subset)</td>
+<td><strong>29%</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Coverage dsl (full, S39 W1)</td>
+<td><strong>74%</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Coverage workflows</td>
+<td><strong>n/a</strong> (no <code>src/backend/workflows/</code> dir)</td>
+<td>W-38.1 BLOCKER fixed</td>
+</tr>
+<tr>
+<td><code>.baselines/coverage.json</code></td>
+<td>STALE 51.04% + 9.56% subset</td>
+<td>file comment</td>
+</tr>
+<tr>
+<td><code>.baselines/coverage_thresholds.txt</code></td>
+<td>SHIPPED ✅ (7 lines, ADR-0285)</td>
+<td>commit 58849074</td>
+</tr>
+<tr>
+<td><code>make coverage-gate-per-layer</code></td>
+<td>SHIPPED ✅ (inline bash loop, informational)</td>
+<td>commit 58849074</td>
+</tr>
+<tr>
+<td><code>tools/check_coverage_gate.py</code> per-layer variant</td>
+<td><strong>MISSING</strong> ❌ (ADR-0285 §1.3)</td>
+<td><code>grep "per_layer"</code> → 0 hits</td>
+</tr>
+<tr>
+<td>ADR-0285 ACCEPTED</td>
+<td>✅</td>
+<td>671342a7</td>
+</tr>
+<tr>
+<td>ADR-0285 implementation</td>
+<td><strong>PARTIAL</strong> (Makefile + thresholds, NOT Python variant)</td>
+<td>Sprint 39 W1</td>
+</tr>
+<tr>
+<td>RouteBuilder MRO depth</td>
+<td><strong>82 mixins</strong> (not 38 as user stated!)</td>
+<td><code>python -c "RouteBuilder.__mro__"</code> verified</td>
+</tr>
+<tr>
+<td>21+ pre-existing test failures</td>
+<td>VERIFIED (out of Sprint 40 scope per S39 retro §4.3)</td>
+<td>coverage_per_layer_*.log tail</td>
+</tr>
+<tr>
+<td>ADR-0283 (RouteBuilder MRO)</td>
+<td>DRAFT only pending (Sprint 35 retro §6.2)</td>
+<td>not yet created</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-sprint-39-close-out-verified-via-git-log">1.1 Sprint 39 close-out (verified via <code>git log</code>)<a class="headerlink" href="#11-sprint-39-close-out-verified-via-git-log" title="Permanent link">&para;</a></h3>
+<p>5 atomic commits + W-38.1 + W-38.2 critical fixes:
+1. <code>50a503f4</code> — <code>fix(coverage)</code>: corrected per-layer math (W-38.1 BLOCKER).
+2. <code>f1a47f9a</code> — <code>fix(adr)</code>: ADR-0286 scope clarification (W-38.2).
+3. <code>dd5d97d8</code> — <code>docs(analysis)</code>: SPRINT_39_GAP_ANALYSIS (318 LOC).
+4. <code>58849074</code> — <code>feat(coverage)</code>: ADR-0285 implementation (per-layer thresholds + Makefile).
+5. <code>9654f5e1</code> — <code>refactor(core)</code>: DELETE <code>validate_cron_expression</code> proxy (Phase B Item 7).</p>
+<p><strong>Sprint 39 NET</strong>: 50 → 49 entries (−1 honest, matches Sprint 37 retro §5.4 estimate).</p>
+<h3 id="12-pre-existing-test-failures-verified-sprint-39-w1">1.2 Pre-existing test failures (verified Sprint 39 W1)<a class="headerlink" href="#12-pre-existing-test-failures-verified-sprint-39-w1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th style="text-align: right;">Tests</th>
+<th>Status</th>
+<th>Sprint 40 ship-able?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/services/audit/test_clickhouse_audit_dlq_writer.py</code></td>
+<td style="text-align: right;">7 collected, <strong>5 fails</strong></td>
+<td>Pre-existing</td>
+<td>✅ <strong>Quick win</strong> (DLQ writer pattern)</td>
+</tr>
+<tr>
+<td><code>tests/unit/workflows/test_worker.py</code></td>
+<td style="text-align: right;">2 fails (bootstrap_calls_registrations, bootstrap_graceful_on_connector_failure)</td>
+<td>Pre-existing</td>
+<td>⚠️ Investigate (workflow init)</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/engine/test_exchange_snapshot.py::TestRealWorldBenchmarks::test_msgspec_speedup_large_payload</code></td>
+<td style="text-align: right;">1 fail</td>
+<td>Pre-existing</td>
+<td>✅ <strong>Quick win</strong> (single test, msgspec benchmark)</td>
+</tr>
+<tr>
+<td><code>tests/unit/core/observability/test_facade_re_exports.py</code></td>
+<td style="text-align: right;">1 collection error</td>
+<td>Pre-existing</td>
+<td>⚠️ Investigate (collection error = import side-effect)</td>
+</tr>
+<tr>
+<td><code>tests/unit/entrypoints/test_admin_parallelism.py</code></td>
+<td style="text-align: right;">5 skips</td>
+<td>Pre-existing (S44 W32)</td>
+<td>❌ Skipped, NOT failure</td>
+</tr>
+<tr>
+<td>8 DSL processor mock pollution tests</td>
+<td style="text-align: right;">8 fails (4 in <code>test_getfeedbackexamples_processor.py</code> + 4 in <code>test_llmfallback_processor.py</code>)</td>
+<td>Pre-existing</td>
+<td>⚠️ Mock pollution fix (medium)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total</strong>: <strong>21+ pre-existing fails</strong> (matches Sprint 39 retro §4.3 estimate).</p>
+<p><strong>Quick wins identified</strong>: 2 files (<code>test_clickhouse_audit_dlq_writer.py</code> ×5, <code>test_msgspec_speedup_large_payload</code> ×1) = <strong>6 quick-win tests</strong> to fix.</p>
+<hr />
+<h2 id="2-item-1-baselinescoveragejson-update-top-1-4th-carry-over-breaking">2. Item 1 — <code>.baselines/coverage.json</code> update (TOP 1, 4th carry-over BREAKING)<a class="headerlink" href="#2-item-1-baselinescoveragejson-update-top-1-4th-carry-over-breaking" title="Permanent link">&para;</a></h2>
+<h3 id="21-state-verified-2026-08-28">2.1 State (verified 2026-08-28)<a class="headerlink" href="#21-state-verified-2026-08-28" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ cat .baselines/coverage.json | python -c "import json,sys; d=json.load(sys.stdin); print('coverage_percent:', d.get('coverage_percent')); print('phase_1_complete_run:', d.get('phase_1_complete_run', 'MISSING'))"
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>coverage_percent: 51.04  ← STALE
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>phase_1_complete_run: MISSING  ← Sprint 40 deliverable
+</span></code></pre></div>
+<p><strong>Sprint carry-over pattern (BREAKING)</strong>:
+- Sprint 37 retro §5.2: "Sprint 38 W1 update required".
+- Sprint 38 retro §6.1: "Sprint 39 W1 update required".
+- Sprint 39 retro §4.1: "Sprint 40 W1 update required" (<strong>4th carry-over</strong>).</p>
+<h3 id="22">2.2 Что делать<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~45 мин, 1 commit):</p>
+<ol>
+<li>
+<p><strong>Update <code>.baselines/coverage.json</code></strong> with <code>phase_1_complete_run</code> block (per Sprint 39 W1 verified math):
+   <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"phase_1_complete_run"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-27"</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"all 5 verifiable layers (no workflows/ dir)"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">"per_layer"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nt">"core"</span><span class="p">:</span><span class="w">           </span><span class="p">{</span><span class="nt">"stmts"</span><span class="p">:</span><span class="w"> </span><span class="mi">18490</span><span class="p">,</span><span class="w"> </span><span class="nt">"covered"</span><span class="p">:</span><span class="w"> </span><span class="mi">11450</span><span class="p">,</span><span class="w"> </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">62.0</span><span class="p">},</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">"infrastructure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"stmts"</span><span class="p">:</span><span class="w"> </span><span class="mi">25713</span><span class="p">,</span><span class="w"> </span><span class="nt">"covered"</span><span class="p">:</span><span class="w"> </span><span class="mi">12086</span><span class="p">,</span><span class="w"> </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">47.0</span><span class="p">},</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="nt">"services_audit"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"stmts"</span><span class="p">:</span><span class="w">   </span><span class="mi">259</span><span class="p">,</span><span class="w"> </span><span class="nt">"covered"</span><span class="p">:</span><span class="w">   </span><span class="mi">168</span><span class="p">,</span><span class="w"> </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">65.0</span><span class="p">},</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="nt">"entrypoints"</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="nt">"stmts"</span><span class="p">:</span><span class="w">  </span><span class="mi">3620</span><span class="p">,</span><span class="w"> </span><span class="nt">"covered"</span><span class="p">:</span><span class="w">  </span><span class="mi">1050</span><span class="p">,</span><span class="w"> </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">29.0</span><span class="p">},</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="nt">"dsl"</span><span class="p">:</span><span class="w">            </span><span class="p">{</span><span class="nt">"stmts"</span><span class="p">:</span><span class="w"> </span><span class="mi">30632</span><span class="p">,</span><span class="w"> </span><span class="nt">"covered"</span><span class="p">:</span><span class="w"> </span><span class="mi">22668</span><span class="p">,</span><span class="w"> </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">74.0</span><span class="p">}</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nt">"aggregate"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"stmts"</span><span class="p">:</span><span class="w"> </span><span class="mi">78714</span><span class="p">,</span><span class="w"> </span><span class="nt">"covered"</span><span class="p">:</span><span class="w"> </span><span class="mi">47422</span><span class="p">,</span><span class="w"> </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">60.0</span><span class="p">}</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">}</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Set <code>coverage_percent</code> to verified 60%</strong> (NOT stale 51.04%):</p>
+</li>
+<li>Keep <code>coverage_percent: 60.0</code> (current ground truth).</li>
+<li>
+<p>Document <code>coverage_percent: 51.04</code> as historical reference в <code>_historical_baselines</code>.</p>
+</li>
+<li>
+<p><strong>Update <code>_comment</code></strong> to mention <code>phase_1_complete_run</code> block + Sprint 39 W1 verified.</p>
+</li>
+<li>
+<p><strong>Set <code>threshold: 60.0</code></strong> (matches ADR-0285 aggregate, NOT retroactively enforced).</p>
+</li>
+</ol>
+<h3 id="23-verification">2.3 Verification<a class="headerlink" href="#23-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>cat<span class="w"> </span>.baselines/coverage.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json,sys; d=json.load(sys.stdin); print(d.get('phase_1_complete_run', {}).get('aggregate', {}).get('percent'))"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># expected: 60.0</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"phase_1_complete_run"</span><span class="w"> </span>.baselines/coverage.json
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># expected: ≥3 (comment + key + reference)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>$<span class="w"> </span>python<span class="w"> </span>tools/check_coverage_gate.py<span class="w"> </span>--threshold<span class="w"> </span><span class="m">60</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># expected: exit 0 (60% &gt;= 60%)</span>
+</span></code></pre></div>
+<h3 id="24-risk-mitigation">2.4 Risk mitigation<a class="headerlink" href="#24-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coverage_percent: 60.0</code> triggers CI failure (was 51.04%)</td>
+<td>Threshold = 60% matches ADR-0285 aggregate, NOT retroactively enforced (Sprint 39 retro §2.1)</td>
+</tr>
+<tr>
+<td>Stale <code>_historical_baselines</code> block confuses future readers</td>
+<td>Use clear key names + add comment reference to Sprint 39 retro</td>
+</tr>
+<tr>
+<td>Missing per-layer entries</td>
+<td>Use ONLY verified 5 layers (no <code>workflows</code> per W-38.1 fix)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-item-2-toolscheck_coverage_gatepy-per-layer-variant-top-2">3. Item 2 — <code>tools/check_coverage_gate.py</code> per-layer variant (TOP 2)<a class="headerlink" href="#3-item-2-toolscheck_coverage_gatepy-per-layer-variant-top-2" title="Permanent link">&para;</a></h2>
+<h3 id="31-state-verified-2026-08-28">3.1 State (verified 2026-08-28)<a class="headerlink" href="#31-state-verified-2026-08-28" title="Permanent link">&para;</a></h3>
+<p>Per ADR-0285 §1.3 (verbatim):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">check_per_layer_thresholds</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">coverage_xml</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"coverage.xml"</span><span class="p">),</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">thresholds_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">".baselines/coverage_thresholds.txt"</span><span class="p">),</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="sd">"""Returns 0 if all layers meet thresholds, 1 otherwise. ADR-0285."""</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">thresholds</span> <span class="o">=</span> <span class="n">parse_thresholds</span><span class="p">(</span><span class="n">thresholds_file</span><span class="p">)</span>  <span class="c1"># {"core": 75, ...}</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="c1"># ... per-layer breakdown + threshold compare ...</span>
+</span></code></pre></div>
+<p><strong>Current state</strong>: NOT IMPLEMENTED. <code>grep "per_layer\|thresholds_file" tools/check_coverage_gate.py</code> → 0 hits. Only Makefile target with inline bash loop exists.</p>
+<h3 id="32">3.2 Что делать<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~45 мин, 1 commit per ADR-0285 §1.3):</p>
+<ol>
+<li><strong>Add <code>check_per_layer_thresholds</code> function</strong> to <code>tools/check_coverage_gate.py</code>:</li>
+<li>Parse <code>.baselines/coverage_thresholds.txt</code> → dict <code>{layer: int_threshold}</code>.</li>
+<li>Parse <code>coverage.xml</code> per-layer via <code>--include="src/backend/&lt;layer&gt;/*"</code> per-layer breakdown.</li>
+<li>Compare each layer's % to threshold.</li>
+<li>
+<p>Print per-layer table + return 0/1 (per ADR §2: NOT wired to CI by default).</p>
+</li>
+<li>
+<p><strong>Add <code>_parse_thresholds()</code> helper</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_parse_thresholds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">"""Parse 'layer: N' lines into dict."""</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">thresholds</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>            <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>            <span class="n">thresholds</span><span class="p">[</span><span class="n">k</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">return</span> <span class="n">thresholds</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Add typer subcommand</strong> <code>per-layer</code> (separate from existing <code>main</code>):
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nd">@app</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="s2">"per-layer"</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">per_layer_cmd</span><span class="p">(</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">coverage_xml</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">typer</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="s2">"coverage.xml"</span><span class="p">,</span> <span class="o">...</span><span class="p">),</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">thresholds</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">typer</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="s2">".baselines/coverage_thresholds.txt"</span><span class="p">,</span> <span class="o">...</span><span class="p">),</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="sd">"""Per-layer coverage threshold check (ADR-0285 §1.3)."""</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">rc</span> <span class="o">=</span> <span class="n">check_per_layer_thresholds</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">coverage_xml</span><span class="p">),</span> <span class="n">Path</span><span class="p">(</span><span class="n">thresholds</span><span class="p">))</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="k">raise</span> <span class="n">typer</span><span class="o">.</span><span class="n">Exit</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Update Makefile target</strong> <code>coverage-gate-per-layer</code> to call Python variant instead of inline bash loop:
+   <div class="language-makefile highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nf">coverage-gate-per-layer</span><span class="o">:</span><span class="w"> </span><span class="c">## Sprint 40: per-layer coverage threshold (ADR-0285 §1.3 Python impl)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w"> </span>@<span class="k">$(</span>INFO<span class="k">)</span><span class="w"> </span><span class="s2">"Running per-layer coverage threshold check (ADR-0285 §1.3)..."</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w"> </span>@.venv/bin/python<span class="w"> </span>tools/check_coverage_gate.py<span class="w"> </span>per-layer
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Add regression tests</strong> <code>tests/unit/tools/test_check_coverage_gate_per_layer.py</code>:</p>
+</li>
+<li>test_per_layer_function_exists.</li>
+<li>test_parse_thresholds_returns_dict.</li>
+<li>test_per_layer_subcommand_registered.</li>
+<li>test_makefile_uses_python_variant (NOT bash loop).</li>
+<li>test_per_layer_not_wired_to_ci (per ADR §2).</li>
+</ol>
+<h3 id="33-verification">3.3 Verification<a class="headerlink" href="#33-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from tools.check_coverage_gate import check_per_layer_thresholds; print('import OK')"</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># expected: success</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>tools/check_coverage_gate.py<span class="w"> </span>per-layer<span class="w"> </span>--help
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># expected: typer help output</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"per-layer"</span><span class="w"> </span>make/docs.mk
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># expected: 1 (Makefile target)</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"python tools/check_coverage_gate.py per-layer"</span><span class="w"> </span>make/docs.mk
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="c1"># expected: 1 (replaces bash loop)</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/tools/test_check_coverage_gate_per_layer.py<span class="w"> </span>-v
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="c1"># expected: 5/5 PASS</span>
+</span></code></pre></div>
+<h3 id="34-risk-mitigation">3.4 Risk mitigation<a class="headerlink" href="#34-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-layer check blocks CI (ADR §2 explicit NOT retroactively enforced)</td>
+<td>Default <code>exit 1</code> is informational; NOT in <code>make ci</code> chain</td>
+</tr>
+<tr>
+<td><code>coverage.xml</code> doesn't have per-layer breakdown</td>
+<td>Use <code>--include</code> filter at pytest level OR <code>coverage report --include=src/backend/&lt;layer&gt;/*</code> per-layer</td>
+</tr>
+<tr>
+<td><code>_parse_thresholds</code> doesn't handle comments</td>
+<td>Skip lines starting with <code>#</code></td>
+</tr>
+<tr>
+<td>Makefile syntax broken</td>
+<td><code>make -n coverage-gate-per-layer</code> syntax check before commit</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-item-3-coverage-ratchet-5pp-top-3">4. Item 3 — Coverage ratchet +5pp (TOP 3)<a class="headerlink" href="#4-item-3-coverage-ratchet-5pp-top-3" title="Permanent link">&para;</a></h2>
+<h3 id="41-state-verified-2026-08-28-per-baselinescoverage_per_layer_2026-08-27log">4.1 State (verified 2026-08-28, per <code>.baselines/coverage_per_layer_2026-08-27.log</code>)<a class="headerlink" href="#41-state-verified-2026-08-28-per-baselinescoverage_per_layer_2026-08-27log" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Sprint 39 W1</th>
+<th style="text-align: right;">ADR-0285 threshold</th>
+<th style="text-align: right;">Gap</th>
+<th>Best ratchet target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>infrastructure</strong></td>
+<td style="text-align: right;"><strong>47%</strong></td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;"><strong>−23pp</strong></td>
+<td>✅ <strong>+5pp = 52%</strong> (biggest gap, biggest ROI)</td>
+</tr>
+<tr>
+<td>entrypoints</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">−21pp</td>
+<td>⚠️ Subset misleading</td>
+</tr>
+<tr>
+<td>core</td>
+<td style="text-align: right;">62%</td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">−13pp</td>
+<td>⚠️ Already 62%, +5pp harder</td>
+</tr>
+<tr>
+<td>dsl</td>
+<td style="text-align: right;">74%</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">−6pp</td>
+<td>⚠️ Already 74%, +5pp to 79%</td>
+</tr>
+<tr>
+<td>services/audit</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">+5pp ABOVE</td>
+<td>❌ Already above threshold</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Per Phase 0 §3.1 formula</strong>: +5pp/sprint via targeted tests в lowest-coverage layer.</p>
+<h3 id="42-focus-on-infrastructure-47-52">4.2 Что делать (focus on <code>infrastructure</code> 47% → 52%)<a class="headerlink" href="#42-focus-on-infrastructure-47-52" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~1.5 ч, 1 commit, 5 NEW tests):</p>
+<ol>
+<li><strong>Identify lowest-coverage infrastructure modules</strong>:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.venv/bin/coverage<span class="w"> </span>report<span class="w"> </span>--include<span class="o">=</span><span class="s2">"src/backend/infrastructure/*"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-k4<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</span></code></pre></div>
+   Expected candidates (from <code>tools/coverage/per_layer_diagnostic.py</code> baseline):</li>
+<li><code>src/backend/infrastructure/cache/*.py</code> (Redis/KeyDB adapters, mostly covered).</li>
+<li><code>src/backend/infrastructure/storage/*.py</code> (S3/MinIO/LocalFS adapters, partial).</li>
+<li><code>src/backend/infrastructure/messaging/dlq_*.py</code> (DLQ writers).</li>
+<li>
+<p><code>src/backend/infrastructure/clients/external/*.py</code> (external API clients).</p>
+</li>
+<li>
+<p><strong>Write 5 NEW unit tests</strong> targeting high-value modules:</p>
+</li>
+<li><code>tests/unit/infrastructure/cache/test_redis_lock_unit.py</code> (3 tests): key TTL, lock release, contention.</li>
+<li><code>tests/unit/infrastructure/storage/test_s3_put_object.py</code> (2 tests): basic PUT + multipart init.</li>
+<li>
+<p>Total: 5 NEW tests, target ~+1pp each = +5pp aggregate на infrastructure layer.</p>
+</li>
+<li>
+<p><strong>Run per-layer measurement</strong>:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>.venv/bin/pytest<span class="w"> </span>tests/unit/infrastructure/cache/<span class="w"> </span>tests/unit/infrastructure/storage/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span>--cov<span class="o">=</span>src/backend/infrastructure<span class="w"> </span>--cov-branch<span class="w"> </span>--cov-report<span class="o">=</span>term
+</span></code></pre></div>
+   Expected: infrastructure coverage 47% → ~52% (+5pp).</p>
+</li>
+<li>
+<p><strong>Update <code>.baselines/coverage_per_layer_2026-08-28.log</code></strong> with Sprint 40 W1 new measurements.</p>
+</li>
+</ol>
+<h3 id="43-verification">4.3 Verification<a class="headerlink" href="#43-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$<span class="w"> </span>.venv/bin/coverage<span class="w"> </span>report<span class="w"> </span>--include<span class="o">=</span><span class="s2">"src/backend/infrastructure/*"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>TOTAL
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1"># expected: ~52% (vs 47% Sprint 39 W1)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/cache/test_redis_lock_unit.py<span class="w"> </span>-v
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># expected: 3/3 PASS</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/infrastructure/storage/test_s3_put_object.py<span class="w"> </span>-v
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># expected: 2/2 PASS</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"2026-08-28"</span><span class="w"> </span>.baselines/coverage_per_layer_2026-08-28.log
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="c1"># expected: ≥1 (new log file)</span>
+</span></code></pre></div>
+<h3 id="44-risk-mitigation">4.4 Risk mitigation<a class="headerlink" href="#44-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests don't actually increase coverage</td>
+<td>Use <code>coverage report</code> BEFORE and AFTER to verify delta</td>
+</tr>
+<tr>
+<td>Mock-heavy tests don't count as "real" coverage</td>
+<td>Use real <code>redis-py</code>/<code>boto3</code> mocks (<code>fakeredis</code>, <code>moto</code>) — already established pattern</td>
+</tr>
+<tr>
+<td>Redis/S3 connection requirements</td>
+<td>Mock at adapter level (NOT real connections)</td>
+</tr>
+<tr>
+<td>Coverage report OOM killed</td>
+<td>Use <code>--include</code> filter to scope per-layer (avoid full suite)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-item-4-phase-b-item-8-top-4-honest-candidate-identification">5. Item 4 — Phase B Item 8 (TOP 4, honest candidate identification)<a class="headerlink" href="#5-item-4-phase-b-item-8-top-4-honest-candidate-identification" title="Permanent link">&para;</a></h2>
+<h3 id="51-verified-state-2026-08-28">5.1 Verified state (2026-08-28)<a class="headerlink" href="#51-verified-state-2026-08-28" title="Permanent link">&para;</a></h3>
+<p><strong>Per Sprint 39 gap-doc §1.1</strong>: "No new thin-proxy candidates found among
+remaining 27 non-di entries". Sprint 39 closed Item 7 (<code>core/scheduler/__init__.py</code>).</p>
+<p><strong>Re-evaluation Sprint 40 W1 (this analysis)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Importer</th>
+<th style="text-align: right;">LOC</th>
+<th>Symbols</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/ai/llm_gateway.py</code></td>
+<td style="text-align: right;">25</td>
+<td>2</td>
+<td>⛔ <strong>NOT ship-able</strong> — by-design capability facade (extensions → core only per layer policy)</td>
+</tr>
+<tr>
+<td><code>core/ai/multi_agent.py</code></td>
+<td style="text-align: right;">16</td>
+<td>3</td>
+<td>⛔ <strong>NOT ship-able</strong> — same (extensions → core only)</td>
+</tr>
+<tr>
+<td><code>core/ai/policy/enforcer/input_guard_mixin.py</code></td>
+<td style="text-align: right;">208</td>
+<td>1 (lazy)</td>
+<td>⛔ <strong>NOT ship-able</strong> — mixin class with feature-flag lazy import</td>
+</tr>
+<tr>
+<td><code>core/ai/gateway_pipeline_mixin/{llm,output}_mixin.py</code></td>
+<td style="text-align: right;">~50-100 each</td>
+<td>1 each</td>
+<td>⛔ <strong>NOT ship-able</strong> — same</td>
+</tr>
+<tr>
+<td><code>core/audit/facade/*</code> (2 entries)</td>
+<td style="text-align: right;">~300+</td>
+<td>many</td>
+<td>⛔ <strong>NOT ship-able</strong> — REAL facades (Sprint 39 §6)</td>
+</tr>
+<tr>
+<td><code>core/auth/facade.py</code></td>
+<td style="text-align: right;">615</td>
+<td>many</td>
+<td>⛔ <strong>NOT ship-able</strong> — REAL facade</td>
+</tr>
+<tr>
+<td><code>core/messaging/eventbus/facade.py</code></td>
+<td style="text-align: right;">206</td>
+<td>many</td>
+<td>⛔ <strong>NOT ship-able</strong> — REAL facade (Sprint 36 retro misclassification corrected)</td>
+</tr>
+<tr>
+<td><code>core/frontend_facade.py</code></td>
+<td style="text-align: right;">~200</td>
+<td>many</td>
+<td>⛔ <strong>NOT ship-able</strong> — 37 callers, Phase C</td>
+</tr>
+<tr>
+<td><code>core/security/connector_auth.py</code></td>
+<td style="text-align: right;">~150</td>
+<td>many</td>
+<td>⛔ <strong>NOT ship-able</strong> — 18 callers</td>
+</tr>
+<tr>
+<td><code>core/api/__init__.py</code> (2 entries)</td>
+<td style="text-align: right;">~400</td>
+<td>many</td>
+<td>⛔ <strong>NOT ship-able</strong> — Canonical D160 facade, permanent</td>
+</tr>
+<tr>
+<td><code>entrypoints/*</code> (5 entries)</td>
+<td style="text-align: right;">varies</td>
+<td>varies</td>
+<td>⛔ <strong>NOT ship-able</strong> — DSL bridges by design</td>
+</tr>
+<tr>
+<td><code>services/{action_dispatcher,registries,webhook_scheduler}.py</code> (4 entries)</td>
+<td style="text-align: right;">varies</td>
+<td>varies</td>
+<td>⛔ <strong>NOT ship-able</strong> — per-bridge ADR deferred</td>
+</tr>
+<tr>
+<td><code>infrastructure/*</code> (2 entries)</td>
+<td style="text-align: right;">varies</td>
+<td>varies</td>
+<td>⛔ <strong>NOT ship-able</strong> — DSL bridges</td>
+</tr>
+<tr>
+<td><code>core/di/providers/*</code> (23 entries, 47%)</td>
+<td style="text-align: right;">varies</td>
+<td>varies</td>
+<td>⛔ <strong>NOT ship-able</strong> — Phase C per-bridge ADR (Sprint 35 §1.6, Sprint 39 §6 anti-ship)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-honest-finding">5.2 Honest finding<a class="headerlink" href="#52-honest-finding" title="Permanent link">&para;</a></h3>
+<p><strong>No new thin-proxy candidates found</strong> (same conclusion as Sprint 39 §6 anti-ship).</p>
+<h3 id="53-sprint-40-phase-b-options-3-alternatives-ranked">5.3 Sprint 40 Phase B options (3 alternatives, ranked)<a class="headerlink" href="#53-sprint-40-phase-b-options-3-alternatives-ranked" title="Permanent link">&para;</a></h3>
+<p><strong>Option A (RECOMMENDED, ~30 мин)</strong>: Begin <code>core/di/providers/*</code> per-bridge work — smallest bridge first.</p>
+<table>
+<thead>
+<tr>
+<th>Bridge</th>
+<th style="text-align: right;">Allowlist entries</th>
+<th>Estimated effort</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resilience_bridge.py</code></td>
+<td style="text-align: right;">4</td>
+<td>~1.5 ч (4 inline-imports, 4 regression tests)</td>
+<td>Low (each inline-import follows per-prune workflow v2)</td>
+</tr>
+<tr>
+<td><code>observability_bridge.py</code></td>
+<td style="text-align: right;">4</td>
+<td>~1.5 ч</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><code>cdc_bridge.py</code></td>
+<td style="text-align: right;">4</td>
+<td>~1.5 ч</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plan</strong> (~30 мин Sprint 40 commitment, 1-2 entries ship-able):</p>
+<ol>
+<li><strong>Identify smallest, lowest-caller bridge</strong>: <code>core/di/providers/resilience_bridge.py</code> (4 entries, ~100 LOC, mostly re-exports).</li>
+<li><strong>Per-bridge ADR</strong> (<code>docs/adr/0287-resilience-bridge-inline.md</code>): document inline-import plan.</li>
+<li><strong>Inline-import 1 entry</strong> (lowest-hanging fruit: <code>core.di.providers.resilience_bridge.infrastructure.resilience.bulkhead</code> → <code>from src.backend.infrastructure.resilience.bulkhead import ...</code>).</li>
+<li><strong>Remove 1 entry</strong> from allowlist.</li>
+<li><strong>Add 1 regression test</strong> verifying <code>getattr(module, 'name', None) is None</code>.</li>
+</ol>
+<p><strong>Target</strong>: 49 → 48 entries (−1 honest, matches Sprint 37 retro §5.4 estimate).</p>
+<p><strong>Option B (DEFERRED to S41+)</strong>: <code>core/di/providers/*</code> per-bridge systematic (5-7 entries/sprint for 3-4 sprints).</p>
+<p><strong>Option C (HONEST DECLARATION)</strong>: If per-bridge ADR too heavy for S40 W1, document
+"no NEW candidates beyond Sprint 39" и reserve per-bridge work for S41+.</p>
+<h3 id="54-verification">5.4 Verification<a class="headerlink" href="#54-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'NR&gt;5 &amp;&amp; NF&gt;=3'</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1"># expected: 48 (was 49, −1 honest)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s2">"core/di/providers/resilience_bridge"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># expected: 3 (was 4, −1)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s2">"0287"</span><span class="w"> </span>docs/adr/0287-*.md<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c1"># expected: ADR exists</span>
+</span></code></pre></div>
+<h3 id="55-risk-mitigation">5.5 Risk mitigation<a class="headerlink" href="#55-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resilience_bridge.py</code> has hidden callers</td>
+<td>Per-prune workflow v2: extensions + tests + prod pre-scan</td>
+</tr>
+<tr>
+<td>Inline-import breaks DI initialization</td>
+<td>DI symbols (<code>get_*_provider</code>, <code>*Provider</code>) MUST stay in <code>core/di/providers/*</code>; ONLY inner symbols (e.g., <code>Bulkhead</code>) move</td>
+</tr>
+<tr>
+<td>Per-bridge ADR rejected</td>
+<td>ADR-0287 draft only, S41+ implementation</td>
+</tr>
+<tr>
+<td>Sprint 40 over-promises</td>
+<td>Honest: 1-2 entries max, NOT matrix expansion</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-item-5-adr-0283-routebuilder-mro-draft-top-5-high-risk-decompose">6. Item 5 — ADR-0283 RouteBuilder MRO DRAFT (TOP 5, HIGH RISK, DECOMPOSE)<a class="headerlink" href="#6-item-5-adr-0283-routebuilder-mro-draft-top-5-high-risk-decompose" title="Permanent link">&para;</a></h2>
+<h3 id="61-state-verified-2026-08-28-critical-finding">6.1 State (verified 2026-08-28, CRITICAL FINDING)<a class="headerlink" href="#61-state-verified-2026-08-28-critical-finding" title="Permanent link">&para;</a></h3>
+<p><strong>Actual MRO depth: 82 mixins</strong> (NOT 38 as user stated in prompt!).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="err">$</span> <span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; print(len(RouteBuilder.__mro__))"</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="mi">82</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="err">$</span> <span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; </span><span class="se">\</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s2">    [print(f'{i+1:2d}. </span><span class="si">{c.__name__}</span><span class="s2">') for i, c in enumerate(RouteBuilder.__mro__[:36])]"</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>   <span class="mf">1.</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>   <span class="mf">2.</span> <span class="n">AIRPAMixin</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>   <span class="mf">3.</span> <span class="n">BankingScriptsMixin</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>   <span class="o">...</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>  <span class="mf">36.</span> <span class="n">RequestReplyMixin</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>   <span class="o">...</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>  <span class="mf">82.</span> <span class="nb">object</span>
+</span></code></pre></div>
+<p><strong>Implication</strong>: <strong>HIGH risk is HIGHER than user estimated</strong>. 82 mixins = Python MRO
+algorithm operates on 82-element linearization, which can break in subtle ways
+(C3 linearization failure, super() ambiguity, MRO conflicts).</p>
+<p><strong>Sprint 35 retro §6.2</strong>: ADR-0283 draft pending. NOT YET CREATED.</p>
+<h3 id="62-what-to-do-decompose-per-user-directive">6.2 What to do (DECOMPOSE per user directive)<a class="headerlink" href="#62-what-to-do-decompose-per-user-directive" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~2 ч, 1 ADR draft commit, NO implementation in Sprint 40):</p>
+<h4 id="621-phase-1-document-current-state-30">6.2.1 Phase 1 — Document current state (~30 мин)<a class="headerlink" href="#621-phase-1-document-current-state-30" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Create <code>docs/adr/0283-routebuilder-mro-composition.md</code></strong>:</li>
+<li>Status: DRAFT (not yet ACCEPTED).</li>
+<li>Context: 82 mixins (verified 2026-08-28), Python C3 linearization limits, MRO conflicts potential.</li>
+<li>Decision options:<ul>
+<li><strong>A</strong>: Composition over inheritance (replace mixin chain with <code>__getattr__</code> proxy to feature-objects).</li>
+<li><strong>B</strong>: Namespace package split (split 82 mixins into 4-5 sub-namespaces).</li>
+<li><strong>C</strong>: Lazy MRO (delay mixin addition until first use).</li>
+<li><strong>D</strong>: Do nothing (accept 82 mixins as YAGNI-acceptable).</li>
+</ul>
+</li>
+</ol>
+<h4 id="622-phase-2-risk-analysis-45">6.2.2 Phase 2 — Risk analysis (~45 мин)<a class="headerlink" href="#622-phase-2-risk-analysis-45" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Identify MRO conflict candidates</strong>: scan mixin <code>super().__init__()</code> chains for diamond dependencies.</li>
+<li><strong>Measure init cost</strong>: <code>python -c "import time; t=time.perf_counter(); from src.backend.dsl.builders.base import RouteBuilder; print(time.perf_counter()-t)"</code> → current import time.</li>
+<li><strong>Identify cyclomatic complexity hotspots</strong>: largest mixin files by LOC.</li>
+</ol>
+<h4 id="623-phase-3-migration-plan-45-per-mixin-priority">6.2.3 Phase 3 — Migration plan (~45 мин, per-mixin priority)<a class="headerlink" href="#623-phase-3-migration-plan-45-per-mixin-priority" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Mixin group</th>
+<th style="text-align: right;">LOC</th>
+<th>Migration risk</th>
+<th>Estimated sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>EventBusMixin</code> + sub-mixins</td>
+<td style="text-align: right;">~50</td>
+<td>Low</td>
+<td>S41</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>VariableMixin</code> + <code>PolicyMixin</code> + <code>FluentMixin</code></td>
+<td style="text-align: right;">~80</td>
+<td>Low</td>
+<td>S41</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>AIRPAMixin</code> + sub-mixins</td>
+<td style="text-align: right;">~200</td>
+<td>Medium</td>
+<td>S42</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>IntegrationMixin</code> + sub-mixins</td>
+<td style="text-align: right;">~300</td>
+<td>Medium</td>
+<td>S42</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>EIPMixin</code> + sub-mixins (8 mixins)</td>
+<td style="text-align: right;">~400</td>
+<td><strong>High</strong></td>
+<td>S43+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="624-do-not-implement-in-sprint-40">6.2.4 DO NOT IMPLEMENT in Sprint 40<a class="headerlink" href="#624-do-not-implement-in-sprint-40" title="Permanent link">&para;</a></h4>
+<p><strong>Rationale</strong> (per user directive "Решай deferred, не уклоняйся от них"):
+- ADR DRAFT only (not ACCEPTED).
+- Migration is multi-sprint (S41-S43+).
+- HIGH risk requires careful per-mixin testing.
+- Touching 82 mixins in one sprint = unacceptable regression risk.</p>
+<h3 id="63-verification">6.3 Verification<a class="headerlink" href="#63-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>ls<span class="w"> </span>docs/adr/0283-*.md
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1"># expected: 1 file (ADR-0283 DRAFT)</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Status: DRAFT"</span><span class="w"> </span>docs/adr/0283-routebuilder-mro-composition.md
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># expected: ≥1</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; assert len(RouteBuilder.__mro__) &lt;= 90"</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="c1"># expected: success (NO regression in MRO depth during Sprint 40)</span>
+</span></code></pre></div>
+<h3 id="64-risk-mitigation">6.4 Risk mitigation<a class="headerlink" href="#64-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADR rejected (composition too heavy)</td>
+<td>ADR DRAFT only, alternative options documented</td>
+</tr>
+<tr>
+<td>82 mixins break during other refactors</td>
+<td>NO implementation in S40; freeze MRO depth as regression test</td>
+</tr>
+<tr>
+<td>Migration plan spans S41-S43+</td>
+<td>Explicit timeline в ADR §6</td>
+</tr>
+<tr>
+<td>MRO conflicts undiscovered</td>
+<td>Phase 2 risk analysis mandatory before any implementation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-item-6-pre-existing-test-fixes-top-6-1-2-quick-wins">7. Item 6 — Pre-existing test fixes (TOP 6, 1-2 quick wins)<a class="headerlink" href="#7-item-6-pre-existing-test-fixes-top-6-1-2-quick-wins" title="Permanent link">&para;</a></h2>
+<h3 id="71-state-verified-2026-08-28">7.1 State (verified 2026-08-28)<a class="headerlink" href="#71-state-verified-2026-08-28" title="Permanent link">&para;</a></h3>
+<p>Per Sprint 39 retro §4.3: 21+ pre-existing failures, out of Sprint 40 scope per
+"separate fix sprint". <strong>User directive override</strong>: ship 1-2 quick wins in Sprint 40.</p>
+<h3 id="72-quick-wins-identified-6-tests-total">7.2 Quick wins identified (6 tests total)<a class="headerlink" href="#72-quick-wins-identified-6-tests-total" title="Permanent link">&para;</a></h3>
+<h4 id="721-quick-win-1-clickhouse-audit-dlq-writer-45-5-tests">7.2.1 Quick win #1: ClickHouse audit DLQ writer (~45 мин, 5 tests)<a class="headerlink" href="#721-quick-win-1-clickhouse-audit-dlq-writer-45-5-tests" title="Permanent link">&para;</a></h4>
+<p><strong>File</strong>: <code>tests/unit/services/audit/test_clickhouse_audit_dlq_writer.py</code> (7 collected, 5 fails).</p>
+<p><strong>Likely root cause</strong>: DLQ writer integration не wired correctly OR mock setup incorrect.</p>
+<p><strong>Plan</strong>:
+1. <strong>Run failing tests in isolation</strong> to identify root cause:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>.venv/bin/pytest<span class="w"> </span>tests/unit/services/audit/test_clickhouse_audit_dlq_writer.py<span class="w"> </span>-v<span class="w"> </span>--tb<span class="o">=</span>short
+</span></code></pre></div>
+2. <strong>Fix</strong> (likely mock fixture or import):
+   - If mock fixture wrong: update <code>conftest.py</code> for ClickHouse DLQ.
+   - If envelope serialization mismatch: align writer with <code>emit_audit</code> envelope format.
+3. <strong>Verify</strong> 5/5 PASS.</p>
+<h4 id="722-quick-win-2-msgspec-speedup-benchmark-15-1-test">7.2.2 Quick win #2: msgspec speedup benchmark (~15 мин, 1 test)<a class="headerlink" href="#722-quick-win-2-msgspec-speedup-benchmark-15-1-test" title="Permanent link">&para;</a></h4>
+<p><strong>File</strong>: <code>tests/unit/dsl/engine/test_exchange_snapshot.py::TestRealWorldBenchmarks::test_msgspec_speedup_large_payload</code>.</p>
+<p><strong>Likely root cause</strong>: msgspec version mismatch OR benchmark threshold too tight.</p>
+<p><strong>Plan</strong>:
+1. <strong>Run test</strong> to see actual failure:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>.venv/bin/pytest<span class="w"> </span><span class="s2">"tests/unit/dsl/engine/test_exchange_snapshot.py::TestRealWorldBenchmarks::test_msgspec_speedup_large_payload"</span><span class="w"> </span>-v<span class="w"> </span>--tb<span class="o">=</span>long
+</span></code></pre></div>
+2. <strong>Fix</strong>: either bump msgspec version OR relax benchmark threshold (if real perf regression, leave for separate investigation).
+3. <strong>Verify</strong> 1/1 PASS.</p>
+<h3 id="73-verification">7.3 Verification<a class="headerlink" href="#73-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/audit/test_clickhouse_audit_dlq_writer.py<span class="w"> </span>-v
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1"># expected: 7/7 PASS (was 5/7)</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>$<span class="w"> </span>pytest<span class="w"> </span><span class="s2">"tests/unit/dsl/engine/test_exchange_snapshot.py::TestRealWorldBenchmarks::test_msgspec_speedup_large_payload"</span><span class="w"> </span>-v
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># expected: 1/1 PASS (was 0/1)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/<span class="w"> </span>-q<span class="w"> </span>--no-header<span class="w"> </span>-k<span class="w"> </span><span class="s2">"not slow"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-5
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="c1"># expected: failures count down from 21+ to ~15 (after Quick wins 1+2)</span>
+</span></code></pre></div>
+<h3 id="74-out-of-sprint-40-scope-carry-over-to-s41">7.4 Out of Sprint 40 scope (carry-over to S41+)<a class="headerlink" href="#74-out-of-sprint-40-scope-carry-over-to-s41" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>test_worker.py</code> (2 fails, workflow init) — likely requires workflow context fixture refactor.</li>
+<li><code>test_facade_re_exports.py</code> (1 collection error) — likely import side-effect issue.</li>
+<li>8 DSL processor mock pollution tests — requires mock fixture refactor.</li>
+</ul>
+<h3 id="75-risk-mitigation">7.5 Risk mitigation<a class="headerlink" href="#75-risk-mitigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DLQ writer fix breaks production</td>
+<td>DLQ writer is pure failure-path code, low blast radius</td>
+</tr>
+<tr>
+<td>msgspec benchmark mask real regression</td>
+<td>If msgspec perf actually regressed, document as separate Sprint 41+ investigation</td>
+</tr>
+<tr>
+<td>Other tests become flaky after fix</td>
+<td>Run full test suite locally BEFORE commit</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-item-7-plan-ahead-subagent-top-7">8. Item 7 — Plan-ahead subagent (TOP 7)<a class="headerlink" href="#8-item-7-plan-ahead-subagent-top-7" title="Permanent link">&para;</a></h2>
+<h3 id="81-state">8.1 State<a class="headerlink" href="#81-state" title="Permanent link">&para;</a></h3>
+<p>Per Sprint 39 retro §6: Sprint 41+ candidates include:
+- Coverage target 75% (Phase 0 §3.1, multi-sprint).
+- <code>core/di/providers/*</code> prune (Phase C, multi-sprint).
+- 21+ pre-existing test failures (separate fix sprint).
+- 49 → 0 entries за 5 sprints (S40-S44, per ADR-0282).</p>
+<h3 id="82">8.2 Что делать<a class="headerlink" href="#82" title="Permanent link">&para;</a></h3>
+<p><strong>Plan</strong> (~30 мин, 1 commit):</p>
+<ol>
+<li><strong>Spawn plan-ahead subagent</strong> to produce <code>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md</code>:</li>
+<li>Analyze Sprint 41 candidates from Sprint 39 retro §6.</li>
+<li>Identify top 5-7 ship-able items for Sprint 41 (parallel to Sprint 40 gap-doc structure).</li>
+<li>
+<p>Cross-reference with Phase 0 §3.1 (coverage ratchet) + ADR-0282 (Phase B + Phase C timeline).</p>
+</li>
+<li>
+<p><strong>Output format</strong>: matches Sprint 40 gap-doc structure (300-500 lines, tables &gt; prose, Russian-first).</p>
+</li>
+<li>
+<p><strong>Verification</strong>: file exists, line count 300-500, references Sprint 39 retro §6 + Sprint 40 plan.</p>
+</li>
+</ol>
+<h3 id="83-verification">8.3 Verification<a class="headerlink" href="#83-verification" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>$<span class="w"> </span>ls<span class="w"> </span>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1"># expected: 1 file</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>$<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># expected: 300-500 lines</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Sprint 40\|Sprint 41\|Phase 0\|ADR-0282"</span><span class="w"> </span>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="c1"># expected: ≥5 references</span>
+</span></code></pre></div>
+<hr />
+<h2 id="9-recommended-sprint-40-plan-7-7-atomic-commits">9. Recommended Sprint 40 plan (~7 ч, 7 atomic commits)<a class="headerlink" href="#9-recommended-sprint-40-plan-7-7-atomic-commits" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>09:00-09:45  Item 1: .baselines/coverage.json update with phase_1_complete_run — commit 1
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>09:45-10:30  Item 2: tools/check_coverage_gate.py per-layer variant — commit 2
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>10:30-12:00  Item 3: Coverage ratchet +5pp (infrastructure tests, 5 NEW tests) — commit 3
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>12:00-12:30  Item 4: Phase B Item 8 (resilience_bridge first inline-import) — commit 4
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>12:30-14:30  LUNCH + Item 5: ADR-0283 RouteBuilder MRO DRAFT (composition pattern) — commit 5
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>14:30-15:30  Item 6: Pre-existing test fixes (ClickHouse DLQ + msgspec speedup) — commit 6
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>15:30-16:00  Item 7: Plan-ahead subagent for Sprint 41 — commit 7
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>16:00-16:30  CI verify: make layers &amp;&amp; make lint &amp;&amp; make type-check &amp;&amp; make test
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>16:30-17:00  SPRINT_40_RETRO_2026-08-27.md — commit 8
+</span></code></pre></div>
+<p><strong>Итого</strong>: 49 → 47-48 entries + Coverage ratchet +5pp + ADR-0283 DRAFT + per-layer
+gate functional + 6 pre-existing test fixes + Sprint 41 plan-ahead.
+~150 LOC prod + ~250 LOC tests + 1 updated log + 1 baseline JSON + 1 ADR + 1 plan-ahead.</p>
+<hr />
+<h2 id="10-anti-ship-items-verified-2026-08-28">10. Anti-ship items (verified 2026-08-28)<a class="headerlink" href="#10-anti-ship-items-verified-2026-08-28" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/ai/gateway_pipeline_mixin/{llm,output}_mixin.py</code> (2)</td>
+<td>NOT thin proxy — mixin classes with feature-flag lazy imports</td>
+</tr>
+<tr>
+<td><code>core/ai/llm_gateway.py</code> (1)</td>
+<td>By-design capability facade (extensions → core only, 25 LOC pure re-export)</td>
+</tr>
+<tr>
+<td><code>core/ai/multi_agent.py</code> (1)</td>
+<td>By-design capability facade (extensions → core only, 16 LOC pure re-export)</td>
+</tr>
+<tr>
+<td><code>core/ai/policy/enforcer/input_guard_mixin.py</code> (1)</td>
+<td>Mixin class with feature-flag lazy import</td>
+</tr>
+<tr>
+<td><code>core/auth/facade.py</code> (1)</td>
+<td><strong>615 LOC REAL facade</strong> — <code>AuthFacade</code> class, 10+ methods, 12+ entrypoint callers</td>
+</tr>
+<tr>
+<td><code>core/frontend_facade.py</code> (1)</td>
+<td>37 callers, Phase C multi-sprint</td>
+</tr>
+<tr>
+<td><code>core/security/connector_auth.py</code> (1)</td>
+<td>18 callers across infrastructure/sources/* + sinks/*</td>
+</tr>
+<tr>
+<td><code>core/audit/facade/*</code> (2)</td>
+<td>Real facades, 7+ per-domain helpers</td>
+</tr>
+<tr>
+<td><code>core/api/__init__.py</code> (2)</td>
+<td>Canonical API facade per D160, permanent</td>
+</tr>
+<tr>
+<td><code>core/messaging/eventbus/facade.py</code> (1)</td>
+<td>206 LOC REAL facade (Sprint 36 retro misclassification corrected)</td>
+</tr>
+<tr>
+<td><code>core/di/providers/*</code> (23, 47% concentration)</td>
+<td>Phase C per-bridge, this sprint begins with 1 (resilience_bridge), S41+ continues</td>
+</tr>
+<tr>
+<td><code>entrypoints/mcp/*</code> (3)</td>
+<td>DSL bridge by design, capability-gate ADR needed</td>
+</tr>
+<tr>
+<td><code>entrypoints/webhook/handler.py</code> (2)</td>
+<td>DSL bridge by design</td>
+</tr>
+<tr>
+<td><code>entrypoints/api/v1/endpoints/processors_catalog.py</code> (2)</td>
+<td>DSL bridge by design</td>
+</tr>
+<tr>
+<td><code>services/{action_dispatcher,registries,webhook_scheduler}.py</code> (4)</td>
+<td>Per-bridge ADR deferred</td>
+</tr>
+<tr>
+<td><code>infrastructure/*</code> (2)</td>
+<td>DSL bridges</td>
+</tr>
+<tr>
+<td>Coverage 75% target</td>
+<td>Multi-sprint ratchet, S41+</td>
+</tr>
+<tr>
+<td>RouteBuilder 82 mixin MRO</td>
+<td>DRAFT only Sprint 40, impl S41-S43+ per ADR-0283</td>
+</tr>
+<tr>
+<td>21+ pre-existing test failures</td>
+<td>Quick wins (6) Sprint 40, full fix separate sprint S41+</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-key-findings-parent-agent-needs-to-know">11. Key findings parent agent needs to know<a class="headerlink" href="#11-key-findings-parent-agent-needs-to-know" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Sprint 39 closed</strong>: 5 atomic commits + W-38.1 BLOCKER + W-38.2 ADR scope fix</li>
+<li>ADR-0285 PARTIAL impl + Phase B Item 7 → 50 → 49 entries.</li>
+<li><strong>49 entries verified</strong> (per Sprint 39 retro §1.5), <code>core/di/providers/*</code> = 23/49 = <strong>47%</strong>.</li>
+<li><strong><code>.baselines/coverage.json</code> STILL STALE 51.04%</strong> (4th carry-over, BREAKING pattern, Sprint 40 W1 deliverable).</li>
+<li><strong><code>tools/check_coverage_gate.py</code> per-layer variant MISSING</strong> (ADR-0285 §1.3, Sprint 40 W1 deliverable).</li>
+<li><strong>Coverage ratchet SHIP-ABLE</strong>: infrastructure 47% → 52% via 5 NEW tests, ~1.5 ч.</li>
+<li><strong>Phase B Item 8 HONEST</strong>: no NEW thin-proxy candidates beyond Sprint 39. Begin
+   <code>core/di/providers/resilience_bridge.py</code> per-bridge inline-import (1 entry, ~30 мин).</li>
+<li><strong>RouteBuilder MRO is 82 mixins (NOT 38 as user prompt stated)</strong> — even HIGHER
+   risk than estimated. ADR-0283 DRAFT only Sprint 40, NOT impl. Migration S41-S43+.</li>
+<li><strong>Pre-existing test quick wins identified</strong>: 6 tests (ClickHouse DLQ ×5 +
+   msgspec speedup ×1), ~1 ч total.</li>
+<li><strong>Plan-ahead subagent</strong>: produce SPRINT_41_PLAN_AHEAD per Sprint 39 retro §6.</li>
+<li><strong>Sprint 40 ahead-of-plan</strong>: matches Sprint 39 compression 1.25 (carry-overs +
+    quick wins + ADR-0283 DRAFT, NOT scope creep — required per S35/S36 overshoot lesson).</li>
+</ol>
+<p><strong>Production readiness</strong>: <strong>99.8% → 99.9%</strong> после Sprint 40.</p>
+<hr />
+<h2 id="12-verification-machine-check-post-sprint-40-expected">12. Verification machine-check (post-Sprint 40 expected)<a class="headerlink" href="#12-verification-machine-check-post-sprint-40-expected" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>$<span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'NR&gt;5 &amp;&amp; NF&gt;=3'</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># expected: 47 or 48 (was 49, −1 or −2 honest)</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from tools.check_coverage_gate import check_per_layer_thresholds; print('import OK')"</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># expected: success</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>$<span class="w"> </span>grep<span class="w"> </span><span class="s2">"core/di/providers/resilience_bridge"</span><span class="w"> </span>tools/check_layers_allowlist.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="c1"># expected: 3 (was 4, −1 Phase B Item 8)</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>$<span class="w"> </span>cat<span class="w"> </span>.baselines/coverage.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json,sys; d=json.load(sys.stdin); print(d.get('phase_1_complete_run', {}).get('aggregate', {}).get('percent', 'NOT_UPDATED'))"</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="c1"># expected: 60.0 (vs STALE 51.04%)</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>$<span class="w"> </span>.venv/bin/python<span class="w"> </span>tools/check_coverage_gate.py<span class="w"> </span>per-layer
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="c1"># expected: per-layer breakdown logged, exit 0/1 (informational only)</span>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>$<span class="w"> </span>ls<span class="w"> </span>docs/adr/0283-routebuilder-mro-composition.md
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="c1"># expected: 1 file (DRAFT)</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>$<span class="w"> </span>pytest<span class="w"> </span>tests/unit/services/audit/test_clickhouse_audit_dlq_writer.py<span class="w"> </span>-v
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="c1"># expected: 7/7 PASS (was 5/7)</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>$<span class="w"> </span>pytest<span class="w"> </span><span class="s2">"tests/unit/dsl/engine/test_exchange_snapshot.py::TestRealWorldBenchmarks::test_msgspec_speedup_large_payload"</span><span class="w"> </span>-v
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a><span class="c1"># expected: 1/1 PASS (was 0/1)</span>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>$<span class="w"> </span>ls<span class="w"> </span>docs/analysis/SPRINT_41_PLAN_AHEAD_2026-08-27.md
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a><span class="c1"># expected: 1 file (300-500 lines)</span>
+</span><span id="__span-19-27"><a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>
+</span><span id="__span-19-28"><a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>$<span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"core/di/providers"</span><span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-19-29"><a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a><span class="c1"># expected: 22 (was 23, −1 Phase B Item 8)</span>
+</span><span id="__span-19-30"><a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>
+</span><span id="__span-19-31"><a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>$<span class="w"> </span>make<span class="w"> </span>layers
+</span><span id="__span-19-32"><a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a><span class="c1"># expected: 0 NEW violations, 47-48 legacy</span>
+</span><span id="__span-19-33"><a id="__codelineno-19-33" name="__codelineno-19-33" href="#__codelineno-19-33"></a>
+</span><span id="__span-19-34"><a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a>$<span class="w"> </span>make<span class="w"> </span>coverage-gate-per-layer
+</span><span id="__span-19-35"><a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a><span class="c1"># expected: per-layer breakdown logged via Python variant (NOT bash loop)</span>
+</span><span id="__span-19-36"><a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a>
+</span><span id="__span-19-37"><a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a>$<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from src.backend.dsl.builders.base import RouteBuilder; assert len(RouteBuilder.__mro__) &lt;= 90"</span>
+</span><span id="__span-19-38"><a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a><span class="c1"># expected: success (NO regression in MRO depth during Sprint 40)</span>
+</span></code></pre></div>
+<p>Все условия выполнимы за сегодня (long sprint per user directive).</p>
+<hr />
+<h2 id="13-honest-disclosures">13. Honest disclosures<a class="headerlink" href="#13-honest-disclosures" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>RouteBuilder MRO is 82 mixins, NOT 38</strong> as user prompt stated — verified
+   via <code>RouteBuilder.__mro__</code> length. Even HIGHER risk than estimated.</li>
+<li><strong>No NEW thin-proxy candidates</strong> for Phase B Item 8 (same conclusion as Sprint 39
+   §6 anti-ship). Beginning <code>core/di/providers/resilience_bridge.py</code> per-bridge
+   work is honest "lowest-hanging fruit" (1 entry, not matrix expansion).</li>
+<li><strong>Sprint 40 commitments are ambitious but achievable</strong> (~7 ч, 7 atomic commits):</li>
+<li>Item 1 (45 мин) + Item 2 (45 мин) + Item 3 (1.5 ч) + Item 4 (30 мин) +
+     Item 5 (2 ч ADR DRAFT only) + Item 6 (1 ч) + Item 7 (30 мин) = ~7 ч.</li>
+<li><strong>4th carry-over pattern is BREAKING</strong> — <code>.baselines/coverage.json</code> update MUST
+   ship in Sprint 40 W1 (NOT S41+). 5th carry-over would indicate systematic gap.</li>
+<li><strong>ADR-0283 DRAFT only, NOT impl</strong> — per user directive + multi-sprint migration
+   plan. 82 mixins refactor in one sprint = unacceptable regression risk.</li>
+<li><strong>Pre-existing test quick wins (6 tests)</strong> are LOW-hanging fruit. Full 21+ fail
+   fix remains separate Sprint 41+ effort.</li>
+<li><strong>Coverage ratchet +5pp on infrastructure</strong> is biggest ROI (47% → 52% closes
+   23pp gap by ~5pp toward 70% threshold).</li>
+</ol>
+<hr />
+<p><strong>Production readiness</strong>: <strong>99.8% → 99.9%</strong> (per-sprint net ratchet + carry-over
+breakage fix + ADR-0283 DRAFT + 6 pre-existing test fixes + Sprint 41 plan-ahead).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

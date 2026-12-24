@@ -1,0 +1,1850 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0394 — PG-runner: транзиции состояний, payload-контракт, lease и отмена - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0394-pg-runner-payload-lease" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0394 — PG-runner: транзиции состояний, payload-контракт, lease и отмена
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-payload-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Единый payload-контракт событий
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-failed-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. FAILED вместо бесконечного PAUSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Отмена
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-branch-wait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Branch и Wait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-continue-reenqueue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. CONTINUE-reenqueue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-lease-rowcount-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Lease: rowcount + heartbeat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Идемпотентность ретраев и рестарта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-snapshot-snapshot_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Snapshot состояния (заполнение snapshot_state)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0394-pg-runner-payload-lease">ADR-0394 — PG-runner: транзиции состояний, payload-контракт, lease и отмена<a class="headerlink" href="#adr-0394-pg-runner-payload-lease" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-10-29, волна 19, кластер A)</li>
+<li>Автор: coder-агент, кластер A</li>
+<li>Связи: ADR-031 (pg-runner), ADR-045 (Wave D.1 pg-runner backend),
+  ADR-0396 (Saga-компенсации в pg-runner), ADR-0291 (polling-backoff)</li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Волна 19 нашла в ядре PG-runner (<code>src/backend/infrastructure/workflow/</code>) кластер
+из 8 дефектов проб ревью:</p>
+<ol>
+<li><strong>Потеря данных между этапами.</strong> Событие <code>created</code> не несли вход workflow'а
+   в <code>exchange_snapshot</code>; результат шага ехал в payload под ключом <code>"output"</code>,
+   а фолдер читал <code>"exchange"</code>; <code>StepResult.output_state</code> не сохранялся
+   runner'ом. Первый процессор получал <code>{}</code> вместо <code>{"seed": 7}</code>.</li>
+<li><strong>Падение этапа никогда не давало FAILED.</strong> catch-all в executor'е всегда
+   возвращал <code>PAUSE</code>; <code>WorkflowSpec.max_attempts</code> не проверялся; payload
+   <code>step_failed</code> без ключа <code>attempt</code> не увеличивал <code>state.attempts</code> — бесконечный
+   retry в статусе <code>paused</code> (<code>attempts</code> после 5 падений = 0).</li>
+<li><strong>Отмена не работала.</strong> <code>cancel_workflow</code> переводил инстанс в <code>cancelling</code>,
+   runner терминальными считал только <code>succeeded/failed/cancelled</code> — шаг всё
+   равно исполнялся, инстанст навсегда оставался в <code>cancelling</code> без <code>finished_at</code>.</li>
+<li><strong>Branch-шаг зацикливался.</strong> <code>_exec_branch</code> эмитил только <code>branch_taken</code>;
+   <code>_apply</code> его не инкрементит → 5 <code>branch_taken</code> подряд, <code>s2</code> не выполнялся,
+   <code>current_step</code> навсегда = 1.</li>
+<li><strong>Wait-шаг не завершался.</strong> Всегда <code>PAUSE</code> с <code>now + duration_s</code>; дедлайн не
+   сохранялся, курсор не двигался (<code>created,paused,paused,paused</code>).</li>
+<li><strong>CONTINUE-reenqueue терялся.</strong> id клался в очередь, пока он ещё был в
+   <code>_active_executions</code>; <code>_dispatch_loop</code> выбрасывал такой элемент → следующий
+   шаг ждал backup-poll (30 с) вместо немедленного продолжения.</li>
+<li><strong>Lease-лок не защищал от двойного исполнения.</strong> <code>try_lock</code> возвращал <code>True</code>,
+   даже если <code>UPDATE workflow_instances</code> не обновил ни одной строки (<code>rowcount</code>
+   игнорировался); advisory-lock — xact-scope.</li>
+<li><strong>Lease не продлевался.</strong> TTL 120 с (<code>RunnerConfig.lock_ttl_s</code>) меньше
+   дефолтного таймаута шага 300 с → backup-poll + <code>locked_until &lt; now</code>
+   подхватывали инстанст повторно и дублировали побочные эффекты.</li>
+</ol>
+<p>Дополнительно (дефекты, зафиксированные кластером C как «вне зоны», но
+файлы — в зоне кластера A):</p>
+<ol>
+<li><strong>Идемпотентность ретраев/рестарта.</strong> События писались <strong>после</strong> выполнения
+   шага: падение между эффектом шага и append'ом события приводило к
+   повторному исполнению шага при resume без отметки в логе.</li>
+<li><strong><code>WorkflowEventStore.snapshot()</code> не вызывался нигде</strong> → колонка
+    <code>workflow_instances.snapshot_state</code> всегда оставалась NULL (admin-API
+    отдавал <code>result=None</code>), событие <code>snapshotted</code> не писалось, и replay
+    event log'а шёл с самого начала.</li>
+</ol>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-payload-">1. Единый payload-контракт событий<a class="headerlink" href="#1-payload-" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Событие</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created</code></td>
+<td><code>workflow_name</code>, <code>route_id</code>, <code>input</code> (вход workflow'а)</td>
+</tr>
+<tr>
+<td><code>step_started</code></td>
+<td><code>cursor</code>, <code>attempt</code>, <code>idempotency_key</code></td>
+</tr>
+<tr>
+<td><code>step_finished</code></td>
+<td><code>next_step</code>, <code>exchange</code> (результат шага), <code>attempt</code>, <code>idempotency_key</code></td>
+</tr>
+<tr>
+<td><code>step_failed</code></td>
+<td><code>error</code>, <code>attempt</code>, <code>reason</code></td>
+</tr>
+<tr>
+<td><code>branch_taken</code></td>
+<td><code>chosen</code>, <code>branch</code>, <code>branch_name</code></td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td><code>next_attempt_at</code>, <code>wait_deadline</code>, <code>wait_step</code></td>
+</tr>
+<tr>
+<td><code>snapshotted</code></td>
+<td><code>at_seq</code>, <code>state</code> (дамп materialized state)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Результат шага едет <strong>только</strong> под ключом <code>exchange</code>. Фолдер читает <code>exchange</code>,
+  а для событий, записанных до ADR-0394, оставлен fallback на legacy-ключ
+  <code>output</code> (<code>pg_runner_internals/state.py</code>).</li>
+<li><code>created</code> кладёт <code>input</code> в <code>exchange_snapshot</code> (служебные <code>__</code>-ключи —
+  <code>__workflow_id</code>, <code>__task_queue</code> и т. п. — отбрасываются, в процессоры не
+  попадают).</li>
+<li>Runner применяет каждое appended-событие к in-memory state
+  (<code>WorkflowState.apply_event</code>) — state не расходится с event log'ом; после
+  шага <code>output_state</code> мержится в state и сохраняется в snapshot (см. п. 8).</li>
+<li>Событие <code>snapshotted</code> несёт сам дамп состояния (<code>payload.state</code>) —
+  иначе replay из snapshot'а восстанавливал бы пустой state (потеря данных
+  при compaction event log'а).</li>
+</ul>
+<h3 id="2-failed-pause">2. FAILED вместо бесконечного PAUSE<a class="headerlink" href="#2-failed-pause" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Номер попытки считается один раз на шаг: <code>next_attempt(state) = state.attempts + 1</code>
+  и едет в <code>step_started</code>/<code>step_failed</code>; фолдер увеличивает <code>state.attempts</code>
+  по событию <code>step_failed</code> — по явному <code>attempt</code> и по умолчанию (legacy-события
+  без ключа). Событие <code>step_started</code> счётчик <strong>не</strong> трогает: <code>attempts</code> =
+  число зафиксированных падений (см. п. 7).</li>
+<li>Executor возвращает <code>FAILED</code> c <code>reason="max_attempts_exceeded"</code>, когда
+  <code>attempt &gt;= WorkflowSpec.max_attempts</code>; иначе — <code>PAUSE</code> (retry через
+  backoff runner'а).</li>
+<li>Runner дублирует проверку как safety-net для не-DSL executor'ов:
+  <code>result.max_attempts</code> (из спецификации) → <code>RunnerConfig.max_attempts_default</code>
+  (fallback). При исчерпании бюджета — <code>update_status(failed, error=...)</code>.</li>
+<li>Backoff считается от номера попытки: первое падение — <code>retry_base_delay_s</code>,
+  далее — экспонента с jitter.</li>
+</ul>
+<h3 id="3">3. Отмена<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>cancelling</code> обрабатывается в runner'е <strong>до</strong> <code>execute_next</code>: пишется событие
+  <code>cancelled</code>, статус переводится в <code>cancelled</code> (<code>finished_at</code> проставляется
+  <code>update_status</code>), шаги не исполняются.</li>
+<li><code>WorkflowInstanceStore.list_pending</code> включает <code>cancelling</code> — backup-poll
+  подхватывает отменённый инстанс. Промежуточная задержка отмены — не более
+  одного backup-poll интервала (30 с) либо ближайшего LISTEN-wakeup'а.</li>
+<li><code>cancelled</code> — терминальный статус: повторный pickup ничего не делает.</li>
+</ul>
+<h3 id="4-branch-wait">4. Branch и Wait<a class="headerlink" href="#4-branch-wait" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_exec_branch</code> завершается событием <code>step_finished</code> (<code>next_step = cursor + 1</code>,
+  <code>exchange</code> = тело ветки) — курсор двигается, <code>s2</code> выполняется.</li>
+<li>Wait-шаг фиксирует дедлайн в состоянии (<code>WorkflowState.wait_deadlines</code>,
+  ключ — имя шага, значение — ISO-8601). Первый вызов возвращает <code>PAUSE</code> с
+  дедлайном; последующие возвращают <code>PAUSE</code> до того же срока (срок не
+  пересчитывается); по достижении срока шаг эмитит <code>step_finished</code> и курсор
+  двигается. Дедлайн переживает requeue, т. к. лежит в event log'е.</li>
+</ul>
+<h3 id="5-continue-reenqueue">5. CONTINUE-reenqueue<a class="headerlink" href="#5-continue-reenqueue" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Runner <strong>снимает</strong> id из <code>_active_executions</code> <strong>до</strong> re-enqueue: иначе
+  <code>_dispatch_loop</code> считает элемент дубликатом активной execution'и и выбрасывает
+  его (следующий шаг ждал бы backup-poll).</li>
+<li>Lease освобождается <strong>до</strong> re-enqueue: <code>CONTINUE</code> не меняет статус инстанса,
+  поэтому следующий pickup сразу получает lease. Для остальных исходов lease
+  освобождается после обновления статуса.</li>
+</ul>
+<h3 id="6-lease-rowcount-heartbeat">6. Lease: rowcount + heartbeat<a class="headerlink" href="#6-lease-rowcount-heartbeat" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>try_lock</code> возвращает <code>False</code>, если <code>UPDATE workflow_instances ... SET
+  locked_by/locked_until</code> не обновил ни одной строки (<code>result.rowcount == 0</code>) —
+  lease, занятый другим worker'ом, больше не выдаётся «вслепую». Advisory-lock
+  остаётся как защита от гонки внутри транзакции.</li>
+<li><code>renew_lock(workflow_id, worker_id, ttl_s)</code> продлевает lease (тот же
+  <code>rowcount</code>-контроль: <code>False</code>, если lease уже не наш).</li>
+<li>Runner запускает <strong>heartbeat</strong> на время выполнения шага: продление каждые
+  <code>lock_ttl_s / 3</code> секунд (не менее 0.1 с). Heartbeat останавливается через
+  stop-event (без отмены задачи) до освобождения lease.</li>
+</ul>
+<h3 id="7">7. Идемпотентность ретраев и рестарта<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Событие <code>step_started</code> пишется <strong>до</strong> выполнения шага: runner запрашивает у
+  executor'а описание следующего шага (<code>DSLStepExecutor.describe_next</code> →
+  <code>StepDescriptor(name, kind, attempt)</code>) и сам append'ит <code>step_started</code> с
+  idempotency-key. Падение между эффектом шага и append'ом результата больше
+  не теряется: в логе остаётся «начатая, но не завершённая» попытка.</li>
+<li><code>idempotency_key = sha256(instance_id|step_name|attempt)</code>
+  (<code>runner.idempotency_key</code>) кладётся в payload <code>step_started</code> и
+  <code>step_finished</code> — повторное исполнение того же шага той же попытки
+  распознаётся по одинаковому ключу.</li>
+<li><code>state.attempts</code> теперь = число <strong>зафиксированных падений</strong> (<code>step_failed</code>),
+  а не число стартов: после падения без <code>step_failed</code> повтор получает тот же
+  номер попытки и тот же ключ (повтор узнаваем). Счётчик растёт на
+  <code>step_failed</code> — по явному <code>attempt</code> и по умолчанию (legacy-события).</li>
+<li>Executor'ы без <code>describe_next</code> (в т.ч. no-op executor воркера) работают в
+  прежнем режиме: <code>step_started</code> пишет сам executor.</li>
+</ul>
+<h3 id="8-snapshot-snapshot_state">8. Snapshot состояния (заполнение <code>snapshot_state</code>)<a class="headerlink" href="#8-snapshot-snapshot_state" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>WorkflowEventStore.snapshot()</code> вызывается runner'ом после каждого
+  execution: он атомарно пишет колонку <code>workflow_instances.snapshot_state</code> и
+  событие <code>snapshotted</code> в event log. Раньше метод не вызывался нигде →
+  <code>snapshot_state</code> всегда был NULL, admin-API отдавал <code>result=None</code>, а replay
+  шёл с начала лога.</li>
+<li>Payload <code>snapshotted</code> = <code>{"at_seq": &lt;seq&gt;, "state": &lt;дамп state&gt;}</code> —
+  согласован с replay: <code>WorkflowState.replay</code> находит последний snapshot и
+  восстанавливает state из <code>payload.state</code> + хвост событий.</li>
+<li>Из <code>WorkflowInstanceStore</code> удалён избыточный <code>update_snapshot</code> (тот же
+  <code>UPDATE ... snapshot_state</code> делает <code>event_store.snapshot()</code>).</li>
+</ul>
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Поднять TTL lease выше таймаута шага</strong> (например 600 с &gt; 300 с).
+  Отклонено как основной вариант: таймаут задаётся per-spec
+  (<code>WorkflowSpec.default_timeout_s</code>) и может быть больше, а «ожидаемый TTL»
+  перестаёт быть параметром, завязанным на реальную длительность шага.
+  Heartbeat покрывает любую длительность и не требует знания таймаута;
+  TTL 120 с остаётся как «время до обнаружения падения worker'а».</li>
+<li><strong>Оставить advisory-lock как единственную защиту.</strong> Отклонено: lock
+  xact-scope и живёт до конца транзакции — между шагами он не защищает.
+  Lease в <code>workflow_instances</code> — единственный межшаговый артефакт.</li>
+<li><strong>Считать <code>max_attempts</code> только в runner'е.</strong> Отклонено: runner не знает
+  <code>WorkflowSpec.max_attempts</code>; бюджет едет из spec'а в <code>StepResult</code>, runner
+  использует его как safety-net (fallback — <code>RunnerConfig.max_attempts_default</code>).</li>
+<li><strong>Хранить данные между шагами только в <code>snapshot_state</code>.</strong> Отклонено: snapshot
+  — кэш; источник истины — event log. Данные едут в payload <code>step_finished</code>
+  (<code>exchange</code>), snapshot лишь дублирует их для быстрого чтения.</li>
+<li><strong>Хранить дедлайн wait'а в <code>workflow_instances.next_attempt_at</code>.</strong> Отклонено:
+  поле перезаписывается retry-механикой; дедлайн в состоянии переживает
+  requeue и виден в replay.</li>
+</ul>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные</strong>: данные между шагами не теряются; падение шага даёт
+  терминальный <code>FAILED</code> с причиной; отмена финализируется; branch/wait больше не
+  зацикливаются; следующий шаг стартует без ожидания backup-poll; двойное
+  исполнение шага блокируется lease'ом; долгий шаг не теряет lease; повтор
+  шага после падения распознаваем по idempotency-key; <code>snapshot_state</code> всегда
+  заполнен (admin-API отдаёт результат), replay стартует с последнего
+  snapshot'а.</li>
+<li><strong>Издержки</strong>: heartbeat — один <code>UPDATE</code> каждые <code>lock_ttl_s / 3</code> секунд на
+  активный шаг; на каждый execution — один snapshot (<code>UPDATE snapshot_state</code> +
+  событие <code>snapshotted</code> в логе), т. е. лог растёт на одно событие на шаг;
+  <code>state.wait_deadlines</code> расширяет формат snapshot.</li>
+<li><strong>Совместимость</strong>: события, записанные до ADR-0394, читаются корректно
+  (fallback на ключ <code>output</code>, default-инкремент <code>attempts</code> у <code>step_failed</code>).
+  Новые события используют только <code>exchange</code>/<code>attempt</code>/<code>next_step</code>/
+  <code>idempotency_key</code>. Изменение семантики <code>attempts</code> (счётчик падений, а не
+  стартов) влияет на workflow'и, записанные до ADR-0394: их счётчик
+  пересчитывается по <code>step_failed</code>.</li>
+<li><strong>Ограничение</strong>: отмена применяется при ближайшем pickup'е (≤ backup-poll
+  интервала) — «мягкая» отмена, а не прерывание шага на полпути. Для
+  paused-инстанса с будущим <code>next_attempt_at</code> отмена применяется после
+  наступления этого срока (тот же фильтр <code>list_pending</code>). Идемпотентность
+  обеспечивается <strong>распознаванием</strong> повтора (ключ + «начатая, но не завершённая»
+  попытка), а не автоматическим подавлением эффектов — подавление ответателен
+  за шагом (ADR-0396, компенсации).</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/infrastructure/workflow/test_pg_runner_wave19.py</code> — 19 тестов:</li>
+<li>вход <code>created</code> → <code>exchange_snapshot</code> (+ фильтр <code>__</code>-ключей);</li>
+<li>payload-контракт <code>exchange</code> (без <code>output</code>);</li>
+<li>сквозной прогон runner'а: «выход шага 1 виден шагу 2»;</li>
+<li>runner сохраняет <code>output_state</code> в snapshot;</li>
+<li><code>attempts</code> растут, <code>max_attempts</code> → <code>FAILED</code> (+ <code>reason</code>);</li>
+<li>runner переводит инстанс в <code>FAILED</code> при исчерпанном бюджете;</li>
+<li><code>cancelling</code> → <code>cancelled</code> (событие + <code>finished_at</code>), шаги не выполняются;</li>
+<li>branch двигает курсор (<code>current_step == 1</code>);</li>
+<li>wait завершается по дедлайну;</li>
+<li><code>CONTINUE</code> снимает id из <code>_active_executions</code> до re-enqueue;</li>
+<li>dispatch-loop исполняет re-enqueue без backup-poll;</li>
+<li><code>try_lock</code> → <code>False</code> при <code>rowcount == 0</code>, <code>True</code> при <code>rowcount == 1</code>;</li>
+<li><code>renew_lock</code> → <code>False</code>, когда lease чужой;</li>
+<li>heartbeat продлевает lease во время долгого шага;</li>
+<li><code>step_started</code> пишется <strong>до</strong> эффекта шага (порядок событий:
+    created → step_started → step_finished → snapshotted);</li>
+<li><code>step_started</code>/<code>step_finished</code> несут детерминированный
+    <code>idempotency_key = sha256(instance_id|step_name|attempt)</code>;</li>
+<li>runner пишет snapshot: событие <code>snapshotted</code> + <code>payload.state</code>, replay из
+    snapshot'а восстанавливает тот же state.</li>
+<li><code>pytest tests/unit/infrastructure/workflow -q -p no:randomly</code> — 200 passed,
+  5 skipped (без падений). Отдельно устранён order-dependent сбой чужого
+  набора: pre-existing тест <code>test_replay_registry_cycle33.py</code> делал
+  <code>importlib.reload(core.workflow_registry)</code> и оставлял в модуле новый
+  singleton — из-за этого регистрации соседних тестов уходили в старый
+  объект; тест теперь восстанавливает pre-reload singleton.</li>
+<li><code>pytest tests/unit/infrastructure/</code> — 2890 passed; 3 падения вне зоны
+  (<code>database/test_db_wave3_runtime.py</code> × 2, <code>messaging/test_dlq_lazy_init.py</code> × 1) —
+  order-dependent, в изоляции проходят, к workflow не относятся.</li>
+<li><code>ruff check</code> по файлам кластера — чисто; <code>mypy src/backend/infrastructure/workflow/</code>
+  — чисто (по всему <code>src</code> — 9 ошибок в чужих файлах, бюджет гейта не проходит).</li>
+<li><code>tools/config_audit.py --scope orphans</code> → 0; <code>tools/check_layers.py --strict</code>
+  → 41 (baseline, новых нет); <code>tools/check_docstrings.py src --max-allowed 0</code>
+  → 0 пропусков.</li>
+</ul>
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>ADR-031, ADR-045, ADR-0396, ADR-0291.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3662 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 4 / Phase 3 — План доработки - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-4-phase-3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 4 / Phase 3 — План доработки
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Базовые инварианты и gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Базовые инварианты и gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-baseline-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 Baseline-инварианты (НЕ должны дрейфовать)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-phase-3-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Запреты (Phase 3 contract)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-docstring-marker-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 Docstring marker scheme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-c-1c-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Разрешение противоречий (C-1..C-5)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-wave-0-developer-preflight-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Wave 0 — Developer preflight (1 задача)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Wave 0 — Developer preflight (1 задача)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#t-w0-01-phase-3-preflight-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W0-01 — Phase-3 preflight gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-wave-1-p0-securityreliability-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Wave 1 — P0 security/reliability (9 локальных задач)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Wave 1 — P0 security/reliability (9 локальных задач)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-wave-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Параллельные группы Wave 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-01-t-08-tenantfacade-kwargs-re-fix-critical-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-01 — T-08 TenantFacade kwargs re-fix [CRITICAL PATH]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-02-saml-impersonation-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-02 — SAML impersonation guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-03-per-workflow-sql-policy-context-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-03 — Per-workflow SQL policy context propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-04-defusedxml-drop-in-saml-xmldataformat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-04 — defusedxml drop-in (SAML + XmlDataFormat)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-05-rce-triple-fix-admin_cron-scriptrunner-pickledataformat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-05 — RCE triple-fix (admin_cron + ScriptRunner + PickleDataFormat)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-06-osint-fail-open-llm-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-06 — OSINT fail-OPEN (LLM + search)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-07-adminservice-fail-closed-at-gatewaynone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-07 — AdminService fail-CLOSED at gateway=None
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-08-mq-consumer-dlq-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-08 — MQ consumer DLQ wiring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w1-09-pii-fail-closed-contract-dsl-rag-centralization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W1-09 — PII fail-CLOSED contract (DSL + RAG centralization)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-wave-1-dependency-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Wave 1 dependency matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wave-2-p1-layer-track-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Wave 2 — P1 layer track (3 задачи)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Wave 2 — P1 layer track (3 задачи)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#t-w2-01-hitl-sse-principalpermissions-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W2-01 — HITL + SSE principal/permissions propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w2-02-layer-violations-cleanup-dsl-infraservices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W2-02 — Layer violations cleanup (DSL → infra/services)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-w2-03-webhook-hmac-admin_actions-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W2-03 — Webhook HMAC + admin_actions hardening
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-wave-3-p3-library-replacement-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Wave 3 — P3 library replacement (1 задача)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Wave 3 — P3 library replacement (1 задача)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#t-w3-01-tenacity-rag-manual-retry-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W3-01 — tenacity для RAG manual retry loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-wave-4-p4-organic-feature-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Wave 4 — P4 organic feature (1 задача)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Wave 4 — P4 organic feature (1 задача)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#t-w4-01-langchain-recursivecharactertextsplitter-rag-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        T-W4-01 — Langchain RecursiveCharacterTextSplitter для RAG ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-wave-n-deferred-cycle-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Wave N — Deferred cycle 5+
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-dependency-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Параллельные группы и dependency graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Параллельные группы и dependency graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-master-parallel-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Master parallel groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-top-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Top dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-rollback-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Rollback strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Rollback strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-per-task-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Per-task rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-cross-task-rollback-cycle-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Cross-task rollback (cycle-level)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verification-gates-end-of-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Verification gates (end-of-cycle)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Verification gates (end-of-cycle)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-wave-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 После Wave 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-wave-1-p0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 После Wave 1 (P0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-wave-2-p1-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 После Wave 2 (P1 layer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-wave-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 После Wave 3+4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-end-of-cycle-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5 End-of-cycle summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-out-of-scope-cycle-4-phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Out-of-scope (явно НЕ делается в cycle 4 Phase 3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Резюме
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-4-phase-3">Cycle 4 / Phase 3 — План доработки<a class="headerlink" href="#cycle-4-phase-3" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Дата:</strong> 2026-08-07
+<strong>HEAD:</strong> <code>22e08a0d</code> (cycle-1/2/3 reapply commit)
+<strong>Scope:</strong> минимальный набор правок по итогам PHASE-2-SUMMARY.md (172 findings)
+<strong>Запрещено:</strong> менять source/lockfile/allowlist/s3.py/blue_green; 8 правок cycle 1+2+3 в HEAD не переписывать; pre-existing residual <code>services/ai/gateway_adapter.py:128-129</code> не трогать
+<strong>Критично:</strong> T-08 TenantFacade kwargs fix = critical path (1 строка) + regression test
+<strong>Метод:</strong> атомарные PR-ы по workstream, docstring-marker <code>cycle-4/D-AUDIT-NNN</code>, baseline-инварианты сохраняются</p>
+</blockquote>
+<hr />
+<h2 id="0-gates">0. Базовые инварианты и gates<a class="headerlink" href="#0-gates" title="Permanent link">&para;</a></h2>
+<h3 id="01-baseline-">0.1 Baseline-инварианты (НЕ должны дрейфовать)<a class="headerlink" href="#01-baseline-" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Инвариант</th>
+<th>Текущее значение</th>
+<th>Контроль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td><code>python tools/check_layers.py --root src</code> → 175 legacy / <strong>0 new</strong></td>
+<td><code>make lint</code> + ручной прогон</td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td>27 active CVE-IDs</td>
+<td><code>grep -cE "^CVE-\|^GHSA-\|^PYSEC-" .security/pip-audit-allowlist.txt</code></td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td>0 missing (838 files)</td>
+<td><code>make check-docstrings MAX_ALLOWED=0</code></td>
+</tr>
+<tr>
+<td>Streamlit pin</td>
+<td><code>streamlit&gt;=1.58.0,&lt;2.0.0</code> (<code>pyproject.toml:137</code>)</td>
+<td><code>grep</code> pin</td>
+</tr>
+<tr>
+<td><code>uv.lock</code> churn</td>
+<td>±0 строк</td>
+<td><code>git diff uv.lock \| wc -l</code> (должен быть 0)</td>
+</tr>
+<tr>
+<td>Smoke-тесты</td>
+<td>8/8 PASS (см. BASELINE.md §Smoke-тесты)</td>
+<td><code>.venv/bin/python -m pytest &lt;smoke-paths&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-phase-3-contract">0.2 Запреты (Phase 3 contract)<a class="headerlink" href="#02-phase-3-contract" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>НЕ переписывать</strong> 8 правок cycle 1+2+3 (T-1.4, T-1.5, T-3.1, T-W1-01, T-W1-05, T-W1-08, T-02, T-03) — уже в HEAD 22e08a0d.</li>
+<li><strong>НЕ удалять</strong> <code>except Exception</code> без concrete handling в том же коммите (re-raise / DLQ-write / AuditEvent / quarantine).</li>
+<li><strong>НЕ растить</strong> allowlist 27→N (<code>tools/pip_audit_gate.py</code> + <code>.security/pip-audit-allowlist.txt</code>).</li>
+<li><strong>НЕ трогать</strong> pre-existing residual <code>services/ai/gateway_adapter.py:128-129</code> (<code>except Exception: pass</code> — cycle-1 critic flagged, cycle-2/3/4 plans явно НЕ переписывать).</li>
+<li><strong>НЕ менять</strong> <code>pyproject.toml</code> cross-pin duplicates (<code>streamlit</code>/<code>lxml</code>/<code>pillow</code>) — P3-001 deferred, выходит за scope.</li>
+<li><strong>НЕ менять</strong> <code>uv.lock</code> / <code>.blue_green.state</code> / <code>dist/pip-audit.json</code> (pre-existing drift, не этому swarm).</li>
+<li><strong>НЕ переводить</strong> русские docstrings/comments в source — только добавлять маркер <code>cycle-4/D-AUDIT-NNN</code>.</li>
+<li><strong>НЕ добавлять</strong> новых runtime-зависимостей (<code>uv add</code>) без согласования.</li>
+</ol>
+<h3 id="03-docstring-marker-scheme">0.3 Docstring marker scheme<a class="headerlink" href="#03-docstring-marker-scheme" title="Permanent link">&para;</a></h3>
+<p>Каждая атомарная правка помечает точку модификации docstring-комментарием <code>cycle-4/D-AUDIT-NNN</code> (NNN = 100..199 для Phase 3, чтобы не конфликтовать с D-AUDIT-02/03/11/95 циклов 1-3).</p>
+<p>Формат:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># cycle-4/D-AUDIT-NNN — &lt;краткое описание fix&gt;</span>
+</span></code></pre></div></p>
+<hr />
+<h2 id="1-c-1c-5">1. Разрешение противоречий (C-1..C-5)<a class="headerlink" href="#1-c-1c-5" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Phase 2 зафиксировал 5 contradictions + 5 convergence (всего 10 секций §5). Явное разрешение для архитектурно-критичных:</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Противоречие / Конвергенция</th>
+<th>Где разрешается</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C-1</strong></td>
+<td>T-08 TenantFacade kwargs (RESIDUAL + MUTATED, 2 домена)</td>
+<td>Wave 1 → <strong>T-W1-01</strong></td>
+<td><strong>RESOLVED in Phase 3</strong> (1 строка + test)</td>
+</tr>
+<tr>
+<td><strong>C-2</strong></td>
+<td>defusedxml drop-in неполный (2 точки: SAML dev-mode + XmlDataFormat fallback)</td>
+<td>Wave 1 → <strong>T-W1-04</strong></td>
+<td><strong>RESOLVED in Phase 3</strong> (delete try/except fallback)</td>
+</tr>
+<tr>
+<td><strong>C-3</strong></td>
+<td>PickleDataFormat RCE — DSL-only blind spot для security</td>
+<td>Wave 1 → <strong>T-W1-05c</strong></td>
+<td><strong>RESOLVED in Phase 3</strong> (delete + CapabilityPolicy deny)</td>
+</tr>
+<tr>
+<td><strong>C-4</strong></td>
+<td>PII fail-OPEN convergence (DSL + RAG + Security, разные модули)</td>
+<td>Wave 1 → <strong>T-W1-09</strong></td>
+<td><strong>RESOLVED in Phase 3</strong> (centralized <code>pii.fail_closed = True</code> + AuditEvent)</td>
+</tr>
+<tr>
+<td><strong>C-5</strong></td>
+<td>DLQ wiring: CDC RESOLVED vs MQ RESIDUAL (apparent contradiction, разные subsystems)</td>
+<td>Wave 1 → <strong>T-W1-08</strong></td>
+<td><strong>PARTIAL</strong> (CDC подтверждён RESOLVED; MQ через Phase 3 fix)</td>
+</tr>
+<tr>
+<td>C-6</td>
+<td>HITL auth convergence (API + Entrypoints)</td>
+<td>Wave 2 → <strong>T-W2-01</strong></td>
+<td>RESOLVED in Phase 3</td>
+</tr>
+<tr>
+<td>C-7</td>
+<td>Temporal Worker lifecycle (workflow P0-002 + cancel fail-OPEN)</td>
+<td>Wave N → <strong>N-1</strong></td>
+<td>DEFERRED to cycle 5+ (HIGH risk, ADR-зависимо)</td>
+</tr>
+<tr>
+<td>C-8</td>
+<td><code>credit_pipeline_v2</code> default inconsistency (test vs description)</td>
+<td>Wave N → <strong>N-8</strong></td>
+<td>DEFERRED to cycle 5+ (test-fixture fix)</td>
+</tr>
+<tr>
+<td>C-9</td>
+<td>Security <code>validate_sql drop</code> re-discovered как Phase-1 P0</td>
+<td>Wave 1 → <strong>T-W1-03</strong></td>
+<td><strong>RESOLVED in Phase 3</strong> (cross-domain, единый fix)</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>B-17 (CDC) vs Temporal lifecycle (different subsystems)</td>
+<td>ADR-level → <strong>N-1</strong></td>
+<td>DEFERRED (требует ADR-level решения)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итог:</strong> 5/5 contradictions C-1..C-5 разрешаются в Wave 1 (одна critical, 4 P0 fix). C-6/C-9 — Wave 2/Cross. C-7/C-8/C-10 — deferred.</p>
+<hr />
+<h2 id="2-wave-0-developer-preflight-1">2. Wave 0 — Developer preflight (1 задача)<a class="headerlink" href="#2-wave-0-developer-preflight-1" title="Permanent link">&para;</a></h2>
+<h3 id="t-w0-01-phase-3-preflight-gate">T-W0-01 — Phase-3 preflight gate<a class="headerlink" href="#t-w0-01-phase-3-preflight-gate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W0-01</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-100</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (блокер всех downstream-волн)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>cross-cutting (security/infra/DSL/workflow)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td>— (re-verification, не finding)</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>tools/check_layers.py</code>, <code>tools/pip_audit_gate.py</code>, <code>tools/cycle-1-preflight.sh</code>, <code>tools/check_docstrings.py</code>, <code>.security/pip-audit-allowlist.txt</code>, <code>Makefile</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>— (root)</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>serial (блокирует Wave 1)</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>0 (read-only)</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>none (не мутирует код)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong> нет (read-only verification). Прогон всех baseline-checks + сохранение JSON-отчёта <code>docs/audit/swarm-2026-08-06/cycle-4/phase-3-preflight.json</code>.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>tests/unit/core/ai/test_gateway_adapter.py::test_smoke_baseline<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>tests/unit/services/tenancy/test_tenant_facade_smoke.py::test_set_tenant_idempotent<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># → 2/2 PASS</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src<span class="w">    </span><span class="c1"># → exit 0, 175/0</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py<span class="w">           </span><span class="c1"># → exit 0, 0 missing</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>make<span class="w"> </span>audit-deps<span class="w">                                      </span><span class="c1"># → 27 allowlist, 0 new</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s2">"^CVE-|^GHSA-|^PYSEC-"</span><span class="w"> </span>.security/pip-audit-allowlist.txt<span class="w">   </span><span class="c1"># → 27</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>HEAD<span class="w"> </span>--<span class="w"> </span>uv.lock<span class="w">                     </span><span class="c1"># → 0 lines</span>
+</span></code></pre></div></p>
+<p><strong>Read-only блок:</strong>
+- BASELINE.md → все 8 smoke-тестов PASS
+- PHASE-2-SUMMARY.md → 172 findings cross-reference
+- Docstring gate → 0
+- Layer checker → 175/0
+- Allowlist → 27
+- uv.lock → 0 churn</p>
+<hr />
+<h2 id="3-wave-1-p0-securityreliability-9">3. Wave 1 — P0 security/reliability (9 локальных задач)<a class="headerlink" href="#3-wave-1-p0-securityreliability-9" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Все P0 из PHASE-2 §3.1 + cross-domain конвергенции C-1/C-2/C-3/C-4. Атомарный fix = один коммит. Минимальные LOC. Все runtime-тесты через <code>.venv/bin/python -m pytest</code>. Запрет удалять <code>except Exception</code> без concrete handling.</p>
+</blockquote>
+<h3 id="31-wave-1">3.1 Параллельные группы Wave 1<a class="headerlink" href="#31-wave-1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>┌─ Группа A (critical path, 1 коммит) ─────────────────┐
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>│  T-W1-01: T-08 TenantFacade kwargs re-fix            │
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>└──────────────────────────────────────────────────────┘
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                       ↓
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>┌─ Группа B (security RCE-tier, 4 параллельных PR) ────┐
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│  T-W1-02: SAML impersonation guard                   │
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>│  T-W1-03: per-workflow SQL policy context            │
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>│  T-W1-04: defusedxml drop-in (SAML + XmlDataFormat)  │
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>│  T-W1-05: RCE triple-fix (admin_cron + Script + Pickle) │
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>└──────────────────────────────────────────────────────┘
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>                       ↓
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>┌─ Группа C (data-loss + fail-CLOSED, 3 параллельных PR) ─┐
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>│  T-W1-06: OSINT fail-OPEN                                 │
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>│  T-W1-07: AdminService fail-CLOSED at gateway=None       │
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>│  T-W1-08: MQ consumer DLQ wiring                          │
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>│  T-W1-09: PII fail-CLOSED contract (DSL + RAG)            │
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>└──────────────────────────────────────────────────────────┘
+</span></code></pre></div>
+<p>Группы B и C — параллельны между собой. Внутри каждой группы — также параллельны (нет shared file edits).</p>
+<hr />
+<h3 id="t-w1-01-t-08-tenantfacade-kwargs-re-fix-critical-path">T-W1-01 — T-08 TenantFacade kwargs re-fix [CRITICAL PATH]<a class="headerlink" href="#t-w1-01-t-08-tenantfacade-kwargs-re-fix-critical-path" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-01</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-101</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td><strong>P0 critical path</strong></td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>services (03) + business-logic (10) — 2 домена подтверждают RESIDUAL</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>services:SERV-P0-001</code> + <code>business-logic:BL-P1-002</code> + <code>cycle-3:T-08 RESIDUAL + MUTATED</code> + C-1</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/services/tenancy/facade.py:96-124</code> (target: ~line 116-119) + новый test <code>tests/unit/services/tenancy/test_tenant_facade_kwargs.py</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td><strong>serial</strong> (блокирует Wave 2 multi-tenant tests)</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+1 source / +30 test (1 строка fix + regression test)</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (1 строка; reverting возвращает cycle-3 broken state)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff (1 строка):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># До (cycle-3 S193 — BROKEN):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">return</span> <span class="n">CapabilityTenant</span><span class="p">(</span><span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">,</span> <span class="n">principal_id</span><span class="o">=</span><span class="n">principal_id</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># После (cycle-4/D-AUDIT-101):</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">return</span> <span class="n">CapabilityTenant</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">,</span> <span class="n">principal</span><span class="o">=</span><span class="n">principal_id</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Regression test (NEW, без mock на <code>set_tenant</code>):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># tests/unit/services/tenancy/test_tenant_facade_kwargs.py</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_with_tenant_accepts_principal_id_kwarg</span><span class="p">():</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="sd">"""cycle-4/D-AUDIT-101: regression on T-08 kwargs re-fix."""</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">facade</span> <span class="o">=</span> <span class="n">TenantFacade</span><span class="p">()</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">ctx</span> <span class="o">=</span> <span class="k">await</span> <span class="n">facade</span><span class="o">.</span><span class="n">with_tenant</span><span class="p">(</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="n">tenant_id</span><span class="o">=</span><span class="s2">"t-001"</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="n">principal_id</span><span class="o">=</span><span class="s2">"p-007"</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="n">permissions</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="s2">"read"</span><span class="p">}),</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="p">)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">assert</span> <span class="n">ctx</span><span class="o">.</span><span class="n">tenant</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="s2">"t-001"</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">assert</span> <span class="n">ctx</span><span class="o">.</span><span class="n">principal</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="s2">"p-007"</span>
+</span></code></pre></div></p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>tests/unit/services/tenancy/test_tenant_facade_kwargs.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>tests/unit/services/tenancy/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># → green, новый test PASS, никаких regressions</span>
+</span></code></pre></div></p>
+<p><strong>Гарантии:</strong>
+- ✅ 1 source LOC
+- ✅ 1 new test file (~30 LOC)
+- ✅ Не трогает <code>set_tenant</code> mock-логику (test пройдёт на production path)
+- ✅ Cycle-3 broken fix заменён на правильный kwarg names (<code>id=</code>/<code>principal=</code> per <code>CapabilityTenant.__init__</code> signature)</p>
+<hr />
+<h3 id="t-w1-02-saml-impersonation-guard">T-W1-02 — SAML impersonation guard<a class="headerlink" href="#t-w1-02-saml-impersonation-guard" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-02</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-102</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1A — auth bypass)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>security (02)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>security:SECURITY-P0-001</code> + <code>cycle-1:SAML impersonation carry-over</code></td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/core/auth/auth_selector.py:147-167</code> (<code>_verify_saml</code>) + новый test <code>tests/unit/core/auth/test_saml_impersonation.py</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-03/04/05</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+5 source (raise on missing token signature) / +25 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (security guard; reverting восстанавливает cycle-1 broken state)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong> добавить проверку подписи SAML token перед чтением cookie/header. Конкретно: если <code>_verify_saml</code> принимает cookie напрямую без проверки <code>RelayState</code>/<code>Signature</code>, добавить <code>raise SAMLImpersonationError</code> при отсутствии <code>request.signature</code> или при несоответствии <code>assertion.subject</code>.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>tests/unit/core/auth/test_saml_impersonation.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>tests/unit/core/auth/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w1-03-per-workflow-sql-policy-context-propagation">T-W1-03 — Per-workflow SQL policy context propagation<a class="headerlink" href="#t-w1-03-per-workflow-sql-policy-context-propagation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-03</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-103</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1A — policy silently dropped)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>security (02)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>security:SECURITY-P0-002</code> + <code>cycle-1:validate_sql drop RESIDUAL</code> + C-9 (convergence)</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/services/agent_security/facade.py:121-133</code> (<code>validate_sql</code> signature)</td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-02/04/05</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+8 source (add <code>context=</code> param + plumb through) / +20 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (extending signature, not breaking)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong> расширить <code>validate_sql(*, context: SqlPolicyContext)</code> — <code>context</code> обязан содержать <code>tenant_id</code> + <code>workflow_id</code> + <code>principal_id</code>. Вызовы без <code>context</code> → <code>AgentSecurityContextRequiredError</code>. Существующие callers — обновить, добавив context (≤10 callsites).</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span>tests/unit/services/agent_security/test_sql_policy_context.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span>tests/unit/services/agent_security/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w1-04-defusedxml-drop-in-saml-xmldataformat">T-W1-04 — defusedxml drop-in (SAML + XmlDataFormat)<a class="headerlink" href="#t-w1-04-defusedxml-drop-in-saml-xmldataformat" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-04</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-104</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1B — XXE/billion-laughs)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>security (02) + DSL (06)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>security:SECURITY-P0-003</code> + <code>dsl:DOMAIN-P0-001</code> + <code>cycle-3:T-10 deferred</code> + C-2</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/core/auth/facade.py:488-493</code> (SAML dev-mode verify) + <code>src/backend/dsl/engine/processors/eip/marshal/formats.py:91-140</code> (<code>XmlDataFormat.unmarshal</code>)</td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-02/03/05</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>-10 source (delete try/except stdlib fallback) / +5 source (hard import <code>defusedxml.ElementTree</code>) / +15 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (<code>defusedxml</code> уже hard-imported в <code>bpmn_importer.py:55</code> и в <code>pyproject.toml</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># До (cycle-3 lazy fallback):</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">defusedxml.ElementTree</span><span class="w"> </span><span class="kn">import</span> <span class="n">fromstring</span> <span class="k">as</span> <span class="n">_et_fromstring</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># dev_light без defusedxml</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="kn">import</span> <span class="n">fromstring</span> <span class="k">as</span> <span class="n">_et_fromstring</span>  <span class="c1"># XXE!</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># После (cycle-4/D-AUDIT-104):</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">defusedxml.ElementTree</span><span class="w"> </span><span class="kn">import</span> <span class="n">fromstring</span> <span class="k">as</span> <span class="n">_et_fromstring</span>  <span class="c1"># noqa: F401</span>
+</span></code></pre></div></p>
+<p>Удалить <code>try/except ImportError</code> блоки в обоих файлах. Если <code>defusedxml</code> отсутствует — fail-CLOSED <code>ImportError</code> at module load (НЕ silent fallback).</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span>tests/unit/core/auth/test_xml_parse.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>tests/unit/dsl/engine/processors/eip/marshal/test_xml_format.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<p><strong>Гарантии:</strong>
+- ✅ <code>defusedxml</code> уже в <code>uv.lock</code> (per <code>bpmn_importer.py:55</code> hard-import)
+- ✅ Удаляем оба lazy fallback (SAML + DSL)
+- ✅ Соответствует Ponytail-mode: «stdlib solution preferred over custom fallback» — заменяем fallback на единственный hard-import</p>
+<hr />
+<h3 id="t-w1-05-rce-triple-fix-admin_cron-scriptrunner-pickledataformat">T-W1-05 — RCE triple-fix (admin_cron + ScriptRunner + PickleDataFormat)<a class="headerlink" href="#t-w1-05-rce-triple-fix-admin_cron-scriptrunner-pickledataformat" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-05</code> (3 коммита: T-W1-05a/b/c)</td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-105a</code> / <code>105b</code> / <code>105c</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1A — RCE на production route)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>API (05) + DSL (06)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>api:DOMAIN-P0-002</code> + <code>dsl:DOMAIN-P0-002</code> + <code>dsl:DOMAIN-P0-003</code> + C-3</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/entrypoints/api/v1/endpoints/admin_cron.py:55-94,109-141</code> + <code>src/backend/dsl/engine/processors/script_runner.py:46-152</code> + <code>src/backend/dsl/engine/processors/eip/marshal/formats.py:236-272</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>3 под-задачи — каждая в отдельном коммите, разные файлы → <strong>внутренний parallel OK</strong></td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+20 source (whitelist + capability gate) / +40 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (whitelist ограничивает surface; reverting восстанавливает RCE)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>T-W1-05a — admin_cron importlib whitelist:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># До (cycle-3):</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">user_provided_module_name</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># После (cycle-4/D-AUDIT-105a):</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">_ALLOWED_CRON_MODULES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="s2">"src.backend.infrastructure.scheduler.jobs.cleanup_dlq"</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="s2">"src.backend.infrastructure.scheduler.jobs.rotate_audit"</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="c1"># ... явно зафиксированный allowlist</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="p">})</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="k">if</span> <span class="n">user_provided_module_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ALLOWED_CRON_MODULES</span><span class="p">:</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="k">raise</span> <span class="n">CronModuleNotWhitelistedError</span><span class="p">(</span><span class="n">user_provided_module_name</span><span class="p">)</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">user_provided_module_name</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>T-W1-05b — ScriptRunner RCE:</strong>
+- Установить <code>allowed_languages: frozenset[str] = Field(default_factory=lambda: frozenset({"python"}))</code> (вместо <code>None</code>).
+- Удалить <code>os.environ</code> copy в child process: <code>env=None</code> вместо <code>env=os.environ.copy()</code>.
+- <code>CapabilityPolicy.require("dsl:script_runner:execute")</code> на входе.</p>
+<p><strong>T-W1-05c — PickleDataFormat RCE:</strong>
+- Удалить <code>PickleDataFormat.unmarshal</code> (<code>pickle.loads(data)  # noqa: S301</code>).
+- Заменить на <code>JsonDataFormat</code> или явный <code>MessagePackDataFormat</code> через registry.
+- CapabilityPolicy deny-list: <code>dsl:format:pickle</code> → raise.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span>tests/unit/entrypoints/api/v1/endpoints/test_admin_cron_whitelist.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_script_runner_capability.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span>tests/unit/dsl/engine/processors/eip/marshal/test_pickle_removed.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w1-06-osint-fail-open-llm-search">T-W1-06 — OSINT fail-OPEN (LLM + search)<a class="headerlink" href="#t-w1-06-osint-fail-open-llm-search" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-06</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-106</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1A — business-logic critical-path)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>business-logic (10)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>business-logic:BL-P0-001</code> + <code>business-logic:BL-P0-002</code></td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>extensions/osint_agent/functions/osint_workflow.py:307-313, 333-334</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-07/08/09</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+12 source (raise domain exception + AuditEvent) / +15 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (raising exception вместо silent echo)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># До (BL-P0-002): raw_text = prompt</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># До (BL-P0-001): raw_text = osint_result</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># После (cycle-4/D-AUDIT-106):</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">osint_search_results</span><span class="p">:</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="k">raise</span> <span class="n">OSINTSearchUnavailableError</span><span class="p">(</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="n">tenant_id</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">tenant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="n">backend</span><span class="o">=</span><span class="n">backend_name</span><span class="p">,</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="p">)</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">llm_response</span> <span class="ow">or</span> <span class="n">llm_response</span><span class="o">.</span><span class="n">tool_calls</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="k">raise</span> <span class="n">OSINTLLMUnavailableError</span><span class="p">(</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="n">tenant_id</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">tenant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>        <span class="n">model</span><span class="o">=</span><span class="n">model_name</span><span class="p">,</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    <span class="p">)</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="c1"># AuditEvent("osint.fail_closed") emit перед raise</span>
+</span></code></pre></div></p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>extensions/osint_agent/tests/test_osint_fail_closed.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w1-07-adminservice-fail-closed-at-gatewaynone">T-W1-07 — AdminService fail-CLOSED at gateway=None<a class="headerlink" href="#t-w1-07-adminservice-fail-closed-at-gatewaynone" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-07</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-107</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1A — admin authz bypass)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>services (03)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>services:SERV-P0-002</code> + <code>services:SERV-P1-003</code> (cross-ref: <code>_get_authz</code> swallows init exceptions)</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/services/admin/api.py:58-80, 97-102</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-06/08/09</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+8 source (raise + audit outcome) / +10 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (security gate)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># До (SERV-P0-002): _get_authz swallows all init exceptions</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># До (SERV-P0-002 line 97-102): silent return None при gateway=None</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># После (cycle-4/D-AUDIT-107):</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">_get_authz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AuthorizationGateway</span><span class="p">:</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="n">gw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_authz_factory</span><span class="p">()</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>        <span class="k">raise</span> <span class="n">AdminAuthorizationUnavailableError</span><span class="p">(</span><span class="o">...</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="k">if</span> <span class="n">gw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>        <span class="k">raise</span> <span class="n">AdminAuthorizationUnavailableError</span><span class="p">(</span><span class="s2">"gateway is None"</span><span class="p">)</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="k">return</span> <span class="n">gw</span>
+</span></code></pre></div></p>
+<p>Audit <code>outcome="denied"</code> (НЕ <code>outcome="error"</code>) при security failure — resolves SERV-P1-004.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>tests/unit/services/admin/test_admin_fail_closed.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w1-08-mq-consumer-dlq-wiring">T-W1-08 — MQ consumer DLQ wiring<a class="headerlink" href="#t-w1-08-mq-consumer-dlq-wiring" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-08</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-108</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1B — data-loss)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>entrypoints (04) + services (03) cross-ref</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>entrypoints:ENTRY-P0-001</code> + <code>entrypoints:ENTRY-P0-002</code> + <code>cycle-1:T-1.3</code> + <code>cycle-2:T-W1-03</code> + C-5 (partial)</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/entrypoints/stream/invoker_subscribers.py:57-93</code> + <code>src/backend/entrypoints/stream/subscribers.py:33,48</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01 + T-W1-01 (для tenant context в DLQ payload)</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-06/07/09</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+30 source (dlq_writer + nack) / +25 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>medium (изменение consumer semantics; требует интеграционного test)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># До (cycle-1 bare except + log):</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"invoker consumer failed"</span><span class="p">)</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># После (cycle-4/D-AUDIT-108):</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dlq_writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        <span class="n">topic</span><span class="o">=</span><span class="n">msg</span><span class="o">.</span><span class="n">topic</span><span class="p">,</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="n">payload</span><span class="o">=</span><span class="n">msg</span><span class="o">.</span><span class="n">body</span><span class="p">,</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        <span class="n">error</span><span class="o">=</span><span class="n">exc</span><span class="p">,</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>        <span class="n">tenant_id</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">tenant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>        <span class="n">attempts</span><span class="o">=</span><span class="n">msg</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x-attempt"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="p">)</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="k">await</span> <span class="n">msg</span><span class="o">.</span><span class="n">ack</span><span class="p">()</span>  <span class="c1"># не requeue, чтобы не зациклиться; DLQ — источник правды</span>
+</span></code></pre></div></p>
+<p>DI: добавить <code>dlq_writer</code> в <code>StreamSubscriber</code> через <code>app_state</code> singleton.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span>tests/unit/entrypoints/stream/test_mq_dlq_wiring.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<p><strong>Гарантии:</strong>
+- ✅ <code>except Exception</code> НЕ удаляется, а <strong>дополняется concrete handling</strong> (DLQ-write + ack)
+- ✅ Tenant context из T-W1-01 fix
+- ✅ Соответствует C-5: CDC подтверждён RESOLVED (не трогаем); MQ через этот fix</p>
+<hr />
+<h3 id="t-w1-09-pii-fail-closed-contract-dsl-rag-centralization">T-W1-09 — PII fail-CLOSED contract (DSL + RAG centralization)<a class="headerlink" href="#t-w1-09-pii-fail-closed-contract-dsl-rag-centralization" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W1-09</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-109</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P0 (Tier 1B — PII fail-OPEN)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>DSL (06) + RAG (09) + Security (02 cross-ref)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>dsl:DOMAIN-P0-004</code> + <code>rag:DOMAIN-P0-002</code> + C-4 (convergence)</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/dsl/engine/processors/security/pii_erase.py:139-228</code> + <code>src/backend/services/ai/rag_ingest_service.py:224-226</code> + новый модуль <code>src/backend/core/policy/pii_fail_closed.py</code> (≤50 LOC)</td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01 + T-W1-01 (tenant context)</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W1-06/07/08</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+60 source (centralized contract + AuditEvent) / +30 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>medium (изменение fail-OPEN → fail-CLOSED; downstream callers должны корректно обработать новый exception)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Новый модуль src/backend/core/policy/pii_fail_closed.py:</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">PIIFailClosedContract</span><span class="p">:</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="sd">"""cycle-4/D-AUDIT-109 — единый PII fail-CLOSED contract.</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="sd">    Используется в pii_erase.py (DSL) и rag_ingest_service.py (RAG)</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="sd">    для предотвращения silent PII leak при sanitizer failure.</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="sd">    """</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="n">fail_closed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># global flag (default-ON для prod)</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">on_sanitizer_failure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tenant_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">exc</span><span class="p">:</span> <span class="ne">BaseException</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fail_closed</span><span class="p">:</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>            <span class="n">emit_audit_event</span><span class="p">(</span><span class="s2">"pii.sanitizer_failure"</span><span class="p">,</span> <span class="n">tenant_id</span><span class="o">=</span><span class="n">tenant_id</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">exc</span><span class="o">=</span><span class="nb">repr</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>            <span class="k">raise</span> <span class="n">PIIFailClosedError</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>        <span class="c1"># fail-OPEN path (только для dev_light profile):</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>        <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"PII sanitizer failed (fail-OPEN active): </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>В <code>pii_erase.py</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># До: except Exception: pass  (silent)</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># После: contract.on_sanitizer_failure(...)</span>
+</span></code></pre></div></p>
+<p>В <code>rag_ingest_service.py</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># До: except Exception: return content_text  (raw PII в vector store)</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="c1"># После: contract.on_sanitizer_failure(...) → quarantine в отдельный индекс</span>
+</span></code></pre></div></p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span>tests/unit/core/policy/test_pii_fail_closed_contract.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span>tests/unit/dsl/engine/processors/security/test_pii_erase_fail_closed.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span>tests/unit/services/ai/test_rag_ingest_quarantine.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<p><strong>Гарантии:</strong>
+- ✅ <code>except Exception</code> НЕ удаляется без concrete handling (дополняется <code>contract.on_sanitizer_failure</code>)
+- ✅ Соответствует <code>Business Logic fail-CLOSED</code> pattern (per credit_pipeline T-W1-08)
+- ✅ Quarantine queue для RAG ingest вместо raw PII в vector store</p>
+<hr />
+<h3 id="32-wave-1-dependency-matrix">3.2 Wave 1 dependency matrix<a class="headerlink" href="#32-wave-1-dependency-matrix" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Depends on</th>
+<th>Blocks</th>
+<th>Parallel-safe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-W1-01</td>
+<td>T-W0-01</td>
+<td>T-W1-08/09 (tenant context)</td>
+<td>serial first</td>
+</tr>
+<tr>
+<td>T-W1-02</td>
+<td>T-W0-01</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T-W1-03</td>
+<td>T-W0-01</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T-W1-04</td>
+<td>T-W0-01</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T-W1-05a/b/c</td>
+<td>T-W0-01</td>
+<td>—</td>
+<td>yes (different files)</td>
+</tr>
+<tr>
+<td>T-W1-06</td>
+<td>T-W0-01</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T-W1-07</td>
+<td>T-W0-01</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T-W1-08</td>
+<td>T-W0-01, T-W1-01</td>
+<td>—</td>
+<td>yes (post T-W1-01)</td>
+</tr>
+<tr>
+<td>T-W1-09</td>
+<td>T-W0-01, T-W1-01</td>
+<td>—</td>
+<td>yes (post T-W1-01)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Параллельные группы Wave 1 (макс. parallelism):</strong>
+- Группа 1: T-W1-01 (1 коммит, serial)
+- Группа 2 (после T-W1-01): T-W1-02/03/04/05a/05b/05c/06/07 (8 параллельных коммитов)
+- Группа 3 (после T-W1-01): T-W1-08/09 (2 параллельных коммита)</p>
+<p>Итого: <strong>11 коммитов</strong> в Wave 1 (1 + 8 + 2), но <strong>до 8 параллельных в Группе 2</strong> если dev_team &gt; 1.</p>
+<hr />
+<h2 id="4-wave-2-p1-layer-track-3">4. Wave 2 — P1 layer track (3 задачи)<a class="headerlink" href="#4-wave-2-p1-layer-track-3" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Все P1 из PHASE-2 §3.2 в layer-категории. Фокус: восстановление cross-layer boundaries + HITL auth convergence.</p>
+</blockquote>
+<h3 id="t-w2-01-hitl-sse-principalpermissions-propagation">T-W2-01 — HITL + SSE principal/permissions propagation<a class="headerlink" href="#t-w2-01-hitl-sse-principalpermissions-propagation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W2-01</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-120</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P1 (security convergence — C-6)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>API (05) + Entrypoints (04)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>api:DOMAIN-P0-001</code> + <code>entrypoints:ENTRY-P1-001</code> + <code>cycle-1:T-1.2</code> + <code>cycle-2:T-W1-07</code> + C-6</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/entrypoints/api/v1/endpoints/hitl.py:24-128</code> + <code>src/backend/services/workflows/hitl_service.py:178-355</code> + <code>src/backend/entrypoints/sse/handler.py:188-225</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W1-01 (для tenant_id)</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W2-02/03</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+25 source (router-level guard + tenant_id filter) / +20 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>medium (security guard; reverting восстанавливает cross-tenant bypass)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+- <code>hitl.py</code>: добавить <code>Depends(require_permission("hitl:approve"))</code> + <code>tenant_id: str = Path(...)</code>.
+- <code>hitl_service.py</code>: добавить <code>assert ctx.tenant.id == hitl_request.tenant_id</code> filter.
+- <code>sse/handler.py</code>: пробросить <code>principal=auth_ctx.principal, permissions=auth_ctx.permissions</code> в <code>dispatch_action_or_dsl</code>.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span>tests/unit/entrypoints/api/v1/endpoints/test_hitl_guard.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span>tests/unit/services/workflows/test_hitl_tenant_filter.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span>tests/unit/entrypoints/sse/test_sse_principal_propagation.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="c1"># → 8 ранее xfailed тестов теперь PASS</span>
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w2-02-layer-violations-cleanup-dsl-infraservices">T-W2-02 — Layer violations cleanup (DSL → infra/services)<a class="headerlink" href="#t-w2-02-layer-violations-cleanup-dsl-infraservices" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W2-02</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-121</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P1 (architecture)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>DSL (06) + Services (03)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>dsl:DOMAIN-P1-001</code> (CDCProcessor) + <code>dsl:DOMAIN-P1-005</code> (web.py) + <code>services:SERV-P1-002</code> (reverse-layer shims)</td>
+</tr>
+<tr>
+<td>Пути файлы</td>
+<td><code>src/backend/dsl/engine/processors/external.py:1-100</code> (после <code>baf54d95</code>) + <code>src/backend/dsl/engine/processors/web.py:19-166</code> + <code>src/backend/services/io/files.py:1-20</code> + <code>src/backend/services/integrations/skb.py:127-152</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W2-01/03</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+15 source (move CDCProcessor → extensions/dev_tools/) / -30 source (delete reverse-layer shims) / +10 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (move code, не изменение logic)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+- <code>external.py:CDCProcessor</code>: перенести в <code>extensions/dev_tools/cdc_processor.py</code> (per <code>baf54d95</code> cycle-4 baseline).
+- <code>web.py</code>: удалить direct import <code>from src.backend.services.integrations.web_automation import ...</code> — заменить на CapabilityPolicy facade.
+- <code>services/io/files.py</code> + <code>services/integrations/skb.py</code>: заменить reverse-layer shim на прямой импорт extension (YAGNI-mode одобряет).</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>check_layers.py<span class="w"> </span>--root<span class="w"> </span>src<span class="w">    </span><span class="c1"># → 175/0 (НЕ 176/0)</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_cdc_processor_moved.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">  </span>tests/unit/dsl/engine/processors/test_web_layer_boundary.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h3 id="t-w2-03-webhook-hmac-admin_actions-hardening">T-W2-03 — Webhook HMAC + admin_actions hardening<a class="headerlink" href="#t-w2-03-webhook-hmac-admin_actions-hardening" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W2-03</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-122</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P1 (fail-OPEN guards)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>Entrypoints (04) + API (05)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>entrypoints:ENTRY-P1-003</code> (webhook auth) + <code>entrypoints:ENTRY-P1-004</code> (HMAC fail-OPEN) + <code>api:DOMAIN-P1-003</code> (admin_actions mock-fallback) + <code>api:DOMAIN-P1-004</code> (admin_plugins mock-fallback)</td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/entrypoints/webhook/handler.py:84-127,155-169</code> + <code>src/backend/entrypoints/api/v1/endpoints/admin_actions.py:99-230</code> + <code>src/backend/entrypoints/api/v1/endpoints/admin_plugins.py:104-301</code></td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>parallel с T-W2-01/02</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>+30 source (raise on missing secret + registry-based dispatch) / +20 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>medium (security gate; reverting восстанавливает bypass)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+- <code>webhook/handler.py:155-169</code>: удалить <code>if secret: short-circuit</code> → always verify HMAC if subscription exists; raise <code>WebhookSignatureMissingError</code> otherwise.
+- <code>webhook/handler.py:84-127</code>: <code>require_auth(method=AuthMethod.API_KEY)</code> (явно).
+- <code>admin_actions.py:99-230</code>: удалить <code>_get_registry() → None → mock-fallback</code>; raise <code>AdminRegistryUnavailableError</code>.
+- <code>admin_plugins.py:104-301</code>: удалить mock-fallback path; <code>CapabilityPolicy.require("admin:plugins:list")</code> на endpoint.</p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span>tests/unit/entrypoints/webhook/test_hmac_fail_closed.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span>tests/unit/entrypoints/api/v1/endpoints/test_admin_actions_no_mock_fallback.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h2 id="5-wave-3-p3-library-replacement-1">5. Wave 3 — P3 library replacement (1 задача)<a class="headerlink" href="#5-wave-3-p3-library-replacement-1" title="Permanent link">&para;</a></h2>
+<h3 id="t-w3-01-tenacity-rag-manual-retry-loop">T-W3-01 — tenacity для RAG manual retry loop<a class="headerlink" href="#t-w3-01-tenacity-rag-manual-retry-loop" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W3-01</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-130</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P3 (non-blocking, deferred candidate — но малый scope)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>RAG (09)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>rag:DOMAIN-P3-001</code> + <code>cycle-2:T-W3-01 RESIDUAL</code></td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/services/ai/rag_service/{ingest,search,augment,collection}_mixin.py</code> (4 файла)</td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>serial (Wave 3 = 1 task)</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>-30 source (delete manual retry) / +5 source (<code>@retry</code> decorator) / +10 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (tenacity already in <code>uv.lock</code> per <code>agents_pydantic/base.py:226</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># До: manual while-loop + sleep + max_attempts counter</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    <span class="k">except</span> <span class="p">(</span><span class="ne">ConnectionError</span><span class="p">,</span> <span class="ne">TimeoutError</span><span class="p">):</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">attempt</span><span class="p">)</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="k">return</span> <span class="kc">None</span>  <span class="c1"># silent</span>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="c1"># После (cycle-4/D-AUDIT-130):</span>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tenacity</span><span class="w"> </span><span class="kn">import</span> <span class="n">retry</span><span class="p">,</span> <span class="n">stop_after_attempt</span><span class="p">,</span> <span class="n">wait_exponential</span>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="nd">@retry</span><span class="p">(</span><span class="n">stop</span><span class="o">=</span><span class="n">stop_after_attempt</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">wait</span><span class="o">=</span><span class="n">wait_exponential</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span> <span class="n">reraise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_call_with_retry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">...</span><span class="p">):</span>
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a>    <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span>tests/unit/services/ai/rag_service/test_tenacity_retry.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<p><strong>Гарантии:</strong>
+- ✅ tenacity уже в <code>uv.lock</code> (не увеличивает allowlist / lockfile)
+- ✅ Не затрагивает обоснованно-НЕ-заменяемые outbox/reconnection (<code>INFRA-P3-001/002</code> per Ponytail)</p>
+<hr />
+<h2 id="6-wave-4-p4-organic-feature-1">6. Wave 4 — P4 organic feature (1 задача)<a class="headerlink" href="#6-wave-4-p4-organic-feature-1" title="Permanent link">&para;</a></h2>
+<h3 id="t-w4-01-langchain-recursivecharactertextsplitter-rag-ingest">T-W4-01 — Langchain RecursiveCharacterTextSplitter для RAG ingest<a class="headerlink" href="#t-w4-01-langchain-recursivecharactertextsplitter-rag-ingest" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global task ID</td>
+<td><code>T-W4-01</code></td>
+</tr>
+<tr>
+<td>Docstring marker</td>
+<td><code>cycle-4/D-AUDIT-140</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td>P4 (organic, non-blocking)</td>
+</tr>
+<tr>
+<td>Домены</td>
+<td>RAG (09)</td>
+</tr>
+<tr>
+<td>Finding IDs</td>
+<td><code>rag:DOMAIN-P4-002</code> + <code>cycle-3:T-11 deferred</code></td>
+</tr>
+<tr>
+<td>Пути файлов</td>
+<td><code>src/backend/services/ai/rag_service/ingest_mixin.py:35-48</code> (naive chunker) + новый optional chunker helper</td>
+</tr>
+<tr>
+<td>Зависимости</td>
+<td>T-W0-01</td>
+</tr>
+<tr>
+<td>Параллельность</td>
+<td>serial (Wave 4 = 1 task)</td>
+</tr>
+<tr>
+<td>LOC range</td>
+<td>-10 source (delete naive chunker) / +15 source (<code>RecursiveCharacterTextSplitter</code>) / +10 test</td>
+</tr>
+<tr>
+<td>Rollback risk</td>
+<td>low (already-installed dep)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Минимальный diff:</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># До: naive sliding-window chunker (cycles 1+2+3)</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="c1"># После (cycle-4/D-AUDIT-140):</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">IngestMixin</span><span class="p">:</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>    <span class="n">_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_chunk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Критерий "готово":</strong>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span>tests/unit/services/ai/rag_service/test_recursive_chunker.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span>--tb<span class="o">=</span>short<span class="w"> </span>-q
+</span></code></pre></div></p>
+<hr />
+<h2 id="7-wave-n-deferred-cycle-5">7. Wave N — Deferred cycle 5+<a class="headerlink" href="#7-wave-n-deferred-cycle-5" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Все P0/P1 не из Wave 1/2 + все 42 P2 + 32 P3 (кроме T-W3-01) + 22 P4 (кроме T-W4-001) + Temporal Worker lifecycle (HIGH RISK).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Deferred ID</th>
+<th>Задача</th>
+<th>Приоритет</th>
+<th>Домены</th>
+<th>Cycle 5+ reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N-1</strong></td>
+<td>Temporal Worker lifecycle (<code>TemporalWorkerPool</code> instantiate + Typer CLI + 4 <code>@processor</code> decorators + cancel_workflow fail-CLOSED)</td>
+<td>P0 (cycle-1 RESIDUAL)</td>
+<td>workflow</td>
+<td><strong>HIGH RISK</strong>, требует ADR + <code>uv sync --extra workflow</code> + реальный Temporal-кластер</td>
+</tr>
+<tr>
+<td><strong>N-2</strong></td>
+<td>Agent DSL registration (16/17 processors + BindSkill orphan + agent_dsl template)</td>
+<td>P1</td>
+<td>agents</td>
+<td>mass-rename, separate PR-серия</td>
+</tr>
+<tr>
+<td><strong>N-3</strong></td>
+<td>Agent PII/guards runtime DI (<code>_resolve_tokenizer</code>/<code>_resolve_runtime</code>)</td>
+<td>P0</td>
+<td>agents</td>
+<td>DI-pattern requires PluginLoader refactor</td>
+</tr>
+<tr>
+<td><strong>N-4</strong></td>
+<td>AgentMemoryService tenant_id</td>
+<td>P0</td>
+<td>agents</td>
+<td>multi-tenant data breach, требует Mongo schema migration</td>
+</tr>
+<tr>
+<td><strong>N-5</strong></td>
+<td>HITL endpoints cleanup (router-level guard уже в Wave 2)</td>
+<td>P1</td>
+<td>API</td>
+<td>sub-task, не блокер</td>
+</tr>
+<tr>
+<td><strong>N-6</strong></td>
+<td>orders_dsl <code>.then()</code> AttributeError (<code>BL-P1-001</code>)</td>
+<td>P1</td>
+<td>business-logic</td>
+<td>runtime crash, но extensions scope</td>
+</tr>
+<tr>
+<td><strong>N-7</strong></td>
+<td>validate_inn(None) TypeError (<code>BL-P1-003</code>)</td>
+<td>P1</td>
+<td>business-logic</td>
+<td>1-строчный fix</td>
+</tr>
+<tr>
+<td><strong>N-8</strong></td>
+<td>credit_pipeline_v2 default inconsistency (<code>BL-P2-003</code>)</td>
+<td>P2</td>
+<td>business-logic</td>
+<td>test-fixture + config fix</td>
+</tr>
+<tr>
+<td><strong>N-9</strong></td>
+<td>All 42 P2 cleanup (cross-domain)</td>
+<td>P2</td>
+<td>cross</td>
+<td>bulk cleanup, после Wave 1-4</td>
+</tr>
+<tr>
+<td><strong>N-10</strong></td>
+<td>All 30 P3 library replacements (кроме T-W3-01)</td>
+<td>P3</td>
+<td>cross</td>
+<td>library migration</td>
+</tr>
+<tr>
+<td><strong>N-11</strong></td>
+<td>All 21 P4 organic features (кроме T-W4-01)</td>
+<td>P4</td>
+<td>cross</td>
+<td>organic additions</td>
+</tr>
+<tr>
+<td><strong>N-12</strong></td>
+<td>Test cleanup (INFRA-P0-001/002/003 + ENTRY-P1-002)</td>
+<td>P1</td>
+<td>infrastructure</td>
+<td>test-only, post-cycle 4 batch</td>
+</tr>
+<tr>
+<td><strong>N-13</strong></td>
+<td>Settings + dependencies cleanup (ENV-P1-001..005 + DOMAIN-P1-001..004 + DOMAIN-P2-001/002)</td>
+<td>P1/P2</td>
+<td>settings + dependencies</td>
+<td>cross-cutting refactor</td>
+</tr>
+<tr>
+<td><strong>N-14</strong></td>
+<td>Information disclosure на 6 endpoints (<code>DOMAIN-P1-006</code>)</td>
+<td>P1</td>
+<td>API</td>
+<td>role-guard sweep</td>
+</tr>
+<tr>
+<td><strong>N-15</strong></td>
+<td>Embedding cache test naming drift + 9 outbox arity failures + CDC doc-test sync</td>
+<td>P0</td>
+<td>infrastructure</td>
+<td>test fixes</td>
+</tr>
+<tr>
+<td><strong>N-16</strong></td>
+<td>AuthRequiredMiddleware + APIKeyMiddleware consolidation (<code>DOMAIN-P3-002</code>)</td>
+<td>P3</td>
+<td>API</td>
+<td>library replacement</td>
+</tr>
+<tr>
+<td><strong>N-17</strong></td>
+<td>OIDC support (<code>SECURITY-P4-001</code>) + SAML SLO</td>
+<td>P4</td>
+<td>security</td>
+<td>organic</td>
+</tr>
+<tr>
+<td><strong>N-18</strong></td>
+<td>AgentSecurityFramework wire-up (<code>AGENTS-P4-001</code>)</td>
+<td>P4</td>
+<td>agents</td>
+<td>extension integration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Отложено осознанно</strong> для минимизации cycle-4 scope. Каждое N-item имеет docstring marker <code>cycle-4/D-AUDIT-NNN</code> reserved для cycle 5+.</p>
+<hr />
+<h2 id="8-dependency-graph">8. Параллельные группы и dependency graph<a class="headerlink" href="#8-dependency-graph" title="Permanent link">&para;</a></h2>
+<h3 id="81-master-parallel-groups">8.1 Master parallel groups<a class="headerlink" href="#81-master-parallel-groups" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>Group 0 (serial, 1 коммит):
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>  └─ T-W0-01 (preflight)
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>Group 1 (serial, 1 коммит — critical path):
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>  └─ T-W1-01 (T-08 kwargs re-fix)
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>Group 2 (parallel, до 8 коммитов — RCE-tier + SAML):
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a>  ├─ T-W1-02 (SAML impersonation)
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>  ├─ T-W1-03 (SQL policy context)
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a>  ├─ T-W1-04 (defusedxml drop-in)
+</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a>  ├─ T-W1-05a (admin_cron whitelist)
+</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a>  ├─ T-W1-05b (ScriptRunner RCE)
+</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a>  ├─ T-W1-05c (PickleDataFormat RCE)
+</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a>  ├─ T-W1-06 (OSINT fail-OPEN)
+</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a>  └─ T-W1-07 (AdminService fail-CLOSED)
+</span><span id="__span-29-16"><a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a>
+</span><span id="__span-29-17"><a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a>Group 3 (parallel, 2 коммита — после T-W1-01):
+</span><span id="__span-29-18"><a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a>  ├─ T-W1-08 (MQ consumer DLQ)
+</span><span id="__span-29-19"><a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a>  └─ T-W1-09 (PII fail-CLOSED contract)
+</span><span id="__span-29-20"><a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a>
+</span><span id="__span-29-21"><a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a>Group 4 (parallel, 3 коммита — после Group 2/3):
+</span><span id="__span-29-22"><a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a>  ├─ T-W2-01 (HITL + SSE principal)
+</span><span id="__span-29-23"><a id="__codelineno-29-23" name="__codelineno-29-23" href="#__codelineno-29-23"></a>  ├─ T-W2-02 (Layer violations)
+</span><span id="__span-29-24"><a id="__codelineno-29-24" name="__codelineno-29-24" href="#__codelineno-29-24"></a>  └─ T-W2-03 (Webhook + admin_actions)
+</span><span id="__span-29-25"><a id="__codelineno-29-25" name="__codelineno-29-25" href="#__codelineno-29-25"></a>
+</span><span id="__span-29-26"><a id="__codelineno-29-26" name="__codelineno-29-26" href="#__codelineno-29-26"></a>Group 5 (serial, 1 коммит):
+</span><span id="__span-29-27"><a id="__codelineno-29-27" name="__codelineno-29-27" href="#__codelineno-29-27"></a>  └─ T-W3-01 (tenacity for RAG)
+</span><span id="__span-29-28"><a id="__codelineno-29-28" name="__codelineno-29-28" href="#__codelineno-29-28"></a>
+</span><span id="__span-29-29"><a id="__codelineno-29-29" name="__codelineno-29-29" href="#__codelineno-29-29"></a>Group 6 (serial, 1 коммит):
+</span><span id="__span-29-30"><a id="__codelineno-29-30" name="__codelineno-29-30" href="#__codelineno-29-30"></a>  └─ T-W4-01 (RecursiveCharacterTextSplitter)
+</span><span id="__span-29-31"><a id="__codelineno-29-31" name="__codelineno-29-31" href="#__codelineno-29-31"></a>
+</span><span id="__span-29-32"><a id="__codelineno-29-32" name="__codelineno-29-32" href="#__codelineno-29-32"></a>Group 7 (deferred — cycle 5+):
+</span><span id="__span-29-33"><a id="__codelineno-29-33" name="__codelineno-29-33" href="#__codelineno-29-33"></a>  └─ N-1..N-18 (18 отложенных items)
+</span></code></pre></div>
+<h3 id="82-top-dependencies">8.2 Top dependencies<a class="headerlink" href="#82-top-dependencies" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>T-W0-01</strong> → блокирует все Wave 1/2/3/4</li>
+<li><strong>T-W1-01</strong> → блокирует T-W1-08 (tenant_id для DLQ payload) + T-W1-09 (tenant_id для PII AuditEvent) + T-W2-01 (tenant_id для HITL filter)</li>
+<li><strong>T-W1-04</strong> → независим (defusedxml hard-import) но используется T-W1-02 (SAML path)</li>
+<li><strong>T-W2-02</strong> → блокирует N-9 (P2 cleanup batch)</li>
+<li><strong>T-W3-01</strong> → независим, может идти параллельно с Wave 4</li>
+</ol>
+<hr />
+<h2 id="9-rollback-strategy">9. Rollback strategy<a class="headerlink" href="#9-rollback-strategy" title="Permanent link">&para;</a></h2>
+<h3 id="91-per-task-rollback">9.1 Per-task rollback<a class="headerlink" href="#91-per-task-rollback" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Rollback strategy</th>
+<th>Risk level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-W1-01</td>
+<td><code>git revert &lt;commit&gt;</code> (1 строка source + test)</td>
+<td><strong>low</strong></td>
+</tr>
+<tr>
+<td>T-W1-02</td>
+<td><code>git revert</code> (security guard; reverting восстанавливает bypass, но не ломает runtime)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W1-03</td>
+<td><code>git revert</code> (signature extension; reverting = silent drop снова)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W1-04</td>
+<td><code>git revert</code> (defusedxml hard-import; reverting восстанавливает XXE)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W1-05a/b/c</td>
+<td><code>git revert</code> per sub-task (RCE guard; reverting = RCE возвращается)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W1-06</td>
+<td><code>git revert</code> (raises domain exception; reverting = silent echo)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W1-07</td>
+<td><code>git revert</code> (admin guard; reverting = admin bypass)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W1-08</td>
+<td><code>git revert</code> (DLQ-write; reverting = data-loss; интеграционный test required)</td>
+<td><strong>medium</strong></td>
+</tr>
+<tr>
+<td>T-W1-09</td>
+<td><code>git revert</code> (PII fail-CLOSED; reverting = PII leak; audit event required)</td>
+<td><strong>medium</strong></td>
+</tr>
+<tr>
+<td>T-W2-01</td>
+<td><code>git revert</code> (HITL guard; reverting = cross-tenant bypass)</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>T-W2-02</td>
+<td><code>git revert</code> (move CDCProcessor; reverting = layer violation)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W2-03</td>
+<td><code>git revert</code> (HMAC + admin mock-fallback)</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>T-W3-01</td>
+<td><code>git revert</code> (tenacity decorator)</td>
+<td>low</td>
+</tr>
+<tr>
+<td>T-W4-01</td>
+<td><code>git revert</code> (chunker swap)</td>
+<td>low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-cross-task-rollback-cycle-level">9.2 Cross-task rollback (cycle-level)<a class="headerlink" href="#92-cross-task-rollback-cycle-level" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1"># Перед стартом Wave 1:</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>git<span class="w"> </span>tag<span class="w"> </span>cycle-4/phase-3-preflight<span class="w"> </span>&lt;commit-after-T-W0-01&gt;
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="c1"># Аварийный full rollback (если Wave 1 сломал что-то):</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>git<span class="w"> </span>revert<span class="w"> </span>--no-commit<span class="w"> </span>cycle-4/phase-3..HEAD
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>git<span class="w"> </span>tag<span class="w"> </span>cycle-4/phase-3-rollback
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>git<span class="w"> </span>checkout<span class="w"> </span>cycle-4/phase-3-preflight
+</span></code></pre></div>
+<hr />
+<h2 id="10-verification-gates-end-of-cycle">10. Verification gates (end-of-cycle)<a class="headerlink" href="#10-verification-gates-end-of-cycle" title="Permanent link">&para;</a></h2>
+<h3 id="101-wave-0">10.1 После Wave 0<a class="headerlink" href="#101-wave-0" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tools/check_layers.py --root src</code> → exit 0, 175/0 ✅</li>
+<li><code>make check-docstrings MAX_ALLOWED=0</code> → exit 0 ✅</li>
+<li><code>grep -cE "^CVE-|^GHSA-|^PYSEC-" .security/pip-audit-allowlist.txt</code> → 27 ✅</li>
+<li><code>git diff --stat HEAD -- uv.lock</code> → 0 lines ✅</li>
+<li>8 smoke-тестов → 8/8 PASS ✅</li>
+</ul>
+<h3 id="102-wave-1-p0">10.2 После Wave 1 (P0)<a class="headerlink" href="#102-wave-1-p0" title="Permanent link">&para;</a></h3>
+<ul>
+<li>32 P0 findings → 9 RESOLVED + 23 RESIDUAL → <strong>23 residual = N-1..N-5</strong></li>
+<li>5 contradictions C-1..C-5 → все RESOLVED ✅</li>
+<li><code>make lint &amp;&amp; make type-check</code> → exit 0</li>
+<li><code>.venv/bin/python -m pytest tests/ --tb=short -q</code> → green (или ≤3 pre-existing residuals per BASELINE.md)</li>
+</ul>
+<h3 id="103-wave-2-p1-layer">10.3 После Wave 2 (P1 layer)<a class="headerlink" href="#103-wave-2-p1-layer" title="Permanent link">&para;</a></h3>
+<ul>
+<li>44 P1 findings → 7 RESOLVED + 37 RESIDUAL</li>
+<li><code>tools/check_layers.py --root src</code> → 175/0 ✅ (НЕ 176/0)</li>
+<li>C-6 convergence RESOLVED ✅</li>
+</ul>
+<h3 id="104-wave-34">10.4 После Wave 3+4<a class="headerlink" href="#104-wave-34" title="Permanent link">&para;</a></h3>
+<ul>
+<li>32 P3 findings → 1 RESOLVED + 31 RESIDUAL (cycle 5+ batch)</li>
+<li>22 P4 findings → 1 RESOLVED + 21 RESIDUAL</li>
+</ul>
+<h3 id="105-end-of-cycle-summary">10.5 End-of-cycle summary<a class="headerlink" href="#105-end-of-cycle-summary" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># Verification block — выполнить перед merge cycle-4 branch:</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>.venv/bin/python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>.venv/bin/python<span class="w"> </span>tools/check_docstrings.py
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short<span class="w"> </span>-q<span class="w"> </span>--ignore<span class="o">=</span>tests/e2e
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>.venv/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json; assert len(json.load(open('.security/pip-audit-allowlist.json'))['active']) == 27"</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>HEAD~11..HEAD<span class="w"> </span>--<span class="w"> </span>uv.lock<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">    </span><span class="c1"># → 0</span>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"cycle-4/D-AUDIT"</span><span class="w"> </span>src/backend<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">       </span><span class="c1"># → N (commit count)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="11-out-of-scope-cycle-4-phase-3">11. Out-of-scope (явно НЕ делается в cycle 4 Phase 3)<a class="headerlink" href="#11-out-of-scope-cycle-4-phase-3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>8 правок cycle 1+2+3</strong> (уже в HEAD 22e08a0d) — не переписывать.</li>
+<li><strong>Pre-existing residual</strong> <code>services/ai/gateway_adapter.py:128-129</code> (<code>except Exception: pass</code>) — не этому swarm.</li>
+<li><strong><code>uv.lock</code></strong> любые изменения — pre-existing drift вне scope.</li>
+<li><strong><code>pyproject.toml</code> cross-pin duplicates</strong> (D-AUDIT-03 streamlit/lxml/pillow) — P3-001 deferred.</li>
+<li><strong>Allowlist 27→N</strong> — не растить.</li>
+<li><strong><code>.env</code>/<code>.env.*</code>/<code>secrets/**</code></strong> — запрещено per AGENTS.md.</li>
+<li><strong>All 18 N-items</strong> (cycle 5+) — отдельный план.</li>
+<li><strong>Mobile BFF dead code</strong> (<code>DOMAIN-P1-005</code>) — 438 LOC, <code>git rm</code> отдельным PR вне cycle-4 (touching entrypoints/api/mobile/* вне scope этого audit).</li>
+</ol>
+<hr />
+<h2 id="12">12. Резюме<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wave 0 tasks</strong></td>
+<td>1 (T-W0-01)</td>
+</tr>
+<tr>
+<td><strong>Wave 1 tasks</strong></td>
+<td>9 atomic (T-W1-01..09; T-W1-05 = 3 sub-commits) = <strong>11 коммитов</strong></td>
+</tr>
+<tr>
+<td><strong>Wave 2 tasks</strong></td>
+<td>3 (T-W2-01..03)</td>
+</tr>
+<tr>
+<td><strong>Wave 3 tasks</strong></td>
+<td>1 (T-W3-01)</td>
+</tr>
+<tr>
+<td><strong>Wave 4 tasks</strong></td>
+<td>1 (T-W4-01)</td>
+</tr>
+<tr>
+<td><strong>Total Phase 3 tasks</strong></td>
+<td><strong>15 (17 коммитов с под-задачами)</strong></td>
+</tr>
+<tr>
+<td><strong>Wave N deferred</strong></td>
+<td>18 items (cycle 5+)</td>
+</tr>
+<tr>
+<td><strong>Docstring markers</strong></td>
+<td><code>cycle-4/D-AUDIT-100</code>..<code>140</code> (allocated 41 номеров)</td>
+</tr>
+<tr>
+<td><strong>Critical path</strong></td>
+<td>T-W0-01 → T-W1-01 (1 source LOC)</td>
+</tr>
+<tr>
+<td><strong>Parallel groups</strong></td>
+<td>7 групп; макс. 8 параллельных (Group 2)</td>
+</tr>
+<tr>
+<td><strong>Resolved contradictions</strong></td>
+<td>5/5 (C-1..C-5) + 2 convergence (C-6, C-9)</td>
+</tr>
+<tr>
+<td><strong>Baseline invariants preserved</strong></td>
+<td>layer 175/0, allowlist 27, docstring 0, uv.lock 0 churn</td>
+</tr>
+<tr>
+<td><strong>Pre-existing residuals not touched</strong></td>
+<td>gateway_adapter.py:128-129, test_gateway_pipeline_mixin.py:54</td>
+</tr>
+<tr>
+<td><strong>Total estimated LOC delta</strong></td>
+<td>+250 source / +250 test (net: ~+500 LOC)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 3 contract:</strong>
+- T-08 TenantFacade kwargs re-fix = critical path (1 строка + regression test)
+- 9 P0 + 3 P1 + 1 P3 + 1 P4 = <strong>14 активных tasks</strong>, остальное deferred
+- Все runtime-тесты через <code>.venv/bin/python -m pytest</code>
+- Запрет удалять <code>except Exception</code> без concrete handling (PII contract + DLQ-write добавляют handling)
+- Русские docstrings не переводить (только marker <code>cycle-4/D-AUDIT-NNN</code>)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

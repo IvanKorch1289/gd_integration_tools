@@ -1,0 +1,1762 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 7 — D-AUDIT-703 (T-C7-03-SCAN-FAILCLOSED) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-7-d-audit-703-t-c7-03-scan-failclosed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 7 — D-AUDIT-703 (T-C7-03-SCAN-FAILCLOSED)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Задача
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cycle-7-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Семантическое разделение (cycle-7 fix)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-diff-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Diff scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-preflight-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Preflight gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-python-dev-skill-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Python-dev skill compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-files-changed-cycle-7-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Files changed (cycle-7 only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-honest-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Honest verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-7-d-audit-703-t-c7-03-scan-failclosed">Cycle 7 — D-AUDIT-703 (T-C7-03-SCAN-FAILCLOSED)<a class="headerlink" href="#cycle-7-d-audit-703-t-c7-03-scan-failclosed" title="Permanent link">&para;</a></h1>
+<p><strong>Date:</strong> 2026-08-07
+<strong>HEAD (before):</strong> <code>6ebb482c</code> (cycle-6 final)
+<strong>HEAD (after):</strong> <code>6ebb482c + working tree changes</code>
+<strong>Plan ref:</strong> cycle-4 phase-1/06-dsl.md → DSL-P0-001
+<strong>Source diff:</strong> <code>src/backend/dsl/engine/processors/scan_file.py:92-102</code>
+<strong>Test diff:</strong> <code>tests/unit/dsl/wave11/test_scan_file_processor.py:305-326</code></p>
+<hr />
+<h2 id="1">1. Задача<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><code>ScanFileProcessor</code> (DSL security processor) имел <strong>fail-OPEN</strong> поведение при
+недоступности AV-бэкенда в режиме <code>on_threat="warn"</code>: исключение из
+<code>backend.scan_bytes()</code> обрабатывалось через <code>if on_threat == "fail": exchange.fail(...)</code>,
+и если <code>on_threat == "warn"</code> — exchange <strong>продолжал выполнение без scan</strong>.</p>
+<p>Это security regression: файл, для которого сканер не сработал (бэкенд down,
+timeout, signature error), проходит дальше по pipeline как «чистый» —
+payload без проверки может содержать malware.</p>
+<p><strong>Source-level evidence (cycle-6 baseline):</strong>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">exchange</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_result_property</span><span class="si">}</span><span class="s2">_error"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_threat</span> <span class="o">==</span> <span class="s2">"fail"</span><span class="p">:</span>                                <span class="c1"># ← bug</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">exchange</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ScanFileProcessor: AV-бэкенд недоступен: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">return</span>                                                       <span class="c1"># ← exchange continues в "warn"</span>
+</span></code></pre></div></p>
+<hr />
+<h2 id="2-cycle-7-fix">2. Семантическое разделение (cycle-7 fix)<a class="headerlink" href="#2-cycle-7-fix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Состояние</th>
+<th>Реакция (было)</th>
+<th>Реакция (стало)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend.scan_bytes() ok + <code>clean=True</code></td>
+<td>property verdict, ok</td>
+<td>property verdict, ok</td>
+</tr>
+<tr>
+<td>backend.scan_bytes() ok + <code>clean=False</code> + <code>on_threat="fail"</code></td>
+<td><code>exchange.fail()</code></td>
+<td><code>exchange.fail()</code> (без изменений)</td>
+</tr>
+<tr>
+<td>backend.scan_bytes() ok + <code>clean=False</code> + <code>on_threat="warn"</code></td>
+<td>warning log, exchange continues</td>
+<td>warning log, exchange continues (без изменений)</td>
+</tr>
+<tr>
+<td><strong>backend.scan_bytes() raised Exception + <code>on_threat="fail"</code></strong></td>
+<td><code>exchange.fail()</code></td>
+<td><code>exchange.fail()</code> (без изменений)</td>
+</tr>
+<tr>
+<td><strong>backend.scan_bytes() raised Exception + <code>on_threat="warn"</code></strong></td>
+<td><strong>exchange continues (fail-OPEN)</strong></td>
+<td><strong><code>exchange.fail()</code> (fail-CLOSED)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>on_threat</code> теперь управляет <strong>только реакцией на успешно найденную угрозу</strong>.
+Отсутствие бэкенда = scan не выполнен = <strong>всегда</strong> fail-CLOSED независимо от
+<code>on_threat</code>. Это согласуется с принципом deny-by-default для security tooling.</p>
+<hr />
+<h2 id="3-diff-scope">3. Diff scope<a class="headerlink" href="#3-diff-scope" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a> src/backend/dsl/engine/processors/scan_file.py    | 11 ++++++++---
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> tests/unit/dsl/wave11/test_scan_file_processor.py | 13 ++++++++++---
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a> 2 files changed, 18 insertions(+), 6 deletions(-)
+</span></code></pre></div>
+<p><strong>Source change (7 net lines):</strong>
+- Добавлен 4-line комментарий с маркером <code>cycle-7/D-AUDIT-703</code> (русский).
+- <code>_logger.warning</code> → <code>_logger.error</code> (security event).
+- Удалён <code>if self._on_threat == "fail":</code> guard вокруг <code>exchange.fail(...)</code>.
+- <code>exchange.fail(...)</code> теперь выполняется безусловно при недоступности бэкенда.</p>
+<p><strong>Test change (10 net lines):</strong>
+- Тест <code>test_scan_file_backend_unavailable_warn_mode_does_not_fail</code>
+  (легитимизировавший fail-OPEN) <strong>переименован</strong> в
+  <code>test_scan_file_backend_unavailable_warn_mode_fails_closed</code>.
+- Docstring (русский) обновлён с пояснением fail-CLOSED семантики.
+- Ассерт инвертирован: <code>!= failed</code> → <code>== failed</code> + проверка
+  <code>"AV-бэкенд недоступен" in exchange.error</code>.</p>
+<p><strong>Не тронуто:</strong>
+- <code>s3.py</code>, <code>blue_green.sh</code>, <code>gateway_adapter.py:128-129</code> — UNTOUCHED.
+- uv.lock — 0 lines churn.
+- <code>.security/pip-audit-allowlist.txt</code> — 27 (без изменений).
+- Cycle 1+2+3+4+5+6 правки (21+ atomic commits в HEAD <code>6ebb482c</code>) — НЕ переписаны.</p>
+<hr />
+<h2 id="4-tests">4. Tests<a class="headerlink" href="#4-tests" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ .venv/bin/python -m pytest tests/unit/dsl/wave11/test_scan_file_processor.py -v
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_requires_s3_key_or_data_property PASSED
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_accepts_valid_on_threat[fail] PASSED
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_accepts_valid_on_threat[warn] PASSED
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_rejects_invalid_on_threat[block] PASSED
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_rejects_invalid_on_threat[ignore] PASSED
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_rejects_invalid_on_threat[] PASSED
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_rejects_invalid_on_threat[FAIL] PASSED
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_default_name PASSED
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_clean_data_property_bytes PASSED
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_data_property_str_is_encoded_utf8 PASSED
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_loads_from_s3 PASSED
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_s3_failure_falls_back_to_data_property PASSED
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_no_payload_fails_exchange PASSED
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_on_threat_behaviour[True-fail-False] PASSED
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_on_threat_behaviour[True-warn-False] PASSED
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_on_threat_behaviour[False-fail-True] PASSED
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_on_threat_behaviour[False-warn-False] PASSED
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_threat_warn_logs_does_not_fail PASSED
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_backend_unavailable_fail_mode PASSED
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_backend_unavailable_warn_mode_fails_closed PASSED
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_to_spec_data_property_only PASSED
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_to_spec_s3_only PASSED
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>tests/unit/dsl/wave11/test_scan_file_processor.py::test_scan_file_to_spec_roundtrip_reconstruct PASSED
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>============================== 23 passed in 2.98s ==============================
+</span></code></pre></div>
+<p><strong>Новый тест верифицирует:</strong>
+- <code>on_threat="warn"</code> + backend raises Exception → <code>exchange.status == failed</code>
+- <code>exchange.error</code> содержит <code>"AV-бэкенд недоступен"</code>
+- <code>antivirus_scan_result_error</code> property по-прежнему записан (для observability)</p>
+<p><strong>Не-регрессия:</strong>
+- <code>test_scan_file_threat_warn_logs_does_not_fail</code> (backend ok + threat + warn →
+  exchange continues) — PASS, поведение успешного скана с угрозой НЕ изменено.
+- <code>test_scan_file_backend_unavailable_fail_mode</code> (backend down + on_threat=fail →
+  fail) — PASS, fail-CLOSED режим сохранён.</p>
+<hr />
+<h2 id="5-preflight-gates">5. Preflight gates<a class="headerlink" href="#5-preflight-gates" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ bash tools/cycle-1-preflight.sh
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>cycle-1 preflight (T-0.1 re-run):
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  [OK]   layer checker — 0 new, 175 legacy
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  [OK]   allowlist active IDs — 27
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  [OK]   docstring gate — 0 missing
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  [FAIL] working tree — 46 entries (разобраться)
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  [OK]   uv.lock churn — 0 diff lines (pre-existing, не растёт)
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  [OK]   s3.py untouched — не modified
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>Preflight failed — fix before running developer task.
+</span></code></pre></div>
+<p><strong>Анализ "working tree" FAIL:</strong>
+- Pre-existing: cycle-1+2+3+4+5+6 оставили 12 modified + 34 untracked entries
+  (отчёты, тестовые артефакты, drafts).
+- Cycle-7 правки: <strong>2 modified entries</strong> (<code>scan_file.py</code>,
+  <code>test_scan_file_processor.py</code>).
+- Working tree FAIL — pre-existing baseline issue, не вызвано cycle-7.</p>
+<p><strong>Ключевые gates (cycle-7 релевантные):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Baseline</th>
+<th>Cycle-7 final</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer checker</td>
+<td>175/0</td>
+<td>175/0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Security allowlist</td>
+<td>27</td>
+<td>27</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Docstring gate</td>
+<td>0 missing</td>
+<td>0 missing</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>s3.py</code> modified</td>
+<td>нет</td>
+<td>нет</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><code>gateway_adapter.py:128-129</code></td>
+<td>present</td>
+<td>present (UNTOUCHED)</td>
+<td><strong>PER PLAN</strong></td>
+</tr>
+<tr>
+<td>uv.lock churn</td>
+<td>0</td>
+<td>0 (нет новых строк)</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-python-dev-skill-compliance">6. Python-dev skill compliance<a class="headerlink" href="#6-python-dev-skill-compliance" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ <strong>Async-first:</strong> <code>process()</code> остался <code>async def</code>.</li>
+<li>✅ <strong>Capability-checked фасады:</strong> используется <code>create_antivirus_backend()</code>
+  factory (S15 infrastructure layer).</li>
+<li>✅ <strong>80% декларативно:</strong> изменение в одной <code>try/except</code> ветке без новых абстракций.</li>
+<li>✅ <strong>Python 3.14+ syntax:</strong> <code>*</code> keyword-only params в <code>_record_metric</code>
+  сохранены; <code>int | str</code> типы сохранены.</li>
+<li>✅ <strong>Русские docstrings не переведены:</strong> новый комментарий и обновлённый test
+  docstring — на русском.</li>
+<li>✅ <strong>Ponytail/YAGNI:</strong> минимальный diff (7 net LOC), без новых модулей,
+  без фабрик поверх фабрик.</li>
+<li>✅ <strong><code>except Exception</code> с concrete handling:</strong> сохранён для фабрики/бэкенда,
+  security event логируется как ERROR.</li>
+<li>✅ <strong>Docstring marker:</strong> <code>cycle-7/D-AUDIT-703</code> присутствует в source и test.</li>
+</ul>
+<hr />
+<h2 id="7-files-changed-cycle-7-only">7. Files changed (cycle-7 only)<a class="headerlink" href="#7-files-changed-cycle-7-only" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>+</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/dsl/engine/processors/scan_file.py</code></td>
+<td>+8</td>
+<td>-3</td>
+</tr>
+<tr>
+<td><code>tests/unit/dsl/wave11/test_scan_file_processor.py</code></td>
+<td>+10</td>
+<td>-3</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>+18</strong></td>
+<td><strong>-6</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Не в scope cycle-7 (НЕ модифицировались):</strong>
+- <code>uv.lock</code> — 0 lines
+- <code>.security/pip-audit-allowlist.txt</code> — без изменений
+- <code>src/backend/infrastructure/storage/s3.py</code> — UNTOUCHED
+- <code>tools/blue_green.sh</code> — UNTOUCHED
+- <code>tests/unit/tools/test_blue_green_switch.py</code> — UNTOUCHED
+- <code>services/ai/gateway_adapter.py:128-129</code> — pre-existing residual, НЕ тронут
+- Cycle 1+2+3+4+5+6 правки (21+ atomic commits в HEAD <code>6ebb482c</code>) — НЕ переписаны</p>
+<hr />
+<h2 id="8-honest-verdict">8. Honest verdict<a class="headerlink" href="#8-honest-verdict" title="Permanent link">&para;</a></h2>
+<p>Cycle-7 (D-AUDIT-703) — <strong>1 P0 security fix</strong> в fail-OPEN → fail-CLOSED для
+<code>ScanFileProcessor</code>. Diff 18/6 LOC. 23/23 tests PASS. Docstring gate green.
+Layer/allowlist/uv.lock/s3.py gates green.</p>
+<p><strong>Не сделано (out of scope для atomic-fix):</strong>
+- Comprehensive hardening других <code>warn</code>-mode security processors (если есть
+  аналогичные fail-OPEN patterns) — это отдельные D-AUDIT-704+ задачи.
+- Тесты для retry-policy при недоступности AV-бэкенда (отдельный ADR).</p>
+<p><strong>Status:</strong> ✅ <strong>READY FOR COMMIT</strong>
+<strong>Commit prefix:</strong> <code>fix(cycle-7):</code>
+<strong>Suggested message:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>fix(cycle-7): ScanFile fail-CLOSED when AV backend unavailable (D-AUDIT-703)
+</span></code></pre></div></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1917 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0361 — Семантика required_capability у DSL-процессоров: фактический deny-all и план починки - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0361-required_capability-dsl-deny-all" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0361 — Семантика required_capability у DSL-процессоров: фактический deny-all и план починки
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что декларируется
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sync-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фактический путь проверки (sync-policy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#app-level-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отдельный app-level gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime-пробник (воспроизведён 2026-10-27)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Следствие
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capability-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (а) Не расширять capability-охват до починки пути
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard-capability-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (б) В этом цикле — доменные guard'ы вместо capability-барьеров
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (в) Починка пути — отдельная задача с отдельным ADR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (г) Честная маркировка до починки
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы (отклонённые)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Альтернативы (отклонённые)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capabilitygatecheck-sync-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (а) Добавить CapabilityGate.check в sync-путь как fallback — отклонено
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-memory-policy-baseline-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (б) Заполнить in-memory policy на старте из baseline-деклараций — отклонено
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (в) Оставить как есть, без фиксации — отклонено
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Последствия">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Позитивные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Негативные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нейтрально
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка после реализации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Статус реализации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#followup-owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Followup (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adr_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи с другими ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0361-required_capability-dsl-deny-all">ADR-0361 — Семантика <code>required_capability</code> у DSL-процессоров: фактический deny-all и план починки<a class="headerlink" href="#adr-0361-required_capability-dsl-deny-all" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: ACCEPTED (2026-10-27, cycle 172, Wave 13 — решения Q14 + Q15)</li>
+<li>Cycle: 172</li>
+<li>Дата: 2026-10-27</li>
+<li><strong>Затрагивает</strong>: <code>src/backend/dsl/engine/processors/base.py</code>,
+  <code>src/backend/core/security/connector_auth.py</code>,
+  <code>src/backend/services/authorization/facade.py</code>,
+  <code>src/backend/core/security/authorization_gateway/__init__.py</code></li>
+<li><strong>Связан с</strong>: ADR-0358 (allowlist файловых путей), ADR-0359 (канонический
+  SQL-guard и fail-closed flag для <code>infra_db_query</code>),
+  ADR-0284 (§1.1 — governance: изменение семантики авторизации = отдельный ADR),
+  ADR-0335 (гейт unsafe-defaults)</li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="_2">Что декларируется<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p><code>BaseProcessor.required_capability</code> (<code>src/backend/dsl/engine/processors/base.py:46</code>)
+— классовый атрибут «имя capability для auth-gate». Если он задан,
+<code>BaseProcessor.auth_check</code> (<code>base.py:74-145</code>) обязан проверить его <strong>до</strong>
+выполнения шага и вернуть <code>False</code> при отказе (<code>base.py:101-102</code> — при
+<code>None</code> проверка пропускается; <code>base.py:135-140</code> — deny ставит
+<code>exchange.set_error(...)</code> + <code>exchange.stop()</code>).</p>
+<p>В <code>src/backend</code> <strong>72 класса</strong> объявляют непустой <code>required_capability</code>
+(70 — процессоры в <code>src/backend/dsl/engine/processors/</code>, 2 — search-провайдера
+в <code>src/backend/dsl/engine/providers_search/</code>); из них <strong>59 реально вызывают
+<code>await self.auth_check(...)</code></strong> — именно эти отказывают в рантайме.
+Ещё <strong>16 коннекторов</strong> помечены <code>@require_capability(...)</code>
+(<code>src/backend/infrastructure/sinks/*.py</code>, <code>src/backend/infrastructure/sources/webhook.py</code>,
+<code>src/backend/infrastructure/messaging/dlq/*.py</code>) и идут по <strong>тому же</strong> пути
+проверки (<code>connector_auth.py:110-117</code> → <code>facade.check_principal</code>).</p>
+<h3 id="sync-policy">Фактический путь проверки (sync-policy)<a class="headerlink" href="#sync-policy" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>BaseProcessor.auth_check                     base.py:74-145
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  → check_source_capability                  core/security/connector_auth.py:154-233
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>      → AuthorizationFacade.check_principal  services/authorization/facade.py:281-307
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>          → AuthorizationFacade.check        services/authorization/facade.py:457-474
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>              → AuthorizationGateway.check   core/security/authorization_gateway/__init__.py:262-317  (sync)
+</span></code></pre></div>
+<p><code>AuthorizationGateway.check</code> (<code>authorization_gateway/__init__.py:262-317</code>) —
+<strong>единственный allow-источник</strong> — exact in-memory policy
+<code>(subject, action, resource)</code>:</p>
+<ul>
+<li><code>authorization_gateway/__init__.py:286-289</code> — точный lookup в
+  <code>self._in_memory_policies</code>; иначе — падение дальше;</li>
+<li><code>authorization_gateway/__init__.py:297-303</code> — <code>_casbin_check(...)</code>;</li>
+<li><code>authorization_gateway/__init__.py:305-314</code> — <code>_opa_check(...)</code>;</li>
+<li><code>authorization_gateway/__init__.py:316-317</code> — <strong>default deny</strong>.</li>
+</ul>
+<p>Оба sync-хука — <strong>мёртвые</strong>. <code>_casbin_check</code>
+(<code>authorization_gateway/__init__.py:377-385</code>) вызывает
+<code>CasbinMixin._casbin_check</code> только если <code>hasattr(CasbinMixin, "_casbin_check")</code>,
+но <code>casbin_mixin.py</code> объявляет только <code>casbin_step</code> (<code>casbin_mixin.py:17</code>) —
+характеристика <code>False</code>, хук возвращает <code>None</code>. Аналогично <code>_opa_check</code>
+(<code>authorization_gateway/__init__.py:387-395</code>) vs <code>opa_mixin.py:17</code> (<code>opa_step</code>).
+Casbin/OPA существуют только как <strong>async</strong> <code>casbin_step</code>/<code>opa_step</code>, которые
+вызываются из <code>authorize()</code> (<code>authorization_gateway/__init__.py:127</code>,
+цикл по политикам — <code>authorization_gateway/__init__.py:190</code>), а не из
+sync-<code>check()</code>.</p>
+<p><code>CapabilityGate.check</code> (<code>core/security/capabilities/gate/check_mixin.py:62</code>)
+в этом пути <strong>не вызывается</strong>: <code>_capability_gateway.check(...)</code> есть только в
+async-<code>authorize()</code> (<code>authorization_gateway/__init__.py:171</code>).</p>
+<p>In-memory policy в проде <strong>не заполняется</strong>: <code>AuthorizationGateway.add_policy</code>
+(<code>authorization_gateway/__init__.py:319-344</code>) имеет 0 production-callers —
+единственная ссылка на него — обёртка <code>AuthorizationFacade.add_policy</code>
+(<code>services/authorization/facade.py:476-486</code>), которую никто в <code>src/</code>,
+<code>extensions/</code>, <code>routes/</code>, <code>plugins/</code> не зовёт.</p>
+<h3 id="app-level-gateway">Отдельный app-level gateway<a class="headerlink" href="#app-level-gateway" title="Permanent link">&para;</a></h3>
+<p>Composition root поднимает <strong>другой</strong> экземпляр <code>AuthorizationGateway</code> —
+<code>src/backend/plugins/composition/di.py:221-224</code> — с цепочкой OPA/Casbin-политик
+(<code>di.py:151-198</code>), заполненной только при <code>policy.engine_enabled=True</code>
+(<code>di.py:155</code>). <code>AuthorizationFacade.gateway</code> (<code>services/authorization/facade.py:96-113</code>)
+поднимает <strong>свой</strong> экземпляр без этих политик. Это <strong>разные объекты</strong>:
+даже если OPA/Casbin сконфигурированы и подняты, sync-путь <code>auth_check</code> их
+не видит.</p>
+<h3 id="runtime-2026-10-27">Runtime-пробник (воспроизведён 2026-10-27)<a class="headerlink" href="#runtime-2026-10-27" title="Permanent link">&para;</a></h3>
+<p>Логика пробника (вынесена в <code>/tmp</code>, production-код не менялся):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">proc</span> <span class="o">=</span> <span class="n">FileListProcessor</span><span class="p">()</span>            <span class="c1"># required_capability = "rpa.file.list"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">exchange</span> <span class="o">=</span> <span class="n">Exchange</span><span class="p">()</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">allowed</span> <span class="o">=</span> <span class="k">await</span> <span class="n">proc</span><span class="o">.</span><span class="n">auth_check</span><span class="p">(</span><span class="n">exchange</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"read"</span><span class="p">,</span> <span class="n">principal</span><span class="o">=</span><span class="s2">"anonymous"</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">decision</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_authorization_facade</span><span class="p">()</span><span class="o">.</span><span class="n">check_principal</span><span class="p">(</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">principal</span><span class="o">=</span><span class="s2">"anonymous"</span><span class="p">,</span> <span class="n">required_action</span><span class="o">=</span><span class="s2">"read"</span><span class="p">,</span> <span class="n">required_resource</span><span class="o">=</span><span class="s2">"rpa.file.list"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Фактический вывод:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>source_capability_denied: capability=rpa.file.list action=read principal=anonymous
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>                          tenant=None reason=policy denied: read
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>auth_check allowed = False
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>exchange.error = file_list: capability 'rpa.file.list' denied
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>decision: allowed=False method=principal reason='policy denied: read'
+</span></code></pre></div>
+<p><strong>Контрольный эксперимент</strong> (тот же процесс, тот же principal):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">facade</span><span class="o">.</span><span class="n">add_policy</span><span class="p">(</span><span class="s2">"anonymous"</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">,</span> <span class="s2">"rpa.file.list"</span><span class="p">,</span> <span class="s2">"allow"</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># → decision: allowed=True method=principal reason=''</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># → auth_check after add_policy allowed = True</span>
+</span></code></pre></div>
+<p>Вывод: deny вызван <strong>отсутствием policy</strong>, а не логикой capability-гейта.
+Как только exact in-memory policy появляется, тот же самый путь даёт allow.</p>
+<h3 id="_3">Следствие<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Фактический результат: <strong><code>auth_check</code> → deny для ЛЮБОГО <code>required_capability</code></strong>.
+59 процессоров и 16 коннекторов в проде отказывают на ровном месте —
+это P0-дефект доступности, а не дефект конфигурации.</p>
+<h2 id="_4">Решение<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="capability-">(а) Не расширять capability-охват до починки пути<a class="headerlink" href="#capability-" title="Permanent link">&para;</a></h3>
+<p><code>required_capability</code> <strong>не добавляется</strong> новым процессам до починки пути
+(иначе процессор станет нерабочим целиком). Это зафиксировано в коде
+прямым комментарием: <code>src/backend/dsl/engine/processors/db_query_external.py:108-115</code>
+— «<code>required_capability</code> намеренно НЕ задан … в текущем рантайме
+<code>BaseProcessor.auth_check</code> для ЛЮБОГО <code>required_capability</code> возвращает deny».</p>
+<h3 id="guard-capability-">(б) В этом цикле — доменные guard'ы вместо capability-барьеров<a class="headerlink" href="#guard-capability-" title="Permanent link">&para;</a></h3>
+<p>Capability-барьеры в этом цикле заменены на <strong>независимые доменные guard'ы</strong>:
+канонический SQL-guard для DSL-процессоров и fail-closed flag для
+<code>infra_db_query</code> (ADR-0359) и <strong>allowlist файловых путей</strong> (ADR-0358). Они
+не зависят от политик авторизации и потому работают при любом состоянии
+policy-цепочки.</p>
+<h3 id="adr">(в) Починка пути — отдельная задача с отдельным ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h3>
+<p>Кандидаты (каждый меняет семантику авторизации → по правилу ADR-0284 §1.1
+требует отдельного ADR и назначенного владельца):</p>
+<ol>
+<li><strong>Единый gateway</strong> — использовать app-level gateway
+   (<code>plugins/composition/di.py:221-224</code>, с OPA/Casbin) в processor-пути;</li>
+<li><strong>Sync-реализация Casbin/OPA-хуков</strong> — добавить <code>_casbin_check</code>/<code>_opa_check</code>
+   в соответствующие mixin'ы, чтобы sync-<code>check()</code> увидел policy-движки;</li>
+<li><strong>Маппинг principal → plugin</strong> — чтобы <code>CapabilityGate.check</code>
+   (<code>capabilities/gate/check_mixin.py:62</code>) вызывался в sync-пути.</li>
+</ol>
+<p>Выбор варианта — вне scope этого ADR.</p>
+<h3 id="_5">(г) Честная маркировка до починки<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Capability-декларации в <code>@processor(capabilities=...)</code> остаются
+<strong>метаданными</strong> (LSP/линтер/JSON-схема <code>x-gd-capabilities</code>), а не
+работающим барьером. Чтобы долг не рос, введён гейт
+<code>tools/check_decorative_capabilities.py</code> с baseline
+<code>tools/check_decorative_capabilities_allowlist.txt</code>: <strong>45 декоративных
+деклараций</strong> зафиксированы как известный долг, новые — падают с exit 1
+(проверено запуском гейта: «Декоративные capability-декларации: 0 новых
+(всего в долге: 45; allowlist: 45)»). CI-шаг
+«Decorative processor capabilities gate» — <code>.github/workflows/lint.yml:117-120</code>.</p>
+<p>Ограничение базовой декларации: <code>CORE_CAPABILITIES</code>
+(<code>src/backend/core/security/capabilities/core_declarations.py:44-144</code>) —
+<strong>73 уникальных capability</strong> ядра; это декларация, а не разрешение доступа.</p>
+<h2 id="_6">Альтернативы (отклонённые)<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="capabilitygatecheck-sync-fallback">(а) Добавить <code>CapabilityGate.check</code> в sync-путь как fallback — отклонено<a class="headerlink" href="#capabilitygatecheck-sync-fallback" title="Permanent link">&para;</a></h3>
+<p>Маппинг principal → plugin в проекте не определён: <code>check()</code> принимает
+<code>(subject, action, resource)</code>, а <code>CapabilityGate.check</code> — <code>(plugin, capability,
+requested_scope)</code> (<code>capabilities/gate/check_mixin.py:62</code>). Без явного
+маппинга fallback либо ничего не проверяет, либо открывает доступ к
+73 объявленным core-capability. Риск «открыть доступ» перевешивает
+пользу от «наконец-то работающего гейта».</p>
+<h3 id="in-memory-policy-baseline-">(б) Заполнить in-memory policy на старте из baseline-деклараций — отклонено<a class="headerlink" href="#in-memory-policy-baseline-" title="Permanent link">&para;</a></h3>
+<p>Тот же риск, что и в (а), только в другой обёртке: baseline-декларации
+(<code>core_declarations.py:44-144</code>) превратились бы в allow для всех
+исполнителей, а объём policy совпал бы с полным набором core-capability.
+Плюс policy-строки, выгруженные в стартовый лог, раскрывают модель доступа.</p>
+<h3 id="_7">(в) Оставить как есть, без фиксации — отклонено<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>Дефект не зафиксирован → следующий разработчик добавит
+<code>required_capability</code> ещё одному процессору и получит ещё один
+неработающий шаг. Фиксация честной маркировки (г) + гейт (ADR-0361-гейт)
+останавливает рост долга до починки.</p>
+<h2 id="_8">Последствия<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="_9">Позитивные<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Поведение <code>required_capability</code> задокументировано и <strong>проверяемо</strong>
+  (runtime-пробник + контрольный эксперимент с <code>add_policy</code>).</li>
+<li>Новым процессам нельзя случайно «включить» неработающий capability-барьер
+  (решение (а) + комментарий в <code>db_query_external.py:108-115</code>).</li>
+<li>Долг по декоративным декларациям зафиксирован (45 записей) и не растёт.</li>
+<li>Реальные защиты этого цикла (доменные guard'ы, allowlist путей) не зависят
+  от policy-цепочки и потому работают.</li>
+</ul>
+<h3 id="_10">Негативные<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>59 процессоров и 16 коннекторов фактически отказывают в рантайме.</strong>
+  Это P0-дефект доступности, который <strong>не закрывается этим циклом</strong> →
+  owner-задача (см. Followup).</li>
+<li>Capability-декларации в <code>@processor(capabilities=...)</code> по-прежнему
+  декоративны: LSP/схемы показывают capability, которой нет в рантайме.
+  Компенсировано гейтом и настоящим ADR.</li>
+</ul>
+<h3 id="_11">Нейтрально<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Sync-<code>check()</code> и async-<code>authorize()</code> продолжают использовать разные
+  источники решений. Это расхождение зафиксировано как кандидат на
+  отдельный ADR, а не исправлено в этом цикле.</li>
+</ul>
+<h2 id="_12">Проверка после реализации<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 1. Runtime-пробник: deny для ЛЮБОГО required_capability</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>/tmp/adr0361_probe.py
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># ожидаемо: auth_check allowed = False; reason='policy denied: read'</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># 2. Контрольный эксперимент: после add_policy — allow</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1">#    (ожидаемо: auth_check after add_policy allowed = True)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1"># 3. Гейт декоративных деклараций не растёт</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/check_decorative_capabilities.py<span class="w"> </span>--ci
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># ожидаемо: 0 новых (всего в долге: 45)</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="c1"># 4. Слой-контроль</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--strict
+</span></code></pre></div>
+<h2 id="_13">Статус реализации<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p><strong>Cycle 172 (Wave 13).</strong> Реализовано: решения (а), (б), (г) —
+комментарий-фиксация в <code>db_query_external.py:108-115</code>, доменные guard'ы и
+allowlist путей (ADR-0358 / ADR-0359), гейт
+<code>tools/check_decorative_capabilities.py</code> + baseline (45 записей) + CI-шаг.
+Решение (в) — <strong>не реализовано</strong>, это отдельная owner-задача.</p>
+<h2 id="followup-owner-">Followup (owner-задачи)<a class="headerlink" href="#followup-owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>P0 — починить sync-путь авторизации.</strong> Выбрать один из трёх
+   кандидатов раздела «Решение (в)», зафиксировать отдельным ADR
+   (правило ADR-0284 §1.1) с владельцем; после этого — снять baseline
+   <code>tools/check_decorative_capabilities_allowlist.txt</code> и вернуть
+   <code>required_capability</code> новым процессам.</li>
+<li><strong>Свести два gateway к одному</strong> (app-level из <code>plugins/composition/di.py:221-224</code>
+   и facade-овский из <code>services/authorization/facade.py:96-113</code>) — иначе
+   policy-цепочка prod и рантайм-проверка процессоров продолжат различаться.</li>
+<li><strong>Решить судьбу 13 классов</strong>, которые объявляют <code>required_capability</code>,
+   но не вызывают <code>auth_check</code> (декларация без эффекта) — либо вызвать
+   <code>auth_check</code>, либо убрать декларацию.</li>
+</ol>
+<h2 id="adr_1">Связи с другими ADR<a class="headerlink" href="#adr_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0358 — allowlist файловых путей в конфиг-системе и единый path-барьер
+  DSL (Wave 13 Q7): независимый от policy барьер, работает всегда.</li>
+<li>ADR-0359 — канонический SQL-guard для DSL и fail-closed flag для
+  <code>infra_db_query</code> (Wave 13): доменная защита вместо capability-барьера;
+  сам ADR-0359 отсылает capability-барьер для SQL-процессоров сюда.</li>
+<li>ADR-0284 §1.1 — governance-правило «изменение семантики = отдельный ADR
+  с владельцем»; основание для отложенной починки пути.</li>
+<li>ADR-0335 — гейт unsafe-defaults конфигурации (смежный класс дефектов:
+  декларация без исполнения).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

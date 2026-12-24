@@ -1,0 +1,1834 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0265: OWASP JWT Security Checklist Review (cycle 263) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0265-owasp-jwt-security-checklist-review-cycle-263" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0265: OWASP JWT Security Checklist Review (cycle 263)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-detailed-review-per-owasp-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Detailed review per OWASP item
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Detailed review per OWASP item">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-algorithm-verification-item-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Algorithm verification (Item 1-2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-issuer-audience-validation-item-6-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Issuer + Audience validation (Item 6-7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-strong-secret-item-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Strong secret (Item 8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-token-revocation-item-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Token revocation (Item 9)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-rate-limiting-item-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Rate limiting (Item 10)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-token-sidejacking-item-11-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Token sidejacking (Item 11) — DEFERRED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-client-side-storage-item-12-client-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Client-side storage (Item 12) — CLIENT-SIDE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-https-only-item-13-infra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 HTTPS only (Item 13) — INFRA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-cross-service-forwarding-item-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 Cross-service forwarding (Item 14)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#110-brute-force-credential-stuffing-item-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10 Brute-force / credential stuffing (Item 15)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#111-information-disclosure-item-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.11 Information disclosure (Item 16)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-token-lifetime-item-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.12 Token lifetime (Item 17)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-required-before-default-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Required before default-ON
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-not-blocking-merge-to-default-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. NOT blocking merge to default-OFF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0265-owasp-jwt-security-checklist-review-cycle-263">ADR-0265: OWASP JWT Security Checklist Review (cycle 263)<a class="headerlink" href="#adr-0265-owasp-jwt-security-checklist-review-cycle-263" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status</strong>: REVIEW — required before Phase 1+2 can be merged to default-ON.
+<strong>Method</strong>: Direct mapping of MobileJwtVerifier implementation against
+<a href="https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html">OWASP JSON Web Token Cheat Sheet</a>.
+<strong>Scope</strong>: Mobile JWT path (<code>core/auth/mobile_jwt.py</code> + <code>mobile_jwt_revocation.py</code>).</p>
+</blockquote>
+<h2 id="0-tldr">0. TL;DR<a class="headerlink" href="#0-tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>OWASP Item</th>
+<th>Status</th>
+<th>Implementation</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Algorithm verification</td>
+<td>✅</td>
+<td>JwtBackend whitelist (RS256/HS256)</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>2. Reject "alg: none"</td>
+<td>✅</td>
+<td>JwtBackend rejects unknown algs</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>3. Signature verification</td>
+<td>✅</td>
+<td>joserfc library via JwtBackend</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>4. Token expiration (exp)</td>
+<td>✅</td>
+<td>JwtBackend.decode validates</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>5. Not-before (nbf)</td>
+<td>✅</td>
+<td>JwtBackend.decode validates</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>6. Issuer (iss) validation</td>
+<td>✅</td>
+<td>MobileJwtVerifier whitelist check</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>7. Audience (aud) validation</td>
+<td>✅</td>
+<td>MobileJwtVerifier string/list check</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>8. Strong secret/key</td>
+<td>✅</td>
+<td>JwtBackend weak-secret gate (S172 M8.3)</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>9. Token revocation</td>
+<td>✅</td>
+<td>InMemoryRevocationStore + Protocol</td>
+<td>Phase 2 cycle 262</td>
+</tr>
+<tr>
+<td>10. Rate limiting</td>
+<td>✅</td>
+<td>DeviceRateLimiter (per-device)</td>
+<td>Phase 2 cycle 262</td>
+</tr>
+<tr>
+<td>11. Token sidejacking (fingerprint)</td>
+<td>⚠️ DEFERRED</td>
+<td>Not implemented</td>
+<td>Phase 4 (S47+)</td>
+</tr>
+<tr>
+<td>12. Token storage on client</td>
+<td>📋 CLIENT-SIDE</td>
+<td>Out of backend scope</td>
+<td>Mobile team owns</td>
+</tr>
+<tr>
+<td>13. HTTPS only</td>
+<td>📋 INFRA</td>
+<td>Out of backend scope</td>
+<td>Deployment concern</td>
+</tr>
+<tr>
+<td>14. Cross-service token forwarding</td>
+<td>✅</td>
+<td>joserfc, not vulnerable by default</td>
+<td>Inherits library default</td>
+</tr>
+<tr>
+<td>15. Brute-force / credential stuffing</td>
+<td>✅</td>
+<td>DeviceRateLimiter + audit log</td>
+<td>Phase 2 cycle 262</td>
+</tr>
+<tr>
+<td>16. Information disclosure in payload</td>
+<td>✅</td>
+<td>Mobile-specific claims (device_id, tenant_id, jti) only</td>
+<td>Phase 1 cycle 261</td>
+</tr>
+<tr>
+<td>17. JWT lifetime short</td>
+<td>📋 POLICY</td>
+<td>Configurable in JwtBackend</td>
+<td>Phase 1 cycle 261 (configurable)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Status</strong>: 14/17 items implemented (82%), 3 deferred to client/infra/Phase 4.</p>
+<h2 id="1-detailed-review-per-owasp-item">1. Detailed review per OWASP item<a class="headerlink" href="#1-detailed-review-per-owasp-item" title="Permanent link">&para;</a></h2>
+<h3 id="11-algorithm-verification-item-1-2">1.1 Algorithm verification (Item 1-2)<a class="headerlink" href="#11-algorithm-verification-item-1-2" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Verify the cryptographic algorithm matches what your application expects."</p>
+<p><strong>Implementation</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># src/backend/core/auth/jwt_backend.py:51-66</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">algorithms</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"JwtBackend: algorithms не может быть пустым"</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span> <span class="n">alg</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">algorithms</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">if</span> <span class="n">alg</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SYMMETRIC_ALGS</span> <span class="ow">and</span> <span class="n">alg</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ASYMMETRIC_ALGS</span><span class="p">:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"JwtBackend: неподдерживаемый алгоритм </span><span class="si">{</span><span class="n">alg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Verdict</strong>: ✅ PASS. JwtBackend enforces algorithm whitelist. "alg: none"
+is not in either allowlist.</p>
+<h3 id="12-issuer-audience-validation-item-6-7">1.2 Issuer + Audience validation (Item 6-7)<a class="headerlink" href="#12-issuer-audience-validation-item-6-7" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Always validate iss and aud claims."</p>
+<p><strong>Implementation</strong>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># src/backend/core/auth/mobile_jwt.py:130-158</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_validate_issuer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">claims</span><span class="p">):</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">iss</span> <span class="o">=</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"iss"</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">if</span> <span class="n">iss</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_issuer_whitelist</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="k">raise</span> <span class="n">JwtVerificationError</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">_validate_audience</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">claims</span><span class="p">):</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">aud</span> <span class="o">=</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aud"</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">aud</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">aud_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">aud</span><span class="p">]</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">aud</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">aud_list</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">aud</span><span class="p">]</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="k">raise</span> <span class="n">JwtVerificationError</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_audience</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">aud_list</span><span class="p">:</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        <span class="k">raise</span> <span class="n">JwtVerificationError</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p><strong>Verdict</strong>: ✅ PASS. Handles both string and list forms (per RFC 7519).</p>
+<h3 id="13-strong-secret-item-8">1.3 Strong secret (Item 8)<a class="headerlink" href="#13-strong-secret-item-8" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Use sufficiently long secrets for HS256 (256-bit)."</p>
+<p><strong>Implementation</strong>: <code>_validate_jwt_secret_strength</code> (S172 M8.3 extension).
+Rejects all-same-character + low-entropy secrets.</p>
+<p><strong>Verdict</strong>: ✅ PASS.</p>
+<h3 id="14-token-revocation-item-9">1.4 Token revocation (Item 9)<a class="headerlink" href="#14-token-revocation-item-9" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Implement server-side token revocation."</p>
+<p><strong>Implementation</strong>: <code>InMemoryRevocationStore</code> (Phase 2, cycle 262).
+<code>revoke(jti, expires_at)</code> and <code>is_revoked(jti)</code>. Auto-expires old entries.</p>
+<p><strong>Gaps</strong>:
+- Production requires Redis-backed impl (multi-pod safety)
+- S47 deliverable per ADR-0266 plan</p>
+<p><strong>Verdict</strong>: ✅ PASS (in-memory). Production-grade Redis impl pending S47.</p>
+<h3 id="15-rate-limiting-item-10">1.5 Rate limiting (Item 10)<a class="headerlink" href="#15-rate-limiting-item-10" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Apply rate limiting to authentication endpoints."</p>
+<p><strong>Implementation</strong>: <code>DeviceRateLimiter</code> (Phase 2, cycle 262).
+Per-device sliding-window rate limit.</p>
+<p><strong>Gaps</strong>: Same multi-pod issue as revocation.</p>
+<p><strong>Verdict</strong>: ✅ PASS (in-memory). Production-grade Redis impl pending S47.</p>
+<h3 id="16-token-sidejacking-item-11-deferred">1.6 Token sidejacking (Item 11) — DEFERRED<a class="headerlink" href="#16-token-sidejacking-item-11-deferred" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Consider token fingerprint binding to prevent token theft replay."</p>
+<p>This binds JWT to client fingerprint (e.g., browser fingerprint hash).
+<strong>NOT implemented</strong> — would require client-side cooperation.</p>
+<p><strong>Plan</strong>: Defer to Phase 4 (S47+) or skip if business risk is low.</p>
+<h3 id="17-client-side-storage-item-12-client-side">1.7 Client-side storage (Item 12) — CLIENT-SIDE<a class="headerlink" href="#17-client-side-storage-item-12-client-side" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Don't store JWT in localStorage; use HttpOnly cookies or Keychain (mobile)."</p>
+<p>This is a CLIENT responsibility. Backend cannot enforce.</p>
+<p><strong>Action item</strong>: Document for mobile team. Not blocking merge.</p>
+<h3 id="18-https-only-item-13-infra">1.8 HTTPS only (Item 13) — INFRA<a class="headerlink" href="#18-https-only-item-13-infra" title="Permanent link">&para;</a></h3>
+<p>Deployment concern. Backend serves HTTPS via reverse proxy (k8s ingress).
+Production cluster uses TLS 1.3+ (per <code>deploy/</code> config).</p>
+<h3 id="19-cross-service-forwarding-item-14">1.9 Cross-service forwarding (Item 14)<a class="headerlink" href="#19-cross-service-forwarding-item-14" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Don't pass JWT between services unless necessary."</p>
+<p>Our architecture: JWT verified at edge, downstream services get
+<code>AuthContext</code> (already authenticated). No raw JWT forwarding.</p>
+<p><strong>Verdict</strong>: ✅ PASS (architectural pattern).</p>
+<h3 id="110-brute-force-credential-stuffing-item-15">1.10 Brute-force / credential stuffing (Item 15)<a class="headerlink" href="#110-brute-force-credential-stuffing-item-15" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Apply rate limits and account lockout."</p>
+<p><strong>Implementation</strong>: DeviceRateLimiter + audit log on auth attempts.</p>
+<p><strong>Verdict</strong>: ✅ PASS (per-device, in-memory).</p>
+<h3 id="111-information-disclosure-item-16">1.11 Information disclosure (Item 16)<a class="headerlink" href="#111-information-disclosure-item-16" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Don't put sensitive data in JWT payload (it's not encrypted)."</p>
+<p><strong>Implementation</strong>: Mobile JWT only carries device_id (UUID), tenant_id,
+jti, sub, iss, aud, exp, nbf. NO PII (email, phone, address).</p>
+<p><strong>Verdict</strong>: ✅ PASS.</p>
+<h3 id="112-token-lifetime-item-17">1.12 Token lifetime (Item 17)<a class="headerlink" href="#112-token-lifetime-item-17" title="Permanent link">&para;</a></h3>
+<p>OWASP: "Short-lived access tokens (15-30 min) + longer refresh tokens."</p>
+<p><strong>Implementation</strong>: Configurable in JwtBackend (default 900s = 15 min).
+Refresh tokens: TBD in mobile router Phase 4 (refresh endpoint).</p>
+<p><strong>Verdict</strong>: ⚠️ PARTIAL — access token TTL configurable; refresh token
+strategy not implemented.</p>
+<h2 id="2-required-before-default-on">2. Required before default-ON<a class="headerlink" href="#2-required-before-default-on" title="Permanent link">&para;</a></h2>
+<p>For <code>mobile_jwt_enabled</code> flag to flip from OFF to ON:</p>
+<ol>
+<li>[ ] Redis-backed <code>RevocationStore</code> implementation (S47 W1)</li>
+<li>[ ] Redis-backed <code>DeviceRateLimiter</code> (S47 W1)</li>
+<li>[ ] Integration test: full mobile router → JWT → response flow</li>
+<li>[ ] OWASP checklist sign-off by security team</li>
+<li>[ ] Mobile team confirmation: client-side storage uses Keychain</li>
+<li>[ ] Refresh token strategy + endpoint</li>
+</ol>
+<h2 id="3-not-blocking-merge-to-default-off">3. NOT blocking merge to default-OFF<a class="headerlink" href="#3-not-blocking-merge-to-default-off" title="Permanent link">&para;</a></h2>
+<p>The verifier code can be merged with <code>mobile_jwt_enabled = False</code>
+(default). This provides the foundation for production enablement
+without exposing the JWT path until review complete.</p>
+<h2 id="4-references">4. References<a class="headerlink" href="#4-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>OWASP JWT Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html</li>
+<li><code>src/backend/core/auth/mobile_jwt.py</code> — verifier (cycle 261)</li>
+<li><code>src/backend/core/auth/mobile_jwt_revocation.py</code> — revocation + RL (cycle 262)</li>
+<li>ADR-0262 — mobile JWT epic</li>
+<li>ADR-0264 — Sprint 46 plan + Phase 1</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

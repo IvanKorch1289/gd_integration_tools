@@ -1,0 +1,2486 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Production Readiness — CURRENT (canonical) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#production-readiness-current-canonical" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Production Readiness — CURRENT (canonical)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#verdict-not-production-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdict: NOT production-ready
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-by-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status by area
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-fixed-in-this-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was fixed in this cycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What was fixed in this cycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#found-by-actually-running-the-application-e91fb91fe-2a347ee70" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Found by actually running the application (e91fb91fe … 2a347ee70)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#found-by-running-the-failing-tests-and-reading-what-they-assert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Found by running the failing tests and reading what they assert
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-fastmcp-exposed-a-test-that-was-green-for-the-wrong-reason" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing fastmcp exposed a test that was green for the wrong reason
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-open-defects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known open defects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurement-notes-and-staleness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurement notes and staleness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-current-audit-additions-drift-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-CURRENT audit additions (drift signal)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Post-CURRENT audit additions (drift signal)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-hardening-4-critical-closures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security hardening (4 CRITICAL closures)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mypy-typing-waves-m1m6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mypy typing waves (M1–M6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#middleware-rpa-stabilization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Middleware &amp; RPA stabilization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI / LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefile-ci-plumbing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Makefile / CI plumbing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependabot-wave-2026-10-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependabot wave 2026-10-15
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-docs-drift-closure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit / docs drift closure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-refresh-this-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to refresh this document
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="production-readiness-current-canonical">Production Readiness — CURRENT (canonical)<a class="headerlink" href="#production-readiness-current-canonical" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>This is the canonical current-status document for the repository.</strong>
+Generated 2026-09-28, last updated for SHA <code>98698dd51</code>.
+It supersedes every earlier readiness snapshot.</p>
+<ul>
+<li>Predecessor snapshots (kept as historical records, <strong>do not read as current</strong>):
+  <a href="../PRODUCTION_READINESS/"><code>PRODUCTION_READINESS.md</code></a> (snapshot 2026-09-01),
+  <a href="../PRODUCTION_READINESS_FINAL/"><code>PRODUCTION_READINESS_FINAL.md</code></a> (snapshot 2026-09-02).</li>
+<li>Per-SHA machine evidence lives in <code>artifacts/release/&lt;sha&gt;/EVIDENCE.md</code>.</li>
+<li><code>.audit/last_run.json</code> mirrors the machine-readable status of this file.</li>
+</ul>
+<p><strong>Rule:</strong> a PASS here applies <strong>only</strong> to the SHA named in the table. It is
+never carried forward to another commit.</p>
+</blockquote>
+<hr />
+<h2 id="verdict-not-production-ready">Verdict: NOT production-ready<a class="headerlink" href="#verdict-not-production-ready" title="Permanent link">&para;</a></h2>
+<p>Blocking items, in priority order:</p>
+<ol>
+<li><strong>Every gzip response was silently dropped.</strong> The GZip middleware rebuilt
+   <code>http.response.start</code> with <code>str</code> headers, which ASGI forbids; uvicorn raised
+   <code>TypeError: cannot use a bytes pattern on a string-like object</code> and closed
+   the connection <strong>with no response</strong>. Any body over 500 bytes, to any client
+   offering gzip — that is, to every browser. Fixed in <code>2a347ee70</code>.</li>
+<li><strong><code>/docs</code> and <code>/redoc</code> returned HTTP 200 with an empty page.</strong> The project
+   <code>Content-Security-Policy</code> (<code>default-src 'self'</code>) was applied to the
+   documentation routes, which load their assets from a CDN and run inline
+   scripts. This is why nobody noticed the missing <code>securitySchemes</code>: the page
+   could not be opened at all. Fixed in <code>2a347ee70</code>.</li>
+<li><strong>Swagger UI shows 14 of 443 operations and 3 of 92 tags.</strong> Diagnosed: Swagger
+   UI 5 stops rendering silently past ~72 operations. Reproduced on a static
+   file server with no application and no CSP, so it is a third-party limit, not
+   a defect here — and not a regression from the CSP/gzip fixes, which moved
+   <code>/docs</code> from 0 rendered operations to 14. <code>/redoc</code> renders the full
+   specification and is the working browser view.</li>
+<li><strong>Coverage passes, but only for the subset that can run here</strong> — 75.22%
+   over unit segments (90988 / 120968), gate exit 0. The env-tier directories
+   needing Docker/live servers are excluded, so no whole-tree figure exists
+   yet. The old ~52% number was whole-<code>tests/unit</code> and is not comparable.</li>
+<li><strong>The test suite is not isolation-safe</strong> — the gRPC cluster (<code>9227f6ded</code>)
+   and the frontend cluster (<code>3e1ff82ed</code>) are both fixed, but no whole-tree
+   run has been completed on this machine, so no "suite is green" claim is
+   possible yet.</li>
+<li><strong><code>make ci</code> never runs the tests.</strong> It ends at <code>test-collection-check</code>, which
+   calls <code>pytest --co</code>. Exit 0 means "tests import", not "tests pass".</li>
+<li><strong>No release artifact for this SHA</strong> — no container image, no SBOM, no
+   signature.</li>
+<li><strong>Tooling suite is red</strong> — 10 failures in <code>tests/unit/tools/</code> that reproduce
+   on a clean worktree.</li>
+<li><strong>Per-operation auth is only probed on 10 of 443 endpoints.</strong> The spec now
+   declares the contract for all of them, but the runtime behaviour was
+   verified on 10 paths, not 443.</li>
+</ol>
+<p>Every defect above that is marked <em>fixed</em> was found by <strong>running the
+application</strong>, not by the test suite: the traceback loss, the corrupted
+<code>timestamp</code> field, the step-up token corruption, the missing auth description
+in the OpenAPI spec, the dropped gzip responses and the blanked documentation
+pages. Static analysis and <code>curl</code> without <code>Accept-Encoding</code> saw none of them.</p>
+<hr />
+<h2 id="status-by-area">Status by area<a class="headerlink" href="#status-by-area" title="Permanent link">&para;</a></h2>
+<p>Statuses: <code>PASS</code> / <code>FAIL</code> / <code>ENV_FAILURE</code> / <code>TOOL_FAILURE</code> / <code>NOT_VERIFIED</code>.
+<code>ENV_FAILURE</code> means the environment prevented the check, <strong>not</strong> that the code is
+wrong; an incomplete environment is never reported as <code>PASS</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byte-compile <code>src/backend</code></td>
+<td>PASS</td>
+<td><code>compileall</code> exit 0</td>
+</tr>
+<tr>
+<td>Docstrings</td>
+<td>PASS</td>
+<td><code>check_docstrings.py</code> exit 0, 0 missing</td>
+</tr>
+<tr>
+<td>Architecture layers (backend)</td>
+<td>PASS with debt</td>
+<td><code>check_layers.py</code>: <strong>0 new</strong>, 22 legacy</td>
+</tr>
+<tr>
+<td>Architecture layers (frontend)</td>
+<td><strong>PASS</strong></td>
+<td>Closed at <code>0f36b7e9e</code>. No frontend file imports a non-facade backend module: the last 6 <code>src.backend.services</code> imports moved to <code>src.backend.core.frontend_facade</code> (which already exported every symbol used, so it was an import rewrite, not new API), 8 <code>registry_explorer</code> / <code>cost_attribution</code> symbols were re-exported through that facade, and <code>core.interfaces.import_gateway</code> was replaced by the facade's existing re-export. The two ratchet files go 5 failed → <strong>17 passed</strong>; <code>tests/unit/frontend</code> + <code>tests/unit/extensions</code> = 520 passed, 6 skipped. One case needed judgement: the "Операционные затраты" help snippet taught backend authors a backend import path, so rather than repointing it at a <em>frontend</em> facade, <code>track_cost</code> / <code>ResourceType</code> are now really exported from <code>core.api</code> and the example refers to that — true advice rather than a silenced string</td>
+</tr>
+<tr>
+<td>Privacy lifecycle gate</td>
+<td>PASS</td>
+<td><code>check_privacy_lifecycle.py --strict</code> exit 0, 5/5 backends have executing contract tests</td>
+</tr>
+<tr>
+<td>Scheduler catchup wiring (W0)</td>
+<td><strong>PASS</strong></td>
+<td>all 5 W0 items verified at <code>12ead1617</code>: <code>add_job</code> present, <code>catchup*</code> keyword-only and never passed to APScheduler, <code>await materialize_window</code>, real executor via <code>run_pending</code>, facade integration against a real <code>AsyncIOScheduler</code> + SQLite. 147 tests pass. P3-13 closed by <code>test_pending_tick_executes_executor</code>, which asserts a real pending tick ran and fails with "P3-13 НЕ закрыт" otherwise</td>
+</tr>
+<tr>
+<td>Scheduler backend contract</td>
+<td><strong>FAIL</strong></td>
+<td><code>TemporalSchedulerBackend</code> declares <code>schedule_cron</code> / <code>schedule_oneshot</code> / <code>cancel</code> / <code>list_jobs</code> as <code>async</code> while <code>SchedulerBackend</code> declares them sync. The <code>isinstance</code> conformance test cannot detect it (<code>@runtime_checkable</code> checks names only, not signatures). With <code>scheduler_backend="temporal"</code>, <code>remove_job</code> discards an un-awaited coroutine and never cancels. Latent on the default <code>apscheduler</code> path. See the known-defects entry</td>
+</tr>
+<tr>
+<td>Deferred scheduling bypasses the configured backend</td>
+<td><strong>FAIL (silent)</strong></td>
+<td><code>deferred_mixin.py:142,161</code> calls <code>scheduler_manager.scheduler.add_job(...)</code> directly. <code>SchedulerManager</code> is documented as managing an <strong>APScheduler</strong> instance and hardcodes <code>AsyncIOScheduler</code> (<code>scheduler_manager.py:19,56</code>) — it never consults <code>scheduler_backend</code>. Consequence: with <code>scheduler_backend="temporal"</code>, deferred invocations are still scheduled on the local in-process APScheduler, so Temporal is silently bypassed for exactly the workload that most needs durable, distributed scheduling. The sanctioned path exists and is unused: <code>SchedulerBackend.schedule_oneshot</code> is implemented by <strong>both</strong> backends and called by <strong>no</strong> service. <code>SchedulerFacade</code> has <code>_get_backend()</code> (prefers DI-injected backend) but no <code>schedule_oneshot</code> passthrough, so routing deferred work through the backend needs a facade method plus updates to the 3 <code>test_invoker.py</code> tests that pin the current form. Not changed here: it alters scheduling behaviour, so it is a product decision</td>
+</tr>
+<tr>
+<td>Optional-tenant gate</td>
+<td>PASS</td>
+<td><code>check_no_new_optional_tenant.py --strict</code> exit 0, 123 baseline = 123 current</td>
+</tr>
+<tr>
+<td>Tenant isolation (static)</td>
+<td>PASS</td>
+<td><code>check_tenant_isolation.py --strict</code> exit 0</td>
+</tr>
+<tr>
+<td>Tenant isolation (runtime)</td>
+<td><strong>FAIL (negative)</strong></td>
+<td>live run at <code>f013e7317</code>: empty/<code>null</code> <code>X-Tenant-Id</code> → 401, no data returned</td>
+</tr>
+<tr>
+<td>Object authorization (classifier)</td>
+<td>PASS</td>
+<td>117 callsites, 0 unknown (<code>classify_object_authorization.py</code> exit 0)</td>
+</tr>
+<tr>
+<td>Object authorization (coverage gate)</td>
+<td><strong>FAIL</strong></td>
+<td><code>check_object_authorization.py</code> prints 2 ❌ — ownership coverage 17/159 (10.7%, threshold 50%) and 127 service <code>.get(id)</code> without tenant filter. The gate is honest only under <code>--strict</code> (exit 1); <code>make check-object-auth</code> and <code>audit-2026-09-22</code> call it <strong>without</strong> <code>--strict</code>, so both report success. The classifier counts <em>classification completeness</em>, the gate measures <em>authorization coverage</em> — they are different properties</td>
+</tr>
+<tr>
+<td>CI composite</td>
+<td><strong>FAIL (not PARTIAL)</strong></td>
+<td>Downgraded from PARTIAL at the first honest end-to-end observation. Both wiring debts are closed at <code>e59534f88</code>: <code>make ci</code> now ends at a real <code>unit-tests</code> step (<code>pytest tests/unit --timeout=120 -n auto --dist loadfile</code>) instead of <code>pytest --co</code>, and before that it executed <strong>715 of 20 780 tests (3.4%)</strong>, only the <code>check-ai-safety</code> subset. The layer gate is wired in (<code>$(MAKE) layers</code>), verified by injecting a real <code>services→dsl</code> violation and watching <code>make ci</code> exit 2 at <code>runtime.mk:5</code>. The composite now <strong>fails, correctly</strong>: <code>make unit-tests</code> exits 1 on the 41 reproducible defects. This is a truthful red, not a regression in the pipeline — the suite was always red, the gate simply never executed it. Measured on <code>54677e6b2</code>: every gate <em>before</em> the test step passes — <code>format-check lint-strict deps-check-strict secrets-check check-waf-coverage-strict check-task-registry check-tenant-isolation layers test-collection-check</code> → <strong>exit 0</strong> (layers 0 new / 22 legacy across 2554 files; optional-tenant 123 = 123, no drift). Pinned by <code>tests/unit/tools/test_ci_runs_layer_gate.py</code> (8 tests, mutation-verified)</td>
+</tr>
+<tr>
+<td>CI time bound</td>
+<td>PARTIAL — not the bound it looks like</td>
+<td>No per-test time bound existed: 12 <code>@pytest.mark.timeout(N)</code> were deliberate no-ops because <code>pytest-timeout</code> was not installed. <code>pytest-timeout&gt;=2.4.0,&lt;2.5.0</code> added at <code>e59534f88</code>; 2.5.0 is <strong>yanked on PyPI</strong> ("accidental breaking change"), and 2.4.0 omits 3.14 from its classifiers, so it was verified empirically on Python 3.14.0 (marker fires with no global flag; all 12 existing markers still pass with timeouts live). <strong>This bounds a hanging <em>test</em>, not the run</strong>: measured at <code>0f36b7e9e</code>, a whole-tree run still hung at 99% for 30+ minutes because its xdist workers were OOM-killed — a worker that dies is not a test that hangs, so the timeout never fires. See the next row</td>
+</tr>
+<tr>
+<td>CI worker sizing</td>
+<td><strong>FAIL — mitigation, not a fix (corrected 2026-09-30)</strong></td>
+<td><code>-n auto</code> is unsafe here: on this 15 GB / 4-core box it starts 4 workers, reaches 99%, then the OOM killer takes them (<strong>247 OOM events in kern.log</strong>), they become zombies, and the xdist controller waits on a dead worker <strong>forever</strong> — the job hangs rather than fails, which is worse in CI. A single app import is only 49 MB, so the pressure is accumulated per-worker test state, not import cost. <code>UNIT_TEST_JOBS ?= 2</code> at <code>a65e7d471</code> was recorded as <code>PASS (after fix)</code>; <strong>that was wrong, and the run on <code>a2bd6f294</code> refutes it</strong>: at <code>-n 2</code> the run again reached 99% and died the same way — <code>journalctl -k</code> shows <code>oom-kill … task=[pytest-xdist r,pid=855390] … anon-rss:6952480kB</code> (<strong>6.6 GB in a single worker</strong>) followed by <code>[gw0] node down: Not properly terminated</code>, and the controller hung. So halving the workers lowers the odds without addressing the cause: memory accumulates <strong>inside one worker</strong> across the whole run. Verified that this is <strong>not</strong> caused by the isolation fixtures added on the same day — a counting import-hook over <code>tests/unit/frontend</code> (451 tests) recorded <code>streamlit</code> imported <strong>1</strong> time and <code>polars</code> <strong>0</strong>, so the new cleanup does not trigger repeated heavy re-imports. Overridable via <code>make unit-tests UNIT_TEST_JOBS=N</code>; the real remedy is segmenting the run so no single worker accumulates gigabytes. Evidence: <code>artifacts/release/0f36b7e9e.../OOM_ROOT_CAUSE.json</code> and <code>artifacts/release/a2bd6f294df8.../OOM_EVIDENCE.txt</code></td>
+</tr>
+<tr>
+<td>Deployment artifacts</td>
+<td>PASS (were broken at HEAD)</td>
+<td><code>ops/compose/docker-compose.light.yml</code> shipped <strong>two unresolved merge-conflict blocks</strong> and did not parse as YAML; <code>runAsUser/Group/fsGroup</code> were <code>1000</code> in <em>both</em> k8s manifests while <code>values.yaml</code> and <code>ops/compose/Dockerfile:61</code> (<code>--uid 10001</code>) say <code>10001</code>. Fixed at <code>6da43abc8</code> to the side the in-file comments and the healthy sibling <code>docker-compose.yml:78-79</code> identify as correct. <code>tests/unit/deploy</code> 36 passed (was 32/1 failed/2 errors); mutation-verified in four directions</td>
+</tr>
+<tr>
+<td>Application starts and serves</td>
+<td>PASS</td>
+<td>live uvicorn, <code>dev_light</code> profile, <code>/health</code> → 200</td>
+</tr>
+<tr>
+<td>Unauthenticated data access</td>
+<td>PASS</td>
+<td>12 endpoints → 401/403, no payload returned</td>
+</tr>
+<tr>
+<td>Login credential enforcement</td>
+<td>PASS</td>
+<td>2 wrong-password probes → 401, identical message (no user enumeration)</td>
+</tr>
+<tr>
+<td>OpenAPI auth declaration</td>
+<td>PASS</td>
+<td>443/443 operations declare <code>security</code>, 4 schemes, 0 unresolved refs, 0 mismatches with the runtime guard (<code>bbadf108a</code>)</td>
+</tr>
+<tr>
+<td>OpenAPI integrity</td>
+<td>PASS</td>
+<td>0 masking artifacts in the served spec (was 16)</td>
+</tr>
+<tr>
+<td>CSP scoping</td>
+<td>PASS</td>
+<td>relaxed only for <code>/docs</code> and <code>/redoc</code>; <code>/openapi.json</code> and API responses keep <code>default-src 'self'</code></td>
+</tr>
+<tr>
+<td>Readiness guards</td>
+<td>PASS</td>
+<td><code>make readiness-check</code> exit 0</td>
+</tr>
+<tr>
+<td>Pre-production</td>
+<td><strong>FLAKY — not a deterministic verdict</strong></td>
+<td><code>make pre-prod-check</code> has produced 25/37 with 1 FAIL and 26/37 with 0 FAILED on one unchanged SHA, observed by an independent verifier and by the owner minutes apart. Cause is check #19 <code>startup-time &lt;3s</code>: the gate looks absolute (3.0s) but with a baseline present the verdict is <code>baseline × 1.30</code> = <strong>2.145s</strong> (<code>tools/checks/startup_time.py:181</code>, baseline 1.65s). 13 standalone measurements span 1.782–2.263s and exceed the limit on 1 of 13 (8%). After <code>08115534f</code> the tally is 27/37, 7 WARN, 3 SKIP. The startup gate is the flake, not the rest of the suite. <strong>Flake addressed at <code>e59534f88</code></strong>: the gate now takes 3 passes and judges the median, budgets unchanged — re-measurement still pending, so the row stays FLAKY until a clean run is observed</td>
+</tr>
+<tr>
+<td>Coverage gate</td>
+<td><strong>PASS (partial)</strong></td>
+<td>75.22% vs 70% threshold, gate exit 0 — measured over unit segments only; env-tier dirs (smoke/rpa/chaos/e2e) excluded because they need Docker/live servers</td>
+</tr>
+<tr>
+<td>Migration chain integrity</td>
+<td>PASS</td>
+<td><code>alembic heads</code> single head, <code>alembic history</code> 25 linear revisions</td>
+</tr>
+<tr>
+<td>Migration apply / rollback</td>
+<td>ENV_FAILURE</td>
+<td><code>alembic upgrade head</code> aborts in config load (<code>redis AuthenticationError</code>); no Redis/Vault here</td>
+</tr>
+<tr>
+<td>Privacy integration (PG/Redis/MinIO/Qdrant/LangMem)</td>
+<td>NOT VERIFIED</td>
+<td>backends not running</td>
+</tr>
+<tr>
+<td>Tooling test suite</td>
+<td><strong>PASS (after the isolation fixes)</strong></td>
+<td><code>tests/unit/tools/</code>: <strong>980 passed, 1 skipped, exit 0</strong> in 5m31s, measured after the fixes in the next row. This row previously read <code>FAIL — 10 failures, all reproduce on a clean HEAD worktree</code>; 6 of those 10 were the aggregator <code>ERROR at setup</code> caused by the <code>--timeout=120</code> regression (see the Unit test isolation row), and the rest were victims of the same <code>sys.modules</code> / closed-<code>TaskRegistry</code> pollution. The remaining 4 were not individually re-triaged in this pass, so this row is promoted on the measured green run rather than on a per-defect attribution</td>
+</tr>
+<tr>
+<td>Unit test suite (per-directory)</td>
+<td><strong>PASS</strong></td>
+<td>at <code>44d7ae4c2</code> every cluster under <code>tests/unit/entrypoints/</code> is green: grpc 66, api 338, mcp 106, middlewares 575, websocket 65, scheduler 15, sse 36, stream 16, webhook 12 (run separately to stay under the RAM ceiling)</td>
+</tr>
+<tr>
+<td>Unit test suite (whole-tree)</td>
+<td><strong>FAIL — first complete number in existence</strong></td>
+<td>Whole-tree run on a frozen SHA via <code>make unit-tests</code> (<code>e59534f88</code>): <strong>19 814 passed / 152 failed / 11 errors / 187 skipped / 49 xfailed / 42 xpassed in 11m56s</strong>, target exit 1. This run completed on a machine that was otherwise idle; under concurrent load the same command hung instead — see the CI worker sizing row, which is why the number is attributed to the idle-machine run rather than treated as unconditional. Replaces the earlier <code>PARTIAL (incomplete run)</code> row, which had no pytest summary at all. Triaged: re-running the affected files <strong>in isolation</strong> yields reproducible defects — the rest is cross-test pollution, not product bugs. The isolated count fell <strong>41 → 25 → 16 → 13 → 0</strong> as stale/wrong gates were corrected and three real defects fixed. Eight were blocking CI on valid code: <code>b7cb2a478</code> (the layer test ran the gate on Python 3.12 and reported 163 unparseable files that are valid 3.14, and pinned a lower bound that failed the build for having <em>too few</em> legacy exceptions — inverting the "may only shrink" law), <code>cb5a9ea38</code> (a lint banned PEP 758, which 3.14 parses as a tuple and which catches every listed type — proven), <code>5471623d1</code> (a nested <code>[plugin]</code> table removed by ADR-0343), <code>b1fbcdfd9</code> (<code>activities[]</code> replaced by <code>steps[]</code>), <code>885c5b5aa</code> (the telegram test passed <em>only</em> when the WAF facade was bypassed), <code>83f7ce8b4</code> (the DLQ test matched a file the provider had left, and its S87 guard was blind to an aliased import), <code>122d2c7c0</code> (Sphinx scaffold test for a tool B2/M10.2 deleted) and <code>d4c5ced5a</code> (doc gate with an empty allowlist under an "accept ALL" comment). One was a genuine product bug: <code>640610627</code>, <code>StructlogLogger.name</code> returned <code>'BoundLoggerLazyProxy'</code> because it probed <code>_logger</code> before the object's own <code>name</code>, and on an unbound lazy proxy <code>_logger</code> is <code>None</code>. Finally <code>0f36b7e9e</code> closed the frontend layer violation, <code>0a26f7509</code> exported <code>BaseExternalAPIClient</code> (without which <code>credit_pipeline</code> could not be imported at all) and allowlisted <code>hitl_service.py</code>, which is structurally identical to four files already in <code>LEGITIMATE_MIXIN_FILES</code></td>
+</tr>
+<tr>
+<td>Unit test isolation</td>
+<td><strong>3 root causes found, all fixed; 2 survivors are known pollution</strong></td>
+<td>Second whole-tree measurement, on <code>c7a1e9cb2</code> with <code>UNIT_TEST_JOBS=2</code> on a <strong>contended</strong> machine: <strong>19 850 passed / 128 failed / 11 errors / 187 skipped / 49 xfailed / 42 xpassed in 11m28s</strong>, exit 1. All <strong>139</strong> unique failing node-ids were then re-run <strong>in isolation</strong>: <strong>129 of 139 did not reproduce</strong>, so the redness was overwhelmingly cross-test pollution, not product defects. Three causes, each proved at runtime: <strong>(1) Permanently closed global <code>TaskRegistry</code>.</strong> <code>shutdown_all()</code> sets <code>_closed = True</code> permanently and <code>get_task_registry()</code> returns the same singleton, so one lifespan/app-shutdown in any test bricked the global for the entire process — 31 cascade failures with <code>RuntimeError: TaskRegistry уже закрыт</code>. The <em>product</em> behaviour is correct and was deliberately left fail-closed: shutdown only runs at process exit (<code>plugins/composition/lifecycle/shutdown.py:245</code>). <code>TaskRegistry.reset_for_tests()</code> <strong>already existed</strong> and does the recovery — what was missing was any call to it, so no product code changed and no ADR is required. <strong>(2) Leaked <code>sys.modules</code> mocks.</strong> Seven frontend test files install bare <code>types.ModuleType</code> stubs for <code>polars</code>/<code>streamlit</code> and never restore them. <code>polars</code> is an <strong>optional <code>dataframes</code> extra, absent by default</strong>, so the stub defeated <code>pytest.importorskip("polars")</code>: the guard saw the mock as a successful import and the test ran against a <code>MagicMock</code> instead of skipping. Proved by ordering — <code>test_converters.py::TestConversionStrategies::test_dict_to_csv</code> <strong>alone → SKIPPED</strong>, the <strong>same test immediately after</strong> <code>test_91_operational_costs_imports.py</code> <strong>→ FAILED</strong>. A second layer was needed: <code>pytest_collectstart</code> cleans only at collection time, and pytest collects <em>every</em> module before running the first test, so mocks installed at test-import or test-call time survive it; the two frontend loaders now install their <code>polars</code> mock at call time, matching what they already did for <code>streamlit</code>. <strong>(3) A regression from <code>e59534f88</code>.</strong> The global <code>--timeout=120</code> killed the aggregator's module-scoped fixture: the subprocess it wraps takes <strong>102 s measured on an idle machine</strong> (15% headroom) and exceeds the limit under the two xdist workers, producing 6 <code>ERROR at setup / Failed: Timeout (&gt;120.0s)</code>. A per-module <code>timeout(660)</code> now matches the subprocess's own 600 s budget; the global bound is unchanged and still catches real hangs. <strong>Effect on the isolated re-run of those same 139 node-ids: 10 failed / 122 passed / 6 errors → 2 failed / 131 passed / 6 skipped / 0 errors.</strong> <code>tests/unit/frontend</code> is unchanged at <strong>451 passed / 6 skipped</strong>, measured before the change as a baseline. The 2 survivors are the known S44 W41 pollution class, not defects: <code>test_p0_2_action_not_in_registry_returns_404</code> and <code>test_populate_from_actions_registry_unavailable</code> both pass standalone. 8 new tests in <code>tests/unit/tools/test_unit_test_isolation_guards.py</code> pin both guards and assert the fail-closed product contract survives; mutation-verified in three directions — dropping <code>autouse</code> from either fixture, or removing <code>polars</code> from the key list, each fails the matching pin. <strong>Scope of that verification:</strong> the confirming whole-tree re-run on <code>a2bd6f294</code> did <strong>not</strong> finish — it OOM-hung at 99% (see the CI worker sizing row). So the isolation fixes are evidenced by the isolated 139-node-id re-run and by the <code>tests/unit/frontend</code> (451/6) and <code>tests/unit/tools</code> (980/1) suites, <strong>not</strong> by a new whole-tree total</td>
+</tr>
+<tr>
+<td>HTTP / cURL matrix</td>
+<td>PASS</td>
+<td><code>artifacts/release/98698dd51.../curl_matrix.txt</code>, 8 groups</td>
+</tr>
+<tr>
+<td>Route inventory</td>
+<td>PASS</td>
+<td>414 paths / 443 operations, from the live <code>openapi.json</code></td>
+</tr>
+<tr>
+<td>gzip / ASGI response validity</td>
+<td>PASS</td>
+<td><code>openapi.json</code> + gzip → 200 / 58 150 B with <code>content-encoding: gzip</code> (was 000 / 0 B)</td>
+</tr>
+<tr>
+<td>Per-operation auth (runtime)</td>
+<td><strong>PARTIAL</strong></td>
+<td>10 endpoints probed → 401/403; the other 433 verified only through the spec</td>
+</tr>
+<tr>
+<td>MCP surface (mount + auth wrap)</td>
+<td>PASS</td>
+<td><code>44d7ae4c2</code>: <code>/mcp</code> mounted in the live app, chain <code>McpAuthMiddleware -&gt; StarletteWithLifespan</code>, inner route <code>/</code> (D-AUDIT-20812). Cluster 106 passed / 0 failed</td>
+</tr>
+<tr>
+<td>MCP protocol round-trip</td>
+<td><strong>NOT VERIFIED</strong></td>
+<td>the outer <code>AuthRequiredMiddleware</code> answers 401 before <code>McpAuthMiddleware</code> runs; an authenticated <code>initialize</code> / <code>tools/list</code> needs an API key this environment cannot mint</td>
+</tr>
+<tr>
+<td>Browser / Playwright</td>
+<td>PASS with caveat</td>
+<td>Playwright run: 7 PASS, 1 PARTIAL, 0 FAIL, zero console errors. <code>/docs</code> loads and Authorize works; <code>/redoc</code> renders all 443 operations. Swagger UI alone renders 14 — third-party limit, diagnosed</td>
+</tr>
+<tr>
+<td>Container image + SBOM</td>
+<td>PASS</td>
+<td><code>make sbom-diff-gate</code> exit 0, "No known vulnerabilities found", <code>RESULT: PASS</code> at <code>e6ad492fe</code> (measured again on <code>abeb41dd5</code>). The gate now regenerates its pip-audit input and rejects a report older than the dependency list, so a stale file can no longer fabricate CVEs</td>
+</tr>
+<tr>
+<td>Signature / cosign</td>
+<td>PARTIAL</td>
+<td><code>cosign verify-blob</code> on the SBOM reported Verified OK for <code>24c02ab06</code>; the mechanism is proven but nothing is signed <strong>in a registry</strong> (no registry :5000 available)</td>
+</tr>
+<tr>
+<td>OWASP ZAP</td>
+<td><strong>PARTIAL</strong></td>
+<td>scan ran against the HEAD app, but the summary "FAIL-NEW 0, WARN-NEW 7, PASS 60" is not reproducible: the raw report has no <code>failNew</code> field, holds 12 alerts (4 Medium/High CSP + SRI) with empty <code>nodes</code>, and no gate in the tree computes that framing. See the measurement note</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Port 8000 in this environment is a container running <code>/app</code>, started
+2026-09-11.</strong> It answers 200 on <code>/health</code> and serves its own <code>openapi.json</code>.
+It is not this SHA. All runtime evidence was taken from a local instance on
+port 8011 started from the working tree.</p>
+</blockquote>
+<hr />
+<h2 id="what-was-fixed-in-this-cycle">What was fixed in this cycle<a class="headerlink" href="#what-was-fixed-in-this-cycle" title="Permanent link">&para;</a></h2>
+<p>Commits <code>f9307dabd</code> … <code>f681c4ed7</code>, each verified with <code>make ci</code> exit 0.</p>
+<ul>
+<li><strong>PostgreSQL erasure actually runs.</strong> It returned <code>FAILED</code> on every call via
+  <code>ModuleNotFoundError</code> on a module that never existed. Two further defects
+  surfaced once it executed: a <strong>cross-tenant leak</strong> (the tenant probe degraded
+  to "unscoped" on any error, deleting other tenants' rows — reproduced at
+  <code>records_affected=2</code>), and an <code>evidence=</code> kwarg the result dataclass does not
+  accept, whose <code>TypeError</code> was reported as <code>FAILED</code>. Empty tenant is now
+  <code>FAILED</code> rather than unscoped.</li>
+<li><strong>Coverage gate was never measuring coverage.</strong> CI invoked a flat CLI that no
+  longer existed after the Typer migration and exited 2 on a usage error. The
+  baseline was <code>0</code>, which disables drop-detection entirely. Both fixed; the gate
+  now reports the true number.</li>
+<li><strong>Optional-tenant gate was false-green by construction.</strong> It keyed findings on
+  the line number, so moving a function produced a false <code>NEW</code> + <code>REMOVED</code> pair;
+  the only way to "fix" it was to rewrite the baseline. Identity is now
+  module + qualified name + argument, with <code>moved</code> / <code>changed</code> / <code>new</code> / <code>removed</code>
+  reported separately, and the gate is actually wired into <code>make ci</code> (it previously
+  had zero callers anywhere).</li>
+<li><strong>Frontend safe-default contract was dead.</strong> Clients caught only builtin
+  exceptions while <code>httpx.ConnectError</code> / <code>HTTPStatusError</code> — the real failure
+  modes for "backend down" and "5xx" — are not builtin subclasses. "Show an empty
+  state instead of crashing" therefore never held.</li>
+<li><strong><code>DSLBuilderService</code> could never be constructed</strong> — <code>NameError</code> on <code>YAMLStore</code>,
+  caused by a PEP 562 module <code>__getattr__</code> proxy that cannot serve bare global
+  lookups inside function bodies.</li>
+<li><strong>6 Streamlit pages</strong> moved to the sanctioned <code>core.frontend_facade</code>; no
+  <code>src.backend.services</code> import remains in any page.</li>
+<li>17 stale tests repaired, including two that had been failing forever and one
+  order-dependent <strong>security-gate</strong> test that passed only sometimes.</li>
+</ul>
+<h3 id="found-by-actually-running-the-application-e91fb91fe-2a347ee70">Found by actually running the application (<code>e91fb91fe</code> … <code>2a347ee70</code>)<a class="headerlink" href="#found-by-actually-running-the-application-e91fb91fe-2a347ee70" title="Permanent link">&para;</a></h3>
+<p>These four were invisible to the test suite and to static gates; each was
+confirmed on a live instance, then fixed with a regression test.</p>
+<ul>
+<li><strong><code>exc_info</code> never attached a traceback</strong> (<code>e91fb91fe</code>). The structlog
+  chain had no <code>format_exc_info</code>, so <code>exc_info=True</code> rendered as
+  <code>{"exc_info": true}</code> with no stack and an empty <code>LogRecord.exc_info</code> —
+  across 116 <code>exc_info</code> and 138 <code>.exception()</code> call sites. Placed before
+  <code>_mask_pii</code>, so tracebacks are PII-scrubbed too.</li>
+<li><strong>Every log timestamp lost its date</strong> (<code>9a1987f49</code>). <code>PHONE</code> matched an
+  ISO-8601 date: <code>2026-09-28T14:39:40Z</code> → <code>&lt;phone&gt;T14:39:40Z</code>. Events could
+  not be ordered by day. A narrow lookahead excludes only <code>19xx</code>/<code>20xx</code>
+  dates, with a trailing guard that keeps masking fail-closed.</li>
+<li><strong><code>DataMaskingMiddleware</code> kept private copies of the PII patterns</strong>,
+  bypassing the declared single source of truth (<code>32ef4f246</code>). The copy had
+  drifted, so <code>/ready</code> answered <code>"timestamp":"+***0928T15:12:46.355395+00:00"</code>.</li>
+<li>
+<p><strong>Step-up tokens were returned to the client corrupted</strong> (<code>f013e7317</code>).
+  <code>PIIMaskingResponseMiddleware</code> excluded only <code>/api/v1/auth/login</code>; the
+  phone pattern ate digit runs inside the hex signature, so login answered
+  401 for a token it had just issued. Measured <strong>8 of 40</strong> corrupt before
+  the fix, <strong>0 of 40</strong> after.</p>
+</li>
+<li>
+<p><strong>The OpenAPI spec described no authentication at all</strong> (<code>bbadf108a</code>).
+  <code>components.securitySchemes</code> was empty and none of the 443 operations
+  carried a <code>security</code> field, because the guard lives in pure-ASGI
+  middleware that FastAPI does not emit. Swagger had no Authorize button,
+  "Try it out" could not pass a token, and generated clients shipped
+  without auth. The spec now declares the four credential schemes taken from
+  the same verifiers <code>verify_request</code> uses, and derives the public flag from
+  <code>is_path_public</code> — the same source the runtime guard uses. Measured on the
+  live service: <strong>443/443</strong> operations annotated, 0 unresolved references,
+  <strong>0 mismatches</strong> with the guard.</p>
+</li>
+<li><strong>The published spec was silently corrupted in 16 places.</strong> Both response
+  maskers were rewriting field descriptions and summaries to <code>***</code>:
+  <code>Семантический поиск</code> → <code>*** поиск</code> (<code>_RU_SURNAMES</code> treats any Russian word
+  ending in <code>-ский</code> as a surname), a phone example in a description → <code>***</code>,
+  and the description of a field named <code>token</code> → <code>***</code> (masking by key name).
+  The spec is built from source annotations and carries no runtime or tenant
+  data — all 414 paths are static and DSL route definitions never reach
+  OpenAPI — so masking it bought no privacy and only destroyed the contract.
+  <code>/openapi.json</code>, <code>/docs</code>, <code>/redoc</code> and <code>/docs/oauth2-redirect</code> are now
+  exempt. <strong>16 artifacts → 0</strong> on the live service.</li>
+</ul>
+<p><code>_RU_SURNAMES</code> is deliberately <strong>not</strong> narrowed: narrowing it would weaken
+  the privacy surface. The new scheme descriptions are worded to avoid the
+  false positive, and two tests pin that.</p>
+<ul>
+<li><strong>Every gzip response was dropped with no reply</strong> (<code>2a347ee70</code>). The GZip
+  middleware rebuilt <code>http.response.start</code> from <code>MutableHeaders.items()</code>, which
+  yields <code>(str, str)</code>, while ASGI requires <code>(bytes, bytes)</code>. Uvicorn raised
+  <code>TypeError: cannot use a bytes pattern on a string-like object</code> and closed the
+  connection without a response. Reproduced with plain curl:
+  <code>GET /openapi.json</code> with <code>Accept-Encoding: gzip</code> → <strong>HTTP 000, 0 bytes</strong>;
+  without gzip → 200 / 494 406 bytes. After the fix → 200 / 58 150 bytes with
+  <code>content-encoding: gzip</code>. Any body over 500 bytes was affected, to any client
+  offering gzip — that is, to every browser.</li>
+<li><strong><code>/docs</code> and <code>/redoc</code> served an empty page under HTTP 200</strong> (<code>2a347ee70</code>).
+  The project CSP (<code>default-src 'self'</code>) was applied to the documentation
+  routes, which load assets from a CDN and run inline scripts. The console
+  showed five blocked loads. This is the reason the missing <code>securitySchemes</code>
+  went unnoticed for so long: the page could not be opened. The relaxation is
+  scoped to <code>/docs</code> and <code>/redoc</code> only; <code>/openapi.json</code> and every API response
+  keep <code>default-src 'self'</code>.</li>
+</ul>
+<p>Browser verification on this SHA: <code>/docs</code> 200, Authorize button present and
+selectable, <code>/redoc</code> renders the security contract, <strong>zero console errors</strong>.
+Screenshots and the machine-readable report are in <code>artifacts/e2e/</code>.</p>
+<h3 id="found-by-running-the-failing-tests-and-reading-what-they-assert">Found by running the failing tests and reading what they assert<a class="headerlink" href="#found-by-running-the-failing-tests-and-reading-what-they-assert" title="Permanent link">&para;</a></h3>
+<p><code>422b012b3</code>, <code>3fa6cd206</code>. Eleven failures across three files, and in every one
+the <strong>production code was correct</strong> — the tests still asserted contracts that
+had been deliberately replaced.</p>
+<ul>
+<li><code>_FakeMcp.http_app()</code> took no kwargs, but the code calls
+  <code>candidate(stateless_http=True, path="/")</code> (D-AUDIT-20812, a real
+  Starlette <code>Mount</code> 404 fix). The <code>TypeError</code> was swallowed by a broad
+  <code>except</code> and surfaced as a <code>RuntimeError</code> that looked like a FastMCP
+  problem. The real signature was checked against vendor docs, not guessed.</li>
+<li>A test patched private <code>_verify_api_key</code>/<code>_verify_jwt</code> after S93 W3 had
+  moved the middleware to the public <code>verify_request()</code>.</li>
+<li><code>mock_row.status</code> was a <code>MagicMock</code> unrelated to the members of the
+  <code>terminal</code> set, so <code>row.status in terminal</code> was always false. With
+  <code>asyncio.sleep</code> mocked, the poll loop <strong>hot-spun for the full 300 s
+  timeout</strong> — that is where the 301.92 s went.</li>
+<li><code>_mount_mcp_http</code> had moved to <code>app_factory</code> and now takes the app as an
+  argument; the tests still called <code>main._mount_mcp_http()</code>.</li>
+<li>Two smoke tests expected 200 from admin routers that the S202 audit fix had
+  put behind <code>require_admin</code>. <strong>The guard was not weakened</strong> — the tests now
+  inject an admin <code>AuthContext</code> through <code>request.state.auth</code>, the same
+  channel production uses — and two negative tests were added that did not
+  exist before, since the guard had no negative coverage.</li>
+</ul>
+<p>Result: MCP cluster <code>8 failed / 305.74 s</code> → <code>4 failed / 1.75 s</code>; combined
+affected set 15 failed → 4. The 87× speedup is itself evidence — it is the
+removed 300 s spin.</p>
+<h3 id="installing-fastmcp-exposed-a-test-that-was-green-for-the-wrong-reason">Installing fastmcp exposed a test that was green for the wrong reason<a class="headerlink" href="#installing-fastmcp-exposed-a-test-that-was-green-for-the-wrong-reason" title="Permanent link">&para;</a></h3>
+<p><code>44d7ae4c2</code>. <code>fastmcp 4.0.3</code> — the version <code>uv.lock</code> pins — is now installed,
+so the MCP cluster is <code>106 passed, 0 failed</code> and <code>/mcp</code> is genuinely mounted
+in the live app (<code>McpAuthMiddleware -&gt; StarletteWithLifespan</code>, inner route
+<code>/</code>).</p>
+<p>Making that library available also let two previously-unrunnable tests execute,
+and one of them was asserting nothing:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">patch</span><span class="p">(</span><span class="s2">"...ai_stack.mcp_settings"</span><span class="p">,</span> <span class="n">side_effect</span><span class="o">=</span><span class="ne">ImportError</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>side_effect</code> fires only when the mock is <strong>called</strong>, and
+<code>from ... import mcp_settings</code> merely binds a name — so no <code>ImportError</code> was
+ever raised. The test was green only because <code>create_mcp_http_app()</code> happened
+to fail for an unrelated reason and a broad <code>except</code> skipped the mount. It now
+uses <code>patch.dict("sys.modules", {..., None})</code>, which makes the import really
+raise.</p>
+<p>The lesson generalises: <strong>a test that asserts the right thing can still verify
+nothing</strong>, and this one would have kept passing in CI where fastmcp <em>is</em>
+installed — for the same wrong reason. Green is not the same as checked.</p>
+<hr />
+<h2 id="known-open-defects">Known open defects<a class="headerlink" href="#known-open-defects" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>TemporalSchedulerBackend</code> violates the <code>SchedulerBackend</code> Protocol on 4 of
+  6 methods, and the conformance test cannot see it.</strong> <code>SchedulerBackend</code>
+  (<code>src/backend/core/interfaces/scheduler.py:81</code>) declares <code>schedule_cron</code>,
+  <code>schedule_oneshot</code>, <code>cancel</code> and <code>list_jobs</code> as <strong>sync</strong>, and only <code>start</code> /
+  <code>stop</code> as <code>async</code>. <code>APSchedulerBackend</code> matches that exactly.
+  <code>TemporalSchedulerBackend</code> declares <strong>all six</strong> as <code>async</code>.</li>
+</ul>
+<p>The test that is supposed to catch this —
+  <code>tests/unit/core/interfaces/test_scheduler_protocol.py:162</code>
+  <code>assert isinstance(backend, SchedulerBackend)</code> — passes, because
+  <code>@runtime_checkable</code> protocols verify only that the attribute <em>names</em> exist.
+  They never compare signatures or coroutine-ness. Measured with
+  <code>inspect.iscoroutinefunction</code>:</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>protocol</th>
+<th>APSchedulerBackend</th>
+<th>TemporalSchedulerBackend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td>async</td>
+<td>async</td>
+<td>async</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>async</td>
+<td>async</td>
+<td>async</td>
+</tr>
+<tr>
+<td><code>schedule_cron</code></td>
+<td>sync</td>
+<td>sync</td>
+<td><strong>async</strong></td>
+</tr>
+<tr>
+<td><code>schedule_oneshot</code></td>
+<td>sync</td>
+<td>sync</td>
+<td><strong>async</strong></td>
+</tr>
+<tr>
+<td><code>cancel</code></td>
+<td>sync</td>
+<td>sync</td>
+<td><strong>async</strong></td>
+</tr>
+<tr>
+<td><code>list_jobs</code></td>
+<td>sync</td>
+<td>sync</td>
+<td><strong>async</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Both classes report <code>issubclass(..., SchedulerBackend) is True</code>.</p>
+<p><strong>This is reachable in production.</strong> <code>settings.scheduler.scheduler_backend</code>
+  is <code>Literal["apscheduler", "temporal"]</code> with default <code>apscheduler</code>
+  (<code>src/backend/core/config/features/__init__.py:258</code>). With <code>temporal</code>
+  selected, <code>SchedulerFacade.remove_job</code> calls <code>backend.cancel(job_id)</code>
+  synchronously and discards the result
+  (<code>src/backend/services/scheduler/facade.py:283</code>). Verified at runtime: that
+  call returns a coroutine that is never awaited, so the job is <strong>never
+  cancelled</strong> and the caller receives no error. A silent no-op on a
+  cancellation path, plus a coroutine that is dropped on the floor.</p>
+<p>Two decisions are needed and neither is made here: whether the Protocol
+  should declare the mutating methods <code>async</code> (they are I/O and both real
+  backends already are, for Temporal) or whether the Temporal backend should
+  become sync; and whether <code>remove_job</code> should <code>await</code> defensively. Changing a
+  public contract needs an ADR.</p>
+<p>Mitigating factor, stated plainly: <code>apscheduler</code> is the default and the
+  documented production path, and the config description still calls
+  <code>temporal</code> a stub. So the defect is latent on the default configuration, not
+  firing in the current production path. It is recorded because the switch is
+  a config value, not a code change, and the guard that should catch a bad
+  backend is demonstrably blind.</p>
+<ul>
+<li><strong>Swagger UI renders 14 of 443 operations across 3 of 92 tag sections.</strong>
+  Diagnosed by bisection: the break is between 71 and 72 operations. Ruled out
+  — slow rendering (unchanged after 120 s), truncated download (400 KB and
+  522 KB arrive whole), a specific <code>requestBody</code> (four mutations all still
+  fail), and the application itself (reproduced on a static server with no app
+  and no CSP). Swagger UI 5 limitation; <code>/redoc</code> shows the full spec, so the
+  contract is still browsable.</li>
+<li><strong>Per-operation auth is probed on 10 of 443 endpoints.</strong> The spec states the
+  contract for all of them, but runtime behaviour was only verified on 10 paths.</li>
+<li><strong><code>_RU_SURNAMES</code> false-positives on ordinary Russian adjectives.</strong> Any word
+  ending in <code>-ский</code> / <code>-ова</code> / <code>-ин</code> is masked as a surname, so
+  <code>Семантический</code>, <code>Логистический</code>, <code>Диагностический</code> become <code>***</code> in any
+  Russian text that passes through a response masker. Not narrowed here,
+  because narrowing weakens privacy; it needs a proper design decision.</li>
+<li><strong><code>make ci</code> does not execute tests</strong> — <code>make/pipelines.mk:22</code> ends at
+  <code>test-collection-check</code>, which runs <code>pytest --co</code> only. It also does not run
+  <code>check_layers.py</code>, so a green <code>make ci</code> says nothing about layer compliance;
+  measured at <code>12ead1617</code> the two gates disagreed (layers exit 1, ci exit 0).</li>
+<li><strong><code>check_object_authorization.py</code> is wired without <code>--strict</code>.</strong>
+  <code>make/quality.mk:293</code> (<code>check-object-auth</code>) and <code>make/quality.mk:319</code>
+  (<code>audit-2026-09-22</code>) call the gate in its default mode, which prints the ❌
+  issues and still returns 0. Under <code>--strict</code> the same input returns 1
+  (coverage 17/159 = 10.7%, and 127 service <code>.get(id)</code> without tenant filter).
+  Both are advisory today — the target is not in the <code>ci</code> composite.</li>
+<li><strong><code>DeferredMixin</code> reaches past the backend Protocol into APScheduler.</strong>
+  <code>src/backend/services/execution/invoker/deferred_mixin.py:142</code> and <code>:161</code> call
+  <code>scheduler_manager.scheduler.add_job(...)</code> directly. <code>SchedulerBackend</code>
+  (<code>src/backend/core/interfaces/scheduler.py:118</code>) already declares
+  <code>schedule_oneshot</code>, so the protocol is being bypassed. Three tests in
+  <code>tests/unit/services/execution/test_invoker.py</code> pin the current shape through
+  a <code>_StubScheduler.add_job</code>, so fixing this changes the test contract. Not
+  fixed here: it is a production edit that needs an explicit decision.</li>
+<li><strong>Fixed at <code>88cf0f37d</code> — <code>test_builder_service_proxy.py</code> identity tests.</strong>
+  <code>12ead1617</code> had moved <code>route_registry</code> / <code>YAMLStore</code> behind a string-keyed
+  lazy proxy to keep <code>services → dsl</code> off the layer gate. The gate went green
+  and two tests went red, which is a trade rather than a fix. The proxy was
+  unnecessary: <code>src.backend.core.api.extensions</code> re-exports both symbols and is
+  listed in <code>check_layers.py:136</code> <code>CORE_LAZY_PROXY_EXCEPTIONS</code> as an intentional
+  facade, so importing from there is <code>services → core</code>, which <code>ALLOWED</code> permits
+  outright. Identity is preserved because the facade re-exports the same
+  objects — verified at runtime, <code>route_registry is route_registry</code> and
+  <code>YAMLStore is YAMLStore</code>. <code>tests/unit/services/dsl</code> now 8 passed / 0 failed
+  (was 2 failed), <code>check_layers</code> exit 0, <code>make ci</code> exit 0. The 2 tests in
+  <code>test_builder_service_imports.py</code> remain skipped on purpose: they assert the
+  pre-Sprint-225 import shape.</li>
+<li><code>/api/v1/auth/step-up-request</code> issues a token with no credential check. Not an authz
+  bypass (login still verifies the password) — it is a CSRF/session guard, and the
+  token is not single-use.</li>
+<li><code>DataMaskingMiddleware</code> masks by key name at any depth, so the legitimate
+  <code>deprecations.password</code> field in <code>/api/v1/auth/methods</code> arrives as <code>"***"</code>.</li>
+<li>Logs report <code>environment: 'production'</code> while the <code>dev_light</code> profile sets
+  <code>app.environment: "development"</code>; the line prefix says <code>[development@...]</code>.</li>
+<li>Test isolation, gRPC cluster — <strong>fixed at <code>9227f6ded</code></strong>.
+  <code>test_file_stream.py::_install_protobuf_stubs()</code> installs an empty
+  <code>FileServiceServicer = type("Stub", (), {})</code> at module level, and the servicer
+  imported under it inherits that base permanently: rolling back <code>sys.modules</code>
+  cannot help once the class object exists. The 4 RPCs of <code>files.proto</code>
+  (<code>DeleteFile</code>, <code>DownloadFile</code>, <code>GetFile</code>, <code>UploadFile</code>) and the 1 of
+  <code>invoker.proto</code> (<code>Invoke</code>) were missing from the MRO, so three tests in
+  <em>sibling</em> files failed. Those tests were correct; the stub was wrong.
+  Before <code>3 failed, 63 passed</code> (3 random seeds at HEAD) → after <code>66 passed</code>
+  (5 random seeds), and each of the 7 files also passes standalone.
+  Only the poisoning fixture changed; no assertion was edited.</li>
+<li>Test isolation, frontend cluster — <strong>fixed at <code>3e1ff82ed</code></strong>.
+  <code>test_components.py</code> installed <code>streamlit</code> and <code>pandas</code> mocks at module
+  level, i.e. during collection, and never restored them. Two leaks followed:
+  <code>sys.modules</code> stayed poisoned (so <code>api_clients/cached.py</code> died on
+  <code>@st.cache_data(...)</code> with <code>AttributeError</code>), and <code>components</code> itself was
+  cached against the mock. Both are now scoped by a fixture.
+  Cluster <code>tests/unit/frontend</code>: <strong>23 failed → 5</strong>. The remaining 5 are
+  layer-boundary ratchets, left failing deliberately — see below.
+  This corrects an earlier note here: the cluster failed in isolation too,
+  not only in combined runs.</li>
+<li>~~<code>tests/unit/entrypoints/mcp</code> failures~~ — <strong>resolved at <code>44d7ae4c2</code></strong>.
+  The four remaining failures were <code>ImportError: fastmcp is not installed</code>;
+  <code>fastmcp 4.0.3</code> (the version <code>uv.lock</code> pins) is now installed and the
+  cluster is <code>106 passed, 1 xfailed, 0 failed</code>. <code>/mcp</code> is now genuinely
+  mounted — verified in the live app as
+  <code>McpAuthMiddleware -&gt; StarletteWithLifespan</code> with inner route <code>/</code>, which is
+  the D-AUDIT-20812 contract. A full authenticated JSON-RPC round-trip is
+  still <strong>NOT VERIFIED</strong>: the outer <code>AuthRequiredMiddleware</code> returns 401
+  before <code>McpAuthMiddleware</code> runs, and completing it needs an API key that
+  this environment cannot mint.</li>
+<li>10 tooling-test failures (audit-deprecation ×4, SBOM ×2, scaffold, routebuilder
+  MRO, codemod idempotency, plugin scaffold) — all reproduce at clean <code>HEAD</code>.</li>
+<li>123 optional <code>tenant_id</code> contracts remain tracked, not removed.</li>
+<li>22 legacy layer exceptions in the backend allowlist.</li>
+</ul>
+<hr />
+<h2 id="measurement-notes-and-staleness">Measurement notes and staleness<a class="headerlink" href="#measurement-notes-and-staleness" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>OWASP ZAP: the "FAIL-NEW 0, PASS 60" summary is not reproducible from the
+  report it cites. Status: PARTIAL, not VERIFIED.</strong>
+  <code>wave_evidence.json</code> at <code>c066786fb</code> records
+  <code>zap_baseline.verdict = "PASS: FAIL-NEW 0, WARN-NEW 7 (hardening-заголовки:
+  COEP и пр.), PASS 60"</code> and points at <code>zap/zap_report.json</code> +
+  <code>zap_report.html</code>. Reading the raw report instead of the summary:</li>
+<li>it has <strong>no</strong> <code>failNew</code> field, and no gate in <code>tools/</code> or <code>make/</code> computes
+    one, so the "FAIL-NEW" framing has no producing code in the tree;</li>
+<li>it contains <strong>12 alerts</strong>, not 60 — 4 with <code>riskcode "2"</code>
+    (<code>Medium (High)</code>), 4 with <code>"1"</code> (Low), 4 with <code>"0"</code> (Informational);</li>
+<li>the 4 Medium/High ones are CSP (<code>script-src unsafe-inline</code>,
+    <code>style-src unsafe-inline</code>, <code>Failure to Define Directive with No Fallback</code>)
+    and <code>Sub Resource Integrity Attribute Missing</code>;</li>
+<li>every alert's <code>nodes</code> list is <strong>empty</strong>, so no alert can be attributed to a
+    URL and none can be diffed against a baseline. A baseline comparison
+    cannot be reconstructed from this artifact.</li>
+</ul>
+<p>The CSP findings are plausibly the documented <code>/docs</code> + <code>/redoc</code> relaxation
+  (see the CSP row above) rather than new defects, but "plausibly" is not
+  evidence and this audit does not claim otherwise. What the artifact
+  supports is: a scan ran against the HEAD app on :8081, and 12 alerts were
+  recorded. The counts in the summary are not reproducible.</p>
+<ul>
+<li><strong>Coverage: 75.22% over the runnable subset, NOT over the whole tree.</strong></li>
+<li>The ~52% figures below were whole-<code>tests/unit</code> numbers. A segmented run at
+    <code>b5d5ed9f3</code> (56 segments, <code>--cov-append</code>, then <code>coverage combine</code> and
+    <code>xml</code>) reports <code>lines-covered="90988" lines-valid="120968"
+    line-rate="0.7522"</code> — the canonical gate passes at exit 0.</li>
+<li><strong>The caveat is material and is recorded in the artifact itself:</strong> the
+    env-tier directories that need Docker / live servers (top-level <code>smoke</code>,
+    <code>rpa</code>, <code>chaos</code>, <code>e2e</code>) did not take part, because they cannot run here.
+    So 75.22% answers "how much of what can run, is covered", not "how much of
+    the repository is covered". A whole-tree number is still not available.</li>
+<li>Historical whole-tree figures, for comparison:
+    <code>52.25%</code> — full run on <code>tests/unit</code> at <code>cee4c33e5</code> (62374 / 119376 lines);
+    <code>51.89%</code> — a later run, combined. The 0.36 p.p. spread means the ~52%
+    figure is stable, not a one-off.</li>
+</ul>
+<p><strong>Correction of an earlier claim in this document.</strong> The aborted runs were
+  previously attributed to a repository defect ("pytest aborts in
+  <code>pytest_sessionfinish</code> with <code>OSError: cannot send (already closed?)</code>").
+  The kernel log shows the real cause:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kernel: Out of memory: Killed process 2155624 ([pytest-xdist r)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        total-vm:10125828kB, anon-rss:6449748kB
+</span></code></pre></div>
+<p>Each xdist worker accumulates <strong>~6 GB</strong> of coverage data on a 15 GB machine.
+  It reproduced identically at <code>-n auto</code> (10 workers on 4 CPUs) and at <code>-n 4</code>.
+  This is an <strong>environment limit, not a code defect</strong>. To get a clean number,
+  split the run per top-level package and combine, so no single worker exceeds
+  available RAM. Not done — so no clean single-run figure is quoted here.
+- <code>make pre-prod-check</code> figures come from <code>cee4c33e5</code>, before the frontend and
+  test fixes. Its coverage check additionally now reports "coverage.xml not
+  found" rather than a number, because the file is a build artifact that the
+  failed re-measurement removed.
+- <code>make readiness-check</code> was last run at <code>cee4c33e5</code>.
+- <strong>SBOM gate: verdict and exit code disagreed.</strong> <code>_format_report()</code> took a
+  <code>new_cves</code> argument and never used it, so a CVE-only failure printed
+  <code>RESULT: PASS</code> while <code>main()</code> returned 1. Fixed at <code>15479d1c9</code>; the mask was
+  hiding 6 CVE/advisory IDs absent from the 2026-09-14 baseline
+  (CVE-2026-61632, CVE-2026-67422, GHSA-9xwg-3r6f-jcx2, GHSA-gm37-52c6-37mw,
+  PYSEC-2026-3609, PYSEC-2026-3654). <strong>Correction after triage:</strong> those are
+  <strong>2 vulnerabilities, not 6</strong> — <code>_extract_vuln_ids</code> adds each advisory's
+  aliases, so every finding is counted as PYSEC + GHSA + CVE.</p>
+<p>Both are in <code>pymdown-extensions 10.21.3</code>, which is pinned in <code>uv.lock</code>:</p>
+<table>
+<thead>
+<tr>
+<th>advisory</th>
+<th>aliases</th>
+<th>fix</th>
+<th>class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PYSEC-2026-3609</td>
+<td>CVE-2026-61632, GHSA-9xwg-3r6f-jcx2</td>
+<td>11.0.0</td>
+<td>path traversal in <code>pymdownx/b64.py</code> — reads image-extension files outside <code>base_path</code> (targeted file read, not arbitrary read)</td>
+</tr>
+<tr>
+<td>PYSEC-2026-3654</td>
+<td>CVE-2026-67422, GHSA-gm37-52c6-37mw</td>
+<td>11.0.1</td>
+<td>ReDoS / CWE-1333 in four inline processors, reachable in the <strong>default</strong> configuration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not live in this environment:</strong> <code>pymdown-extensions</code> is not installed
+  (<code>PackageNotFoundError</code>), and <code>mkdocs-material</code> / <code>mkdocstrings</code> /
+  <code>markdown</code> are absent too, so a fresh <code>pip-audit</code> correctly reports "No
+  known vulnerabilities found". The 6 IDs came from the stale
+  <code>dist/pip-audit.json</code> of 2026-09-22.</p>
+<p><strong>The blocker is ours.</strong> <code>pyproject.toml:519</code> declares
+  <code>pymdown-extensions&gt;=10.7.0,&lt;11.0.0</code> in the <code>docs</code> extra, and that cap
+  excludes both fixes (11.0.0 and 11.0.1). <code>mkdocs-material</code> itself pins no
+  upper bound, so the cap is removable. Anyone installing <code>[docs]</code> today gets
+  the vulnerable version with no in-range upgrade.</p>
+<p>Re-measured at <code>3bc8a25f5</code>: <code>make sbom-diff-gate</code> exits <strong>1</strong> and prints
+  <code>RESULT: FAIL (new CVEs vs baseline)</code> — the verdict and the exit code agree,
+  so the <code>15479d1c9</code> fix holds. <code>dist/pip-audit.json</code> attributes both PYSEC IDs
+  to <code>pymdown-extensions 10.21.3</code> and nothing else. <code>import pymdownx</code> fails in
+  both the system interpreter and the <code>uv</code> venv (364 packages, none of them
+  mkdocs/pymdown), confirming the <code>[docs]</code> extra is not installed and the
+  exposure is docs-tooling only, not a runtime dependency.</p>
+<ul>
+<li>
+<p><strong>The FAIL above was a stale-input artifact, not a real finding. The gate has
+  no staleness check.</strong> <code>make/security.mk:89</code> regenerates the audit report only
+  when it is <em>missing</em>:</p>
+<p>@test -f dist/pip-audit.json || $(UV_RUN) pip-audit --format json …</p>
+</li>
+</ul>
+<p>A file that exists but predates the current environment is never refreshed, so
+  <code>sbom_diff_gate.py:330</code> compares a months-old report against the baseline and
+  reports CVEs for packages that are not installed and not in the SBOM.</p>
+<p>Measured at <code>68c0dd68c</code>, same commit, no code change between the two runs:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Content</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dist/pip-audit.json</code> dated 2026-09-22</td>
+<td>374 deps, 4 vuln records, all <code>pymdown-extensions 10.21.3</code></td>
+<td>exit 1, <code>RESULT: FAIL</code></td>
+</tr>
+<tr>
+<td>same file regenerated by <code>pip-audit</code></td>
+<td>361 deps, <strong>0</strong> vulns, "No known vulnerabilities found"</td>
+<td>exit 0, <code>RESULT: PASS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cross-checks that the stale report was the only thing wrong: the freshly
+  generated <code>dist/sbom/sbom.cdx.json</code> (357 components) contains <strong>no</strong>
+  pymdown component; <code>.baselines/sbom.baseline.json</code> (356 components) contains
+  none either; <code>.baselines/pip-audit.baseline.json</code> has 0 vulns; and
+  <code>dist/audit-requirements.txt</code> — regenerated from the live venv — does not list
+  <code>pymdown</code> at all. A fresh scan therefore cannot produce those IDs.</p>
+<p>So the CVE finding recorded above is withdrawn as a <em>current</em> finding. It
+  remains true that <code>pyproject.toml:519</code> caps <code>pymdown-extensions&lt;11.0.0</code> in the
+  <code>[docs]</code> extra, so the risk is real for anyone who installs that extra; it is
+  simply not reachable from this environment's dependency set.</p>
+<p>The defect worth fixing is the gate, not the dependency: a supply-chain gate
+  that reports phantom CVEs from a stale file is as misleading as one that
+  reports <code>PASS</code> while exiting 1. <code>make sbom-diff-gate</code> should regenerate the
+  audit report, or refuse to run when its input is older than the SBOM.
+- <strong><code>sbom-diff-gate</code> is not invoked by <code>make ci</code>.</strong> The composite runs
+  format-check, lint-strict, type-check-strict, deps-check-strict,
+  secrets-check, check-waf-coverage-strict, check-ai-safety and
+  check-python3-syntax. CLAUDE.md V4 declares SBOM + pip-audit + cosign
+  <em>mandatory</em> CI gates, so this one exists and works but never runs in CI.
+- <strong><code>test_quality_results_aggregator.py</code> is slow, not hung.</strong> An earlier note
+  here called it a hang on the strength of a 90 s per-file cap. Re-measured
+  with an adequate timeout: <code>6 passed in 91.83s</code>, matching its own docstring
+  (~95 s, aggregator runs ~10 gates). The cap was the defect, not the test.
+  Note it <em>writes</em> <code>.audit/quality-results.json</code>, so it must not be run while
+  another agent has uncommitted edits to that file.</p>
+<hr />
+<h2 id="post-current-audit-additions-drift-signal">Post-CURRENT audit additions (drift signal)<a class="headerlink" href="#post-current-audit-additions-drift-signal" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>This section was added on 2026-10-19 by REVIEW.md (commit <code>9cae22f7c</code>)
+appended-section sweep).</strong> The SHA baseline for "what was true on Sep 28" is
+<code>98698dd51</code>; this doc was frozen at that commit. The items below were
+merged between <code>98698dd51</code> and <code>ebf5610f7</code> (HEAD at time of audit). They
+do NOT yet feed into the §"Known open defects" or §"Status by area"
+blocks; that's a separate ratcheting pass. The purpose here is to
+prevent stakeholders from reading "not production-ready" and missing
+the operational drift that has materially changed since.</p>
+</blockquote>
+<h3 id="security-hardening-4-critical-closures">Security hardening (4 CRITICAL closures)<a class="headerlink" href="#security-hardening-4-critical-closures" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>fix(security): D-4 (CRITICAL) — tenant для ownership берётся из AuthContext</code> (<code>5687a1a8d</code>)</strong>: Object-authorization теперь использует AuthContext как source of truth, не <code>X-Tenant-ID</code> header. Закрывает уязвимость auth-bypass.</li>
+<li><strong><code>fix(security): F-D1 (CRITICAL) — привязка tenant и для principal'ов без tenant_id</code> (<code>c894e27cb</code>)</strong>: Tenant isolation работает и для principals без <code>tenant_id</code> claim. <code>f2c100244</code> закрывает F-D1 для ORM/RLS path.</li>
+<li><strong><code>fix(security): F-AP1 (CRITICAL) — SSRF в RPA/browser</code> (<code>7ae5ff346</code>)</strong>: <code>page.goto()</code> guarded против SSRF (browser nav → internal).</li>
+<li><strong><code>fix(security): F-AP2 — WAF-гейт обязан видеть браузерную навигацию</code> (<code>2d9f4323b</code>)</strong>: <code>make check-waf-coverage-strict</code> теперь покрывает browser-automation surface.</li>
+<li><strong>ADR-0347</strong> (<code>ff4d6684c</code>) — граница tenant-изоляции для авто-регистрируемой поверхности.</li>
+</ul>
+<h3 id="mypy-typing-waves-m1m6">Mypy typing waves (M1–M6)<a class="headerlink" href="#mypy-typing-waves-m1m6" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Files</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td><code>dsl/_validate_module_whitelist</code></td>
+<td><code>d2c5a4d75</code></td>
+</tr>
+<tr>
+<td>M2+</td>
+<td><code>services/ai/langgraph_postgres_saver + pydantic_ai provider</code></td>
+<td><code>31ac7ddbf</code></td>
+</tr>
+<tr>
+<td>M2+M3+M4</td>
+<td><code>services/ai/rpa</code> adapters (pydantic_ai + browser_pool)</td>
+<td><code>003e5e6b8</code></td>
+</tr>
+</tbody>
+</table>
+<p>Net effect: ~6 dedicated commits закрыли mypy-typing debt в <code>services/ai/rpa/</code>.</p>
+<h3 id="middleware-rpa-stabilization">Middleware &amp; RPA stabilization<a class="headerlink" href="#middleware-rpa-stabilization" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>fix(rate-limit): default_identifier не роняет 500</code> (<code>e2645f11f</code>)</strong>: <code>RateLimitMiddleware</code> теперь не требует <code>AuthenticationMiddleware</code>.</li>
+<li><strong><code>fix(rpa): browser launch retry через tenacity + cleanup частичного startup</code> (<code>9442e8da6</code>)</strong>: Resilient browser pool initialization.</li>
+<li><strong><code>test(rpa): real-browser integration tests для BrowserPool</code> (<code>943c22470</code>)</strong> + <strong><code>BrowserPool acquire/release lifecycle contract</code></strong> (<code>c8b4593dd</code>).</li>
+<li><strong><code>test(body_hash): 100% coverage для entrypoints/middlewares/_body_hash.py</code></strong> (<code>bdfbe04d3</code>).</li>
+<li><strong><code>test(security): CSP differentiation regression + chromium /docs fix</code></strong> (<code>0e52959d1</code>).</li>
+</ul>
+<h3 id="ai-llm">AI / LLM<a class="headerlink" href="#ai-llm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>fix(ai): P0 LangGraph capability consistency</code></strong> (<code>55489eef0</code>).</li>
+<li><strong><code>fix(agent_sandbox): propagate CheckpointBackendUnavailable through ProcessPool</code></strong> (<code>f81402656</code>).</li>
+<li><strong><code>fix(ai_agent): propagate CheckpointBackendUnavailable through run_agent</code></strong> (<code>2e13ff5a9</code>).</li>
+<li><strong><code>fix(agent_dsl): correct kwargs for build_and_run_agent in langgraph_agent</code></strong> (<code>2d4ce64dd</code>).</li>
+<li><strong><code>fix(nats_jetstream): use event_time/event_id in SourceEvent construction</code></strong> (<code>127d4d011</code>).</li>
+<li><strong><code>test(ai): coverage для usage_meter</code></strong> (<code>008648511</code>).</li>
+</ul>
+<h3 id="makefile-ci-plumbing">Makefile / CI plumbing<a class="headerlink" href="#makefile-ci-plumbing" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>fix(ci): make ci actually runs tests, and CI gets a real time bound</code></strong> (<code>e59534f88</code>): <code>make ci</code> теперь ends at real <code>pytest tests/unit</code> (см. <code>make/pipelines.mk:22-46</code>), не <code>pytest --co</code>. Закрывает wiring debt из §"Known open defects".</li>
+</ul>
+<h3 id="dependabot-wave-2026-10-15">Dependabot wave 2026-10-15<a class="headerlink" href="#dependabot-wave-2026-10-15" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>deps(security): Dependabot 2026-10-15 — fix 31 of 38 CVEs, allowlist 7 (no-fix)</code></strong> (<code>56ecf3c3a</code>):</li>
+<li><strong>G-12 (pymdown-extensions cap)</strong> — closed. CVE-2026-61632 (path traversal) + CVE-2026-67422 (ReDoS) устранены поднятием cap до <code>&gt;=11.0.1,&lt;12.0.0</code>. 19-дневный drift signal между CURRENT (Sep 28) и fix (Oct 15).</li>
+<li><strong><code>test(security): update allowlist contract — 5 active entries from Dependabot 2026-10-15</code></strong> (<code>24c264b54</code>).</li>
+<li>7 CVE остаются в allowlist (no-fix).</li>
+</ul>
+<h3 id="audit-docs-drift-closure">Audit / docs drift closure<a class="headerlink" href="#audit-docs-drift-closure" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>docs(audit): except-Exception audit на critical boundaries (Volна 7)</code></strong> (<code>87b9a397b</code>).</li>
+<li><strong><code>docs(adr): ADR-0347 — граница tenant-изоляции для авто-регистрируемой поверхности</code></strong> (<code>ff4d6684c</code>).</li>
+<li><strong><code>docs(audit): v11 — record 3 post-audit stabilization commits</code></strong> (<code>423252fb5</code>).</li>
+<li><strong><code>docs(audit): артефакты повторного доказательного аудита на 2d9f4323b</code></strong> (<code>dfd4bf510</code>).</li>
+</ul>
+<hr />
+<h2 id="how-to-refresh-this-document">How to refresh this document<a class="headerlink" href="#how-to-refresh-this-document" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Re-measure coverage: <code>uv run pytest tests/unit --cov=src/backend --cov-report=xml</code>.</li>
+<li><code>uv run python tools/check_coverage_gate.py main --coverage-xml coverage.xml --baseline .baselines/coverage.json --threshold 70 --strict</code>.</li>
+<li>Re-run <code>make ci</code>, <code>make readiness-check</code>, <code>make pre-prod-check</code>.</li>
+<li>Write per-SHA evidence to <code>artifacts/release/&lt;sha&gt;/EVIDENCE.md</code>.</li>
+<li>Update this file and <code>.audit/last_run.json</code> <strong>only</strong> with results from that
+   same SHA. Do not copy numbers between commits.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

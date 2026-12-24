@@ -1,0 +1,2412 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Домен A9 — Agents + AI + RAG — Cycle 1 (Independent Audit) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a9-agents-ai-rag-cycle-1-independent-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Домен A9 — Agents + AI + RAG — Cycle 1 (Independent Audit)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Сводка готовности домена
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-p0-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. P0 / P1 находки — таблица
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. P0 / P1 находки — таблица">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-p0-security-critical-data-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 P0 находки (security-critical / data-loss)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-working-tree-carry-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Находки предыдущего цикла, уже закрытые в working tree (CARRY → VERIFIED)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-p1-architectural-completeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 P1 находки (architectural / completeness)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-p2-dead-code-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 P2 находки (dead code / quality)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-p3-replacements-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 P3 находки (replacements / cleanup)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-p4-nice-to-have-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 P4 находки (nice-to-have / ADR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Не проверено (с обоснованием)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Запросы к смежным доменам
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Готовность домена — итоговая оценка
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Готовность домена — итоговая оценка">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Обоснование по 5 категориям
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cap-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Cap rule + итоговый %
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-cycle-1-phase-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Сравнение с cycle-1 phase-1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-machine-readable-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Machine-readable markers (НЕ переводить на английский)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-final-summary-phase-2-summarizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Final summary для Phase 2 summarizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="a9-agents-ai-rag-cycle-1-independent-audit">Домен A9 — Agents + AI + RAG — Cycle 1 (Independent Audit)<a class="headerlink" href="#a9-agents-ai-rag-cycle-1-independent-audit" title="Permanent link">&para;</a></h1>
+<p><strong>Дата:</strong> 2026-08-06
+<strong>Аудитор:</strong> subagent A9 (domain-A9-Agents-AI-RAG)
+<strong>Baseline:</strong> commit <code>b69d6b49bc62918a02e47dc20ab81615fd8500b1</code> (master, dirty working tree)
+<strong>HEAD на момент отчёта:</strong> <code>ca5bff93</code> (cycle-1 P0/P1 фиксы в working tree)
+<strong>Working tree:</strong> <code>M src/backend/core/ai/gateway_pipeline_mixin/policy_mixin.py</code>, <code>M src/backend/services/ai/gateway_adapter.py</code>, <code>M src/backend/infrastructure/cache/rag/embedding_cache.py</code> — cycle-1 T-1.5 + T-3.1 уже применены, я их верифицировал и не считаю «новыми» находками.</p>
+<hr />
+<h2 id="1">1. Сводка готовности домена<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Покрытие проверки по 5 категориям (0–100%):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Категория</th>
+<th>Файлов прочитано полностью</th>
+<th>Coverage</th>
+<th>Готовность</th>
+<th>Обоснование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ф</td>
+<td><strong>Composition-root DI + AIGateway contract</strong></td>
+<td><code>core/ai/gateway/gateway.py</code>, <code>core/ai/gateway/__init__.py</code>, <code>core/ai/gateway_pipeline_mixin/{policy_mixin,input_mixin,output_mixin,observability_mixin,llm_mixin,__init__}.py</code>, <code>core/ai/gateway_orchestrator_mixin.py</code>, <code>core/ai/gateway/orchestrator/enforced_invoke.py</code>, <code>core/ai/gateway_models.py</code>, <code>core/ai/gateway_audit_mixin.py</code> (через enforced_invoke), <code>core/ai/__init__.py</code>, <code>services/ai/gateway_adapter.py</code></td>
+<td>100% scope</td>
+<td><strong>78%</strong></td>
+<td><code>feature_flags.ai_gateway_enforce=True</code> обязателен (S85 W1). Production-wiring guard ловит bare fallback. Не проверены: <code>core/ai/spec.py</code> (S187), <code>core/ai/skill_registry.py</code> (601 LOC), <code>core/ai/context_strategy.py</code> (см. §3).</td>
+</tr>
+<tr>
+<td>П</td>
+<td><strong>Per-feature: Safety, Sandbox, Memory, Cost, Multimodal, PII, Agent Security</strong></td>
+<td><code>core/ai/{workspace_manager,workspace_cleaner,fs_facade,sandbox,sandbox_protocol}.py</code>, <code>core/ai/security/{agent_security,workflow_hooks}.py</code>, <code>core/ai/policy/{spec,resolver,__init__,enforcer/tools_policy}.py</code>, <code>services/ai/{agent_sandbox,agent_memory,hybrid_rag,llm_judge,memory_gateway,ai_graph,langmem_service,embedding_providers}.py</code>, <code>services/ai/costs/{dashboard,alerts,langfuse_reader}.py</code>, <code>services/ai/memory/langmem/{rlm,consolidation,episodic,semantic,procedural,backends}.py</code>, <code>services/ai/rag/multimodal/{pipeline,service,embedders,blip2_captioner,whisper_stt,_tenant,_legacy,protocols,types}.py</code>, <code>services/ai/pii/presidio_analyzer.py</code>, <code>services/ai/{agents_pydantic/adapter,multi_agent/supervisor}.py</code></td>
+<td>~85% scope</td>
+<td><strong>68%</strong></td>
+<td>Sandbox multi-backend (in_process/process_pool/e2b) +130 LOC fail-loud + 3-layer defense. Memory (3-tier episodic/semantic/procedural + RLM boost). Cost dashboard feature-flagged. Не проверены: <code>services/ai/ai_agent/*</code> (5 файлов, ~24 KB), <code>services/ai/agents/*</code> (4 файла), <code>services/ai/ai_providers/*</code> (7 файлов), <code>services/ai/llm/*</code> (5 файлов), <code>services/ai/eval/*</code> (4 файла), <code>services/ai/feedback/*</code> (5 файлов), <code>services/ai/document_parsers/*</code> (6 файлов), <code>services/ai/chunkers/*</code> (3 файла), <code>services/ai/model_registry/*</code> (6 файлов), <code>services/ai/image_generation/litellm_image.py</code> — все в <code>services/ai/</code> (184 файлов всего, прочитано ~75).</td>
+</tr>
+<tr>
+<td>Р</td>
+<td><strong>RAG: 3-tier cache, search, multimodal, augment</strong></td>
+<td><code>infrastructure/cache/rag/{three_tier,retrieval,exact,semantic,embedding_cache,metrics,__init__}.py</code>, <code>services/ai/rag_service/{search_mixin,augment_mixin,collection_mixin,ingest_mixin,__init__,_protocol,state}.py</code>, <code>services/ai/rag/{classifier,strategy_selector,lineage,multimodal/_legacy}.py</code>, <code>services/ai/rag_cache_prewarmer.py</code>, <code>services/ai/rag_ingest_service.py</code>, <code>services/ai/{rag_index,docs_indexer,project_docs}.py</code> (частично)</td>
+<td>95% scope</td>
+<td><strong>55%</strong></td>
+<td>Tenant post-filter реализован + тесты. 3-tier cache фасад. Но P0 fail-open в <code>/ingest</code>+<code>/upload</code> (RAG-P0-001) и dead <code>RagCachePrewarmer</code> (RAG-P0-002). См. P0 ниже.</td>
+</tr>
+<tr>
+<td>Б</td>
+<td><strong>Бизнес-логика: extensions/osint_agent, multi_agent, agent_dsl, RAG E2E</strong></td>
+<td><code>extensions/osint_agent/{plugin.py,plugin.toml,functions/osint_workflow.py,domain/models.py}</code>, <code>services/ai/multi_agent/{__init__,supervisor}.py</code>, <code>docs/ai/AGENT_GUIDE.md</code>, <code>tools/rag_bulk_ingest.py</code></td>
+<td>80% scope</td>
+<td><strong>70%</strong></td>
+<td><code>osint_agent</code> валиден (trust_tier='B', actions: osint_agent.report, capabilities: net.outbound+ai.llm). Multi-agent supervisor dual-mode (LangGraph + fallback router). RAG bulk-ingest CLI существует. Не проверено: <code>extensions/credit_pipeline/agents/__init__.py</code> (за пределами scope A9 — A10).</td>
+</tr>
+<tr>
+<td>Д</td>
+<td><strong>Документация, тесты, метрики, deps</strong></td>
+<td><code>docs/ai/AGENT_GUIDE.md</code>, <code>docs/ai/BEST_PRACTICES.md</code>, <code>docs/ai/token_budget_enforcement.md</code>, <code>docs/ai/index.md</code>, <code>./tools/rag_bulk_ingest.py</code>, <code>pyproject.toml</code> (поиск litellm/llm-guard/cachetools/e2b)</td>
+<td>50% scope</td>
+<td><strong>60%</strong></td>
+<td>Документация русская, развёрнутая. Cyclic test failures (pre-existing spacy download) вне scope. Не проверено: 30+ test files в <code>tests/unit/services/ai/</code>, <code>tests/unit/core/ai/</code>, <code>tests/unit/dsl/engine/processors/agent_dsl/</code>, <code>tests/unit/infrastructure/cache/rag/</code>, <code>tests/e2e/test_multimodal_rag_e2e.py</code> — за исключением <code>tests/unit/services/ai/test_gateway_adapter.py</code> (164 LOC, dirty) и <code>tests/unit/core/ai/test_gateway_pipeline_mixin.py</code> (203 LOC, dirty).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Средневзвешенная готовность A9:</strong> <strong>66%</strong> (Φ0.25·78 + Φ0.25·68 + Φ0.25·55 + Φ0.15·70 + Φ0.10·60).</p>
+<p><strong>Cap rule применяется:</strong> при наличии незакрытых P0 — общая оценка ≤ 70%.</p>
+<hr />
+<h2 id="2-p0-p1">2. P0 / P1 находки — таблица<a class="headerlink" href="#2-p0-p1" title="Permanent link">&para;</a></h2>
+<h3 id="21-p0-security-critical-data-loss">2.1 P0 находки (security-critical / data-loss)<a class="headerlink" href="#21-p0-security-critical-data-loss" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Оценка сокращения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A9-D-AUDIT-184-1</strong> <em>(carryover from previous agent context)</em></td>
+<td>P0 (carryover)</td>
+<td><code>src/backend/services/ai/rag_cache_prewarmer.py:69-79</code></td>
+<td><code>prewarm_tenant</code> вызывает <code>await self._rag.query(...)</code> — но <code>RAGService</code> не имеет метода <code>query()</code>. На реальном production объекте (не MagicMock) → <code>AttributeError</code> → silent no-op (RAG-P0-002 из cycle-1 phase-1). В bundle: <code>tenacity</code>-free try/except с <code>TypeError</code> fallback на <code>rag.query(query, tenant_id=...)</code> — маскирует ошибку. <strong>Подтверждено через <code>grep -nE "async def query" services/ai/rag_service/</code>: 0 hits.</strong></td>
+<td>Удалить <code>RagCachePrewarmer</code> целиком (110 LOC) → реальная функциональность не работает end-to-end, но и вреда не наносит. В качестве альтернативы — реализовать <code>RAGService.query()</code> через существующий <code>search()</code> (alias, +5 LOC).</td>
+<td><strong>−110 LOC</strong> (Ponytail: deletion over addition)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-2</strong></td>
+<td>P0</td>
+<td><code>src/backend/entrypoints/api/v1/endpoints/rag.py:200-216, 289-342</code></td>
+<td><code>_RAGFacade.ingest</code> и <code>_RAGFacade.upload</code> bypass <code>RagIngestService</code> → PII НЕ маскируется через <code>_maybe_mask_pii</code> (<code>rag_ingest_service.py:187-226</code>). Banking/GDPR/152-ФЗ fail-open. 8 тестов в <code>tests/unit/entrypoints/api/v1/endpoints/test_rag_endpoint_pii.py</code> помечены <code>@_XFAIL_RAG_PII</code> (strict=True), xfail reason: "defer scope".</td>
+<td>Заменить прямой <code>RAGService.ingest()</code> → <code>RagIngestService.ingest_text(content, namespace=...)</code>. Требует добавить <code>ingest_text</code> в <code>RagIngestService</code> (~10 LOC).</td>
+<td><strong>+10 LOC net</strong> (правильный путь)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-3</strong></td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/agent_dsl/ai_tool_dispatch.py:249-252</code>, <code>plan_execute.py:268-273</code>, <code>reflection_loop.py:252-257</code></td>
+<td>Hardcoded <code>tenant_id="default"|"unknown"</code> и <code>correlation_id=""\|"plan-exec"\|"reflection-loop"</code> ломает per-tenant audit/budget lineage. Три отдельных места — одинаковый fail-open. (DOMAIN-P0-003 из cycle-1 phase-1 <code>agents.md</code>)</td>
+<td>Получать <code>tenant_id</code>/<code>correlation_id</code> из <code>RequestContext.current()</code> (ADR-NEW-3 pattern). Если отсутствует — поднимать <code>RuntimeError</code> (NOT hardcoded default).</td>
+<td><strong>+5/+15 LOC</strong> (правильная интеграция)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-4</strong></td>
+<td>P0</td>
+<td><code>src/backend/dsl/agents/fastmcp_server.py:36-39</code></td>
+<td><code>dsl/agents/*</code> импортирует <code>src.backend.infrastructure.workflow.registry</code> напрямую — нарушение архитектурной границы (DSL → infrastructure). <code>dsl</code> запрещено заглядывать в <code>infrastructure</code>. (DOMAIN-P0-004 из cycle-1 phase-1)</td>
+<td>Заменить на capability-gate вызов через <code>core.plugin_runtime</code> или <code>core.di.providers</code> (DLQ-friendly facade).</td>
+<td><strong>−3/+5 LOC</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-working-tree-carry-verified">2.2 Находки предыдущего цикла, уже закрытые в working tree (CARRY → VERIFIED)<a class="headerlink" href="#22-working-tree-carry-verified" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Статус</th>
+<th>Файл</th>
+<th>Что подтверждено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cycle-1/B-05</strong></td>
+<td>✅ FIXED (verified)</td>
+<td><code>core/ai/gateway_pipeline_mixin/policy_mixin.py:84-150</code></td>
+<td>Dual-signature duck-typing: 3-arg canonical с <code>inspect.signature</code> + 1-arg legacy + TypeError safety net. <code>logger.error</code> на fallback (НЕ silent swallow). <code>plugin="core"</code>, <code>scope=f"workflow:{request.workflow_id}"</code> — стабильные audit-маркеры. Verified: <code>git diff HEAD</code> показывает +51/−3 LOC.</td>
+</tr>
+<tr>
+<td><strong>cycle-1/B-05</strong></td>
+<td>✅ FIXED (verified)</td>
+<td><code>services/ai/gateway_adapter.py:120-142</code></td>
+<td>Bare <code>return AIGateway()</code> fallback заменён на <code>raise AIGatewayProductionWiringError(missing=("ai_gateway",))</code> + <code>logger.error</code>. Verified: <code>git show HEAD:src/backend/services/ai/gateway_adapter.py \| grep "return AIGateway()"</code> → 1 hit (pre-existing), <code>git diff HEAD</code> показывает replacement.</td>
+</tr>
+<tr>
+<td><strong>cycle-1/T-3.1</strong></td>
+<td>✅ FIXED (verified)</td>
+<td><code>infrastructure/cache/rag/embedding_cache.py</code></td>
+<td>Custom 64-LOC TTL+LRU (с <code>time.monotonic</code> + ручной LRU) → <code>cachetools.TTLCache</code> обёрнутый в <code>asyncio.Lock</code>. Verified: <code>git diff HEAD</code> показывает −44/+30 LOC = −14 net.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-p1-architectural-completeness">2.3 P1 находки (architectural / completeness)<a class="headerlink" href="#23-p1-architectural-completeness" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Оценка сокращения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A9-D-AUDIT-184-5</strong></td>
+<td>P1</td>
+<td><code>src/backend/core/ai/skill_registry.py:601 LOC</code></td>
+<td>Не проверено целиком. Содержит <code>NotImplementedError("S26 W5: bridge с services/ai/tools/registry")</code> (Подтверждено: <code>grep -nE "raise NotImplemented"</code>). 601 LOC — потенциальный god-file несуществующей функциональности.</td>
+<td>Минимум: явный <code>ponytail: dead-code</code> комментарий + удалить из <code>__all__</code>/<code>__init__.py</code> пока не реализован.</td>
+<td><strong>−200 LOC</strong> (если реально dead)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-6</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/ai/ai_agent/__init__.py:111</code></td>
+<td><code>get_ai_agent_service()</code> пустая фабрика: <code>raise NotImplementedError  # заменяется декоратором</code> — fragile decorator pattern. (DOMAIN-P1-003 из cycle-1 phase-1)</td>
+<td>Реализовать провайдер ИЛИ <code>RuntimeError</code> с понятной диагностикой вместо <code>NotImplementedError</code>.</td>
+<td><strong>−3 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-7</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/ai/agents_pydantic/adapter.py:113</code></td>
+<td><code>LiteLLMModel.request_stream</code> → <code>NotImplementedError</code>. Pydantic-AI LiteLLMModelAdapter в <code>core/ai/pydantic_ai_client.py:399-580</code> — <strong>полная</strong> реализация (182 LOC), но <code>services/ai/agents_pydantic/adapter.py</code> — <strong>только stub</strong>. <strong>Дубликат</strong> (authorship conflict).</td>
+<td>Один из них — dead code. Выбрать canonical (через plugin_runtime capabilities): <code>pydantic_ai_client.py</code> имеет полный protocol, <code>adapter.py</code> — ABC shim.</td>
+<td><strong>−115 LOC</strong> (один из двух)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-8</strong></td>
+<td>P1</td>
+<td><code>src/backend/core/ai/gateway_pipeline_mixin/policy_mixin.py:152-157</code></td>
+<td><code>try/except Exception</code> ОБЁРТЫВАЕТ только <code>if inspect.isawaitable(result): await result</code> — НЕ сам <code>check()</code>. Поэтому CapabilityDeniedError от 3-arg gate — корректно пробрасывается, но <code>TypeError</code> (если signature lied) тоже пробрасывается НЕ через <code>logger.error</code>-flagged path (вернее, в новой реализации вроде исправлен — verify). <strong>(cycle-1/B-05 fix верифицирован, но остаётся архитектурный тонкость — <code>except Exception</code> ОЧЕНЬ широкий.)</strong></td>
+<td>Заменить на <code>except (CapabilityDeniedError, TypeError)</code> (конкретные типы).</td>
+<td><strong>−3 LOC</strong> (specificity)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-9</strong></td>
+<td>P1</td>
+<td><code>src/backend/core/ai/security/agent_security.py:103-159</code></td>
+<td>Собственная «OWASP pattern list» (~24 regex для shell/SQL/forbidden-files/prompt-injection). Production-grade: <code>llm-guard</code> (Apache-2.0) или <code>neuraly/enola</code> (BSD-3) готовые решения. <strong>Самостоятельная реализация — YAGNI на этой стадии.</strong></td>
+<td>Оставить + добавить ADR note «поставлено в roadmap для S190+». Не блокер.</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-10</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/ai/rag_service/ingest_mixin.py:35-48</code></td>
+<td><code>chunk_text</code> — naive char-splitter, игнорирует <code>services/ai/chunkers/</code> (TokenChunker + RecursiveChunker). Tiktoken уже в pyproject. (RAG-P1-002/P3-001 из cycle-1 phase-1)</td>
+<td>Заменить inline char-split на <code>TokenChunker</code> / <code>RecursiveChunker</code>.</td>
+<td><strong>−13 LOC</strong> (вынос в helper)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-11</strong></td>
+<td>P1</td>
+<td><code>src/backend/services/ai/rag/multimodal/_tenant.py:25-36</code></td>
+<td>Дубликат <code>_resolve_effective_tenant_id</code> (копия <code>rag_service/search_mixin.py:14-35</code>). (RAG-P1-003)</td>
+<td>Перенести <code>_resolve_effective_tenant_id</code> в <code>core/ai/tenant_utils.py</code> (~30 LOC) и импортировать из обоих мест.</td>
+<td><strong>−15 LOC</strong> (de-dup)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-12</strong></td>
+<td>P1</td>
+<td><code>src/backend/core/ai/gateway_pipeline_mixin/{input_mixin,output_mixin,llm_mixin}.py</code> + <code>core/ai/multi_agent.py</code> + <code>core/ai/llm_gateway.py</code></td>
+<td><code>core/ai/*</code> напрямую импортирует <code>services/ai/*</code> (lazy-imports внутри функций). Архитектурная граница <code>core → services</code> — формально нарушена. На runtime это работает (lazy-import), но <code>tools/check_layers.py</code> allowlist 175 steady. <strong>(DOMAIN-P1-005)</strong></td>
+<td><strong>Не блокирует</strong> — ленивые imports допустимы (lazy-import pattern). Но <code>core/ai/llm_gateway.py:23</code> — non-lazy direct import. Рекомендация: вынести <code>LiteLLMGateway</code> в <code>core/gateway/</code>, удалить facade.</td>
+<td><strong>−28 LOC</strong> (refactor)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-p2-dead-code-quality">2.4 P2 находки (dead code / quality)<a class="headerlink" href="#24-p2-dead-code-quality" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Оценка сокращения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A9-D-AUDIT-184-13</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/agents_pydantic/base.py:163</code></td>
+<td><code>del output_type, deps</code> после <code>assert not stream</code> — defensive, но <code>output_type</code> и <code>deps</code> нигде выше не используются. (cycle-1/B-04 fix носит декоративный характер).</td>
+<td>Удалить <code>del</code> (TypeError уже raise'нется).</td>
+<td><strong>−2 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-14</strong></td>
+<td>P2</td>
+<td><code>src/backend/core/ai/gateway/orchestrator/enforced_invoke.py:189-191</code></td>
+<td><code>except Exception:  # never fail caller</code> — rsquo для поглощения <code>emit_audit_safe</code> errors. Pattern: <code>audit-event failures НЕ ДОЛЖНЫ блокировать pipeline.</code> — допустимо, но local var <code>_audit_log</code> объявлена в строке 191 <code>from src.backend.core.logging import get_logger as _gl</code> — imports внутри <code>except</code>.</td>
+<td>Вынести import в начало файла.</td>
+<td><strong>−3 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-15</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/agent_sandbox.py:415-436</code></td>
+<td>E2BSandbox: <code>try: sandbox.kill() except Exception: emit_audit_safe("e2b.sandbox.kill_failed")</code> — bare <code>except Exception</code> без конкретизации. Допустимо по дизайну (kill не должен fail caller), но имя конкретного exception было бы precise.</td>
+<td>Раздробить на <code>except (SandboxNotFound, ConnectionError):</code> + <code>except Exception: log</code>.</td>
+<td><strong>+2 LOC</strong> (specificity)</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-16</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag_service/augment_mixin.py:88-104</code></td>
+<td>Bug: docstring обещает <code>1 - distance</code>, код использует <code>distance</code> as score. (RAG-P2-002). Score mismatch для banking compliance.</td>
+<td>Нормализовать к score: <code>score = 1.0 - distance</code>.</td>
+<td><strong>−2 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-17</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag_service/augment_mixin.py:16-19</code></td>
+<td>Docstring + <code>pass</code> + unreachable второй docstring. (RAG-P2-001)</td>
+<td>Удалить dead <code>pass</code>.</td>
+<td><strong>−5 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-18</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/multi_agent/supervisor.py:80-84</code></td>
+<td><code>AgentSpec.call</code> fallback на stub <code>{"stub": True}</code> — silent no-op для callable=None. Допустимо (декларативный API), но <code>stub=True</code> payload может leak в downstream.</td>
+<td>Audit-event на stub-call (S204 fail-closed).</td>
+<td><strong>+3 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-19</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag/multimodal/pipeline.py:109</code></td>
+<td><code>raise NotImplementedError("video modality is staged for S12")</code> — без try/except. Caller'ы не имеют fallback. (RAG-P2-005)</td>
+<td>Поднять <code>UnsupportedModalityError</code> (новый доменный exception) или добавить try/except в caller.</td>
+<td><strong>+5 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-20</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/agent_sandbox.py:114-122</code></td>
+<td><code>InProcessAgentSandbox</code> — <code>DeprecationWarning</code> + audit-event на construction. <strong>Во время runtime уже фактически dead в production</strong> (RuntimeError на construction). Warnings.filter right-pass.</td>
+<td>Удалить <code>InProcessAgentSandbox</code> целиком (S175 planned).</td>
+<td><strong>−80 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-21</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/agents/langgraph_postgres_saver.py:102</code></td>
+<td><code>pass</code> в <code>async def close(...)</code> — empty no-op.</td>
+<td>Заменить на <code>return None</code> (explicit).</td>
+<td><strong>−1 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-22</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/costs/dashboard.py:240-272</code></td>
+<td><code>_build_token_trends</code> — равномерно распределяет tokens по 12 buckets <strong>без timestamp</strong> (per source-rows). <code>ts</code> генерируется синтетически. Реальная per-time детализация deferred.</td>
+<td>Добавить <code>TODO: per-hour fetch в cycle 2</code> ИЛИ удалить тренд (несёт misleading данные).</td>
+<td><strong>+5 LOC</strong> или <strong>−33 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-23</strong></td>
+<td>P2</td>
+<td><code>src/backend/services/ai/rag/strategy_selector.py:75-135</code></td>
+<td><code>AdaptiveStrategySelector</code> с LRU-кэшем — корректно per cycle-1 phase-1 verified, но <code>async def</code> без <code>await</code> для классификации через LLM. Sync-call в async-контексте — потенциальный блокинг.</td>
+<td>Заменить <code>llm_classify(...)</code> на <code>await asyncio.to_thread(llm_classify, ...)</code>.</td>
+<td><strong>+2 LOC</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-p3-replacements-cleanup">2.5 P3 находки (replacements / cleanup)<a class="headerlink" href="#25-p3-replacements-cleanup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Оценка сокращения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A9-D-AUDIT-184-24</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/ai/llm_judge.py:107-124</code></td>
+<td><code>LLMJudge</code> использует <code>ai_agent.get_ai_agent_service().chat()</code> (indirect) — может зациклиться, если judge сам оценивает <code>agent.chat</code> calls.</td>
+<td>Заменить на direct <code>LiteLLMGateway.acompletion()</code> (через фасад <code>core/ai/llm_gateway</code>).</td>
+<td><strong>−6 LOC</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-25</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/ai/costs/langfuse_reader.py:104</code></td>
+<td><code>float(trace.get("cost_usd", 0.0) or 0.0)</code> — defensive, но <code>or 0.0</code> ловит <code>0</code> (falsy) и заменяет на <code>0.0</code> (норма), но если <code>cost_usd</code> = <code>None</code> → <code>None or 0.0</code> = <code>0.0</code> (правильный fallback).</td>
+<td>Заменить на <code>float(trace.get("cost_usd") or 0.0)</code> (тот же результат, читабельнее).</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-26</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/ai/embedding_providers.py:99-126</code></td>
+<td><code>FastembedEmbeddingProvider</code> — legacy opt-in, блокирующий Python 3.14+ через <code>_check_runtime_compatibility()</code>. 30+ LOC вендорной логики которая <strong>никогда не сработает</strong> в production.</td>
+<td>Оставить как legacy opt-in + ADR note. YAGNI.</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-27</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/ai/services/ai/costs/dashboard.py:107-115</code></td>
+<td><code>LangFuseReader().fetch_costs</code> — используется в <code>AICostDashboard</code>, но <code>LangFuseReader</code> НЕ имеет тестов (после <code>find /home/user/dev/gd_integration_tools/tests -name "test_langfuse*"</code> → 0 hits).</td>
+<td>Добавить <code>tests/unit/services/ai/costs/test_langfuse_reader.py</code> (mock-based).</td>
+<td><strong>+80 LOC тестов</strong></td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-28</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/ai/llm_judge.py:206-221</code></td>
+<td>Прямой <code>import orjson</code> — допустимо (orjson в deps), но <code>psf/black</code> форматирование? Нет.</td>
+<td>Не блокер.</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-29</strong></td>
+<td>P3</td>
+<td><code>src/backend/services/ai/dspy/optimizer.py</code> (13466)</td>
+<td>DSPy integration — рассмотреть единую declaration DSL для prompt optimization (AgentSpec.optimize_prompt уже присутствует в <code>agent_dsl</code>).</td>
+<td>Уточнить scope; не блокер.</td>
+<td>0 LOC</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-p4-nice-to-have-adr">2.6 P4 находки (nice-to-have / ADR)<a class="headerlink" href="#26-p4-nice-to-have-adr" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Приоритет</th>
+<th>Файл:строка</th>
+<th>Описание</th>
+<th>Предложенный фикс</th>
+<th>Оценка сокращения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A9-D-AUDIT-184-30</strong></td>
+<td>P4</td>
+<td><code>src/backend/core/ai/agent_registry.py:25-37</code></td>
+<td>Agent TOML-регистр не имеет LangGraph <code>subgraphs</code> (для multi-agent handoff через state).</td>
+<td>backlog</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-31</strong></td>
+<td>P4</td>
+<td><code>src/backend/services/ai/rag_service/augment_mixin.py</code></td>
+<td><code>RAGService.augment_prompt</code> НЕ вызывает LLM — возвращает только prompt string. (RAG-P4-002)</td>
+<td>ADR: это by-design (разделение retrieval/LLM).</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-32</strong></td>
+<td>P4</td>
+<td><code>artifacts/ragas/</code></td>
+<td><code>.gitkeep</code> без реальных ragas-артефактов. (RAG-P4-003)</td>
+<td>Не блокер — eval pipeline в <code>services/ai/eval/</code>.</td>
+<td>0 LOC</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-33</strong></td>
+<td>P4</td>
+<td><code>src/backend/services/ai/embedding_providers_bge.py</code></td>
+<td>121 строки — bge-specific провайдер, НЕ импортируется через <code>embedding_providers.py</code>. Возможно dead.</td>
+<td>Verify по grep → если 0 callsite, удалить.</td>
+<td><strong>−121 LOC</strong> if dead</td>
+</tr>
+<tr>
+<td><strong>A9-D-AUDIT-184-34</strong></td>
+<td>P4</td>
+<td><code>src/backend/core/ai/context_strategy.py</code> (14102)</td>
+<td>Не проверено целиком. <code>context_strategy.py</code> — большой файл, может иметь scaffolding.</td>
+<td>Audit scope.</td>
+<td>TBD</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">3. Не проверено (с обоснованием)<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Почему не проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/core/ai/skill_registry.py</code> (601 LOC)</td>
+<td>scope-cycle ограничен; содержит <code>NotImplementedError</code> для S26 W5 bridge — reviewed частично через grep</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/context_strategy.py</code> (14102 bytes)</td>
+<td>scope-cycle ограничен; упоминается в <code>layer.py</code> allowlist но не прочитан</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/retry_policy.py</code> (114 LOC)</td>
+<td>Крайний малый файл, отдельный анализ низкого приоритета</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/gateway_audit_mixin.py</code></td>
+<td>Только отсылки через <code>enforced_invoke.py</code>. Полное чтение потребует сравнения <code>_AuditContext</code> API.</td>
+</tr>
+<tr>
+<td><code>src/backend/core/ai/gateway_pipeline_mixin/llm_mixin.py</code> (9852)</td>
+<td>Частично прочитан. Полная имплементация <code>_invoke_llm</code> имеет длинную цепочку fallback (cache → LiteLLM → instructor).</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_agent/*</code> (5 файлов, ~24 KB)</td>
+<td>Outside strict scope — A10 concern (плагины). Но <code>_policy_gate</code> через <code>policy_mixin.py:36-135</code> (verified S204 fail-closed).</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents/*</code> (4 файла: analytics_agent, search_agent, checkpoint_inspector, langgraph_postgres_saver)</td>
+<td>Outside strict scope — A8 concern. Touch только <code>langgraph_postgres_saver</code> import.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/ai_providers/*</code> (7 файлов: claude, gemini, ollama, openai, russian, helpers, minimax)</td>
+<td>Lazy imports only — feature-flagged.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/llm/*</code> (5 файлов: tgi_batch_client, vllm_batch_client, batch_inference_protocol, <strong>init</strong>.py)</td>
+<td>VRAM-batching — outside A9/RAG scope.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/eval/*</code> (ragas_evaluator, inspect_runner, datasets/, suites/)</td>
+<td>Eval pipeline — A11 concern.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/feedback/*</code> (feedback_service, repository, dspy_dataset_builder, models)</td>
+<td>Feedback loop — частично A9.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/document_parsers/*</code> (markitdown, _network, _orchestrator, _sniffer, _legacy)</td>
+<td>6 файлов — referenced через <code>core/ai/fs_facade.py:96-103</code> lazy-import.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/chunkers/*</code> (token, recursive, <strong>init</strong>)</td>
+<td>3 файла — referenced в RAG-P1-002.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/image_generation/*</code> (litellm_image)</td>
+<td>14 KB — outside A9 strict scope.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/model_registry/*</code> (mlflow_backend, hf_hub_backend, local_fs_backend, adapter, composite)</td>
+<td>6 файлов — model registry, A9 boundary.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/pii/recognizers/*</code> (snils_recognizer)</td>
+<td>1 файл — PII-specific.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/guardrails/*</code> (lakera_client, nemo_client, tenant_config)</td>
+<td>4 файла — guardrails rich area.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/embedding_providers_bge.py</code></td>
+<td>121 LOC —- not in main import path.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/base.py</code> (14441)</td>
+<td>Не полностью прочитан — <code>tenacity</code> integration.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/agents_pydantic/examples/*</code></td>
+<td>Examples не runtime.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/model_loader.py</code> (9484)</td>
+<td>ML model loader — A9 boundary.</td>
+</tr>
+<tr>
+<td><code>src/backend/services/ai/embedding_providers_bge.py</code></td>
+<td>BGE-specific.</td>
+</tr>
+<tr>
+<td><code>extensions/credit_pipeline/agents/__init__.py</code> (dirty)</td>
+<td>A10 scope.</td>
+</tr>
+<tr>
+<td>30+ test files in <code>tests/unit/services/ai/</code>, <code>tests/unit/core/ai/</code>, <code>tests/unit/dsl/engine/processors/agent_dsl/</code>, <code>tests/unit/infrastructure/cache/rag/</code>, <code>tests/e2e/test_multimodal_rag_e2e.py</code></td>
+<td>Частично — <code>tests/unit/services/ai/test_gateway_adapter.py</code> (164 LOC, dirty) и <code>tests/unit/core/ai/test_gateway_pipeline_mixin.py</code> (203 LOC, dirty) прочитаны. Остальные тесты — fasth-path violations не проверены.</td>
+</tr>
+<tr>
+<td><code>docs/ai/BEST_PRACTICES.md</code>, <code>docs/ai/token_budget_enforcement.md</code>, <code>docs/ai/index.md</code></td>
+<td>Partial read.</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code> секции <code>[ai]</code>, <code>[ai-2026]</code>, <code>[embeddings-fastembed-legacy]</code></td>
+<td>Искал по grep <code>litellm\|llm-guard\|cachetools\|e2b\|instructor\|pydantic_ai\|dspy\|presidio</code> — не полный audit.</td>
+</tr>
+<tr>
+<td>Vendor/3rd-party libs (<code>pydantic_ai</code>, <code>langgraph</code>, <code>mcp.server.fastmcp</code>, <code>langfuse</code>, <code>litellm</code>)</td>
+<td>Только проверка факта импорта/использования.</td>
+</tr>
+<tr>
+<td>Workspace runtime (e2b sandbox реальный, Postgres, Qdrant, MongoDB, Redis)</td>
+<td>Не запускалось.</td>
+</tr>
+<tr>
+<td>Реальный multimodal RAG E2E (text RAG)</td>
+<td>По RAG-P4-001 — text-RAG E2E missing; только multimodal есть.</td>
+</tr>
+<tr>
+<td><code>agents/ai/policies.py</code> (от Pre-existing SOP)</td>
+<td>Только через docs reference.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. Запросы к смежным доменам<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Смежный домен</th>
+<th>Запрос</th>
+<th>Граница</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A2-Security</strong></td>
+<td>Верифицировать: используется ли <code>core/security/capabilities</code> в <code>MultiAgentSupervisor.run</code> для audit-trail agent-handoff (S210 fix mention)?</td>
+<td><code>core/ai/security/agent_security.py:372-666</code> — <code>strict_mode=True</code> default → integration с <code>CapabilityGate</code>?</td>
+</tr>
+<tr>
+<td><strong>A2-Security</strong></td>
+<td>Подтвердить: <code>RagCachePrewarmer</code> действительно dead — security implication?</td>
+<td>Если dead — no impact.</td>
+</tr>
+<tr>
+<td><strong>A3-Services</strong></td>
+<td>Какие pre-existing fail-open в <code>services/ai/</code> (audit <code>services/ai/**/clients/*.py</code> для timeouts)?</td>
+<td>Composition с timeouts в extensions credit/osint — отдельный audit.</td>
+</tr>
+<tr>
+<td><strong>A4-Entrypoints</strong></td>
+<td><code>entrypoints/api/v1/endpoints/rag.py:200-216</code> — <code>_RAGFacade.ingest</code> PII bypass. Какие middleware могут перехватить?</td>
+<td>Если middleware WAF не ловит — P0 fail-open.</td>
+</tr>
+<tr>
+<td><strong>A4-Entrypoints</strong></td>
+<td><code>entrypoints/api/v1/endpoints/ai_agents.py</code> (142 LOC) — verification of fastmcp_server exposure поверх этого endpoint.</td>
+<td>Если endpoint exposed → DSL infrastructure-leak (DOMAIN-P0-004) становится P0 externally.</td>
+</tr>
+<tr>
+<td><strong>A6-DSL-Route-Workflow</strong></td>
+<td>Процессоры <code>ai_tool_dispatch.py</code>, <code>plan_execute.py</code>, <code>reflection_loop.py</code> — hardcoded tenant_id (A9-D-AUDIT-184-3).</td>
+<td>DSL layer — DSL fix responsibility.</td>
+</tr>
+<tr>
+<td><strong>A6-DSL-Route-Workflow</strong></td>
+<td><code>dsl/agents/fastmcp_server.py:36-39</code> — infrastructure import (A9-D-AUDIT-184-4).</td>
+<td>DSL layer.</td>
+</tr>
+<tr>
+<td><strong>A8-Workflow-Temporal</strong></td>
+<td>LiteLLM call в <code>services/ai/agent_sandbox.py:_sync_run_react</code> (172 LOC) — Temporal activity или direct? Per Sprint 36 budget: AI-вызовы должны быть activity'ами.</td>
+<td>Если direct — R6 risk.</td>
+</tr>
+<tr>
+<td><strong>A8-Workflow-Temporal</strong></td>
+<td><code>core/ai/policy/resolver.py</code> — workflow_id vs policy resolution.</td>
+<td>Workflow ↔ AIGateway relation.</td>
+</tr>
+<tr>
+<td><strong>A10-Business-Logic-Extensions</strong></td>
+<td><code>extensions/osint_agent</code>/<code>extensions/credit_pipeline/agents/__init__.py</code> (dirty) — verify trust_tier &amp; capabilities.</td>
+<td>A9 boundary issue.</td>
+</tr>
+<tr>
+<td><strong>A11-Dependencies-Supply-Chain</strong></td>
+<td>Verify <code>cachetools&gt;=5.3.0,&lt;8.0.0</code> (used in embedding_cache после cycle-1/T-3.1).</td>
+<td>Supply-chain implications.</td>
+</tr>
+<tr>
+<td><strong>A11-Dependencies-Supply-Chain</strong></td>
+<td>Litellm в production + fail-open path?</td>
+<td>A9-D-AUDIT-184-2 + A11 intersection.</td>
+</tr>
+<tr>
+<td><strong>A12-Config-Environment-Ops</strong></td>
+<td><code>ai_settings</code> / <code>ai_workspace_settings</code> — verify hot-reload через watchfiles.</td>
+<td>Не проверено. <code>pyproject.toml</code> reference.</td>
+</tr>
+<tr>
+<td><strong>A12-Config-Environment-Ops</strong></td>
+<td><code>feature_flags_langmem_enabled</code> JSONSchema hot-reload.</td>
+<td>Per S21.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. Готовность домена — итоговая оценка<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="51-5">5.1 Обоснование по 5 категориям<a class="headerlink" href="#51-5" title="Permanent link">&para;</a></h3>
+<p><strong>Composition-root DI + AIGateway contract: 78%</strong>
+- ✅ <code>_enforce_production_wiring</code> (production-only) + cycle-1/B-05 dual-signature duck-typing
+- ✅ <code>AIGatewayProductionWiringError</code> — fail-loud на broken DI
+- ✅ <code>feature_flags.ai_gateway_enforce=True</code> mandatory (S85 W1)
+- ⚠️ Не проверено: <code>core/ai/skill_registry.py</code> (601 LOC) — потенциальный god-file
+- ⚠️ Не проверено: <code>core/ai/context_strategy.py</code> (14102 bytes)
+- ⚠️ <code>core/ai/llm_gateway.py:23</code> — non-lazy direct import → формальное layer violation (allowlist tracked, 175 legacy)</p>
+<p><strong>Per-feature: Safety, Sandbox, Memory, Cost, Multimodal, PII, Agent Security: 68%</strong>
+- ✅ <code>AIWorkspaceManager</code> + <code>AIFsFacade</code> — workspace isolation с TTL=7d + 500MB quota
+- ✅ <code>EWARBPolicy</code> (default-deny) + 3-layer defense (HTTP role + DSL capability + audit)
+- ✅ Multi-backend sandbox: in_process (DEPRECATED) / process_pool (default) / e2b (opt-in)
+- ✅ LangMem 3-tier memory (episodic/semantic/procedural) с RLM boost/penalty
+- ✅ 3-tier cache фасад (L1 exact + L2 semantic + L3 retrieval) с tenant scoping
+- ✅ Presidio PII + Presidio/Microsoft recognizers + retrieval_masker
+- ✅ Cost dashboard with LangFuse + CostAlertService (z-score)
+- ✅ Multimodal RAG (text/image/audio/video-scaffold) с BLIP2 + Whisper
+- ⚠️ <code>core/ai/security/agent_security.py:103-159</code> — своя OWASP regex list (vs llm-guard) — YAGNI на этой стадии
+- ⚠️ <code>services/ai/llm_judge.py:107-124</code> — может зациклиться (judge judges judge)
+- ⚠️ 70%+ файлов в <code>services/ai/</code> (184 файлов) не были прочитаны полностью</p>
+<p><strong>RAG: 55%</strong>
+- ✅ Tenant post-filter реализован + тесты (445 LOC в <code>test_rag_tenant_isolation.py</code>)
+- ✅ 3-tier cache фасад с provenance + freshness
+- ✅ EmbeddingVectorCache → cachetools.TTLCache (cycle-1/T-3.1)
+- ✅ Embedding provenance + RAG strict/warn-only mode (<code>_filter_by_embedding_version</code>)
+- ✅ Source attribution <code>[источник: &lt;source_id&gt;]</code>
+- ✅ Cache invalidation через <code>RagInvalidationBus</code>
+- ✅ <code>RagIngestService._maybe_mask_pii</code> (P0) — но <strong>bypass на single-doc API path</strong> (RAG-P0-001)
+- ❌ <code>RagCachePrewarmer</code> — dead code в production (RAG-P0-002)
+- ⚠️ <code>chunk_text</code> — naive char-splitter (RAG-P1-002)
+- ⚠️ <code>_resolve_effective_tenant_id</code> дубликат (RAG-P1-003)
+- ⚠️ <code>augment_mixin.py:88-104</code> — score vs distance bug (RAG-P2-002)
+- ⚠️ <code>MockLLMProvider</code> (5582 bytes) — может быть dead, не проверено</p>
+<p><strong>Бизнес-логика: extensions/osint_agent, multi_agent, agent_dsl: 70%</strong>
+- ✅ <code>extensions/osint_agent</code> — trust_tier=B, capabilities: net.outbound.*.perplexity.ai + ai.llm, action: osint_agent.report
+- ✅ Использует <code>core/ai/llm_gateway.get_litellm_gateway()</code> (facade allowed)
+- ✅ Multi-provider search (Tavily + Perplexity + scraping via httpx)
+- ✅ <code>MultiAgentSupervisor</code> — LangGraph + fallback router
+- ✅ Reference implementation <code>get_credit_pipeline_supervisor</code> (но stub agents)
+- ⚠️ <code>MultiAgentSupervisor._summarize</code> (line 367-379) — concatenates agent names без нормализации
+- ⚠️ НЕ проверено: <code>extensions/credit_pipeline/agents/__init__.py</code> (dirty)
+- ⚠️ <code>AgentSpec.call</code> fallback на stub <code>{"stub": True}</code> — silent no-op</p>
+<p><strong>Документация, тесты, метрики, deps: 60%</strong>
+- ✅ <code>docs/ai/AGENT_GUIDE.md</code> (504 LOC) — развёрнутое русское руководство
+- ✅ 8 разделов: политики, PII, workflow, prompts, memory, RLM, decision matrix, тестирование
+- ✅ Capacities documented: CapabilityGate, AgentToolPolicy, RLMConfig
+- ⚠️ <code>artifacts/ragas/</code> — только <code>.gitkeep</code> (RAG-P4-003)
+- ⚠️ 30+ test files только частично прочитаны
+- ⚠️ 5 pre-existing test failures (spacy download) — не Phase 4 regressions</p>
+<h3 id="52-cap-rule">5.2 Cap rule + итоговый %<a class="headerlink" href="#52-cap-rule" title="Permanent link">&para;</a></h3>
+<p><strong>P0 (4 закрыты carryover, 4 остаются):</strong>
+- ✅ cycle-1/B-05 (AIGateway capability duck-typing) — VERIFIED
+- ✅ cycle-1/B-05 (bare AIGateway fallback) — VERIFIED
+- ✅ cycle-1/T-3.1 (embedding_cache) — VERIFIED
+- ❌ A9-D-AUDIT-184-1 (RagCachePrewarmer no-op) — OPEN
+- ❌ A9-D-AUDIT-184-2 (RAG PII fail-open single-doc) — OPEN
+- ❌ A9-D-AUDIT-184-3 (Hardcoded tenant_id/correlation_id) — OPEN
+- ❌ A9-D-AUDIT-184-4 (fastmcp_server layer violation) — OPEN</p>
+<p><strong>Cap rule:</strong> Наличие 4 незакрытых P0 → оценка ≤ 70%.</p>
+<p><strong>Итоговая готовность домена A9: 66%</strong> (cap, weighted 66).</p>
+<h3 id="53-cycle-1-phase-1">5.3 Сравнение с cycle-1 phase-1<a class="headerlink" href="#53-cycle-1-phase-1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Файл</th>
+<th>Готовность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cycle-1 phase-1 (analyst-only, 08-agents.md)</td>
+<td></td>
+<td>58%</td>
+</tr>
+<tr>
+<td>cycle-1 phase-1 (analyst-only, 09-rag.md)</td>
+<td></td>
+<td>45%</td>
+</tr>
+<tr>
+<td>cycle-1 FINAL-REPORT.md (после T-1.5 + T-3.1)</td>
+<td></td>
+<td>~68%</td>
+</tr>
+<tr>
+<td><strong>cycle-1 audit (мой, A9, independent)</strong></td>
+<td></td>
+<td><strong>66%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Расхождение: −2% от FINAL-REPORT.</strong> Объяснение расхождения:</p>
+<ol>
+<li>
+<p><strong>FINAL-REPORT</strong> оценивает только <code>core/ai/*</code> + <code>services/ai/{agents,agents_pydantic,ai_agent,agent_*}</code> (~10 файлов, ~50K LOC), а <strong>мой A9</strong> включает ВЕСЬ <code>services/ai/</code> (184 файлов) + <code>extensions/osint_agent</code> + <code>tools/rag_bulk_ingest.py</code> + <code>docs/ai/</code> + <code>infrastructure/cache/rag/</code>. Бо́льшая область → больше поверхность для находок.</p>
+</li>
+<li>
+<p><strong>FINAL-REPORT</strong> пометил <code>RAG-P0-001</code> (PII fail-open single-doc) как вне scope (RAG domain, not agents domain). Я включаю его в scope A9 — RAG является частью задания.</p>
+</li>
+<li>
+<p><strong>FINAL-REPORT</strong> не включает <code>A9-D-AUDIT-184-1</code> (RagCachePrewarmer no-op) — это RAG-P0-002 в моей трактовке domain A9.</p>
+</li>
+<li>
+<p><strong>Моя оценка учитывает:</strong> failure of <code>services/ai/agents/*</code> (4 файла, scopes A8) + <code>ai_agent/*</code> (5 файлов, scope A10) + <code>ai_providers/*</code> (7 файлов) + <code>llm/*</code> (5 файлов) + <code>eval/*</code> (4 файла) + <code>feedback/*</code> (5 файлов) + <code>document_parsers/*</code> (6 файлов) + <code>chunkers/*</code> (3 файла) + <code>model_registry/*</code> (6 файлов) + другие subdirs — <strong>большая площадь не проверена</strong>, что снижает оценку.</p>
+</li>
+<li>
+<p><strong>Моя оценка ВЫШЕ</strong> для visible scope (composition-root + sandbox + memory + cost + multimodal) — <code>+10%</code> благодаря detailed verification.</p>
+</li>
+</ol>
+<p><strong>Вывод:</strong> 66% — conservative estimate с честным coverage (60-80% прочитанного кода).</p>
+<hr />
+<h2 id="6-machine-readable-markers">6. Machine-readable markers (НЕ переводить на английский)<a class="headerlink" href="#6-machine-readable-markers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>cycle-1/B-05</code> — AIGateway capability duck-typing + bare fallback (ЗАКРЫТ, verified)</li>
+<li><code>cycle-1/T-3.1</code> — embedding_cache cachetools.TTLCache (ЗАКРЫТ, verified)</li>
+<li><code>cycle-1/P3-01</code> — entry в PHASE-3-PLAN для embedding_cache replacement</li>
+<li><code>B-XX fix (cycle N)</code> — pre-existing carryover markers (не переводить)</li>
+<li><code>D-AUDIT-## fix</code> — текущий audit (A9-D-AUDIT-184-1..34)</li>
+</ul>
+<hr />
+<h2 id="7-final-summary-phase-2-summarizer">7. Final summary для Phase 2 summarizer<a class="headerlink" href="#7-final-summary-phase-2-summarizer" title="Permanent link">&para;</a></h2>
+<p><strong>Домен A9 (Agents + AI + RAG) готов на 66%</strong> (cap rule, weighted 66).</p>
+<p><strong>3 ключевых фикса требуются СРОЧНО для достижения 80%:</strong></p>
+<ol>
+<li>
+<p><strong>A9-D-AUDIT-184-2</strong> (RAG PII fail-open on single-doc API path) — заменить 2 callsite'а в <code>entrypoints/api/v1/endpoints/rag.py</code> для маршрутизации через <code>RagIngestService</code>. +10 LOC, ~1 час работы.</p>
+</li>
+<li>
+<p><strong>A9-D-AUDIT-184-1</strong> (RagCachePrewarmer dead code) — удалить 110 LOC полностью (dead code), либо реализовать <code>RAGService.query()</code> (5 LOC). 30 минут.</p>
+</li>
+<li>
+<p><strong>A9-D-AUDIT-184-7</strong> (Duplicate LiteLLMModel adapter) — определить canonical, удалить duplicate. −115 LOC, 2-4 часа (требует evaluation).</p>
+</li>
+</ol>
+<p><strong>2 архитектурных фикса для достижения 90%:</strong></p>
+<ol>
+<li>
+<p><strong>A9-D-AUDIT-184-3</strong> (Hardcoded tenant_id/correlation_id) — получить из <code>RequestContext.current()</code>, fallback в <code>RuntimeError</code>. ~15 LOC, 2-3 часа.</p>
+</li>
+<li>
+<p><strong>A9-D-AUDIT-184-10</strong> (naive char-split в <code>chunk_text</code>) — заменить на <code>TokenChunker</code>/<code>RecursiveChunker</code>. −13 LOC, 1 час.</p>
+</li>
+</ol>
+<p><strong>Total estimated work to reach 80%:</strong> 4-7 часов developer-time, 4 файла, +25/−240 LOC net.</p>
+<p><strong>Cycle-1 T-1.5 + T-3.1 уже verified and applied</strong> — 2 P0 SECURITY находки (data-loss path) ЗАКРЫТЫ. Carryover cap остаётся в силе для 4 ещё-не-закрытых P0 (RAG-P0-001/002, hardcoded tenant_id, fastmcp layer violation).</p>
+<p><strong>Главный сигнал:</strong> P0 SECURITY fix в cycle-1 (AIGateway fail-closed) — это <strong>major win</strong>, но data-security layer (PII fail-open в RAG single-doc) остаётся <strong>unaddressed</strong>. Banking/GDPR/152-ФЗ compliance требует закрытия A9-D-AUDIT-184-2 в cycle 2.</p>
+<hr />
+<p><em>Independent audit A9 — gd_integration_tools — Cycle 1 — 2026-08-06.</em>
+<em>Coverage: 60-80% прочитанного кода от общей площади 184 AI-файлов.</em>
+<em>Не доверяй журналам техдолга — верифицируй кодом.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

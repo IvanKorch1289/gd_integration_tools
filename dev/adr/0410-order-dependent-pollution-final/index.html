@@ -1,0 +1,1782 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0410 — Финальное закрытие order-dependent падений (волна 22, кластер B6) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0410-order-dependent-22-b6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0410 — Финальное закрытие order-dependent падений (волна 22, кластер B6)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Контекст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Механизм 1 — уровень корневого логгера
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Механизм 2 — глобальный реестр action'ов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Механизм 3 — порядок импорта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-legacy-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Механизм 4 — legacy-регистрации bootstrap'а
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Проверка">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#33-2026-11-17-ci-xdist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дополнение волны 33 (2026-11-17): CI-режим (xdist)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0410-order-dependent-22-b6">ADR-0410 — Финальное закрытие order-dependent падений (волна 22, кластер B6)<a class="headerlink" href="#adr-0410-order-dependent-22-b6" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02)</li>
+<li>Автор: wave-22, кластер B6</li>
+<li>Затрагивает: <code>tests/unit/conftest.py</code>, <code>tests/unit/dsl/round_trip/test_core_processors.py</code>,
+  <code>tests/unit/dsl/blueprints/test_python_blueprints_focused.py</code>,
+  <code>tests/unit/entrypoints/api/v1/endpoints/test_p0_fixes_cycle_241.py</code>,
+  <code>tests/unit/test_order_dependent_pollution_gate.py</code></li>
+</ul>
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>ADR-0404 закрыл массовую волну order-dependent падений (86 → единицы), но
+оставил <strong>7 падений</strong>, каждое из которых проходило в изоляции и падало в
+полном прогоне <code>pytest tests/unit</code>. Волна 22, кластер B6 — финальная зачистка.</p>
+<p>Разбор дал <strong>три независимых механизма загрязнения process-global состояния</strong>,
+а не семь разных причин:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Механизм</th>
+<th>Симптом</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Уровень корневого stdlib-логгера</strong> — process-global, менялся импортом тест-модуля</td>
+<td>3 падения: <code>test_webhook_stop_router_error_swallowed</code>, <code>test_toggle_flag_exception_returns_false</code>, <code>test_schedule_cron_replace_existing_missing_schedule</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Глобальный <code>ActionHandlerRegistry</code></strong> (реестр action'ов)</td>
+<td>3 падения: <code>test_registry_is_not_empty</code>, <code>test_multi_processor_pipeline_round_trip</code>, <code>test_dispatch_action_with_payload_factory_skipped_in_spec</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Порядок импорта модулей</strong> (<code>sys.modules</code>)</td>
+<td>1 падение: <code>test_p0_2_action_not_in_registry_returns_404</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Legacy-регистрации bootstrap'а</strong> в том же реестре (обнаружено при перепроверке)</td>
+<td><code>test_transports_is_non_empty_tuple_of_strings</code> — «транспорты пуст» у чужой декларации</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1">Механизм 1 — уровень корневого логгера<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><code>tests/unit/test_manage_grpc_serve.py</code> (и ещё 3 модуля) делают
+<code>from manage import app</code> <strong>на уровне модуля</strong>. Импорт CLI-приложения тянет
+<code>init_application_logging()</code>, который выставляет корневому stdlib-логгеру
+уровень из активного профиля (в dev — <code>DEBUG</code>). Импорт происходит на этапе
+collection, когда ни одна фикстура ещё не работает, — уровень оставался
+<code>DEBUG</code> на весь прогон.</p>
+<p>При <code>DEBUG</code> каждый production-вызов
+<code>logging.getLogger(...).debug(msg, extra={"name": ...})</code> реально создаёт
+<code>LogRecord</code>, а stdlib logging отклоняет ключ <code>name</code> (он уже есть в
+<code>LogRecord</code>): <code>KeyError: "Attempt to overwrite 'name' in LogRecord"</code>.
+Исключение прилетает <strong>изнутри error-handler'а</strong>, который логирует исходную
+ошибку, — поэтому падал не «неверный» тест, а сам оборонительный код.</p>
+<h3 id="2-action">Механизм 2 — глобальный реестр action'ов<a class="headerlink" href="#2-action" title="Permanent link">&para;</a></h3>
+<p><code>ActionHandlerRegistry</code> — синглтон с тремя хранилищами: <code>_handlers</code>,
+<code>_metadata</code>, <code>_middleware</code>.</p>
+<ul>
+<li><code>tests/unit/dsl/blueprints/test_python_blueprints_focused.py</code> вызывал
+  <code>action_handler_registry.clear()</code> (сносит <strong>все три</strong> хранилища), но
+  возвращал только <code>_handlers</code>. <code>_metadata</code> терялись для всего процесса →
+  <code>test_registry_is_not_empty</code> видел «0 action'ов».</li>
+<li><code>Pipeline.build()</code> и YAML-загрузчик валидируют имена <code>dispatch_action</code> по
+  <strong>живому</strong> реестру. Пока реестр пуст — валидация пропускается; как только
+  его наполняет соседний модуль, <code>rt.handler</code> становится «неизвестным» и
+  round-trip-тесты падают с <code>Unknown action(s) in pipeline 'rt.multi'</code>.</li>
+</ul>
+<h3 id="3">Механизм 3 — порядок импорта<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p><code>legacy_aliases._dispatch_with</code> читает реестр как
+<code>from src.backend.core.api.extensions import action_handler_registry</code> —
+<strong>внутри функции</strong>, т.е. берёт атрибут модуля-фасада. Тест подменял
+<code>src.backend.dsl.commands.action_registry.action_handler_registry</code>, что
+работало только пока <code>src.backend.core.api.extensions</code> ещё не был импортирован
+(тогда импорт внутри функции подхватывал подмену). Соседний тест-модуль
+<code>tests/unit/core/api/test_extensions_facade.py</code> импортирует фасад на уровне
+модуля → подмена переставала действовать → запрос уходил в <strong>живой</strong> реестр →
+<code>500</code> вместо <code>404</code>.</p>
+<h3 id="4-legacy-bootstrap">Механизм 4 — legacy-регистрации bootstrap'а<a class="headerlink" href="#4-legacy-bootstrap" title="Permanent link">&para;</a></h3>
+<p>Импорт приложения (<code>import src.backend.main</code>, <code>import manage</code>) поднимает
+bootstrap, который регистрирует ~190 legacy-action'ов через
+<code>ActionHandlerRegistry.register()</code>. Такая регистрация создаёт <strong>минимальные</strong>
+метаданные: <code>ActionMetadata(action=..., input_model=None)</code> → <code>transports=()</code>,
+<code>description=None</code>, <code>side_effect="none"</code>.</p>
+<p>До волны 22 это было не видно: метаданные стирались фикстурой blueprint-тестов
+(см. механизм 2), и контракт-тест проходил вакуумно. После того как
+загрязнение устранено, контракт-тест увидел в глобальном реестре 104 чужие
+legacy-объявления и упал на «<code>admin.get_cache_value</code>: transports пуст».</p>
+<p>Декларативные метаданные API v1 (проверяемый контракт) при этом валидны:
+<code>action_spec_to_metadata()</code> всегда выставляет непустой <code>transports</code>
+(дефолт <code>("http",)</code>). То есть инвариант «у каждого action'а непустой
+<code>transports</code>» верен ровно для декларативных регистраций.</p>
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Уровень корневого логгера — session-baseline</strong> (<code>tests/unit/conftest.py</code>).
+   <code>pytest_configure</code> фиксирует единственный легитимный уровень сессии сразу
+   после инициализации logging-backend (до collection);
+   <code>pytest_collection_finish</code> возвращает этот уровень после collection
+   (откатывает загрязнение от импорта <code>manage</code>); autouse-фикстура
+   <code>_restore_root_logger</code> восстанавливает <strong>baseline</strong>, а не «значение на
+   входе теста» (оно уже может быть загрязнено соседним модулем).
+   Assert'ы не ослаблены, skip/xfail не вводились.</li>
+<li><strong>Реестр action'ов изолирован явно.</strong></li>
+<li><code>test_python_blueprints_focused.py</code>: snapshot/restore расширен на
+     <code>_handlers</code>, <code>_metadata</code> <strong>и</strong> <code>_middleware</code> (ADR-0404-паттерн).</li>
+<li><code>test_core_processors.py</code>: новая autouse-фикстура <code>_registered_actions</code>
+     регистрирует нужные action'ы на время теста и возвращает реестр к
+     исходному состоянию. Продуктовая DX-1-валидация имён action'ов при
+     этом <strong>остаётся включённой</strong> — тест не отключает проверку, а делает
+     зависимость от глобального состояния явной.</li>
+<li><strong>Подмена реестра — по месту чтения.</strong> Тест подменяет
+   <code>src.backend.core.api.extensions.action_handler_registry</code> — тот атрибут,
+   который действительно читает <code>legacy_aliases</code>. Молчаливая подмена
+   «похожего» имени запрещена.</li>
+<li><strong>Legacy-регистрации bootstrap'а изолированы.</strong> В
+   <code>tests/unit/conftest.py</code> добавлен контекстный менеджер
+   <code>isolated_action_registry()</code>: он снимает ТОЛЬКО те записи глобального
+   реестра, которые добавил bootstrap и у которых минимальные метаданные
+   (пустой <code>transports</code>), и оставляет декларативные метаданные API v1.
+   Применён в модулях, импортирующих приложение: <code>tests/unit/test_main.py</code>,
+   <code>tests/unit/test_main_mcp_mount.py</code>,
+   <code>tests/unit/test_main_workflow_fallback.py</code>,
+   <code>tests/unit/test_manage_grpc_serve.py</code>,
+   <code>tests/unit/test_manage_validate_profile.py</code>,
+   <code>tests/unit/core/config/test_validate_profile_merged.py</code>,
+   <code>tests/unit/cli/test_env_loading_at_startup.py</code>.</li>
+<li><strong>Снят skip, маскировавший order-dependent падения.</strong>
+   <code>test_p0_fixes_cycle_241.py</code>: 4 теста, помеченные
+   <code>@pytest.mark.skip(reason="S44 W41: pre-existing flaky test (test
+   isolation issue)")</code>, сняты с skip — после фикса причины они проходят и в
+   изоляции, и в batch-контексте. Skip был худшей формой маскировки:
+   банк правил ADR-0404 order-dependent падения <strong>не покрывает</strong>.</li>
+<li><strong>Гейт расширен</strong> (<code>tests/unit/test_order_dependent_pollution_gate.py</code>):</li>
+<li>6 новых пар «поллитер → жертва» (импорт <code>manage</code> → три log-жертвы;
+     <code>clear()</code> реестра → контракт метаданных; наполненный реестр → round-trip;
+     ранний импорт фасада → legacy-alias);</li>
+<li>новый статический скан <code>src/**</code>: вызовы <code>extra={...}</code> с
+     <strong>зарезервированным</strong> ключом <code>LogRecord</code> (<code>name</code>, <code>filename</code>, …) —
+     ровно тот класс дефектов, который дал 3 падения волны 22. Известные
+     места зафиксированы в <code>KNOWN_RESERVED_EXTRA_SITES</code> (14 файлов);
+     <strong>новое</strong> место → падение гейта, починенное место → запись обязана
+     исчезнуть (реестр может только уменьшаться).</li>
+</ol>
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Починить production-код</strong> (<code>extra={"name": ...}</code> → <code>extra={"entity_name":
+  ...}</code>) — отклонено <strong>в этой волне</strong>: правка production-кода вне зоны
+  кластера B6 и требует согласования владельца. Дефект реальный (см.
+  «Последствия»), зафиксирован гейтом и передан владельцу.</li>
+<li><strong>Понизить/зафиксировать уровень логгера в каждом из 3 тестов</strong> —
+  отклонено: оставляет order-dependence (результат всё ещё зависит от
+  чужого импорта) и прячет дефект за точечной настройкой вместо устранения
+  причины.</li>
+<li><strong><code>pytest.skip</code> / <code>xfail</code> для 7 падений</strong> — отклонено по правилу банка
+  (ADR-0404): order-dependent падения банком <strong>не покрываются</strong>.</li>
+<li><strong>Ослабить assert'ы</strong> (например, <code>&gt;= 50</code> → <code>&gt;= 0</code>) — отклонено: тест
+  перестаёт проверять контракт.</li>
+</ul>
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Полный прогон <code>pytest tests/unit</code> не даёт order-dependent падений
+  (7 → 0). Число падений снижается с 7 до 0; pre-existing падения,
+  не связанные с загрязнением, в отчёте волны указаны отдельно.</li>
+<li><strong>Открытый production-дефект (требует владельца).</strong> 14 мест в <code>src/**</code>
+  вызывают stdlib-логгер с <code>extra=</code> и зарезервированным ключом
+  (<code>name</code>/<code>filename</code>). При уровне <code>DEBUG</code> (dev-профиль, <code>settings.logging.level</code>)
+  такой вызов бросает <code>KeyError</code> из error-handler'а. Это реальный баг
+  production-кода: он не связан с тестами и воспроизводится в dev-профиле
+  без всякого pytest. Перечень — <code>KNOWN_RESERVED_EXTRA_SITES</code> гейта; фикс —
+  переименование ключа (<code>name</code> → <code>entity_name</code>/<code>schedule_name</code>/…). Правка
+  не выполнена в этой волне (вне зоны).</li>
+<li>Уровень корневого логгера в тестовой сессии теперь фиксирован
+  (уровень, выставленный logging-backend'ом, <code>INFO</code>). Тесты, которым нужен
+  <code>DEBUG</code>, обязаны выставить его сами — это явное требование вместо
+  неявной зависимости от порядка импорта.</li>
+<li>Гейт стал дороже: 12 пар «поллитер → жертва» (каждая — отдельный
+  процесс pytest) + скан <code>src/**</code>. Полный прогон гейта — ~85 с.</li>
+</ul>
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:randomly<span class="w">        </span><span class="c1"># 0 падений</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit<span class="w"> </span>-q<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dist<span class="w"> </span>loadfile<span class="w">  </span><span class="c1"># CI-режим: 0 падений</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/test_order_dependent_pollution_gate.py<span class="w"> </span>-q
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ruff<span class="w"> </span>check<span class="w"> </span>tests/unit
+</span></code></pre></div>
+<h3 id="33-2026-11-17-ci-xdist">Дополнение волны 33 (2026-11-17): CI-режим (xdist)<a class="headerlink" href="#33-2026-11-17-ci-xdist" title="Permanent link">&para;</a></h3>
+<p>Прогон в режиме CI (<code>-n 4 --dist loadfile</code>) выявил <strong>36 падений</strong>, которых
+не было в однопроцессном прогоне: process-global состояние текало между
+файлами одного воркера. Устранено <strong>11 причин</strong> (reload модулей, подмена
+<code>sys.modules</code>, кэши singleton'ов, глобальные реестры, page-config Streamlit,
+тяжёлый mypy-прогон в юнит-тесте):</p>
+<ul>
+<li><code>importlib.reload(config_loader)</code> → split-brain модуля (Vault-источник
+  выключался) — заменено сбросом флага + autouse-фикстурой;</li>
+<li><code>sys.modules['hvac'] = MagicMock()</code> без отката → подмена в фикстуре;</li>
+<li><code>FeatureFlagService</code> кэшировал runtime-overrides → свойство вместо поля
+  (<strong>production-дефект</strong>: override после lifespan re-init не виден);</li>
+<li><code>CallFunctionProcessor._active_whitelist</code> (bootstrap) → save/restore;</li>
+<li><code>app_state_singleton</code> кэшировал mock → сброс кэшей после тестов;</li>
+<li><code>ActionMetadata.transports</code> пуст у сервисных action'ов → <code>internal</code> по
+  умолчанию (<strong>production-дефект</strong>: контракт метаданных зависел от порядка);</li>
+<li>реальный <code>st.set_page_config</code> (один вызов за процесс) → нейтрализация на
+  время загрузки страницы;</li>
+<li>warning в <code>pytest.warns</code> при уже импортированном модуле → внешний recorder;</li>
+<li>mypy-budget тест запускал полный анализ <code>src</code> → заглушка;</li>
+<li>DLQ-тест требовал ровно одного <code>create_task</code> → проверка по имени задачи;</li>
+<li>контракт action-метаданных брал весь реестр → фильтрация по scope.</li>
+</ul>
+<p>Итог: <strong>24 122 passed, 0 failed, 0 errors</strong> в каноническом CI-режиме
+(<code>-n 2 --dist loadfile</code>, как <code>make unit-tests</code>; 13:28) —
+<code>.run/wave13-logs/reg_ci_mode_52.txt</code>. Более жёсткий режим <code>-n 4</code>:
+24 117 passed / 0 failed (<code>.run/wave13-logs/reg_xdist_48.txt</code>).</p>
+<p>Дополнительно устранены (волна 33, продолжение): заглушка <code>hvac</code> без
+отката, <code>reload</code> шима auth_selector (оставлял mock в re-export'ах),
+<code>_VERIFIERS</code> core.auth_selector (откатывался только в app-shutdown),
+correlation-id ContextVar (попадал в outbox-запись), cleanup подмодулей
+polars (циклический импорт в <code>polars.lazyframe</code>), загрузка BGE-модели в
+dspy-тестах и semantic-поиске шаблонов, таймаут сканеров синтаксиса,
+перф-бенчмарки msgspec (банк xfail расширен до 4 записей).</p>
+<p>Гейт падает, если: (а) банк xfail вырос, (б) запись банка указывает на
+несуществующий тест, (в) появился файл с маркером
+<code>ADR-0404-ORDER-DEPENDENT</code>, не зарегистрированный в реестре жертв,
+(г) появился новый файл с модульной подменой глобального состояния,
+(д) известная пара «поллитер → жертва» снова даёт падения,
+(е) в <code>src/**</code> появилось новое место с зарезервированным ключом в <code>extra=</code>
+или запись реестра устарела.</p>
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0404 — диагностика и гейт order-dependent падений (правило банка).</li>
+<li>ADR-0304 — синтаксис <code>except</code> (в репозитории используется PEP 758).</li>
+<li>ADR-0372 — <code>Settings.reload()</code> перечитывает конфиг <strong>in-place</strong>.</li>
+<li>ADR-0392 — окружение логирования по умолчанию — из профиля.</li>
+<li><code>docs/roadmap/PROD_READINESS_GAPS.md</code> — owner-задачи по optional-зависимостям
+  и Temporal-окружению.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

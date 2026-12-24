@@ -1,0 +1,1886 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0423 — Полнота OpenAPI-схемы и лимиты загрузки файлов (кластер F6b-2) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0423-openapi-f6b-2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0423 — Полнота OpenAPI-схемы и лимиты загрузки файлов (кластер F6b-2)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Решение
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Решение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-entrypointsapiopenapi_completenesspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Новый слой полноты — entrypoints/api/openapi_completeness.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Таксономия исключений (все 69 актуальных)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Подключение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Загрузка файлов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Итог
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернативы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Последствия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owner-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Открытое (owner-задачи)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0423-openapi-f6b-2">ADR-0423 — Полнота OpenAPI-схемы и лимиты загрузки файлов (кластер F6b-2)<a class="headerlink" href="#adr-0423-openapi-f6b-2" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Статус: Accepted (2026-11-02, волна 25, кластер F6b-2 — полнота OpenAPI + лимиты загрузки)</li>
+<li>Cycle: 184 (волна 25)</li>
+<li>Связан с:</li>
+<li>ADR-0422 (контракт API, CORS/CSRF, полнота OpenAPI и лимиты загрузки — волна 24, предшественник),</li>
+<li>ADR-0421 (action-permission enforcement — ролевые 403),</li>
+<li>ADR-0385 (env-ключи с наследованием),</li>
+<li>ADR-0112/ADR-0365 (allowlist-валидация — тот же принцип для content-type)</li>
+<li>Затрагивает:</li>
+<li><code>src/backend/entrypoints/api/openapi_completeness.py</code> (новый),</li>
+<li><code>src/backend/entrypoints/api/openapi_security.py</code>,</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/files.py</code>,</li>
+<li><code>tests/unit/entrypoints/api/test_openapi_completeness.py</code> (новый),</li>
+<li><code>tests/unit/entrypoints/api/v1/test_files_upload_stream_content_type.py</code> (новый)</li>
+</ul>
+<hr />
+<h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Волна 24 (ADR-0422) закрыла две половины аудита кластера F6b:
+4xx-ответы для защищённых операций и лимиты загрузки файлов
+(<code>await file.read()</code> → чтение чанками, 413/415). Кластер F6b-2 (эта волна)
+закрывает остаток — <strong>неполноту самой спецификации</strong>.</p>
+<p>Измерение «сырой» схемы приложения (без аннотаций OpenAPI, 446 операций):</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>операций без единого 4xx-ответа</td>
+<td><strong>206</strong></td>
+</tr>
+<tr>
+<td>мутаций без <code>requestBody</code></td>
+<td><strong>188</strong></td>
+</tr>
+<tr>
+<td>живых маршрутов, скрытых от схемы (<code>include_in_schema=False</code>)</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td>операций, отдающих 4xx, не описанных в схеме</td>
+<td>413/415 (загрузка), 401/429 (step-up)</td>
+</tr>
+</tbody>
+</table>
+<p>Причины по пунктам:</p>
+<ol>
+<li><strong><code>requestBody</code> (188 мутаций).</strong> FastAPI выводит <code>requestBody</code> только для
+   параметров тела, объявленных в сигнатуре обработчика. Обработчики,
+   читающие тело вручную (<code>await request.json()</code> — auto-registered actions и
+   legacy-алиасы, <code>request.stream()</code> — streaming-загрузка, <code>await
+   request.form()</code> — SAML ACS, <code>await request.body()</code> — SOAP/webhooks),
+   тела в схеме не имеют, хотя принимают его в рантайме. Клиент,
+   сгенерированный из спецификации, не знает, что посылать.</li>
+<li><strong>16 legacy-алиасов</strong> (<code>/api/v1/orders/*</code>, <code>/api/v1/users/*</code>,
+   <code>/api/v1/files/*</code>, <code>/api/v1/orderkinds/*</code>) зарегистрированы с
+   <code>include_in_schema=False</code>: маршруты живые, но спецификация о них молчала,
+   а Streamlit на них опирается (<code>api_clients/orders.py</code> и др.).</li>
+<li><strong>4xx, о которых схема молчала.</strong> Буферизованная загрузка отдаёт 413
+   (лимит размера) и 415 (content-type вне allowlist'а), step-up/login —
+   401 (нет <code>X-Step-Up-Token</code>) и 429 (rate-limit per IP). В схеме их не
+   было, хотя <code>annotate_error_responses</code> закрывал только 401/403.</li>
+<li><strong>Path-параметры вне схемы.</strong> Часть action-роутов объявляет placeholder
+   в пути (<code>/storage/scan_file/{file_uuid}</code>), но не биндит его в сигнатуре:
+   FastAPI такой параметр в <code>parameters</code> не выводит, хотя маршрут без
+   сегмента не совпадёт. Клиент по спецификации не знает, что сегмент
+   обязателен.</li>
+</ol>
+<hr />
+<h2 id="_2">Решение<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-entrypointsapiopenapi_completenesspy">1. Новый слой полноты — <code>entrypoints/api/openapi_completeness.py</code><a class="headerlink" href="#1-entrypointsapiopenapi_completenesspy" title="Permanent link">&para;</a></h3>
+<p>Слой <strong>не выдумывает контракт</strong>: <code>requestBody</code> добавляется только там, где
+обработчик действительно читает тело, а каждое исключение получает причину.</p>
+<ul>
+<li><code>annotate_request_bodies(schema)</code> — <code>requestBody</code> для мутаций, читающих
+  тело вручную. Правила (по путям, а не по точным URL: монтирование
+  GraphQL/SOAP/webhook-роутов зависит от конфигурации приложения):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Правило</th>
+<th>Media-type</th>
+<th>Кто читает тело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>префикс <code>/api/v1/auto/</code></td>
+<td><code>application/json</code></td>
+<td><code>auto_register.py</code> (<code>request.json()</code>)</td>
+</tr>
+<tr>
+<td>суффикс <code>/storage/upload-stream</code></td>
+<td><code>application/octet-stream</code></td>
+<td><code>files.py</code> (<code>request.stream()</code>)</td>
+</tr>
+<tr>
+<td>суффикс <code>/saml/acs</code></td>
+<td><code>application/x-www-form-urlencoded</code></td>
+<td><code>auth_saml.py</code> (<code>request.form()</code>)</td>
+</tr>
+<tr>
+<td>суффикс <code>/graphql</code></td>
+<td><code>application/json</code></td>
+<td>GraphQL-роутер (тело запроса)</td>
+</tr>
+<tr>
+<td>префикс <code>/soap</code></td>
+<td><code>application/xml</code></td>
+<td><code>soap_handler.py</code> (<code>request.body()</code>)</td>
+</tr>
+<tr>
+<td>префикс <code>/express/</code></td>
+<td><code>application/json</code></td>
+<td><code>express/router.py</code> (<code>request.json()</code>)</td>
+</tr>
+<tr>
+<td>префикс <code>/webhooks/</code></td>
+<td><code>application/json</code></td>
+<td><code>webhook/handler.py</code> (<code>request.body()</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Тело помечается <code>required: false</code> — обработчики принимают и пустое тело.
+* <code>annotate_legacy_aliases(app, schema)</code> — скрытые legacy-маршруты
+  публикуются как операции с <code>deprecated: true</code> и <code>x-legacy-alias: true</code>
+  (+ <code>requestBody</code> для POST/PUT — алиас читает JSON вручную). Инфраструктурные
+  алиасы (<code>/healthz</code>, <code>/livez</code>, <code>/metrics</code>) в схему не попадают: они не API.
+* <code>annotate_path_parameters(schema)</code> — path-параметры, объявленные в
+  шаблоне пути, но не выведенные FastAPI, описываются как обязательные
+  (<code>in: path</code>, <code>required: true</code>).
+* <code>annotate_operation_errors(schema)</code> — реальные 4xx не-auth слоя: 413/415
+  для загрузки, 401/429 для <code>login</code>/<code>step-up-request</code>.
+* <code>classify_missing_request_body()</code> + <code>undocumented_mutations_without_request_body()</code> —
+  <strong>таксономия причин и гейт</strong>: у каждой мутации без <code>requestBody</code> должна
+  быть причина; недокументированных быть не должно.</p>
+<h3 id="2-69">2. Таксономия исключений (все 69 актуальных)<a class="headerlink" href="#2-69" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Причина</th>
+<th>Операций</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>идентификатор в пути — тело контрактом не предусмотрено</td>
+<td>48</td>
+</tr>
+<tr>
+<td>параметры в query — тело контрактом не предусмотрено</td>
+<td>10</td>
+</tr>
+<tr>
+<td>auto-registered action: payload в query (метод без тела)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>legacy-контракт action'а: ключ в query</td>
+<td>1</td>
+</tr>
+<tr>
+<td>операция без параметров (сброс кэша / перезагрузка конфигурации / перезагрузка IP-правил)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>выдача step-up-токена по IP-контексту</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">3. Подключение<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p><code>openapi_security.apply_security_to_openapi()</code> вызывает
+<code>annotate_completeness(app, schema)</code> перед <code>annotate_error_responses(schema)</code>
+(порядок: security → legacy-алиасы → path-параметры → <code>requestBody</code> →
+4xx → 401/403 для защищённых операций). Отдельный файл app-factory не
+трогался: точка подключения — уже существующая обёртка <code>app.openapi</code>.</p>
+<h3 id="4">4. Загрузка файлов<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>HTTP_413_REQUEST_ENTITY_TOO_LARGE</code> → <code>HTTP_413_CONTENT_TOO_LARGE</code>:
+  прежнее имя объявлено deprecated в Starlette и печатало warning.</li>
+<li>Streaming-эндпоинт <code>/storage/upload-stream</code> проверяет <code>content-type</code> по
+  тому же allowlist'у, что и буферизованная загрузка → <strong>415 до чтения
+  тела</strong> (загрузка в S3 шла мимо allowlist'а). Content-type не передан —
+  запрос принимается (прежний контракт не меняется).</li>
+<li>Лимиты (<code>MAX_UPLOAD_BYTES</code> = 64 MiB, <code>MAX_STREAM_UPLOAD_BYTES</code> = 1 GiB)
+  остались константами модуля; вынос в конфиг-модель — вне зоны
+  (см. «Открытое»).</li>
+</ul>
+<h3 id="5">5. Итог<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>«сырая» схема</th>
+<th>после аннотаций</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>операций</td>
+<td>446</td>
+<td>462 (+16 legacy-алиасов)</td>
+</tr>
+<tr>
+<td>операций без 4xx</td>
+<td>206</td>
+<td><strong>3</strong> (все public и не мутации: <code>/health</code>, <code>/ready</code>, <code>/api/v1/auth/methods</code>)</td>
+</tr>
+<tr>
+<td>мутаций без <code>requestBody</code></td>
+<td>188</td>
+<td><strong>69</strong>, у всех документированная причина</td>
+</tr>
+<tr>
+<td>недокументированных исключений</td>
+<td>—</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>мутаций без <code>requestBody</code> и без причины (гейт)</td>
+<td>—</td>
+<td>0 (иначе падает тест)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">Альтернативы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Дописать <code>requestBody</code> всем 188 мутациям.</strong> Отклонено: это была бы ложь
+   в спецификации (<code>DELETE /order/delete/{id}</code> тела по контракту не имеет);
+   документированное исключение с причиной честнее.</li>
+<li><strong>Перенести тело в сигнатуры обработчиков</strong> (<code>Body(...)</code> в
+   <code>auto_register.py</code> / <code>legacy_aliases.py</code>). Отклонено: меняется рантайм-
+   контракт (невалидное тело перестаёт быть допустимым, 422 вместо
+   терпимого разбора) и затрагиваются файлы вне зоны кластера.</li>
+<li><strong>Оставить legacy-алиасы скрытыми.</strong> Отклонено: схема молчала о живом
+   маршруте, на котором стоит UI; «не молча» — публикуем как <code>deprecated</code>.</li>
+<li><strong>Удалить legacy-алиасы.</strong> Отклонено: клиентStreamlit
+   (<code>45_Админ.py</code> → <code>/api/v1/users/all</code>) ещё зависит от них; удаление —
+   отдельная owner-задача с миграцией клиента.</li>
+<li><strong>Лимиты загрузки — в конфиг-модель (<code>core/config</code>).</strong> Отклонено для этой
+   волны: <code>core/config/**</code> вне зоны кластера; константы допустимы по
+   требованию аудита («настройка или константа»).</li>
+<li><strong>Не проверять content-type в streaming-загрузке.</strong> Отклонено: эндпоинт
+   писал в S3 любой тип (включая HTML/исполняемые файлы), обходя allowlist
+   буферизованной загрузки; проверка выполняется до чтения тела.</li>
+<li><strong>Проверять content-type в streaming-загрузке строго (обязателен).</strong>
+   Отклонено: ломает действующий контракт (content-type опционален).</li>
+</ol>
+<hr />
+<h2 id="_4">Последствия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Позитивные:</strong> опубликованная спецификация описывает реальные ответы
+  (4xx) и реальные тела (196 операций с <code>requestBody</code>); клиент-генератор
+  получает корректные запросы к 120 auto-action'ам, SOAP, webhooks и
+  streaming-загрузке; скрытые legacy-маршруты видны и помечены
+  <code>deprecated</code>; обязательные path-сегменты описаны; новые мутации без тела
+  не могут появиться молча — гейт падает.</li>
+<li><strong>Отрицательные / риски:</strong></li>
+<li>правила сопоставления путей (префикс/суффикс) требуют ревизии при
+    новых монтированиях; гейт на это отреагирует падением — это намеренно;</li>
+<li>публикация legacy-алиасов в схеме показывает их клиент-генераторам —
+    они помечены <code>deprecated</code>, но формально «живой» контракт;</li>
+<li>allowlist content-type в streaming-загрузке может отклонить ранее
+    принимаемые типы (список расширяется одной правкой константы);</li>
+<li><code>annotate_path_parameters</code> описывает параметр, который рантайм не
+    биндит в обработчик (см. «Открытое», п. 2) — это правда о маршрутизации,
+    но не о бизнес-логике.</li>
+<li><strong>Вне зоны ADR-0423:</strong> удаление legacy-алиасов; перенос лимитов загрузки и
+  allowlist в конфиг-профили; исправление небиндинга path-параметров в
+  storage-action'ах; чистка Streamlit-зависимости от <code>/api/v1/users/all</code>.</li>
+</ul>
+<hr />
+<h2 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>tests/unit/entrypoints/api/test_openapi_completeness.py</code> —
+  <code>requestBody</code> есть у мутаций, читающих тело (auto-action, streaming —
+  бинарное тело); ни одной мутации без тела без документированной причины
+  (гейт по живой схеме приложения); у каждой мутации есть 4xx; 413/415 у
+  загрузки, 401/429 у login/step-up; legacy-алиасы опубликованы как
+  <code>deprecated</code> и несут <code>requestBody</code>; инфраструктурные алиасы не публикуются;
+  префикс auto совпадает с регистратором; аннотация идемпотентна.</li>
+<li><code>tests/unit/entrypoints/api/v1/test_files_upload_stream_content_type.py</code> —
+  недопустимый content-type → 415 <strong>без чтения тела</strong>; разрешённый —
+  прежний контракт ответа; отсутствие content-type — прежний контракт.</li>
+<li><code>tests/unit/entrypoints/api/v1/test_files_upload_limits.py</code> (ADR-0422) —
+  зелёный: 413/415, файл не читается целиком в RAM, streaming &gt; лимита → 413.</li>
+<li>Гейты: <code>ruff check</code> по изменённым файлам — чисто;
+  <code>tools/config_audit.py --scope orphans</code> → 0;
+  <code>tools/check_layers.py --strict</code> → 41 (baseline не изменился);
+  <code>tools/checks/mypy_budget.py</code> → OK;
+  <code>tools/check_docstrings.py</code> → 0 missing.</li>
+<li>Регресс-прогон: <code>tests/unit/entrypoints</code> → 1732 passed.</li>
+</ul>
+<hr />
+<h2 id="owner-">Открытое (owner-задачи)<a class="headerlink" href="#owner-" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Удаление legacy-алиасов.</strong> Владелец: платформа/frontend. Критерии:
+   после удаления <code>legacy_aliases.py</code> гейт <code>test_api_contract_paths.py</code>
+   зелёный, ни одна страница Streamlit не обращается к
+   <code>/api/v1/{orders,users,files,orderkinds}/*</code> (сейчас — <code>45_Админ.py</code>).</li>
+<li><strong>Небиндинг path-параметров storage-action'ов.</strong> Владелец: платформа.
+   <code>/storage/{download_file,get_download_link_file,get_file_base64,scan_file}/{file_uuid}</code>
+   объявляют placeholder, но <code>ActionSpec.path_model</code> не задан, поэтому ключ
+   не доходит до сервиса. Схема теперь описывает сегмент как обязательный
+   (маршрутизация честна), но бизнес-часть — вне зоны ADR-0423.</li>
+<li><strong>Лимиты загрузки и allowlist в конфиг.</strong> Владелец: платформа. Критерии:
+   значения вынесены из констант <code>files.py</code> в модель настроек и
+   переопределяются per-деплой.</li>
+<li><strong>Индекс ADR.</strong> <code>docs/adr/INDEX.md</code> не редактировался (правило кластера) —
+   индекс перегенерируется отдельной операцией.</li>
+</ol>
+<hr />
+<h2 id="_6">Связи<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0422 — предыдущая волна: 4xx через <code>annotate_error_responses</code>,
+  лимиты загрузки (<code>_read_limited</code>, <code>_limited_stream</code>).</li>
+<li>ADR-0421 — ролевые 403 в admin-эндпоинтах.</li>
+<li>ADR-0385 — env-ключи с наследованием (<code>SEC_CORS_ORIGINS</code>).</li>
+<li><code>src/backend/entrypoints/api/openapi_security.py</code> — аннотация <code>security</code> и
+  401/403; точка подключения полноты.</li>
+<li><code>src/backend/entrypoints/api/openapi_completeness.py</code> — новый слой полноты.</li>
+<li><code>src/backend/entrypoints/api/v1/endpoints/files.py</code> — лимиты и allowlist
+  загрузки.</li>
+<li><code>src/backend/entrypoints/api/generator/auto_register.py</code> — auto-действия
+  (<code>_AUTO_PREFIX</code>), чьё тело читается вручную.</li>
+<li><code>src/backend/entrypoints/middlewares/login_step_up.py</code> — 401/429 вне
+  auth-guard'а.</li>
+<li><code>src/backend/entrypoints/middlewares/auth_required.py</code> —
+  <code>DEFAULT_PUBLIC_PATH_PREFIXES</code> (источник признака «public»).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

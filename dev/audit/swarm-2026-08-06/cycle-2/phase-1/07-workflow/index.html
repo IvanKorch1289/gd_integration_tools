@@ -1,0 +1,2453 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle 2 — Phase 1 — Workflow domain audit - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cycle-2-phase-1-workflow-domain-audit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle 2 — Phase 1 — Workflow domain audit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope / не проверено
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope / не проверено">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверено (прочитано и верифицировано)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Не проверено
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verified-strengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Verified strengths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-findings-table-p0p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Findings table (P0..P4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-detailed-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Detailed evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Detailed evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p0-001-workflowflags-docstring-lie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P0-001 — WorkflowFlags docstring lie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p0-002-4-processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P0-002 — 4 процессора без @processor декоратора
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p0-003-activitybridge-production-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P0-003 — ActivityBridge не используется в production worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p0-004-temporalworkerpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P0-004 — TemporalWorkerPool не инстанцируется
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p0-005-_bootstrap_default_declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P0-005 — _bootstrap_default_declarations импортирует несуществующие модули
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p1-001-orders_dslpy-then" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P1-001 — orders_dsl.py использует несуществующий .then()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p1-002-workflowcostestimator-silent-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P1-002 — WorkflowCostEstimator silent fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p1-003-legacy-gatewaycompiler-dead-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P1-003 — Legacy GatewayCompiler dead code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p2-001-compensate_signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P2-001 — COMPENSATE_SIGNAL мёртвый контракт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p2-004-bpmnimportnotavailableerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P2-004 — BpmnImportNotAvailableError никогда не возбуждается
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p3-001-slatracker-production-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P3-001 — SlaTracker не используется в production runner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-wf-p3-003-stepauditmiddleware-executor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOMAIN-WF-P3-003 — StepAuditMiddleware не подключён к executor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-violation-173180-vs-baseline-175" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer violation рост (173→180 vs BASELINE 175)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cycle-1-residuals-verified-mutated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cycle-1 residuals (verified или mutated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-contradictions-overlaps-to-flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Contradictions / overlaps to flag
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Contradictions / overlaps to flag">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c-1-register_workflows_with_temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-1. register_workflows_with_temporal — фантомная функция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-2-documentation-lie-temporalworkerpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-2. Documentation lie про TemporalWorkerPool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-3-run_workflow_by_id-workflow_subprocesspy-vs-workflowlauncher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-3. run_workflow_by_id в workflow_subprocess.py vs WorkflowLauncher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-4-cycle-33-restore-gateways-vs-factorypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-4. Cycle 33 restore для gateways vs factory.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-5-orders_dslpy-vs-existing-builder-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C-5. orders_dsl.py vs existing builder API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-readiness-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Readiness score 0–100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommended-next-tasks-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommended next tasks (без блокировки work)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commands run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cycle-2-phase-1-workflow-domain-audit">Cycle 2 — Phase 1 — Workflow domain audit<a class="headerlink" href="#cycle-2-phase-1-workflow-domain-audit" title="Permanent link">&para;</a></h1>
+<p><strong>Audit date:</strong> 2026-08-06
+<strong>Scope (read-only, do not mutate):</strong>
+- <code>src/backend/dsl/workflow/**</code> (builder, compiler, gateways, launcher, orchestrator, yaml_io, visualize, dryrun, bpmn_importer, versioning, templates, spec, builder.pyi, <strong>init</strong>, handlers)
+- <code>src/backend/dsl/engine/processors/workflow/**</code>
+- <code>src/backend/dsl/engine/processors/invoke_workflow.py</code>
+- <code>src/backend/dsl/engine/processors/cancel_workflow.py</code>
+- <code>src/backend/dsl/engine/processors/sub_workflow.py</code>
+- <code>src/backend/services/workflow/**</code> (только <code>__init__.py</code> re-export facade)
+- <code>src/backend/services/workflows/**</code> (cost_estimator, facade, hitl_*, saga_history, sla_alerting, template_registry)
+- <code>src/backend/infrastructure/workflow/**</code> (executor, factory, lite_temporal_backend, middlewares, outbox_worker, pg_runner_backend, pg_runner_internals, registry, runner, saga_state, temporal_backend, temporal_client, versioning, worker, worker_probes, <strong>init</strong>)
+- <code>src/backend/core/workflow_registry.py</code>
+- <code>src/backend/core/workflow/**</code> (backend, compensation, fake_backend, <strong>init</strong>)
+- <code>src/backend/core/config/workflow.py</code>
+- <code>src/backend/core/config/features/workflow.py</code>
+- <code>tests/workflow/**</code> + <code>tests/unit/dsl/workflow/**</code> + <code>tests/unit/services/workflows/**</code> + <code>tests/unit/infrastructure/workflow/**</code> (точечно, для подтверждения use)</p>
+<p>HEAD: <code>ca5bff93</code> (cycle 2 baseline). Не атрибутирую cycle 1 неподтверждённые правки (см. BASELINE.md).</p>
+<hr />
+<h2 id="1-scope">1. Scope / не проверено<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<h3 id="_1">Проверено (прочитано и верифицировано)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>Все файлы scope прочитаны целиком или ключевыми окнами (классы/функции/строки импорта). Основные проверки:</p>
+<ul>
+<li><code>src/backend/core/config/features/workflow.py</code> — все 5 полей WorkflowFlags.</li>
+<li><code>src/backend/dsl/engine/processors/{invoke_workflow,cancel_workflow,sub_workflow}.py</code> — зарегистрированы через <code>@processor</code> (namespace="core", category="workflow").</li>
+<li><code>src/backend/dsl/engine/processors/workflow/**</code> — 4 файла процессоров, <strong>ни один</strong> не использует <code>@processor</code> декоратор.</li>
+<li><code>src/backend/dsl/workflow/compiler/activity_bridge.py</code> — все API.</li>
+<li><code>src/backend/infrastructure/workflow/{worker,runner,executor,factory,temporal_backend,temporal_client}.py</code> — поиск ссылок на <code>ActivityBridge</code>, <code>TemporalWorkerPool</code>, <code>register_workflows_with_temporal</code>.</li>
+<li><code>src/backend/core/workflow/{backend,compensation,fake_backend,__init__}.py</code> — Protocol и Pydantic модели.</li>
+<li><code>src/backend/core/workflow_registry.py</code> — singleton, регистрация и lookup.</li>
+<li><code>src/backend/services/workflows/facade.py</code> — capability-gated facade.</li>
+<li><code>src/backend/dsl/workflow/{dryrun,bpmn_importer,yaml_io,versioning,visualize,gateways}.py</code> — конкретные проверки на использование.</li>
+<li><code>tools/check_layers.py --root src</code> + <code>wc -l tools/check_layers_allowlist.txt</code> (см. ниже).</li>
+<li><code>python -m pytest tests/unit/dsl/workflow/{test_dryrun,test_bpmn_importer,test_launcher,test_gateways,test_yaml_round_trip,test_builder,test_visualize,test_versioning,test_spec,test_to_mermaid}.py tests/unit/core/workflow/test_compensation.py</code> — 146 PASSED, 4 FAILED из-за missing optional deps (simpleeval/jmespath; не связаны с security).</li>
+<li><code>tests/unit/infrastructure/workflow/test_replay_registry_cycle33.py</code> (через grep) — есть тесты <code>workflow_registry.register</code>/<code>get</code>.</li>
+</ul>
+<h3 id="_2">Не проверено<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тесты вне <code>tests/unit/{dsl/workflow,services/workflows,core/workflow,infrastructure/workflow}</code> (не в scope).</li>
+<li><code>extensions/**</code> кроме <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> (затронут как reference).</li>
+<li><code>manage.py</code> и <code>src/backend/plugins/composition/lifecycle/startup.py</code> — точечно проверены только в контексте Worker registration bootstrap.</li>
+<li>Production Temporal worker config в deploy/ — не в scope.</li>
+<li>Runtime e2e в реальном Temporal кластере — не выполнялось (dev_light без <code>temporalio</code> SDK).</li>
+<li>Лицензионный/maintenance риск библиотек (<code>simpleeval</code>, <code>jmespath</code>, <code>temporalio</code>) — не проверено (см. ниже, требует внешнего исследования).</li>
+<li><code>docs/audit/swarm-2026-08-06/cycle-1/**</code>, <code>KNOWN_ISSUES.md</code>, <code>CLAUDE.md</code>, <code>PLAN.md</code>, <code>DEEP_AUDIT_REPORT.md</code>, <code>triage_allowlist_report.md</code>, <code>PHASE-2-SUMMARY.md</code>, <code>PHASE-3-PLAN.md</code> — не читал по инструкции.</li>
+</ul>
+<hr />
+<h2 id="2-verified-strengths">2. Verified strengths<a class="headerlink" href="#2-verified-strengths" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Что работает</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>Protocol-based архитектура <code>WorkflowBackend</code> (start_workflow / signal / query / cancel / await_completion / replay / await_external_signal / start_child_workflow).</td>
+<td><code>src/backend/core/workflow/backend.py:65-191</code></td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>3 production-готовых бэкенда: <code>TemporalWorkflowBackend</code>, <code>LiteTemporalBackend</code>, <code>PgRunnerWorkflowBackend</code> + <code>FakeWorkflowBackend</code> для тестов.</td>
+<td><code>src/backend/infrastructure/workflow/{temporal_backend,lite_temporal_backend,pg_runner_backend}.py</code>, <code>src/backend/core/workflow/fake_backend.py:1-205</code></td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>Динамическая компиляция <code>WorkflowDeclaration</code> → <code>@workflow.defn</code> через <code>compile_workflow</code> + singleton <code>workflow_registry</code>. Re-emission идемпотентен (cycle 37 fix).</td>
+<td><code>src/backend/dsl/workflow/compiler/emitter.py:72-177</code></td>
+</tr>
+<tr>
+<td>S-4</td>
+<td>Полная saga-сематика с <code>compensate_map</code> (explicit name→step) + positional fallback, <code>strict_compensate=True</code> для fail-loud.</td>
+<td><code>src/backend/dsl/workflow/spec/activity_declarations.py:47-130</code>, <code>src/backend/dsl/workflow/compiler/step_compilers.py:181-282</code></td>
+</tr>
+<tr>
+<td>S-5</td>
+<td><code>WorkflowFacade</code> (capability-gated) — единственный путь из плагинов к backend, с audit-sink через <code>WorkflowAuditSink</code>.</td>
+<td><code>src/backend/services/workflows/facade.py:40-192</code></td>
+</tr>
+<tr>
+<td>S-6</td>
+<td>Cycle 33 restore XOR/AND/OR gateways + runtime-компиляция <code>compile_xor/and/or</code> + <code>simpleeval</code> для условий (sandbox-safe).</td>
+<td><code>src/backend/dsl/workflow/compiler/gateways.py:124-227</code>, <code>src/backend/dsl/workflow/builder/gateway_mixin.py:1-102</code></td>
+</tr>
+<tr>
+<td>S-7</td>
+<td>5 advanced declarations (Reflect/Checkpoint/Guardrail/Escalate/AgentInvoke) скомпилированы через <code>compile_*_step</code> и dispatch через <code>dispatch_step_compile</code>.</td>
+<td><code>src/backend/dsl/workflow/compiler/step_compilers.py:514-723</code></td>
+</tr>
+<tr>
+<td>S-8</td>
+<td>HITL <code>HitlService</code> + Redis-backed <code>RedisHitlSignalStore</code> + pub/sub broadcast (best-effort, не ломает polling waiter).</td>
+<td><code>src/backend/services/workflows/hitl_service.py:318-487</code>, <code>src/backend/services/workflows/hitl_signal_store_redis.py:1-310</code></td>
+</tr>
+<tr>
+<td>S-9</td>
+<td>Saga LRA processor + <code>WorkflowStateRepository</code> (persistent compensating state с RLS).</td>
+<td><code>src/backend/infrastructure/workflow/saga_state.py:117-277</code>, <code>src/backend/dsl/engine/processors/saga_lra.py</code></td>
+</tr>
+<tr>
+<td>S-10</td>
+<td>StepAuditMiddleware (async ClickHouse writer с back-pressure + per-tenant scoping) + <code>StepAuditEvent</code> dataclass.</td>
+<td><code>src/backend/infrastructure/workflow/middlewares/step_audit.py:1-308</code></td>
+</tr>
+<tr>
+<td>S-11</td>
+<td>Standalone durable worker через <code>DurableWorkflowRunner</code> (LISTEN/NOTIFY + advisory lock + lease-based). Worker-реплики координируются через DB. K8s probes server + Prometheus gauges.</td>
+<td><code>src/backend/infrastructure/workflow/{worker.py,runner.py,worker_probes.py}</code></td>
+</tr>
+<tr>
+<td>S-12</td>
+<td>BPMN 2.0 → WorkflowDeclaration import (через stdlib + defusedxml XXE-guard). Топологическая сортировка sequence-flow.</td>
+<td><code>src/backend/dsl/workflow/bpmn_importer.py:50-444</code></td>
+</tr>
+<tr>
+<td>S-13</td>
+<td><code>WorkerVersioningHelper</code> для Temporal Worker Versioning (BuildID pinning). Lazy import — temporalio не подтягивается до первого использования.</td>
+<td><code>src/backend/infrastructure/workflow/versioning/worker_versioning.py:1-159</code></td>
+</tr>
+<tr>
+<td>S-14</td>
+<td><code>core.workflow.__init__</code> — lazy <code>__getattr__</code> для <code>create_workflow_backend</code> (single export surface для extensions).</td>
+<td><code>src/backend/core/workflow/__init__.py:24-30</code></td>
+</tr>
+<tr>
+<td>S-15</td>
+<td><code>WorkflowLauncher</code> SemVer resolution с packaging.specifiers. Worker instance resolution в <code>InvokeWorkflowProcessor._resolve_workflow_version</code> под feature-flag.</td>
+<td><code>src/backend/dsl/workflow/launcher.py:1-208</code>, <code>src/backend/dsl/engine/processors/invoke_workflow.py:129-157</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-findings-table-p0p4">3. Findings table (P0..P4)<a class="headerlink" href="#3-findings-table-p0p4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Priority</th>
+<th>Path:Line</th>
+<th>Краткое описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-WF-P0-001</td>
+<td>P0</td>
+<td><code>src/backend/core/config/features/workflow.py:33-73</code></td>
+<td>WorkflowFlags docstring lie: 4 из 5 флагов задокументированы как <code>default-OFF до интеграции</code>, реально <code>default=True</code> (legacy_disabled, yaml_round_trip, bpmn_import, gateways_enabled). <code>workflow_orchestrator_enabled</code> — корректно default=False.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P0-002</td>
+<td>P0</td>
+<td><code>src/backend/dsl/engine/processors/workflow/{workflow_subprocess,workflow_convert}.py</code> + <code>workflow/best_practices/{claim_check,continue_as_new}.py</code></td>
+<td>4 процессора не зарегистрированы через <code>@processor</code>. В отличие от <code>invoke_workflow/cancel_workflow/sub_workflow</code> (в <code>dsl.engine.processors.workflow.__init__</code>), они не попадают в <code>processor_registry</code> и не могут быть вызваны из DSL-маршрутов.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P0-003</td>
+<td>P0</td>
+<td><code>src/backend/dsl/workflow/compiler/activity_bridge.py:1-356</code></td>
+<td>ActivityBridge (356 LOC) написана, тесты существуют (<code>tests/unit/dsl/workflow/compiler/test_activity_bridge.py</code>), но <strong>production worker не использует</strong> эту машинерию. <code>infrastructure/workflow/worker.py</code> поднимает <code>DSLStepExecutor</code> поверх <code>WorkflowSpec</code>, а не <code>@workflow.defn</code> классы. <code>register_workflows_with_temporal</code> — задокументирован как существующий, но нигде не определён.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P0-004</td>
+<td>P0</td>
+<td><code>src/backend/infrastructure/workflow/temporal_client.py:227-320</code></td>
+<td><code>TemporalWorkerPool</code> определён (94 LOC), но <strong>не инстанцируется ни в одном prod/test коде</strong>. Используется только в <code>core/scaling/auto_scaler.py:139</code> (docstring) и <code>infrastructure/scheduler/temporal_scheduler_backend.py:24</code> (docstring) + docs/tutorials/04_temporal_workflow.md:63 (пример).</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P0-005</td>
+<td>P0</td>
+<td><code>src/backend/plugins/composition/workflow_setup.py:76-83</code></td>
+<td><code>_bootstrap_default_declarations</code> импортирует <code>build_orders_saga_workflow</code> из <code>extensions/core_entities/orders/workflows/orders_saga</code> и <code>build_payments_saga_workflow</code> из <code>extensions/credit_pipeline/workflows/payments_saga</code>. Оба файла не существуют (только <code>orders_dsl.py</code> и <code>__init__.py</code>). Default-OFF (<code>WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED=false</code>) маскирует баг; включение → <code>ImportError</code> на startup.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P1-001</td>
+<td>P1</td>
+<td><code>src/backend/dsl/workflow/builder/{__init__,sla_mixin,wait_mixin,lifecycle_mixin,ai_mixin,gateway_mixin,workflow_mixin}.py</code> (общий класс <code>WorkflowBuilder</code>) + <code>extensions/core_entities/orders/workflows/orders_dsl.py:241,250,305,316,326,336</code></td>
+<td><code>orders_dsl.py</code> (в <code>extensions/</code>) использует <code>.then(ActivityDeclaration(...))</code> на <code>WorkflowBuilder</code>, но <code>WorkflowBuilder</code> не имеет метода <code>then()</code>. Импорт <code>send_notification_workflow_spec()</code> упадёт на первой попытке использовать метод <code>.then()</code> (тесты подтверждают: <code>hasattr(b, 'then') == False</code>). Это dead/broken code в production extension — влияет на бутстрап <code>extensions/core_entities/orders</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P1-002</td>
+<td>P1</td>
+<td><code>src/backend/services/workflows/cost_estimator.py:97-192</code></td>
+<td><code>WorkflowCostEstimator.estimate</code> читает ClickHouse workflow_audit, но <strong>fallback на <code>Decimal("0")</code> для LLM cost</strong> при любом сбое <code>LLMModelPricing</code> (line 178-179). Нет raise — silent degraded mode. Кроме того, <code>llm_breakdown</code> всегда <code>None</code> если feature-flag <code>workflow_versioning_routes=False</code> (т.к. <code>get_global_registry()</code> не используется) — это означает что LLM cost estimation фактически dead code для default конфигурации.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P1-003</td>
+<td>P1</td>
+<td><code>src/backend/dsl/workflow/gateways.py:75-177</code> (класс <code>GatewayCompiler</code>) + <code>process_gateway</code> (180-205)</td>
+<td>Legacy <code>GatewayCompiler</code> (<code>compile_xor/and/or</code> статические методы возвращают dict) + <code>process_gateway</code> dispatch — используется <strong>только в тестах</strong> (<code>tests/unit/dsl/workflow/test_gateways.py</code>). Реальная runtime-компиляция делается через <code>compiler/gateways.py:compile_xor/and/or</code> (async, прямой <code>_run_branch_steps</code>). 137 LOC dead code.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P2-001</td>
+<td>P2</td>
+<td><code>src/backend/core/workflow/compensation.py:24-39</code></td>
+<td><code>COMPENSATE_SIGNAL</code> константа + <code>CompensateWorkflowRequest</code> Pydantic модель определены, но в production коде не используются (только в <code>core/workflow/backend.py:110</code> как упоминание в комментарии и в <code>tests/unit/core/workflow/test_compensation.py</code>). Saga compensation реально работает через <code>compile_saga_step</code> + <code>SagaDeclaration.compensate[]</code>. 40 LOC мёртвого контракта.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P2-002</td>
+<td>P2</td>
+<td><code>src/backend/dsl/workflow/handlers/continue_as_new_handler.py</code> (проверено через <code>ls</code> в scope) + <code>compiler/continue_as_new_handler.py</code></td>
+<td><code>WorkflowContinueAsNewProcessor</code> (best_practices) НЕ имеет <code>@processor</code> (см. DOMAIN-WF-P0-002) + handler упомянут в комментариях <code>dsl/workflow/compiler/continue_as_new_handler.py</code>. Не используется нигде.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P2-003</td>
+<td>P2</td>
+<td><code>src/backend/dsl/workflow/visualize.py:50-272</code> + <code>spec/workflow.py:93-100</code></td>
+<td><code>WorkflowDiff</code> (через <code>diff()</code>) реализован, но не подключён к Admin API workflow-versioning (admin_workflow_versioning.py использует <code>get_global_registry().diff_versions()</code> — другой путь). <code>visualize.py:to_mermaid/to_graphviz</code> — есть, но <code>compute_step_diff</code> упоминается только в facade. Минимальное покрытие тестами.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P2-004</td>
+<td>P2</td>
+<td><code>src/backend/dsl/workflow/bpmn_importer.py:88-95</code></td>
+<td><code>BpmnImportNotAvailableError</code> определён, но <strong>никогда не возбуждается</strong> (docstring явно говорит "Текущая реализация использует stdlib ... данное исключение никогда не возбуждается. Оставлено в публичном API для совместимости"). Dead exception.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P2-005</td>
+<td>P2</td>
+<td><code>src/backend/dsl/workflow/compiler/emitter.py:118</code></td>
+<td><code>dispatch_step_compile</code> используется только в emitter.py:118 внутри <code>compile_workflow</code>. Если бы <code>compile_workflow</code> был вызван с <code>WorkflowDeclaration</code> содержащим <code>AgentInvokeDeclaration</code> с <code>durable=True</code> — вызвал бы <code>compile_agent_invoke_step</code> (476-499), но cycle 37 path registration фиксирует только успешную компиляцию. Тесты <code>compiler/test_emitter.py</code> skip без temporalio.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P2-006</td>
+<td>P2</td>
+<td><code>src/backend/dsl/workflow/dryrun.py:29-137</code> (137 LOC)</td>
+<td><code>run_workflow_dryrun</code> — <code>dryrun.py</code> определяет "Pure functional симулятор без Temporal". Используется только в <code>tests/unit/dsl/workflow/test_dryrun.py</code> (3 теста) + <code>manage.py:1243</code> (CLI <code>workflow dryrun</code>) + <code>manage.py:1322</code> (import). CLI команда существует, но в production не используется. Документация (<code>workflow_dryrun_enabled</code> flag) говорит "default-OFF" но фактически <code>feature_flags.workflow_dryrun_enabled</code> default=True в <code>sprint5_dsl.py:212-220</code>.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P3-001</td>
+<td>P3</td>
+<td><code>src/backend/services/workflows/sla_alerting.py:185-280</code></td>
+<td><code>SlaTracker</code> (polling-based SLA monitor) — реализован, но не используется в <code>DurableWorkflowRunner</code> или <code>StepAuditMiddleware</code>. Service-слой с Protocol <code>SlaAlertDispatcher</code> (abstract) и <code>InMemorySlaAlertDispatcher</code> для тестов — нет ни одного production consumer.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P3-002</td>
+<td>P3</td>
+<td><code>src/backend/services/workflows/saga_history.py</code> + <code>src/backend/services/workflows/hitl_history.py</code></td>
+<td><code>SagaHistoryService</code> + <code>HitlHistoryService</code> — оба читают ClickHouse, оба не зарегистрированы в DI providers, не подключены к Admin API endpoints (admin_saga_history.py, admin_hitl_history.py проверены — они используют <code>get_saga_history</code>/<code>aggregate_saga_stats</code> через <code>builder_facade.py</code>). Фактически работают через facade.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P3-003</td>
+<td>P3</td>
+<td><code>src/backend/infrastructure/workflow/middlewares/step_audit.py:158-187</code></td>
+<td><code>StepAuditMiddleware</code> start/stop управляется через <code>feature_flags.workflow_step_log_enabled</code>. Не вызывается из <code>DSLStepExecutor.execute_next()</code> (<code>infrastructure/workflow/executor/__init__.py:118-200</code>) — middleware есть, но integration точка не подключена. Тесты (<code>tests/unit/dsl/workflow/test_step_audit_correlation_fallback.py</code>) определяют <code>_make_middleware()</code> fixture — модуль существует, но не используется.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P4-001</td>
+<td>P4</td>
+<td>(no specific file)</td>
+<td>Library replacement — minor: <code>simpleeval</code> (sandbox-safe expression eval) и <code>jmespath</code> уже в pyproject.toml deps. <code>defusedxml</code> — transitive dep (uv.lock). Замены не требуется (зрелые, maintenance active). <code>temporalio</code> SDK (~15-20MB) — нужен для production path, не duplicate.</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P4-002</td>
+<td>P4</td>
+<td>(no specific file)</td>
+<td>Новый feature: BPMN subprocess multi-instance pattern (BPMN 2.0 §13) — bpmn_importer.py не покрывает multi-instance activity/sequential sub-process. Но это уже за рамками минимального workflow DSL и не критично для текущих use-cases (saga/temporal).</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P4-003</td>
+<td>P4</td>
+<td>(no specific file)</td>
+<td>Новый feature: workflow timeout-cancellation через Temporal <code>workflow.new_timer</code> (e.g. <code>cancel_after(seconds=300)</code> pattern) — DSL и emitter поддерживают только <code>default_timeout_s</code> на уровне workflow, не per-step TTL cancellation. Не критично.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-detailed-evidence">4. Detailed evidence<a class="headerlink" href="#4-detailed-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="domain-wf-p0-001-workflowflags-docstring-lie">DOMAIN-WF-P0-001 — WorkflowFlags docstring lie<a class="headerlink" href="#domain-wf-p0-001-workflowflags-docstring-lie" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/core/config/features/workflow.py</code>
+<strong>Lines:</strong> 33-73
+<strong>Evidence:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>L32-41: workflow_legacy_disabled: bool = Field(default=True, ...,
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>            description=(
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                "K4 Wave 1. Owner: K4 Workflow. ETA: S2-W1. "
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                "При True блокирует все импорты из legacy 4 файлов "
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                "(state.py/state_store.py/event_store.py/state_projector.py). "
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                "default-OFF до миграции 19 импортёров на TemporalFacade."
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>            ),
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>L43-51: workflow_yaml_round_trip: bool = Field(default=True, ..., 
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            "default-OFF до golden-snapshot тестов на 5 эталонных workflow."
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>L53-61: workflow_bpmn_import: bool = Field(default=True, ...,
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>            "default-OFF до research-spike ADR + sample-теста."
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>L63-73: workflow_gateways_enabled: bool = Field(default=True, ...,
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>            "default-OFF до интеграции GatewayCompiler с emitter.py и staging-smoke."
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>L75-84: workflow_orchestrator_enabled: bool = Field(default=False, ...,  # CORRECT
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>            "default-OFF до интеграции с AgentRegistry и production-smoke."
+</span></code></pre></div>
+<p><strong>Проверка:</strong> <code>grep -nE "workflow_(legacy_disabled|yaml_round_trip|bpmn_import|gateways_enabled|orchestrator_enabled)" src/backend/core/config/features/workflow.py</code> — <code>default=True</code> для 4 из 5, <code>default=False</code> для 1.</p>
+<p><strong>Impact:</strong>
+- Операторы включают feature-flag (который <code>default=True</code> уже), ожидая что feature ещё не активен (по docstring). Это не security-impact, но operational confusion.
+- 4 файла используются через <code>@processor</code> decorators и <code>WorkflowCompilerRegistry</code> безусловно — workflow_legacy_disabled=False по факту не даст fail-closed.
+- В документации (CLAUDE.md sprint retro, <code>core/config/features/__init__.py:170</code>) говорится "Наследуются через multiple inheritance" — но реальные default отличаются от docs.
+- <code>BpmnImportDisabledError</code> (bpmn_importer.py:177) срабатывает только если flag=False; с default=True BPMN import <strong>всегда enabled в production</strong> (defusedxml защита OK, но контракт заявлен иной).</p>
+<p><strong>Минимальная рекомендация:</strong> Привести <code>default=...</code> и description в соответствие. Для корректного fail-closed установить <code>default=False</code> для всех 4 флагов (workflow_legacy_disabled уже должен быть False до миграции 19 импортёров).</p>
+<p><strong>Тест-критерий:</strong> <code>make check-feature-flags</code> или property-тест: для каждого field в <code>WorkflowFlags</code> убедиться что <code>(description contains "default-OFF") ⟺ (default is False)</code>.</p>
+<hr />
+<h3 id="domain-wf-p0-002-4-processor">DOMAIN-WF-P0-002 — 4 процессора без <code>@processor</code> декоратора<a class="headerlink" href="#domain-wf-p0-002-4-processor" title="Permanent link">&para;</a></h3>
+<p><strong>Файлы:</strong>
+- <code>src/backend/dsl/engine/processors/workflow/workflow_subprocess.py</code> — <code>WorkflowSubprocessProcessor</code> (line 56)
+- <code>src/backend/dsl/engine/processors/workflow/workflow_convert.py</code> — <code>WorkflowConvertProcessor</code> (line 23)
+- <code>src/backend/dsl/engine/processors/workflow/best_practices/claim_check.py</code> — <code>WorkflowClaimCheckProcessor</code>
+- <code>src/backend/dsl/engine/processors/workflow/best_practices/continue_as_new.py</code> — <code>WorkflowContinueAsNewProcessor</code></p>
+<p><strong>Evidence (grep):</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$ grep -rn "@processor" src/backend/dsl/engine/processors/workflow/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>No non-sensitive matches found
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>$ grep -nE "from src.backend.dsl.registry" workflow_subprocess.py
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>31:from src.backend.dsl.engine.processors.base import BaseProcessor
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a># НЕТ импорта src.backend.dsl.registry
+</span></code></pre></div></p>
+<p>В отличие от invoke/cancel/sub_workflow, эти 4 не декорированы и не экспортируются через <code>dsl/engine/processors/workflow/__init__.py</code> (там только 3 — re-export из flat).</p>
+<p><strong>Impact:</strong>
+- В DSL YAML/markup нельзя использовать <code>workflow_subprocess:</code>, <code>workflow_convert:</code>, <code>workflow_claim_check:</code>, <code>workflow_continue_as_new:</code> — они не в <code>processor_registry</code>.
+- <code>run_workflow_by_id</code> (workflow_subprocess.py:24) — единственный публичный entry-point через прямой Python import. Dead path кроме тестов.
+- Best-practices (claim-check для &gt;2MB payloads, continue-as-new для Event History) — критичные Temporal паттерны, которые рекламируются в <code>best_practices/__init__.py</code> docstring, но <strong>не работают</strong> в DSL.</p>
+<p><strong>Минимальная рекомендация:</strong> Добавить <code>@processor(...)</code> декоратор с spec_schema на каждый из 4 классов, экспортировать через <code>processors/workflow/__init__.py</code>.</p>
+<p><strong>Тест-критерий:</strong> <code>make dsl-lint</code> или property-тест: для каждого <code>BaseProcessor</code> subclass в <code>dsl.engine.processors.*</code> убедиться что он декорирован <code>@processor</code>.</p>
+<hr />
+<h3 id="domain-wf-p0-003-activitybridge-production-worker">DOMAIN-WF-P0-003 — ActivityBridge не используется в production worker<a class="headerlink" href="#domain-wf-p0-003-activitybridge-production-worker" title="Permanent link">&para;</a></h3>
+<p><strong>Файлы:</strong>
+- <code>src/backend/dsl/workflow/compiler/activity_bridge.py:1-356</code>
+- <code>src/backend/infrastructure/workflow/worker.py:1-418</code>
+- <code>src/backend/dsl/workflow/compiler/__init__.py:28-31</code></p>
+<p><strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ grep -ln "ActivityBridge|activity_bridge|bridge_action_handler|register_langgraph_checkpoint" src/backend/infrastructure/workflow/
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>(empty)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>$ grep -rn "register_workflows_with_temporal" src/
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>src/backend/dsl/workflow/compiler/registry.py:4: hot-reload'ами, чтобы `register_workflows_with_temporal` не
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>src/backend/dsl/workflow/compiler/__init__.py:30: :func:`register_workflows_with_temporal`. Workflow-сэндбокс
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a># Только комментарии, нет определения.
+</span></code></pre></div></p>
+<p><code>worker.py</code> (line 67-100): <code>_resolve_executor()</code> возвращает <code>DSLStepExecutor(spec_loader=build_spec_loader())</code> — это pg-runner path. <code>compile_workflow</code> + ActivityBridge → Temporal worker path не активируется.</p>
+<p><strong>Impact:</strong>
+- Dynamic <code>@workflow.defn</code> компиляция работает (<code>compile_workflow</code> → <code>CompiledWorkflow</code>), но <strong>зарегистрированные классы никогда не поднимаются в Temporal Worker</strong>.
+- <code>replay()</code> через <code>TemporalWorkflowBackend.replay()</code> (line 277-314) использует <code>workflow_registry.get(workflow_name)</code> — но без Worker registration replay не имеет смысла.
+- <code>LANGGRAPH_CHECKPOINT_GET_ACTIVITY</code> / <code>LANGGRAPH_CHECKPOINT_PUT_ACTIVITY</code> — Temporal activities, но <code>register_langgraph_checkpoint_activities</code> нигде не вызывается.
+- Documentation lie (<code>register_workflows_with_temporal</code> — несуществующая функция).</p>
+<p><strong>Минимальная рекомендация:</strong> Либо подключить ActivityBridge к <code>TemporalWorkerPool.register_worker()</code> через отдельный entry-point (нужно реализовать <code>TemporalWorkerPool</code> instantiation — см. DOMAIN-WF-P0-004), либо удалить ActivityBridge как dead code.</p>
+<p><strong>Тест-критерий:</strong> E2E тест: запустить <code>compile_workflow(WorkflowDeclaration(...))</code> → зарегистрировать в <code>TemporalWorkerPool</code> → запустить в LiteTemporalBackend → дождаться completion.</p>
+<hr />
+<h3 id="domain-wf-p0-004-temporalworkerpool">DOMAIN-WF-P0-004 — <code>TemporalWorkerPool</code> не инстанцируется<a class="headerlink" href="#domain-wf-p0-004-temporalworkerpool" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/temporal_client.py:227-320</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ grep -rn "TemporalWorkerPool(" src/ tests/
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>docs/tutorials/04_temporal_workflow.md:63:pool = TemporalWorkerPool(factory=factory, namespace="default")
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a># Только docs, нет production/test usage.
+</span></code></pre></div></p>
+<p>Класс определён (<code>register_worker</code>, <code>shutdown</code>, <code>list_workers</code>, <code>__init__</code>), но <strong>ни один caller не создаёт instance</strong>. Используется в:
+- <code>core/scaling/auto_scaler.py:139</code> (только docstring)
+- <code>infrastructure/scheduler/temporal_scheduler_backend.py:24</code> (только docstring)
+- <code>docs/tutorials/04_temporal_workflow.md:63</code> (пример, не тест)</p>
+<p><strong>Impact:</strong>
+- 94 LOC мёртвого production-grade pool-кода.
+- Multi-worker scaling (<code>auto_scaler.py</code> ссылается на него) фактически не работает.
+- Невозможно зарегистрировать скомпилированные <code>@workflow.defn</code> классы из <code>compile_workflow</code>.</p>
+<p><strong>Минимальная рекомендация:</strong> Либо удалить <code>TemporalWorkerPool</code>, либо создать отдельный <code>temporal_worker.py</code> Typer-CLI (рядом с существующим <code>worker.py</code>), который инстанцирует pool и запускает через <code>register_worker</code>.</p>
+<p><strong>Тест-критерий:</strong> Integration test: <code>pool = TemporalWorkerPool(factory=..., namespace="default")</code> + <code>register_worker(task_queue="x", workflows=[MyWf], activities=[a1])</code> — успешно запускается.</p>
+<hr />
+<h3 id="domain-wf-p0-005-_bootstrap_default_declarations">DOMAIN-WF-P0-005 — <code>_bootstrap_default_declarations</code> импортирует несуществующие модули<a class="headerlink" href="#domain-wf-p0-005-_bootstrap_default_declarations" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/plugins/composition/workflow_setup.py:59-89</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>L76-83:
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    from extensions.core_entities.orders.workflows.orders_saga import (
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        build_orders_saga_workflow,
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    )
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    from extensions.credit_pipeline.workflows.payments_saga import (
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        build_payments_saga_workflow,
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    )
+</span></code></pre></div></p>
+<p><strong>Проверка:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ ls extensions/core_entities/orders/workflows/
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>__init__.py  orders_dsl.py
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>$ ls extensions/credit_pipeline/workflows/
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>__init__.py  code_interpreter_loop.workflow.yaml  credit_assessment.workflow.yaml
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>              multi_agent_supervisor.workflow.yaml  rag_augmented_saga.workflow.yaml  README.md
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a># orders_saga.py — НЕТ
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a># payments_saga.py — НЕТ
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>$ tests/unit/workflows/test_orders_saga.py
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>L1-3: """S168 W14: orders_saga demo workflow removed (commit 9164a59 "enable all feature flags + remove demos").
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>All 8 tests in this module depend on build_orders_saga_workflow() which no longer exists.
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>Skipped — not deleted (the workflow design pattern is still valid, just the demo was removed)."""
+</span></code></pre></div></p>
+<p><strong>Impact:</strong>
+- <code>_bootstrap_default_declarations</code> гейтится через <code>WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED=False</code> (default), но если оператор включит — <code>ImportError</code> на startup.
+- Это прямой security/data-loss risk: если кто-то решит "включить bootstrap defaults" без чтения кода, приложение не стартанёт.</p>
+<p><strong>Минимальная рекомендация:</strong> Либо удалить <code>_bootstrap_default_declarations</code> целиком (saga demos удалены commit 9164a59), либо восстановить <code>orders_saga.py</code> и <code>payments_saga.py</code> в extensions.</p>
+<p><strong>Тест-критерий:</strong> <code>pytest tests/unit/plugins/composition/test_workflow_setup.py::test_bootstrap_with_flag_enabled</code> должен проходить без ImportError.</p>
+<hr />
+<h3 id="domain-wf-p1-001-orders_dslpy-then">DOMAIN-WF-P1-001 — orders_dsl.py использует несуществующий <code>.then()</code><a class="headerlink" href="#domain-wf-p1-001-orders_dslpy-then" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>extensions/core_entities/orders/workflows/orders_dsl.py:241,250,305,316,326,336</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>L241: .then(ActivityDeclaration(name="request_skb_result", args={...}))
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>L250: .then(SensorDeclaration(predicate="skb_result == null", ...))
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>L305: .then(ActivityDeclaration(name="step_create", args={...}))
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>L316: .then(SleepDeclaration(name="initial_delay", ...))
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>L317: .then(ActivityDeclaration(name="step_poll", args={...}))
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>L326: .then(ActivityDeclaration(name="step_send", args={...}))
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>L336: .then(ActivityDeclaration(name="notify_critical_failure", args={...}))
+</span></code></pre></div></p>
+<p><strong>Проверка:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ PYTHONPATH=src python -c "
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>from src.backend.dsl.workflow.builder import WorkflowBuilder
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>b = WorkflowBuilder('test').description('x')
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>print('then?', hasattr(b, 'then'))"
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>then? False
+</span></code></pre></div></p>
+<p>В <code>WorkflowBuilder</code> нет метода <code>then()</code>. Доступны только: <code>activity</code>, <code>saga</code>, <code>sla</code>, <code>wait_for_signal</code>, <code>sleep</code>, <code>sensor</code>, <code>invoke_agent</code>, <code>reflect</code>, <code>checkpoint</code>, <code>guardrail</code>, <code>pause</code>, <code>resume</code>, <code>escalate</code>, <code>gateway_xor/and/or</code>, <code>description</code>, <code>version</code>, <code>default_timeout</code>, <code>default_retry</code>, <code>build</code>.</p>
+<p><strong>Impact:</strong>
+- Любой caller <code>build_all_order_workflows()</code> → <code>AttributeError: 'WorkflowBuilder' object has no attribute 'then'</code>.
+- Это broken code в <code>extensions/</code>, не covered by CI (extension test coverage отсутствует).
+- Потенциальный blocker для <code>extensions/core_entities/orders</code> boot path.</p>
+<p><strong>Минимальная рекомендация:</strong> Либо добавить <code>def then(self, step: WorkflowStep) -&gt; Self</code> в <code>WorkflowBuilder</code> (через mixin), либо переписать <code>orders_dsl.py</code> на <code>.activity()</code> / <code>.sleep()</code> / <code>.sensor()</code> / <code>.gateway_*</code> цепочку.</p>
+<p><strong>Тест-критерий:</strong> <code>pytest tests/unit/extensions/core_entities/orders/test_workflows.py::test_build_all_order_workflows</code> — должен проходить без AttributeError.</p>
+<hr />
+<h3 id="domain-wf-p1-002-workflowcostestimator-silent-fallback">DOMAIN-WF-P1-002 — <code>WorkflowCostEstimator</code> silent fallback<a class="headerlink" href="#domain-wf-p1-002-workflowcostestimator-silent-fallback" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/services/workflows/cost_estimator.py:97-192</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>L167-176:
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    try:
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        from src.backend.dsl.workflow.versioning import get_global_registry
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        registry = get_global_registry()
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        wf_version = registry.get_default(workflow_id)
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        ...
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    except Exception as _:
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        llm_breakdown = None
+</span></code></pre></div></p>
+<p>Поскольку <code>feature_flags.workflow_versioning_routes=True</code> (default — см. DOMAIN-WF-P0-001 systemic pattern), <code>get_global_registry()</code> должен вернуть registry. Но <code>workflows/versioning.py:161-184</code> (<code>get_global_registry</code>) лениво создаёт singleton; если в lifespan он не заполнен (e.g. dev_light без <code>temporalio</code>), <code>registry.get_default(workflow_id)</code> → <code>None</code>, <code>llm_breakdown = None</code>. <strong>Silent degraded mode без warning</strong>.</p>
+<p><strong>Impact:</strong>
+- LLM cost estimation фактически возвращает <code>0 USD</code> для всех workflow, где version registry не заполнен.
+- Pre-flight cost estimate (<code>/api/v1/admin/workflows/cost/estimate/{workflow_name}</code>) вводит в заблуждение.
+- Data-loss impact: cost alarms не срабатывают.</p>
+<p><strong>Минимальная рекомендация:</strong> Raise <code>RuntimeError("workflow_versioning_routes required for LLM cost estimation")</code> вместо silent fallback; либо явно вернуть <code>CostEstimate</code> с <code>estimated_cost_usd=None</code> и явной меткой <code>cost_unavailable=True</code>.</p>
+<p><strong>Тест-критерий:</strong> <code>pytest tests/unit/services/workflows/test_cost_estimator.py</code> — тест-кейс <code>test_estimate_returns_unavailable_when_registry_empty</code> должен expect explicit error.</p>
+<hr />
+<h3 id="domain-wf-p1-003-legacy-gatewaycompiler-dead-code">DOMAIN-WF-P1-003 — Legacy <code>GatewayCompiler</code> dead code<a class="headerlink" href="#domain-wf-p1-003-legacy-gatewaycompiler-dead-code" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/dsl/workflow/gateways.py:75-205</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$ grep -rn "GatewayCompiler|process_gateway" src/backend/dsl/workflow/
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>src/backend/dsl/workflow/gateways.py:14: * :class:`GatewayCompiler` — чистый класс без состояния (stateless).
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>src/backend/dsl/workflow/gateways.py:24: process_gateway,
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>src/backend/dsl/workflow/gateways.py:34: result = process_gateway(spec)
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>src/backend/dsl/workflow/gateways.py:42: __all__ = ("BranchSpec", "GatewayCompiler", "GatewaySpec", "process_gateway")
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>src/backend/dsl/workflow/gateways.py:75: class GatewayCompiler:
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>src/backend/dsl/workflow/gateways.py:180: def process_gateway(...)
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>src/backend/dsl/workflow/builder/gateway_mixin.py:17: вместе с :class:`~dsl.workflow.gateways.GatewayCompiler`. Восстановлены
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a># В runtime compiler не используется — cycle 33 restore использует compiler/gateways.py:compile_xor/and/or.
+</span></code></pre></div></p>
+<p><strong>Runtime evidence:</strong>
+- <code>dsl/workflow/compiler/gateways.py:124-227</code> — async <code>compile_xor/and/or</code> с реальной runtime-семантикой (<code>_run_branch_steps</code>, <code>asyncio.gather</code>, <code>simpleeval</code>).
+- Legacy <code>GatewayCompiler.compile_xor/and/or</code> возвращает dict для emitter consumption — но emitter (<code>compiler/emitter.py:118</code>) вызывает <code>dispatch_step_compile</code> → <code>compile_activity_step</code> (line 122), который уже сам делает dispatch на <code>compile_xor/and/or</code>.</p>
+<p><strong>Impact:</strong> 137 LOC неиспользуемого кода. P1 (dead code в core/dsl пути) — moderate.</p>
+<p><strong>Минимальная рекомендация:</strong> Удалить <code>GatewayCompiler</code> + <code>process_gateway</code>, оставить только <code>BranchSpec</code>/<code>GatewaySpec</code> dataclasses.</p>
+<p><strong>Тест-критерий:</strong> N/A (dead code cleanup).</p>
+<hr />
+<h3 id="domain-wf-p2-001-compensate_signal">DOMAIN-WF-P2-001 — <code>COMPENSATE_SIGNAL</code> мёртвый контракт<a class="headerlink" href="#domain-wf-p2-001-compensate_signal" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/core/workflow/compensation.py:1-40</code>
+<strong>Evidence:</strong> определены <code>COMPENSATE_SIGNAL = "_compensation_request"</code> и <code>CompensateWorkflowRequest</code> Pydantic. Использование:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$ grep -rn "COMPENSATE_SIGNAL|CompensateWorkflowRequest" src/
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>src/backend/core/workflow/compensation.py:19: __all__ = ("COMPENSATE_SIGNAL", "CompensateWorkflowRequest")
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>src/backend/core/workflow/compensation.py:24: COMPENSATE_SIGNAL: str = "_compensation_request"
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>src/backend/core/workflow/compensation.py:27: class CompensateWorkflowRequest(BaseModel):
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>src/backend/core/workflow/backend.py:110: # не реализовывал его. Saga compensation работает через COMPENSATE_SIGNAL
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a># (только комментарий в Protocol docstring)
+</span></code></pre></div></p>
+<p>Только упоминания в <code>compensation.py</code> (определение), <code>backend.py</code> (docstring), <code>tests/unit/core/workflow/test_compensation.py</code> (тесты). Saga compensation реально работает через <code>compile_saga_step</code> + <code>SagaDeclaration.compensate[]</code>.</p>
+<p><strong>Impact:</strong> 40 LOC dead contract. Saga compensation path уже валиден без этого модуля.</p>
+<p><strong>Минимальная рекомендация:</strong> Удалить <code>core/workflow/compensation.py</code> или переместить в <code>dsl/workflow/compiler/saga_compensation.py</code> (где он реально используется).</p>
+<hr />
+<h3 id="domain-wf-p2-004-bpmnimportnotavailableerror">DOMAIN-WF-P2-004 — <code>BpmnImportNotAvailableError</code> никогда не возбуждается<a class="headerlink" href="#domain-wf-p2-004-bpmnimportnotavailableerror" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/dsl/workflow/bpmn_importer.py:88-95</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>L88-95:
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>class BpmnImportNotAvailableError(RuntimeError):
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    """Зарезервировано для пути SpiffWorkflow (когда extra не установлен).
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    Текущая реализация использует stdlib :mod:`xml.etree.ElementTree`,
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    поэтому данное исключение никогда не возбуждается. Оставлено в
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    публичном API для совместимости с задачей K3 W3 и для
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    альтернативного пути через SpiffWorkflow в будущем.
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    """
+</span></code></pre></div></p>
+<p><strong>Impact:</strong> Dead exception. SpiffWorkflow никогда не использовался (в pyproject.toml нет).</p>
+<p><strong>Минимальная рекомендация:</strong> Удалить <code>BpmnImportNotAvailableError</code> (или реализовать lazy import для SpiffWorkflow).</p>
+<hr />
+<h3 id="domain-wf-p3-001-slatracker-production-runner">DOMAIN-WF-P3-001 — <code>SlaTracker</code> не используется в production runner<a class="headerlink" href="#domain-wf-p3-001-slatracker-production-runner" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/services/workflows/sla_alerting.py:185-280</code>
+<strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$ grep -rn "SlaTracker\b" src/
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>src/backend/services/workflows/sla_alerting.py:28: "SlaTracker",
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>src/backend/services/workflows/sla_alerting.py:32: _logger = get_logger("workflow.sla_alerting")
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>src/backend/services/workflows/sla_alerting.py:185: """Запись tracking'а в SlaTracker."""
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>src/backend/services/workflows/sla_alerting.py:197: class SlaTracker:
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>src/backend/core/observability/metrics.py:3: ADR-0207: services/* observability (metrics.py, sla_alerting.py) импортируют
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>src/backend/core/utils/timeout_helper.py:16: lineage / sla_alerting.
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>src/backend/core/di/providers/observability_bridge.py:74: services/workflows/sla_alerting.py) для инициализации
+</span></code></pre></div></p>
+<p><strong>Impact:</strong> SLA tracker написан, но runner его не использует. SLA breach monitoring — silent. Soft/hard limit нарушения не приводят к alert.</p>
+<p><strong>Минимальная рекомендация:</strong> Либо подключить <code>SlaTracker</code> к <code>DurableWorkflowRunner</code> через polling активных instances (line 169-176 <code>runner.py</code>), либо удалить.</p>
+<hr />
+<h3 id="domain-wf-p3-003-stepauditmiddleware-executor">DOMAIN-WF-P3-003 — <code>StepAuditMiddleware</code> не подключён к executor<a class="headerlink" href="#domain-wf-p3-003-stepauditmiddleware-executor" title="Permanent link">&para;</a></h3>
+<p><strong>Файл:</strong> <code>src/backend/infrastructure/workflow/middlewares/step_audit.py:158-200</code>
+<strong>Evidence:</strong> <code>_run_step</code> и <code>_exec_sequential</code> (executor/<strong>init</strong>.py:118-200) не вызывают <code>StepAuditMiddleware.track_step()</code>. Middleware есть, но integration точка отсутствует.</p>
+<p><strong>Impact:</strong> Step-level audit events для ClickHouse не пишутся. Observability gap для production debugging.</p>
+<p><strong>Минимальная рекомендация:</strong> Wrap <code>DSLStepExecutor.execute_next()</code> в <code>StepAuditMiddleware.track_step()</code> (через <code>__init__.py</code> injection).</p>
+<hr />
+<h3 id="layer-violation-173180-vs-baseline-175">Layer violation рост (173→180 vs BASELINE 175)<a class="headerlink" href="#layer-violation-173180-vs-baseline-175" title="Permanent link">&para;</a></h3>
+<p><strong>Evidence:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$ python tools/check_layers.py --root src
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Нарушений: 0 новых  (файлов: 2273; baseline: 175 legacy)
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>$ wc -l tools/check_layers_allowlist.txt
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>180 tools/check_layers_allowlist.txt
+</span></code></pre></div></p>
+<p><strong>Факт:</strong> allowlist файл содержит 180 строк, но <code>check_layers.py</code> reports <strong>175 активных</strong> legacy нарушений. Последнее изменение allowlist — коммит <code>df7ed5639d</code> (2026-08-05) добавил 1 entry (<code>core/di/providers/billing.py</code>). Рост 173→180 в user-reported цифре <strong>не соответствует</strong> текущему состоянию (175 legacy).</p>
+<p><strong>Причина расхождения:</strong>
+- 180 lines = 175 active + 5 stale entries (нарушения исправлены, записи не удалены).
+- Заявленный рост 173→180 — артефакт из cycle-1 отчёта; в cycle 2 baseline зафиксировано 175.</p>
+<p><strong>Workflow-related layer violations (из strict mode):</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>src/backend/core/workflow/__init__.py  core/  →  src.backend.infrastructure.workflow.factory
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>src/backend/entrypoints/api/generator/setup.py  entrypoints/  →  src.backend.workflows.workflows_service
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>src/backend/entrypoints/api/v1/endpoints/admin_workflow_versioning.py  entrypoints/  →  src.backend.dsl.workflow.versioning
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>src/backend/entrypoints/api/v1/endpoints/admin_workflows/helpers.py  entrypoints/  →  src.backend.dsl.commands.registry
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>src/backend/entrypoints/mcp/workflow_tools.py  entrypoints/  →  src.backend.dsl.commands.registry
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>src/backend/infrastructure/workflow/executor/sequential_mixin.py  infrastructure/  →  src.backend.dsl.engine.exchange
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>src/backend/infrastructure/workflow/worker.py  infrastructure/  →  src.backend.dsl.commands.setup
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>src/backend/infrastructure/workflow/worker.py  infrastructure/  →  src.backend.dsl.routes
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>src/backend/services/dsl_portal/builder_facade.py  services/  →  src.backend.dsl.workflow.{spec,versioning,visualize,yaml_io}
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>src/backend/services/workflow/__init__.py  services/  →  src.backend.infrastructure.workflow.registry
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>src/backend/services/workflows/cost_estimator.py  services/  →  src.backend.dsl.workflow.versioning
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>src/backend/services/workflows/hitl_pubsub.py  services/  →  src.backend.infrastructure.clients.storage.redis
+</span></code></pre></div></p>
+<p>Все 15 строк — allowlisted (legacy). Никаких новых нарушений в workflow scope.</p>
+<hr />
+<h2 id="5-cycle-1-residuals-verified-mutated">5. Cycle-1 residuals (verified или mutated)<a class="headerlink" href="#5-cycle-1-residuals-verified-mutated" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cycle-1 ID</th>
+<th>Verification</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOMAIN-WF-P0-001</td>
+<td>WorkflowFlags defaults перепроверены: 4 из 5 default=True, docstring "default-OFF". Не исправлено.</td>
+<td><strong>RESIDUAL</strong> (unresolved).</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P0-002</td>
+<td>4 процессора (workflow_subprocess, workflow_convert, best_practices/claim_check, continue_as_new) не имеют <code>@processor</code>. Не исправлено.</td>
+<td><strong>RESIDUAL</strong> (unresolved).</td>
+</tr>
+<tr>
+<td>DOMAIN-WF-P0-003</td>
+<td>ActivityBridge (356 LOC) написана, <code>bridge_action_handler</code>, <code>register_langgraph_checkpoint_activities</code>, <code>ActivityBridge.get/collect_activities/decorate</code> — все присутствуют. Но <code>worker.py</code> использует <code>DSLStepExecutor</code>, не ActivityBridge. Не исправлено.</td>
+<td><strong>RESIDUAL</strong> (unresolved).</td>
+</tr>
+<tr>
+<td>TemporalWorkerPool (P0 #?)</td>
+<td>Класс <code>TemporalWorkerPool</code> (<code>temporal_client.py:227-320</code>) определён, нигде не инстанцируется. Только docs/tutorials. Не исправлено.</td>
+<td><strong>RESIDUAL</strong> (unresolved).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cycle-1 ID для Workflow domain, которые я НЕ могу напрямую отследить</strong> (без чтения cycle-1 отчётов): только 4 указанных в user prompt. Дополнительные ID из BASELINE.md (<code>Resolved in cycle 1: T-0.1, T-1.4, T-1.5, T-3.1. 4 закрыты, 5 отложены.</code>) не относятся к Workflow domain по описанию (<code>T-1.x</code> — composition/auth/DLQ; <code>T-3.1</code> — текст-RAG).</p>
+<hr />
+<h2 id="6-contradictions-overlaps-to-flag">6. Contradictions / overlaps to flag<a class="headerlink" href="#6-contradictions-overlaps-to-flag" title="Permanent link">&para;</a></h2>
+<h3 id="c-1-register_workflows_with_temporal">C-1. <code>register_workflows_with_temporal</code> — фантомная функция<a class="headerlink" href="#c-1-register_workflows_with_temporal" title="Permanent link">&para;</a></h3>
+<p>Документирована в 3 местах (<code>compiler/__init__.py:30</code>, <code>compiler/registry.py:4</code>, <code>compiler/emitter.py:42</code> docstrings), но <strong>нигде не определена</strong>. Это signal того, что bridge между compile_workflow → Temporal Worker был запланирован, но не реализован.</p>
+<h3 id="c-2-documentation-lie-temporalworkerpool">C-2. Documentation lie про TemporalWorkerPool<a class="headerlink" href="#c-2-documentation-lie-temporalworkerpool" title="Permanent link">&para;</a></h3>
+<p><code>services/workflows/cost_estimator.py:262</code> ("WorkflowCostEstimator") ссылается на <code>feature_flags.workflow_*</code> но <strong>feature_flags.workflow_cost_estimator_enabled</strong> не существует (флаг называется иначе или отсутствует). Cost estimation просто работает без feature-flag gate.</p>
+<h3 id="c-3-run_workflow_by_id-workflow_subprocesspy-vs-workflowlauncher">C-3. <code>run_workflow_by_id</code> в workflow_subprocess.py vs <code>WorkflowLauncher</code><a class="headerlink" href="#c-3-run_workflow_by_id-workflow_subprocesspy-vs-workflowlauncher" title="Permanent link">&para;</a></h3>
+<p><code>workflow_subprocess.py:42</code> создаёт <code>WorkflowLauncher(installed_workflows={workflow_id: "1.0.0"})</code> с фиксированной версией 1.0.0 — это противоречит контракту WorkflowLauncher (всегда возвращает <code>ResolvedWorkflow(name, version, spec)</code>).</p>
+<h3 id="c-4-cycle-33-restore-gateways-vs-factorypy">C-4. <code>Cycle 33 restore</code> для gateways vs factory.py<a class="headerlink" href="#c-4-cycle-33-restore-gateways-vs-factorypy" title="Permanent link">&para;</a></h3>
+<p><code>factory.py:90</code> (<code>create_workflow_backend(kind="auto")</code>) возвращает <code>PgRunnerWorkflowBackend()</code> если temporalio не установлен. <code>compiler/gateways.py:compile_xor/and/or</code> использует <code>simpleeval</code> (sandbox-safe). Это OK, но dev_light path использует pg-runner с in-memory DSLStepExecutor — <strong>gateways runtime compilation работает только в production</strong> (где temporalio есть). Нужно подтверждение что pg-runner test path покрывает gateway steps (не нашёл test case).</p>
+<h3 id="c-5-orders_dslpy-vs-existing-builder-api">C-5. orders_dsl.py vs existing builder API<a class="headerlink" href="#c-5-orders_dslpy-vs-existing-builder-api" title="Permanent link">&para;</a></h3>
+<p><code>orders_dsl.py</code> использует legacy step-based API (через <code>.then()</code>), но WorkflowBuilder теперь fluent <code>WorkflowDeclaration</code>-based. Migration path не документирован.</p>
+<hr />
+<h2 id="7-readiness-score-0100">7. Readiness score 0–100<a class="headerlink" href="#7-readiness-score-0100" title="Permanent link">&para;</a></h2>
+<p><strong>Формула:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>base_score = 100
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>P0 = -20 each (5 P0)
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>P1 = -10 each (3 P1)
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>P2 = -4 each (6 P2)
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>P3 = -2 each (3 P3)
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>P4 = -1 each (3 P4)
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>score = max(0, base_score - Σ penalties)
+</span></code></pre></div>
+<p><strong>Расчёт:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>100
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>- 5 × 20 (P0: 5 P0 findings — WorkflowFlags lie, 4 processors unregistered, ActivityBridge unused, TemporalWorkerPool uninstantiated, bootstrap default import) = -100
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>- 3 × 10 (P1) = -30
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>- 6 × 4 (P2) = -24
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>- 3 × 2 (P3) = -6
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>- 3 × 1 (P4) = -3
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>= max(0, 100 - 163) = 0
+</span></code></pre></div></p>
+<p><strong>Score: 0 / 100</strong></p>
+<p><strong>Обоснование:</strong>
+1. <strong>5 P0 findings — все unresolved.</strong> Это блокирующие баги:
+   - Feature-flags docstring lie нарушает fail-closed контракт (<code>workflow_legacy_disabled</code> должен быть default=False до миграции 19 импортёров; в реальности default=True → миграция не нужна, но фича "не работает").
+   - 4 процессора не зарегистрированы — DSL не может использовать критичные Temporal паттерны (claim-check, continue-as-new).
+   - ActivityBridge + TemporalWorkerPool — 450+ LOC мёртвого production-grade кода, при этом документация утверждает обратное.
+   - <code>_bootstrap_default_declarations</code> упадёт на startup если кто-то включит флаг.
+   - orders_dsl.py использует несуществующий <code>.then()</code> — extension broken.
+2. По правилам "Оценка ≥80 запрещена при наличии P0/P1" — максимальный разрешённый score = 79 (но P0 + P1 penalty даёт score ≤ 0).
+3. <strong>Architectural completeness:</strong> core/dsl/infrastructure/services слои разделены правильно, layer violations все allowlisted (не новые), facade pattern применён (WorkflowFacade).
+4. <strong>Production path:</strong> DurableWorkflowRunner + DSLStepExecutor работают, ClickHouse audit + StepAuditMiddleware + SagaState persistence — operational stack готов.
+5. <strong>Production gap:</strong> Temporal @workflow.defn path — ActivityBridge написана, но Worker не регистрирует compiled classes. Это означает что production Temporal workflow runtime <strong>не использует DSL compiler output</strong>.</p>
+<p><strong>Production-readiness фактическая оценка:</strong> Workflow DSL compile path functional, Temporal worker registration path not wired.</p>
+<hr />
+<h2 id="8-recommended-next-tasks-work">8. Recommended next tasks (без блокировки work)<a class="headerlink" href="#8-recommended-next-tasks-work" title="Permanent link">&para;</a></h2>
+<p>Приоритет 1 (P0 closure):
+1. <strong>T-WF-P0-001:</strong> Привести WorkflowFlags defaults в соответствие с docstring (fail-closed: default=False для legacy_disabled/yaml_round_trip/bpmn_import/gateways_enabled). Сопровождающий тест в <code>test_workflow_flags.py</code>.
+2. <strong>T-WF-P0-002:</strong> Добавить <code>@processor(...)</code> к 4 процессорам. Проверить через <code>pytest tests/unit/dsl/engine/processors/ -k "register"</code>.
+3. <strong>T-WF-P0-003 (опционально):</strong> Решить судьбу ActivityBridge/TemporalWorkerPool — либо wire в production (нужен новый <code>temporal_worker.py</code> CLI), либо удалить как dead code (350 LOC уменьшение).
+4. <strong>T-WF-P0-004:</strong> Удалить <code>_bootstrap_default_declarations</code> (saga demos удалены commit 9164a59) либо восстановить <code>orders_saga.py</code> и <code>payments_saga.py</code>.
+5. <strong>T-WF-P0-005:</strong> Исправить orders_dsl.py — заменить <code>.then(...)</code> на <code>.activity(...)</code> / <code>.sleep(...)</code> / <code>.sensor(...)</code> либо добавить <code>def then(self, step) -&gt; Self</code> в WorkflowBuilder.</p>
+<p>Приоритет 2 (P1 closure):
+6. <strong>T-WF-P1-001:</strong> Поднять слой error-handling в <code>WorkflowCostEstimator</code> — fail-loud для unavailable cost вместо silent 0 USD.
+7. <strong>T-WF-P1-002:</strong> Удалить legacy <code>GatewayCompiler</code>/<code>process_gateway</code> (137 LOC).
+8. <strong>T-WF-P1-003:</strong> Расширить покрытие тестами <code>extensions/core_entities/orders/workflows/orders_dsl.py</code> (сейчас 0%).</p>
+<p>Приоритет 3 (P2 cleanup):
+9. <strong>T-WF-P2-001:</strong> Удалить <code>core/workflow/compensation.py</code> (40 LOC dead contract).
+10. <strong>T-WF-P2-002:</strong> Удалить <code>BpmnImportNotAvailableError</code> (dead exception).
+11. <strong>T-WF-P2-003:</strong> Подключить <code>SlaTracker</code> к <code>DurableWorkflowRunner</code> либо удалить (140 LOC).
+12. <strong>T-WF-P2-004:</strong> Подключить <code>StepAuditMiddleware</code> к <code>DSLStepExecutor.execute_next()</code> либо удалить (308 LOC).</p>
+<hr />
+<h2 id="9-commands-run">9. Commands run<a class="headerlink" href="#9-commands-run" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Read scope</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>ls<span class="w"> </span>src/backend/dsl/workflow/
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>ls<span class="w"> </span>src/backend/dsl/engine/processors/workflow/
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>ls<span class="w"> </span>src/backend/services/workflow/<span class="w">  </span><span class="c1"># only __init__.py</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>ls<span class="w"> </span>src/backend/services/workflows/
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>ls<span class="w"> </span>src/backend/infrastructure/workflow/
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>ls<span class="w"> </span>src/backend/core/workflow/
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>ls<span class="w"> </span>tests/workflow/
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="c1"># WorkflowFlags — проверка дефолтов</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="nb">read</span><span class="w"> </span>src/backend/core/config/features/workflow.py
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">"default=True|default=False"</span><span class="w"> </span>src/backend/core/config/features/workflow.py
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="c1"># @processor registration</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"@processor"</span><span class="w"> </span>src/backend/dsl/engine/processors/workflow/
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"from src.backend.dsl.registry"</span><span class="w"> </span>src/backend/dsl/engine/processors/workflow/
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="c1"># ActivityBridge usage</span>
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>grep<span class="w"> </span>-ln<span class="w"> </span><span class="s2">"ActivityBridge|activity_bridge|bridge_action_handler|register_langgraph_checkpoint"</span><span class="w"> </span>src/backend/infrastructure/workflow/
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"register_workflows_with_temporal"</span><span class="w"> </span>src/<span class="w"> </span>tests/
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="c1"># TemporalWorkerPool instantiation</span>
+</span><span id="__span-17-23"><a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"TemporalWorkerPool("</span><span class="w"> </span>src/<span class="w"> </span>tests/
+</span><span id="__span-17-24"><a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>
+</span><span id="__span-17-25"><a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a><span class="c1"># saga builders — extension reality</span>
+</span><span id="__span-17-26"><a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>ls<span class="w"> </span>extensions/core_entities/orders/workflows/
+</span><span id="__span-17-27"><a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>ls<span class="w"> </span>extensions/credit_pipeline/workflows/
+</span><span id="__span-17-28"><a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"build_orders_saga_workflow|build_payments_saga_workflow"</span><span class="w"> </span>extensions/<span class="w"> </span>src/<span class="w"> </span>tests/<span class="w"> </span>manage.py
+</span><span id="__span-17-29"><a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>
+</span><span id="__span-17-30"><a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a><span class="c1"># Layer violations</span>
+</span><span id="__span-17-31"><a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src
+</span><span id="__span-17-32"><a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a>python<span class="w"> </span>tools/check_layers.py<span class="w"> </span>--root<span class="w"> </span>src<span class="w"> </span>--strict<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>workflow
+</span><span id="__span-17-33"><a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a>wc<span class="w"> </span>-l<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-17-34"><a id="__codelineno-17-34" name="__codelineno-17-34" href="#__codelineno-17-34"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--format<span class="o">=</span><span class="s2">"%H %ci %s"</span><span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-17-35"><a id="__codelineno-17-35" name="__codelineno-17-35" href="#__codelineno-17-35"></a>git<span class="w"> </span>diff<span class="w"> </span>df7ed563~1<span class="w"> </span>df7ed563<span class="w"> </span>--<span class="w"> </span>tools/check_layers_allowlist.txt
+</span><span id="__span-17-36"><a id="__codelineno-17-36" name="__codelineno-17-36" href="#__codelineno-17-36"></a>
+</span><span id="__span-17-37"><a id="__codelineno-17-37" name="__codelineno-17-37" href="#__codelineno-17-37"></a><span class="c1"># Tests</span>
+</span><span id="__span-17-38"><a id="__codelineno-17-38" name="__codelineno-17-38" href="#__codelineno-17-38"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/unit/dsl/workflow/<span class="o">{</span>test_dryrun,test_bpmn_importer,test_launcher,test_gateways,test_yaml_round_trip,test_builder,test_visualize,test_versioning,test_spec,test_to_mermaid<span class="o">}</span>.py<span class="w"> </span>tests/unit/core/workflow/test_compensation.py<span class="w"> </span>--tb<span class="o">=</span>short
+</span><span id="__span-17-39"><a id="__codelineno-17-39" name="__codelineno-17-39" href="#__codelineno-17-39"></a><span class="c1"># Result: 146 PASSED, 4 FAILED (missing optional deps jmespath/simpleeval), 5 SKIPPED (temporalio not installed)</span>
+</span><span id="__span-17-40"><a id="__codelineno-17-40" name="__codelineno-17-40" href="#__codelineno-17-40"></a>
+</span><span id="__span-17-41"><a id="__codelineno-17-41" name="__codelineno-17-41" href="#__codelineno-17-41"></a><span class="c1"># WorkflowBuilder method existence</span>
+</span><span id="__span-17-42"><a id="__codelineno-17-42" name="__codelineno-17-42" href="#__codelineno-17-42"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+</span><span id="__span-17-43"><a id="__codelineno-17-43" name="__codelineno-17-43" href="#__codelineno-17-43"></a><span class="s2">from src.backend.dsl.workflow.builder import WorkflowBuilder</span>
+</span><span id="__span-17-44"><a id="__codelineno-17-44" name="__codelineno-17-44" href="#__codelineno-17-44"></a><span class="s2">b = WorkflowBuilder('test').description('x')</span>
+</span><span id="__span-17-45"><a id="__codelineno-17-45" name="__codelineno-17-45" href="#__codelineno-17-45"></a><span class="s2">print('then?', hasattr(b, 'then'))"</span>
+</span><span id="__span-17-46"><a id="__codelineno-17-46" name="__codelineno-17-46" href="#__codelineno-17-46"></a><span class="c1"># Result: then? False</span>
+</span></code></pre></div>
+<hr />
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p><strong>Status:</strong> NOT READY for production Temporal path.
+<strong>P0:</strong> 5, <strong>P1:</strong> 3, <strong>P2:</strong> 6, <strong>P3:</strong> 3, <strong>P4:</strong> 3. <strong>Total:</strong> 20.
+<strong>Readiness:</strong> 0/100.
+<strong>Key blockers (P0):</strong> DOMAIN-WF-P0-001 (WorkflowFlags lie), DOMAIN-WF-P0-002 (4 processors unregistered), DOMAIN-WF-P0-003 (ActivityBridge unused), DOMAIN-WF-P0-004 (TemporalWorkerPool uninstantiated), DOMAIN-WF-P0-005 (bootstrap saga demos don't exist).
+<strong>Important context:</strong> Core DSL/builder/executor/runner architecture is sound; main blocker is bridge between compile_workflow output и Temporal Worker registration — ActivityBridge написан, но Worker не использует compiled classes. Production сейчас работает на pg-runner fallback path (DSLStepExecutor), что функционально но не использует full Temporal capabilities.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

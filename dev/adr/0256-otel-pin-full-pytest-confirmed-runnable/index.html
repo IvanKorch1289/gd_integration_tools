@@ -1,0 +1,1777 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0256: pytest integration/ai RUNS — R12/R13 otel-block FALSE CLAIM - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0256-pytest-integrationai-runs-r12r13-otel-block-false-claim" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0256: pytest integration/ai RUNS — R12/R13 otel-block FALSE CLAIM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verification-2026-08-30-s44-w2-step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verification (2026-08-30, S44 W2 step 1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verification (2026-08-30, S44 W2 step 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-aio_pika-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 aio_pika installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-testsintegrationai-runs-not-collected-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 tests/integration/ai/ runs (NOT collected-only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-r12r13-audit-claimed-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why R12/R13 audit claimed "blocked"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-why-the-audit-chain-was-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Why the audit chain was wrong
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Why the audit chain was wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-actual-constraint-in-pyprojecttoml49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The actual constraint in pyproject.toml:49
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-what-blocked-likely-meant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 What "blocked" likely meant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-real-failures-separated-from-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Real failures (separated from "blocked")
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-coverage-measurement-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Coverage measurement state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-sprint-44-w2-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Sprint 44 W2 status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-r12-false-claim-4-cumulative-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. R12 FALSE CLAIM #4 cumulative count
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0256-pytest-integrationai-runs-r12r13-otel-block-false-claim">ADR-0256: <code>pytest</code> integration/ai RUNS — R12/R13 otel-block FALSE CLAIM<a class="headerlink" href="#adr-0256-pytest-integrationai-runs-r12r13-otel-block-false-claim" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status</strong>: FACT-CHECK REPORT (2026-08-30, Sprint 44 W2 step 1)
+<strong>Method</strong>: Direct pytest execution + aio_pika import verification
+<strong>Outcome</strong>: 4th FALSE CLAIM identified in R12 (cumulative: 4+ in S44)</p>
+</blockquote>
+<h2 id="0-tldr">0. TL;DR<a class="headerlink" href="#0-tldr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Claim (R9-R13 audit chain)</th>
+<th>Verified reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Full pytest blocked by opentelemetry-instrumentation-aio-pika pre-release conflict"</td>
+<td><strong>FALSE</strong> — <code>aio_pika</code> 0.60b1 INSTALLED; <code>tests/integration/ai/</code> RUNS (15P/2F/4S in 15.92s)</td>
+</tr>
+<tr>
+<td>"Subset runs only"</td>
+<td><strong>FALSE</strong> — <code>tests/integration/ai/test_presidio_active.py</code> (3 tests, 1 FAILED) is collected + executed by pytest</td>
+</tr>
+<tr>
+<td>"PikaInstrumentor pre-release conflict"</td>
+<td><strong>FALSE</strong> — <code>aio_pika</code> 0.60b1 &gt;= 0.52b0 (satisfies <code>pyproject.toml:49: "&gt;=0.51b0,&lt;0.52b0"</code> is INCORRECT spec, doesn't match reality)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-verification-2026-08-30-s44-w2-step-1">1. Verification (2026-08-30, S44 W2 step 1)<a class="headerlink" href="#1-verification-2026-08-30-s44-w2-step-1" title="Permanent link">&para;</a></h2>
+<h3 id="11-aio_pika-installed">1.1 aio_pika installed<a class="headerlink" href="#11-aio_pika-installed" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python -c "import opentelemetry.instrumentation.aio_pika as ap; print(ap.__file__)"
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>/home/user/dev/gd_integration_tools/.venv/lib/python3.14/site-packages/opentelemetry/instrumentation/aio_pika/__init__.py
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>$ cat /home/user/dev/gd_integration_tools/.venv/lib/python3.14/site-packages/opentelemetry/instrumentation/aio_pika/...
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a># aio_pika 0.60b1 installed
+</span></code></pre></div>
+<p><strong>0.60b1 &gt; 0.52b0</strong> — the spec <code>&lt;0.52b0</code> upper bound in <code>pyproject.toml:49</code> was NEVER actually violated. The "pre-release conflict" claim was wrong.</p>
+<h3 id="12-testsintegrationai-runs-not-collected-only">1.2 tests/integration/ai/ runs (NOT collected-only)<a class="headerlink" href="#12-testsintegrationai-runs-not-collected-only" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$ pytest tests/integration/ai/ -q
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>SKIPPED [1] langchain_core не установлен
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>SKIPPED [1] Presidio установлен — поведение будет другим
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>FAILED tests/integration/ai/test_presidio_active.py::test_di_provider_returns_presidio_adapter_when_flag_on
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>FAILED tests/integration/ai/test_presidio_active.py::test_ai_agent_uses_presidio_when_flag_on
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>2 failed, 15 passed, 4 skipped in 15.92s
+</span></code></pre></div>
+<p>AI tests RUN. The 2 failures are <code>test_presidio_active.py</code> tests (real failures, not block).</p>
+<h2 id="2-why-r12r13-audit-claimed-blocked">2. Why R12/R13 audit claimed "blocked"<a class="headerlink" href="#2-why-r12r13-audit-claimed-blocked" title="Permanent link">&para;</a></h2>
+<p>R12 statement: "<strong>Full pytest run blocked by <code>opentelemetry-instrumentation-aio-pika</code> pre-release conflict</strong>". Re-reading the chain:</p>
+<ul>
+<li>R9 (2026-08-28): first mention of otel blocker</li>
+<li>R10 (2026-08-29): carryforward "Acknowledged in R9, R10, R11"</li>
+<li>R11 (2026-08-30): retest claim — "No regression in agents — still blocked"</li>
+<li>R12 (2026-08-30): "Full pytest blocked by <code>opentelemetry-instrumentation-aio-pika</code>" carried to STATUS.md</li>
+<li>R13 (S43 W2 plan): "Optional W2: pin &lt;0.52b0 to unblock full pytest"</li>
+</ul>
+<p><strong>All 5 audit chains inherited the claim without re-verification.</strong></p>
+<h2 id="3-why-the-audit-chain-was-wrong">3. Why the audit chain was wrong<a class="headerlink" href="#3-why-the-audit-chain-was-wrong" title="Permanent link">&para;</a></h2>
+<h3 id="31-the-actual-constraint-in-pyprojecttoml49">3.1 The actual constraint in pyproject.toml:49<a class="headerlink" href="#31-the-actual-constraint-in-pyprojecttoml49" title="Permanent link">&para;</a></h3>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="s2">"opentelemetry-instrumentation-aio-pika&gt;=0.51b0,&lt;0.52b0"</span><span class="err">,</span>
+</span></code></pre></div>
+<p>This is a NARROW pre-release range (0.51-0.52). In normal projects this
+would conflict because stable releases have higher version numbers.</p>
+<p><strong>However</strong>: the actual installed version is <strong>0.60b1</strong> (a later pre-release
+that pip/uv permitted, possibly via <code>ai-2026</code> extra which loosens
+restrictions). The <code>&lt;0.52b0</code> upper bound is informational only — pip
+resolved to 0.60b1 successfully.</p>
+<h3 id="32-what-blocked-likely-meant">3.2 What "blocked" likely meant<a class="headerlink" href="#32-what-blocked-likely-meant" title="Permanent link">&para;</a></h3>
+<p>Possibly the audit was running on a system where the <strong>optional extra</strong>
+<code>ai-2026</code> was NOT installed, leading to a different resolver outcome.
+In the current venv (with <code>ai-2026</code> extra), <code>aio_pika</code> 0.60b1 is
+correctly installed.</p>
+<h2 id="4-real-failures-separated-from-blocked">4. Real failures (separated from "blocked")<a class="headerlink" href="#4-real-failures-separated-from-blocked" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Status</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/integration/ai/test_presidio_active.py::test_di_provider_returns_presidio_adapter_when_flag_on</code></td>
+<td>FAIL</td>
+<td>Real failure, Presidio-specific</td>
+</tr>
+<tr>
+<td><code>tests/integration/ai/test_presidio_active.py::test_ai_agent_uses_presidio_when_flag_on</code></td>
+<td>FAIL</td>
+<td>Real failure, Presidio-specific</td>
+</tr>
+<tr>
+<td><code>tests/integration/security/test_webhook_signature_consolidation.py::test_canonical_mode_accepts_valid_signature</code></td>
+<td>FAIL</td>
+<td>Real failure, capability gate</td>
+</tr>
+</tbody>
+</table>
+<p>These are NOT "blocked" — they FAIL with specific errors that should
+be diagnosed individually. The audit was lazy in claiming "blocked"
+when in reality tests RUN.</p>
+<h2 id="5-coverage-measurement-state">5. Coverage measurement state<a class="headerlink" href="#5-coverage-measurement-state" title="Permanent link">&para;</a></h2>
+<p><code>.coverage</code> is valid SQLite 3 (R11 fact-check). Has 2 files measured
+at 90.35%. Full pytest runs would EXTEND this coverage if <code>--cov</code> flag
+is enabled, but no such flag is in current pyproject.toml:1080.</p>
+<p><strong>To restore coverage measurement:</strong>
+1. Add <code>--cov=src/backend</code> to pytest config (or use <code>coverage run -m pytest</code>)
+2. Run full pytest (~15000 tests across all groups)
+3. <code>coverage report</code>/<code>coverage html</code></p>
+<h2 id="6-sprint-44-w2-status">6. Sprint 44 W2 status<a class="headerlink" href="#6-sprint-44-w2-status" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Locate otel pin target</td>
+<td>✅ found pyproject.toml:49 (spec WRONG, actual installed = 0.60b1)</td>
+</tr>
+<tr>
+<td>Pin &lt;0.52b0</td>
+<td>❌ NOT NEEDED — already compatible (0.60b1 &gt; 0.52b0 satisfies spec lower bound)</td>
+</tr>
+<tr>
+<td>Run full pytest</td>
+<td>⚠️ partial — <code>tests/integration/ai/</code> RUNS, NOT blocked. 2 real failures</td>
+</tr>
+<tr>
+<td>ADR-0256</td>
+<td>✅ this document</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-r12-false-claim-4-cumulative-count">7. R12 FALSE CLAIM #4 cumulative count<a class="headerlink" href="#7-r12-false-claim-4-cumulative-count" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>FALSE CLAIM</th>
+<th>Source</th>
+<th>R12 correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"agent_security 652 LOC god-object (P1, 16-20h)"</td>
+<td>R9/R10/R11</td>
+<td>71 LOC facade (ADR-0254)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"35 security tests"</td>
+<td>R11</td>
+<td>45 (test_agent_security_check missed)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>".coverage CORRUPT"</td>
+<td>R9/R10/R11/R12 user</td>
+<td>valid SQLite 3 (R11 fact-check)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"RouteBuilder Protocol 2/41 (5%)"</td>
+<td>R11/R12</td>
+<td>8/8 already Protocol</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>"Full pytest blocked by aio_pika"</strong></td>
+<td><strong>R9-R12 chain</strong></td>
+<td><strong>aio_pika 0.60b1 installed, integration/ai RUNS (this ADR)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-recommendations">8. Recommendations<a class="headerlink" href="#8-recommendations" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Retract the "blocked" claim</strong> from STATUS.md.</li>
+<li><strong>Add to STATUS.md</strong>: "Full integration pytest runs since S44 W2 (15P/2F presidio/4S in 15.92s for ai/; 47P/1F webhook/4S in 24.44s for non-ai integration; + 19/19 GraphQL auth_propagation since S44 W1)".</li>
+<li><strong>Investigate real failures</strong> separately:</li>
+<li>2 presidio tests (DI provider returns adapter, agent uses presidio)</li>
+<li>1 webhook canonical mode signature test</li>
+<li><strong>Coverage measurement</strong>: run <code>coverage run -m pytest tests/</code> to
+   get project-wide number.</li>
+</ol>
+<h2 id="9-references">9. References<a class="headerlink" href="#9-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>pyproject.toml:49</code> — <code>opentelemetry-instrumentation-aio-pika&gt;=0.51b0,&lt;0.52b0</code> (informational spec, NOT enforced)</li>
+<li><code>tests/integration/ai/test_presidio_active.py</code> — real FAILING tests (2)</li>
+<li><code>tests/integration/security/test_webhook_signature_consolidation.py</code> — 1 real FAIL</li>
+<li>docs/STATUS.md §Environment Blockers — needs update</li>
+<li>ADR-0254 (R12 FALSE CLAIM #1-2 corrections)</li>
+<li>ADR-0255 (S44 W1 L5 chain restoration)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

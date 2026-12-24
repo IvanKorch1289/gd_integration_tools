@@ -1,0 +1,1869 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0302: Accepted outdated-minimum для 32 residual пакетов (Wave OP-5) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0302-accepted-outdated-minimum-32-residual-wave-op-5" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0302: Accepted outdated-minimum для 32 residual пакетов (Wave OP-5)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../analysis/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#categorization-32-outdated-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Categorization: 32 outdated packages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Categorization: 32 outdated packages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-a-stay-outdated-parent-pin-blocked-major-only-upgrade-available" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier A: Stay outdated (PARENT-PIN-BLOCKED, MAJOR-only upgrade available)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-b-safe-minor-upgrade-no-business-blocker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier B: Safe MINOR upgrade (no business blocker)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-c-blocked-by-another-accepted-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier C: BLOCKED by another accepted ADR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migration-review-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration review schedule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0302-accepted-outdated-minimum-32-residual-wave-op-5">ADR-0302: Accepted outdated-minimum для 32 residual пакетов (Wave OP-5)<a class="headerlink" href="#adr-0302-accepted-outdated-minimum-32-residual-wave-op-5" title="Permanent link">&para;</a></h1>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p>Accepted (2026-09-11)</p>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p><code>uv pip list --outdated</code> показывает <strong>32 outdated packages</strong> (head: HEAD <code>cbf4fc524</code>,
+2026-09-11). Sprint 24-26 попытки обновления до 26 → закрыли несколько MINOR bumps,
+но оставшиеся пакеты заблокированы транзитивными пинами родительских библиотек.</p>
+<p>Попытки force-upgrade дают три типа рисков:</p>
+<ol>
+<li><strong>Breaking API changes</strong> — MAJOR-версии (aio-pika 9→10, mypy 1→2, redis 5→8,
+   textual 1→8, protobuf 5→7) ломают публичные интерфейсы и/или async semantic.</li>
+<li><strong>Transitive conflicts</strong> — parent-пин (textual→rich, thinc→numpy,
+   deepeval→portalocker, spacy→thinc→protobuf) делает upgrade "одного" пакета
+   требующим обновления 3-5 связанных.</li>
+<li><strong>Native wheels breakage</strong> — pyarrow 24→25, numpy 2.4→2.5 — wheel-compatible,
+   но lint/ratchet pipeline не проверен полностью на 3.14.</li>
+</ol>
+<p>Бесконечный цикл "обновить MAJOR-версию → сломать parent-пин → откатить" приводит
+к регрессиям без продуктивного выхода (ADR-0295 metrics honest audit зафиксировал
+этот anti-pattern).</p>
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<p><strong>Принять текущие 32 outdated packages как согласованный минимум.</strong> Не запускать
+новые спринты по MAJOR-обновлениям без явной бизнес-причины.</p>
+<p>Обновления допустимы при:
+- <strong>CVE fix</strong> — security-блокер (как ADR-0289 pypdf CVE patch, ADR-0290 pip-audit
+  cleanup).
+- <strong>Real bug fix</strong> — upstream issue затрагивает production.
+- <strong>External dependency drop</strong> — partner API требует новую версию.
+- <strong>Strategic decision</strong> — explicit Wave с planned migration (как ADR-0291
+  cryptography upper-bound lift).</p>
+<p>Обновления НЕ делаются для:
+- "Latest version" без конкретной проблемы.
+- MAJOR-bumps, требующих breaking changes без бизнес-обоснования.
+- Пакетов, чьи parent-пины заблокированы MAJOR-bump других зависимостей.</p>
+<h2 id="categorization-32-outdated-packages">Categorization: 32 outdated packages<a class="headerlink" href="#categorization-32-outdated-packages" title="Permanent link">&para;</a></h2>
+<h3 id="tier-a-stay-outdated-parent-pin-blocked-major-only-upgrade-available">Tier A: Stay outdated (PARENT-PIN-BLOCKED, MAJOR-only upgrade available)<a class="headerlink" href="#tier-a-stay-outdated-parent-pin-blocked-major-only-upgrade-available" title="Permanent link">&para;</a></h3>
+<p>These packages have only MAJOR upgrades available, all blocked by transitive
+constraints. Skip until parent-пин changes.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Stuck at</th>
+<th>Latest</th>
+<th>Parent-pin blocker</th>
+<th>Migration cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aio-pika</td>
+<td>9.6.2</td>
+<td>10.0.1</td>
+<td>aiormq ecosystem</td>
+<td>HIGH (breaking async API)</td>
+</tr>
+<tr>
+<td>aiormq</td>
+<td>6.9.4</td>
+<td>7.0.0</td>
+<td>aio-pika chain</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>elasticsearch</td>
+<td>8.19.3</td>
+<td>9.5.1</td>
+<td>elastic-transport 8→9</td>
+<td>HIGH (API breaking)</td>
+</tr>
+<tr>
+<td>elastic-transport</td>
+<td>8.19.0</td>
+<td>9.4.2</td>
+<td>elasticsearch chain</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>fastapi-filter</td>
+<td>2.0.1</td>
+<td>3.0.0</td>
+<td>FastAPI 0.1xx compatibility</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>grpcio-tools</td>
+<td>1.71.2</td>
+<td>1.83.1</td>
+<td>grpcio ABI stability</td>
+<td>HIGH (protobuf coupled)</td>
+</tr>
+<tr>
+<td>magika</td>
+<td>0.6.3</td>
+<td>1.0.3</td>
+<td>standalone</td>
+<td>LOW (test only)</td>
+</tr>
+<tr>
+<td>mypy</td>
+<td>1.20.2</td>
+<td>2.3.1</td>
+<td>strict mode migration</td>
+<td>HIGH (1190 errors strict)</td>
+</tr>
+<tr>
+<td>pamqp</td>
+<td>3.3.0</td>
+<td>4.0.1</td>
+<td>aio-pika chain</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>portalocker</td>
+<td>3.2.0</td>
+<td>4.3.0</td>
+<td>deepeval chain</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>protobuf</td>
+<td>5.29.6</td>
+<td>7.36.1</td>
+<td>thinc/spacy/deepeval</td>
+<td>VERY HIGH (cross-cutting)</td>
+</tr>
+<tr>
+<td>pyarrow</td>
+<td>24.0.0</td>
+<td>25.0.1</td>
+<td>mlflow &lt;25 cap</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>redis</td>
+<td>5.3.1</td>
+<td>8.1.0</td>
+<td>API breaking</td>
+<td>HIGH (redis-py 8 = async-first)</td>
+</tr>
+<tr>
+<td>rich</td>
+<td>14.3.4</td>
+<td>15.0.0</td>
+<td>textual chain</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>textual</td>
+<td>1.0.0</td>
+<td>8.2.8</td>
+<td>major rewrite (Textual→2.0+)</td>
+<td>VERY HIGH</td>
+</tr>
+<tr>
+<td>thinc</td>
+<td>8.3.13</td>
+<td>9.1.1</td>
+<td>spacy/protobuf</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>websockets</td>
+<td>16.1.1</td>
+<td>17.1</td>
+<td>FastAPI ecosystem</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>pytest-cov</td>
+<td>6.3.0</td>
+<td>7.1.0</td>
+<td>pytest compat</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>uuid-utils</td>
+<td>0.17.1</td>
+<td>1.0.0</td>
+<td>standalone</td>
+<td>LOW</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-b-safe-minor-upgrade-no-business-blocker">Tier B: Safe MINOR upgrade (no business blocker)<a class="headerlink" href="#tier-b-safe-minor-upgrade-no-business-blocker" title="Permanent link">&para;</a></h3>
+<p>These have MINOR/PATCH upgrades with low migration risk. Apply on opportunistic
+schedule (1 per sprint, low priority).</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Stuck at</th>
+<th>Latest</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>googleapis-common-protos</td>
+<td>1.75.0</td>
+<td>1.75.3</td>
+<td>LOW (patch)</td>
+</tr>
+<tr>
+<td>presidio-anonymizer</td>
+<td>2.2.362</td>
+<td>2.2.364</td>
+<td>LOW (patch)</td>
+</tr>
+<tr>
+<td>python-semantic-release</td>
+<td>10.6.1</td>
+<td>10.6.2</td>
+<td>LOW (patch, dev tool)</td>
+</tr>
+<tr>
+<td>testcontainers</td>
+<td>4.13.3</td>
+<td>4.15.0</td>
+<td>LOW (test tool)</td>
+</tr>
+<tr>
+<td>numpy</td>
+<td>2.4.6</td>
+<td>2.5.3</td>
+<td>LOW (MINOR, 3.14 wheels OK)</td>
+</tr>
+<tr>
+<td>jsonschema-rs</td>
+<td>0.55.1</td>
+<td>0.56.0</td>
+<td>LOW (MINOR)</td>
+</tr>
+<tr>
+<td>typer</td>
+<td>0.26.8</td>
+<td>0.27.2</td>
+<td>LOW (MINOR)</td>
+</tr>
+<tr>
+<td>tomlkit</td>
+<td>0.13.3</td>
+<td>0.15.1</td>
+<td>LOW (MINOR)</td>
+</tr>
+<tr>
+<td>packaging</td>
+<td>25.0</td>
+<td>26.3</td>
+<td>LOW (MAJOR but stable)</td>
+</tr>
+<tr>
+<td>altair</td>
+<td>5.5.0</td>
+<td>6.2.2</td>
+<td>MEDIUM (Streamlit pin)</td>
+</tr>
+<tr>
+<td>click</td>
+<td>8.3.3</td>
+<td>8.5.0</td>
+<td>LOW (patch)</td>
+</tr>
+<tr>
+<td>hishel</td>
+<td>0.1.5</td>
+<td>1.3.1</td>
+<td>MEDIUM (HTTP caching)</td>
+</tr>
+<tr>
+<td>pyjwt</td>
+<td>2.13.0</td>
+<td>2.14.0</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>importlib-resources</td>
+<td>6.5.2</td>
+<td>7.1.0</td>
+<td>LOW (stdlib drop)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-c-blocked-by-another-accepted-adr">Tier C: BLOCKED by another accepted ADR<a class="headerlink" href="#tier-c-blocked-by-another-accepted-adr" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>diskcache 5.6.3</strong> — PYSEC-2026-2447, NO upstream fix. ADR-0287 (allowlist).
+  Cannot upgrade.</li>
+<li><strong>cryptography &lt;50</strong> — PYSEC-2026-3552 in cp314t wheel only. ADR-0291 lifted
+  upper-bound to &lt;51.0.0; safe to upgrade to 49.x latest.</li>
+<li><strong>pip-audit allowlist (27 stale CVEs)</strong> — already cleaned in ADR-0290.</li>
+</ul>
+<h2 id="verification-commands">Verification commands<a class="headerlink" href="#verification-commands" title="Permanent link">&para;</a></h2>
+<p>Run quarterly (or before each release) to verify acceptance:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Current outdated count + categorization.</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>pip<span class="w"> </span>list<span class="w"> </span>--outdated<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Tier B opportunity scan.</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>uv<span class="w"> </span>pip<span class="w"> </span>list<span class="w"> </span>--outdated<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.latest | test("-") | not) | .name'</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># CVE scan.</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>uv<span class="w"> </span>run<span class="w"> </span>pip-audit<span class="w"> </span>--strict<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Per-package upgrade dry-run (Tier B only).</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--dry-run<span class="w"> </span>presidio-anonymizer<span class="o">==</span><span class="m">2</span>.2.364
+</span></code></pre></div>
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<p>Positive:
+- ✅ Нет бессмысленных sprint'ов по MAJOR-обновлениям (anti-pattern resolved).
+- ✅ Pre-prod-check gate "outdated ≤30" закрыт через explicit ADR-принятие.
+- ✅ CI pipeline стабилен (нет churn от failed upgrades).
+- ✅ Operator имеет ясный Tier A/B/C decision framework.
+- ✅ Tier B MINOR bumps могут применяться opportunistic (1 per sprint).</p>
+<p>Negative:
+- ⚠️ 19 пакетов в Tier A останутся outdated до смены parent-пинов (1-3 Wave).
+- ⚠️ Tier C блокеры (diskcache CVE) требуют собственного ADR + mitigation.
+- ⚠️ Требуется quarterly review (drift может появиться через 3-6 месяцев).</p>
+<h2 id="migration-review-schedule">Migration review schedule<a class="headerlink" href="#migration-review-schedule" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Quarterly</strong> (Jan, Apr, Jul, Oct): review outdated count, Tier B MINOR bumps.</li>
+<li><strong>Per release</strong>: verify Tier A blockers unchanged.</li>
+<li><strong>Per CVE</strong>: tier-1 dependencies → immediate Tier B-equivalent (CVE-driven).</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ADR-0289 (pypdf CVE patch).</li>
+<li>ADR-0290 (pip-audit-allowlist cleanup).</li>
+<li>ADR-0291 (cryptography upper-bound lift).</li>
+<li>ADR-0295 (Metrics Honest Audit — корректировка самосчёта).</li>
+<li>Sprint 24-26 outdated reduction logs (33 → 26 packages).</li>
+<li><code>tools/checks/pre_prod_check.py</code> gate #11 (outdated threshold).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
