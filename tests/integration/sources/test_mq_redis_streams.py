@@ -11,12 +11,15 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Iterator
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from faststream.redis import RedisBroker, StreamSub, TestRedisBroker
 
 from src.backend.core.interfaces.source import SourceEvent
 from src.backend.infrastructure.sources.mq import MQSource
+from tests.unit._auth_mocks import patched_auth_allow
 
 
 def _redis_available(host: str = "127.0.0.1", port: int = 6379) -> bool:
@@ -42,6 +45,19 @@ def _redis_available(host: str = "127.0.0.1", port: int = 6379) -> bool:
 _requires_redis = pytest.mark.skipif(
     not _redis_available(), reason="требуется живой Redis на 127.0.0.1:6379"
 )
+
+
+@pytest.fixture(autouse=True)
+def _allow_source_capability() -> Iterator[MagicMock]:
+    """Источник проверяет capability перед доставкой каждого события.
+
+    Без политики для ``anonymous`` проверка отвечает отказом, и каждое
+    сообщение отбрасывается (fail-closed): источник читает поток, но
+    подписчик не получает ничего. Здесь проверяется доставка, а не
+    авторизация; отказ — отдельный тест.
+    """
+    with patched_auth_allow() as facade:
+        yield facade
 
 
 def test_make_stream_arg_no_group_returns_topic_string() -> None:
@@ -122,3 +138,33 @@ async def test_mq_source_redis_streams_e2e_no_group(
 
     assert len(captured) == 1
     assert captured[0].payload == {"e": 1}
+
+
+@_requires_redis
+@pytest.mark.asyncio
+async def test_mq_source_redis_streams_drops_event_without_capability(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Без политики источник читает поток, но событие подписчику не отдаёт."""
+    captured: list[SourceEvent] = []
+
+    async def cb(event: SourceEvent) -> None:
+        captured.append(event)
+
+    real_broker = RedisBroker("redis://localhost:6379/0")
+    src = MQSource("deny_in", transport="redis_streams", topic="deny.stream")
+    monkeypatch.setattr(src, "_build_broker", lambda: real_broker)
+
+    async with TestRedisBroker(real_broker):
+        with patch(
+            "src.backend.infrastructure.sources.mq.check_source_capability",
+            AsyncMock(return_value=False),
+        ):
+            await src.start(cb)
+            try:
+                await real_broker.publish({"e": 1}, stream="deny.stream")
+                await asyncio.sleep(0.1)
+            finally:
+                await src.stop()
+
+    assert captured == []
