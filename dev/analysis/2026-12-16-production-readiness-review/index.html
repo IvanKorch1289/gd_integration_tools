@@ -2745,14 +2745,14 @@ double-submit; defusedxml везде; параметризованный SQL; <c
 <td><code>/webhooks/*</code> без <code>webhook_signature_secrets</code> отвечают 503, статус не объявлен в OpenAPI</td>
 <td>P1</td>
 <td>ST101 и ST103 на 5 операциях</td>
-<td>в гейтах не воспроизводится: CI-профиль задаёт секрет, как prod (<code>f29915635</code>); необъявленный 503 без секрета остаётся в 3.8 (B8)</td>
+<td>исправлено (<code>84fd2cdb8</code>, <code>390cd1162</code>, <code>8ee2b0bfa</code>, <code>6e28c4520</code>): операции под <code>/webhooks/</code> получают 503 в <code>annotate_error_responses</code> — там же, где 401/403 от middleware (ADR-0422); тест на коде до правки перечисляет все пять операций без 503. Попутно: 503 роутера источников для незапущенного источника отдавал тело <code>{"detail": …}</code> без <code>code</code> и без идентификаторов корреляции — теперь общий конверт. Поведение без секрета (fail-closed 503) не менялось; остальное по B8 — в 3.8</td>
 </tr>
 <tr>
 <td>J7</td>
 <td>Фазы старта импортируют несуществующие модули <code>infrastructure.observability.logsink</code> и <code>services.audit.chain_verifier</code>: WARNING на каждом запуске во всех профилях; периодической проверки HMAC аудита не существует</td>
 <td>P1</td>
 <td><code>plugins/composition/lifecycle/startup_phases/observability.py:129,147</code></td>
-<td>не исправлено</td>
+<td>исправлено (<code>fix/startup-phantom-phases</code>, ADR-0459): <code>phase_logsink_router</code> удалена (маршрутизацию логов настраивает конфигурация логирования); импорт Sentry исправлен на <code>sentry_init</code> — при <code>SENTRY_ENABLED=true</code> Sentry инициализируется; периодическая проверка HMAC запускается последней фазой старта (<code>services.phase_audit_hmac_verify</code> → <code>try_start_default</code> с фабрикой сессий основной БД); тест <code>test_phase_imports_resolve</code> запрещает импорты несуществующих модулей. Предел: <code>verify()</code> держит всю таблицу в памяти — решение 21</td>
 </tr>
 <tr>
 <td>J8</td>
@@ -2830,6 +2830,13 @@ double-submit; defusedxml везде; параметризованный SQL; <c
 <td>P2</td>
 <td>один файл теста: 11 passed, <code>git status</code> — baseline изменён</td>
 <td>исправлено (<code>bdaa0502c</code>, <code>27ce36327</code>): restore перегенерацией удалён, фикстура-страж сверяет baseline побайтово, устаревшие <code>line</code> обновлены</td>
+</tr>
+<tr>
+<td>J19</td>
+<td><code>test_structlog_pipeline_dispatches_to_sink</code> уходит в бесконечную рекурсию «stdlib → structlog → stdlib»: тест наследовал фабрику логгера проекта, а маркера structlog-записи в цепочке процессоров не было; мост <code>_StdlibRecordHandler</code> повторял запись по кругу, наращивая её поля. Полный прогон по группам обрывался на группе <code>log_sinks</code> вместе с запустившей оболочкой, интерактивная сессия падала по памяти</td>
+<td>P1</td>
+<td>группа в подробном режиме: 27 passed, далее таймаут 60 секунд, стек повторяет <code>logging</code> → <code>emit</code> → <code>_emit_through_structlog</code></td>
+<td>исправлено (<code>fix/log-bridge-recursion</code>): в тесте фабрика логгера задаётся явно; мост хранит на поток признак повторного входа и пишет такую запись в stderr, минуя structlog; новый тест на коде до правки падает по таймауту</td>
 </tr>
 </tbody>
 </table>
@@ -3288,6 +3295,11 @@ security headers; трассировка OTel; hash-chain аудита; 45 make-
 <td>20 (2026-12-23)</td>
 <td>Модель <code>OrderFile</code> объявляет уникальность <code>orderfiles (order_id, file_id)</code> поверх первичного ключа на тех же колонках. PostgreSQL не сохраняет inline-уникальность, совпадающую с первичным ключом, поэтому в схеме её не было, и выравнивающая миграция добавила её отдельным ограничением — со вторым уникальным индексом на тех же колонках</td>
 <td>за владельцем: A — убрать избыточное объявление из модели (первичный ключ уже гарантирует уникальность) и снять ограничение следующей миграцией; B — оставить. Рекомендация — A: без дублирующего индекса; удаление объявления — по правилу проекта через ADR</td>
+</tr>
+<tr>
+<td>21 (2026-12-24)</td>
+<td>Периодическая проверка HMAC-цепочки аудита теперь действительно запускается (J7, ADR-0459), но <code>ImmutableAuditStore.verify()</code> читает весь диапазон одним запросом, держит строки в памяти и считает HMAC по всем строкам без выхода в event loop: расход растёт с размером <code>audit_log_immutable</code>, на время проверки приложение не обрабатывает запросы; первая проверка выполняется сразу при старте. На реальной таблице проверка не выполнялась</td>
+<td>за владельцем: A — до включения <code>FEATURE_AUDIT_HMAC_VERIFY_ENABLED</code> на большой таблице перевести проверку на окна по <code>seq</code> (параметры <code>from_seq</code>/<code>to_seq</code> уже есть) с передачей управления между окнами и измерить время и память на копии данных; B — включать флаг только там, где таблица аудита мала. Рекомендация — A</td>
 </tr>
 </tbody>
 </table>

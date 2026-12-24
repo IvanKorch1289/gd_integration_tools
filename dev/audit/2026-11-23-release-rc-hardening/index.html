@@ -4511,6 +4511,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#unit-master-902a98adf-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный unit-набор master 902a98adf по группам (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stdlib-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Мост stdlib-записей не зацикливается: причина обрывов полных прогонов (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hmac-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фазы старта: фантомные импорты удалены, проверка HMAC-цепочки аудита подключена (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openapi-middleware-webhook-503-503-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenAPI: операции под middleware подписи webhook объявляют 503; тела 503 приведены к конверту (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -12840,6 +12884,164 @@ MAJOR-1, воспроизведя вывод независимо на PostgreSQ
 предупреждений с типом исключения. Наблюдения, без правок: <code>DO</code>-блок сверяет
 только имя ограничения и таблицу, не определение; для базы вне цепочки
 миграций <code>downgrade</code> снимает ограничение, существовавшее до ветки.</p>
+<h3 id="unit-master-902a98adf-2026-12-24">Полный unit-набор master <code>902a98adf</code> по группам (2026-12-24)<a class="headerlink" href="#unit-master-902a98adf-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Прогон <code>tests/unit</code> группами (обёртка вокруг <code>tools/run_tests_grouped.sh</code>:
+<code>-n 2 --dist loadfile</code>, <code>--timeout=120</code> на тест, группа не останавливает
+соседние), без групп <code>entrypoints</code> целиком — они разбиты по подкаталогам.
+Сводка и логи — вне репозитория (<code>~/.cache/gd_wt/full_unit/</code>).</p>
+<p><strong>Итог по 54 завершённым группам:</strong> 25 198 passed, 2 failed, 193 skipped,
+19 xfailed, 24 xpassed, 0 ошибок; 34,6 минуты чистого времени групп.</p>
+<ul>
+<li>Единственные падения — <code>test_workflow_docs_wave20.py</code>: счётчики <code>.py</code>
+  в README слоя <code>infrastructure</code> отстали после добавления
+  <code>migrations/target_metadata.py</code> и выравнивающей миграции
+  (<code>database/</code> 44 → 46, итог 457 → 459); строки таблицы <code>clients/</code> и
+  <code>database/</code> были склеены в одну. Исправлено <code>8c088e161</code>.</li>
+<li>Группа <code>log_sinks</code> исключена: тест из неё обрывал прогон — см. следующий
+  раздел.</li>
+<li>Группа <code>root_files</code> (15 файлов <code>tests/unit/test_*.py</code>) не уложилась в
+  таймаут обёртки (900 секунд): 92 % выполнено, падений не зафиксировано.
+  На <code>121eb5bf6</code> она прошла целиком — 137 тестов за 125 секунд; там же
+  <code>log_sinks</code> — 29 passed, <code>tests/unit/docs</code> — 149 passed (прежние два
+  падения ушли), lifecycle — 51, мост логирования — 10, гейт pre-prod — 3,
+  рэтчет D281 — 30.</li>
+</ul>
+<h3 id="stdlib-2026-12-24">Мост stdlib-записей не зацикливается: причина обрывов полных прогонов (2026-12-24)<a class="headerlink" href="#stdlib-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/log-bridge-recursion</code>: <code>bcad84c05</code>, <code>afee628a8</code>, <code>06dab8880</code>.</p>
+<p><strong>Что оказалось на самом деле.</strong> Полный прогон по группам дважды обрывался
+на группе <code>log_sinks</code> — вместе с запустившей оболочкой; при запуске из
+интерактивной сессии падала и она. Причина —
+<code>test_structlog_pipeline_dispatches_to_sink</code>. Тест настраивал pipeline
+structlog, наследуя фабрику логгера проекта (stdlib-bridge), а маркера
+structlog-записи в цепочке процессоров не было. Мост <code>_StdlibRecordHandler</code>
+повторял запись через structlog, structlog возвращал её в stdlib — рекурсия
+с ростом полей записи. <code>pytest-timeout</code> не успевал (60 секунд), процесс рос
+до исчерпания памяти. Первые 27 тестов группы проходили; в подробном режиме
+стек повторял <code>logging</code> → <code>emit</code> → <code>_emit_through_structlog</code>.</p>
+<p>Тот же круг возникает в приложении при любой конфигурации structlog без
+маркера записи, поэтому исправлены и тест, и мост.</p>
+<p><strong>Правки.</strong></p>
+<ul>
+<li><code>structlog_backend.py</code>: признак «запись уже идёт через structlog» — на
+  поток. Запись повторного входа пишется в stderr, минуя structlog; признак
+  выставляется в <code>_emit_through_structlog</code> и снимается в <code>finally</code>.</li>
+<li><code>test_pipeline_integration.py</code>: фабрика логгера задаётся явно
+  (<code>ReturnLoggerFactory</code>) — тест описан как pipeline без stdlib-bridge.</li>
+<li>Новый тест <code>test_structlog_without_record_marker_does_not_recurse</code>:
+  конфигурация без маркера, запись stdlib <code>warning</code>; проверка — вызов
+  завершается, в stderr одна строка, в sink запись приходит один раз.</li>
+</ul>
+<p><strong>Доказательство.</strong> На коде до правки новый тест падает по таймауту 60 секунд
+(запуск с лимитом виртуальной памяти 4 ГБ на процесс; стек — маскировка PII
+на растущей строке). После правки весь файл — 10 тестов за 0.4 секунды,
+группа <code>log_sinks</code> по файлам — 29 тестов за 0.6 секунды. Смежные тесты
+логирования (10 файлов), рэтчет D281, ruff, mypy — зелёные.</p>
+<p><strong>Ревью (только чтение, без запусков): MAJOR = 0, MINOR = 0, наблюдений 3.</strong>
+В штатной конфигурации повторного входа нет: <code>wrap_for_formatter</code> ставит
+<code>_logger</code>/<code>_name</code>, фильтр моста отсекает такие записи; признак снимается
+в <code>finally</code> при любом исключении; <code>RLock</code> обработчика реентерабелен в том
+же потоке; writer-поток sink-ов не образует круга — его ошибки идут от имени
+<code>logging.*</code>. Принято: новый тест полагался на фабрику, унаследованную от
+сессии, — фабрика проекта задана в тесте явно (<code>06dab8880</code>). Без правок:
+запись повторного входа даёт дополнительную строку в stderr; явная фабрика в
+e2e-тесте после защиты моста — подстраховка, а не требование.</p>
+<h3 id="hmac-2026-12-24">Фазы старта: фантомные импорты удалены, проверка HMAC-цепочки аудита подключена (2026-12-24)<a class="headerlink" href="#hmac-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/startup-phantom-phases</code>: <code>3a5cb05ad</code>, <code>62d795d90</code>,
+<code>1d0d8fb79</code>, <code>872e376b9</code>, <code>a9883dbaa</code>, <code>26f2b3019</code>. J7 закрыт, ADR-0459.</p>
+<p><strong>Что оказалось на самом деле.</strong> В плане были два несуществующих модуля; при
+разборе нашлись третий и мёртвый флаг:</p>
+<ol>
+<li><code>phase_logsink_router</code> импортировала <code>infrastructure.observability.logsink</code>
+   — маршрутизацию логов выполняет <code>configure_router</code> в
+   <code>infrastructure/logging/factory.py</code>. Фаза удалена.</li>
+<li><code>phase_sentry_init</code> импортировала <code>infrastructure.observability.sentry</code>
+   — реальный модуль <code>sentry_init</code>. Импорт был помечен
+   <code>type: ignore[import-not-found]</code>, поэтому mypy молчал; при
+   <code>SENTRY_ENABLED=true</code> Sentry не инициализировался.</li>
+<li><code>phase_audit_hmac_verify</code> импортировала <code>services.audit.chain_verifier</code>
+   и читала флаг <code>audit_hmac_periodic_verify</code>, который нигде не определён.
+   Реальный запуск — <code>audit_verify_lifecycle.try_start_default</code> — не
+   вызывался ни из одного места кода приложения: при включённом
+   <code>audit_hmac_verify_enabled</code> периодическая проверка цепочки не работала.</li>
+<li><code>tools/checks/pre_prod_check.py</code> объявлял <code>--skip-optional</code> и не читал
+   его; <code>pre-prod-nightly.yml</code> передавал аргумент шагу запуска.</li>
+</ol>
+<p>Ошибки глушались <code>except Exception</code> с предупреждением, поэтому фазы
+оставались в списке.</p>
+<p><strong>Правки.</strong> <code>phase_audit_hmac_verify</code> перенесена в <code>services</code> последней
+фазой: передаёт в <code>try_start_default</code> фабрику сессий основной БД
+(<code>get_main_session_manager_provider().create_session</code>); последней — потому
+что цикл делает первую проверку сразу и нуждается в готовом пуле соединений.
+Sentry импортируется из <code>sentry_init</code>. <code>STARTUP_PHASES</code> — 20 фаз.
+Аргумент <code>--skip-optional</code> удалён из скрипта и workflow.</p>
+<p><strong>Доказательство.</strong> На коде до правки <code>test_phase_imports_resolve</code> падает на
+трёх модулях, <code>test_cli_flags_are_declared_and_used</code> — с
+<code>['--skip-optional']</code>. После правки: 18 контрольных файлов (каталог
+lifecycle, Sentry, <code>audit_verify_lifecycle</code>, tools, deploy, рэтчет D281) —
+зелёные; ruff, mypy (5 модулей), <code>check_docstrings.py</code> по затронутым
+каталогам, <code>pre_prod_check.py --dry-run</code> — exit 0.</p>
+<p><strong>Предел.</strong> <code>ImmutableAuditStore.verify()</code> читает весь диапазон одним
+запросом, держит строки в памяти и считает HMAC по всем строкам без выхода в
+event loop: на время проверки приложение не обрабатывает запросы; после
+подключения цикл при включённом флаге стартует реально, первая проверка —
+сразу при старте. Вынесено в план как решение 21 (окна по <code>seq</code> до
+включения флага на большой таблице).</p>
+<p><strong>Ревью (только чтение, без запусков): MAJOR = 0, MINOR = 2, наблюдений 4.</strong>
+Подтверждено: <code>create_session</code> совместим с <code>_session_scope</code>;
+<code>start_audit_verify</code> идемпотентен; сигнал <code>init_sentry</code> совпадает;
+порядок «последней» обоснован (пул соединений готовит <code>setup_infra</code>);
+маршрутизацию логов выполняет <code>configure_router</code> из <code>init_application_logging</code>;
+других фантомных импортов в модулях фаз нет — 19 целей ленивых импортов
+существуют. Исправлено: предел описан неполно — добавлена блокировка event
+loop (ADR-0459, решение 21, описание флага <code>audit_hmac_verify_enabled</code>);
+ссылка в комментарии ночного workflow на строки скрипта заменена ссылкой на
+ветку <code>--dry-run</code>. Без правок: <code>test_phase_imports_resolve</code> проверяет
+существование модулей, но не символов; тест флагов не ловит аргумент,
+объявленный через переменную; <code>try_start_default</code> возвращает <code>True</code> и при
+уже работающем планировщике.</p>
+<h3 id="openapi-middleware-webhook-503-503-2026-12-24">OpenAPI: операции под middleware подписи webhook объявляют 503; тела 503 приведены к конверту (2026-12-24)<a class="headerlink" href="#openapi-middleware-webhook-503-503-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/webhook-503-openapi</code>: <code>84fd2cdb8</code>, <code>117a4aa66</code>, <code>390cd1162</code>,
+<code>8ee2b0bfa</code>, <code>6e28c4520</code>. J6 закрыт.</p>
+<p><strong>Что оказалось на самом деле.</strong> У операций <code>/webhooks</code> два источника 503, и
+оба не были описаны корректно:</p>
+<ol>
+<li>Middleware подписи на запрос под защищённым префиксом без секрета для него
+   отвечает 503 (fail-closed, конверт <code>webhook_not_configured</code>). В схеме
+   OpenAPI этого ответа не было ни у одной из пяти операций — клиент,
+   сгенерированный по спецификации, о таком исходе не знал. Поведение без
+   секрета не менялось.</li>
+<li>Роутер источников (<code>POST /webhooks/sources/{source_id}</code>) для незапущенного
+   источника отвечал 503 телом FastAPI по умолчанию (<code>{"detail": ...}</code>) без
+   <code>code</code> — оно не соответствует <code>ErrorEnvelope</code>. Найдено ревью.</li>
+</ol>
+<p><strong>Правки.</strong> 503 дописывается в <code>annotate_error_responses</code>
+(<code>entrypoints/api/openapi_security.py</code>) — там же, где 401/403 от
+middleware (ADR-0422), — для путей под <code>/webhooks/</code> (префикс защиты
+middleware), со ссылкой на <code>ErrorEnvelope</code>. Отдельных <code>responses</code> в
+декораторах операций нет: ответ отдаёт middleware, а не операция. Роутер
+источников отдаёт 503 общим конвертом (<code>webhook_source_unavailable</code>);
+успешный ответ описан в OpenAPI явно.</p>
+<p><strong>Доказательство.</strong> На коде до правки тест OpenAPI перечисляет пять операций
+без 503, тест роутера источников падает с <code>KeyError: 'code'</code>. После —
+<code>test_openapi_error_responses.py</code> 8 passed (включая зонд
+<code>/webhooks-probe</code> без 503 и ссылку 503 на <code>ErrorEnvelope</code>),
+<code>test_webhook_router.py</code> 7 passed, смежные <code>test_openapi_security.py</code> 16
+и <code>test_openapi_completeness.py</code> 14 passed, ruff и mypy чисты.</p>
+<p><strong>Ревью (только чтение, без запусков): MAJOR = 1, MINOR = 1, наблюдений 3.</strong>
+MAJOR — тело 503 роутера источников (пункт 2 выше). MINOR — привязка по
+<code>"/webhooks"</code> без слэша шире префикса защиты middleware. Оба исправлены.
+Без правок: тело 503 middleware несёт дополнительное поле <code>error</code>
+(обратная совместимость), схемой не запрещено; ADR-0422 не расширялся —
+запись о механизме, а не каталог ответов.</p>
+<p><strong>Повторное ревью: MAJOR = 0, MINOR = 1, наблюдений 3.</strong> Подтверждено:
+конверт 503 точно соответствует <code>ErrorEnvelope</code>; смена успешного ответа
+на <code>JSONResponse</code> статуса, заголовков и тела не меняет; экспозиция текста
+ошибки прежняя; префикс <code>/webhooks/</code> совпадает с защитой middleware.
+Исправлено: конверт строился без <code>scope</code> запроса — <code>correlation_id</code> и
+<code>request_id</code> оставались пустыми (<code>6e28c4520</code>; на коде до правки тест
+падал с <code>None == 'corr-503'</code>); успешный ответ 200 получил явную схему.
+Без правок: операция <code>POST /webhooks/sources/{source_id}</code> не объявляет
+собственные 400/404 — существовало до ветки, кандидат на отдельную находку.</p>
 
 
 
