@@ -63,12 +63,12 @@ async def receive_source_webhook(source_id: str, request: Request) -> JSONRespon
         request: HTTP-запрос (raw body + headers).
 
     Returns:
-        Статус обработки события; для незапущенного источника — 503 с общим
-        error envelope.
+        Статус обработки события. Отказы 401 (не прошла подпись или проверка
+        права) и 503 (источник не запущен) возвращаются общим error envelope —
+        как ответы auth-guard и middleware подписи на этом же пути.
 
     Raises:
         HTTPException 404: Source не зарегистрирован или kind != webhook.
-        HTTPException 401: Не прошла HMAC/timestamp валидация.
         HTTPException 400: Невалидный JSON в body.
 
     """
@@ -124,16 +124,18 @@ async def receive_source_webhook(source_id: str, request: Request) -> JSONRespon
             logger.warning(
                 "Webhook verification failed: source=%s reason=%s", source_id, message
             )
-            raise HTTPException(status_code=401, detail=message) from exc
+            return _envelope_response(
+                request,
+                status_code=401,
+                code="webhook_verification_failed",
+                detail=message,
+            )
         if isinstance(exc, RuntimeError):
-            # Тело — общий error envelope: эта схема объявлена для 503 в OpenAPI.
-            return JSONResponse(
+            return _envelope_response(
+                request,
                 status_code=503,
-                content=build_error_envelope(
-                    code="webhook_source_unavailable",
-                    detail=message,
-                    scope=request.scope,
-                ),
+                code="webhook_source_unavailable",
+                detail=message,
             )
         # ConnectorAuthError (PermissionError subclass) from
         # ``@require_capability("webhook.read")`` must NOT propagate as 500.
@@ -144,7 +146,22 @@ async def receive_source_webhook(source_id: str, request: Request) -> JSONRespon
             logger.warning(
                 "Webhook capability denied: source=%s reason=%s", source_id, message
             )
-            raise HTTPException(status_code=401, detail="unauthorized") from exc
+            return _envelope_response(
+                request,
+                status_code=401,
+                code="webhook_unauthorized",
+                detail="unauthorized",
+            )
         raise
 
     return JSONResponse(content={"status": "accepted", "source_id": source_id})
+
+
+def _envelope_response(
+    request: Request, *, status_code: int, code: str, detail: str
+) -> JSONResponse:
+    """Ответ об ошибке общим error envelope (схема ``ErrorEnvelope`` в OpenAPI)."""
+    return JSONResponse(
+        status_code=status_code,
+        content=build_error_envelope(code=code, detail=detail, scope=request.scope),
+    )

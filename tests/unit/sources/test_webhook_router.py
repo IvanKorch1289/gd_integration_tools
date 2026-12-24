@@ -1,7 +1,8 @@
 """Тесты ``entrypoints.webhook.sources_router``.
 
 Минимальное FastAPI-приложение с подключённым только ``sources_router``;
-проверяем 200/401/404/400 без поднятия полного app/lifespan.
+проверяем 200/401/404/400/503 без поднятия полного app/lifespan. Отказы 401
+и 503 идут общим error envelope, 400 и 404 — стандартным ``HTTPException``.
 
 Чистка ``_cache`` декоратора ``app_state_singleton`` идёт через прямой
 доступ к замыканию (приватный API в core/di/app_state.py — стабильный
@@ -14,6 +15,7 @@ import hashlib
 import hmac
 from collections.abc import Iterator
 from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
@@ -128,7 +130,39 @@ async def test_invalid_hmac_returns_401(
         headers={"X-Signature": "deadbeef", "Content-Type": "application/json"},
     )
     assert resp.status_code == 401
-    assert "HMAC" in resp.json()["detail"]
+    # Тело — общий error envelope (ErrorEnvelope в OpenAPI), а не FastAPI detail.
+    body = resp.json()
+    assert body["code"] == "webhook_verification_failed"
+    assert "HMAC" in body["detail"]
+    assert body["error_id"]
+
+
+@pytest.mark.asyncio
+async def test_capability_denied_returns_401_envelope(
+    client: httpx.AsyncClient, fresh_registry: SourceRegistry
+) -> None:
+    """Право ``webhook.read`` не выдано → 401 общим envelope без деталей политики."""
+    src = WebhookSource("orders_in", path="/orders")
+    await src.start(lambda ev: _noop())
+    fresh_registry.register(src)
+
+    denied = MagicMock()
+    denied.allowed = False
+    denied.reason = "no policy for principal"
+    facade = MagicMock()
+    facade.check_principal = AsyncMock(return_value=denied)
+    with patch(
+        "src.backend.services.authorization.facade.get_authorization_facade",
+        return_value=facade,
+    ):
+        resp = await client.post("/webhooks/sources/orders_in", json={})
+
+    assert resp.status_code == 401
+    body = resp.json()
+    assert body["code"] == "webhook_unauthorized"
+    assert body["detail"] == "unauthorized"
+    assert "policy" not in body["detail"]
+    assert body["error_id"]
 
 
 @pytest.mark.asyncio
