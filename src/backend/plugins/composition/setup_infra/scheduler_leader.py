@@ -1,14 +1,15 @@
 """Выбор лидера для APScheduler: задания выполняются на одном инстансе.
 
 Вызывается в startup-фазе :func:`perform_infrastructure_operation`. Инстанс,
-захвативший лок в Redis, запускает планировщик и продлевает лок фоновым
-heartbeat; остальные инстансы планировщик не запускают (ADR-0144).
+захвативший лок в Redis, запускает планировщик; фоновый цикл удерживает лок и
+следит за владением. Инстанс без лока планировщик не запускает и повторяет
+захват на каждом такте цикла (ADR-0144, ADR-0465).
 """
 
 from __future__ import annotations
 
 import asyncio
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from src.backend.core.logging import get_logger
 from src.backend.core.utils.task_registry import get_task_registry
@@ -18,53 +19,57 @@ if TYPE_CHECKING:
 
 app_logger = get_logger("application")
 
-# Лок лидера: TTL 5 минут, продлевается heartbeat'ом каждые TTL/5 = 60 с.
-# Пока TTL не истёк, другой инстанс лок не захватит. Попытка захвата
-# выполняется один раз — при старте инстанса.
+# Лок лидера: TTL 5 минут, продлевается каждые TTL/5 = 60 с. Пока TTL не истёк,
+# другой инстанс лок не захватит; на освобождении его занимает первый успевший.
 _SCHEDULER_LEADER_LOCK_TTL_S: int = 300
 _SCHEDULER_LEADER_LOCK_KEY: str = "scheduler:leader:v1"
 _SCHEDULER_LEADER_HEARTBEAT_S: float = _SCHEDULER_LEADER_LOCK_TTL_S / 5
 
-# Module-level state: был ли этот инстанс выбран leader'ом.
-# Используется в stop() для symmetric shutdown — non-leader не должен
-# вызывать scheduler.stop() (APScheduler бросает SchedulerNotRunningError).
+# Состояние инстанса (module-level):
+# * ``_scheduler_leader_acquired`` — инстанс владеет локом и назначения заданий
+#   идут (используется в stop() для symmetric shutdown);
+# * ``_scheduler_started`` — планировщик на этом инстансе запускался и его
+#   нужно остановить при завершении процесса;
+# * ``_scheduler_heartbeat_task`` — фоновый цикл, живёт до остановки приложения.
 _scheduler_leader_acquired: bool = False
+_scheduler_started: bool = False
 _scheduler_heartbeat_task: asyncio.Task[None] | None = None
 _scheduler_lock_handle: RedisLock | None = None
 
 
 async def _start_scheduler_with_leader_election() -> None:
-    """Захватывает лок лидера и, если удалось, запускает планировщик.
+    """Пробует захватить лок лидера и запускает цикл удержания и захвата.
 
-    Лок удерживается всё время работы планировщика: ``acquire()`` без
-    ожидания, затем фоновый ``_scheduler_heartbeat_loop()`` продлевает его.
-    ``distributed_lock`` не подходит — он отпускает лок при выходе из
-    ``async with``.
+    Захват идёт без ожидания: лок либо свободен, либо занят другим инстансом,
+    либо Redis недоступен. Дальше работает :func:`_scheduler_heartbeat_loop`.
 
-    * Лок захвачен — ``scheduler.start()`` и heartbeat; задания выполняются
-      только на этом инстансе.
-    * Лок не захвачен — планировщик не запускается. Для вызывающего причины
-      неразличимы (см. :meth:`RedisLock.acquire`): лок занят другим
-      инстансом либо Redis недоступен.
+    * Лок захвачен — ``scheduler.start()``; задания выполняются на этом
+      инстансе, пока лок принадлежит ему.
+    * Лок не захвачен — планировщик не запускается, цикл повторяет захват.
 
-    Недоступный Redis не открывает лок (fail-closed, ADR-0461): пока инстанс
-    не перезапущен с доступным Redis, планировщик не стартует ни на одном
-    инстансе. Иначе каждый инстанс считал бы себя лидером и задания
-    выполнялись бы на всех.
+    Недоступный Redis не открывает лок (fail-closed, ADR-0461): пока Redis
+    недоступен, ни один инстанс не лидер и задания не выполняются. Иначе
+    каждый инстанс считал бы себя лидером и задания выполнялись бы на всех.
     """
     global _scheduler_leader_acquired, _scheduler_heartbeat_task
     global _scheduler_lock_handle
 
     from src.backend.infrastructure.clients.storage.redis_lock import RedisLock
 
+    # Start heartbeat BEFORE scheduler, чтобы lock не expired
+    # до того, как scheduler начнёт работать.
+    _scheduler_heartbeat_task = get_task_registry().create_task(
+        _scheduler_heartbeat_loop(), name="scheduler-leader-heartbeat"
+    )
+
     lock = RedisLock(
         _SCHEDULER_LEADER_LOCK_KEY, ttl_seconds=_SCHEDULER_LEADER_LOCK_TTL_S
     )
-    acquired = await lock.acquire(blocking_timeout=0)
-    if not acquired:
+    if not await lock.acquire(blocking_timeout=0):
         app_logger.info(
             "Scheduler leader election: lock NOT acquired — another instance "
-            "holds it or Redis is unavailable. Skipping scheduler.start() on this instance.",
+            "holds it or Redis is unavailable. Scheduler not started on this "
+            "instance; the heartbeat loop keeps retrying.",
             extra={
                 "lock_key": _SCHEDULER_LEADER_LOCK_KEY,
                 "ttl_seconds": _SCHEDULER_LEADER_LOCK_TTL_S,
@@ -75,23 +80,47 @@ async def _start_scheduler_with_leader_election() -> None:
     _scheduler_lock_handle = lock
     app_logger.info(
         "Scheduler leader election: lock acquired — this instance is "
-        "scheduler leader. Starting scheduler + heartbeat.",
+        "scheduler leader. Starting scheduler.",
         extra={
             "lock_key": _SCHEDULER_LEADER_LOCK_KEY,
             "ttl_seconds": _SCHEDULER_LEADER_LOCK_TTL_S,
             "heartbeat_seconds": _SCHEDULER_LEADER_HEARTBEAT_S,
         },
     )
+    await _start_running_scheduler()
+
+
+async def _start_running_scheduler() -> None:
+    """Запускает планировщик; ошибка запуска пишется в лог и пробрасывается."""
+    global _scheduler_started
+
     from src.backend.infrastructure.scheduler.scheduler_manager import (
         get_scheduler_manager,
     )
 
-    # Start heartbeat BEFORE scheduler, чтобы lock не expired
-    # до того, как scheduler начнёт работать.
-    _scheduler_heartbeat_task = get_task_registry().create_task(
-        _scheduler_heartbeat_loop(), name="scheduler-leader-heartbeat"
-    )
     await get_scheduler_manager().start()
+    _scheduler_started = True
+
+
+def _pause_running_scheduler() -> None:
+    """Приостанавливает назначения заданий; ошибка пишется в лог."""
+    from src.backend.infrastructure.scheduler.scheduler_manager import (
+        get_scheduler_manager,
+    )
+
+    try:
+        get_scheduler_manager().pause()
+    except Exception as exc:
+        app_logger.warning("scheduler.pause() raised (continuing): %s", exc)
+
+
+def _resume_running_scheduler() -> None:
+    """Возобновляет назначения заданий после :func:`_pause_running_scheduler`."""
+    from src.backend.infrastructure.scheduler.scheduler_manager import (
+        get_scheduler_manager,
+    )
+
+    get_scheduler_manager().resume()
 
 
 async def _stop_running_scheduler() -> None:
@@ -107,20 +136,24 @@ async def _stop_running_scheduler() -> None:
 
 
 async def _scheduler_heartbeat_loop() -> None:
-    """Фоновая задача: продлевает лок лидера каждые TTL/5 секунд.
+    """Фоновый цикл: удерживает лок лидера или повторяет его захват.
 
-    Создаётся в :func:`_start_scheduler_with_leader_election`, отменяется в
-    :func:`_stop_scheduler_if_leader`.
+    Каждый такт — ``_SCHEDULER_LEADER_HEARTBEAT_S`` секунд.
 
-    На каждом такте — ``lock.extend()``:
+    * Инстанс с локом продлевает его. Исключение — Redis недоступен: это не
+      потеря владения, предупреждение и повтор на следующем такте; лок
+      действует до истечения TTL (пять тактов). ``False`` — лок больше не
+      принадлежит инстансу (TTL истёк, продлить нельзя): назначения заданий
+      приостанавливаются, иначе они шли бы вдвоём с новым владельцем лока.
+    * Инстанс без лока пробует захват. Успех — планировщик запускается, если
+      на этом инстансе ещё не работал, иначе возобновляется.
 
-    * исключение — Redis недоступен: предупреждение, повтор на следующем
-      такте. Лок действует до истечения TTL (5 тактов);
-    * ``False`` — лок больше не принадлежит инстансу (TTL истёк, продлить
-      нельзя): планировщик на этом инстансе останавливается, иначе его
-      задания выполнялись бы вдвоём с новым владельцем лока.
+    Планировщик не выключается при потере лока намеренно: повторный ``start``
+    подключил бы слушателей метрик и DLQ второй раз.
     """
-    global _scheduler_leader_acquired
+    global _scheduler_leader_acquired, _scheduler_lock_handle, _scheduler_started
+
+    from src.backend.infrastructure.clients.storage.redis_lock import RedisLock
 
     app_logger.info(
         "Scheduler heartbeat loop started (interval=%.1fs, ttl=%ds)",
@@ -131,23 +164,12 @@ async def _scheduler_heartbeat_loop() -> None:
         while True:
             await asyncio.sleep(_SCHEDULER_LEADER_HEARTBEAT_S)
             if _scheduler_lock_handle is None:
-                app_logger.warning("Scheduler heartbeat: lock handle is None, stopping")
-                break
+                await _acquire_leadership(RedisLock)
+                continue
             try:
                 extended = await _scheduler_lock_handle.extend(
                     additional_seconds=_SCHEDULER_LEADER_LOCK_TTL_S
                 )
-                if not extended:
-                    app_logger.error(
-                        "Scheduler heartbeat: lock no longer owned by this "
-                        "instance — stopping scheduler to avoid duplicate jobs."
-                    )
-                    # Флаг снят до остановки: shutdown не станет вызывать
-                    # scheduler.stop() второй раз.
-                    _scheduler_leader_acquired = False
-                    await _stop_running_scheduler()
-                    break
-                app_logger.debug("Scheduler heartbeat: lock extended OK")
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -155,24 +177,67 @@ async def _scheduler_heartbeat_loop() -> None:
                 app_logger.warning(
                     "Scheduler heartbeat: extend failed (will retry): %s", exc
                 )
+                continue
+            if extended:
+                app_logger.debug("Scheduler heartbeat: lock extended OK")
+                continue
+            app_logger.error(
+                "Scheduler heartbeat: lock no longer owned by this "
+                "instance — pausing scheduler to avoid duplicate jobs."
+            )
+            _scheduler_leader_acquired = False
+            _scheduler_lock_handle = None
+            _pause_running_scheduler()
     except asyncio.CancelledError:
         app_logger.info("Scheduler heartbeat loop cancelled (shutdown)")
         raise
 
 
+async def _acquire_leadership(lock_cls: Any) -> None:
+    """Пробует захватить лок лидера для инстанса, который его не держит.
+
+    Захват без ожидания. ``RedisLock.acquire`` любую ошибку Redis превращает в
+    ``False`` — недоступный Redis не делает инстанс лидером.
+    """
+    global _scheduler_leader_acquired, _scheduler_lock_handle
+
+    lock = lock_cls(
+        _SCHEDULER_LEADER_LOCK_KEY, ttl_seconds=_SCHEDULER_LEADER_LOCK_TTL_S
+    )
+    if not await lock.acquire(blocking_timeout=0):
+        return
+    app_logger.info(
+        "Scheduler leader election: lock acquired — this instance is scheduler leader."
+    )
+    _scheduler_lock_handle = lock
+    _scheduler_leader_acquired = True
+    try:
+        if _scheduler_started:
+            _resume_running_scheduler()
+        else:
+            await _start_running_scheduler()
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        # Планировщик не запустился: следующий такт повторит захват и запуск.
+        app_logger.error(
+            "Scheduler could not start after acquiring the leader lock: %s", exc
+        )
+        _scheduler_leader_acquired = False
+        _scheduler_lock_handle = None
+
+
 async def _stop_scheduler_if_leader() -> None:
-    """Symmetric shutdown: только leader вызывает ``scheduler.stop()``.
+    """Symmetric shutdown: останавливает цикл, планировщик и отпускает лок.
 
     APScheduler бросает :class:`apscheduler.schedulers.SchedulerNotRunningError`
-    при попытке ``stop()`` на уже остановленном (или никогда не
-    стартовавшем) scheduler'е. Non-leader инстансы никогда не
-    стартовали scheduler → должны skip stop.
-
-    Update: отменяет heartbeat task и release'ит lock (если был
-    acquired). Lock release — best-effort, не raise на shutdown.
+    при попытке ``stop()`` на никогда не стартовавшем scheduler'е. Инстанс, не
+    запускавший планировщик, пропускает остановку; потерявший лок — нет:
+    планировщик на нём приостановлен и должен быть выключен.
+    Lock release — best-effort, не raise на shutdown.
     """
     global _scheduler_leader_acquired, _scheduler_heartbeat_task
-    global _scheduler_lock_handle
+    global _scheduler_lock_handle, _scheduler_started
 
     # 1. Cancel heartbeat first (stop renewing lock).
     if _scheduler_heartbeat_task is not None and not _scheduler_heartbeat_task.done():
@@ -183,21 +248,19 @@ async def _stop_scheduler_if_leader() -> None:
             pass
     _scheduler_heartbeat_task = None
 
-    # 2. If not leader, nothing more to do.
-    if not _scheduler_leader_acquired:
+    # 2. Scheduler that was started on this instance is stopped.
+    if _scheduler_started:
+        app_logger.info("Scheduler leader election: stopping scheduler.")
+        await _stop_running_scheduler()
+        _scheduler_started = False
+    else:
         app_logger.info(
-            "Scheduler leader election: this instance was NOT leader — "
-            "skipping scheduler.stop()."
+            "Scheduler leader election: this instance never started "
+            "the scheduler — skipping scheduler.stop()."
         )
-        _scheduler_lock_handle = None
-        return
-
-    # 3. Leader path: stop scheduler + release lock.
-    app_logger.info("Scheduler leader election: stopping scheduler (was leader).")
-    await _stop_running_scheduler()
     _scheduler_leader_acquired = False
 
-    # 4. Release lock (best-effort).
+    # 3. Release lock if held (best-effort).
     if _scheduler_lock_handle is not None:
         try:
             await _scheduler_lock_handle.release()

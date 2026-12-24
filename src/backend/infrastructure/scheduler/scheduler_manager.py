@@ -111,6 +111,14 @@ class SchedulerManager:
         """Останавливает планировщик при завершении работы приложения."""
         self.scheduler.shutdown()
 
+    def pause(self) -> None:
+        """Приостанавливает назначение заданий; выполняющиеся продолжают."""
+        self.scheduler.pause()
+
+    def resume(self) -> None:
+        """Возобновляет назначение заданий после :meth:`pause`."""
+        self.scheduler.resume()
+
     def register_job_cleanup(self, job_name: str) -> None:
         """Регистрирует обработчик для автоматической очистки задач с указанным именем.
 
