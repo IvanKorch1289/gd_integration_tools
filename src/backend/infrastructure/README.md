@@ -7,7 +7,7 @@ Direct `from src.backend.infrastructure.*` in core/ is a **layer violation** (cu
 ## Navigation Index
 
 Счётчик «Files» — число `.py`-файлов в подкаталоге (рекурсивно, без
-`__pycache__`). Всего в слое — 457 .py-файлов, из них 3 в корне слоя
+`__pycache__`). Всего в слое — 459 .py-файлов, из них 3 в корне слоя
 (`__init__.py`, `registry.py`, `registry_vault_bridge.py`), остальные — в
 подкаталогах.
 
@@ -20,7 +20,8 @@ Direct `from src.backend.infrastructure.*` in core/ is a **layer violation** (cu
 | `cache/` | 24 | Cache backends (Redis/KeyDB/Memcached/Memory) + RAG three-tier + invalidator tiers |
 | `cdc/` | 5 | Change Data Capture: Debezium, poll, listen/notify backends |
 | `chaos/` | 1 | Chaos engineering (resilience testing) |
-| `clients/` | 74 | External service clients (HTTP/SOAP/GRPC/SFTP/SMTP/IMAP/NATS) || `database/` | 44 | Database primitives (SQLAlchemy session, init, dialect types, migrations) |
+| `clients/` | 74 | External service clients (HTTP/SOAP/GRPC/SFTP/SMTP/IMAP/NATS) |
+| `database/` | 46 | Database primitives (SQLAlchemy session, init, dialect types, migrations) |
 | `decorators/` | 6 | Cross-cutting decorators (caching, callbacks) |
 | `di_bridge/` | 6 | DI bridges to core-owned providers (lazy accessors) |
 | `eventing/` | 5 | Event bus + outbox pattern |
