@@ -176,6 +176,19 @@ class TestOperationErrors:
         ]
         assert "429" in set(responses)
 
+    def test_source_webhook_documents_400_and_404(
+        self, app_schema: dict[str, Any]
+    ) -> None:
+        """Webhook-источник: 400 (невалидный JSON) и 404 (источник не найден)."""
+        responses = app_schema["paths"]["/webhooks/sources/{source_id}"]["post"][
+            "responses"
+        ]
+
+        assert {"400", "404", "401", "503"} <= set(responses)
+        for code in ("400", "404"):
+            body = responses[code]["content"]["application/json"]["schema"]
+            assert body["required"] == ["detail"], code
+
 
 @pytest.mark.unit
 class TestLegacyAliasesPublished:

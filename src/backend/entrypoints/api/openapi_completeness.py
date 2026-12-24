@@ -176,7 +176,15 @@ _OPERATION_ERRORS: dict[tuple[str, str], dict[str, str]] = {
     ("post", "/api/v1/auth/step-up-request"): {
         "429": "Превышен лимит запросов step-up-токена (rate-limit per IP)."
     },
+    ("post", "/webhooks/sources/{source_id}"): {
+        "400": "Тело запроса — невалидный JSON.",
+        "404": "Источник не зарегистрирован или не является webhook-источником.",
+    },
 }
+
+#: Коды, которые отдаёт сам обработчик через ``HTTPException``; остальные
+#: ответы перечня отдаёт middleware.
+_HANDLER_ERROR_CODES: frozenset[str] = frozenset({"400", "404", "413", "415"})
 
 #: Тело ответа ``HTTPException`` (FastAPI): ``{"detail": "..."}``.
 _FASTAPI_ERROR_SCHEMA: dict[str, Any] = {
@@ -425,7 +433,7 @@ def annotate_operation_errors(schema: dict[str, Any]) -> dict[str, Any]:
                 continue
             body_schema = (
                 _FASTAPI_ERROR_SCHEMA
-                if code in {"413", "415"}
+                if code in _HANDLER_ERROR_CODES
                 else _MIDDLEWARE_ERROR_SCHEMA
             )
             responses[code] = _error_response(description, body_schema)
