@@ -210,10 +210,13 @@ RAG и поиск как возможности в поставке не раб�
   `UNAUTHENTICATED`.
 - `--socket` не действует: `manage.py:171` выставляет `GRPC_SOCKET_PATH`
   внутри команды, но объект настроек строится раньше — транзитивно при
-  импорте модулей `manage.py` (`manage.py:691` → пакеты DSL → ленивый
-  `get_logger` в `src/backend/core/logging/__init__.py:48` →
-  `src/backend/infrastructure/logging/structlog_backend.py:52,445` →
-  `src/backend/core/interfaces/__init__.py:50` → импорт настроек). Проверено
+  импорте модулей `manage.py`: `manage.py:691` → пакеты DSL (до
+  `agent_dsl/agent_branch.py:35`) → ленивый `get_logger`
+  (`src/backend/core/logging/__init__.py:48`) →
+  `src/backend/infrastructure/logging/router.py:34` →
+  `src/backend/core/interfaces/__init__.py:50` →
+  `src/backend/infrastructure/logging/factory.py:118` →
+  `structlog_backend.py:445` → `:52` → импорт настроек. Проверено
   трассировкой импорта: после `import manage` объект уже существует и
   переменная не применяется; в отдельном процессе с
   переменной, заданной до импорта, путь применяется. Строка запуска
