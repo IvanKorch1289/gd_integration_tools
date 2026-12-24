@@ -19,7 +19,9 @@ from typing import Any
 
 import orjson
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import JSONResponse
 
+from src.backend.core.errors import build_error_envelope
 from src.backend.core.interfaces.source import SourceKind
 from src.backend.core.logging import get_logger
 from src.backend.services.sources import get_source_registry
@@ -32,9 +34,20 @@ sources_router = APIRouter(prefix="/webhooks/sources", tags=["Webhooks · Source
 
 
 @sources_router.post(
-    "/{source_id}", summary="Inbound webhook для зарегистрированного WebhookSource"
+    "/{source_id}",
+    summary="Inbound webhook для зарегистрированного WebhookSource",
+    responses={
+        200: {
+            "description": "Webhook принят.",
+            "content": {
+                "application/json": {
+                    "example": {"status": "accepted", "source_id": "my-source"}
+                }
+            },
+        }
+    },
 )
-async def receive_source_webhook(source_id: str, request: Request) -> dict[str, Any]:
+async def receive_source_webhook(source_id: str, request: Request) -> JSONResponse:
     """Принять webhook и делегировать его ``WebhookSource.verify_and_dispatch``.
 
     Args:
@@ -42,7 +55,8 @@ async def receive_source_webhook(source_id: str, request: Request) -> dict[str, 
         request: HTTP-запрос (raw body + headers).
 
     Returns:
-        Статус обработки события.
+        Статус обработки события; для незапущенного источника — 503 с общим
+        error envelope.
 
     Raises:
         HTTPException 404: Source не зарегистрирован или kind != webhook.
@@ -104,7 +118,13 @@ async def receive_source_webhook(source_id: str, request: Request) -> dict[str, 
             )
             raise HTTPException(status_code=401, detail=message) from exc
         if isinstance(exc, RuntimeError):
-            raise HTTPException(status_code=503, detail=message) from exc
+            # Тело — общий error envelope: эта схема объявлена для 503 в OpenAPI.
+            return JSONResponse(
+                status_code=503,
+                content=build_error_envelope(
+                    code="webhook_source_unavailable", detail=message
+                ),
+            )
         # ConnectorAuthError (PermissionError subclass) from
         # ``@require_capability("webhook.read")`` must NOT propagate as 500.
         # Translate to 401 with generic message (don't leak policy details).
@@ -117,4 +137,4 @@ async def receive_source_webhook(source_id: str, request: Request) -> dict[str, 
             raise HTTPException(status_code=401, detail="unauthorized") from exc
         raise
 
-    return {"status": "accepted", "source_id": source_id}
+    return JSONResponse(content={"status": "accepted", "source_id": source_id})

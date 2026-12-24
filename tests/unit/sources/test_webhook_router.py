@@ -176,13 +176,20 @@ async def test_invalid_json_returns_400(
 async def test_source_not_started_returns_503(
     client: httpx.AsyncClient, fresh_registry: SourceRegistry
 ) -> None:
-    """Source зарегистрирован, но start() не вызывался → RuntimeError → 503."""
+    """Source зарегистрирован, но start() не вызывался → RuntimeError → 503.
+
+    Тело — общий error envelope: эта схема объявлена для 503 в OpenAPI
+    (наряду с ответом middleware подписи без секрета).
+    """
     src = WebhookSource("idle", path="/idle")
     fresh_registry.register(src)
 
     resp = await client.post("/webhooks/sources/idle", json={})
     assert resp.status_code == 503
-    assert "не запущен" in resp.json()["detail"]
+    body = resp.json()
+    assert body["code"] == "webhook_source_unavailable"
+    assert "не запущен" in body["detail"]
+    assert body["error_id"]
 
 
 async def _noop() -> None:
