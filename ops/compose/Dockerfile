@@ -5,7 +5,7 @@
 # базовые слои. Digest фиксирует точное содержимое; обновление базового
 # образа = осознанный bump digest (см. docs/roadmap/PROD_READINESS_GAPS.md).
 # Digest актуальлен на 2026-11-18.
-FROM python:3.14-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b AS builder
+FROM python:3.14-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85 AS builder
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -76,7 +76,7 @@ COPY extensions ./extensions
 
 # Тот же digest, что и в builder-слое — иначе runtime-слои собирались бы
 # из другого базового образа, чем слои зависимостей.
-FROM python:3.14-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b AS runtime
+FROM python:3.14-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85 AS runtime
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
