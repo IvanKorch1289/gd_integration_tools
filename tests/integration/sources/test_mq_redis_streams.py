@@ -11,7 +11,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -60,6 +60,14 @@ def _allow_source_capability() -> Iterator[MagicMock]:
         yield facade
 
 
+async def _wait_for(condition: Callable[[], bool], timeout: float = 5.0) -> None:
+    """Ждёт условия до дедлайна: доставка идёт через брокер, время зависит от раннера."""
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout
+    while not condition() and loop.time() < deadline:
+        await asyncio.sleep(0.01)
+
+
 def test_make_stream_arg_no_group_returns_topic_string() -> None:
     src = MQSource("orders_in", transport="redis_streams", topic="orders.stream")
     assert src._make_stream_arg() == "orders.stream"
@@ -101,7 +109,7 @@ async def test_mq_source_redis_streams_e2e_dispatches_event(
             await real_broker.publish(
                 {"order_id": 7, "status": "new"}, stream="orders.stream"
             )
-            await asyncio.sleep(0.05)
+            await _wait_for(lambda: captured)
         finally:
             await src.stop()
 
@@ -132,7 +140,7 @@ async def test_mq_source_redis_streams_e2e_no_group(
         await src.start(cb)
         try:
             await real_broker.publish({"e": 1}, stream="audit.stream")
-            await asyncio.sleep(0.05)
+            await _wait_for(lambda: captured)
         finally:
             await src.stop()
 
