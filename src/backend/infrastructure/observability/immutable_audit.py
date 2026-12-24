@@ -284,6 +284,9 @@ class ImmutableAuditStore:
         Если ``to_seq is None`` — до последнего события. Цепочка читается пачками
         по ``seq``; между пачками управление возвращается event loop.
 
+        Окна читаются без общего снимка: строка, удалённая после проверки её
+        пачки, при этом вызове уже не замечается.
+
         :returns: ``VerifyResult(valid, total_checked, first_broken_seq, details)``.
             При `valid=False` ``first_broken_seq`` содержит seq первой
             скомпрометированной записи.
