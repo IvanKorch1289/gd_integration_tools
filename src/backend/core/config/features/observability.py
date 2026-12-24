@@ -45,7 +45,10 @@ class ObservabilityFlags(BaseSettings):
             "через :mod:`audit_verify_lifecycle` (default интервал 24h). "
             "Opt-in (default False) — dev/dev_light не должны поднимать Postgres "
             "audit_log_immutable таблицу только ради verify-цикла; в prod "
-            "выставляется через env ``FEATURE_AUDIT_HMAC_VERIFY_ENABLED=true``."
+            "выставляется через env ``FEATURE_AUDIT_HMAC_VERIFY_ENABLED=true``. "
+            "Проверка читает всю цепочку одним запросом и считает HMAC без "
+            "выхода в event loop: на большой audit_log_immutable перед "
+            "включением нужны окна по seq (ADR-0459)."
         ),
     )
 
