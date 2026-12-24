@@ -129,7 +129,12 @@
   (включая три без ORM, `rule_engine_rulesets`, `workflow_state`) и 10
   расширений с таблицами версий.
 * `tests/integration/test_schema_matches_models_pg.py` — 2 passed (сервис Redis).
-* Полная серия по группам CI (`tools/run_coverage_grouped.sh`): __SERIES__.
+* Полная серия по группам CI (`tools/run_coverage_grouped.sh`): 54 группы,
+  26 336 passed, 219 skipped, невыполненных групп нет. Две группы упали по 8
+  тестам, каждый запускает subprocess через `.venv/bin/python`; в каталоге
+  прогона (worktree) `.venv` нет, к изменениям ветки это отношения не имеет.
+  Первая серия — до замены описания `workflow_state` моделью — падала ещё в
+  двух группах (`Table 'workflow_state' is already defined`).
 * Юнит-тесты: `test_target_metadata.py` (4), `test_models_package.py` (11),
   `test_rls_all_tenant_tables.py` (17), `test_tenant_guard_adr0417.py` (21),
   `test_rule_engine_repository.py` (6), `test_tenant_guard_adr0393.py` (20).
