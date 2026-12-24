@@ -46,6 +46,7 @@ HMAC-секрет хранится в ``settings.secure.audit_secret_key`` (env
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 import os
@@ -71,6 +72,10 @@ logger = get_logger("observability.immutable_audit")
 _TABLE = "audit_log_immutable"
 _GENESIS_HASH = "0" * 64  # prev_hash для первого события цепи
 _ADVISORY_LOCK_KEY = 0x61756469745F6C6F67  # int64 от b"audit_log" (хэш-подобный)
+# Строк за один запрос проверки цепочки. Между запросами цикл отдаёт
+# управление event loop: большая таблица не блокирует приложение, а в памяти
+# держится одна пачка. Меньше пачка — больше запросов, больше — дольше пауза.
+_VERIFY_BATCH = 1000
 
 
 class AuditIntegrityError(RuntimeError):
@@ -276,7 +281,8 @@ class ImmutableAuditStore:
     ) -> VerifyResult:
         """Проверяет HMAC-цепочку от ``from_seq`` до ``to_seq`` (включительно).
 
-        Если ``to_seq is None`` — до последнего события.
+        Если ``to_seq is None`` — до последнего события. Цепочка читается пачками
+        по ``seq``; между пачками управление возвращается event loop.
 
         :returns: ``VerifyResult(valid, total_checked, first_broken_seq, details)``.
             При `valid=False` ``first_broken_seq`` содержит seq первой
@@ -284,108 +290,129 @@ class ImmutableAuditStore:
         """
         from sqlalchemy import text
 
-        sql = (
+        # Ограничение на строку больше пачки: лишняя строка сообщает, что
+        # проверка не закончена, не читая следующую пачку.
+        select = (
             f"SELECT seq, actor, action, resource, outcome, metadata, "  # noqa: S608  # nosec B608 — table: allowlist (validate_identifier в __init__)
             f" tenant_id, correlation_id, prev_hash, event_hash, occurred_at "
             f"FROM {self._table} "
-            f"WHERE seq >= :from_seq "
+            f"WHERE seq >= :lo "
             + ("AND seq <= :to_seq " if to_seq is not None else "")
-            + "ORDER BY seq ASC"
+            + "ORDER BY seq ASC LIMIT :limit"
         )
-        params: dict[str, Any] = {"from_seq": from_seq}
+        params: dict[str, Any] = {"limit": _VERIFY_BATCH + 1}
         if to_seq is not None:
             params["to_seq"] = to_seq
 
-        async with self._session_scope() as session:
-            rows = (await session.execute(text(sql), params)).all()
+        running_prev = _GENESIS_HASH
+        checked = 0
+        lo = from_seq
+        while True:
+            params["lo"] = lo
+            async with self._session_scope() as session:
+                rows = (await session.execute(text(select), params)).fetchall()
+            if not rows:
+                break
+            if checked == 0:
+                # Для первого события диапазона prev_hash должен совпадать
+                # с event_hash предыдущего seq.
+                running_prev = await self._anchor_hash(int(rows[0][0]))
 
-        if not rows:
+            for row in rows[:_VERIFY_BATCH]:
+                (
+                    seq,
+                    actor,
+                    action,
+                    resource,
+                    outcome,
+                    metadata,
+                    tenant_id,
+                    correlation_id,
+                    prev_hash,
+                    event_hash,
+                    occurred_at,
+                ) = row
+                # Проверка 1: prev_hash в записи совпадает с ожидаемым якорем.
+                if prev_hash != running_prev:
+                    return VerifyResult(
+                        valid=False,
+                        total_checked=checked,
+                        first_broken_seq=int(seq),
+                        details=(
+                            f"seq={seq}: prev_hash mismatch "
+                            f"(expected {running_prev[:12]}…, got {prev_hash[:12]}…)"
+                        ),
+                    )
+                # Проверка 2: HMAC payload-а совпадает с сохранённым event_hash.
+                event_dict = {
+                    "actor": actor,
+                    "action": action,
+                    "resource": resource,
+                    "outcome": outcome,
+                    "metadata": metadata if metadata is not None else {},
+                    "tenant_id": tenant_id,
+                    "correlation_id": correlation_id,
+                    "occurred_at": (
+                        occurred_at.isoformat()
+                        if hasattr(occurred_at, "isoformat")
+                        else str(occurred_at)
+                    ),
+                }
+                expected_hash = self._hmac(self._canonical_json(event_dict), prev_hash)
+                if expected_hash != event_hash:
+                    return VerifyResult(
+                        valid=False,
+                        total_checked=checked,
+                        first_broken_seq=int(seq),
+                        details=(
+                            f"seq={seq}: event_hash mismatch — запись "
+                            f"отредактирована или HMAC-ключ сменён"
+                        ),
+                    )
+                running_prev = event_hash
+                checked += 1
+
+            if len(rows) <= _VERIFY_BATCH:
+                break
+            lo = int(rows[_VERIFY_BATCH - 1][0]) + 1
+            await asyncio.sleep(0)
+
+        if checked == 0:
             return VerifyResult(
                 valid=True,
                 total_checked=0,
                 first_broken_seq=None,
                 details="audit log пуст в указанном диапазоне",
             )
-
-        # Для первого события в диапазоне prev_hash должен совпадать с
-        # event_hash предыдущего seq (или GENESIS, если это seq=1).
-        first = rows[0]
-        if int(first[0]) > 1:
-            async with self._session_scope() as session:
-                anchor_row = (
-                    await session.execute(
-                        text(
-                            f"SELECT event_hash FROM {self._table} WHERE seq = :s"  # noqa: S608  # nosec B608 — table: allowlist (validate_identifier в __init__)
-                        ),
-                        {"s": int(first[0]) - 1},
-                    )
-                ).first()
-            expected_anchor = anchor_row[0] if anchor_row else _GENESIS_HASH
-        else:
-            expected_anchor = _GENESIS_HASH
-
-        running_prev = expected_anchor
-        checked = 0
-        for row in rows:
-            (
-                seq,
-                actor,
-                action,
-                resource,
-                outcome,
-                metadata,
-                tenant_id,
-                correlation_id,
-                prev_hash,
-                event_hash,
-                occurred_at,
-            ) = row
-            # Проверка 1: prev_hash в записи совпадает с ожидаемым якорем.
-            if prev_hash != running_prev:
-                return VerifyResult(
-                    valid=False,
-                    total_checked=checked,
-                    first_broken_seq=int(seq),
-                    details=(
-                        f"seq={seq}: prev_hash mismatch "
-                        f"(expected {running_prev[:12]}…, got {prev_hash[:12]}…)"
-                    ),
-                )
-            # Проверка 2: HMAC payload-а совпадает с сохранённым event_hash.
-            event_dict = {
-                "actor": actor,
-                "action": action,
-                "resource": resource,
-                "outcome": outcome,
-                "metadata": metadata if metadata is not None else {},
-                "tenant_id": tenant_id,
-                "correlation_id": correlation_id,
-                "occurred_at": (
-                    occurred_at.isoformat()
-                    if hasattr(occurred_at, "isoformat")
-                    else str(occurred_at)
-                ),
-            }
-            expected_hash = self._hmac(self._canonical_json(event_dict), prev_hash)
-            if expected_hash != event_hash:
-                return VerifyResult(
-                    valid=False,
-                    total_checked=checked,
-                    first_broken_seq=int(seq),
-                    details=(
-                        f"seq={seq}: event_hash mismatch — запись "
-                        f"отредактирована или HMAC-ключ сменён"
-                    ),
-                )
-            running_prev = event_hash
-            checked += 1
-
         return VerifyResult(
             valid=True,
             total_checked=checked,
             first_broken_seq=None,
             details=f"цепочка валидна ({checked} событий)",
         )
+
+    async def _anchor_hash(self, first_seq: int) -> str:
+        """``event_hash`` последней записи перед ``first_seq`` — ожидаемый её prev_hash.
+
+        Ищется по ``seq < first_seq``, а не по ``seq - 1``: при добавлении записи
+        её prev_hash берётся у последней строки, а нумерация seq может иметь
+        пропуски (например, после отката транзакции).
+        """
+        from sqlalchemy import text
+
+        if first_seq <= 1:
+            return _GENESIS_HASH
+        async with self._session_scope() as session:
+            row = (
+                await session.execute(
+                    text(
+                        f"SELECT event_hash FROM {self._table} "  # noqa: S608  # nosec B608 — table: allowlist (validate_identifier в __init__)
+                        f"WHERE seq < :s ORDER BY seq DESC LIMIT 1"
+                    ),
+                    {"s": first_seq},
+                )
+            ).first()
+        return row[0] if row else _GENESIS_HASH
 
     # ------------------------------------------------------------- internals
 
