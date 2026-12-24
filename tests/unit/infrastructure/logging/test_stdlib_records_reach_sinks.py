@@ -268,6 +268,9 @@ def test_structlog_without_record_marker_does_not_recurse(
             structlog.processors.JSONRenderer(),
         ],
         wrapper_class=structlog.BoundLogger,
+        # Фабрика — как у проекта, но задана явно: тест не должен зависеть
+        # от конфигурации, оставшейся от других тестов сессии.
+        logger_factory=structlog.stdlib.LoggerFactory(),
         cache_logger_on_first_use=False,
     )
     try:
