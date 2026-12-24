@@ -215,6 +215,9 @@ async def test_structlog_pipeline_dispatches_to_sink() -> None:
             structlog.processors.JSONRenderer(),
         ],
         wrapper_class=structlog.BoundLogger,
+        # Фабрика задаётся явно: унаследованная от проекта ведёт в stdlib, а
+        # без маркера structlog-записи мост возвращал бы запись в pipeline.
+        logger_factory=structlog.ReturnLoggerFactory(),
         cache_logger_on_first_use=False,
     )
 
