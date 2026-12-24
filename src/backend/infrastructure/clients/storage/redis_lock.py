@@ -2,8 +2,13 @@
 
 redis-py реализует SET NX EX + token verification + auto-extend через Lua
 из коробки. Этот модуль сохраняет публичный API (``RedisLock``,
-``acquire_lock``, ``distributed_lock``) для обратной совместимости с
+``distributed_lock``) для обратной совместимости с
 существующими use-site'ами (alembic ``env.py`` и др.).
+
+Лок закрыт по умолчанию (fail-closed): недоступный Redis означает «лок не
+захвачен» — тот же ответ, что и лок, занятый другим владельцем (ADR-0461).
+Открытый лок позволял бы каждому инстансу считать себя владельцем:
+планировщик запускался бы на всех, миграции выполнялись бы конкурентно.
 """
 
 from __future__ import annotations
@@ -18,9 +23,13 @@ if TYPE_CHECKING:
     from redis.asyncio import Redis as Redis
     from redis.asyncio.lock import Lock as RedisAsyncLock
 
-__all__ = ("RedisLock", "acquire_lock", "distributed_lock")
+__all__ = ("RedisLock", "distributed_lock")
 
 logger = get_logger("core.redis_lock")
+
+# ``get_client()`` делает ``ping()`` при создании клиента: на недоступном Redis
+# ожидание не ограничено само по себе.
+_CLIENT_TIMEOUT_S = 2.0
 
 
 class RedisLock:
@@ -37,69 +46,39 @@ class RedisLock:
         self._ttl = ttl_seconds
         self._lock: RedisAsyncLock | None = None
 
-    async def _client(self) -> Redis | None:
-        """Достаёт raw redis.asyncio.Redis-клиент из ``RedisClient``.
-
-        ``get_client(kind)`` вызывает ``await client.ping()`` при
-        создании — это hang при недоступном Redis. Оборачиваем в
-        ``asyncio.wait_for()`` с коротким timeout (2s), при ошибке
-        возвращаем None → ``acquire()`` делает fail-open (return True),
-        позволяя приложению стартовать без Redis.
-
-        Также ловим ``ConnectionError`` / ``OSError`` / ``TimeoutError`` —
-        любой из них означает что Redis недоступен.
-
-        Design: "если Redis недоступен, ``RedisLock.acquire()``
-        возвращает True (fail-open)".
-        """
+    async def _client(self) -> Redis:
+        """Raw-клиент ``redis.asyncio.Redis``; ожидание ограничено ``_CLIENT_TIMEOUT_S``."""
         import asyncio
 
         from src.backend.infrastructure.clients.storage.redis import get_redis_client
 
-        try:
-            client = get_redis_client()
-            # get_client() делает ping() при создании — может hang.
-            # asyncio.wait_for() гарантирует что _client() не hang'ит.
-            raw: Redis = await asyncio.wait_for(client.get_client("cache"), timeout=2.0)
-            return raw
-        except (ConnectionError, OSError) as exc:
-            logger.debug(
-                "Redis connection failed (skip lock enforcement): %s — %s",
-                self._key,
-                exc,
-            )
-            return None
-        except ImportError:
-            # ImportError уже обрабатывается в acquire() —
-            # продублируем здесь для полноты.
-            return None
+        raw: Redis = await asyncio.wait_for(
+            get_redis_client().get_client("cache"), timeout=_CLIENT_TIMEOUT_S
+        )
+        return raw
 
     async def acquire(self, *, blocking_timeout: float | None = None) -> bool:
-        """Метод acquire (см. signature)."""
+        """Захватывает лок.
+
+        :returns: ``True`` — лок принадлежит вызывающему до ``release()``;
+            ``False`` — лок занят другим владельцем либо Redis недоступен
+            (ошибка подключения, таймаут, пакет ``redis`` не установлен).
+        """
         try:
             raw = await self._client()
-        except ImportError:
-            logger.warning("Redis unavailable, lock not enforced: %s", self._key)
-            return True
-        # _client() возвращает None при недоступном Redis
-        # (timeout 2s, connection error). Fail-open — запускаем без lock.
-        if raw is None:
-            logger.debug(
-                "Redis lock unavailable, proceeding without lock: %s", self._key
+            lock = raw.lock(
+                self._key, timeout=self._ttl, blocking_timeout=blocking_timeout
             )
-            return True
-        lock = raw.lock(self._key, timeout=self._ttl, blocking_timeout=blocking_timeout)
-        try:
             acquired = await lock.acquire(blocking=blocking_timeout is not None)
         except Exception as exc:
-            logger.warning("Lock acquire failed: %s — %s", self._key, exc)
+            logger.warning("Redis lock not acquired (%s): %s", self._key, exc)
             return False
         if acquired:
             self._lock = lock
         return bool(acquired)
 
     async def release(self) -> bool:
-        """Метод release (см. signature)."""
+        """Отпускает лок; ``False`` — он не был захвачен или уже не принадлежит вызывающему."""
         if self._lock is None:
             return False
         try:
@@ -112,27 +91,24 @@ class RedisLock:
             self._lock = None
 
     async def extend(self, *, additional_seconds: int | None = None) -> bool:
-        """Метод extend (см. signature)."""
+        """Продлевает TTL захваченного лока (по умолчанию — на исходный TTL).
+
+        :returns: ``False`` — лок не был захвачен или его уже забрал другой
+            владелец (TTL истёк). Дальше действовать как владельцу нельзя.
+
+        :raises redis.exceptions.RedisError: Redis недоступен или ответил
+            ошибкой. Это не потеря владения: лок действует до истечения TTL,
+            продление повторяют на следующем такте.
+        """
+        from redis.exceptions import LockNotOwnedError
+
         if self._lock is None:
             return False
         try:
             return bool(await self._lock.extend(additional_seconds or self._ttl))
-        except Exception as _:
+        except LockNotOwnedError:
+            logger.warning("Lock no longer owned: %s", self._key)
             return False
-
-
-async def acquire_lock(
-    key: str, *, ttl_seconds: int = 60, blocking_timeout: float | None = None
-) -> RedisLock | None:
-    """Пытается захватить Redis-лок; возвращает :class:`RedisLock` или ``None``.
-
-    ``None`` означает, что лок не удалось захватить (занят или таймаут).
-    Вызывающий код обязан сам вызвать ``lock.release()`` при выходе.
-    """
-    lock = RedisLock(key, ttl_seconds=ttl_seconds)
-    if await lock.acquire(blocking_timeout=blocking_timeout):
-        return lock
-    return None
 
 
 @asynccontextmanager
@@ -141,7 +117,8 @@ async def distributed_lock(
 ) -> AsyncIterator[bool]:
     """Async context manager: захватывает Redis-лок, по выходу — отпускает.
 
-    Yielded value: ``True``, если лок захвачен, иначе ``False``.
+    Yielded value: ``True``, если лок захвачен, иначе ``False`` — лок занят
+    или Redis недоступен (:meth:`RedisLock.acquire`).
     """
     lock = RedisLock(key, ttl_seconds=ttl_seconds)
     acquired = await lock.acquire(blocking_timeout=blocking_timeout)
