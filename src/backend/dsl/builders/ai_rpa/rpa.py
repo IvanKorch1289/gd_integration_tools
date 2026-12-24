@@ -760,7 +760,7 @@ class RPAMixin:
         password: str | None = None,
         allow_insecure_ftp: bool = False,
     ) -> RouteBuilder:
-        """Загрузить локальный файл на FTP/SFTP-сервер.
+        """Загрузить локальный файл на FTP-сервер (FTP over TLS; SFTP не поддерживается).
 
         Args:
             host: FTP-хост.

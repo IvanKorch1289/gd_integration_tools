@@ -116,7 +116,7 @@
 | `rpa.file.list` | ✅ | `SegmentedGlobMatcher` | ➖ | Листинг файлов в директории RPA-процессором. |
 | `rpa.file.move` | ✅ | `SegmentedGlobMatcher` | ➖ | Перемещение/переименование файла RPA-процессором. |
 | `rpa.file.watch` | ✅ | `SegmentedGlobMatcher` | ➖ | Наблюдение за файловой системой через watchdog RPA-процессором. |
-| `rpa.ftp.upload` | ✅ | `GlobScopeMatcher` | ➖ | Выгрузка файла по FTP/SFTP RPA-процессором. |
+| `rpa.ftp.upload` | ✅ | `GlobScopeMatcher` | ➖ | Выгрузка файла по FTPS (FTP over TLS) RPA-процессором. |
 | `rpa.hash.compute` | ✅ | `GlobScopeMatcher` | ➖ | Вычисление хеша файла/данных RPA-процессором. |
 | `rpa.http.request` | ✅ | `GlobScopeMatcher` | ➖ | HTTP-запрос из RPA-процессора. |
 | `rpa.image.ocr` | ✅ | `GlobScopeMatcher` | ➖ | Распознавание текста на изображении (OCR). |

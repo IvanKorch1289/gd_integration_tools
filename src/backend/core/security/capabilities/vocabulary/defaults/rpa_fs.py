@@ -83,7 +83,7 @@ _RPA_CAPABILITIES: dict[str, str] = {
     # Сеть / shell / передача файлов
     "rpa.appium.invoke": "Вызов Appium-драйвера (мобильная автоматизация).",
     "rpa.citrix.invoke": "Вызов Citrix-клиента RPA-процессором.",
-    "rpa.ftp.upload": "Выгрузка файла по FTP/SFTP RPA-процессором.",
+    "rpa.ftp.upload": "Выгрузка файла по FTPS (FTP over TLS) RPA-процессором.",
     "rpa.http.request": "HTTP-запрос из RPA-процессора.",
     "rpa.shell.exec": "Выполнение shell-команды RPA-процессором.",
     "rpa.terminal3270.invoke": "Вызов 3270-терминала RPA-процессором.",

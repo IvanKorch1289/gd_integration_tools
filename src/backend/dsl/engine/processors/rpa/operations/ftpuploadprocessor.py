@@ -2,7 +2,7 @@
 
 """FtpUploadProcessor (gap fill).
 
-Async FTP/SFTP file upload via stdlib :mod:`ftplib` (SFTP requires paramiko).
+Async FTPS file upload via stdlib :mod:`ftplib` (FTP over TLS; SFTP is not implemented).
 Capability: rpa.ftp.upload (medium risk — network).
 
 Security: FTP_TLS is mandatory. Plaintext FTP would leak the
