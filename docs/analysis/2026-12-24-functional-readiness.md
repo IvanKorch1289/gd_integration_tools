@@ -25,8 +25,8 @@ RabbitMQ 3.13 — и возможности вызывались настоящ�
 5. пользователь любого тенанта по JWT работает в тенанте `default` и читает
    его данные (F-05);
 6. неизменяемый аудит не пишет ни одного события (F-06);
-7. gRPC и MCP в поставке не работают (F-08, F-09); 25 действий из 132
-   отвечают 500 (F-07).
+7. gRPC и MCP в поставке не работают (F-08, F-09); 28 действий из 132
+   отвечают 500 и ещё 7 не вызываются ни одним запросом (F-07).
 
 Полная серия при этом зелёная: ключевые контракты проверяются на заглушках.
 Реальная PostgreSQL появляется только в одном job CI (`integration-services`,
@@ -39,8 +39,9 @@ testcontainers, 12 тестов — миграции, соответствие �
 `redis:7-alpine`, `rabbitmq:3.13-management-alpine`, `mongo:8.0`;
 миграции — 28 применено, head `c4f8a2d6b9e1`. Приложение запускалось
 штатно (`python -m src.backend.main`), клиенты — `httpx`, `websockets`,
-`grpc`, `psql`. Стенд поднимался дважды: второй раз — чтобы исполнить
-маршруты портала (единственное число), пропущенные в первом прогоне.
+`grpc`, `psql`. Стенд поднимался трижды: повторно — чтобы исполнить
+маршруты портала (единственное число), пропущенные в первом прогоне, и
+чтобы проверить создание заказа с разными идентификаторами вида.
 
 **Критерий.** Возможность считается работающей, если на реальной базе
 получен корректный результат (не «ответ 200», а ожидаемые данные).
@@ -66,7 +67,7 @@ testcontainers, 12 тестов — миграции, соответствие �
 | Первый администратор | `manage.py bootstrap-admin` → `DataError` (F-03); за диагностической правкой — создан, хеш argon2id | Не работает |
 | Вход по паролю | step-up → login → JWT, роли в claims; административное действие не-админу → 403 | Работает |
 | CRUD сущностей — маршруты портала `/api/v1/order/*`, `/api/v1/user/*` (единственное число) | За диагностической правкой слушателя: список с пагинацией, фильтр, получение и удаление заказа, список пользователей — корректно; создание и изменение заказа → 500 (F-23); создание пользователя → 201 с паролем открытым текстом (F-24); `page=-1`, `size=100000` → 500 вместо 422 | Не работает |
-| CRUD сущностей — `/api/v1/auto/*` | `orders.list` и `users.get` отдают строки; 107 из 132 действий не дают 500 (включая 422 на пустое тело; 10 действий изменения и удаления нужным методом не вызывались) | Частично |
+| CRUD сущностей — `/api/v1/auto/*` | `orders.list` и `users.get` отдают строки; 97 из 132 действий вызываются и не дают 500 (включая 422 на пустое тело); 28 отвечают 500, 7 не принимают ни одного тела (F-07) | Частично |
 | REST-фасад во множественном числе `/api/v1/{orders,users,files,orderkinds}/{all,create,update,delete}` | создание, изменение, удаление, список с параметрами → 500 `TypeError`; список без параметров всегда пуст (F-04). Портал эти маршруты не использует | Не работает |
 | Портал разработчика (Streamlit) | не запускался; его клиенты обращаются к маршрутам единственного числа (строка выше) | Не проверено |
 | Изоляция тенантов | RLS в базе корректна под ролью без суперпривилегий; но пользователь тенанта B по своему JWT получает списки тенанта `default` (F-05) | Не работает |
@@ -100,8 +101,8 @@ testcontainers, 12 тестов — миграции, соответствие �
   (`src/backend/core/config/mongo.py`,
   `src/backend/core/config/external_apis/dadata.py:18-23`, SKB): старт
   останавливается на проверке настроек;
-- Mongo — операция REQUIRED
-  (`src/backend/plugins/composition/setup_infra/lifecycle.py:552`), а в
+- Mongo — операция REQUIRED по умолчанию
+  (`src/backend/plugins/composition/setup_infra/lifecycle.py:648-652`), а в
   `ops/compose/docker-compose.yml` сервиса Mongo нет. Живой стек владельца:
   `compose-app-1` в цикле перезапуска (3667 рестартов, unhealthy), причина та
   же — воспроизведена на `master`;
@@ -153,7 +154,7 @@ infrastructure-модуля 'repos.files'`). Исполнением провер
 контракт Streamlit-клиентов, но текущие клиенты портала
 (`src/frontend/streamlit_app/api_clients/orders.py:23`, `cached.py:103`,
 `pages/45_Админ.py:103`) используют маршруты единственного числа и этими
-алиасами не пользуется.
+алиасами не пользуются.
 
 ### F-05. JWT без тенанта: чтение данных чужого тенанта — блокер
 
@@ -177,21 +178,28 @@ infrastructure-модуля 'repos.files'`). Исполнением провер
 доступе и административные действия в аудит не попали; шаг аудита DSL
 глотает ошибку записи и остаётся «ok».
 
-### F-07. 25 из 132 действий отвечают 500 — критично
+### F-07. 28 из 132 действий отвечают 500, ещё 7 не вызываются — критично
 
-Обход всех действий OpenAPI (132) пустым телом и GET:
+Обход всех действий OpenAPI (132) пустым телом и нужным методом:
 
 | Причина | Число | Действия |
 |---|---|---|
 | метод службы не существует | 6 | `users.create`, `users.create_many`, `orders.create`, `orders.create_many`, `orderkinds.create`, `orderkinds.create_many` |
-| служба не зарегистрирована при старте | 9 | `rag.*` (4), `search.*` (5) — `not in app.state and no factory provided` |
-| неизвестный ключ модуля `repos.files` | 5 | `files.add`, `files.create`, `files.create_many`, `files.get`, `files.list` |
+| служба не зарегистрирована при старте | 10 | `rag.*` (5), `search.*` (5) — `not in app.state and no factory provided` |
+| неизвестный ключ модуля `repos.files` | 7 | `files.add`, `files.create`, `files.create_many`, `files.get`, `files.list`, `files.update`, `files.delete` |
 | нет валидации тела → `TypeError` | 3 | `notebooks.create`, `notebooks.restore_version`, `notebooks.update_content` |
 | `RedisClient` без `scan_iter` | 1 | `webhook.list_scheduled` (`src/backend/services/ops/webhook_scheduler.py:128`) |
 | ошибка внешней системы | 1 | `skb.get_request_kinds`: 401 СКБ превращается в 500 |
 
+Ещё 7 действий не вызываются ни одним запросом (422 на любое тело):
+`orders.update`, `users.update`, `orderkinds.update` принимают только поля
+сущности без ключа записи; `orders.delete`, `users.delete`,
+`orderkinds.delete`, `notebooks.delete` не принимают ни одного поля, тогда
+как службы требуют `key`/`value`.
+
 RAG и поиск как возможности в поставке не работают. Действие `orders.add` в
-это число не входит — с корректным телом оно падает по F-23.
+число 28 не входит — с пустым телом оно отвечает 422, с заполненным падает
+по F-23.
 
 ### F-08. gRPC непригоден — критично
 
@@ -202,8 +210,12 @@ RAG и поиск как возможности в поставке не раб�
   `UNAUTHENTICATED`.
 - `--socket` не действует: `manage.py:171` выставляет `GRPC_SOCKET_PATH`
   внутри команды, но объект настроек строится раньше — транзитивно при
-  импорте модулей `manage.py`. Проверено: после `import manage` объект уже
-  существует и переменная не применяется; в отдельном процессе с
+  импорте модулей `manage.py` (`manage.py:691` → пакеты DSL → ленивый
+  `get_logger` в `src/backend/core/logging/__init__.py:48` →
+  `src/backend/infrastructure/logging/structlog_backend.py:52,445` →
+  `src/backend/core/interfaces/__init__.py:50` → импорт настроек). Проверено
+  трассировкой импорта: после `import manage` объект уже существует и
+  переменная не применяется; в отдельном процессе с
   переменной, заданной до импорта, путь применяется. Строка запуска
   печатает запрошенный путь, слушает сервер `/tmp/order_service.sock`.
 
@@ -261,7 +273,8 @@ group was not initialized`: lifespan сервера не соединён с п�
 через композицию проверки регистрируются как `redis` и `database`
 (`src/backend/plugins/composition/setup_infra/health.py:216-217`), а
 `src/backend/services/core/tech.py:29-31` переводит их в `db_main` и
-`redis_cache`; под этими именами проверки не регистрируются. Поиск уходит в
+`redis_cache`; в пути старта через композицию под этими именами проверки
+не регистрируются. Поиск уходит в
 ConnectorRegistry и завершается ошибкой → `false` при исправных сервисах.
 
 ### F-15. Административные эндпоинты — серьёзно
@@ -271,17 +284,26 @@ ConnectorRegistry и завершается ошибкой → `false` при и
 (`неизвестный ключ infrastructure-модуля 'external_apis.action_dispatcher'`).
 Рабочий список — только `/api/v1/admin/actions`.
 
-### F-23. Создание и изменение заказа дают 500 — блокер
+### F-23. Создание и изменение заказа невозможны — блокер
 
-`POST /api/v1/order/create/`, `PUT /api/v1/order/update/{id}` и действие
-`orders.add` → 500 `ServiceError`. В журнале:
-`The unique() method must be invoked on this Result, as it contains results
-that include joined eager loads against collections`. У `Order` связи
-`lazy="joined"` (`extensions/core_entities/orders/domain/models.py:75-77`),
-базовый репозиторий читает результат без `unique()`
-(`src/backend/infrastructure/repositories/base/helpers.py:105`, `:173`).
+- Создание. `POST /api/v1/order/create/` и действие `orders.add` с
+  целочисленным `order_kind_id` (в таком виде его отдаёт сам список) → 500:
+  проверка вида заказа ищет его по текстовому `skb_uuid`, подставляя числовой
+  идентификатор (`extensions/core_entities/orders/repositories/orders.py:44-45`)
+  — PostgreSQL: `operator does not exist: character varying = integer`.
+  Строка в `order_kind_id` отвергается схемой (422): корректного запроса на
+  создание не существует.
+- Изменение. `PUT /api/v1/order/update/{id}` → 500 `The unique() method must
+  be invoked on this Result, as it contains results that include joined
+  eager loads against collections`: у `Order` связи `lazy="joined"
+  (`extensions/core_entities/orders/domain/models.py:75-77`), результат
+  повторного чтения берётся без `unique()`
+  (`src/backend/infrastructure/repositories/base/crud_mixin.py:236`).
+  Действие `orders.update` через `/api/v1/auto` не позволяет указать запись
+  (F-07).
+
 Чтение и удаление (`DELETE /api/v1/order/delete/{id}` → 204) работают.
-Найдено во втором прогоне, за диагностической правкой слушателя.
+Найдено во втором и третьем прогонах, за диагностической правкой слушателя.
 
 ### F-24. Создание пользователя хранит пароль открытым текстом — блокер (безопасность)
 
@@ -336,8 +358,8 @@ that include joined eager loads against collections`. У `Order` связи
 - RAG, поиск, AI — службы не зарегистрированы (F-07).
 - Портал Streamlit (страницы, аутентификация), наборы e2e/smoke на живом
   окружении.
-- 10 действий изменения и удаления `/api/v1/auto/*` нужным методом; 11
-  маршрутов REST-фасада.
+- 11 маршрутов REST-фасада; действие `orders.update` со всеми четырьмя
+  обязательными полями.
 - Профиль `prod`, Vault, LDAP/SAML, несколько экземпляров (HA).
 - Продюсеры outbox и DLQ: таблицы есть, 0 событий за прогон.
 - Многошаговые workflow DSL, file watcher, CDC, RPA.
@@ -353,7 +375,7 @@ that include joined eager loads against collections`. У `Order` связи
 | 5 | `invalidate_cache` | A) удалять только ключи с префиксом кэша; B) вынести блокировки в отдельную базу Redis; C) оставить, описать в runbook |
 | 6 | gRPC | A) сравнение через `get_secret_value()`, применять `--socket`; B) отключить вход до ADR |
 | 7 | MCP | A) соединить lifespan и включить; B) оставить выключенным, пометить «не входит в поставку» |
-| 8 | 25 сломанных действий | A) фантомы и `repos.files` удалить по ADR, остальное починить; B) всё чинить; C) скрыть из OpenAPI до исправления |
+| 8 | 28 действий с 500 и 7 невызываемых | A) фантомы и `repos.files` удалить по ADR, остальное починить; B) всё чинить; C) скрыть из OpenAPI до исправления |
 | 9 | DSL-маршруты по HTTP | A) монтировать по объявленному `source`; B) задокументировать исполнение только через `execute-registered` |
 | 10 | Живой тестовый контур | A) job CI с PostgreSQL и Redis и дымовые тесты на контракты из раздела 4; B) локальная цель `make` без CI; C) не добавлять |
 | 11 | RLS и суперпользователь | A) требование роли без суперпривилегий в документации развёртывания и предупреждение при старте; B) ничего |
