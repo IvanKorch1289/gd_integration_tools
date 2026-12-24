@@ -29,8 +29,9 @@
    (`/api/v1/admin/api-keys/<id>/revoke`).
 2. Если утечка через cloud LLM → вызвать `langfuse.trace.delete(...)` для
    удаления sensitive prompt'ов (см. `services/ai/observability/langfuse`).
-3. Если утечка через лог → запустить `tools/audit/redact_logs.py
-   --window <T0>..<T_now>` (заменяет PII на `<redacted>` в Graylog индексе).
+3. Если утечка через лог → удалить или переиндексировать затронутые записи в
+   Graylog за окно `<T0>..<T_now>`. Инструмента маскирования в репозитории нет:
+   `tools/audit/redact_logs.py`, на который ссылалась прежняя редакция, не существует.
 
 ## Phase 3 — Eradication + Recovery
 

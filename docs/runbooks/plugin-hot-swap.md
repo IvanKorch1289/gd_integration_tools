@@ -88,4 +88,4 @@ hotfix в `credit_pipeline` плагин.
 
 * `core/plugin_runtime/hot_swap.py` — реализация
 * ADR-0056 — V11 routes & plugin contract
-* PLAN.md V19.1 §S9 K3 W7
+* `docs/PROJECT_PLAN.md` V19.1 §S9 K3 W7

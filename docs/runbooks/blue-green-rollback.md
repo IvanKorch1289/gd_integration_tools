@@ -7,6 +7,13 @@
 >
 > **Связано**: ADR-0060, `docker-compose.bluegreen.yml`, `scripts/blue_green.sh`,
 > Grafana dashboard `slo_burn_rate.json`, alerts `slo_burn.yaml`.
+>
+> **Статус (2026-12-24)**: скрипт `scripts/blue_green.sh` в репозитории
+> отсутствует — все шаги с ним невыполнимы как написано. Compose-стек
+> `ops/compose/docker-compose.bluegreen.yml` на месте; команды для него ниже
+> не расписаны, Helm-чарт blue/green не реализует. До актуализации runbook
+> переключение и откат выполняются вручную по compose-файлу, «rollback ≤30
+> секунд» не гарантируется.
 
 ---
 

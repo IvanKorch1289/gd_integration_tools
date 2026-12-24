@@ -2,6 +2,10 @@
 
 > **Sprint 17 / K-OPS-5 (DoD #14)** — операционный runbook восстановления после катастрофы.
 > Целевые SLA: **RPO ≤ 1 час**, **RTO ≤ 30 минут**.
+>
+> **Статус (2026-12-24)**: полная DR-проверка по этому runbook ни разу не
+> выполнялась (см. «Последняя успешная DR-проверка»). Два шага ссылаются на
+> отсутствующие в репозитории инструменты и помечены ниже.
 
 ---
 
@@ -71,9 +75,11 @@
    vault operator unseal <key-2>
    vault operator unseal <key-3>
    ```
-3. **Запустить ротацию** скомпрометированных credentials:
+3. **Запустить ротацию** скомпрометированных credentials — средствами хранилища
+   секретов: встроенного инструмента нет, gate ниже проверяет результат, а не
+   ротирует:
    ```bash
-   uv run python tools/checks/check_pre_prod.py --only secrets_rotation
+   make pre-prod-check        # 36 проверок; режима --only secrets_rotation нет
    ```
 4. **Перезапустить app** (capability-gate reload + DI providers refresh):
    ```bash
@@ -105,6 +111,8 @@
    ```bash
    bash ops/backup/replay_audit_disk_buffer.sh /var/lib/audit/disk-rotating/
    ```
+   Скрипт в репозитории отсутствует (`ops/backup/` содержит только `backup_*`
+   и `restore_pg.sh`) — шаг выполняется вручную.
 4. **Снять degradation**:
    ```bash
    curl -X POST localhost:8000/api/v1/admin/degradation/set?level=0
@@ -151,7 +159,7 @@
 2. Проверить, что `restore_pg.sh` действительно работает на свежем дампе.
 3. Обновить этот runbook датой последней успешной проверки.
 
-**Последняя успешная DR-проверка**: _(заполнить после первого quarterly chaos)_.
+**Последняя успешная DR-проверка**: не выполнялась; дату прогона записать сюда.
 
 ---
 
@@ -174,7 +182,7 @@
 
 ---
 
-**Версия runbook**: v0.1 (Sprint 17, K-OPS-5 scaffold).
+**Версия runbook**: v0.1 — каркас, процедуры не прогонались.
 **Carryover в S18**: chaos-tests `make chaos` для каждого сценария; runbook-test-runner CI.
 
 ---
