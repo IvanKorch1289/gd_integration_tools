@@ -5,8 +5,7 @@
 * валидация ``@workflow.defn`` decorator marker'а + fallback ``_is_workflow``;
 * двойная регистрация → ``ValueError``;
 * ``TemporalWorkflowBackend.replay`` использует registry, а не ``cast(str → type)``;
-  воспроизводит ``WorkflowNonDeterminismError`` если зарегистрированный
-  workflow не совпадает с историей;
+  отказ SDK по истории с незарегистрированным типом пробрасляется вызывающему;
 * unknown ``workflow_name`` → ``KeyError`` (раньше — silent cast);
 * ``workflow_registry.all()`` используется для empty-name replay.
 
@@ -216,18 +215,22 @@ _temporalio_required = pytest.mark.skipif(
 
 
 class _RecordingReplayer:
-    """Замена :class:`temporalio.worker.Replayer`: повторяет отказ SDK по истории.
+    """Замена :class:`temporalio.worker.Replayer`: повторяет отказы SDK по истории.
 
     Подменяется класс SDK в ``temporalio.worker``; историю бэкенд готовит
     настоящим ``WorkflowHistory.from_json``. Имя типа workflow берётся из
-    первого события истории. Если его нет среди переданных классов, реальный
-    Replayer падает по недетерминизму — заглушка бросает тот же
-    :class:`~temporalio.workflow.NondeterminismError`.
+    первого события истории. Два отказа воспроизведены по прогону реального
+    Replayer: пустой набор классов — ``ValueError`` в конструкторе; тип из
+    истории, которого нет среди переданных классов, — ``RuntimeError`` из
+    failed activation. ``NondeterminismError`` к этому случаю не относится:
+    он означает расхождение команд уже зарегистрированного workflow.
     """
 
     instances: list[_RecordingReplayer] = []
 
     def __init__(self, *, workflows: list[type], workflow_runner: Any = None) -> None:
+        if not workflows:
+            raise ValueError("At least one workflow must be specified")
         self.workflows = list(workflows)
         self.workflow_runner = workflow_runner
         self.replayed_types: list[str] = []
@@ -241,11 +244,10 @@ class _RecordingReplayer:
         )
         workflow_type = started.workflow_type.name if started is not None else ""
         registered = sorted(cls.__name__ for cls in self.workflows)
-        if workflow_type and workflow_type not in registered:
-            from temporalio.workflow import NondeterminismError
-
-            raise NondeterminismError(
-                f"workflow type {workflow_type!r} is not in {registered}"
+        if workflow_type not in registered:
+            raise RuntimeError(
+                f"Workflow class {workflow_type} is not registered on this worker, "
+                f"available workflows: {', '.join(registered)}"
             )
         self.replayed_types.append(workflow_type)
 
@@ -345,16 +347,29 @@ async def test_replay_empty_name_uses_all_registered(
 
 @_temporalio_required
 @pytest.mark.asyncio
-async def test_replay_rejects_history_of_other_workflow(
+async def test_replay_propagates_sdk_rejection_of_unregistered_type(
     backend: Any, patch_replayer: type[_RecordingReplayer]
 ) -> None:
-    """История с другим типом workflow — недетерминизм, как у реального Replayer."""
-    from temporalio.workflow import NondeterminismError
-
+    """История другого типа workflow — отказ SDK пробрасывается вызывающему."""
     workflow_registry.register(RealWorkflowStub)
 
-    with pytest.raises(NondeterminismError, match="OtherWorkflow"):
+    with pytest.raises(
+        RuntimeError, match="OtherWorkflow is not registered on this worker"
+    ):
         await backend.replay(
             workflow_name="RealWorkflowStub", history=_history_json("OtherWorkflow")
         )
     assert patch_replayer.instances[0].replayed_types == []
+
+
+@_temporalio_required
+@pytest.mark.asyncio
+async def test_replay_empty_name_without_registered_workflows_fails(
+    backend: Any, patch_replayer: type[_RecordingReplayer]
+) -> None:
+    """Пустое имя при пустом реестре — отказ SDK: классов для реплея нет."""
+    with pytest.raises(ValueError, match="At least one workflow must be specified"):
+        await backend.replay(
+            workflow_name="", history=_history_json("RealWorkflowStub")
+        )
+    assert patch_replayer.instances == []

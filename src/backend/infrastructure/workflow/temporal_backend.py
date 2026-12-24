@@ -303,12 +303,12 @@ class TemporalWorkflowBackend(WorkflowBackend):
         """Прогнать сериализованную историю через текущий код.
 
         Используется CI-replay-gate'ом: если код перестал быть
-        совместим с зафиксированной историей — ``Replayer.replay``
-        бросит ``WorkflowNonDeterminismError``.
+        совместим с зафиксированной историей — ``Replayer.replay_workflow``
+        бросит ``temporalio.workflow.NondeterminismError``. Тип из истории,
+        которого нет среди переданных классов, SDK отвергает ``RuntimeError``.
 
-        B-10 fix: ``Replayer.workflows`` ожидает
-        ``Sequence[type]`` workflow-классов, а Protocol
-        ``WorkflowBackend.replay`` принимает ``workflow_name: str``.
+        ``Replayer.workflows`` ожидает ``Sequence[type]`` workflow-классов, а
+        Protocol ``WorkflowBackend.replay`` принимает ``workflow_name: str``.
         Мост — глобальный :data:`workflow_registry`
         (``src/backend/core/workflow_registry.py``): имя мапится в
         класс, задекорированный ``@workflow.defn``. Если класс с таким
@@ -342,22 +342,14 @@ class TemporalWorkflowBackend(WorkflowBackend):
         """Вернуть набор workflow-классов для :class:`Replayer`.
 
         Если ``workflow_name`` зарегистрирован — отдаём только его
-        (узкая реплея-выборка: ровно один workflow). Если имя пустое
-        или не найдено — отдаём все зарегистрированные классы
-        (broad-scan: валидно для исторических историй, не привязанных
-        к конкретному workflow).
+        (ровно один класс: реплей проверяет именно этот workflow). Если
+        имя пустое — все зарегистрированные классы (для историй, не
+        привязанных к конкретному workflow). Классы в реестр помещает
+        ``compile_workflow()`` (:mod:`src.backend.dsl.workflow.compiler.emitter`).
 
         Raises:
-            KeyError: Если ``workflow_name`` непустой и не зарегистрирован
-                ни один класс с таким именем (раньше — silent cast).
-
-        Note:
-            B-15 fix: end-to-end replay теперь работает
-            благодаря ``compile_workflow()`` →
-            ``workflow_registry.register(cls)`` в
-            :mod:`dsl.workflow.compiler.emitter`. Без этого fix'а
-            ``get(name)`` всегда возвращал ``None``.
-
+            KeyError: ``workflow_name`` непустой, но класс с таким именем
+                не зарегистрирован — реплей по нему невозможен.
         """
         if not workflow_name:
             return workflow_registry.all()
