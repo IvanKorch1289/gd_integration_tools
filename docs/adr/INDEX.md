@@ -249,9 +249,10 @@
 | [ADR-0461](0461-redis-lock-fail-closed.md) | Распределённый лок закрыт по умолчанию: недоступный Redis — лок не захвачен | Accepted |
 | [ADR-0462](0462-runtime-image-without-system-pip.md) | Системный pip удалён из runtime-образа: его SBOM блокировал скан | Accepted |
 | [ADR-0463](0463-migrations-target-metadata-and-check-gate.md) | Целевые метаданные миграций полны: `alembic check` стал блокирующим гейтом | Accepted |
+| [ADR-0464](0464-markdown-to-html-markdown-it.md) | `markdown_to_html` переведён на `markdown-it-py`; дубль конвертеров `dsl/codec/format_converters` удалён | Accepted |
 | [ADR-0305](ADR-0305-circuit-breaker-consolidation-purgatory.md) | Circuit Breaker consolidation поверх purgatory | **Draft** |
 | [ADR-0346](ADR-0346-run-history-store-backfill-catchup.md) | Run-history store для backfill/catchup scheduler-триггеров | ACCEPTED |
 | [ADR-0347](ADR-0347-tenant-isolation-boundary-auto-surface.md) | Граница tenant-изоляции для авто-регистрируемой поверхности | PROPOSED |
 
-**Total:** 247 ADRs.
+**Total:** 248 ADRs.
 
