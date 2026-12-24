@@ -90,12 +90,11 @@ def run_alembic_upgrade(db_env: dict[str, str]) -> None:
     Отдельный процесс: настройки читают окружение при импорте, а в процессе
     pytest они уже созданы.
 
-    Кода возврата 0 мало: если lock получить не удалось, ``env.py`` пишет
-    предупреждение и выходит с кодом 0, не выполнив миграции. Поэтому факт
-    проверяется — схема на голове цепочки (:func:`assert_schema_at_head`).
+    Код возврата 0 мало: факт миграций проверяется схемой на голове цепочки
+    (:func:`assert_schema_at_head`).
 
-    Без Redis миграции не проверяются: ``env.py`` берёт distributed lock через
-    Redis и падает на подключении — тест пропускается.
+    Без Redis миграции не выполняются: ``env.py`` не получает распределённый
+    лок и завершается с ошибкой — тест пропускается.
     """
     result = subprocess.run(
         [sys.executable, "-m", "alembic", "-c", str(ALEMBIC_INI), "upgrade", "head"],
@@ -107,10 +106,10 @@ def run_alembic_upgrade(db_env: dict[str, str]) -> None:
     )
     if result.returncode != 0:
         tail = result.stderr[-3000:]
-        if "redis.exceptions.ConnectionError" in tail:
+        if "Migration lock not acquired" in tail:
             pytest.skip(
-                "alembic upgrade падает без Redis: env.py берёт distributed lock "
-                "через Redis (connection_mixin.get_client бросает ConnectionError)"
+                "alembic upgrade без Redis не выполняется: env.py не получает "
+                "распределённый лок и завершается с ошибкой"
             )
         pytest.fail(
             "alembic upgrade head на контейнере PostgreSQL не выполнен:\n"

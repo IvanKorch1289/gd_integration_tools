@@ -1,9 +1,7 @@
 """Окружение Alembic: целевая схема, соединение с БД и блокировка на время миграций."""
 
 import asyncio
-from collections.abc import AsyncIterator
 from logging.config import fileConfig
-from typing import Any
 
 from alembic import context
 from sqlalchemy import pool
@@ -11,13 +9,10 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from src.backend.core.config.settings import settings
-from src.backend.core.logging import get_logger
 from src.backend.infrastructure.database.migrations.target_metadata import (
     load_target_metadata,
 )
 from src.backend.infrastructure.database.migrations.types import load_types
-
-_logger = get_logger("alembic")
 
 config = context.config
 
@@ -63,7 +58,9 @@ async def run_async_migrations() -> None:
 
     PostgreSQL: миграции из ``versions/`` выполняются под распределённой
     блокировкой Redis — одновременно их выполняет один инстанс, остальные ждут
-    освобождения; если блокировку взять не удалось, инстанс пропускает миграции.
+    освобождения. Если блокировку взять не удалось (занята другим инстансом или
+    Redis недоступен), миграции завершаются с ошибкой: выход с кодом 0 оставил
+    бы базу на старой схеме под новым кодом приложения.
 
     SQLite (профиль dev_light): миграции содержат PG-специфичный код (триггер
     ``pg_notify``, ``gen_random_uuid``, ``jsonb``) и не выполняются. Таблицы
@@ -91,29 +88,16 @@ async def run_async_migrations() -> None:
         await connectable.dispose()
         return
 
-    try:
-        from src.backend.infrastructure.clients.storage.redis_lock import (
-            distributed_lock,
-        )
+    from src.backend.infrastructure.clients.storage.redis_lock import distributed_lock
 
-        lock_ctx: Any = distributed_lock(
-            "alembic:migrations", ttl_seconds=300, blocking_timeout=60.0
-        )
-    except ImportError:
-        import contextlib
-
-        @contextlib.asynccontextmanager
-        async def _lock_ctx() -> AsyncIterator[bool]:
-            yield True
-
-        lock_ctx = _lock_ctx()
-
-    async with lock_ctx as acquired:
+    async with distributed_lock(
+        "alembic:migrations", ttl_seconds=300, blocking_timeout=60.0
+    ) as acquired:
         if not acquired:
-            _logger.warning(
-                "Could not acquire migration lock — another instance is running migrations"
+            raise RuntimeError(
+                "Migration lock not acquired: Redis is unavailable or another "
+                "instance is running migrations"
             )
-            return
 
         connectable = async_engine_from_config(
             config.get_section(config.config_ini_section, {}),
