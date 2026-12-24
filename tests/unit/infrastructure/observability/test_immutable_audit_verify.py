@@ -147,6 +147,20 @@ async def test_verify_reads_chain_in_batches_and_yields_between_them(
     assert session.mark_seen_before_second_window is True
 
 
+async def test_verify_chain_of_exactly_one_batch_reads_single_window(
+    batch_of_two: int,
+) -> None:
+    """Цепочка длиной ровно в пачку читается одним окном — без пустого продолжения."""
+    session = _FakeSession([])
+    store = _store(session)
+    session._rows = _chain(store, batch_of_two)
+
+    result = await store.verify()
+
+    assert result.valid and result.total_checked == batch_of_two
+    assert session.window_sizes == [batch_of_two]
+
+
 async def test_verify_tampered_event_hash_in_later_batch_is_found(
     batch_of_two: int,
 ) -> None:
