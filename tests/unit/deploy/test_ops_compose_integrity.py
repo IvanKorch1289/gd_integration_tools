@@ -418,3 +418,17 @@ class TestDockerfileReproducibility:
             assert re.search(r"ruamel-yaml==\d", line), (
                 f"ruamel-yaml установлен без точной версии: {line.strip()!r}"
             )
+
+    def test_system_pip_removed_from_runtime_image(self) -> None:
+        """Системный pip удаляется в runtime-стадии, после последнего ``FROM``.
+
+        pip поставляет SBOM со своими vendored пакетами: их уязвимости
+        блокируют скан образа (ADR-0462).
+        """
+        text = DOCKERFILE.read_text(encoding="utf-8")
+        runtime = text.rsplit("\nFROM ", 1)[-1]
+        commands = [line for line in runtime.splitlines() if line.startswith("RUN ")]
+
+        assert any("pip uninstall -y pip" in line for line in commands), (
+            "в runtime-стадии нет удаления системного pip"
+        )

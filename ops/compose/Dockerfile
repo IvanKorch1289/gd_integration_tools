@@ -95,6 +95,12 @@ RUN apt-get update && \
         tini \
     && rm -rf /var/lib/apt/lists/*
 
+# Системный pip в runtime не нужен: приложение и его зависимости живут в
+# /app/.venv, собранном uv в builder-стадии. pip приносит собственный SBOM со
+# своими vendored пакетами (например, setuptools), и каждая их уязвимость
+# попадает в скан образа как исправимая.
+RUN python -m pip uninstall -y pip
+
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin appuser && \
     mkdir -p /app /app/logs /app/.run && \
     chown -R appuser:appuser /app
