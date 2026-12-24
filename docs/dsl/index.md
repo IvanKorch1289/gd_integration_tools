@@ -7,21 +7,19 @@
 ```
 src/backend/dsl/
 ├── builders/          # Fluent API (RouteBuilder, WorkflowBuilder)
-│   ├── base.py        # миксины шагов (MRO ~80 классов)
-│   └── *.py           # agent_dsl, data_store, template_engine, etc.
+│   ├── base/          # базовые миксины шагов
+│   └── */             # ai_rpa, eip, transport, sources_mixin, integration_core, agent_dsl
 ├── engine/            # Runtime
 │   ├── exchange.py    # Message envelope
 │   ├── context.py     # Execution context
-│   ├── processors/    # 25 категорий (agent_dsl, ai, eip, entity, rpa, …)
 │   ├── versioning.py
-│   └── trace_storage.py
+│   ├── trace_storage.py
+│   └── processors/    # процессоры шагов (agent_dsl, ai, eip, entity, rpa, db, …)
 ├── yaml_loader/       # YAML DSL parser
 │   ├── loaders.py
 │   ├── resolve.py
-│   ├── build.py
-│   └── validate.py
-├── commands/          # Setup CLI
-└── processors/        # Specific processors
+│   └── build.py
+└── commands/          # Setup CLI
 ```
 
 ## Builders (fluent API)
@@ -32,15 +30,18 @@ src/backend/dsl/
 | `WorkflowBuilder` | Multi-step Temporal workflow | workflow_mixin |
 | `AgentDSLMixin` | LangGraph agent route | orchestration + infra |
 
-## Processors (18 categories)
+## Processors
+
+Полный перечень шагов — `src/backend/dsl/builders/step_catalog.py`; ниже — основные группы.
+
 
 | Категория | Описание | DSL-метод |
 |---|---|---|
 | `cdc_capture` | PostgreSQL/Oracle CDC source | `route.from_cdc_capture()` |
 | `cdc_transform` | CDC event normalization | `route.cdc_transform()` |
 | `eip` | Enterprise Integration Patterns | `route.aggregate()` etc. |
-| `ai` | LLM, RAG, RLM | `route.invoke_llm()`, `route.rag_query()` |
-| `data_query` | SQL queries | `route.from_db()` |
+| `ai` | LLM, RAG, RLM | `route.call_llm()`, `route.rag_query()` |
+| `data_query` | SQL queries | `route.db_query()`, `route.db_query_external()` |
 | `data_store` | CRUD operations | `route.crud_*()` |
 | `converters` | Format conversion | `route.convert()` |
 | `messaging` | MQ/MQTT/WebSocket | `route.to_eventbus()` |
