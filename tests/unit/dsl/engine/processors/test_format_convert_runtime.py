@@ -202,12 +202,13 @@ async def test_markdown_preset_allowlist() -> None:
     открыло бы больше, чем декларировано. Разметка HTML во входном тексте
     экранируется при любом ``preset``.
     """
-    table = "| a | b |\n|---|---|\n| 1 | 2 |\n\n<script>x</script>\n"
+    table = "| a | b |\n|---|---|\n| 1 | 2 |\n\n~~del~~\n\n<script>x</script>\n"
     default = await _run(
         RouteBuilder.from_("t.md.default", source="test:t").markdown_to_html(), table
     )
     assert default.out_message is not None
     assert "<table>" in default.out_message.body
+    assert "<s>del</s>" in default.out_message.body
     assert "<script>" not in default.out_message.body
 
     commonmark = await _run(
