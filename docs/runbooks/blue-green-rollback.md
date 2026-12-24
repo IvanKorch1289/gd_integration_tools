@@ -5,15 +5,13 @@
 >
 > **Применяется к**: staging + prod.
 >
-> **Связано**: ADR-0060, `docker-compose.bluegreen.yml`, `scripts/blue_green.sh`,
+> **Связано**: ADR-0060, `docker-compose.bluegreen.yml`, `tools/blue_green.sh`,
 > Grafana dashboard `slo_burn_rate.json`, alerts `slo_burn.yaml`.
 >
-> **Статус (2026-12-24)**: скрипт `scripts/blue_green.sh` в репозитории
-> отсутствует — все шаги с ним невыполнимы как написано. Compose-стек
-> `ops/compose/docker-compose.bluegreen.yml` на месте; команды для него ниже
-> не расписаны, Helm-чарт blue/green не реализует. До актуализации runbook
-> переключение и откат выполняются вручную по compose-файлу, «rollback ≤30
-> секунд» не гарантируется.
+> **Статус (2026-12-24)**: скрипт лежит в `tools/` (раньше — в `scripts/`),
+> пути ниже исправлены. Runbook описывает compose-стек
+> `ops/compose/docker-compose.bluegreen.yml`; Helm-чарт blue/green не
+> реализует. Прогон переключения и отката по этому runbook'у не зафиксирован.
 
 ---
 
@@ -28,7 +26,7 @@
    схему для blue (additive-only changes — нет DROP/RENAME колонок).
 4. **Resilience snapshot**: dashboard `resilience_snapshot.json` показывает
    все circuit-breakers / rate-limiters / bulkheads в `closed` / `available`.
-5. **Active stack известен**: `./scripts/blue_green.sh status` → `active stack: blue`.
+5. **Active stack известен**: `./tools/blue_green.sh status` → `active stack: blue`.
 
 ---
 
@@ -38,7 +36,7 @@
 
 ```bash
 export GREEN_TAG="v2.31.0"          # новая версия
-./scripts/blue_green.sh up green     # docker compose up backend_green
+./tools/blue_green.sh up green     # docker compose up backend_green
 ```
 
 Ожидается:
@@ -49,7 +47,7 @@ export GREEN_TAG="v2.31.0"          # новая версия
 ### Шаг 2. Smoke-test против green
 
 ```bash
-./scripts/blue_green.sh smoke green
+./tools/blue_green.sh smoke green
 ```
 
 Расширенный smoke (рекомендуется для prod):
@@ -67,7 +65,7 @@ done
 ### Шаг 3. Переключение router
 
 ```bash
-./scripts/blue_green.sh switch green
+./tools/blue_green.sh switch green
 ```
 
 Что происходит:
@@ -93,7 +91,7 @@ done
 
 ```bash
 sleep 600                                 # warm-pool retention
-./scripts/blue_green.sh down blue        # остановить старый stack
+./tools/blue_green.sh down blue        # остановить старый stack
 ```
 
 ---
@@ -110,7 +108,7 @@ sleep 600                                 # warm-pool retention
 ### Команда rollback
 
 ```bash
-./scripts/blue_green.sh rollback
+./tools/blue_green.sh rollback
 ```
 
 Что происходит:
@@ -124,9 +122,9 @@ sleep 600                                 # warm-pool retention
 ### Если warm-pool остановлен (blue уже остановлен)
 
 ```bash
-./scripts/blue_green.sh up blue              # поднять blue из последнего image-tag
-./scripts/blue_green.sh smoke blue           # smoke
-./scripts/blue_green.sh switch blue          # переключить
+./tools/blue_green.sh up blue              # поднять blue из последнего image-tag
+./tools/blue_green.sh smoke blue           # smoke
+./tools/blue_green.sh switch blue          # переключить
 ```
 
 В этом случае SLA расширяется до ≤2 минут (зависит от времени старта

@@ -13,13 +13,13 @@
 #         5) Останавливается старый blue (или оставляется warm-pool на rollback).
 #
 # Использование:
-#     ./scripts/blue_green.sh up green             # поднять green stack
-#     ./scripts/blue_green.sh smoke green          # smoke-тест против green
-#     ./scripts/blue_green.sh switch green         # переключить router на green
-#     ./scripts/blue_green.sh down blue            # остановить старую версию
-#     ./scripts/blue_green.sh status               # текущий active
-#     ./scripts/blue_green.sh rollback             # вернуться на предыдущий
-#     BLUE_GREEN_RELOAD_NGINX=1 ./scripts/blue_green.sh switch green
+#     ./tools/blue_green.sh up green             # поднять green stack
+#     ./tools/blue_green.sh smoke green          # smoke-тест против green
+#     ./tools/blue_green.sh switch green         # переключить router на green
+#     ./tools/blue_green.sh down blue            # остановить старую версию
+#     ./tools/blue_green.sh status               # текущий active
+#     ./tools/blue_green.sh rollback             # вернуться на предыдущий
+#     BLUE_GREEN_RELOAD_NGINX=1 ./tools/blue_green.sh switch green
 #         # переключить + перезагрузить nginx (если установлен)
 #
 # Замечания:
