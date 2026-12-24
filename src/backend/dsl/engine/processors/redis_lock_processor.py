@@ -107,7 +107,7 @@ class RedisLockProcessor(BaseProcessor):
 
         if not acquired:
             _logger.info(
-                "redis_lock: contention detected",
+                "redis_lock: lock not acquired (held by another owner or Redis unavailable)",
                 extra={"key": self._key, "ttl": self._ttl},
             )
             if self._fail_on_contention:

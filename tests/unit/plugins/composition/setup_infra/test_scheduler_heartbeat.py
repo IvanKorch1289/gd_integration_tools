@@ -1,4 +1,4 @@
-"""TD-S64-W2 closure tests for scheduler leader lock auto-extend."""
+"""Heartbeat лидера планировщика: продление лока, потеря владения, ошибка Redis."""
 
 from __future__ import annotations
 
