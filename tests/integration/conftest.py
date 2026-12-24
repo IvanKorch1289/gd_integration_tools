@@ -118,6 +118,29 @@ def run_alembic_upgrade(db_env: dict[str, str]) -> None:
     assert_schema_at_head(db_env)
 
 
+def run_alembic_check(db_env: dict[str, str]) -> str:
+    """``alembic check`` отдельным процессом; расхождение с целевыми метаданными — fail.
+
+    Возвращает стандартный вывод команды. Нужен доступный Redis: ``check``
+    загружает ``env.py`` с тем же распределённым локом, что и миграции.
+    """
+    result = subprocess.run(
+        [sys.executable, "-m", "alembic", "-c", str(ALEMBIC_INI), "check"],
+        cwd=ALEMBIC_INI.parent,
+        env={**os.environ, **db_env, "VAULT_ENABLED": "false"},
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+    if result.returncode != 0:
+        pytest.fail(
+            "alembic check: схема, собранная миграциями, расходится с целевыми "
+            "метаданными:\n"
+            f"{(result.stdout + result.stderr)[-2500:]}"
+        )
+    return result.stdout
+
+
 @pytest.fixture(scope="session")
 def test_db():
     """PostgreSQL через testcontainers.

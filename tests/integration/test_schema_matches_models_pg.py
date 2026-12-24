@@ -1,17 +1,17 @@
-"""Схема PostgreSQL, собранная миграциями, не отстаёт от моделей.
+"""Схема PostgreSQL, собранная миграциями, совпадает с целевыми метаданными.
 
-Направление проверки — модель → база: после ``alembic upgrade head`` у каждой
-таблицы метаданных миграций есть все колонки модели. Расхождение в этом
-направлении означает, что ORM-запись падает на PostgreSQL (нет таблицы или
-колонки), а в dev_light оно невидимо: схема строится через ``create_all`` по
-моделям.
+Два теста, два направления:
 
-Границы проверки:
+* модель → база: после ``alembic upgrade head`` у каждой таблицы целевых
+  метаданных есть все колонки модели. Расхождение в этом направлении означает,
+  что ORM-запись падает на PostgreSQL (нет таблицы или колонки), а в dev_light
+  оно невидимо: схема строится через ``create_all`` по моделям;
+* база → модель: ``alembic check`` не находит операций. Расхождение означает,
+  что объект создан миграцией и не описан в метаданных — автогенерация
+  предложит его удалить.
 
-* объекты базы без модели не проверяются: часть таблиц создана миграциями и
-  не имеет ORM-модели в метаданных;
-* сверяется наличие колонок, но не их типы и обязательность — дрейф вида
-  «колонка сменила тип» гейт не замечает.
+Границы проверки: наличие колонок и индексов, но не типы и не значения по
+умолчанию — дрейф вида «колонка сменила тип» эти тесты не замечают.
 
 """
 
@@ -23,7 +23,11 @@ from sqlalchemy import URL, create_engine, inspect
 from src.backend.infrastructure.database.migrations.target_metadata import (
     load_target_metadata,
 )
-from tests.integration.conftest import pg_settings_env, run_alembic_upgrade
+from tests.integration.conftest import (
+    pg_settings_env,
+    run_alembic_check,
+    run_alembic_upgrade,
+)
 
 #: Таблицы, модели которых обязаны попасть в целевые метаданные. Без этой
 #: проверки гейт проходит впустую, если модели расширений не загрузились
@@ -81,3 +85,22 @@ def test_model_columns_exist_after_migrations() -> None:
         problems = _missing_in_schema(db_env)
 
     assert not problems, "схема отстаёт от моделей:\n" + "\n".join(problems)
+
+
+@pytest.mark.integration
+@pytest.mark.postgres
+@pytest.mark.timeout(180)
+def test_schema_matches_target_metadata_without_drift() -> None:
+    """``alembic check`` чист: в базе нет объектов, которых нет в метаданных."""
+    try:
+        from testcontainers.postgres import PostgresContainer
+    except ImportError:
+        pytest.skip("testcontainers[postgres] не установлен")
+
+    with PostgresContainer("postgres:16-alpine") as pg:
+        db_env = pg_settings_env(pg)
+        run_alembic_upgrade(db_env)
+
+        output = run_alembic_check(db_env)
+
+    assert "No new upgrade operations detected" in output
