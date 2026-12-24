@@ -40,7 +40,7 @@
 | 13 (B) | `markdown_to_html` переведён на `markdown-it-py`; дубль `dsl/codec/format_converters/` удалён; разметка HTML экранируется | `aa0bc4209`…`0437dc0a3`, ADR-0464 |
 | 15 (A) | тесты реплея Temporal включены; заглушка повторяет отказы SDK, снятые прогоном | `9b7291907`, `7f39dfaee` |
 | 17 (A) | распределённый лок закрыт по умолчанию | `070c9aadf`, ADR-0461 |
-| 18 | RLS на таблицах версий — подтверждено владельцем | `9a761d1f1695` |
+| 18 | RLS на таблицах версий — подтверждено владельцем | миграция `9a761d1f1695` |
 | 19 + 20 (A) | целевые метаданные миграций полны, `alembic check` блокирует; снята избыточная уникальность `orderfiles` | `97358816a`…`22ab57b25`, ADR-0463 |
 | 21 (A) | проверка HMAC-цепочки аудита подключена к старту | `3e3ba639e`, ADR-0459 |
 | deps, образ | уязвимые зависимости обновлены, исключения аудита обоснованы; системный pip удалён из runtime | `cf566cb35` (ADR-0460), `cb4e4b3c5` (ADR-0462) |
@@ -141,7 +141,7 @@ HSTS/XCTO/XFO/CSP.
 
 | ID | S | Что | Рекомендация |
 |---|---|---|---|
-| F-1 | MAJOR | Streamlit: страница «Мастер генерации кода» запускает локальный `subprocess` без `require_auth`; всего 23 из 76 страниц вызывают `require_auth` | централизованный гейт в `setup_page` |
+| F-1 | MAJOR | Streamlit: страница «Мастер генерации кода» запускает локальный `subprocess` без `require_auth`; `require_auth` есть в 23 страницах из 71 | централизованный гейт в `setup_page` |
 | F-2 | MAJOR | без tenant-контекста ORM-запрос идёт без фильтра (ADR-0448): вне HTTP-путей защита — только RLS | обязать `bind_tenant` на не-HTTP путях |
 | F-3 | MAJOR | raw-SQL guard принимает предикат `tenant_id` в любом месте, с `<>`/`!=`, не вырезает `$$…$$`; предикат по другой таблице легализует внешний DML | привязать предикат к целевой таблице |
 | F-4 | MINOR | `TABLE <имя>` не разбирается guard'ом | добавить в регулярное выражение |
@@ -178,7 +178,7 @@ inbox-идемпотентность, лок миграций fail-closed, TaskR
 | R-11 | MINOR | file-watcher без стартового скана — события за время простоя теряются | стартовый scan / reconcile |
 | R-12 | MINOR | Kafka-публикация без per-attempt таймаута | producer timeout |
 | R-13 | OBS | doc drift: `OutboxSettings.enabled` «default-OFF», фактически `True` | поправить описание |
-| R-14 | OBS | `except A, B:` (PEP 758) в прод-коде — пол Python 3.14 | зафиксировать `requires-python` |
+| R-14 | OBS | `except A, B:` (PEP 758) в прод-коде — пол Python 3.14 | уже зафиксировано: `requires-python = ">=3.14,<3.15"` |
 | R-15 | OBS | `shutdown_timeout = graceful − 15`: предположение о preStop захардкожено | один источник |
 | R-16 | OBS | HTTP: pool-timeout (30) больше read (15) | `pool` ≤ `connect` |
 
@@ -194,7 +194,7 @@ DR-runbook существуют.
 | ID | S | Что | Рекомендация |
 |---|---|---|---|
 | D-01 | MAJOR | retention написан и не подключён: `purge_old_versions`, `start_dlq_cleanup`; `outbox_messages` не удаляется никогда | подключить в scheduler/TaskRegistry, настройки в профиле |
-| D-02 | MAJOR | восстановление из бэкапа не прогонялось ни разу (`disaster_recovery.md:154` — пустая строка); RPO 1 ч только pg_dump без PITR | restore-drill на копии дампа |
+| D-02 | MAJOR | восстановление из бэкапа не прогонялось ни разу (в `disaster_recovery.md` строка «Последняя успешная DR-проверка» была не заполнена); RPO 1 ч только pg_dump без PITR | restore-drill на копии дампа |
 | D-03 | MAJOR | все `CREATE INDEX` блокирующие, без `CONCURRENTLY`; на DDL-соединении нет `lock_timeout`/`statement_timeout` | `SET lock_timeout` + retry в `env.py` |
 | D-04 | MAJOR | SQLite не запрещён в prod валидатором; на SQLite миграции не выполняются (create_all) | CRITICAL-правило «sqlite в prod запрещён» |
 | D-05 | MINOR | FK без индексов: `orders.order_kind_id`, `orderfiles.file_id` | добавить индексы |
@@ -215,7 +215,7 @@ DR-runbook существуют.
 
 Готово: structlog-JSON с маскированием PII, async-GELF с очередью и
 disk-fallback, единый Prometheus-реестр с CI-гейтом на кардинальность, набор
-k8s-проб, multi-window SLO burn-rate алерты с runbook_url, 18 дашбордов,
+k8s-проб, multi-window SLO burn-rate алерты с runbook_url, 14 дашбордов,
 27 runbook'ов, prod-валидатор с блокирующими CRITICAL, HMAC-цепочка аудита.
 
 | ID | S | Что | Рекомендация |
@@ -230,9 +230,9 @@ k8s-проб, multi-window SLO burn-rate алерты с runbook_url, 18 даш�
 | OBS-08 | MINOR | `user_id` в логах всегда `unknown` | биндить из auth-контекста |
 | OBS-09 | MINOR | описания ~13 флагов говорят «default-OFF» при `default=True` | гейт |
 | OBS-10 | MINOR | нет `/tech/version` (git sha, образ) | реализовать |
-| OBS-11 | MINOR | `docs/adr/INDEX.md`: 247 строк против 421 нумерованного ADR | перегенерировать INDEX |
+| OBS-11 | MINOR | `docs/adr/INDEX.md` неполон (числа — DOC-17) | решение 11 |
 | OBS-12 | MINOR | README-блок метрик зафиксирован на HEAD от 2026-12-18 | `--write` перед тегом |
-| OBS-13 | MINOR | Streamlit: `require_auth` вызывают 2 страницы из 71; 3 страницы исполняют subprocess | гейт в `setup_page` |
+| OBS-13 | MINOR | Streamlit: `require_auth` есть в 23 страницах из 71; 3 страницы исполняют subprocess | гейт в `setup_page` |
 | OBS-14 | MINOR | admin-действия пишутся в лог-канал, не в HMAC-цепочку; verify opt-in | писать в `ImmutableAuditStore` |
 | OBS-15 | OBS | экспортёр сертификатов в отдельном реестре, не смерженном в `/metrics` | см. OBS-02 |
 | OBS-16 | OBS | ветка graypy мёртвая (пакета нет в зависимостях) | удалить |
@@ -263,8 +263,8 @@ SETTINGS_GUIDE и RPA_GUIDE соответствует коду.
 | DOC-14 | MINOR | дерево в `docs/dsl/index.md`: `builders/base.py` — пакет, `yaml_loader/validate.py` нет | **исправлено** |
 | DOC-15 | MINOR | «25 категорий» против «18 categories» в одном файле | **исправлено** |
 | DOC-16 | MAJOR | `CLAUDE.md` обещает DB2; код и `AGENTS.md` — не поддерживается | **исправлено** |
-| DOC-17 | MAJOR | `docs/adr/INDEX.md`: 249 строк против 408 файлов с номерами; `generate_adr_index.py` берёт только файлы с заголовком `# ADR-XXXX — …`, `build_adr_index.py` выдаёт другой формат | решение 11 |
-| DOC-18 | MAJOR | runbook blue-green построен на отсутствующем `scripts/blue_green.sh` | помечен; решение 12 |
+| DOC-17 | MAJOR | `docs/adr/INDEX.md`: 249 записей против 425 файлов с номерами (405 вида `NNNN-`, 17 `NNNNa-`, 3 `ADR-NNN-`). `generate_adr_index.py` берёт только файлы с заголовком `# ADR-XXXX — …` и не видит 176; `build_adr_index.py` видит 408 и выдаёт другой формат | решение 11 |
+| DOC-18 | MAJOR | runbook blue-green и сам скрипт ссылались на устаревший путь `scripts/` (скрипт перенесён в `tools/`) | **исправлено**; прогон runbook'а — решение 12 |
 | DOC-19 | MAJOR | DR-runbook: `check_pre_prod.py --only secrets_rotation` (нет ни файла, ни режима), `replay_audit_disk_buffer.sh` | команда исправлена, скрипт помечен |
 | DOC-20 | MAJOR | incident-response: `tools/audit/redact_logs.py` не существует | помечен |
 | DOC-21 | MINOR | `infrastructure/README.md`: «33 импорта в 16 файлах», фактически 42 в 21 | **исправлено** |
@@ -275,7 +275,7 @@ SETTINGS_GUIDE и RPA_GUIDE соответствует коду.
 | DOC-26 | MINOR | `AGENTS.md`: фаза от 2026-12-01, повторная проверка не упомянута | **исправлено** |
 | DOC-27 | MINOR | пять ссылок на отсутствующий `PLAN.md` | **исправлено** |
 | DOC-28 | MINOR | семь скриншотов «(TODO)» в `grafana-import.md`; scaffold-статусы в DR | статус DR снят; скриншоты — за командой |
-| DOC-29 | OBS | `FileWatchProcessor` недостижим из YAML: builder-метода нет | решение 13 |
+| DOC-29 | OBS | RPA-процессор `FileWatchProcessor` (`engine/processors/rpa/operations/filewatchprocessor.py`) недостижим из YAML: builder-метода нет. Одноимённый процессор в `engine/processors/file_watch.py` достижим через `watch_files()` | решение 13 |
 | DOC-30 | OBS | шаги-конвертеры (`markdown_to_html`, `avro_*`, `protobuf_*`, `toml_*`) не описаны в клиентских гайдах | дописать раздел |
 | DOC-31 | OBS | числа в AGENTS и CLAUDE (LOC, профили, модули настроек) разъехались | AGENTS обновлён, хрупкие LOC убраны |
 | DOC-32 | OBS | mkdocs: строгий режим включён флагом в CI и Makefile, в `mkdocs.yml` нет `strict: true`; около 900 страниц вне навигации | решение 14 |
@@ -298,7 +298,8 @@ SETTINGS_GUIDE и RPA_GUIDE соответствует коду.
 | R-6 лидер планировщика без re-acquire | единый цикл удержания и захвата; потеря владения приостанавливает задания, возврат возобновляет; неудачный запуск после захвата откатывает лидерство | ADR-0465 |
 | — | разметка HTML в `markdown_to_html` экранируется (у пресетов `commonmark`/`gfm-like` библиотеки `html=True`) | ADR-0464 |
 | DOC-01…16, 21…27, 33…35 | туториал RouteBuilder и обзор DSL переписаны по сигнатурам; пути, счётчики, DB2, `ftp_upload`, координата фазы в docstring; примеры взяты под гейт `tests/unit/docs/test_tutorial_builder_signatures.py` | — |
-| DOC-18…20 | runbook'и blue-green, DR и incident-response помечают шаги с отсутствующими инструментами; DR говорит, что проверка не проводилась | — |
+| DOC-18…20 | runbook'и DR и incident-response помечают шаги с отсутствующими инструментами; DR говорит, что проверка не проводилась. В runbook blue-green и в самом скрипте исправлен путь к скрипту (`tools/`); в трёх runbook'ах ссылки на отсутствующий `PLAN.md` заменены на существующий план | — |
+| — | стаб `RouteBuilder` перегенерирован: `tools.gen_dsl_stubs --check` находил дрейф двух docstring, один остался после ADR-0464 | — |
 
 ## 6. Что проверено исполнением, а что нет
 
@@ -349,7 +350,7 @@ Trivy в CI с другой базой уязвимостей, сборка об
 | 8 | Данные: DDL без `lock_timeout`; SQLite не запрещён в prod; миграции не выполняются при первом `helm install`; restore не проверялся | **A** — `lock_timeout`, запрет SQLite в prod, `pre-install` hook — кодом; restore-drill — за владельцем инфраструктуры. **B** — только запрет SQLite. | A |
 | 9 | Наблюдаемость: экспортёр сертификатов и реестр алертов не подключены; потеря логов невидима; трейсинг без сэмплирования; нет метрики лидера | **A** — подключить всё кодом в следующей итерации. **B** — экспортёр, реестр алертов, счётчик потерянных логов. | A |
 | 10 | Реестр фич-флагов: все владельцы `TBD`, 121 из 124 сроков истёк; описания ~13 флагов противоречат умолчанию | **A** — гейт «описание ↔ умолчание» и чистка ключей — кодом; владельцев и сроки назначает команда. **B** — только гейт. | A |
-| 11 | `docs/adr/INDEX.md`: 249 строк против 408 файлов с номерами. `tools/generate_adr_index.py` берёт только файлы с заголовком `# ADR-XXXX — …`, `tools/build_adr_index.py` выдаёт другой формат | **A** — один генератор (номер из имени файла) в нынешнем трёхколоночном формате, режим `--check` в lint. **B** — оставить. | A |
-| 12 | Runbook blue-green зависит от отсутствующего `scripts/blue_green.sh` | **A** — переписать под фактический способ деплоя и прогнать. **B** — вернуть скрипт. **C** — снять runbook до актуализации. | A |
-| 13 | `FileWatchProcessor` недостижим из YAML: builder-метода нет | **A** — удалить процессор по ADR как неиспользуемый. **B** — добавить builder-метод и тест. | A |
+| 11 | `docs/adr/INDEX.md`: 249 записей против 425 файлов с номерами. `tools/generate_adr_index.py` берёт только файлы с заголовком `# ADR-XXXX — …`; `tools/build_adr_index.py` не видит файлы с суффиксом `a` и выдаёт другой формат | **A** — один генератор (номер из имени файла) в нынешнем трёхколоночном формате, режим `--check` в lint. **B** — оставить. | A |
+| 12 | Runbook blue-green описывает compose-стек; Helm-чарт blue/green не реализует, прогон runbook'а не зафиксирован | **A** — подтвердить, что переключение в проде идёт через `tools/blue_green.sh`, и прогнать runbook. **B** — если прод на Helm — переписать runbook под Helm. **C** — снять runbook до актуализации. | A |
+| 13 | RPA-процессор `FileWatchProcessor` (`rpa/operations/filewatchprocessor.py`) недостижим из YAML: builder-метода нет; одноимённый процессор `engine/processors/file_watch.py` используется через `watch_files()` и не затрагивается | **A** — удалить процессор по ADR как неиспользуемый. **B** — добавить builder-метод и тест. | A |
 | 14 | mkdocs: строгий режим — только флагом команды в CI и Makefile; около 900 страниц вне навигации | **A** — `strict: true` в `mkdocs.yml`, архив объявить `not_in_nav`. **B** — оставить: строгая сборка уже проверяется в job'е. | B |
