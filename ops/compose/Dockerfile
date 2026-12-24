@@ -4,7 +4,7 @@
 # тег `3.14-slim-bookworm` плавает, сборка из разных недель давала разные
 # базовые слои. Digest фиксирует точное содержимое; обновление базового
 # образа = осознанный bump digest (см. docs/roadmap/PROD_READINESS_GAPS.md).
-# Digest актуальлен на 2026-11-18.
+# Digest актуальлен на 2026-12-24.
 FROM python:3.14-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85 AS builder
 
 ENV PYTHONUNBUFFERED=1 \
