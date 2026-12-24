@@ -233,7 +233,12 @@ def annotate_error_responses(schema: dict[str, Any]) -> dict[str, Any]:
                 continue
             if "401" not in responses:
                 responses["401"] = _error_response(
-                    "Отсутствуют или недействительны credentials (auth-guard)."
+                    "Отсутствуют или недействительны credentials (auth-guard)"
+                    + (
+                        ", либо подпись webhook не прошла проверку."
+                        if path.startswith(_WEBHOOK_PATH_PREFIX)
+                        else "."
+                    )
                 )
             if "403" not in responses:
                 responses["403"] = _error_response(
@@ -292,7 +297,7 @@ def apply_security_to_openapi(app: FastAPI) -> None:
     ADR-0423: поверх аннотаций добавляется полнота схемы
     (``openapi_completeness``): ``requestBody`` для мутаций, читающих тело
     вручную, публикация скрытых legacy-алиасов и реальные 4xx отдельных
-    операций (413/415/429).
+    операций (400/404/413/415/429).
 
     Args:
         app: экземпляр FastAPI из :func:`create_app`.

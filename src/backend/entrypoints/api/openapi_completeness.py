@@ -15,7 +15,8 @@
   Streamlit на них опирается. Схема молчала о живом контракте.
 * **Отдельные операции умеют отдавать 4xx, о которых схема молчит:**
   ``413``/``415`` (лимиты загрузки файлов), ``401``/``429``
-  (``LoginStepUpMiddleware`` — step-up-токен и rate-limit).
+  (``LoginStepUpMiddleware`` — step-up-токен и rate-limit), ``400``/``404``
+  (webhook-источник: невалидный JSON, источник не зарегистрирован).
 
 Что делает модуль
 -----------------
@@ -408,7 +409,8 @@ def annotate_operation_errors(schema: dict[str, Any]) -> dict[str, Any]:
 
     Для мутаций под auth-guard'ом 401/403 добавляет
     ``openapi_security.annotate_error_responses``; здесь — только ответы
-    не-auth слоя: лимиты загрузки (413/415) и step-up/rate-limit (401/429).
+    не-auth слоя: лимиты загрузки (413/415), step-up/rate-limit (401/429)
+    и ошибки запроса к webhook-источнику (400/404).
 
     Args:
         schema: OpenAPI-схема.
