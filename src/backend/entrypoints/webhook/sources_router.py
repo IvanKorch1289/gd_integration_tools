@@ -41,7 +41,15 @@ sources_router = APIRouter(prefix="/webhooks/sources", tags=["Webhooks · Source
             "description": "Webhook принят.",
             "content": {
                 "application/json": {
-                    "example": {"status": "accepted", "source_id": "my-source"}
+                    "schema": {
+                        "type": "object",
+                        "required": ["status", "source_id"],
+                        "properties": {
+                            "status": {"type": "string", "const": "accepted"},
+                            "source_id": {"type": "string"},
+                        },
+                    },
+                    "example": {"status": "accepted", "source_id": "my-source"},
                 }
             },
         }
@@ -122,7 +130,9 @@ async def receive_source_webhook(source_id: str, request: Request) -> JSONRespon
             return JSONResponse(
                 status_code=503,
                 content=build_error_envelope(
-                    code="webhook_source_unavailable", detail=message
+                    code="webhook_source_unavailable",
+                    detail=message,
+                    scope=request.scope,
                 ),
             )
         # ConnectorAuthError (PermissionError subclass) from

@@ -18,6 +18,7 @@ from pathlib import Path
 import httpx
 import pytest
 from fastapi import FastAPI
+from starlette.types import Receive, Scope, Send
 
 from src.backend.entrypoints.webhook.sources_router import sources_router
 from src.backend.infrastructure.sources.webhook import WebhookSource
@@ -190,6 +191,30 @@ async def test_source_not_started_returns_503(
     assert body["code"] == "webhook_source_unavailable"
     assert "не запущен" in body["detail"]
     assert body["error_id"]
+
+
+@pytest.mark.asyncio
+async def test_source_503_carries_correlation_ids(
+    app: FastAPI, fresh_registry: SourceRegistry
+) -> None:
+    """Корреляция из scope запроса попадает в конверт 503 — как у middleware."""
+
+    async def stamping_app(scope: Scope, receive: Receive, send: Send) -> None:
+        scope.setdefault("state", {})["correlation_id"] = "corr-503"
+        scope["request_id"] = "req-503"
+        await app(scope, receive, send)
+
+    fresh_registry.register(WebhookSource("idle", path="/idle"))
+
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=stamping_app), base_url="http://test"
+    ) as probe:
+        resp = await probe.post("/webhooks/sources/idle", json={})
+
+    body = resp.json()
+    assert resp.status_code == 503
+    assert body["correlation_id"] == "corr-503"
+    assert body["request_id"] == "req-503"
 
 
 async def _noop() -> None:
