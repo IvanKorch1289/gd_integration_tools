@@ -1675,7 +1675,7 @@ class RouteBuilder:
         password: Union[str, None] = ...,
         allow_insecure_ftp: bool = ...,
     ) -> RouteBuilder:
-        """Загрузить локальный файл на FTP/SFTP-сервер."""
+        """Загрузить локальный файл на FTP-сервер (FTP over TLS; SFTP не поддерживается)."""
         ...
 
     def geo(
@@ -2105,7 +2105,7 @@ class RouteBuilder:
         ...
 
     def markdown_to_html(self, *, preset: Union[str, None] = ...) -> RouteBuilder:
-        """Markdown → HTML (``markdown``; ``preset`` — имя расширения)."""
+        """Markdown → HTML: таблицы и зачёркивания, разметка HTML экранируется."""
         ...
 
     def markitdown_extract(
