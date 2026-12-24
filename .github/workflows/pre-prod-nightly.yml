@@ -5,8 +5,8 @@ name: pre-prod-nightly
 # разработчик вручную (make/docs.mk). ``--dry-run`` не подходит: он лишь
 # печатает список gates, не исполняя их (pre_prod_check.py:846-857), —
 # ночной прогон в этом режиме не даёт сигнала. Поэтому запускаем реальные
-# проверки с ``--skip-optional`` (без внешних сетевых зависимостей:
-# pip-audit vulnerability DB, OWASP ZAP-контейнер); красный ночной run —
+# проверки; зависящие от сети и внешних сервисов (pip-audit vulnerability
+# DB, OWASP ZAP-контейнер) скрипт пропускает сам. Красный ночной run —
 # это сигнал, PR-путь workflow не блокирует.
 
 on:
@@ -51,13 +51,13 @@ jobs:
           --extra workflow --extra dsl-extras-2 --extra mcp
           --extra security
 
-      - name: Run pre-prod-check (skip network-dependent)
-        run: uv run python tools/checks/pre_prod_check.py --skip-optional
+      - name: Run pre-prod-check
+        run: uv run python tools/checks/pre_prod_check.py
 
       - name: Lock — пакеты заявляют поддержку Python интерпретатора
         # uv берёт версию с несовместимым requires-python без предупреждения,
         # если совместимой нет среди кандидатов. Проверка идёт по метаданным
-        # PyPI (сеть), поэтому вне набора --skip-optional предыдущего шага.
+        # PyPI (сеть) — отдельным шагом после pre-prod-check.
         run: uv run python tools/checks/check_lock_python_support.py
 
       - name: Upload report artifact

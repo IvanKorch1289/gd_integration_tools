@@ -851,11 +851,6 @@ def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--skip-optional",
-        action="store_true",
-        help="не выполнять external checks (network/services)",
-    )
-    parser.add_argument(
         "--ratchet",
         action="store_true",
         help="обновить .pre-prod-baseline.json по успешным метрикам",

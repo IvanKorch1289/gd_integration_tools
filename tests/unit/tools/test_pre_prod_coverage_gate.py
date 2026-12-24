@@ -47,3 +47,42 @@ def test_gate_runs_make_target_when_report_exists(
     pre_prod_check._check_coverage()
 
     assert calls == [("coverage", "coverage-gate-fast")]
+
+
+def test_cli_flags_are_declared_and_used() -> None:
+    """Флаги скрипта согласованы с кодом и с тем, как его вызывает CI.
+
+    Флаг, который объявлен, но нигде не читается, обещает то, чего не делает:
+    так работал ``--skip-optional``, передававшийся ночным workflow. Флаг,
+    переданный в CI, но не объявленный парсером, ломает вызов.
+    """
+    import ast
+    import re
+
+    source = Path(pre_prod_check.__file__).read_text(encoding="utf-8")
+    declared: dict[str, str] = {}
+    for node in ast.walk(ast.parse(source)):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+            continue
+        if node.func.attr != "add_argument" or not node.args:
+            continue
+        first = node.args[0]
+        if isinstance(first, ast.Constant) and isinstance(first.value, str):
+            if first.value.startswith("--"):
+                declared[first.value] = first.value[2:].replace("-", "_")
+
+    unused = sorted(
+        flag
+        for flag, dest in declared.items()
+        if not re.search(rf"args\.{dest}\b", source)
+    )
+    assert not unused, f"флаги объявлены, но не читаются: {unused}"
+
+    for workflow in sorted(
+        (pre_prod_check.ROOT / ".github" / "workflows").glob("*.yml")
+    ):
+        for line in workflow.read_text(encoding="utf-8").splitlines():
+            if "pre_prod_check.py" in line and "run:" in line:
+                passed = set(re.findall(r"--[a-z][a-z-]*", line))
+                unknown = sorted(passed - declared.keys())
+                assert not unknown, f"{workflow.name}: необъявленные флаги {unknown}"
