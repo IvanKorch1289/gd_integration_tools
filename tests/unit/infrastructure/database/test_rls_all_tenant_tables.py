@@ -356,4 +356,4 @@ class TestAlembicChain:
         script = ScriptDirectory.from_config(cfg)
 
         heads = script.get_heads()
-        assert heads == ["9a761d1f1695"]
+        assert heads == ["c4f8a2d6b9e1"]

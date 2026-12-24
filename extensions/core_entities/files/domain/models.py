@@ -7,12 +7,11 @@ src/backend/core/domain/models/files.py to this location per
 Backward-compat re-export остаётся в src/backend/core/domain/models/files.py.
 """
 
-from sqlalchemy import UUID, ForeignKey, Integer, String, UniqueConstraint, func
+from sqlalchemy import UUID, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from src.backend.core.api import BaseModel, TenantMixin
 from src.backend.core.domain.models.base import Base
-from src.backend.core.api import BaseModel
-from src.backend.core.api import TenantMixin
 
 __all__ = ("File", "OrderFile")
 
@@ -57,13 +56,12 @@ class OrderFile(Base):
 
     Таблица:
         __table_args__: Комментарий к таблице - "Связь заказов и файлов".
+    Уникальность пары ``(order_id, file_id)`` обеспечивается первичным ключом;
+    отдельное ограничение уникальности дублировало бы его вторым индексом.
     """
 
     __tablename__ = "orderfiles"
-    __table_args__ = (
-        UniqueConstraint("order_id", "file_id", name="uq_order_file"),
-        {"comment": "Связь заказов и файлов"},
-    )
+    __table_args__ = {"comment": "Связь заказов и файлов"}
 
     order_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("orders.id"), primary_key=True
