@@ -32,7 +32,12 @@
 
 ## Текущая фаза
 
-**Release-RC hardening** (2026-12-01): вердикт — `BLOCKED` —
+**Повторная проверка готовности (2026-12-24)**: вердикт, находки семи уровней и
+решения за владельцем — `docs/analysis/2026-12-24-production-readiness-re-check.md`;
+что исполнено с проверки от 2026-12-16 — раздел 3.12
+`docs/analysis/2026-12-16-production-readiness-review.md`.
+
+Предыдущий снимок. **Release-RC hardening** (2026-12-01): вердикт — `BLOCKED` —
 `docs/audit/2026-11-23-release-rc-hardening.md` (раздел 14: локальная финальная
 серия зелёная на срезе `e6fe170d3`, теперь влитом в `master`; CI на этом SHA не существует,
 Sign/Verify/Promote не выполнялись). Вердикт «ГОТОВ К ПРОДУ С ОГОВОРКАМИ»
@@ -69,8 +74,8 @@ Sprint 171+: middleware/RPA/integration audits) — см. git-историю и
 **Sprint 171 (S170+): M6.1 RPA re-review + settings audit (commit 2705bcd).**
 - 5 more DSL: CsvRead, CsvWrite, EmailRead (IMAP), FtpUpload, HttpRequest (httpx)
 - Domain re-review: no duplicates with Camel HTTP / marshal CSV / ScriptRunner
-- Settings: 75 модулей pydantic-settings (≈100 классов) + hot-reload (watchfiles) verified
-- YAML profiles: 5 files (base+dev+dev_light+staging+prod) = 2261 lines (base.yml: 68 top-level keys)
+- Settings: 78 модулей pydantic-settings (≈100 классов) + hot-reload (watchfiles) verified
+- YAML profiles: 6 файлов (base+dev+dev_light+staging+prod+mcp_clients) = 2293 строк (base.yml: 69 top-level keys)
 - Constants: `src/backend/core/config/constants.py` (Constants dataclass + 7 re-exports)
 - Consul: ConsulCertBackend + ConsulConfigSettingsSource (opt-in, file fallback)
 - D-rules D155-D159 (config patterns)
@@ -86,13 +91,13 @@ Sprint 171+: middleware/RPA/integration audits) — см. git-историю и
     Рекомендуется использовать `core.api` напрямую.
 - Per-route policies: `policy_mixin.py` (8 types, already exists)
   - cache/CB/rate_limit/timeout/retry/bulkhead/adaptive_timeout/idempotency
-- Multi-protocol: 17 пакетов entrypoints (REST/SOAP/WSDL/gRPC/GraphQL/AsyncAPI/WS/SSE/MCP/MQTT/HTTP3/CDC/email/filewatcher/scheduler); статусы — `docs/analysis/2026-12-01-project-review.md`, 3.3
+- Multi-protocol: 17 пакетов entrypoints (api/REST, soap, graphql, grpc, asyncapi, websocket, sse, mcp, mqtt, http3, cdc, email, filewatcher, scheduler, stream, webhook, express); статусы — `docs/analysis/2026-12-01-project-review.md`, 3.3
 - Entity CRUD: 5 methods (entity_create/get/update/list/delete)
 - Call types: 6 (sync/async/deferred/background/distributed/multithreaded)
 - Directory scan DSL: `DirectoryScanProcessor` (D166) — recursive + filters
-- AI Agent Guide: `docs/ai/AGENT_GUIDE.md` (8 sections, 503 LOC)
+- AI Agent Guide: `docs/ai/AGENT_GUIDE.md` (8 sections)
   - policies/masking/workflow/prompts/memory/RLM/decision matrix/testing
-- Integration Layer Guide: `docs/integration/INTEGRATION_GUIDE.md` (193 LOC)
+- Integration Layer Guide: `docs/integration/INTEGRATION_GUIDE.md`
 - D-rules D160-D166 (integration patterns)
 - См. `docs/integration/INTEGRATION_GUIDE.md` + `docs/ai/AGENT_GUIDE.md`
 
