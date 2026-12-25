@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+from typing import Final
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -23,6 +24,10 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 # data_masking, response_cache, etc.). For these, compression is
 # skipped — downstream handlers pass through unchanged.
 EXCLUDED_PATH_PREFIXES: tuple[str, ...] = ("/docs", "/redoc", "/metrics")
+
+#: Начиная с этого размера тела (байт) сжатие выносится в пул потоков:
+#: синхронный gzip крупного тела блокирует event loop.
+_EXECUTOR_MIN_SIZE: Final[int] = 1024
 
 
 class GZipCompressionExcludingMiddleware:
@@ -118,54 +123,21 @@ class GZipCompressionExcludingMiddleware:
         async def send_with_compression(message: Message) -> None:
             nonlocal original_start, passthrough
             if message["type"] == "http.response.start":
-                # Buffer start, wait for body.
                 original_start = message
-                # PERF-6.6 P9: skip gzip если response уже compressed (brotli)
-                # или имеет cache-control no-transform. Avoids double-compression
-                # cost (gzip re-compressing brotli stream) + potential issues.
-                #
-                # P0 (аудит 2026-10-06): раньше здесь ставился только флаг
-                # ``started = True``, а сам ``http.response.start`` НЕ
-                # отправлялся. Тело при этом пробрасывалось как есть. Результат
-                # — ответ без start-сообщения: нарушение ASGI-контракта
-                # (сервер обязан слать start до body), из-за которого uvicorn
-                # рвал соединение без ответа. Ветка достигалась, когда ниже по
-                # цепочке ответ уже был закодирован (например, включён brotli).
-                # Теперь original start уходит немедленно, а флаг означает
-                # «сжатие не применяем».
-                _has_encoding = any(
-                    h[0].lower() == b"content-encoding"
-                    for h in message.get("headers", [])
-                )
-                if _has_encoding:
-                    await send(message)  # Pass start through untouched
-                    passthrough = True  # Skip compression path entirely
+                # Ответ, уже закодированный ниже по цепочке (например,
+                # brotli), не сжимается повторно: его start уходит немедленно.
+                if _has_content_encoding(message):
+                    await send(message)
+                    passthrough = True
             elif message["type"] == "http.response.body":
                 if passthrough:
-                    # Ответ уже уходит клиенту как есть — тело не трогаем.
                     await send(message)
-                    return
-                if message.get("more_body", False):
+                elif message.get("more_body", False):
                     # Потоковый ответ: сжатие отключается (см. docstring).
-                    # Накопленные ранее чанки (если приложение нарушило
-                    # порядок сообщений) уходят перед текущим — порядок
-                    # байт сохраняется.
                     passthrough = True
-                    if original_start is not None:
-                        await send(original_start)
-                    for buffered in body_chunks:
-                        await send(
-                            {
-                                "type": "http.response.body",
-                                "body": buffered,
-                                "more_body": True,
-                            }
-                        )
-                    body_chunks.clear()
-                    await send(message)
-                    return
-                # Обычный ответ — копим тело целиком.
-                body_chunks.append(message.get("body", b""))
+                    await _flush_streaming(send, original_start, body_chunks, message)
+                else:
+                    body_chunks.append(message.get("body", b""))
             else:
                 # Other message types — pass through.
                 await send(message)
@@ -173,72 +145,129 @@ class GZipCompressionExcludingMiddleware:
         await self.app(scope, receive, send_with_compression)
 
         # Downstream завершился — всё тело известно, можно решать.
+        # Ответ уже отправлен (потоковый / уже закодированный) либо downstream
+        # не отправил start — отправлять нечего.
         if passthrough or original_start is None:
-            # Ответ уже отправлен (потоковый / уже закодированный) либо
-            # downstream не отправил start — отправлять нечего.
             return
 
         body_data = b"".join(body_chunks)
-        if len(body_data) >= self.minimum_size:
-            # PERF-6.6 P33: gzip.compress sync → run_in_executor.
-            # Для bodies > 100KB sync gzip блокирует event loop
-            # 1-5ms — с ExecutorThread pool это offloaded.
-            # Малые bodies (< 1KB) остаются sync — overhead.
-            if len(body_data) >= 1024:
-                loop = asyncio.get_running_loop()
-                compressed = await loop.run_in_executor(
-                    None, gzip.compress, body_data, self.compresslevel
-                )
-            else:
-                compressed = gzip.compress(body_data, compresslevel=self.compresslevel)
-            # Update headers: Content-Encoding, Content-Length.
-            from starlette.datastructures import MutableHeaders
-
-            headers = MutableHeaders(raw=original_start.get("headers", []))
-            headers["Content-Encoding"] = "gzip"
-            headers["Content-Length"] = str(len(compressed))
-            headers.add_vary_header("Accept-Encoding")
-            new_start = dict(original_start)
-            # ASGI requires (bytes, bytes) header pairs, but
-            # MutableHeaders.items() yields (str, str). Sending
-            # the str form makes uvicorn raise
-            # "TypeError: cannot use a bytes pattern on a
-            # string-like object" and drop the connection
-            # without any response.
-            #
-            # Found on the live service: GET /openapi.json with
-            # `Accept-Encoding: gzip` — i.e. what every browser
-            # sends — returned an empty response (HTTP 000,
-            # 0 bytes) for a 494 KB body, while the same request
-            # without gzip returned 200. Any response body over
-            # minimum_size was affected.
-            new_start["headers"] = [
-                (
-                    k.encode("latin-1") if isinstance(k, str) else k,
-                    v.encode("latin-1") if isinstance(v, str) else v,
-                )
-                for k, v in headers.items()
-            ]
-            await send(new_start)
-            await send(
-                {"type": "http.response.body", "body": compressed, "more_body": False}
-            )
+        if len(body_data) < self.minimum_size:
+            await _send_uncompressed(send, original_start, body_chunks)
             return
 
-        # Body too small — send uncompressed.
-        # Раньше здесь уходил ТОЛЬКО последний message: накопленные
-        # промежуточные чанки терялись, клиент получал (часто пустое) тело.
-        # Отправляем накопленное тело целиком, сохраняя порядок чанков.
-        await send(original_start)
-        if not body_chunks:
-            await send({"type": "http.response.body", "body": b"", "more_body": False})
-            return
-        last_index = len(body_chunks) - 1
-        for index, chunk in enumerate(body_chunks):
-            await send(
-                {
-                    "type": "http.response.body",
-                    "body": chunk,
-                    "more_body": index < last_index,
-                }
-            )
+        compressed = await self._compress_body(body_data)
+        await send(_gzip_start(original_start, compressed))
+        await send(
+            {"type": "http.response.body", "body": compressed, "more_body": False}
+        )
+
+    async def _compress_body(self, body: bytes) -> bytes:
+        """Сжимает тело gzip; крупные тела — в пуле потоков, без блокировки event loop.
+
+        Args:
+            body: Полное тело ответа.
+
+        Returns:
+            Сжатые байты.
+
+        """
+        if len(body) < _EXECUTOR_MIN_SIZE:
+            return gzip.compress(body, compresslevel=self.compresslevel)
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(None, gzip.compress, body, self.compresslevel)
+
+
+def _has_content_encoding(start: Message) -> bool:
+    """Есть ли в ``http.response.start`` заголовок ``Content-Encoding``."""
+    return any(
+        name.lower() == b"content-encoding" for name, _ in start.get("headers", [])
+    )
+
+
+async def _flush_streaming(
+    send: Send, start: Message | None, buffered: list[bytes], current: Message
+) -> None:
+    """Переключает ответ на передачу «как есть» на первом потоковом сообщении.
+
+    ``start`` уходит без добавленных ``content-encoding``/``content-length``.
+    Накопленные ранее чанки (если приложение нарушило порядок сообщений)
+    уходят перед текущим — порядок байт сохраняется.
+
+    Args:
+        send: ASGI send callable.
+        start: Сохранённое сообщение ``http.response.start`` (или ``None``).
+        buffered: Накопленные к этому моменту чанки; очищается.
+        current: Первое сообщение тела с ``more_body=True``.
+
+    """
+    if start is not None:
+        await send(start)
+    for chunk in buffered:
+        await send({"type": "http.response.body", "body": chunk, "more_body": True})
+    buffered.clear()
+    await send(current)
+
+
+async def _send_uncompressed(send: Send, start: Message, chunks: list[bytes]) -> None:
+    """Отправляет ответ несжатым — всеми накопленными чанками по порядку.
+
+    Отправка только последнего сообщения теряла промежуточные чанки: клиент
+    получал (часто пустое) тело.
+
+    Args:
+        send: ASGI send callable.
+        start: Сохранённое сообщение ``http.response.start``.
+        chunks: Чанки тела; пустой список — тело не было прислано.
+
+    """
+    await send(start)
+    if not chunks:
+        await send({"type": "http.response.body", "body": b"", "more_body": False})
+        return
+    last_index = len(chunks) - 1
+    for index, chunk in enumerate(chunks):
+        await send(
+            {
+                "type": "http.response.body",
+                "body": chunk,
+                "more_body": index < last_index,
+            }
+        )
+
+
+def _gzip_start(start: Message, compressed: bytes) -> Message:
+    """``http.response.start`` сжатого ответа: ``Content-Encoding`` и новая длина.
+
+    Args:
+        start: Исходное сообщение ``http.response.start``.
+        compressed: Сжатое тело (задаёт ``Content-Length``).
+
+    Returns:
+        Копия ``start`` с обновлёнными заголовками.
+
+    """
+    from starlette.datastructures import MutableHeaders
+
+    headers = MutableHeaders(raw=start.get("headers", []))
+    headers["Content-Encoding"] = "gzip"
+    headers["Content-Length"] = str(len(compressed))
+    headers.add_vary_header("Accept-Encoding")
+    new_start = dict(start)
+    # ASGI requires (bytes, bytes) header pairs, but
+    # MutableHeaders.items() yields (str, str). Sending
+    # the str form makes uvicorn raise
+    # "TypeError: cannot use a bytes pattern on a
+    # string-like object" and drop the connection
+    # without any response.
+    #
+    # Found on the live service: GET /openapi.json with
+    # `Accept-Encoding: gzip` — i.e. what every browser
+    # sends — returned an empty response (HTTP 000,
+    # 0 bytes) for a 494 KB body, while the same request
+    # without gzip returned 200. Any response body over
+    # minimum_size was affected.
+    new_start["headers"] = [
+        (name.encode("latin-1"), value.encode("latin-1"))
+        for name, value in headers.items()
+    ]
+    return new_start
