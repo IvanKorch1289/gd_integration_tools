@@ -17,9 +17,6 @@ from src.backend.dsl.yaml_loader.resolve import _resolve_include_extends
 
 logger = get_logger(__name__)
 
-# Sentinel for "not set" to distinguish from None
-_MISSING = object()
-
 
 def load_pipeline_from_yaml(
     yaml_str: str, base_path: Path | None = None, *, default_route_id: str | None = None

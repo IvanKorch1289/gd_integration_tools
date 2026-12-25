@@ -16,9 +16,6 @@ from src.backend.dsl.engine.pipeline import Pipeline, ResponseBinding
 from src.backend.dsl.engine.processors.base import BaseProcessor
 from src.backend.dsl.yaml_loader.control_flow import _materialize_control_flow_params
 
-# Sentinel for "not set" to distinguish from None
-_MISSING = object()
-
 # Аннотации builder'а, по которым определяется «вложенный список
 # процессоров». Модули builder'а используют ``from __future__ import
 # annotations`` → аннотации приходят строками, поэтому матчим по тексту.
