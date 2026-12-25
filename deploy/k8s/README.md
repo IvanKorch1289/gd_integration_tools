@@ -128,7 +128,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 
 | Ключ | По умолчанию | Действие |
 |---|---|---|
-| `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`. | Профиль `dev` задаёт `ssl_mode: prefer` — на базе без SSL старт падает, нужен `DB_SSL_MODE=disable` (по исполнению 2026-12-24, F-01).
+| `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`; для `dev` на базе без SSL нужен `DB_SSL_MODE=disable` (F-01). |
 | `namespace.create` | `false` | `true` — чарт рендерит Namespace с PodSecurity restricted (с оговоркой выше). |
 | `networkPolicy.enabled` | `true` | Политика для подов приложения и воркера. |
 | `networkPolicy.egressPorts` | 587, 3000, 3310, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8181, 8200, 9000, 27017 | TCP-порты инфраструктуры в любом namespace — все включённые бэкенды профиля (проверяет тест против YAML-профиля). Список заменяется целиком. |

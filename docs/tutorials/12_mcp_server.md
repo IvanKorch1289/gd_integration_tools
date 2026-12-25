@@ -103,7 +103,8 @@ smcp tools call system_health
 
 > **Статус по исполнению (2026-12-24).** HTTP-транспорт MCP по умолчанию
 > выключен (`/mcp` → 404); при включении `MCP_HTTP_ENABLED=true` инициализация
-> сессии отвечает 500 — команды выше не выполняются (F-09).
+> сессии по `/mcp` отвечает 500 — вызовы через HTTP-транспорт приложения не
+> выполняются (F-09).
 
 ## Feature flags
 
@@ -114,7 +115,7 @@ smcp tools call system_health
 | `mcp_http_enabled` | `False` | HTTP transport; включается переменной окружения `MCP_HTTP_ENABLED=true` |
 | `mcp_stdio_enabled` | `True` | STDIO transport |
 
-Настройки — `src/backend/core/config/ai_2026.py::mcp_settings`.
+Настройки — `src/backend/core/config/ai_stack.py::mcp_settings`.
 
 ## Тестирование
 

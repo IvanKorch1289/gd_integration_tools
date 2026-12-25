@@ -65,7 +65,7 @@ route = (
 | filewatcher | `entrypoints/filewatcher/` | FS events |
 | scheduler | `entrypoints/scheduler/` | Cron jobs |
 
-Статус по исполнению (2026-12-24, [строгая оценка](../docs/analysis/2026-12-24-functional-readiness.md)): gRPC не проходит
+Статус по исполнению (2026-12-24, [строгая оценка](../analysis/2026-12-24-functional-readiness.md)): gRPC не проходит
 аутентификацию ни с одним ключом (F-08), MCP выключен и при включении отвечает
 500 (F-09), WebSocket не принимает ключ API (F-12).
 
