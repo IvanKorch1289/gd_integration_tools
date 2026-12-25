@@ -247,6 +247,24 @@ def test_build_execution_service_returns_provider_result(
     assert _build_execution_service() is sentinel
 
 
+@pytest.mark.asyncio
+async def test_run_without_execution_service_uses_provider(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Без инъекции ``execution_service`` служба берётся у DI-провайдера."""
+    svc = _exec_ok()
+    fake_module = MagicMock()
+    fake_module.get_notebook_execution_service_provider.return_value = svc
+    monkeypatch.setitem(
+        sys.modules, "src.backend.core.di.providers.jupyter", fake_module
+    )
+    registry = NotebookRegistry()
+    registry.register(NotebookSpec(name=NAME, path=f"{NAME}.ipynb"))
+    result = await run_hub_notebook(notebook_name=NAME, registry=registry)
+    assert result.notebook_path == f"{NAME}.ipynb"
+    assert svc.execute.await_count == 1
+
+
 # ── audit emit failure (206-219) + temp cleanup (273-276) ───────────
 
 
