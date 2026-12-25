@@ -1004,10 +1004,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#processors-18-categories" class="md-nav__link">
+  <a href="#processors" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Processors (18 categories)
+        Processors
       
     </span>
   </a>
@@ -1482,10 +1482,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#processors-18-categories" class="md-nav__link">
+  <a href="#processors" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Processors (18 categories)
+        Processors
       
     </span>
   </a>
@@ -1547,21 +1547,19 @@
 <h2 id="_1">Архитектура<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/backend/dsl/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── builders/          # Fluent API (RouteBuilder, WorkflowBuilder)
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── base.py        # миксины шагов (MRO ~80 классов)
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   └── *.py           # agent_dsl, data_store, template_engine, etc.
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── base/          # базовые миксины шагов
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   └── */             # ai_rpa, eip, transport, sources_mixin, integration_core, agent_dsl
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── engine/            # Runtime
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── exchange.py    # Message envelope
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── context.py     # Execution context
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── processors/    # 25 категорий (agent_dsl, ai, eip, entity, rpa, …)
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── versioning.py
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── trace_storage.py
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── versioning.py
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── trace_storage.py
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── processors/    # процессоры шагов (agent_dsl, ai, eip, entity, rpa, db, …)
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── yaml_loader/       # YAML DSL parser
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   ├── loaders.py
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── resolve.py
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── build.py
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── validate.py
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├── commands/          # Setup CLI
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>└── processors/        # Specific processors
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   └── build.py
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>└── commands/          # Setup CLI
 </span></code></pre></div>
 <h2 id="builders-fluent-api">Builders (fluent API)<a class="headerlink" href="#builders-fluent-api" title="Permanent link">&para;</a></h2>
 <table>
@@ -1590,7 +1588,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="processors-18-categories">Processors (18 categories)<a class="headerlink" href="#processors-18-categories" title="Permanent link">&para;</a></h2>
+<h2 id="processors">Processors<a class="headerlink" href="#processors" title="Permanent link">&para;</a></h2>
+<p>Полный перечень шагов — <code>src/backend/dsl/builders/step_catalog.py</code>; ниже — основные группы.</p>
 <table>
 <thead>
 <tr>
@@ -1618,12 +1617,12 @@
 <tr>
 <td><code>ai</code></td>
 <td>LLM, RAG, RLM</td>
-<td><code>route.invoke_llm()</code>, <code>route.rag_query()</code></td>
+<td><code>route.call_llm()</code>, <code>route.rag_query()</code></td>
 </tr>
 <tr>
 <td><code>data_query</code></td>
 <td>SQL queries</td>
-<td><code>route.from_db()</code></td>
+<td><code>route.db_query()</code>, <code>route.db_query_external()</code></td>
 </tr>
 <tr>
 <td><code>data_store</code></td>
@@ -1696,13 +1695,13 @@
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">)</span>
 </span></code></pre></div>
 <blockquote>
-<p><strong>Cycle 169 (DSL_AUDIT_CACHE_LOGGING_2026-10-20):</strong></p>
+<p><strong>Кэш, логирование и аудит:</strong></p>
 <ul>
 <li><code>.cache(key_fn, ttl=60)</code> → :class:<code>CacheProcessor</code>
   (<code>dsl/engine/processors/ai/cache_processor.py</code>) — Redis-backed с TTL.
-  ⚠️ НЕ оборачивается в <code>TenantCacheBackend</code> (cycle 170+ TODO); для
+  ⚠️ НЕ оборачивается в <code>TenantCacheBackend</code> (пока); для
   multi-tenant deployment используйте собственную key_fn с tenant-prefix.</li>
-<li><code>.log(level, message="...")</code> (cycle 169) — поддерживает
+<li><code>.log(level, message="...")</code> — поддерживает
   <code>${body.x}</code> / <code>${properties.foo}</code> / <code>${result.bar}</code> / <code>${header.X-Foo}</code>
   интерполяцию через <code>_resolve</code> helper.</li>
 <li><code>.audit(action, metadata_from=...)</code> → :class:<code>AuditProcessor</code> —
@@ -1713,7 +1712,8 @@
 </ul>
 </blockquote>
 <h2 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
-<p>Pydantic-based через <code>BaseProcessor.to_spec()</code>. All processors implement <code>to_spec()</code> per S164 W22 contract.</p>
+<p>Pydantic-based. <code>to_spec()</code> объявлен у всех процессоров; часть наследует заглушку,
+возвращающую <code>None</code>, — round-trip в YAML для них недоступен.</p>
 <h2 id="_3">См. также<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../adr/">ADRs</a> — Architecture decisions</li>

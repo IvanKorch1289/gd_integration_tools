@@ -4555,6 +4555,116 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Зависимости: уязвимые пакеты обновлены, исключения аудита обоснованы (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hmac-seq-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка HMAC-цепочки аудита читается окнами по seq (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2026-12-24_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Распределённый лок закрыт по умолчанию (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openapi-webhook-400-404-401-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenAPI: webhook-источник объявляет 400, 404, 401 (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-pip-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime-образ без системного pip (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temporal-sdk-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реплей Temporal: тесты включены, заглушка повторяет отказы SDK (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alembic-check-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Целевые метаданные миграций полны; alembic check блокирует (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markdown_to_html-markdown-it-py-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        markdown_to_html переведён на markdown-it-py; дубль конвертеров удалён (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2026-12-24_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Лидер планировщика удерживает лок циклом; инстансы без лока повторяют захват (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routebuilder-dsl-runbook-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Документация: туториал RouteBuilder и обзор DSL переписаны по сигнатурам; runbook'и помечены (2026-12-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -13042,6 +13152,284 @@ MAJOR — тело 503 роутера источников (пункт 2 выш�
 падал с <code>None == 'corr-503'</code>); успешный ответ 200 получил явную схему.
 Без правок: операция <code>POST /webhooks/sources/{source_id}</code> не объявляет
 собственные 400/404 — существовало до ветки, кандидат на отдельную находку.</p>
+<h3 id="2026-12-24">Зависимости: уязвимые пакеты обновлены, исключения аудита обоснованы (2026-12-24)<a class="headerlink" href="#2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/vulnerable-deps</code>: <code>f72220f73</code>, <code>d39b84b1e</code>, <code>e5110fcd3</code>,
+<code>b48d29380</code>, <code>9ce94b0d7</code>, <code>874d0281f</code>, <code>de737a191</code>, <code>cf566cb35</code>.
+CI-5 и CI-7 (Python-часть), ADR-0460.</p>
+<p><strong>Правки.</strong> <code>zeep</code> 4.3.3 → 5.0.0 (XML Signature Wrapping в WS-Security),
+<code>mlflow</code> 3.17.2 → 3.19.0, <code>wcmatch</code> 11.0.1 → 13.0.2 (исправленные версии
+в <code>uv.lock</code>); digest базового образа <code>python:3.14-slim-bookworm</code> обновлён
+(закрывает исправимые HIGH в ОС). Исключения аудита приведены к форме «ID —
+пакет — причина — дата ревью»: <code>.security/pip-audit-allowlist.txt</code> — 7 активных
+записей (<code>pillow</code>, <code>transformers</code>, <code>virtualenv</code>; число закреплено в
+константе теста <code>tests/tools/test_pip_audit_gate_allowlist.py</code>),
+<code>.security/uv-audit-allowlist.txt</code> — 62 advisory-ID в 690 пакетах, снят дубль.</p>
+<p><strong>Доказательство.</strong> <code>uv audit</code> по lock: новых advisory вне allowlist — 0; гейт
+<code>uv audit</code> в <code>security.yml</code> fail-closed на новые ID. Локальный скан образа
+Trivy в режиме CI (<code>--scanners vuln --severity HIGH,CRITICAL --ignore-unfixed
+--exit-code 1</code>) — без находок. <code>uv sync --frozen --inexact</code> в основном дереве
+меняет только <code>zeep</code>.</p>
+<p><strong>Не проверено.</strong> <code>check_lock_python_support</code> локально; CI на новых коммитах.</p>
+<h3 id="hmac-seq-2026-12-24">Проверка HMAC-цепочки аудита читается окнами по seq (2026-12-24)<a class="headerlink" href="#hmac-seq-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/audit-verify-windows</code>: <code>3d5f5f8bd</code>, <code>92b97adac</code>,
+<code>ef519bacd</code>, <code>3e3ba639e</code>. Решение 21 по варианту A; ADR-0459 дополнен.</p>
+<p><strong>Правка.</strong> <code>ImmutableAuditStore.verify()</code> больше не читает диапазон одним
+запросом и не держит строки в памяти: диапазон разбивается на окна по <code>seq</code>,
+после каждого окно закрывается чтением границ следующего — «общий снимок»
+диапазона не строится, память ограничена размером окна. HMAC по-прежнему
+считается синхронно внутри окна.</p>
+<p><strong>Доказательство.</strong> <code>tests/unit/infrastructure/observability/test_immutable_audit_verify.py</code>
+— добавлен <code>test_verify_chain_of_exactly_one_batch_reads_single_window</code>:
+цепочка длиной ровно в пачку читается одним окном (преждевременный выход после
+первой пачки давал бы ложный «перерыв»); 11 passed. На коде до правки тест падал.</p>
+<p><strong>Предел.</strong> Синхронный HMAC внутри окна блокирует event loop пропорционально
+окну; размер окна — единственный регулятор.</p>
+<h3 id="2026-12-24_1">Распределённый лок закрыт по умолчанию (2026-12-24)<a class="headerlink" href="#2026-12-24_1" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/redis-lock-fail-closed</code>: <code>f29d6022d</code>, <code>6eb0cc16f</code>,
+<code>de002c96a</code>, <code>76359a81a</code>, <code>cde335c29</code>, <code>4db26fa73</code>, <code>526ea1abd</code>,
+<code>070c9aadf</code>. CI-16, решение 17 по варианту A; ADR-0461.</p>
+<p><strong>Что оказалось на самом деле.</strong> <code>RedisLock.acquire()</code> при недоступном Redis
+вёл себя по-разному: отказ соединения — исключение; зависание <code>ping</code> дольше
+2 с и отсутствие пакета <code>redis</code> — метод возвращал <code>True</code> («лок захвачен»).
+Последствия: все инстансы считали себя лидером планировщика; миграции шли без
+лока. Для миграций фактическое поведение было fail-closed (исключение), но
+комментарий в коде обещал fail-open.</p>
+<p><strong>Правки.</strong> <code>acquire()</code> ловит любую ошибку Redis и возвращает <code>False</code>;
+таймаут клиента 2 с; <code>extend()</code> различает потерю владельца (<code>False</code>) и ошибку
+Redis; <code>acquire_lock</code> удалён. <code>migrations/env.py</code> завершается ошибкой
+«Migration lock not acquired» — fallback и логгер убраны. Heartbeat лидера
+планировщика при потере владения останавливал планировщик; процессор
+<code>redis_lock</code> называет причиной «лок не захвачен». Тесты выбора лидера
+переписаны по контракту, шесть <code>xfail</code> сняты (TD-0247).</p>
+<p><strong>Доказательство.</strong> На коде до правки: заглушенный <code>ping</code> с зависанием дольше
+2 с — <code>acquire()</code> даёт <code>True</code>; после — <code>False</code> за время не больше таймаута
+клиента. <code>test_redis_lock.py</code> 10 passed, <code>test_scheduler_leader_election.py</code>
+и <code>test_scheduler_heartbeat.py</code> — зелёные; <code>alembic upgrade head</code> на
+PostgreSQL с Redis — exit 0, без Redis — exit 1 с названной причиной.
+Интеграционные тесты с миграциями без Redis пропускаются по этой причине.</p>
+<p><strong>Ревью: MAJOR = 0.</strong> Простое следствие — после потери лока ни один инстанс не
+претендовал на лидерство; закрыто веткой лидера планировщика (ADR-0465, ниже).</p>
+<h3 id="openapi-webhook-400-404-401-2026-12-24">OpenAPI: webhook-источник объявляет 400, 404, 401 (2026-12-24)<a class="headerlink" href="#openapi-webhook-400-404-401-2026-12-24" title="Permanent link">&para;</a></h3>
+<p><code>e01a6b7e7</code>, <code>0dd0575b1</code>, <code>ec3b203cc</code>. Мелочь из плана от 2026-12-16.</p>
+<p><code>POST /webhooks/sources/{source_id}</code> объявляет собственные ответы 400 и 404
+(<code>openapi_completeness.py</code>: <code>_OPERATION_ERRORS</code> и
+<code>_HANDLER_ERROR_CODES</code>); 401 для путей под <code>/webhooks/</code> описаны в
+<code>openapi_security.py</code>; отказы 401 роутера источников возвращаются общим
+конвертом ошибок (<code>webhook_verification_failed</code>, <code>webhook_unauthorized</code>) с
+идентификаторами корреляции. <code>test_webhook_router.py</code> — добавлен тест на
+отказ по capability; <code>test_openapi_completeness.py</code> — 15 passed.</p>
+<h3 id="runtime-pip-2026-12-24">Runtime-образ без системного pip (2026-12-24)<a class="headerlink" href="#runtime-pip-2026-12-24" title="Permanent link">&para;</a></h3>
+<p><code>17c51a5d0</code>, <code>cb4e4b3c5</code>. CI-7 (остаток), ADR-0462.</p>
+<p><strong>Что оказалось на самом деле.</strong> Находка Trivy <code>setuptools 70.3.0</code> шла не из
+<code>setup.py</code> в <code>src</code>, а из SBOM самого <code>pip</code> 26.3 (vendored
+<code>pip/_vendor/bom.cdx.json</code>): сканер разбирает SBOM pip как отдельный
+компонент. В runtime-образе pip не нужен — пакетами управляет <code>uv</code> на стадии
+сборки.</p>
+<p><strong>Правка.</strong> В runtime-стадии <code>RUN python -m pip uninstall -y pip</code>;
+<code>tests/unit/deploy/test_ops_compose_integrity.py::test_system_pip_removed_from_runtime_image</code>.</p>
+<p><strong>Доказательство.</strong> Скан образа из master в режиме CI — Clean (rc=0); без
+<code>--ignore-unfixed</code> — 100 находок ОС, все без исправления, и одна Python
+(<code>setuptools 70.3.0</code>). В runtime нет ни pip, ни uv: шаг DSL, которому нужен
+pip, падает с явной ошибкой, а не пропускается молча.</p>
+<p><strong>Не покрыто.</strong> <code>deploy/windows-worker/Dockerfile.windows</code> оставляет pip и
+setuptools и не сканируется в CI.</p>
+<h3 id="temporal-sdk-2026-12-24">Реплей Temporal: тесты включены, заглушка повторяет отказы SDK (2026-12-24)<a class="headerlink" href="#temporal-sdk-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/temporal-replay-tests</code>: <code>9b7291907</code>, <code>7f39dfaee</code>. CI-18,
+решение 15 по варианту A.</p>
+<p><strong>Правки.</strong> Четыре replay-теста <code>test_replay_registry_cycle33.py</code> были на
+<code>skip</code> с причиной «temporalio&gt;=1.30 API drift»: заглушка <code>Replayer</code> ждала
+имя типа в <code>history.workflow_id</code> и передавала в <code>Replayer</code> строку вместо
+класса. Заглушка читает тип из первого события истории
+(<code>events[0].workflow_execution_started_event_attributes.workflow_type.name</code>),
+история собирается в protobuf-JSON (camelCase), <code>NondeterminismError</code>
+бросается, когда типа нет среди переданных классов. <code>skip</code> снят;
+<code>test_replay_does_not_use_str_cast</code> удалён как строго более слабый.</p>
+<p><strong>Проверено исполнением на реальном SDK 1.38.0.</strong> Для типа, которого нет среди
+переданных классов, <code>Replayer.replay_workflow</code> бросает <code>RuntimeError</code> из
+failed activation («Workflow class X is not registered on this worker»), а не
+<code>NondeterminismError</code> — он означает расхождение команд зарегистрированного
+workflow. Заглушка и тест приведены к этому поведению; добавлен тест на пустой
+набор классов (<code>ValueError</code> в конструкторе). В docstring
+<code>TemporalWorkflowBackend.replay</code> исправлено имя исключения
+(<code>WorkflowNonDeterminismError</code> в SDK нет).</p>
+<p><strong>Наблюдение.</strong> На обрезанной истории (только событие старта, без
+workflow-task событий) реальный <code>replay_workflow</code> не завершился за 40 с, и
+<code>asyncio.wait_for</code> не сработал — блокируется event loop. Таймаута вокруг
+вызова в репозитории нет — вынесено в повторный анализ (R-4).</p>
+<h3 id="alembic-check-2026-12-24">Целевые метаданные миграций полны; alembic check блокирует (2026-12-24)<a class="headerlink" href="#alembic-check-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/migrations-target-metadata</code>: <code>97358816a</code>, <code>140601caf</code>,
+<code>945e5e361</code>, <code>76cf435d8</code>, <code>02e9441e6</code>, <code>d65339496</code>, <code>9caadeead</code>,
+<code>aa3f00a68</code>, <code>a8c3a3999</code>, <code>22ab57b25</code>. Решения 19 и 20 по варианту A;
+ADR-0463.</p>
+<p><strong>Что оказалось на самом деле.</strong> <code>alembic check</code> на схеме, собранной
+миграциями, предлагал 23 операции «удалить»: пять таблиц и 18 индексов не были
+описаны в целевых метаданных. <code>RuleEngineRulesetORM</code> жил в отдельном
+<code>DeclarativeBase</code> «чтобы не подключить Continuum», хотя Continuum
+версионирует только модели с <code>__versioned__</code>. Список метаданных вместо одного
+<code>MetaData</code> ломал имена ограничений в таблицах миграций
+(<code>alembic/operations/schemaobj.py</code> копирует <code>naming_convention</code> только из
+одного <code>MetaData</code>).</p>
+<p><strong>Правки.</strong> <code>core/domain/models/raw_sql_tables.py</code> описывает
+<code>audit_log_immutable</code>, <code>dlq_inbox</code>, <code>streaming_watermarks</code>;
+<code>RuleEngineRulesetORM</code> наследует общий <code>Base</code>; <code>load_target_metadata()</code>
+возвращает один <code>MetaData</code> и явно загружает модели ядра
+(<code>_load_core_models</code>); миграция <code>c4f8a2d6b9e1</code> снимает <code>uq_order_file</code> и
+задаёт комментарий <code>workflow_state</code>; <code>alembic check</code> — блокирующий
+интеграционный тест (маркер <code>postgres</code>).</p>
+<p><strong>Две регрессии, найденные до слияния.</strong></p>
+<ol>
+<li>Таблицы без ORM имеют <code>tenant_id</code>, и tenant-guard собирает tenant-таблицы
+   динамически: с появлением описаний <code>audit_log_immutable</code> и <code>dlq_inbox</code>
+   raw-SQL guard начал отклонять запись DLQ, append и verify аудита (они идут
+   raw SQL через ORM-сессию). Юнит-тесты писателей работают на фейковых
+   сессиях и этого не видели. Воспроизведено исполнением <code>guard_raw_sql</code> на
+   ветке и на master. Исправление: <code>NON_ISOLATED_TABLES</code> в
+   <code>core/tenancy/tenant_tables.py</code>; тест падает при снятии исключения.</li>
+<li><code>workflow_state</code> — не таблица без ORM: модель <code>WorkflowState</code> объявлена в
+   <code>infrastructure/workflow/saga_state.py</code>, но её модуль не загружался при
+   сборке метаданных. Второе описание таблицы на том же <code>MetaData</code> ломало
+   импорт модели («Table 'workflow_state' is already defined») — поймала полная
+   серия (две группы). Исправление: описание снято, модель загружается явно.</li>
+</ol>
+<p><strong>Уточнение по <code>uq_order_file</code> (ревью: MAJOR = 1, снят проверкой).</strong> DDL
+корневой миграции объявляет <code>PRIMARY KEY (order_id, file_id)</code> и <code>CONSTRAINT
+uq_order_file UNIQUE (order_id, file_id)</code> в одном <code>CREATE TABLE</code>. На
+PostgreSQL 16.15 остаётся одна запись ограничения — <code>pk_orderfiles</code>; отдельный
+<code>ALTER TABLE … ADD CONSTRAINT … UNIQUE</code> создаёт вторую с собственным
+индексом — её и добавляла <code>9a761d1f1695</code>. Формулировка «PostgreSQL не
+сохраняет inline-уникальность» в предыдущей записи журнала неточна: не
+сохраняется вторая запись ограничения.</p>
+<p><strong>Доказательство.</strong> Свежая PostgreSQL (контейнер): <code>alembic upgrade head</code> →
+<code>alembic check</code> — «No new upgrade operations detected» (до правки — 23
+операции); откат <code>c4f8a2d6b9e1</code> возвращает ограничение, индекс и прежний
+комментарий. <code>create_all</code> на SQLite по целевым метаданным — 27 таблиц.
+Полная серия по группам CI: 54 группы, 26 336 passed, 219 skipped, невыполненных
+групп нет; 8 тестов, запускающих subprocess через <code>.venv/bin/python</code>
+(в worktree прогона <code>.venv</code> нет), пройдены в основном дереве. Первая серия —
+до замены описания <code>workflow_state</code> моделью — падала ещё в двух группах.</p>
+<p><strong>Ревью: MAJOR = 1 (снят проверкой), MINOR = 2, наблюдений 7.</strong> Исправлено:
+пометка о пересмотре ADR-0188 (Q5) и ADR-0203; <code>run_alembic_check</code> без Redis
+пропускает тест так же, как <code>upgrade</code>. Без правок: <code>scheduler_run_history</code>
+в tenant-guard'е и вне RLS (существовало до ветки), модель <code>WorkflowState</code>
+осталась в <code>infrastructure/workflow</code> (перенос в <code>core/domain/models</code> —
+отдельная задача).</p>
+<h3 id="markdown_to_html-markdown-it-py-2026-12-24"><code>markdown_to_html</code> переведён на <code>markdown-it-py</code>; дубль конвертеров удалён (2026-12-24)<a class="headerlink" href="#markdown_to_html-markdown-it-py-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/markdown-to-html-markdown-it</code>: <code>aa0bc4209</code>, <code>6398a8393</code>,
+<code>dc6526db2</code>, <code>745d5751d</code>, <code>0437dc0a3</code>. CI-17, решение 13 по варианту B;
+ADR-0464.</p>
+<p><strong>Правки.</strong> <code>_markdown_to_html</code> работает через <code>markdown-it-py</code>
+(<code>MarkdownIt(preset, options_update=...)</code>); пакет объявлен в <code>dependencies</code>
+(<code>&gt;=4.0,&lt;5.0</code>; в <code>uv.lock</code> уже был через <code>rich</code> — добавлены две строки
+описания проекта). Словарь <code>preset</code> сменился: <code>default</code> (таблицы и
+зачёркивания) и <code>commonmark</code>; имена расширений <code>markdown.extensions</code>
+отклоняются <code>ValueError</code> до вызова библиотеки. Пакет
+<code>src/backend/dsl/codec/format_converters/</code> — вторая реализация тех же
+конвертаций, не импортировался ни одним модулем — удалён вместе с его тестом.</p>
+<p><strong>Находка по ходу.</strong> У пресетов <code>commonmark</code> и <code>gfm-like</code> библиотеки
+<code>html=True</code>: сырая разметка (в том числе <code>&lt;script&gt;</code>) из входного текста
+ушла бы в вывод. Опции <code>html</code> и <code>linkify</code> выключены для любого <code>preset</code>;
+<code>gfm-like</code> при тех же переопределениях отличается от <code>default</code> только
+<code>xhtmlOut</code> и <code>maxNesting</code> — в список не включён.</p>
+<p><strong>Доказательство.</strong> Полная серия по группам CI: 54 группы, 26 326 passed,
+219 skipped, невыполненных групп нет — на 10 тестов меньше, чем в серии
+ADR-0463 (удалён тест дубля). 8 тестов, запускающих subprocess через
+<code>.venv/bin/python</code>, пройдены в основном дереве (59 passed вместе с тестами
+конвертеров). Гейт объявленных зависимостей — 0 новых; ruff и mypy чисты.</p>
+<p><strong>Ревью: MAJOR = 0, MINOR = 2, наблюдений 3.</strong> Оба MINOR — в тексте ADR
+(незаполненный итог серии; неточное «<code>gfm-like</code> совпадает с <code>default</code>»).
+Исправлено; зачёркивание покрыто тестом. Без правок: <code>docs/analysis/2026-12-16-production-readiness-review.md</code>
+числит CI-17 открытым — снимок от 2026-12-16 дополнен разделом 3.12.</p>
+<h3 id="2026-12-24_2">Лидер планировщика удерживает лок циклом; инстансы без лока повторяют захват (2026-12-24)<a class="headerlink" href="#2026-12-24_2" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>fix/scheduler-leader-reacquire</code>: <code>f76509eb1</code>, <code>afe49fa04</code>,
+<code>d7af2b293</code>, <code>6da7e9f19</code>, <code>a4149cf90</code>, <code>105b94a29</code>. R-6 повторного
+анализа; следствие ADR-0461; ADR-0465.</p>
+<p><strong>Что оказалось на самом деле.</strong> Захват лока лидера выполнялся один раз, при
+старте инстанса. После потери владения (остановка планировщика по ADR-0461)
+ни один инстанс больше не претендовал на лидерство: лидер упал, либо Redis был
+недоступен при старте — задания не выполняются, пока один из инстансов не
+перезапустят.</p>
+<p><strong>Правки.</strong> Один фоновый цикл для обеих ролей: инстанс с локом продлевает его,
+инстанс без лока повторяет захват на каждом такте. Потеря владения
+приостанавливает назначения заданий (<code>pause</code>), возврат лока возобновляет
+(<code>resume</code>) — повторный <code>start</code> подключил бы слушателей метрик и DLQ второй
+раз. Остановка процесса выключает планировщик, если он запускался на этом
+инстансе. <code>SchedulerManager</code> получил синхронные <code>pause()</code> и <code>resume()</code>.
+Неудачный запуск или возобновление после захвата откатывает лидерство: лок
+отдан, состояние сброшено, следующий такт повторяет захват.</p>
+<p><strong>Доказательство.</strong> <code>test_scheduler_leader_election.py</code> (12) и
+<code>setup_infra/test_scheduler_heartbeat.py</code> (3) — 15 passed с
+<code>-W error::RuntimeWarning</code>. Тесты различают поведение: снятие повторного
+захвата, пропуск приостановки, остановка по флагу «планировщик запускался»
+вместо «инстанс — лидер», пропуск отдачи лока и остановки после неудачного
+возобновления — каждый мутант падает на одном-восьми тестах. Три теста отката
+падают на коде без правки. Смежные наборы (состав приложения, планировщик,
+гейт загрязнения, рэтчет D281) — 344 passed; то же в основном дереве после
+слияния.</p>
+<p><strong>Ревью: MAJOR = 1, MINOR = 1, наблюдений 5; после правок MAJOR = 0,
+MINOR = 0.</strong> После захвата лока и неудачного <code>start()</code> лок не отдавался:
+ключ в Redis с токеном инстанса жил до истечения TTL (5 минут), и ни один
+инстанс не становился лидером; того же требовал startup-путь. Исправлено общим
+откатом. Из наблюдений закрыты устаревшая ссылка на строки, docstring без
+описанного лога, <code>Any</code> вместо типа и дубль присвоения флагов.
+Последовательность «старт → потеря лока → неудачное возобновление →
+остановка → повторный старт» подключила бы слушателей метрик и DLQ второй
+раз: путь сегодня недостижим, оговорён в ADR.</p>
+<p><strong>Не проверено.</strong> Несколько инстансов с живым Redis; полная серия по группам CI
+после этой ветки не гонялась (изменения — один модуль лидерства и два метода
+менеджера планировщика).</p>
+<h3 id="routebuilder-dsl-runbook-2026-12-24">Документация: туториал RouteBuilder и обзор DSL переписаны по сигнатурам; runbook'и помечены (2026-12-24)<a class="headerlink" href="#routebuilder-dsl-runbook-2026-12-24" title="Permanent link">&para;</a></h3>
+<p>Ветка <code>docs/readiness-recheck-2026-12-24</code>: <code>2e4bb5f9b</code>, <code>b656f282a</code>,
+<code>5413b9221</code>, <code>a2a5e70e1</code>, <code>97441e3b8</code>, <code>fe65482bf</code>, <code>45649da38</code>.
+Уровень «Документация и сигнатуры» повторного анализа.</p>
+<p><strong>Что оказалось на самом деле.</strong> Свыше 25 из примерно 35 вызовов
+<code>RouteBuilder</code> в туториале 14 не соответствовали сигнатурам: точка входа
+<code>RouteBuilder("id").from_(...)</code> (реальная — <code>RouteBuilder.from_(route_id,
+source=...)</code>), <code>to("response", code=...)</code>, <code>crud_*(id=...)</code>,
+<code>policy.rate_limit(requests=...)</code>, <code>db_call_procedure(args=...)</code>,
+<code>timer</code>, <code>poll</code>, <code>notify_cascade</code>, <code>write_file(content=...)</code>.
+YAML-блок не разбирался парсером. В <code>docs/dsl/index.md</code> — несуществующие
+<code>invoke_llm()</code> и <code>from_db()</code>, дерево с отсутствующими файлами и
+координаты циклов. Runbook blue-green и сам скрипт ссылались на устаревший
+путь <code>scripts/</code>; runbook'и DR и incident-response — на отсутствующие
+инструменты. <code>CLAUDE.md</code> обещал поддержку DB2. Стаб <code>RouteBuilder</code>
+отставал от кода с ADR-0464: docstring <code>markdown_to_html</code> изменился, стаб
+нет — <code>tools.gen_dsl_stubs --check</code> находил дрейф.</p>
+<p><strong>Правки.</strong> Туториал переписан по реальным сигнатурам; смысловые утверждения
+сверены по коду (откуда берутся параметры CRUD и SQL, <code>allowed_commands</code>
+обязателен, ответ с кодом — <code>RespondProcessor</code>). <code>tests/unit/docs/
+test_tutorial_builder_signatures.py</code>: python-блоки туториала, обзора DSL и
+<code>MIDDLEWARE.md</code> разбираются AST — метод существует, именованные аргументы
+входят в сигнатуру, позиционных не больше, обязательные заданы; импорты
+разрешаются; YAML-блок туториала загружается штатным загрузчиком. Runbook'и
+disaster recovery и incident-response помечают шаги с отсутствующими
+инструментами; DR прямо говорит, что проверка ни разу не проводилась; в
+runbook blue-green и в самом скрипте путь исправлен на <code>tools/</code>. Стаб
+перегенерирован. Также исправлены: DB2 в <code>CLAUDE.md</code>; путь <code>retry_async</code>;
+пути настроек в <code>SETTINGS_GUIDE</code>; счётчик импортов в <code>README</code>
+инфраструктуры; восемь упоминаний <code>PLAN.md</code>; <code>ftp_upload</code> — FTP over TLS,
+SFTP не поддерживается (docstring, описание capability, перегенерированный
+<code>capabilities.md</code>); координата фазы в docstring протокола
+<code>ActionDispatcher</code>; <code>AGENTS.md</code> — фаза, перечень entrypoints, числа.</p>
+<p><strong>Доказательство.</strong> На страницах до правки гейт падает (3 failed: сигнатуры,
+импорты, YAML), после — 3 passed. <code>tests/unit/docs</code> — 152 passed; с рэтчетом
+D281 и гейтом объявлений драйверов — 200 passed. Каталог возможностей,
+диспетчер действий, <code>core/security</code> — 569 passed. Перегенерация
+<code>docs/reference/capabilities.md</code> изменила ровно одну строку; регенерация
+стаба — две строки docstring. ruff чист.</p>
+<p><strong>Ревью: MAJOR = 1, MINOR = 7, наблюдений 5 — исправлены.</strong> MAJOR — ложная
+пометка в runbook blue-green: скрипт перенесён в <code>tools/</code>, а не удалён;
+аудитор искал его только в <code>scripts/</code>, пометка внесена без проверки.
+Из MINOR: противоречие в числе страниц Streamlit с <code>require_auth</code> (23 из
+71), числа индекса ADR, устаревший стаб, счётчик разделов, неодинаково
+понятый <code>FileWatchProcessor</code> (два одноимённых класса), идентификатор
+миграции в колонке коммитов, число дашбордов.</p>
+<p><strong>Не исправлено</strong> (вынесено в решения повторной проверки): индекс ADR —
+249 записей против 426 файлов с номерами, два генератора с разными форматами;
+RPA-процессор <code>FileWatchProcessor</code> (<code>rpa/operations/</code>) недостижим из
+YAML; тело runbook blue-green обещает поведение, которого у скрипта нет
+(помечено в самом runbook'е); шаги-конвертеры не описаны в
+клиентских гайдах; пометки «TODO» в runbook'ах; <code>mkdocs.yml</code> без <code>strict: true</code> (строгая
+сборка включена флагом в CI и Makefile).</p>
 
 
 

@@ -1587,9 +1587,21 @@
 
 
 <h1 id="analysis-documents-index">Analysis Documents — Index<a class="headerlink" href="#analysis-documents-index" title="Permanent link">&para;</a></h1>
-<p>Главные документы анализа проекта <code>gd_integration_tools</code>. Обновлено 2026-12-16.</p>
+<p>Главные документы анализа проекта <code>gd_integration_tools</code>. Обновлено 2026-12-24.</p>
 <h2 id="production">Повторный анализ перед production<a class="headerlink" href="#production" title="Permanent link">&para;</a></h2>
 <ul>
+<li><a href="2026-12-24-functional-readiness/"><code>2026-12-24-functional-readiness.md</code></a> —
+  проверка готовности <strong>исполнением</strong>: <code>master</code> поднят без <code>.env</code> на реальных
+  PostgreSQL, Redis, RabbitMQ; таблица «заявлено → доказательство → вердикт»,
+  24 находки (7 блокирующих, 4 критичных), почему их не ловит зелёная серия,
+  11 решений за владельцем. Заменяет вердикт документа
+  <code>2026-12-24-production-readiness-re-check.md</code>.</li>
+<li><a href="2026-12-24-production-readiness-re-check/"><code>2026-12-24-production-readiness-re-check.md</code></a> —
+  повторная проверка после исполнения решений 13–21: семь read-only уровней
+  (CI/CD, тесты, безопасность, надёжность, данные, наблюдаемость,
+  документация), вердикт с тремя позициями до подписи релиза, что
+  исправлено в итерации (ADR-0464, ADR-0465, гейт сигнатур документации) и
+  14 решений за владельцем.</li>
 <li><a href="2026-12-16-production-readiness-review/"><code>2026-12-16-production-readiness-review.md</code></a> —
   два этапа (7 аналитиков, затем 7 независимых перепроверщиков) по блокам:
   документация, читаемость, функционал, безопасность, корректность,

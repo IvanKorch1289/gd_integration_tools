@@ -1539,8 +1539,18 @@
 <p><strong>Цель</strong>: безопасное переключение production-трафика между двумя
 stack'ами (blue ↔ green) с rollback ≤30 секунд при деградации.</p>
 <p><strong>Применяется к</strong>: staging + prod.</p>
-<p><strong>Связано</strong>: ADR-0060, <code>docker-compose.bluegreen.yml</code>, <code>scripts/blue_green.sh</code>,
+<p><strong>Связано</strong>: ADR-0060, <code>docker-compose.bluegreen.yml</code>, <code>tools/blue_green.sh</code>,
 Grafana dashboard <code>slo_burn_rate.json</code>, alerts <code>slo_burn.yaml</code>.</p>
+<p><strong>Статус (2026-12-24)</strong>: скрипт лежит в <code>tools/</code> (раньше — в <code>scripts/</code>),
+пути ниже исправлены. Тело runbook'а описывает целевое поведение и расходится
+со скриптом: <code>switch</code> и <code>rollback</code> меняют только <code>.blue_green.state</code>; nginx
+перезагружается лишь в <code>switch</code> и только при <code>BLUE_GREEN_RELOAD_NGINX=1</code>,
+<code>rollback</code> nginx не перезагружает. Файлов <code>active.conf</code> и
+<code>.blue_green.state.previous</code> скрипт не ведёт, каталога <code>configs/nginx/</code> в
+репозитории нет. Runbook описывает compose-стек
+<code>ops/compose/docker-compose.bluegreen.yml</code>, Helm-чарт blue/green не
+реализует, прогон не зафиксирован. До сверки runbook'а со скриптом откат по
+нему трафик не возвращает.</p>
 </blockquote>
 <hr />
 <h2 id="1">1. Предусловия<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
@@ -1553,20 +1563,20 @@ Grafana dashboard <code>slo_burn_rate.json</code>, alerts <code>slo_burn.yaml</c
    схему для blue (additive-only changes — нет DROP/RENAME колонок).</li>
 <li><strong>Resilience snapshot</strong>: dashboard <code>resilience_snapshot.json</code> показывает
    все circuit-breakers / rate-limiters / bulkheads в <code>closed</code> / <code>available</code>.</li>
-<li><strong>Active stack известен</strong>: <code>./scripts/blue_green.sh status</code> → <code>active stack: blue</code>.</li>
+<li><strong>Active stack известен</strong>: <code>./tools/blue_green.sh status</code> → <code>active stack: blue</code>.</li>
 </ol>
 <hr />
 <h2 id="2-deploy-procedure-blue-green">2. Deploy procedure (blue → green)<a class="headerlink" href="#2-deploy-procedure-blue-green" title="Permanent link">&para;</a></h2>
 <h3 id="1-green">Шаг 1. Подготовка green<a class="headerlink" href="#1-green" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GREEN_TAG</span><span class="o">=</span><span class="s2">"v2.31.0"</span><span class="w">          </span><span class="c1"># новая версия</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>./scripts/blue_green.sh<span class="w"> </span>up<span class="w"> </span>green<span class="w">     </span><span class="c1"># docker compose up backend_green</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>./tools/blue_green.sh<span class="w"> </span>up<span class="w"> </span>green<span class="w">     </span><span class="c1"># docker compose up backend_green</span>
 </span></code></pre></div>
 <p>Ожидается:
 * контейнер <code>backend_green</code> в статусе <code>healthy</code> (через ≤60s);
 * <code>/health</code> отвечает <code>200</code>;
 * логи без <code>ERROR</code> / <code>CRITICAL</code> в первые 30 секунд.</p>
 <h3 id="2-smoke-test-green">Шаг 2. Smoke-test против green<a class="headerlink" href="#2-smoke-test-green" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./scripts/blue_green.sh<span class="w"> </span>smoke<span class="w"> </span>green
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./tools/blue_green.sh<span class="w"> </span>smoke<span class="w"> </span>green
 </span></code></pre></div>
 <p>Расширенный smoke (рекомендуется для prod):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 5 эталонных запросов</span>
@@ -1577,7 +1587,7 @@ Grafana dashboard <code>slo_burn_rate.json</code>, alerts <code>slo_burn.yaml</c
 <p>При <strong>fail</strong> — НЕ переключать. Зафиксировать ошибку, остановить green,
 открыть инцидент.</p>
 <h3 id="3-router">Шаг 3. Переключение router<a class="headerlink" href="#3-router" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./scripts/blue_green.sh<span class="w"> </span>switch<span class="w"> </span>green
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./tools/blue_green.sh<span class="w"> </span>switch<span class="w"> </span>green
 </span></code></pre></div>
 <p>Что происходит:
 * <code>active.conf</code> перезаписывается: <code>upstream backend { server backend_green:8000; }</code>;
@@ -1595,7 +1605,7 @@ Grafana dashboard <code>slo_burn_rate.json</code>, alerts <code>slo_burn.yaml</c
 <h3 id="5-stack-warm-pool-retention">Шаг 5. Останов старого stack (warm-pool retention)<a class="headerlink" href="#5-stack-warm-pool-retention" title="Permanent link">&para;</a></h3>
 <p><strong>Минимум 10 минут после switch</strong> перед остановкой blue:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sleep<span class="w"> </span><span class="m">600</span><span class="w">                                 </span><span class="c1"># warm-pool retention</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>./scripts/blue_green.sh<span class="w"> </span>down<span class="w"> </span>blue<span class="w">        </span><span class="c1"># остановить старый stack</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>./tools/blue_green.sh<span class="w"> </span>down<span class="w"> </span>blue<span class="w">        </span><span class="c1"># остановить старый stack</span>
 </span></code></pre></div>
 <hr />
 <h2 id="3-rollback-procedure-green-blue">3. Rollback procedure (green → blue)<a class="headerlink" href="#3-rollback-procedure-green-blue" title="Permanent link">&para;</a></h2>
@@ -1611,7 +1621,7 @@ Grafana dashboard <code>slo_burn_rate.json</code>, alerts <code>slo_burn.yaml</c
 <li>on-call инженер обнаружил критический баг или регрессию.</li>
 </ul>
 <h3 id="rollback_1">Команда rollback<a class="headerlink" href="#rollback_1" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./scripts/blue_green.sh<span class="w"> </span>rollback
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./tools/blue_green.sh<span class="w"> </span>rollback
 </span></code></pre></div>
 <p>Что происходит:
 * <code>active.conf</code> перезаписывается: <code>upstream backend { server backend_blue:8000; }</code>;
@@ -1620,9 +1630,9 @@ Grafana dashboard <code>slo_burn_rate.json</code>, alerts <code>slo_burn.yaml</c
 * трафик переключается обратно на стабильный stack.</p>
 <p><strong>SLA</strong>: trip → restored ≤ 30 секунд.</p>
 <h3 id="warm-pool-blue">Если warm-pool остановлен (blue уже остановлен)<a class="headerlink" href="#warm-pool-blue" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./scripts/blue_green.sh<span class="w"> </span>up<span class="w"> </span>blue<span class="w">              </span><span class="c1"># поднять blue из последнего image-tag</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>./scripts/blue_green.sh<span class="w"> </span>smoke<span class="w"> </span>blue<span class="w">           </span><span class="c1"># smoke</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>./scripts/blue_green.sh<span class="w"> </span>switch<span class="w"> </span>blue<span class="w">          </span><span class="c1"># переключить</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./tools/blue_green.sh<span class="w"> </span>up<span class="w"> </span>blue<span class="w">              </span><span class="c1"># поднять blue из последнего image-tag</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>./tools/blue_green.sh<span class="w"> </span>smoke<span class="w"> </span>blue<span class="w">           </span><span class="c1"># smoke</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>./tools/blue_green.sh<span class="w"> </span>switch<span class="w"> </span>blue<span class="w">          </span><span class="c1"># переключить</span>
 </span></code></pre></div>
 <p>В этом случае SLA расширяется до ≤2 минут (зависит от времени старта
 контейнера + health-check).</p>

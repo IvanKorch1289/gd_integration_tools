@@ -1363,6 +1363,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Точка входа и источники
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fluent-" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1375,10 +1386,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#from" class="md-nav__link">
+  <a href="#-" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Источник (from)
+        Источники-триггеры внутри цепочки
       
     </span>
   </a>
@@ -1386,10 +1397,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#crud-" class="md-nav__link">
+  <a href="#crud" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CRUD-операции
+        CRUD
       
     </span>
   </a>
@@ -1408,7 +1419,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Вызовы
@@ -1441,7 +1452,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Устойчивость вокруг группы шагов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Базы данных
@@ -1456,6 +1478,17 @@
     <span class="md-ellipsis">
       
         Файлы и S3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Форматы
       
     </span>
   </a>
@@ -1485,10 +1518,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#output" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Output
+        Выход
       
     </span>
   </a>
@@ -1497,6 +1530,39 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Параметризация: макрос
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature flags и расписание
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1512,51 +1578,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#di-" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DI-интеграция
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Регистрация
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#feature-flags" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Feature flags
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stateful-vs-stateless" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stateful vs Stateless
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         См. также
@@ -1584,162 +1606,265 @@
 
 
 <h1 id="routebuilder-python-camel-style-fluent-api">RouteBuilder — Python (Camel-style) fluent API<a class="headerlink" href="#routebuilder-python-camel-style-fluent-api" title="Permanent link">&para;</a></h1>
-<p>RouteBuilder предоставляет Python-интерфейс для построения DSL-маршрутов
-в Camel-стиле (Enterprise Integration Patterns). Эквивалентен YAML DSL,
-но позволяет использовать IDE autocomplete и проверку типов.</p>
+<p><code>RouteBuilder</code> строит маршрут из Python вместо YAML: те же шаги и процессоры,
+плюс подсказки IDE. Типовой маршрут короче описать в YAML; Python нужен там,
+где шаги зависят от параметров, — их выносят в функцию-макрос
+(<code>src/backend/dsl/blueprints/macros/</code>).</p>
+<p>Вызовы на этой странице сверяются с сигнатурами тестом
+<code>tests/unit/docs/test_tutorial_builder_signatures.py</code>, YAML-блок — загрузкой
+через <code>load_pipeline_from_yaml</code>.</p>
 <h2 id="_1">Базовый пример<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># source: src/backend/dsl/builders/integration.py:44-62</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">route</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">RouteBuilder</span><span class="p">(</span><span class="s2">"credit_check_v2"</span><span class="p">)</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"http:POST /api/v1/credit/check"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors.respond</span><span class="w"> </span><span class="kn">import</span> <span class="n">RespondProcessor</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">route_registry</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"credit_check_v2"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"internal:credit_check_v2"</span><span class="p">)</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">idempotency</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"header.X-Idempotency-Key"</span><span class="p">)</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="o">.</span><span class="n">get_setting</span><span class="p">(</span><span class="s2">"skb.api_url"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"body.api_url"</span><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">"/legacy"</span><span class="p">,</span> <span class="n">dst</span><span class="o">=</span><span class="s2">"http://legacy:8080"</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">"http:/legacy"</span><span class="p">,</span> <span class="n">dst</span><span class="o">=</span><span class="s2">"http://legacy:8080"</span><span class="p">)</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="o">.</span><span class="n">call_function</span><span class="p">(</span><span class="s2">"extensions.credit.normalizer:apply_rules"</span><span class="p">)</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="o">.</span><span class="n">crud_create</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.order}</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="o">.</span><span class="n">validate_response</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="s2">"CreditDecision"</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"dlq"</span><span class="p">)</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="o">.</span><span class="n">dispatch_action</span><span class="p">(</span><span class="s2">"credit.score.calculate"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"sync"</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="o">.</span><span class="n">dispatch_action</span><span class="p">(</span><span class="s2">"credit.score.calculate"</span><span class="p">)</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="o">.</span><span class="n">invoke_workflow</span><span class="p">(</span><span class="s2">"credit_assessment_ai"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"async-api"</span><span class="p">)</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"response"</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">202</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.invocation_id}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="o">.</span><span class="n">process</span><span class="p">(</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="n">RespondProcessor</span><span class="p">(</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>            <span class="n">response</span><span class="o">=</span><span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="mi">202</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"invocation_id"</span><span class="p">:</span> <span class="s2">"$</span><span class="si">{body.invocation_id}</span><span class="s2">"</span><span class="p">}}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="p">)</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="p">)</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">route_registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="yaml">Эквивалентный YAML<a class="headerlink" href="#yaml" title="Permanent link">&para;</a></h2>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># routes/credit_check/credit_check_v2.dsl.yaml</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">from</span><span class="p">:</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">http</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POST</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/api/v1/credit/check</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">get_setting</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="s">"skb.api_url"</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">body.api_url</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">proxy</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> src</span><span class="p">:</span><span class="w"> </span><span class="nv">/legacy</span><span class="p p-Indicator">,</span><span class="nt"> dst</span><span class="p">:</span><span class="w"> </span><span class="nv">http</span><span class="p p-Indicator">:</span><span class="nv">//legacy</span><span class="p p-Indicator">:</span><span class="nv">8080</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">call_function</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ref</span><span class="p">:</span><span class="w"> </span><span class="nv">extensions.credit.normalizer</span><span class="p p-Indicator">:</span><span class="nv">apply_rules</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">crud_create</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> entity</span><span class="p">:</span><span class="w"> </span><span class="nv">orders</span><span class="p p-Indicator">,</span><span class="nt"> body</span><span class="p">:</span><span class="w"> </span><span class="nv">$</span><span class="p p-Indicator">{</span><span class="nv">body.order</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">validate_response</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> schema</span><span class="p">:</span><span class="w"> </span><span class="nv">CreditDecision</span><span class="p p-Indicator">,</span><span class="nt"> on_error</span><span class="p">:</span><span class="w"> </span><span class="nv">dlq</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dispatch_action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">credit.score.calculate</span><span class="p p-Indicator">,</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">sync</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">invoke_workflow</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">credit_assessment_ai</span><span class="p p-Indicator">,</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">async-api</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nt">to</span><span class="p">:</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="nt">response</span><span class="p">:</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="nt">code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">202</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="nt">body</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> invocation_id</span><span class="p">:</span><span class="w"> </span><span class="nv">$</span><span class="p p-Indicator">{</span><span class="nv">body.invocation_id</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">route_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_check_v2</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal:credit_check_v2</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">get_setting</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="s">"skb.api_url"</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">body.api_url</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">proxy</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> src</span><span class="p">:</span><span class="w"> </span><span class="s">"http:/legacy"</span><span class="p p-Indicator">,</span><span class="nt"> dst</span><span class="p">:</span><span class="w"> </span><span class="s">"http://legacy:8080"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">call_function</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ref</span><span class="p">:</span><span class="w"> </span><span class="s">"extensions.credit.normalizer:apply_rules"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">crud_create</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> entity</span><span class="p">:</span><span class="w"> </span><span class="nv">orders</span><span class="p p-Indicator">,</span><span class="nt"> body</span><span class="p">:</span><span class="w"> </span><span class="s">"${body.order}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">validate_response</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> schema</span><span class="p">:</span><span class="w"> </span><span class="nv">CreditDecision</span><span class="p p-Indicator">,</span><span class="nt"> on_error</span><span class="p">:</span><span class="w"> </span><span class="nv">dlq</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dispatch_action</span><span class="p">:</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit.score.calculate</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">invoke_workflow</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">credit_assessment_ai</span><span class="p p-Indicator">,</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">async-api</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="nt">response</span><span class="p">:</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="nt">code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">202</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="nt">body</span><span class="p">:</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">          </span><span class="nt">invocation_id</span><span class="p">:</span><span class="w"> </span><span class="s">"${body.invocation_id}"</span>
 </span></code></pre></div>
+<p>Имена шагов YAML — публичные методы <code>RouteBuilder</code>, параметры — аргументы
+этих методов; шаг <code>to.response</code> собирается в <code>RespondProcessor</code>. Политика
+<code>idempotency</code> в YAML-примере опущена.</p>
+<h2 id="_2">Точка входа и источники<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"orders.etl"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"timer:60s"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"orders.webhook"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"webhook:/hooks/orders"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Приём заказов"</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_kafka</span><span class="p">(</span><span class="s2">"orders.kafka"</span><span class="p">,</span> <span class="s2">"orders"</span><span class="p">,</span> <span class="n">bootstrap_servers</span><span class="o">=</span><span class="s2">"kafka:9092"</span><span class="p">,</span> <span class="n">group_id</span><span class="o">=</span><span class="s2">"etl"</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_schedule</span><span class="p">(</span><span class="s2">"orders.cron"</span><span class="p">,</span> <span class="s2">"0 9 * * 1-5"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>from_(route_id, source, *, description=None)</code> — общая точка входа; <code>source</code> —
+строка вида <code>timer:60s</code>, <code>internal:&lt;имя&gt;</code>, <code>webhook:/path</code>. Фабрики
+<code>from_kafka</code>, <code>from_rabbit</code>, <code>from_nats</code>, <code>from_mqtt</code>, <code>from_cdc_capture</code>,
+<code>from_filewatcher</code>, <code>from_sse</code> и другие создают маршрут от конкретного
+транспорта — полный список даёт <code>dir(RouteBuilder)</code> по префиксу <code>from_</code>.</p>
 <h2 id="fluent-">Полный набор fluent-методов<a class="headerlink" href="#fluent-" title="Permanent link">&para;</a></h2>
-<h3 id="from">Источник (from)<a class="headerlink" href="#from" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"http:GET /api/resource"</span><span class="p">)</span>           <span class="c1"># HTTP source</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"kafka:topic=orders"</span><span class="p">)</span>                <span class="c1"># Kafka source</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"timer:interval=60s"</span><span class="p">)</span>                <span class="c1"># Scheduled</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"file:path=/data/in/*.csv"</span><span class="p">)</span>          <span class="c1"># File watcher</span>
+<p>Ниже <code>route</code> — цепочка, начатая <code>RouteBuilder.from_(...)</code>. Каждый метод
+возвращает builder, поэтому вызовы соединяются в цепочку.</p>
+<h3 id="-">Источники-триггеры внутри цепочки<a class="headerlink" href="#-" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">route</span><span class="o">.</span><span class="n">from_interval</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">route</span><span class="o">.</span><span class="n">from_cron</span><span class="p">(</span><span class="s2">"*/5 * * * *"</span><span class="p">,</span> <span class="n">timezone_name</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">route</span><span class="o">.</span><span class="n">from_http</span><span class="p">(</span><span class="s2">"https://api.example.com/health"</span><span class="p">,</span> <span class="n">poll_interval_s</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">route</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"/data/in"</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="s2">"*.csv"</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">route</span><span class="o">.</span><span class="n">from_s3</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"inbound/orders.csv"</span><span class="p">)</span>
 </span></code></pre></div>
-<h3 id="crud-">CRUD-операции<a class="headerlink" href="#crud-" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># source: src/backend/dsl/builders/integration.py</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_create</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.order}</span><span class="s2">"</span><span class="p">)</span>     <span class="c1"># INSERT</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_read</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.order_id}</span><span class="s2">"</span><span class="p">)</span>    <span class="c1"># SELECT</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_update</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.id}</span><span class="s2">"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># UPDATE</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_delete</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.order_id}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># DELETE</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_list</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.filter}</span><span class="s2">"</span><span class="p">)</span>     <span class="c1"># SELECT list</span>
+<h3 id="crud">CRUD<a class="headerlink" href="#crud" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_create</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.order}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_read</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">id_from</span><span class="o">=</span><span class="s2">"header.order_id"</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_update</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">id_from</span><span class="o">=</span><span class="s2">"body.id"</span><span class="p">,</span> <span class="n">payload_from</span><span class="o">=</span><span class="s2">"body"</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_delete</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">id_from</span><span class="o">=</span><span class="s2">"header.order_id"</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_list</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">filters_from</span><span class="o">=</span><span class="s2">"body.filters"</span><span class="p">,</span> <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 </span></code></pre></div>
+<p><code>payload_from</code>, <code>id_from</code>, <code>filters_from</code> — путь к значению: <code>body</code>,
+<code>body.&lt;поле&gt;</code>, <code>header.&lt;имя&gt;</code>, <code>properties.&lt;имя&gt;</code>, <code>result.&lt;поле&gt;</code>.</p>
 <h3 id="proxy-forward">Proxy / Forward<a class="headerlink" href="#proxy-forward" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">route</span><span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">"/legacy"</span><span class="p">,</span> <span class="n">dst</span><span class="o">=</span><span class="s2">"http://legacy:8080"</span><span class="p">)</span>       <span class="c1"># HTTP proxy</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">route</span><span class="o">.</span><span class="n">forward_to</span><span class="p">(</span><span class="s2">"http://internal:9000/api"</span><span class="p">)</span>               <span class="c1"># Forward без改</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">route</span><span class="o">.</span><span class="n">expose_proxy</span><span class="p">(</span><span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"/api/proxy"</span><span class="p">)</span>          <span class="c1"># Expose proxy endpoint</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">route</span><span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">"http:/legacy"</span><span class="p">,</span> <span class="n">dst</span><span class="o">=</span><span class="s2">"http://legacy:8080"</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">route</span><span class="o">.</span><span class="n">forward_to</span><span class="p">(</span><span class="s2">"http://internal:9000/api"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">route</span><span class="o">.</span><span class="n">expose_proxy</span><span class="p">(</span><span class="s2">"http:/api/payments"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 </span></code></pre></div>
-<h3 id="_2">Вызовы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">route</span><span class="o">.</span><span class="n">call_function</span><span class="p">(</span><span class="s2">"extensions.credit.normalizer:apply_rules"</span><span class="p">)</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">route</span><span class="o">.</span><span class="n">dispatch_action</span><span class="p">(</span><span class="s2">"orders.send_notification"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"sync"</span><span class="p">)</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">route</span><span class="o">.</span><span class="n">invoke_workflow</span><span class="p">(</span><span class="s2">"order_fulfillment"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"async-api"</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="s2">"$</span><span class="si">{body.id}</span><span class="s2">"</span><span class="p">})</span>
+<h3 id="_3">Вызовы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">route</span><span class="o">.</span><span class="n">call_function</span><span class="p">(</span><span class="s2">"extensions.credit.normalizer:apply_rules"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"body.normalized"</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">route</span><span class="o">.</span><span class="n">dispatch_action</span><span class="p">(</span><span class="s2">"orders.send_notification"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"notification"</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">route</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="s2">"orders.charge"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"async-queue"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">route</span><span class="o">.</span><span class="n">invoke_workflow</span><span class="p">(</span><span class="s2">"order_fulfillment"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"async-api"</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="s2">"$</span><span class="si">{body.id}</span><span class="s2">"</span><span class="p">})</span>
 </span></code></pre></div>
+<ul>
+<li><code>call_function</code> — функция <code>module:fn</code>, вход из <code>payload_from</code>, результат в
+  <code>result_property</code> или в приёмник <code>to</code> (<code>body.&lt;поле&gt;</code>);</li>
+<li><code>dispatch_action</code> — зарегистрированный action, синхронно;</li>
+<li><code>invoke</code> — тот же action в шести режимах (<code>sync</code>, <code>async-api</code>,
+  <code>async-queue</code>, <code>deferred</code>, <code>background</code>, <code>streaming</code>), возвращает
+  <code>invocation_id</code>;</li>
+<li><code>invoke_workflow</code> — запуск workflow (Temporal или облегчённый бэкенд).</li>
+</ul>
 <h3 id="settings">Settings и валидация<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">route</span><span class="o">.</span><span class="n">get_setting</span><span class="p">(</span><span class="s2">"skb.api_url"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"body.api_url"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"https://default.example.com"</span><span class="p">)</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">route</span><span class="o">.</span><span class="n">validate_response</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="s2">"CreditDecision"</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"dlq"</span><span class="p">)</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">route</span><span class="o">.</span><span class="n">validate_response</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="s2">"OrderConfirmation"</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"warn"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">route</span><span class="o">.</span><span class="n">get_setting</span><span class="p">(</span><span class="s2">"skb.api_url"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"body.api_url"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"https://default.example.com"</span><span class="p">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">route</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">OrderModel</span><span class="p">)</span>  <span class="c1"># Pydantic-модель</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">route</span><span class="o">.</span><span class="n">validate_response</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="s2">"CreditDecision"</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"dlq"</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">route</span><span class="o">.</span><span class="n">validate_response</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="s2">"OrderConfirmation"</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"warn"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="policy">Policy<a class="headerlink" href="#policy" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">idempotency</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"header.X-Idempotency-Key"</span><span class="p">,</span> <span class="n">ttl_seconds</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">rate_limit</span><span class="p">(</span><span class="n">requests</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">window_seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">circuit_breaker</span><span class="p">(</span><span class="n">failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">recovery_timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">idempotency</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"header.X-Idempotency-Key"</span><span class="p">,</span> <span class="n">ttl_seconds</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">rate_limit</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">per_seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">circuit_breaker</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">timeout_seconds</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">recovery_seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">route</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">bulkhead</span><span class="p">(</span><span class="n">max_concurrent</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">wait_timeout_seconds</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 </span></code></pre></div>
-<h3 id="_3">Базы данных<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">route</span><span class="o">.</span><span class="n">db_call_procedure</span><span class="p">(</span><span class="s2">"compute_order_totals"</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"totals"</span><span class="p">)</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">route</span><span class="o">.</span><span class="n">db_query</span><span class="p">(</span><span class="s2">"SELECT * FROM orders WHERE id = :id"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header}</span><span class="s2">"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"orders"</span><span class="p">)</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">route</span><span class="o">.</span><span class="n">db_query_external</span><span class="p">(</span><span class="s2">"remote_db"</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.sql}</span><span class="s2">"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"external_result"</span><span class="p">)</span>
+<h3 id="_4">Устойчивость вокруг группы шагов<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.processors</span><span class="w"> </span><span class="kn">import</span> <span class="n">DispatchActionProcessor</span><span class="p">,</span> <span class="n">LogProcessor</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">route</span><span class="o">.</span><span class="n">retry</span><span class="p">(</span><span class="n">processors</span><span class="o">=</span><span class="p">[</span><span class="n">DispatchActionProcessor</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"orders.charge"</span><span class="p">)],</span> <span class="n">max_attempts</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">route</span><span class="o">.</span><span class="n">circuit_breaker</span><span class="p">(</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">processors</span><span class="o">=</span><span class="p">[</span><span class="n">DispatchActionProcessor</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"orders.charge"</span><span class="p">)],</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">recovery_timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">route</span><span class="o">.</span><span class="n">do_try</span><span class="p">(</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">try_processors</span><span class="o">=</span><span class="p">[</span><span class="n">DispatchActionProcessor</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"orders.charge"</span><span class="p">)],</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">catch_processors</span><span class="o">=</span><span class="p">[</span><span class="n">LogProcessor</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)],</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="p">)</span>
 </span></code></pre></div>
+<p>Отличие от <code>policy.*</code>: здесь процессоры передаются явно, и обёртка действует
+только на них.</p>
+<h3 id="_5">Базы данных<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">route</span><span class="o">.</span><span class="n">db_query</span><span class="p">(</span><span class="s2">"SELECT id, status FROM orders WHERE id = :id"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"orders"</span><span class="p">)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">route</span><span class="o">.</span><span class="n">db_insert</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"$</span><span class="si">{body.id}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"new"</span><span class="p">})</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">route</span><span class="o">.</span><span class="n">db_call_procedure</span><span class="p">(</span><span class="s2">"oracle_prod"</span><span class="p">,</span> <span class="s2">"compute_order_totals"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"totals"</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">route</span><span class="o">.</span><span class="n">db_query_external</span><span class="p">(</span><span class="s2">"remote_db"</span><span class="p">,</span> <span class="s2">"SELECT * FROM orders"</span><span class="p">,</span> <span class="n">params_from</span><span class="o">=</span><span class="s2">"body"</span><span class="p">,</span> <span class="n">fetch</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>db_query</code> — запрос к основной БД, bind-параметры <code>:name</code> берутся из тела
+сообщения. <code>db_call_procedure</code> и <code>db_query_external</code> работают с внешней БД;
+<code>profile</code> — имя профиля из <code>settings.external_databases</code>, параметры — из
+источника <code>params_from</code>.</p>
 <h3 id="s3">Файлы и S3<a class="headerlink" href="#s3" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">route</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.file_path}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">route</span><span class="o">.</span><span class="n">write_file</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"/tmp/$</span><span class="si">{body.filename}</span><span class="s2">"</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.content}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">route</span><span class="o">.</span><span class="n">read_s3</span><span class="p">(</span><span class="n">bucket</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.s3_key}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">route</span><span class="o">.</span><span class="n">write_s3</span><span class="p">(</span><span class="n">bucket</span><span class="o">=</span><span class="s2">"output"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.key}</span><span class="s2">"</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.data}</span><span class="s2">"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">route</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.file_path}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">route</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.file_path}</span><span class="s2">"</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">route</span><span class="o">.</span><span class="n">write_file</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"/tmp/$</span><span class="si">{body.filename}</span><span class="s2">"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">route</span><span class="o">.</span><span class="n">read_s3</span><span class="p">(</span><span class="n">bucket</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"$</span><span class="si">{header.s3_key}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">route</span><span class="o">.</span><span class="n">write_s3</span><span class="p">(</span><span class="n">bucket</span><span class="o">=</span><span class="s2">"output"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.key}</span><span class="s2">"</span><span class="p">,</span> <span class="n">content_type</span><span class="o">=</span><span class="s2">"application/json"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>write_file</code> и <code>write_s3</code> записывают текущее тело сообщения.</p>
+<h3 id="_6">Форматы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">route</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">route</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">from_property</span><span class="o">=</span><span class="s2">"body"</span><span class="p">)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">route</span><span class="o">.</span><span class="n">to_xml</span><span class="p">(</span><span class="n">root_tag</span><span class="o">=</span><span class="s2">"order"</span><span class="p">)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">route</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="n">yaml_string</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.raw}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">route</span><span class="o">.</span><span class="n">markdown_to_html</span><span class="p">()</span>
 </span></code></pre></div>
 <h3 id="email-shell-webhook">Email / Shell / Webhook<a class="headerlink" href="#email-shell-webhook" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">route</span><span class="o">.</span><span class="n">email</span><span class="p">(</span><span class="n">to</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.recipients}</span><span class="s2">"</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"Order confirmed"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">route</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="s2">"python /scripts/process.py"</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"script_output"</span><span class="p">)</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">route</span><span class="o">.</span><span class="n">webhook_sign</span><span class="p">(</span><span class="n">secret</span><span class="o">=</span><span class="s2">"$</span><span class="si">{settings.webhook_secret}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">route</span><span class="o">.</span><span class="n">webhook_verify</span><span class="p">(</span><span class="n">signature</span><span class="o">=</span><span class="s2">"header.X-Signature"</span><span class="p">,</span> <span class="n">secret</span><span class="o">=</span><span class="s2">"$</span><span class="si">{settings.webhook_secret}</span><span class="s2">"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">route</span><span class="o">.</span><span class="n">email</span><span class="p">(</span><span class="n">to</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.recipient}</span><span class="s2">"</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"Order confirmed"</span><span class="p">,</span> <span class="n">body_template</span><span class="o">=</span><span class="s2">"Заказ </span><span class="si">{order_id}</span><span class="s2"> подтверждён"</span><span class="p">)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">route</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span><span class="s2">"python"</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">"/scripts/process.py"</span><span class="p">,</span> <span class="s2">"--dry-run"</span><span class="p">],</span> <span class="n">allowed_commands</span><span class="o">=</span><span class="p">[</span><span class="s2">"python"</span><span class="p">])</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">route</span><span class="o">.</span><span class="n">webhook_sign</span><span class="p">(</span><span class="n">secret</span><span class="o">=</span><span class="s2">"$</span><span class="si">{settings.webhook_secret}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">route</span><span class="o">.</span><span class="n">webhook_verify</span><span class="p">(</span><span class="n">secret</span><span class="o">=</span><span class="s2">"$</span><span class="si">{settings.webhook_secret}</span><span class="s2">"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s2">"X-Signature"</span><span class="p">)</span>
 </span></code></pre></div>
+<p><code>email</code> отправляет текст <code>body_template</code> через SMTP; <code>{имя_поля}</code> подставляется
+из тела сообщения. Без <code>allowed_commands</code> команда не выполняется (fail-closed).</p>
 <h3 id="polling">Таймер / Polling<a class="headerlink" href="#polling" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">route</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="n">interval</span><span class="o">=</span><span class="s2">"30s"</span><span class="p">,</span> <span class="nb">property</span><span class="o">=</span><span class="s2">"tick"</span><span class="p">)</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">route</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">uri</span><span class="o">=</span><span class="s2">"http://status-check:8080/$</span><span class="si">{header.task_id}</span><span class="s2">"</span><span class="p">,</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">condition</span><span class="o">=</span><span class="s2">"body.status == 'completed'"</span><span class="p">,</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">interval</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">timeout</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">route</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="n">interval_seconds</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">route</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="s2">"orders.lookup"</span><span class="p">,</span> <span class="n">result_property</span><span class="o">=</span><span class="s2">"polled_data"</span><span class="p">)</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">route</span><span class="o">.</span><span class="n">schedule</span><span class="p">(</span><span class="n">cron</span><span class="o">=</span><span class="s2">"0 9 * * 1-5"</span><span class="p">,</span> <span class="n">timezone_name</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">)</span>
 </span></code></pre></div>
-<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">route</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"response"</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.result}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">route</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"dlq"</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body.error_reason}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">route</span><span class="o">.</span><span class="n">publish_event</span><span class="p">(</span><span class="n">topic</span><span class="o">=</span><span class="s2">"orders.created"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">route</span><span class="o">.</span><span class="n">notify_cascade</span><span class="p">(</span><span class="s2">"order_shipped"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">)</span>
+<h3 id="_7">Выход<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResponseBinding</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">route</span><span class="o">.</span><span class="n">to_response</span><span class="p">(</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">ResponseBinding</span><span class="p">(</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        <span class="n">body</span><span class="o">=</span><span class="p">{</span><span class="s2">"decision"</span><span class="p">:</span> <span class="s2">"$</span><span class="si">{body.decision}</span><span class="s2">"</span><span class="p">},</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"X-Trace-Id"</span><span class="p">:</span> <span class="s2">"${header.X-Trace-Id}"</span><span class="p">},</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="p">)</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">route</span><span class="o">.</span><span class="n">publish_event</span><span class="p">(</span><span class="s2">"events.orders"</span><span class="p">)</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">route</span><span class="o">.</span><span class="n">notify_cascade</span><span class="p">(</span><span class="n">adapters</span><span class="o">=</span><span class="p">[</span><span class="n">email_adapter</span><span class="p">],</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"Order shipped"</span><span class="p">)</span>  <span class="c1"># экземпляры адаптеров</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">route</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">"info"</span><span class="p">,</span> <span class="s2">"credit check done"</span><span class="p">)</span>
 </span></code></pre></div>
-<h2 id="java-apache-camel">Сравнение с Java Apache Camel<a class="headerlink" href="#java-apache-camel" title="Permanent link">&para;</a></h2>
-<div class="language-java highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1">// Java Camel</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">from</span><span class="p">(</span><span class="s">"direct:input"</span><span class="p">)</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="p">.</span><span class="na">idempotentConsumer</span><span class="p">(</span><span class="n">header</span><span class="p">(</span><span class="s">"id"</span><span class="p">),</span><span class="w"> </span><span class="n">myMemoryStore</span><span class="p">)</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="p">.</span><span class="na">process</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">CreditNormalizer</span><span class="p">())</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="p">.</span><span class="na">to</span><span class="p">(</span><span class="s">"sql:INSERT INTO orders VALUES (#)?dataSource=ds"</span><span class="p">)</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="p">.</span><span class="na">to</span><span class="p">(</span><span class="s">"log:out"</span><span class="p">);</span>
-</span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Python RouteBuilder (gd_integration_tools)</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">RouteBuilder</span><span class="p">(</span><span class="s2">"credit_flow"</span><span class="p">)</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"direct:input"</span><span class="p">)</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">idempotency</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"header.id"</span><span class="p">)</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="o">.</span><span class="n">call_function</span><span class="p">(</span><span class="s2">"extensions.credit.normalizer:apply_rules"</span><span class="p">)</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="o">.</span><span class="n">crud_create</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"log"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Ключевые отличия:
-- Python-стиль вместо Java builder chain
-- <code>call_function</code> вместо processor- classes
-- <code>invoke_workflow</code> для Temporal вместо <code>to("temporal:...")</code>
-- <code>get_setting</code> для typed settings вместо property-placeholder</p>
-<h2 id="di-">DI-интеграция<a class="headerlink" href="#di-" title="Permanent link">&para;</a></h2>
-<p>RouteBuilder использует DI-контейнер для resolver'ов:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Резолв сервиса из контейнера</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">route</span><span class="o">.</span><span class="n">crud_create</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"$</span><span class="si">{body}</span><span class="s2">"</span><span class="p">,</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>                  <span class="n">service_resolver</span><span class="o">=</span><span class="n">get_container</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">OrderService</span><span class="p">))</span>
-</span></code></pre></div>
-<h2 id="_4">Регистрация<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">route_registry</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">route</span> <span class="o">=</span> <span class="n">RouteBuilder</span><span class="p">(</span><span class="s2">"my_route"</span><span class="p">)</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"http:GET /api/ping"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"response"</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">route_registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">route</span><span class="p">)</span>
-</span></code></pre></div>
-<h2 id="feature-flags">Feature flags<a class="headerlink" href="#feature-flags" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">route</span><span class="o">.</span><span class="n">feature_flag</span><span class="p">(</span><span class="s2">"new_credit_flow_enabled"</span><span class="p">)</span>  <span class="c1"># Роут активен только при флаге</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">route</span><span class="o">.</span><span class="n">schedule</span><span class="p">(</span><span class="s2">"0 9 * * 1-5"</span><span class="p">)</span>                   <span class="c1"># Cron schedule (Slo по R-V15-2)</span>
-</span></code></pre></div>
-<h2 id="stateful-vs-stateless">Stateful vs Stateless<a class="headerlink" href="#stateful-vs-stateless" title="Permanent link">&para;</a></h2>
-<p>Все миксины RouteBuilder stateless — не хранят состояние между вызовами.
-Хранилище — в процессорах (processors) и внешних системах (Redis, Temporal).</p>
-<h2 id="_5">См. также<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Два способа задать ответ:</p>
 <ul>
-<li><code>src/backend/dsl/builders/integration.py</code> — IntegrationMixin (основной миксин)</li>
-<li><code>src/backend/dsl/builders/ai_rpa.py</code> — AI/RPA процессоры</li>
-<li><code>src/backend/dsl/builders/agent_dsl.py</code> — Agent DSL</li>
-<li><code>docs/tutorials/01_first_route.md</code> — YAML DSL route tutorial</li>
+<li><code>to_response(ResponseBinding(...))</code> — привязка ответа всего маршрута
+  (ADR-0349); соответствует YAML-секции <code>to:</code> с ключами <code>body</code> и <code>headers</code>;
+  строки вида <code>${expr}</code> подставляются из сообщения (<code>body.*</code>, <code>header.*</code>,
+  <code>properties.*</code>, <code>result.*</code>). Код ответа в привязку не входит.</li>
+<li><code>process(RespondProcessor(response={...}))</code> — ответ с кодом; соответствует
+  YAML-шагу <code>to.response</code> (см. базовый пример). Ссылки — только на <code>body.*</code>:
+  ответ клиенту не читает заголовки и свойства обмена.</li>
+</ul>
+<p>Строковой формы <code>to("response", code=...)</code> в Python-цепочке нет: <code>to()</code> принимает
+процессор и является синонимом <code>process()</code>.</p>
+<h2 id="_8">Параметризация: макрос<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>Шаги, зависящие от аргументов, выносят в функцию, которая возвращает
+<code>Pipeline</code>, — так построены макросы <code>safe_action</code>, <code>polling_etl</code>,
+<code>crud_with_audit</code> в <code>src/backend/dsl/blueprints/macros/</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.engine.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify_on_event</span><span class="p">(</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">route_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    <span class="n">transform</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">],</span> <span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pipeline</span><span class="p">:</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">    </span><span class="sd">"""Событие канала → (преобразование) → action → публикация."""</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>    <span class="n">builder</span> <span class="o">=</span> <span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="n">route_id</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="sa">f</span><span class="s2">"internal:</span><span class="si">{</span><span class="n">route_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>    <span class="k">if</span> <span class="n">transform</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>        <span class="n">builder</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">process_fn</span><span class="p">(</span><span class="n">transform</span><span class="p">)</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>    <span class="k">return</span> <span class="n">builder</span><span class="o">.</span><span class="n">dispatch_action</span><span class="p">(</span><span class="n">action</span><span class="p">)</span><span class="o">.</span><span class="n">publish_event</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span></code></pre></div>
+<h2 id="_9">Регистрация<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">route_registry</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"my_route"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"internal:my_route"</span><span class="p">)</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">"info"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">route_registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>build()</code> собирает <code>Pipeline</code>; по умолчанию (<code>validate_actions=True</code>) он
+проверяет, что имена действий <code>dispatch_action</code> зарегистрированы в
+<code>ActionHandlerRegistry</code>.</p>
+<h2 id="feature-flags">Feature flags и расписание<a class="headerlink" href="#feature-flags" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">route</span><span class="o">.</span><span class="n">feature_flag</span><span class="p">(</span><span class="s2">"new_credit_flow_enabled"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Маршрут недоступен для выполнения, пока его флаг входит в список
+выключенных (<code>disabled_feature_flags</code>).</p>
+<h2 id="java-apache-camel">Сравнение с Java Apache Camel<a class="headerlink" href="#java-apache-camel" title="Permanent link">&para;</a></h2>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1">// Java Camel</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">from</span><span class="p">(</span><span class="s">"direct:input"</span><span class="p">)</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="p">.</span><span class="na">idempotentConsumer</span><span class="p">(</span><span class="n">header</span><span class="p">(</span><span class="s">"id"</span><span class="p">),</span><span class="w"> </span><span class="n">myMemoryStore</span><span class="p">)</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="p">.</span><span class="na">process</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">CreditNormalizer</span><span class="p">())</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="p">.</span><span class="na">to</span><span class="p">(</span><span class="s">"sql:INSERT INTO orders VALUES (#)?dataSource=ds"</span><span class="p">)</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">    </span><span class="p">.</span><span class="na">to</span><span class="p">(</span><span class="s">"log:out"</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.backend.dsl.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteBuilder</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">RouteBuilder</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="s2">"credit_flow"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"direct:input"</span><span class="p">)</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">idempotency</span><span class="p">(</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">key</span><span class="o">=</span><span class="s2">"header.id"</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="p">)</span><span class="o">.</span><span class="n">call_function</span><span class="p">(</span><span class="s2">"extensions.credit.normalizer:apply_rules"</span><span class="p">)</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">"info"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Ключевые отличия:</p>
+<ul>
+<li><code>call_function("module:fn")</code> вместо классов процессоров;</li>
+<li><code>invoke_workflow</code> для Temporal вместо <code>to("temporal:...")</code>;</li>
+<li><code>get_setting</code> вместо property-placeholder;</li>
+<li>ответ — <code>to_response(ResponseBinding(...))</code> вместо строковых endpoint'ов.</li>
+</ul>
+<h2 id="_10">См. также<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/tutorials/01_first_route.md</code> — маршрут на YAML;</li>
+<li><code>docs/dsl/index.md</code> — карта DSL;</li>
+<li><code>src/backend/dsl/blueprints/macros/</code> — Python-макросы на <code>RouteBuilder</code>.</li>
 </ul>
 
 

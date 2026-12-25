@@ -2580,6 +2580,36 @@
 <td>Accepted</td>
 </tr>
 <tr>
+<td><a href="../0460-vulnerable-deps-updated-and-audit-exemptions/">ADR-0460</a></td>
+<td>Уязвимые зависимости обновлены до исправленных версий; исключения аудита — с обоснованием</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0461-redis-lock-fail-closed/">ADR-0461</a></td>
+<td>Распределённый лок закрыт по умолчанию: недоступный Redis — лок не захвачен</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0462-runtime-image-without-system-pip/">ADR-0462</a></td>
+<td>Системный pip удалён из runtime-образа: его SBOM блокировал скан</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0463-migrations-target-metadata-and-check-gate/">ADR-0463</a></td>
+<td>Целевые метаданные миграций полны: <code>alembic check</code> стал блокирующим гейтом</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0464-markdown-to-html-markdown-it/">ADR-0464</a></td>
+<td><code>markdown_to_html</code> переведён на <code>markdown-it-py</code>; дубль конвертеров <code>dsl/codec/format_converters</code> удалён</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="../0465-scheduler-leader-lock-loop/">ADR-0465</a></td>
+<td>Лидер планировщика: лок удерживается циклом, инстансы без лока повторяют захват</td>
+<td>Accepted</td>
+</tr>
+<tr>
 <td><a href="../ADR-0305-circuit-breaker-consolidation-purgatory/">ADR-0305</a></td>
 <td>Circuit Breaker consolidation поверх purgatory</td>
 <td><strong>Draft</strong></td>
@@ -2596,7 +2626,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Total:</strong> 243 ADRs.</p>
+<p><strong>Total:</strong> 249 ADRs.</p>
 
 
 

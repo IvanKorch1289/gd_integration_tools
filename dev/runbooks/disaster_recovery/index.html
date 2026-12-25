@@ -1460,6 +1460,9 @@
 <blockquote>
 <p><strong>Sprint 17 / K-OPS-5 (DoD #14)</strong> — операционный runbook восстановления после катастрофы.
 Целевые SLA: <strong>RPO ≤ 1 час</strong>, <strong>RTO ≤ 30 минут</strong>.</p>
+<p><strong>Статус (2026-12-24)</strong>: полная DR-проверка по этому runbook ни разу не
+выполнялась (см. «Последняя успешная DR-проверка»). Два шага ссылаются на
+отсутствующие в репозитории инструменты и помечены ниже.</p>
 </blockquote>
 <hr />
 <h2 id="_1">Контекст<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
@@ -1551,8 +1554,10 @@
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>vault<span class="w"> </span>operator<span class="w"> </span>unseal<span class="w"> </span>&lt;key-2&gt;
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>vault<span class="w"> </span>operator<span class="w"> </span>unseal<span class="w"> </span>&lt;key-3&gt;
 </span></code></pre></div></li>
-<li><strong>Запустить ротацию</strong> скомпрометированных credentials:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/checks/check_pre_prod.py<span class="w"> </span>--only<span class="w"> </span>secrets_rotation
+<li><strong>Запустить ротацию</strong> скомпрометированных credentials — средствами хранилища
+   секретов: встроенного инструмента нет, gate ниже проверяет результат, а не
+   ротирует:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>make<span class="w"> </span>pre-prod-check<span class="w">        </span><span class="c1"># 36 проверок; режима --only secrets_rotation нет</span>
 </span></code></pre></div></li>
 <li><strong>Перезапустить app</strong> (capability-gate reload + DI providers refresh):
    <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>ops/compose/docker-compose.yml<span class="w"> </span>restart<span class="w"> </span>app
@@ -1578,7 +1583,9 @@
 </li>
 <li><strong>Заполнить gap</strong> из disk-rotating-fallback (LogSink ABC, S13):
    <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bash<span class="w"> </span>ops/backup/replay_audit_disk_buffer.sh<span class="w"> </span>/var/lib/audit/disk-rotating/
-</span></code></pre></div></li>
+</span></code></pre></div>
+   Скрипт в репозитории отсутствует (<code>ops/backup/</code> содержит только <code>backup_*</code>
+   и <code>restore_pg.sh</code>) — шаг выполняется вручную.</li>
 <li><strong>Снять degradation</strong>:
    <div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>localhost:8000/api/v1/admin/degradation/set?level<span class="o">=</span><span class="m">0</span>
 </span></code></pre></div></li>
@@ -1618,7 +1625,7 @@
 <li>Проверить, что <code>restore_pg.sh</code> действительно работает на свежем дампе.</li>
 <li>Обновить этот runbook датой последней успешной проверки.</li>
 </ol>
-<p><strong>Последняя успешная DR-проверка</strong>: <em>(заполнить после первого quarterly chaos)</em>.</p>
+<p><strong>Последняя успешная DR-проверка</strong>: не выполнялась; дату прогона записать сюда.</p>
 <hr />
 <h2 id="_2">Контакты и эскалация<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1637,7 +1644,7 @@
 <li>S17 K2 W3 — TaskRegistry watchdog (leak prevention).</li>
 </ul>
 <hr />
-<p><strong>Версия runbook</strong>: v0.1 (Sprint 17, K-OPS-5 scaffold).
+<p><strong>Версия runbook</strong>: v0.1 — каркас, процедуры не прогонались.
 <strong>Carryover в S18</strong>: chaos-tests <code>make chaos</code> для каждого сценария; runbook-test-runner CI.</p>
 <hr />
 <h2 id="post-incident-analysis-rca-root-cause-analysis">Post-Incident Analysis (RCA / Root Cause Analysis)<a class="headerlink" href="#post-incident-analysis-rca-root-cause-analysis" title="Permanent link">&para;</a></h2>

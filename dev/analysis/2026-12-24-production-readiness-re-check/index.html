@@ -1,0 +1,2857 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Повторная проверка готовности к проду — 2026-12-24 - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2026-12-24" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Повторная проверка готовности к проду — 2026-12-24
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Вердикт
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Что сделано с проверки от 2026-12-16
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Итог по уровням
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Находки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Находки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-cicd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. CI/CD и поставка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Тесты и качество
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Безопасность и изоляция tenant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Надёжность
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Данные и миграции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6. Наблюдаемость и эксплуатация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7. Документация и сигнатуры
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Исправлено в этой итерации по итогам повторного анализа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Что проверено исполнением, а что нет
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Решения за владельцем
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2026-12-24">Повторная проверка готовности к проду — 2026-12-24<a class="headerlink" href="#2026-12-24" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Уточнение от 2026-12-24 (позже в тот же день).</strong> Вердикт раздела 1
+получен по коду и исполнением не подтверждается: проверка на реальных
+PostgreSQL, Redis и RabbitMQ нашла блокирующие дефекты основного контура —
+<a href="../2026-12-24-functional-readiness/"><code>2026-12-24-functional-readiness.md</code></a>.
+Ниже — исходный текст без изменений.</p>
+</blockquote>
+<p>Срез: <code>master</code> на <code>105b94a29</code> — после слияния исправлений по проверке от
+2026-12-16 (<code>2026-12-16-production-readiness-review.md</code>, решения 13–21) и
+исправлений этой итерации (раздел 5). Семь уровней
+проверены независимыми read-only аудитами по коду; то, что выполнялось
+исполнением, помечено явно.</p>
+<h2 id="1">1. Вердикт<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><strong>К продусу — с оговорками; блокирующих дефектов основного контура
+(PostgreSQL + RLS, REST/SOAP/GraphQL/SSE/WS с аутентификацией) не найдено.</strong>
+Три позиции должны быть закрыты или явно приняты до подписи релиза:</p>
+<ol>
+<li><strong>Источники-подписки не работают без ручной выдачи политик.</strong> Шесть
+   источников проверяют право чтения под жёстко зашитым <code>anonymous</code>, а шлюз
+   авторизации без явного правила для этой тройки отказывает; правила при старте
+   не заводятся. До выдачи политик события <code>mq</code>/<code>nats</code>/<code>sse</code>/<code>graphql</code>/<code>ws</code>
+   отбрасываются, в тестах проверка заменена на «разрешено».</li>
+<li><strong>Механизмы восстановления написаны и не подключены.</strong> Финализатор зависших
+   saga, очистка DLQ, монитор застрявших записей outbox, retention таблиц — в
+   composition root их нет.</li>
+<li><strong>Эксплуатационные доказательства отсутствуют</strong>: восстановление из бэкапа ни
+   разу не прогонялось, CI на новых коммитах и Sign/Verify/Promote не
+   выполнялись, реестр фич-флагов просрочен.</li>
+</ol>
+<p>Четвёртая позиция той же тяжести — планировщик не возвращал лидерство после
+его потери — исправлена в этой итерации (ADR-0465); на нескольких инстансах с
+живым Redis не проверялась.</p>
+<p>На работу системы не влиял, но вводил в заблуждение ещё один блок —
+документация: клиентские примеры расходились с сигнатурами, runbook'и
+ссылались на отсутствующие инструменты и устаревшие пути, runbook blue-green
+обещает поведение, которого у скрипта нет. Первые два исправлены в этой
+итерации (раздел 5), третий помечен в самом runbook'е (решение 12).</p>
+<h2 id="2-2026-12-16">2. Что сделано с проверки от 2026-12-16<a class="headerlink" href="#2-2026-12-16" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Решение</th>
+<th>Что исполнено</th>
+<th>Коммиты / ADR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI: lint, integration-services, sprint-health</td>
+<td>исправлены после падений на запушенном <code>2c57bdd0d</code></td>
+<td><code>ab8d5d3b9</code></td>
+</tr>
+<tr>
+<td>13 (B)</td>
+<td><code>markdown_to_html</code> переведён на <code>markdown-it-py</code>; дубль <code>dsl/codec/format_converters/</code> удалён; разметка HTML экранируется</td>
+<td><code>aa0bc4209</code>…<code>0437dc0a3</code>, ADR-0464</td>
+</tr>
+<tr>
+<td>15 (A)</td>
+<td>тесты реплея Temporal включены; заглушка повторяет отказы SDK, снятые прогоном</td>
+<td><code>9b7291907</code>, <code>7f39dfaee</code></td>
+</tr>
+<tr>
+<td>17 (A)</td>
+<td>распределённый лок закрыт по умолчанию</td>
+<td><code>070c9aadf</code>, ADR-0461</td>
+</tr>
+<tr>
+<td>18</td>
+<td>RLS на таблицах версий — подтверждено владельцем</td>
+<td>миграция <code>9a761d1f1695</code></td>
+</tr>
+<tr>
+<td>19 + 20 (A)</td>
+<td>целевые метаданные миграций полны, <code>alembic check</code> блокирует; снята избыточная уникальность <code>orderfiles</code></td>
+<td><code>97358816a</code>…<code>22ab57b25</code>, ADR-0463</td>
+</tr>
+<tr>
+<td>21 (A)</td>
+<td>проверка HMAC-цепочки аудита подключена к старту</td>
+<td><code>3e3ba639e</code>, ADR-0459</td>
+</tr>
+<tr>
+<td>deps, образ</td>
+<td>уязвимые зависимости обновлены, исключения аудита обоснованы; системный pip удалён из runtime</td>
+<td><code>cf566cb35</code> (ADR-0460), <code>cb4e4b3c5</code> (ADR-0462)</td>
+</tr>
+<tr>
+<td>OpenAPI</td>
+<td><code>POST /webhooks/sources/{source_id}</code> объявляет 400/404/401</td>
+<td><code>ec3b203cc</code></td>
+</tr>
+<tr>
+<td>14, 16</td>
+<td>branch protection и GitHub Pages — настройка GitHub, за владельцем</td>
+<td>—</td>
+</tr>
+<tr>
+<td>повторный анализ</td>
+<td>лидер планировщика удерживает лок циклом; неудачный запуск после захвата откатывает лидерство</td>
+<td><code>f76509eb1</code>…<code>105b94a29</code>, ADR-0465</td>
+</tr>
+<tr>
+<td>повторный анализ</td>
+<td>туториал RouteBuilder, обзор DSL, runbook'и, <code>CLAUDE.md</code> и <code>AGENTS.md</code> приведены к коду; гейт сверяет примеры с сигнатурами</td>
+<td><code>2e4bb5f9b</code>…<code>45649da38</code></td>
+</tr>
+</tbody>
+</table>
+<p>По ходу найдены и исправлены три регрессии, которые не видели точечные тесты:</p>
+<ul>
+<li>объявление <code>audit_log_immutable</code> и <code>dlq_inbox</code> в метаданных включило для них
+  raw-SQL guard — запись DLQ и аудита отклонялась (<code>02e9441e6</code>);</li>
+<li>таблица <code>workflow_state</code> имеет ORM-модель вне пакета моделей; второе
+  описание таблицы ломало импорт модели (<code>aa3f00a68</code>);</li>
+<li>heartbeat лидера планировщика не возвращал лидерство после потери лока
+  (ADR-0465).</li>
+</ul>
+<h2 id="3">3. Итог по уровням<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Вердикт аудитора</th>
+<th>BLOCKER</th>
+<th>MAJOR</th>
+<th>MINOR</th>
+<th>OBS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI/CD и поставка</td>
+<td>зрелый; конвейер образа реализован полностью</td>
+<td>0</td>
+<td>4</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Тесты и качество</td>
+<td>зрелая база; часть «тестов» ничего не проверяет</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Безопасность и изоляция tenant</td>
+<td>conditionally ready</td>
+<td>0</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Надёжность</td>
+<td>условно готов; «мёртвая проводка»</td>
+<td>0</td>
+<td>7</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Данные и миграции</td>
+<td>условно готов</td>
+<td>0</td>
+<td>4</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Наблюдаемость и эксплуатация</td>
+<td>conditionally ready</td>
+<td>0</td>
+<td>7</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Документация и сигнатуры</td>
+<td>MAJOR: примеры расходятся с сигнатурами, runbook'и ведут на отсутствующие инструменты</td>
+<td>0</td>
+<td>13</td>
+<td>15</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Числа — по классификации аудиторов на момент проверки; исправления этой
+итеренции в таблице не вычтены (см. раздел 5).</p>
+<h2 id="4">4. Находки<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h3 id="41-cicd">4.1. CI/CD и поставка<a class="headerlink" href="#41-cicd" title="Permanent link">&para;</a></h3>
+<p>Готово: базовые образы по digest, многстадийная сборка, non-root, HEALTHCHECK,
+<code>.dockerignore</code>; build → scan → verify → promote с cosign keyless, тег выдаётся
+только после verify; обязательный набор из восьми workflow агрегируется
+release-gate по <code>head_sha</code>; lock-дисциплина (<code>uv sync --locked</code>, <code>uv audit</code>
+fail-closed), SBOM- и contract-diff блокирующие; Helm: probes, securityContext,
+PDB, HPA, NetworkPolicy, migration Job, rolling <code>maxUnavailable: 0</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI-01</td>
+<td>MAJOR</td>
+<td>35 <code>actions/checkout</code> без <code>persist-credentials: false</code> — токен остаётся в <code>.git/config</code> на весь job</td>
+<td>выставить везде, кроме шагов с git-push</td>
+</tr>
+<tr>
+<td>CI-02</td>
+<td>MAJOR</td>
+<td>сторонние actions закреплены по тегам, ни одного по SHA</td>
+<td>пиннинг по SHA (обновление — Dependabot)</td>
+</tr>
+<tr>
+<td>CI-03</td>
+<td>MAJOR</td>
+<td>Windows-образ (<code>deploy/windows-worker/Dockerfile.windows</code>) вне CI: не сканируется, не подписывается; pip и setuptools остаются, зависимостей <code>&gt;=</code></td>
+<td>собрать и сканировать в <code>image.yml</code>, зафиксировать версии по lock</td>
+</tr>
+<tr>
+<td>CI-04</td>
+<td>MAJOR</td>
+<td>gitleaks, safety, trivy-fs — advisory-only (<code>continue-on-error: true</code>)</td>
+<td>gitleaks сделать блокирующим с baseline; trivy-fs — <code>exit-code: 1</code></td>
+</tr>
+<tr>
+<td>CI-05</td>
+<td>MINOR</td>
+<td>мутационный гейт: SKIPPED не роняет job; 4 гейта с <code>\|\| true</code></td>
+<td>рэтчет на SKIPPED, baseline вместо <code>\|\| true</code></td>
+</tr>
+<tr>
+<td>CI-06</td>
+<td>MINOR</td>
+<td>Helm отдаёт только <code>repository:tag</code>, digest невозможен; на master публикуется <code>latest</code></td>
+<td>helper <code>image.digest</code>, digest в values для prod</td>
+</tr>
+<tr>
+<td>CI-07</td>
+<td>MINOR</td>
+<td><code>release.yml</code>: <code>workflow_dispatch</code> без guard'а по ref</td>
+<td>условие на тег</td>
+</tr>
+<tr>
+<td>CI-08</td>
+<td>MINOR</td>
+<td>migration Job без <code>readOnlyRootFilesystem</code></td>
+<td>включить + <code>emptyDir</code> для tmp</td>
+</tr>
+<tr>
+<td>CI-09</td>
+<td>MINOR</td>
+<td>анти-аффинити только preferred, нет topology spread</td>
+<td><code>topologySpreadConstraints</code> по хосту</td>
+</tr>
+<tr>
+<td>CI-10</td>
+<td>MINOR</td>
+<td><code>automountServiceAccountToken: true</code> без потребности в K8s API</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>CI-11</td>
+<td>MINOR</td>
+<td>inline <code>--ignore-vuln CVE-2025-69872</code> в workflow вне канонического allowlist</td>
+<td>перенести в <code>.security/pip-audit-allowlist.txt</code></td>
+</tr>
+<tr>
+<td>CI-12</td>
+<td>OBS</td>
+<td>HEALTHCHECK образа — TCP-коннект, а не HTTP</td>
+<td><code>curl /health/live</code></td>
+</tr>
+<tr>
+<td>CI-13</td>
+<td>OBS</td>
+<td>compose: <code>kafka-ui:latest</code>, инфраструктурные образы без digest; dev-compose публикует порты postgres/redis</td>
+<td>digest для prod-compose</td>
+</tr>
+<tr>
+<td>CI-14</td>
+<td>OBS</td>
+<td>docs-publish запрашивает <code>pages: write</code> и <code>id-token: write</code>, публикуя push'ем в gh-pages</td>
+<td>убрать неиспользуемые права</td>
+</tr>
+<tr>
+<td>CI-15</td>
+<td>OBS</td>
+<td>SLSA-провенанс не генерируется (есть cosign attest)</td>
+<td>зафиксировать в roadmap</td>
+</tr>
+<tr>
+<td>CI-16</td>
+<td>OBS</td>
+<td>release-gate: <code>cancel-in-progress: true</code> против комментария «наблюдатель»</td>
+<td>согласовать</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2. Тесты и качество<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<p>Готово: <code>--strict-markers</code>, 19 маркеров, <code>importlib</code>-режим, эталонная изоляция
+process-global состояния между тестами, честный grouped-runner с fail-closed
+агрегатом, coverage-рэтчет (baseline 77.68 %), мутационный гейт на 10 модулях,
+contract-гейты, xfail-банк с гейтом размера.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>MAJOR</td>
+<td><code>tests/integration/test_http_endpoints.py</code>: 17 тестов, 0 <code>assert</code>, возвращают <code>bool</code> — всегда зелёные</td>
+<td>удалить или переписать на ASGITransport; <code>-W error::pytest.PytestReturnNotNoneWarning</code></td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>MAJOR</td>
+<td>гейт flaky-карантина <code>check_flaky_test_budget.py</code> не подключён ни к одному workflow; все 10 записей allowlist просрочены</td>
+<td>подключить в lint; починить или перевести в xfail-банк</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>MAJOR</td>
+<td>6 тестов компиляции workflow-шагов отключены <code>skip</code> с формулировкой «tests pass individually»</td>
+<td>снять skip, починив изоляцию</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>MAJOR</td>
+<td>в основном CI-прогоне нет таймаута на тест</td>
+<td><code>--timeout</code> в grouped-runner</td>
+</tr>
+<tr>
+<td>T-05</td>
+<td>MAJOR</td>
+<td>job <code>integration-services</code> отбирает <code>-m "requires_pg or testcontainers or postgres"</code> — таких тестов 4; остальные контейнерные тесты без маркеров</td>
+<td>проставить маркеры + гейт «testcontainers ⇒ маркер»</td>
+</tr>
+<tr>
+<td>T-06</td>
+<td>MINOR</td>
+<td>8 <code>assert True</code>, в том числе тесты только с docstring</td>
+<td>заменить на реальные проверки</td>
+</tr>
+<tr>
+<td>T-07</td>
+<td>MINOR</td>
+<td>~283 тест-функции без <code>assert</code>/<code>raises</code> (эвристика)</td>
+<td>AST-гейт</td>
+</tr>
+<tr>
+<td>T-08</td>
+<td>MINOR</td>
+<td><code>importorskip("fastexcel")</code>: пакет не объявлен ни в pyproject, ни в uv.lock — тест не выполняется нигде</td>
+<td>объявить или перевести на openpyxl</td>
+</tr>
+<tr>
+<td>T-09</td>
+<td>MINOR</td>
+<td><code>asyncio_default_fixture_loop_scope</code> не задан — deprecation-предупреждение в каждом прогоне</td>
+<td>задать <code>function</code></td>
+</tr>
+<tr>
+<td>T-10</td>
+<td>MINOR</td>
+<td>per-layer coverage-пороги только informational</td>
+<td>включить <code>--strict</code> после калибровки</td>
+</tr>
+<tr>
+<td>T-11</td>
+<td>OBS</td>
+<td><code>tests/perf</code> не выполняется нигде</td>
+<td>perf-gate или удалить</td>
+</tr>
+<tr>
+<td>T-12</td>
+<td>OBS</td>
+<td>55 <code>time.sleep(</code> в тестах, 15 <code>wait_for</code> с таймаутом 0.01–0.1 с</td>
+<td>event-driven ожидания</td>
+</tr>
+<tr>
+<td>T-13</td>
+<td>OBS</td>
+<td>1307 <code># type: ignore</code> и 206 <code># noqa</code> в тестах</td>
+<td>рэтчет</td>
+</tr>
+<tr>
+<td>T-14</td>
+<td>OBS</td>
+<td>167 прямых мутаций <code>sys.modules</code>, компенсирующая инфраструктура в conftest</td>
+<td>monkeypatch.setitem</td>
+</tr>
+<tr>
+<td>T-15</td>
+<td>OBS</td>
+<td>mutation score baseline 22 %</td>
+<td>поднимать инкрементально</td>
+</tr>
+<tr>
+<td>T-16</td>
+<td>OBS</td>
+<td>hypothesis без единого profile</td>
+<td>profile <code>ci</code></td>
+</tr>
+<tr>
+<td>T-17</td>
+<td>OBS</td>
+<td><code>tests/unit/test_main.py</code> игнорируется и выполняется нигде</td>
+<td>перенести на <code>app_factory</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-tenant">4.3. Безопасность и изоляция tenant<a class="headerlink" href="#43-tenant" title="Permanent link">&para;</a></h3>
+<p>Готово: глобальный auth-guard с узким allowlist, authN на WS/SSE/SOAP/GraphQL,
+capability-гейт обязателен в prod/staging (нарушение CRITICAL блокирует старт),
+RLS с <code>FORCE</code>, Argon2id для API-ключей, JWT без <code>none</code>, SSRF-guard на части
+путей, SandboxedEnvironment для Jinja2, defusedxml, <code>RestrictedUnpickler</code>,
+<code>yaml.safe_load</code>, rate limit на вход, CSRF для cookie-auth, заголовки
+HSTS/XCTO/XFO/CSP.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-1</td>
+<td>MAJOR</td>
+<td>Streamlit: страница «Мастер генерации кода» запускает локальный <code>subprocess</code> без <code>require_auth</code>; <code>require_auth</code> есть в 23 страницах из 71</td>
+<td>централизованный гейт в <code>setup_page</code></td>
+</tr>
+<tr>
+<td>F-2</td>
+<td>MAJOR</td>
+<td>без tenant-контекста ORM-запрос идёт без фильтра (ADR-0448): вне HTTP-путей защита — только RLS</td>
+<td>обязать <code>bind_tenant</code> на не-HTTP путях</td>
+</tr>
+<tr>
+<td>F-3</td>
+<td>MAJOR</td>
+<td>raw-SQL guard принимает предикат <code>tenant_id</code> в любом месте, с <code>&lt;&gt;</code>/<code>!=</code>, не вырезает <code>$$…$$</code>; предикат по другой таблице легализует внешний DML</td>
+<td>привязать предикат к целевой таблице</td>
+</tr>
+<tr>
+<td>F-4</td>
+<td>MINOR</td>
+<td><code>TABLE &lt;имя&gt;</code> не разбирается guard'ом</td>
+<td>добавить в регулярное выражение</td>
+</tr>
+<tr>
+<td>F-5</td>
+<td>MINOR</td>
+<td><code>HashChainLedger</code> — мёртвый код (0 использований), боевой путь — HMAC <code>ImmutableAuditStore</code></td>
+<td>удалить</td>
+</tr>
+<tr>
+<td>F-6</td>
+<td>MINOR</td>
+<td><code>OutboundHttpClient</code> не вызывает <code>assert_safe_url</code>; <code>assert_safe_url</code> не резолвит DNS</td>
+<td>встроить, запретить <code>**</code> в <code>net.*</code></td>
+</tr>
+<tr>
+<td>F-7</td>
+<td>MINOR</td>
+<td>CORS: default localhost + <code>allow_credentials=True</code>; prod-валидатор запрещает только <code>*</code></td>
+<td>запретить localhost в prod</td>
+</tr>
+<tr>
+<td>F-8</td>
+<td>MINOR</td>
+<td>Graylog GELF: TLS-verify отключается опцией</td>
+<td>CRITICAL в валидаторе при <code>tls_verify=false</code></td>
+</tr>
+<tr>
+<td>F-9</td>
+<td>OBS</td>
+<td>gRPC: один общий статический <code>api_key</code>, mTLS опционален</td>
+<td>per-tenant ключи</td>
+</tr>
+<tr>
+<td>F-10</td>
+<td>OBS</td>
+<td>нет <code>Referrer-Policy</code></td>
+<td>добавить</td>
+</tr>
+<tr>
+<td>F-11</td>
+<td>OBS</td>
+<td><code>/metrics</code>, <code>/docs</code>, <code>/openapi.json</code> в public-allowlist безусловно</td>
+<td>убрать <code>/metrics</code> из allowlist</td>
+</tr>
+<tr>
+<td>F-12</td>
+<td>OBS</td>
+<td>ключ HMAC аудита fallback'ится на общий <code>secret_key</code></td>
+<td>выделенный ключ + валидатор prod</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44">4.4. Надёжность<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
+<p>Готово: <code>LifecycleRunner</code> с per-op таймаутами и откатом частично поднятых
+операций, порядок остановки (дренаж HTTP → подсистемы → соединения → TaskRegistry),
+503 на новые запросы при остановке, health-агрегатор с per-check таймаутами,
+transactional outbox с claim-lease (<code>SKIP LOCKED</code> + advisory lock + sweeper),
+inbox-идемпотентность, лок миграций fail-closed, TaskRegistry с сильными ссылками,
+персистентные курсоры CDC, circuit breaker fail-closed на misconfig.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-1</td>
+<td>MAJOR</td>
+<td>Vault: <code>hvac.Client</code> без таймаута, чтение под общей <code>asyncio.Lock</code>; неудачное чтение возвращает <code>None</code> и кэшируется на TTL</td>
+<td>таймаут сессии, не кэшировать ошибку</td>
+</tr>
+<tr>
+<td>R-2</td>
+<td>MAJOR</td>
+<td><code>CompensatingDriverWorker</code> не вызывается в composition root — saga с незавершёнными компенсациями не финализируется</td>
+<td>подключить в startup (leader-only)</td>
+</tr>
+<tr>
+<td>R-3</td>
+<td>MAJOR</td>
+<td>DLQ retention cleanup не подключён; <code>dlq.enabled/interval_hours</code> — dead config</td>
+<td>подключить</td>
+</tr>
+<tr>
+<td>R-4</td>
+<td>MAJOR</td>
+<td>Temporal replay без таймаута; на обрезанной истории <code>replay_workflow</code> не завершается (проверено исполнением: <code>asyncio.wait_for</code> не срабатывает)</td>
+<td>предвалидация истории + внешний таймаут job</td>
+</tr>
+<tr>
+<td>R-5</td>
+<td>MAJOR</td>
+<td>legacy outbox-путь (<code>fetch_pending</code>, «не multi-instance safe») достижим флагом; sweeper регистрируется на каждом инстансе</td>
+<td>запретить legacy в prod, guard по лидерству</td>
+</tr>
+<tr>
+<td>R-6</td>
+<td>MAJOR</td>
+<td>лидер планировщика: одна попытка захвата при старте, без re-acquire</td>
+<td><strong>исправлено</strong> (ADR-0465)</td>
+</tr>
+<tr>
+<td>R-7</td>
+<td>MAJOR</td>
+<td>stuck-pending монитор default-OFF, не включён ни в одном профиле</td>
+<td>включить в prod.yml</td>
+</tr>
+<tr>
+<td>R-8</td>
+<td>MINOR</td>
+<td>неограниченные <code>asyncio.Queue()</code> в workflow-runner и file-watcher</td>
+<td><code>maxsize</code> + метрика</td>
+</tr>
+<tr>
+<td>R-9</td>
+<td>MINOR</td>
+<td>granian без ограничения конкурентности (uvicorn — hardcoded 1000)</td>
+<td>вынести в settings</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>MINOR</td>
+<td>Mongo — REQUIRED-операция старта для опциональной зависимости</td>
+<td>понизить критичность</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>MINOR</td>
+<td>file-watcher без стартового скана — события за время простоя теряются</td>
+<td>стартовый scan / reconcile</td>
+</tr>
+<tr>
+<td>R-12</td>
+<td>MINOR</td>
+<td>Kafka-публикация без per-attempt таймаута</td>
+<td>producer timeout</td>
+</tr>
+<tr>
+<td>R-13</td>
+<td>OBS</td>
+<td>doc drift: <code>OutboxSettings.enabled</code> «default-OFF», фактически <code>True</code></td>
+<td>поправить описание</td>
+</tr>
+<tr>
+<td>R-14</td>
+<td>OBS</td>
+<td><code>except A, B:</code> (PEP 758) в прод-коде — пол Python 3.14</td>
+<td>уже зафиксировано: <code>requires-python = "&gt;=3.14,&lt;3.15"</code></td>
+</tr>
+<tr>
+<td>R-15</td>
+<td>OBS</td>
+<td><code>shutdown_timeout = graceful − 15</code>: предположение о preStop захардкожено</td>
+<td>один источник</td>
+</tr>
+<tr>
+<td>R-16</td>
+<td>OBS</td>
+<td>HTTP: pool-timeout (30) больше read (15)</td>
+<td><code>pool</code> ≤ <code>connect</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="45">4.5. Данные и миграции<a class="headerlink" href="#45" title="Permanent link">&para;</a></h3>
+<p>Готово: цепочка линейна (28 файлов, одна голова <code>c4f8a2d6b9e1</code>), все downgrade
+содержательные (единственный <code>pass</code> — <code>ALTER TYPE ADD VALUE</code>, обоснован),
+лок миграций fail-closed, <code>alembic check</code> блокирует, seed без учётных данных,
+bootstrap-admin с политикой паролей, RLS-миграция канонична, tenant-колонки
+добавлены online-safe, пулы и таймауты настраиваемы, backup-скрипты и
+DR-runbook существуют.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-01</td>
+<td>MAJOR</td>
+<td>retention написан и не подключён: <code>purge_old_versions</code>, <code>start_dlq_cleanup</code>; <code>outbox_messages</code> не удаляется никогда</td>
+<td>подключить в scheduler/TaskRegistry, настройки в профиле</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>MAJOR</td>
+<td>восстановление из бэкапа не прогонялось ни разу (в <code>disaster_recovery.md</code> строка «Последняя успешная DR-проверка» была не заполнена); RPO 1 ч только pg_dump без PITR</td>
+<td>restore-drill на копии дампа</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>MAJOR</td>
+<td>все <code>CREATE INDEX</code> блокирующие, без <code>CONCURRENTLY</code>; на DDL-соединении нет <code>lock_timeout</code>/<code>statement_timeout</code></td>
+<td><code>SET lock_timeout</code> + retry в <code>env.py</code></td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>MAJOR</td>
+<td>SQLite не запрещён в prod валидатором; на SQLite миграции не выполняются (create_all)</td>
+<td>CRITICAL-правило «sqlite в prod запрещён»</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>MINOR</td>
+<td>FK без индексов: <code>orders.order_kind_id</code>, <code>orderfiles.file_id</code></td>
+<td>добавить индексы</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td>MINOR</td>
+<td>статусные колонки без CHECK (кроме <code>audit_log_immutable.outcome</code>)</td>
+<td>CHECK-констрейнты</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>MINOR</td>
+<td><code>username</code>/<code>email</code> глобально уникальны при multi-tenant</td>
+<td>зафиксировать в ADR или <code>(tenant_id, email)</code></td>
+</tr>
+<tr>
+<td>D-08</td>
+<td>MINOR</td>
+<td><code>audit_hmac_verify_enabled</code> default False, ни в одном профиле не включён</td>
+<td>включить в prod.yml</td>
+</tr>
+<tr>
+<td>D-09</td>
+<td>MINOR</td>
+<td>миграции требуют Redis: убитый по <code>activeDeadlineSeconds</code> pod держит лок TTL 300 с</td>
+<td>runbook, TTL &lt; deadline</td>
+</tr>
+<tr>
+<td>D-10</td>
+<td>MINOR</td>
+<td>Helm-hook только <code>pre-upgrade</code>: при первом <code>helm install</code> миграции не выполняются</td>
+<td><code>pre-install,pre-upgrade</code></td>
+</tr>
+<tr>
+<td>D-11</td>
+<td>OBS</td>
+<td><code>DateTime</code> без <code>timezone=True</code> в BaseModel и моделях расширений</td>
+<td>новые таблицы — только <code>timezone=True</code></td>
+</tr>
+<tr>
+<td>D-12</td>
+<td>OBS</td>
+<td>бэктик в <code>ck</code> naming convention (ADR-0463, «Не покрыто»)</td>
+<td>отдельная миграция</td>
+</tr>
+<tr>
+<td>D-13</td>
+<td>OBS</td>
+<td><code>compare_server_default</code> выключен</td>
+<td>включить</td>
+</tr>
+<tr>
+<td>D-14</td>
+<td>OBS</td>
+<td><code>application_name</code> не задаётся; SQL роли приложения с минимальными грантами отсутствует</td>
+<td><code>app_role.sql</code></td>
+</tr>
+<tr>
+<td>D-15</td>
+<td>OBS</td>
+<td>pgbouncer нигде не упомянут</td>
+<td>зафиксировать режим pooling</td>
+</tr>
+<tr>
+<td>D-16</td>
+<td>OBS</td>
+<td>docstrings миграций содержат координаты спринтов (рэтчет D281 исключает <code>versions/</code>)</td>
+<td>почистить</td>
+</tr>
+<tr>
+<td>D-17</td>
+<td>OBS</td>
+<td>slug <code>seed_default_admin</code> устарел (админ из миграции удалён)</td>
+<td>косметика</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46">4.6. Наблюдаемость и эксплуатация<a class="headerlink" href="#46" title="Permanent link">&para;</a></h3>
+<p>Готово: structlog-JSON с маскированием PII, async-GELF с очередью и
+disk-fallback, единый Prometheus-реестр с CI-гейтом на кардинальность, набор
+k8s-проб, multi-window SLO burn-rate алерты с runbook_url, 14 дашбордов,
+27 runbook'ов, prod-валидатор с блокирующими CRITICAL, HMAC-цепочка аудита.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OBS-01</td>
+<td>MAJOR</td>
+<td><code>PrometheusAlertManager</code> (cert_expired, circuit_breaker_open…) нигде не инстанцируется — правила не доставляются</td>
+<td>рендерить <code>render_rules_yaml()</code> при сборке</td>
+</tr>
+<tr>
+<td>OBS-02</td>
+<td>MAJOR</td>
+<td><code>CertPrometheusExporter</code> не создаётся ни в одном lifespan</td>
+<td>инстанцировать в startup-phase</td>
+</tr>
+<tr>
+<td>OBS-03</td>
+<td>MAJOR</td>
+<td>OTel TracerProvider без Sampler — 100 % сэмпл в prod</td>
+<td><code>ParentBased(TraceIdRatioBased(…))</code></td>
+</tr>
+<tr>
+<td>OBS-04</td>
+<td>MAJOR</td>
+<td>traceparent не переносится в outbox dispatcher и RabbitMQ publisher</td>
+<td>inject/extract</td>
+</tr>
+<tr>
+<td>OBS-05</td>
+<td>MAJOR</td>
+<td>реестр флагов: 124 записи, все владельцы <code>TBD</code>, 121 срок истёк; 261 bool-флаг в коде; гейт warn-only</td>
+<td>заполнить, включить <code>--strict</code></td>
+</tr>
+<tr>
+<td>OBS-06</td>
+<td>MAJOR</td>
+<td>alertmanager-правила: 3 алерта; helm <code>prometheustrule</code> default-OFF; нет правил на пулы, DLQ, лидера, CDC, Graylog</td>
+<td>включить в prod, добавить правила</td>
+</tr>
+<tr>
+<td>OBS-07</td>
+<td>MAJOR</td>
+<td>потеря логов при переполнении GELF-очереди не экспортируется и не алертится</td>
+<td>gauge <code>logging_dropped_total</code></td>
+</tr>
+<tr>
+<td>OBS-08</td>
+<td>MINOR</td>
+<td><code>user_id</code> в логах всегда <code>unknown</code></td>
+<td>биндить из auth-контекста</td>
+</tr>
+<tr>
+<td>OBS-09</td>
+<td>MINOR</td>
+<td>описания ~13 флагов говорят «default-OFF» при <code>default=True</code></td>
+<td>гейт</td>
+</tr>
+<tr>
+<td>OBS-10</td>
+<td>MINOR</td>
+<td>нет <code>/tech/version</code> (git sha, образ)</td>
+<td>реализовать</td>
+</tr>
+<tr>
+<td>OBS-11</td>
+<td>MINOR</td>
+<td><code>docs/adr/INDEX.md</code> неполон (числа — DOC-17)</td>
+<td>решение 11</td>
+</tr>
+<tr>
+<td>OBS-12</td>
+<td>MINOR</td>
+<td>README-блок метрик зафиксирован на HEAD от 2026-12-18</td>
+<td><code>--write</code> перед тегом</td>
+</tr>
+<tr>
+<td>OBS-13</td>
+<td>MINOR</td>
+<td>Streamlit: <code>require_auth</code> есть в 23 страницах из 71; 3 страницы исполняют subprocess</td>
+<td>гейт в <code>setup_page</code></td>
+</tr>
+<tr>
+<td>OBS-14</td>
+<td>MINOR</td>
+<td>admin-действия пишутся в лог-канал, не в HMAC-цепочку; verify opt-in</td>
+<td>писать в <code>ImmutableAuditStore</code></td>
+</tr>
+<tr>
+<td>OBS-15</td>
+<td>OBS</td>
+<td>экспортёр сертификатов в отдельном реестре, не смерженном в <code>/metrics</code></td>
+<td>см. OBS-02</td>
+</tr>
+<tr>
+<td>OBS-16</td>
+<td>OBS</td>
+<td>ветка graypy мёртвая (пакета нет в зависимостях)</td>
+<td>удалить</td>
+</tr>
+<tr>
+<td>OBS-17</td>
+<td>OBS</td>
+<td>нет метрик и алертов по лидеру планировщика и отставанию CDC</td>
+<td><code>scheduler_leader_active</code>, <code>cdc_lag_seconds</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="47">4.7. Документация и сигнатуры<a class="headerlink" href="#47" title="Permanent link">&para;</a></h3>
+<p>Готово: OpenAPI/AsyncAPI/JSON-Schema генерируются из кода; примеры <code>routes/</code>
+валидны; docstring'и core и dsl в выборке из 40 функций точны; метрики README,
+счётчики плагинов и маршрутов генерируются и гейтятся; большая часть
+SETTINGS_GUIDE и RPA_GUIDE соответствует коду.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>S</th>
+<th>Что</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOC-01</td>
+<td>MAJOR</td>
+<td>туториал 14: <code>db_call_procedure</code> с одним позиционным аргументом и несуществующим <code>args=</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-02</td>
+<td>MAJOR</td>
+<td><code>db_query(params=…)</code> — параметра нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-03</td>
+<td>MAJOR</td>
+<td><code>db_query_external(query=…)</code> вместо <code>sql=</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-04</td>
+<td>MAJOR</td>
+<td><code>dispatch_action(…, mode=)</code> — параметра нет; <code>mode</code> есть у <code>invoke</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-05</td>
+<td>MAJOR</td>
+<td><code>policy.rate_limit(requests=, window_seconds=)</code> вместо <code>rate=</code>, <code>per_seconds=</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-06</td>
+<td>MAJOR</td>
+<td><code>policy.circuit_breaker(failure_threshold=…)</code> — параметры другой версии метода (обёртка процессоров)</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-07</td>
+<td>MAJOR</td>
+<td><code>write_file(content=…)</code> — параметра нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-08</td>
+<td>MAJOR</td>
+<td><code>to("response", code=…)</code> — строковой формы в Python-цепочке нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-09</td>
+<td>MINOR</td>
+<td><code>email(body=)</code> вместо <code>body_template=</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-10</td>
+<td>MINOR</td>
+<td><code>shell(args="&lt;строка&gt;", result_property=…)</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-11</td>
+<td>MINOR</td>
+<td><code>webhook_verify(signature=…)</code> вместо <code>header=</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-12</td>
+<td>MINOR</td>
+<td><code>docs/dsl/index.md</code>: <code>route.from_db()</code> — метода нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-13</td>
+<td>MINOR</td>
+<td><code>route.invoke_llm()</code> — метода нет (<code>call_llm</code>)</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-14</td>
+<td>MINOR</td>
+<td>дерево в <code>docs/dsl/index.md</code>: <code>builders/base.py</code> — пакет, <code>yaml_loader/validate.py</code> нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-15</td>
+<td>MINOR</td>
+<td>«25 категорий» против «18 categories» в одном файле</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-16</td>
+<td>MAJOR</td>
+<td><code>CLAUDE.md</code> обещает DB2; код и <code>AGENTS.md</code> — не поддерживается</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-17</td>
+<td>MAJOR</td>
+<td><code>docs/adr/INDEX.md</code>: 249 записей против 426 файлов с номерами (405 вида <code>NNNN-</code>, 17 <code>NNNNa-</code>, 3 <code>ADR-NNN-</code>, один <code>NNNN.N-</code>). <code>generate_adr_index.py</code> берёт только файлы с заголовком <code># ADR-XXXX — …</code> и не видит 177; <code>build_adr_index.py</code> видит 408 и выдаёт другой формат</td>
+<td>решение 11</td>
+</tr>
+<tr>
+<td>DOC-18</td>
+<td>MAJOR</td>
+<td>runbook blue-green и сам скрипт ссылались на устаревший путь <code>scripts/</code> (скрипт перенесён в <code>tools/</code>)</td>
+<td><strong>исправлено</strong>; прогон runbook'а — решение 12</td>
+</tr>
+<tr>
+<td>DOC-19</td>
+<td>MAJOR</td>
+<td>DR-runbook: <code>check_pre_prod.py --only secrets_rotation</code> (нет ни файла, ни режима), <code>replay_audit_disk_buffer.sh</code></td>
+<td>команда исправлена, скрипт помечен</td>
+</tr>
+<tr>
+<td>DOC-20</td>
+<td>MAJOR</td>
+<td>incident-response: <code>tools/audit/redact_logs.py</code> не существует</td>
+<td>помечен</td>
+</tr>
+<tr>
+<td>DOC-21</td>
+<td>MINOR</td>
+<td><code>infrastructure/README.md</code>: «33 импорта в 16 файлах», фактически 42 в 21</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-22</td>
+<td>MINOR</td>
+<td>MIDDLEWARE.md: импорт <code>core.utils.retry_helper</code> — модуля нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-23</td>
+<td>MINOR</td>
+<td>docstring <code>ftp_upload</code>: «FTP/SFTP», фактически FTP over TLS, SFTP не реализован</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-24</td>
+<td>MINOR</td>
+<td>SETTINGS_GUIDE: <code>core/config/base.py</code> и <code>services.py</code> стали пакетами</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-25</td>
+<td>MINOR</td>
+<td><code>yaml_loader/validate.py</code> в дереве</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-26</td>
+<td>MINOR</td>
+<td><code>AGENTS.md</code>: фаза от 2026-12-01, повторная проверка не упомянута</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-27</td>
+<td>MINOR</td>
+<td>пять ссылок на отсутствующий <code>PLAN.md</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-28</td>
+<td>MINOR</td>
+<td>семь скриншотов «(TODO)» в <code>grafana-import.md</code>; scaffold-статусы в DR</td>
+<td>статус DR снят; скриншоты — за командой</td>
+</tr>
+<tr>
+<td>DOC-29</td>
+<td>OBS</td>
+<td>RPA-процессор <code>FileWatchProcessor</code> (<code>engine/processors/rpa/operations/filewatchprocessor.py</code>) недостижим из YAML: builder-метода нет. Одноимённый процессор в <code>engine/processors/file_watch.py</code> достижим через <code>watch_files()</code></td>
+<td>решение 13</td>
+</tr>
+<tr>
+<td>DOC-30</td>
+<td>OBS</td>
+<td>шаги-конвертеры (<code>markdown_to_html</code>, <code>avro_*</code>, <code>protobuf_*</code>, <code>toml_*</code>) не описаны в клиентских гайдах</td>
+<td>дописать раздел</td>
+</tr>
+<tr>
+<td>DOC-31</td>
+<td>OBS</td>
+<td>числа в AGENTS и CLAUDE (LOC, профили, модули настроек) разъехались</td>
+<td>AGENTS обновлён, хрупкие LOC убраны</td>
+</tr>
+<tr>
+<td>DOC-32</td>
+<td>OBS</td>
+<td>mkdocs: строгий режим включён флагом в CI и Makefile, в <code>mkdocs.yml</code> нет <code>strict: true</code>; около 900 страниц вне навигации</td>
+<td>решение 14</td>
+</tr>
+<tr>
+<td>DOC-33</td>
+<td>OBS</td>
+<td>перечень entrypoints в <code>AGENTS.md</code> неполный</td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-34</td>
+<td>OBS</td>
+<td>«Phase B» в docstring протокола <code>ActionDispatcher</code></td>
+<td><strong>исправлено</strong></td>
+</tr>
+<tr>
+<td>DOC-35</td>
+<td>OBS</td>
+<td><code>dsl/processors/</code> в дереве — каталога нет</td>
+<td><strong>исправлено</strong></td>
+</tr>
+</tbody>
+</table>
+<p>При переписывании нашлось больше, чем в аудите (аудитор отметил 9 вызовов из
+примерно 35, неверны свыше 25): точка входа <code>RouteBuilder("id").from_(…)</code>
+вместо classmethod <code>from_(route_id, source=…)</code>, <code>crud_*(id=…)</code>,
+<code>expose_proxy(port=, path=)</code>, <code>timer</code>, <code>poll</code>, <code>publish_event(topic=, body=)</code>,
+<code>notify_cascade(…, body=)</code>, <code>schedule("…")</code>, <code>write_s3(content=…)</code>,
+<code>proxy(src="/legacy")</code> (<code>src</code> — <code>&lt;protocol&gt;:&lt;address&gt;</code>), YAML-блок с
+верхнеуровневым <code>to.response</code> (в YAML ответ с кодом — шаг в <code>steps</code>).</p>
+<h2 id="5">5. Исправлено в этой итерации по итогам повторного анализа<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Находка</th>
+<th>Исправление</th>
+<th>ADR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-6 лидер планировщика без re-acquire</td>
+<td>единый цикл удержания и захвата; потеря владения приостанавливает задания, возврат возобновляет; неудачный запуск после захвата откатывает лидерство</td>
+<td>ADR-0465</td>
+</tr>
+<tr>
+<td>—</td>
+<td>разметка HTML в <code>markdown_to_html</code> экранируется (у пресетов <code>commonmark</code>/<code>gfm-like</code> библиотеки <code>html=True</code>)</td>
+<td>ADR-0464</td>
+</tr>
+<tr>
+<td>DOC-01…16, 21…27, 33…35</td>
+<td>туториал RouteBuilder и обзор DSL переписаны по сигнатурам; пути, счётчики, DB2, <code>ftp_upload</code>, координата фазы в docstring; примеры взяты под гейт <code>tests/unit/docs/test_tutorial_builder_signatures.py</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>DOC-18…20</td>
+<td>runbook'и DR и incident-response помечают шаги с отсутствующими инструментами; DR говорит, что проверка не проводилась. В runbook blue-green и в самом скрипте исправлен путь к скрипту (<code>tools/</code>),</td>
+<td></td>
+</tr>
+<tr>
+<td>расхождение тела runbook'а со скриптом помечено в статус-блоке; в трёх runbook'ах ссылки на отсутствующий <code>PLAN.md</code> заменены на существующий план</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>—</td>
+<td>стаб <code>RouteBuilder</code> перегенерирован: <code>tools.gen_dsl_stubs --check</code> находил дрейф двух docstring, один остался после ADR-0464</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. Что проверено исполнением, а что нет<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>Проверено исполнением локально:</p>
+<ul>
+<li>полная серия по группам CI на срезе метаданных миграций: 54 группы,
+  26 336 passed, 219 skipped; 8 тестов, запускающих subprocess через
+  <code>.venv/bin/python</code>, пройдены в основном дереве;</li>
+<li>полная серия по группам CI на срезе с исправлениями этой итерации
+  (<code>835d7073a</code>; после него менялись только тексты документов): 54 группы,
+  26 332 passed, 222 skipped, 14 xfailed, ошибок нет; упали те же 8 тестов с
+  subprocess через <code>.venv/bin/python</code>, в основном дереве — 48 passed;</li>
+<li><code>alembic upgrade head</code> → <code>alembic check</code> на PostgreSQL 16 (контейнер),
+  откат и повторное применение <code>c4f8a2d6b9e1</code>;</li>
+<li>DDL корневой миграции <code>orderfiles</code> на PostgreSQL 16.15 (одна запись
+  ограничения при inline-объявлении);</li>
+<li>tenant-guard для <code>dlq_inbox</code> и <code>audit_log_immutable</code> до и после правки;</li>
+<li>отказы реального <code>Replayer</code> (temporalio 1.38.0) на полной и на обрезанной
+  истории;</li>
+<li>пресеты <code>markdown-it-py</code> 4.4.0;</li>
+<li>Trivy в режиме CI на образе из master — без находок;</li>
+<li>гейт документации: на страницах до правки 3 failed (сигнатуры, импорты,
+  YAML-блок не разбирался парсером), после — 3 passed;</li>
+<li>ветка лидера: 15 тестов с <code>-W error::RuntimeWarning</code>, четыре мутанта
+  откатной ветки ловятся, 344 passed смежных наборов в worktree и в основном
+  дереве после слияния;</li>
+<li><code>mkdocs build --strict</code> по ветке документации — exit 0, предупреждений нет.</li>
+</ul>
+<p>Не проверено: CI на новых коммитах (пуш за владельцем), Sign/Verify/Promote,
+Trivy в CI с другой базой уязвимостей, сборка образа,
+восстановление из бэкапа, поведение на реальных Redis/PostgreSQL/брокерах
+под нагрузкой, фактическая конфигурация прод-инстансов, несколько инстансов
+планировщика с живым Redis.</p>
+<p>На запушенном <code>2c57bdd0d</code> красны два job'а. <code>pre-prod-check</code> — 25 из 37
+проверок, единственный провал — <code>ruff</code> хотел переформатировать один файл; на
+текущем master <code>ruff format --check --diff ./src</code> чист. <code>Scan (Trivy)</code> в
+<code>image</code> — exit 1 по HIGH/CRITICAL, каких уязвимостей — в журнале job'а нет;
+локальный скан образа из master чист. Закрывают ли эти падения сделанные
+исправления, покажет CI после пуша.</p>
+<h2 id="7">7. Решения за владельцем<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>По умолчанию берётся вариант A. Пункты 1–5 закрывают MAJOR, которые влияют на
+работу в проде; 6–14 — усиление. Решение 13 — удаление кода, исполняется
+только после подтверждения.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Вопрос</th>
+<th>Варианты</th>
+<th>Рекомендация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Источники-подписки под <code>anonymous</code> (mq, nats, nats_jetstream, sse, graphql_subscription, websocket)</td>
+<td><strong>A</strong> — источник работает от сервисного принципала; право выдаётся ему явно; без права источник не стартует с понятной ошибкой, тесты без подмены проверки. <strong>B</strong> — оставить <code>anonymous</code>, завести политики в seed, описать в runbook. <strong>C</strong> — проверку сделать опциональной флагом.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>«Тесты» без проверок: <code>test_http_endpoints.py</code> (17 без <code>assert</code>), 8 <code>assert True</code></td>
+<td><strong>A</strong> — удалить файл, <code>assert True</code> заменить проверками, включить <code>-W error::pytest.PytestReturnNotNoneWarning</code>. <strong>B</strong> — переписать 17 тестов на ASGITransport. <strong>C</strong> — оставить.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Тестовая инфраструктура: flaky-гейт не подключён и 10 записей просрочены; нет таймаута на тест; маркеры integration-job; 6 тестов на skip</td>
+<td><strong>A</strong> — всё: гейт в lint и разбор просроченных записей, <code>--timeout</code> в grouped-runner, маркеры контейнерным тестам, снять 6 skip. <strong>B</strong> — только таймаут и гейт. <strong>C</strong> — отдельным планом.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Механизмы восстановления не подключены: финализатор saga, очистка DLQ, монитор застрявших записей outbox, retention</td>
+<td><strong>A</strong> — подключить как фоновые задачи лидера, настройки в профиле, ADR. <strong>B</strong> — только монитор и очистка DLQ. <strong>C</strong> — пометить «не включено».</td>
+<td>A</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vault-клиент без таймаута и с кэшированием ошибок; legacy-путь outbox; replay без бюджета</td>
+<td><strong>A</strong> — исправить все три (для replay — предвалидация истории и таймаут job). <strong>B</strong> — только Vault.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Безопасность: Streamlit без общего гейта; мёртвый <code>HashChainLedger</code>; <code>TABLE</code> и предикат по чужой таблице в raw-SQL guard; платформенный scope без контекста</td>
+<td><strong>A</strong> — Streamlit-гейт, <code>TABLE</code>, удаление <code>HashChainLedger</code>; предикат — отдельной задачей; scope — решение по ADR-0448. <strong>B</strong> — только Streamlit-гейт.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CI: <code>persist-credentials</code>, advisory-сканы секретов и ФС, actions по SHA, Windows-образ вне конвейера, мелочи (guard release, <code>readOnlyRootFilesystem</code> миграции, SA token, права docs-publish)</td>
+<td><strong>A</strong> — <code>persist-credentials</code>, блокирующий gitleaks и мелочи сейчас; пиннинг по SHA отдельной волной; Windows-образ отдельной задачей. <strong>B</strong> — только <code>persist-credentials</code>.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Данные: DDL без <code>lock_timeout</code>; SQLite не запрещён в prod; миграции не выполняются при первом <code>helm install</code>; restore не проверялся</td>
+<td><strong>A</strong> — <code>lock_timeout</code>, запрет SQLite в prod, <code>pre-install</code> hook — кодом; restore-drill — за владельцем инфраструктуры. <strong>B</strong> — только запрет SQLite.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Наблюдаемость: экспортёр сертификатов и реестр алертов не подключены; потеря логов невидима; трейсинг без сэмплирования; нет метрики лидера</td>
+<td><strong>A</strong> — подключить всё кодом в следующей итерации. <strong>B</strong> — экспортёр, реестр алертов, счётчик потерянных логов.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Реестр фич-флагов: все владельцы <code>TBD</code>, 121 из 124 сроков истёк; описания ~13 флагов противоречат умолчанию</td>
+<td><strong>A</strong> — гейт «описание ↔ умолчание» и чистка ключей — кодом; владельцев и сроки назначает команда. <strong>B</strong> — только гейт.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>docs/adr/INDEX.md</code>: 249 записей против 426 файлов с номерами. <code>tools/generate_adr_index.py</code> берёт только файлы с заголовком <code># ADR-XXXX — …</code>; <code>tools/build_adr_index.py</code> не видит файлы с суффиксом <code>a</code> и выдаёт другой формат</td>
+<td><strong>A</strong> — один генератор (номер из имени файла) в нынешнем трёхколоночном формате, режим <code>--check</code> в lint. <strong>B</strong> — оставить.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Runbook blue-green расходится со скриптом: обещает перезапись <code>active.conf</code>, проверку <code>nginx -t</code> и автоматический reload, а <code>tools/blue_green.sh</code> меняет только <code>.blue_green.state</code> (reload — лишь в <code>switch</code> и при <code>BLUE_GREEN_RELOAD_NGINX=1</code>; <code>rollback</code> не перезагружает nginx). Helm-чарт blue/green не реализует</td>
+<td><strong>A</strong> — сверить runbook со скриптом и прогнать переключение и откат на стенде. <strong>B</strong> — доработать скрипт до поведения runbook'а (<code>active.conf</code>, <code>nginx -t</code>, reload в <code>rollback</code>). <strong>C</strong> — если прод на Helm — переписать runbook под Helm.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>13</td>
+<td>RPA-процессор <code>FileWatchProcessor</code> (<code>rpa/operations/filewatchprocessor.py</code>) недостижим из YAML: builder-метода нет; одноимённый процессор <code>engine/processors/file_watch.py</code> используется через <code>watch_files()</code> и не затрагивается</td>
+<td><strong>A</strong> — удалить процессор по ADR как неиспользуемый. <strong>B</strong> — добавить builder-метод и тест.</td>
+<td>A</td>
+</tr>
+<tr>
+<td>14</td>
+<td>mkdocs: строгий режим — только флагом команды в CI и Makefile; около 900 страниц вне навигации</td>
+<td><strong>A</strong> — <code>strict: true</code> в <code>mkdocs.yml</code>, архив объявить <code>not_in_nav</code>. <strong>B</strong> — оставить: строгая сборка уже проверяется в job'е.</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

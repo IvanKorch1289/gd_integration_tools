@@ -23,7 +23,7 @@
     
     
       
-        <title>PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11) - gd_integration_tools</title>
+        <title>PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-24) - gd_integration_tools</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#prod_readiness_gaps-2026-09-14-2026-12-11" class="md-skip">
+        <a href="#prod_readiness_gaps-2026-09-14-2026-12-24" class="md-skip">
           Skip to content
         </a>
       
@@ -108,7 +108,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11)
+              PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-24)
             
           </span>
         </div>
@@ -1516,6 +1516,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обновление 2026-12-24 (повторная проверка готовности)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1533,7 +1544,7 @@
 
 
 
-<h1 id="prod_readiness_gaps-2026-09-14-2026-12-11">PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11)<a class="headerlink" href="#prod_readiness_gaps-2026-09-14-2026-12-11" title="Permanent link">&para;</a></h1>
+<h1 id="prod_readiness_gaps-2026-09-14-2026-12-24">PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-24)<a class="headerlink" href="#prod_readiness_gaps-2026-09-14-2026-12-24" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>Реестр позиций, не позволяющих заявить «ГОТОВ К ПРОДУ» без оговорок, либо
 требующих внешних условий. Каждая: owner, тип, причина, минимальный шаг,
@@ -1962,6 +1973,44 @@ done-criterion, риск, срок. Метод/evidence: <code>CURRENT_BASELINE.
 OPA/Casbin gateway).
 Инфраструктурные G1/G2/G6/G9 — вне репозитория (CI-runner, prod-стенд,
 брокеры, прод-трафик).</p>
+<h2 id="2026-12-24">Обновление 2026-12-24 (повторная проверка готовности)<a class="headerlink" href="#2026-12-24" title="Permanent link">&para;</a></h2>
+<p>Источник: <code>docs/analysis/2026-12-24-production-readiness-re-check.md</code> —
+семь уровней, находки с доказательствами, решения за владельцем. Позиция
+закрывается доказательством; что доказательства не получило — переносится.</p>
+<table>
+<thead>
+<tr>
+<th>Изменение</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 (coverage на CI): локальная серия по группам CI — 54 группы, 26 326 passed; на CI-раннере не воспроизведено</td>
+<td>без изменений</td>
+</tr>
+<tr>
+<td>G5(a) proto v2, G10 nav debt, G12, G13 — без изменений; новый кандидат G10 — RPA-процессор <code>FileWatchProcessor</code> (<code>rpa/operations/</code>) недостижим из YAML</td>
+<td>без изменений</td>
+</tr>
+<tr>
+<td>G9 (pre-prod gates в WARN) — нужна прод-нагрузка</td>
+<td>без изменений</td>
+</tr>
+<tr>
+<td>Восстановление из бэкапа ни разу не прогонялось (<code>docs/runbooks/disaster_recovery.md</code>); прогон runbook blue-green не зафиксирован</td>
+<td>новая позиция, решения 8 и 12 повторной проверки</td>
+</tr>
+<tr>
+<td>Реестр фич-флагов: все владельцы <code>TBD</code>, 121 из 124 сроков истёк</td>
+<td>новая позиция, решение 10</td>
+</tr>
+<tr>
+<td>Готовность в целом: «к продусу — с оговорками», три позиции до подписи релиза — раздел 1 повторной проверки</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 
 
 

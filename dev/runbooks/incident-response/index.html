@@ -1462,9 +1462,12 @@
 <li>Если утечка через webhook → отозвать соответствующий API-key
    (<code>/api/v1/admin/api-keys/&lt;id&gt;/revoke</code>).</li>
 <li>Если утечка через cloud LLM → вызвать <code>langfuse.trace.delete(...)</code> для
-   удаления sensitive prompt'ов (см. <code>services/ai/observability/langfuse</code>).</li>
-<li>Если утечка через лог → запустить <code>tools/audit/redact_logs.py
-   --window &lt;T0&gt;..&lt;T_now&gt;</code> (заменяет PII на <code>&lt;redacted&gt;</code> в Graylog индексе).</li>
+   удаления sensitive prompt'ов (клиент Langfuse —
+   <code>services/ai/gateway/langfuse_callback_v3.py</code>; вызова удаления трасс в
+   репозитории нет, операция выполняется средствами Langfuse).</li>
+<li>Если утечка через лог → удалить или переиндексировать затронутые записи в
+   Graylog за окно <code>&lt;T0&gt;..&lt;T_now&gt;</code>. Инструмента маскирования в репозитории нет:
+   <code>tools/audit/redact_logs.py</code>, на который ссылалась прежняя редакция, не существует.</li>
 </ol>
 <h2 id="phase-3-eradication-recovery">Phase 3 — Eradication + Recovery<a class="headerlink" href="#phase-3-eradication-recovery" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1492,7 +1495,7 @@
 <h2 id="_2">Ссылки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>services/security/pii_pipeline.py</code> — детектор PII в utterance.</li>
-<li>PLAN.md §V19 (OWASP API Top 10).</li>
+<li><code>docs/PROJECT_PLAN.md</code> §V19 (OWASP API Top 10).</li>
 <li>Memory <code>feedback_wave_k1_security</code>.</li>
 </ul>
 
