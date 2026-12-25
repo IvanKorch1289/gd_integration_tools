@@ -56,6 +56,11 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 
 ## Status
 
+- **Проверка исполнением (2026-12-24): к проду не готов** — старт, первый
+  администратор, запись сущностей, изоляция тенантов, аудит, gRPC и MCP не
+  работают на реальных PostgreSQL/Redis/RabbitMQ —
+  [строгая оценка готовности](analysis/2026-12-24-functional-readiness.md).
+
 Источник правды по состоянию проекта — не этот файл, а:
 
 - [`roadmap/PROD_READINESS_GAPS.md`](roadmap/PROD_READINESS_GAPS.md) — открытые

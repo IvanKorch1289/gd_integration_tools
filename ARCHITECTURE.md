@@ -163,6 +163,12 @@ files       │  (debounce=500 ms)     │
 | Files | `filewatcher/` | FS monitoring → DSL trigger |
 | UI | `src/frontend/streamlit_app/` | Dashboards / DSL builder / Wiki |
 
+Статус по исполнению (2026-12-24, [строгая оценка](docs/analysis/2026-12-24-functional-readiness.md)): gRPC не проходит
+аутентификацию ни с одним ключом (F-08); MCP выключен и при включении отвечает
+500 (F-09); SOAP-операции с сущностями дают Fault 500 (F-13); WebSocket не
+принимает ключ API (F-12); DSL-маршруты не выставляются по объявленному
+HTTP-пути (F-11).
+
 Статусы пакетов на 2026-12-01: реальны api, soap, sse, websocket, webhook, express,
 filewatcher, stream, cdc, asyncapi (экспорт спецификации), grpc (ручные
 servicer'ы), mcp (выключен в YAML-профилях, включён в light-compose); каркас — graphql, mqtt, http3; не
@@ -293,6 +299,10 @@ CircuitBreaker, ExceptionHandler.
 - Casbin tenant-scoped (IL-SEC2, ADR-028)
 - Открытый долг: `IL-BIZ1` — multi-tenant cache + Saga + PII audit
 
+- Статус по исполнению (2026-12-24): RLS-слушатель обрывает транзакцию в каждом
+  запросе с тенантным контекстом (F-02); JWT входа по паролю не несёт тенант —
+  запросы выполняются в `default` (F-05)
+
 ## Resilience: Rate Limiter (canonical 4-layer)
 
 Rate Limiter построен по canonical 4-layer pattern:
@@ -331,7 +341,7 @@ Rate Limiter построен по canonical 4-layer pattern:
 - AIGraph (агентные графы) — `services/ai/run_agent`
 - LangFuse (observability)
 - AgentMemory (Mongo): `agent_memory_messages` / `_scratchpad` / `_facts`
-- FastMCP — все actions экспортируются как MCP tools
+- FastMCP — все actions экспортируются как MCP tools — по исполнению HTTP-транспорт выключен и при включении отвечает 500 (F-09);
 - Cost observability + streaming LLM (SSE) — IL-AI1 planned
 
 ## Workflow / Durable

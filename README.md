@@ -2,6 +2,13 @@
 
 Интеграционная шина — «швейцарский нож» для связи с внешними сервисами и внутренними workflow. Любой бизнес-метод регистрируется один раз и становится доступен через **все протоколы** без дублирования кода.
 
+> **Статус готовности (проверка исполнением, 2026-12-24): к проду не готов.**
+> На реальных PostgreSQL, Redis и RabbitMQ не работают старт в чистом окружении,
+> создание первого администратора, создание и изменение заказа, изоляция
+> тенантов для входа по паролю, неизменяемый аудит, gRPC и MCP; 28 действий
+> из 132 отвечают 500. Что работает и что нет —
+> [строгая оценка готовности](docs/analysis/2026-12-24-functional-readiness.md).
+
 [![Python](https://img.shields.io/badge/Python-3.14+-blue?logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-blue?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-blue?logo=postgresql&logoColor=white)](https://postgresql.org)
@@ -134,11 +141,24 @@ Inline-числа в тексте README могут разойтись с фак
 | HTTP/3 | `manage.py http3-serve` | Opt-in extra `http3`, отдельный процесс |
 | Email (IMAP), Scheduler | — | Не подключены к запуску приложения |
 
-Статусы на 2026-12-01: реальны REST, SOAP/WSDL, SSE, WebSocket, Webhook,
-stream (RabbitMQ / Redis Streams), Express, filewatcher, CDC; gRPC — ручные
-servicer'ы (Order, File, Invoker), авто-часть — каркас; MCP выключен в YAML-профилях
-(`MCP__HTTP_ENABLED=true`; в `docker-compose.light.yml` включён); GraphQL, MQTT, HTTP/3 — каркас; email и
-scheduler не подключены. Детали — в [анализе проекта](docs/analysis/2026-12-01-project-review.md), раздел 3.3.
+Статус по исполнению на 2026-12-24 (реальные PostgreSQL, Redis, RabbitMQ;
+[строгая оценка](docs/analysis/2026-12-24-functional-readiness.md)):
+
+| Протокол | Статус | Что именно |
+|---|---|---|
+| REST `/api/v1/auto/*` | частично | 97 действий из 132 вызываются; 28 отвечают 500, 7 не принимают ни одного тела |
+| REST `/api/v1/order/*`, `/api/v1/user/*` | частично | чтение и удаление работают; создание и изменение заказа — 500; создание пользователя хранит пароль открытым текстом |
+| GraphQL, SSE, AsyncAPI | работает | базовые запросы |
+| WebSocket | частично | JWT через subprotocol работает; ключ API не принимается |
+| SOAP | частично | скалярные результаты работают; сущности — Fault 500; 9 операций WSDL не вызываются |
+| gRPC | не работает | любой ключ отклоняется, `--socket` не действует |
+| MCP | не работает | выключен (`MCP_HTTP_ENABLED`, по умолчанию `false`); при включении — 500 |
+| RAG | не работает | действия `rag.*`, `search.*` не зарегистрированы при старте |
+| DSL-маршруты по HTTP-пути | не работает | исполнение — только через `/api/v1/dsl/execute-registered` |
+
+MQTT — каркас, HTTP/3 — opt-in, email и scheduler не подключены (оценка по коду,
+исполнением не проверялись). Более ранняя оценка по коду — в
+[анализе проекта](docs/analysis/2026-12-01-project-review.md), раздел 3.3.
 
 ## Бизнес-actions
 
@@ -146,6 +166,10 @@ Actions (132 после `create_app()`) доступны через REST (`/api/
 `/api/v1/dsl/dispatch`), SOAP (WSDL-операция) и MCP tools (если включён
 HTTP-транспорт); GraphQL и gRPC — только для CRUD-action 4 сущностей. Состав по
 доменам снят из `ActionHandlerRegistry.list_actions()` 2026-12-01:
+
+По исполнению на 2026-12-24: 28 действий отвечают 500, ещё 7 (`*.update`,
+`*.delete` у сущностей и `notebooks.delete`) не принимают ни одного тела; через
+SOAP и MCP действия недоступны — см. статус протоколов выше.
 
 | Домен | Actions |
 |-------|---------|
@@ -369,6 +393,19 @@ make migrate
 make run
 ```
 
+> **Старт в чистом окружении по этим шагам падает** (проверка исполнением
+> 2026-12-24, F-01). Ключи `DADATA_API_KEY` (не менее 32 символов) и `SKB_API_KEY`
+> и адрес с учётными данными Mongo обязательны, хотя эти интеграции
+> необязательные; Mongo — обязательная операция старта, а в
+> `ops/compose/docker-compose.yml` её нет; при включённом Redis и выключенном
+> RabbitMQ `create_app()` падает; профиль `dev` задаёт `ssl_mode: prefer` — для
+> базы без SSL нужен `DB_SSL_MODE=disable`. Конфигурация, на которой стенд
+> поднялся: `DB_SSL_MODE=disable`, `MONGO_ENABLED=false`, заглушки ключей,
+> включённый RabbitMQ.
+>
+> Первый администратор: `manage.py bootstrap-admin` на реальной PostgreSQL
+> падает (F-03).
+
 ## Доступные сервисы
 
 | Сервис | URL |
@@ -389,6 +426,11 @@ make run
 curl -X POST http://localhost:8000/api/v1/orders/ -H "Content-Type: application/json" \
   -d '{"pledge_cadastral_number": "77:01:0001:123", "order_kind_id": 1}'
 ```
+
+По исполнению на 2026-12-24 этот запрос не работает: фасад `/api/v1/orders/*`
+несовместим со службами (F-04), создание заказа по `/api/v1/order/create/` —
+500 (F-23), а запросы к сущностям обрывает RLS-слушатель (F-02). Рабочего
+примера обращения к сущностям на текущем `master` нет.
 
 ### GraphQL
 ```graphql

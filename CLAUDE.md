@@ -20,7 +20,7 @@
 `gd_integration_tools` — **универсальное domain-agnostic ядро** интеграционной шины на Python 3.14+ (Apache-Camel- и Airflow-style). Внутренний продукт банка для:
 - декларативного построения интеграционных маршрутов (DSL: YAML + Python builder, Camel-style fluent);
 - workflow / orchestration (Temporal как default backend через protocol; LiteTemporalBackend для dev_light);
-- multi-protocol auto-registration (один handler → REST + SOAP + XML + gRPC + GraphQL + MQ + WS + SSE + MCP + MQTT);
+- multi-protocol auto-registration (один handler → REST + SOAP + XML + gRPC + GraphQL + MQ + WS + SSE + MCP + MQTT); — статус по исполнению: gRPC, MCP, SOAP-операции с сущностями и запись сущностей через REST не работают, см. `docs/analysis/2026-12-24-functional-readiness.md`;
 - multi-backend gateways (PG↔Oracle↔MSSQL↔MySQL; DB2 не поддерживается — драйвер не объявлен; Redis↔KeyDB; S3↔MinIO↔LocalFS; Kafka↔RabbitMQ↔Redis Streams↔NATS);
 - RPA, CDC, file-watcher, webhook source/sink;
 - AI/RAG/agents с MCP-сервером (FastMCP) и AI Safety (workspace isolation);
