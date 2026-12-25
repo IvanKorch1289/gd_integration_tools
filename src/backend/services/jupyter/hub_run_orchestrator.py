@@ -186,12 +186,7 @@ async def run_hub_notebook(
         timeout = spec.timeout_seconds
 
     # 3. Apply defaults + validate
-    merged_params = dict(default_params)
-    merged_params.update(user_params)
-    if spec is not None:
-        validation_errors = spec.validate_parameters(merged_params)
-        if validation_errors:
-            raise NotebookParameterError(notebook_name, validation_errors)
+    merged_params = _merge_parameters(default_params, user_params, spec, notebook_name)
 
     # 4. Execute через NotebookExecutionService (papermill param injection)
     svc = (
@@ -233,6 +228,36 @@ def _ensure_hub_enabled() -> None:
             raise JupyterHubNotEnabledError()
     except ImportError, AttributeError:
         raise JupyterHubNotEnabledError() from None
+
+
+def _merge_parameters(
+    defaults: dict[str, Any],
+    user_params: dict[str, Any],
+    spec: NotebookSpec | None,
+    notebook_name: str,
+) -> dict[str, Any]:
+    """Параметры по умолчанию, переопределённые пользовательскими, с валидацией.
+
+    Args:
+        defaults: Параметры по умолчанию из реестра.
+        user_params: Параметры вызывающего.
+        spec: Спецификация notebook; ``None`` — вне реестра, без валидации.
+        notebook_name: Имя notebook (для сообщения об ошибке).
+
+    Returns:
+        Итоговые параметры.
+
+    Raises:
+        NotebookParameterError: параметры не прошли валидацию.
+
+    """
+    merged = dict(defaults)
+    merged.update(user_params)
+    if spec is not None:
+        validation_errors = spec.validate_parameters(merged)
+        if validation_errors:
+            raise NotebookParameterError(notebook_name, validation_errors)
+    return merged
 
 
 async def _allow_and_audit_inline_content(
