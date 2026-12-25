@@ -127,12 +127,10 @@ def bootstrap_admin_user(
                 user.tenant_id = "default"
                 if email:
                     user.email = email
-                from datetime import UTC, datetime
-
-                now = datetime.now(UTC)
-                if getattr(user, "created_at", None) is None:
-                    user.created_at = now
-                user.updated_at = now
+                # created_at/updated_at заполняют ORM-дефолты BaseModel
+                # (default=func.now(), onupdate=func.now()). Ручное
+                # присваивание aware-datetime asyncpg отвергает для
+                # timestamp-колонок без часового пояса — команда падала.
                 session.add(user)
                 outcome = "created"
             await session.commit()

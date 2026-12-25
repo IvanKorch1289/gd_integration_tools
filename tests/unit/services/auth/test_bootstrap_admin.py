@@ -103,3 +103,66 @@ class TestUserModelFromRegistry:
                 username="admin", password="Str0ngBootstrap#2026"
             )
         assert calls == [("users", "model", "user")]
+
+
+class TestBootstrapUserFields:
+    """Поля создаваемого администратора.
+
+    created_at/updated_at заполняют ORM-дефолты ``BaseModel`` при INSERT;
+    ручное присваивание aware-datetime в bootstrap asyncpg отвергает для
+    timestamp-колонок без часового пояса — команда падала до удаления
+    присваивания.
+    """
+
+    def test_created_user_gets_no_manual_timestamps(self) -> None:
+        """Новый пользователь: время не выставлено руками, пароль хеширован."""
+        import contextlib
+
+        import src.backend.infrastructure.database.session_manager as sm
+        import src.backend.services.auth.bootstrap_admin as bootstrap_admin
+
+        class _FakeResult:
+            @staticmethod
+            def scalar_one_or_none() -> None:
+                return None
+
+        class _FakeSession:
+            def __init__(self) -> None:
+                self.added: list[object] = []
+
+            async def execute(self, *args: object, **kwargs: object) -> _FakeResult:
+                return _FakeResult()
+
+            def add(self, obj: object) -> None:
+                self.added.append(obj)
+
+            async def commit(self) -> None:
+                return None
+
+        session = _FakeSession()
+
+        class _FakeManager:
+            def create_session(self) -> object:
+                @contextlib.asynccontextmanager
+                async def _cm() -> object:
+                    yield session
+
+                return _cm()
+
+        monkeypatch = pytest.MonkeyPatch()
+        monkeypatch.setattr(sm, "main_session_manager", _FakeManager())
+        try:
+            outcome = bootstrap_admin.bootstrap_admin_user(
+                username="admin", password="Str0ngBootstrap#2026"
+            )
+        finally:
+            monkeypatch.undo()
+
+        assert outcome == "created"
+        assert len(session.added) == 1
+        user = session.added[0]
+        assert user.created_at is None
+        assert user.updated_at is None
+        assert user.is_superuser is True
+        assert user.tenant_id == "default"
+        assert user.password != "Str0ngBootstrap#2026"
