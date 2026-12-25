@@ -420,3 +420,96 @@ async def test_gzip_and_brotli_keep_streaming_chunks_in_order() -> None:
         messages = await _drive(middleware)
         assert _chunks_of(messages) == _CHUNKS
         assert _header_of(messages, "content-encoding") is None
+
+
+# ── характеризация краевых случаев gzip-посредника ────────────────────
+
+
+@pytest.mark.unit
+async def test_gzip_non_http_scope_passes_through_untouched() -> None:
+    """Не-HTTP scope (lifespan, websocket) уходит вниз как есть, без сжатия."""
+    seen: list[Scope] = []
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        seen.append(scope)
+        await send({"type": "lifespan.startup.complete"})
+
+    sent: list[Message] = []
+
+    async def send(message: Message) -> None:
+        sent.append(message)
+
+    scope: Scope = {"type": "lifespan"}
+    await GZipCompressionExcludingMiddleware(app)(scope, _receive, send)
+
+    assert seen == [scope]
+    assert sent == [{"type": "lifespan.startup.complete"}]
+
+
+@pytest.mark.unit
+async def test_gzip_streaming_after_final_chunk_keeps_byte_order() -> None:
+    """Буферизованный чанк уходит первым, если приложение нарушило порядок сообщений."""
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": b"first", "more_body": False})
+        await send({"type": "http.response.body", "body": b"second", "more_body": True})
+
+    middleware = GZipCompressionExcludingMiddleware(app, minimum_size=MINIMUM_SIZE)
+    messages = await _drive(middleware)
+
+    assert _header_of(messages, "content-encoding") is None
+    assert _chunks_of(messages) == [b"first", b"second"]
+    assert [m["more_body"] for m in messages if m["type"] == "http.response.body"] == [
+        True,
+        True,
+    ]
+
+
+@pytest.mark.unit
+async def test_gzip_unknown_message_type_passes_through() -> None:
+    """Сообщение другого типа (расширение ASGI) пробрасывается без изменений."""
+    pathsend: Message = {"type": "http.response.pathsend", "path": "/tmp/x"}
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        await send(pathsend)
+
+    middleware = GZipCompressionExcludingMiddleware(app, minimum_size=MINIMUM_SIZE)
+    messages = await _drive(middleware)
+
+    assert messages == [pathsend]
+
+
+@pytest.mark.unit
+async def test_gzip_start_without_body_gets_empty_body_message() -> None:
+    """Если downstream прислал только start, клиент получает start и пустое тело."""
+    start: Message = {
+        "type": "http.response.start",
+        "status": 204,
+        "headers": [(b"content-type", b"text/plain")],
+    }
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        await send(start)
+
+    middleware = GZipCompressionExcludingMiddleware(app, minimum_size=MINIMUM_SIZE)
+    messages = await _drive(middleware)
+
+    assert messages == [
+        start,
+        {"type": "http.response.body", "body": b"", "more_body": False},
+    ]
+
+
+@pytest.mark.unit
+async def test_gzip_streaming_body_without_start_sends_body_only() -> None:
+    """Потоковое тело без start (нарушение контракта приложением) уходит одним сообщением."""
+    body: Message = {"type": "http.response.body", "body": b"x", "more_body": True}
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        await send(body)
+
+    middleware = GZipCompressionExcludingMiddleware(app, minimum_size=MINIMUM_SIZE)
+    messages = await _drive(middleware)
+
+    assert messages == [body]
