@@ -24,8 +24,9 @@ Public API:
 from __future__ import annotations
 
 import os
+import time
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Final
 
 from src.backend.core.logging import get_logger
 from src.backend.services.jupyter.execution_service import NotebookExecutionService
@@ -40,6 +41,9 @@ from src.backend.services.jupyter.notebook_registry import (
 
 # Re-export для удобства callers
 JupyterExecutionError = _JupyterExecutionError
+
+#: Таймаут выполнения (секунды), когда источник notebook не задан реестром.
+_DEFAULT_TIMEOUT_SECONDS: Final[float] = 300.0
 
 _logger = get_logger("services.jupyter.hub_run")
 
@@ -143,18 +147,10 @@ async def run_hub_notebook(
         JupyterHubError: ошибка API клиента.
 
     """
-    import time
-
     user_params = dict(parameters or {})
 
     # 1. Feature flag gate
-    try:
-        from src.backend.core.config.features import feature_flags
-
-        if not bool(getattr(feature_flags, "jupyter_hub_enabled", False)):
-            raise JupyterHubNotEnabledError()
-    except ImportError, AttributeError:
-        raise JupyterHubNotEnabledError() from None
+    _ensure_hub_enabled()
 
     # 2. Resolve notebook spec — три источника в порядке приоритета:
     #    a) explicit notebook_path_override
@@ -162,7 +158,7 @@ async def run_hub_notebook(
     #    c) notebook_name в реестре
     spec: NotebookSpec | None = None
     actual_path: str
-    timeout: float = 300.0
+    timeout: float = _DEFAULT_TIMEOUT_SECONDS
     default_params: dict[str, Any] = {}
     is_temp_file: bool = False  # cleanup inline-notebook temp after exec
 
@@ -170,61 +166,9 @@ async def run_hub_notebook(
         # Явный путь — без обращения к реестру
         actual_path = notebook_path_override
     elif notebook_content is not None:
-        # Retro-audit C-NEW-2: inline notebook (multipart upload, base64 в
-        # SOAP/GraphQL) — выполняет произвольный Python в Hub kernel. Требуем
-        # явного admin-opt-in через secure_settings.jupyter_inline_content_enabled.
-        # Default False = deny (fail-closed). Registry-based notebooks остаются
-        # доступны — они проходят ревью при регистрации в NotebookRegistry.
-        from src.backend.core.config.security import secure_settings
-
-        if not secure_settings.jupyter_inline_content_enabled:
-            _logger.warning(
-                "jupyter inline notebook rejected: feature disabled "
-                "(notebook_name=%s, user=%s)",
-                notebook_name,
-                user_name,
-            )
-            raise JupyterHubNotEnabledError(
-                "Inline notebook content disabled (secure.jupyter_inline_content_enabled=False). "
-                "Use registry-based notebook or ask admin to enable."
-            )
-
-        # Audit-event: inline notebook use (даже при enabled — для traceability).
-        try:
-            from src.backend.core.audit.facade import emit_audit_safe
-
-            await emit_audit_safe(
-                action="jupyter.hub.run.inline",
-                event="jupyter.hub.run.inline",
-                outcome="success",
-                extra={
-                    "resource": notebook_name,
-                    "principal": user_name,
-                    "content_size": len(notebook_content),
-                },
-            )
-        except (
-            ImportError,
-            RuntimeError,
-            AttributeError,
-            OSError,
-            TypeError,
-        ) as audit_exc:
-            # D-AUDIT-905: narrow exceptions + observability.
-            # Bare `except Exception` маскировал unrelated runtime errors
-            # (KeyError, TypeError, ValueError). Audit emission — best-effort,
-            # не блокируем notebook-run, но нужна visibility для диагностики.
-            # TypeError включён т.к. emit_audit_safe() — defensive signature
-            # (kwargs mismatch на audit schema evolution не должен ронять notebook-run).
-            _logger.debug(
-                "audit emit failed for jupyter.hub.run.inline: %s",
-                audit_exc,
-                exc_info=True,
-            )
-
-        # Сохраняем во временный файл и передаём как path.
-        # Помечаем ``is_temp_file=True`` для post-execute cleanup
-        # (раньше temp файл оставался в /tmp → утечка диска).
+        await _allow_and_audit_inline_content(
+            notebook_name=notebook_name, content=notebook_content, user_name=user_name
+        )
         actual_path = await _save_inline_notebook(
             notebook_name=notebook_name,
             content=notebook_content,
@@ -250,15 +194,142 @@ async def run_hub_notebook(
             raise NotebookParameterError(notebook_name, validation_errors)
 
     # 4. Execute через NotebookExecutionService (papermill param injection)
-    svc = execution_service
-    if svc is None:
-        svc = _build_execution_service()
+    svc = (
+        execution_service
+        if execution_service is not None
+        else _build_execution_service()
+    )
 
     start = time.monotonic()
+    outputs = await _execute_notebook(
+        svc,
+        notebook_name=notebook_name,
+        notebook_path=actual_path,
+        parameters=merged_params,
+        user_name=user_name,
+        timeout=timeout,
+        temp_path=actual_path if is_temp_file else None,
+    )
+    return _build_run_result(
+        notebook_name=notebook_name,
+        notebook_path=actual_path,
+        parameters=merged_params,
+        outputs=outputs,
+        duration=time.monotonic() - start,
+    )
+
+
+def _ensure_hub_enabled() -> None:
+    """Не пропустить запуск при выключенном ``feature_flags.jupyter_hub_enabled``.
+
+    Raises:
+        JupyterHubNotEnabledError: флаг выключен либо недоступен.
+
+    """
+    try:
+        from src.backend.core.config.features import feature_flags
+
+        if not bool(getattr(feature_flags, "jupyter_hub_enabled", False)):
+            raise JupyterHubNotEnabledError()
+    except ImportError, AttributeError:
+        raise JupyterHubNotEnabledError() from None
+
+
+async def _allow_and_audit_inline_content(
+    *, notebook_name: str, content: bytes | str, user_name: str
+) -> None:
+    """Проверить разрешение на inline notebook и записать audit-событие.
+
+    Inline notebook выполняет произвольный Python в Hub kernel, поэтому нужен
+    явный admin-opt-in через ``secure_settings.jupyter_inline_content_enabled``.
+    Default False = deny (fail-closed). Registry-based notebooks остаются
+    доступны — они проходят ревью при регистрации в NotebookRegistry.
+
+    Audit-событие пишется даже при enabled — для traceability.
+
+    Args:
+        notebook_name: Имя notebook.
+        content: Переданное содержимое ``.ipynb``.
+        user_name: Пользователь JupyterHub.
+
+    Raises:
+        JupyterHubNotEnabledError: inline-содержимое запрещено настройкой.
+
+    """
+    from src.backend.core.config.security import secure_settings
+
+    if not secure_settings.jupyter_inline_content_enabled:
+        _logger.warning(
+            "jupyter inline notebook rejected: feature disabled "
+            "(notebook_name=%s, user=%s)",
+            notebook_name,
+            user_name,
+        )
+        raise JupyterHubNotEnabledError(
+            "Inline notebook content disabled (secure.jupyter_inline_content_enabled=False). "
+            "Use registry-based notebook or ask admin to enable."
+        )
+
+    try:
+        from src.backend.core.audit.facade import emit_audit_safe
+
+        await emit_audit_safe(
+            action="jupyter.hub.run.inline",
+            event="jupyter.hub.run.inline",
+            outcome="success",
+            extra={
+                "resource": notebook_name,
+                "principal": user_name,
+                "content_size": len(content),
+            },
+        )
+    except (ImportError, RuntimeError, AttributeError, OSError, TypeError) as audit_exc:
+        # D-AUDIT-905: narrow exceptions + observability.
+        # Bare `except Exception` маскировал unrelated runtime errors
+        # (KeyError, TypeError, ValueError). Audit emission — best-effort,
+        # не блокируем notebook-run, но нужна visibility для диагностики.
+        # TypeError включён т.к. emit_audit_safe() — defensive signature
+        # (kwargs mismatch на audit schema evolution не должен ронять notebook-run).
+        _logger.debug(
+            "audit emit failed for jupyter.hub.run.inline: %s", audit_exc, exc_info=True
+        )
+
+
+async def _execute_notebook(
+    svc: NotebookExecutionService,
+    *,
+    notebook_name: str,
+    notebook_path: str,
+    parameters: dict[str, Any],
+    user_name: str,
+    timeout: float,
+    temp_path: str | None,
+) -> list[dict[str, Any]]:
+    """Выполнить notebook и вернуть outputs его ячеек.
+
+    Временный файл ``temp_path`` (если передан) удаляется и при успехе, и при
+    ошибке выполнения — иначе он остаётся в /tmp.
+
+    Args:
+        svc: Служба выполнения notebook.
+        notebook_name: Имя notebook (для журнала).
+        notebook_path: Путь к ``.ipynb`` на Hub.
+        parameters: Применённые параметры.
+        user_name: Пользователь JupyterHub.
+        timeout: Таймаут выполнения в секундах.
+        temp_path: Временный файл для удаления; ``None`` — удалять нечего.
+
+    Returns:
+        Cell outputs из выполненного notebook.
+
+    Raises:
+        JupyterExecutionError: ошибка выполнения на Hub (пробрасывается).
+
+    """
     try:
         result = await svc.execute(
-            notebook_path=actual_path,
-            parameters=merged_params,
+            notebook_path=notebook_path,
+            parameters=parameters,
             user_name=user_name,
             timeout_seconds=timeout,
         )
@@ -266,24 +337,50 @@ async def run_hub_notebook(
         _logger.error("Hub run failed: notebook=%s err=%s", notebook_name, exc)
         raise
     finally:
-        # Best-effort cleanup inline temp файла (защита от /tmp
-        # leak). Делаем unlink с поглощением OSError (файл уже мог быть
-        # удалён или доступен только-read).
-        if is_temp_file:
-            try:
-                os.unlink(actual_path)
-            except OSError as cleanup_exc:
-                _logger.warning(
-                    "Hub inline temp cleanup failed for %s: %s",
-                    actual_path,
-                    cleanup_exc,
-                )
+        if temp_path is not None:
+            _unlink_temp_file(temp_path)
+    return result.get("outputs", [])
 
-    outputs = result.get("outputs", [])
+
+def _unlink_temp_file(path: str) -> None:
+    """Best-effort удаление временного файла: ``OSError`` только логируется.
+
+    Файл уже мог быть удалён или быть доступен только на чтение.
+
+    Args:
+        path: Путь к временному файлу.
+
+    """
+    try:
+        os.unlink(path)
+    except OSError as cleanup_exc:
+        _logger.warning("Hub inline temp cleanup failed for %s: %s", path, cleanup_exc)
+
+
+def _build_run_result(
+    *,
+    notebook_name: str,
+    notebook_path: str,
+    parameters: dict[str, Any],
+    outputs: list[dict[str, Any]],
+    duration: float,
+) -> HubRunResult:
+    """Собрать результат запуска из outputs и записать итог в журнал.
+
+    Args:
+        notebook_name: Slug переданного notebook.
+        notebook_path: Реальный путь на Hub.
+        parameters: Применённые параметры.
+        outputs: Cell outputs из выполненного notebook.
+        duration: Время выполнения в секундах.
+
+    Returns:
+        Заполненный :class:`HubRunResult`.
+
+    """
     cells_executed = sum(1 for o in outputs if isinstance(o, dict) and o.get("outputs"))
     errors = _collect_errors(outputs)
 
-    duration = time.monotonic() - start
     _logger.info(
         "Hub run ok: notebook=%s cells=%d duration=%.2fs errors=%d",
         notebook_name,
@@ -294,8 +391,8 @@ async def run_hub_notebook(
 
     return HubRunResult(
         notebook_name=notebook_name,
-        notebook_path=actual_path,
-        parameters=merged_params,
+        notebook_path=notebook_path,
+        parameters=parameters,
         outputs=outputs,
         duration_seconds=duration,
         cells_executed=cells_executed,
