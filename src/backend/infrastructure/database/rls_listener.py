@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sqlalchemy import event
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncEngine
 from sqlalchemy.orm import Session
 
@@ -40,6 +40,12 @@ __all__ = ("install_rls_tenant_listener",)
 
 
 _INSTALLED_ENGINES: set[int] = set()
+
+#: Привязка тенанта к RLS-политике текущей транзакции. ``text()`` с
+#: именованным параметром компилируется под диалект (asyncpg — ``$1``,
+#: psycopg — ``%s``); сырой ``exec_driver_sql("... %s ...")`` отправлял
+#: ``%s`` в asyncpg как есть, и транзакция обрывалась на первом операторе.
+_SET_TENANT_SQL = text("SELECT set_config('app.tenant_id', :tenant_id, true)")
 
 
 def install_rls_tenant_listener(async_engine: AsyncEngine) -> None:
@@ -83,9 +89,7 @@ def install_rls_tenant_listener(async_engine: AsyncEngine) -> None:
         if not tenant_id:
             return
         try:
-            connection.exec_driver_sql(
-                "SELECT set_config('app.tenant_id', %s, true)", (str(tenant_id),)
-            )
+            connection.execute(_SET_TENANT_SQL, {"tenant_id": str(tenant_id)})
         except Exception as exc:
             db_logger.warning(
                 "RLS SET LOCAL app.tenant_id не применён: %s", exc, exc_info=True

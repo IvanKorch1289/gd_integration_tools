@@ -91,10 +91,10 @@ def test_after_begin_sets_tenant(
     connection = MagicMock()
     connection.dialect.name = "postgresql"
     captured["after_begin"](None, None, connection)
-    connection.exec_driver_sql.assert_called_once()
-    args = connection.exec_driver_sql.call_args[0]
-    assert "set_config" in args[0]
-    assert args[1] == ("bank_a",)
+    connection.execute.assert_called_once()
+    args = connection.execute.call_args[0]
+    assert "set_config" in str(args[0])
+    assert args[1] == {"tenant_id": "bank_a"}
 
 
 def test_after_begin_skips_no_tenant(
@@ -126,7 +126,7 @@ def test_after_begin_skips_no_tenant(
     connection = MagicMock()
     connection.dialect.name = "postgresql"
     captured["after_begin"](None, None, connection)
-    connection.exec_driver_sql.assert_not_called()
+    connection.execute.assert_not_called()
 
 
 def test_after_begin_logs_error(
@@ -158,7 +158,7 @@ def test_after_begin_logs_error(
 
     connection = MagicMock()
     connection.dialect.name = "postgresql"
-    connection.exec_driver_sql = MagicMock(side_effect=RuntimeError("pg down"))
+    connection.execute = MagicMock(side_effect=RuntimeError("pg down"))
     with patch(
         "src.backend.infrastructure.database.rls_listener.db_logger"
     ) as mock_logger:
