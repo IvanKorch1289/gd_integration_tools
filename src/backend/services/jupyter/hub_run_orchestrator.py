@@ -210,7 +210,7 @@ async def run_hub_notebook(
         notebook_path=actual_path,
         parameters=merged_params,
         outputs=outputs,
-        duration=time.monotonic() - start,
+        start=start,
     )
 
 
@@ -388,7 +388,7 @@ def _build_run_result(
     notebook_path: str,
     parameters: dict[str, Any],
     outputs: list[dict[str, Any]],
-    duration: float,
+    start: float,
 ) -> HubRunResult:
     """Собрать результат запуска из outputs и записать итог в журнал.
 
@@ -397,7 +397,9 @@ def _build_run_result(
         notebook_path: Реальный путь на Hub.
         parameters: Применённые параметры.
         outputs: Cell outputs из выполненного notebook.
-        duration: Время выполнения в секундах.
+        start: Момент начала выполнения (``time.monotonic()``); длительность
+            замеряется после сборки ``cells_executed``/``errors`` — тем же
+            моментом, что и до разбиения функции.
 
     Returns:
         Заполненный :class:`HubRunResult`.
@@ -406,6 +408,7 @@ def _build_run_result(
     cells_executed = sum(1 for o in outputs if isinstance(o, dict) and o.get("outputs"))
     errors = _collect_errors(outputs)
 
+    duration = time.monotonic() - start
     _logger.info(
         "Hub run ok: notebook=%s cells=%d duration=%.2fs errors=%d",
         notebook_name,

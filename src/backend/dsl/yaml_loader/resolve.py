@@ -253,8 +253,6 @@ def _load_referenced_spec(
         RuntimeError: цикл в цепочке.
 
     """
-    import yaml
-
     path = _resolve_contained_path(ref, base_path, trusted_root or Path())
     subject = "Extended" if directive == "extends" else "Included"
     if not path.exists():
@@ -266,7 +264,10 @@ def _load_referenced_spec(
             f"being processed. Chain: {visited}"
         )
     visited.add(path_str)
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    content = path.read_text(encoding="utf-8")
+    import yaml
+
+    data = yaml.safe_load(content)
     if not isinstance(data, dict):
         raise ValueError(
             f"{subject} YAML must be a mapping, got: {type(data).__name__}"
