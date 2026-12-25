@@ -198,6 +198,11 @@ docker exec nginx_router nginx -s reload
 | green не стартует | новая migration ломает blue | rollback миграции или forward-fix migration |
 | Active.conf поломан | bad template-substitution | backup automate перед switch (R1.6 TODO) |
 
+> `redis-cli FLUSHDB` стирает всё содержимое базы Redis, включая блокировки
+> планировщика и ограничители частоты: после неё планировщик стоит один
+> интервал пульса (60 с). То же делает действие `admin.invalidate_cache`
+> (выполняет `flushdb`) — по исполнению 2026-12-24 (F-10).
+
 ---
 
 ## 7. Контакты

@@ -40,6 +40,7 @@ kubectl logs deploy/<service> | grep saml
 ```bash
 # Если Redis-backed:
 kubectl exec deploy/<redis> -- redis-cli FLUSHDB
+# ВНИМАНИЕ: FLUSHDB стирает и блокировки планировщика — он встанет на ~60 с (F-10)
 # затем user логинится заново
 ```
 

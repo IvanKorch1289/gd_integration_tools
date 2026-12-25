@@ -65,6 +65,9 @@ docker compose -f ops/compose/docker-compose.light.yml up -d --force-recreate ap
 `GET /health` → 200, `GET /ready` → 200 (либо 503 с перечнем отсутствующих
 сервисов), в логах нет `Traceback` на импортах.
 
+> По исполнению (2026-12-24, F-16): без S3 `/ready` отвечает 503 при
+> исправных базе и Redis — учитывайте при проверке.
+
 ---
 
 ## 3. Prometheus-правила SLA/DLQ (код готов)

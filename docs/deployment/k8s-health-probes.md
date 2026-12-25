@@ -52,6 +52,12 @@ curl http://app:8000/ready
 
 **Зависит от `HealthAggregator`** который параллельно проверяет зарегистрированные components.
 
+**Статус по исполнению (2026-12-24).** `/health/ready` отвечает 503 ``down``,
+пока не доступен S3, при исправных базе и Redis — под не станет ready (F-16).
+Действия `tech.check_database` и `tech.check_redis` отвечают ``false`` на
+исправных сервисах — не использовать их как проверку (F-14).
+
+
 **K8s readinessProbe** (cycle 30+):
 ```yaml
 readinessProbe:

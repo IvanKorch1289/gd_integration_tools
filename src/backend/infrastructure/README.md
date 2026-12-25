@@ -77,6 +77,11 @@ Per E1 (commit `ed02768`) + S168/S170, extensions/devs MUST use `core/di/provide
 Health checks implemented in: `application/health_aggregator.py`, `monitoring/health_check.py`, `resilience/health.py`.
 Per-connector health: each `clients/transport/<protocol>` module exposes `is_healthy()` via singleton accessor.
 
+Статус по исполнению (2026-12-24, F-14): действия `tech.check_database` и
+`tech.check_redis` отвечают `false` при исправных сервисах — карта имён в
+`services/core/tech.py` расходится с именами регистрации в
+`plugins/composition/setup_infra/health.py`.
+
 ## Resilience Patterns
 
 All external calls use `resilience/` (27 modules, 15 верхнего уровня +

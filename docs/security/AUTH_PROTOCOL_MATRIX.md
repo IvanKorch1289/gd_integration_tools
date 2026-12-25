@@ -26,6 +26,10 @@
 | 16 | HTTP/3 | `http3/` | ASGI-bridge: события aioquic.h3 → ASGI-scope, запрос проходит общую middleware-цепочку (вкл. auth_required) | `entrypoints/http3/asgi_bridge.py:1-8` | ЗАКРЫТ (через общий стек) |
 | 17 | AsyncAPI | `asyncapi/` | Экспортёр спецификации FastStream-брокеров; runtime-эндпоинтов нет, auth не применим | `entrypoints/asyncapi/exporter.py:1-8` | N/A (spec-only) |
 
+Статус по исполнению (2026-12-24): WebSocket принимает JWT через subprotocol
+(``jwt.<token>``) и отклоняет ключ API — ``'APIKeyManager' object has no attribute
+'validate'`` (F-12).
+
 ## Легенда статусов
 
 - **ЗАКРЫТ** — auth-механизм присутствует в коде (доказательство файл:строка); для HTTP-протоколов дополнительно негативная проба 401 (M6-#3, 2026-09-04, живой инстанс dev_light).

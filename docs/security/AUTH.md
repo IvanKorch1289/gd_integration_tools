@@ -51,6 +51,13 @@ Step-up добавляет обязательный pre-auth token: клиент
 | ``X-Step-Up-Token`` | ✓ | Short-lived token из ``/step-up-request``. Non-empty, non-whitespace. |
 | ``Content-Type`` | ✓ | ``application/json``. |
 | ``X-Forwarded-For`` | — | Первый IP используется для rate-limit (за reverse proxy). |
+| ``X-Tenant-ID`` | для тенанта ``default`` не требуется | Без него пользователь другого тенанта получает 401 ``Invalid credentials``. |
+
+По исполнению (2026-12-24, F-05): JWT входа по паролю не несёт тенант — все
+запросы пользователя выполняются в тенанте ``default``, а заголовок
+``X-Tenant-ID`` с другим значением даёт 403 ``tenant_mismatch``. Эндпоинта
+«текущий субъект» нет — узнать тенант и роли по токену нельзя (F-20).
+
 
 **Response codes:**
 

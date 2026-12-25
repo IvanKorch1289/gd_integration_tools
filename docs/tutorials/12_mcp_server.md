@@ -101,13 +101,17 @@ smcp tools call orders_add --payload '{"customer_id": "C-123", "amount": 5000}'
 smcp tools call system_health
 ```
 
+> **Статус по исполнению (2026-12-24).** HTTP-транспорт MCP по умолчанию
+> выключен (`/mcp` → 404); при включении `MCP_HTTP_ENABLED=true` инициализация
+> сессии отвечает 500 — команды выше не выполняются (F-09).
+
 ## Feature flags
 
 | Flag | Default | Описание |
 |------|---------|----------|
 | `tool_authz_enabled` | `False` | Fail-closed per-tool authz |
 | `legacy_description_schema` | `False` | Дублировать schema в description |
-| `mcp_http_enabled` | `True` | HTTP transport |
+| `mcp_http_enabled` | `False` | HTTP transport; включается переменной окружения `MCP_HTTP_ENABLED=true` |
 | `mcp_stdio_enabled` | `True` | STDIO transport |
 
 Настройки — `src/backend/core/config/ai_2026.py::mcp_settings`.

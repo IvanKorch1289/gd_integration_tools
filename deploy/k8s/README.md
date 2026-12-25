@@ -128,7 +128,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 
 | Ключ | По умолчанию | Действие |
 |---|---|---|
-| `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`. |
+| `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`. | Профиль `dev` задаёт `ssl_mode: prefer` — на базе без SSL старт падает, нужен `DB_SSL_MODE=disable` (по исполнению 2026-12-24, F-01).
 | `namespace.create` | `false` | `true` — чарт рендерит Namespace с PodSecurity restricted (с оговоркой выше). |
 | `networkPolicy.enabled` | `true` | Политика для подов приложения и воркера. |
 | `networkPolicy.egressPorts` | 587, 3000, 3310, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8181, 8200, 9000, 27017 | TCP-порты инфраструктуры в любом namespace — все включённые бэкенды профиля (проверяет тест против YAML-профиля). Список заменяется целиком. |
@@ -144,6 +144,14 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | `serviceMonitor.enabled` / `prometheusRule.enabled` | `true` / `false` | Scrape метрик приложения и воркера, алерты SLA/DLQ. Требуют CRD Prometheus Operator. |
 | `secrets.extraSecrets` | `[gd-app-credentials]` | Secret'ы оператора, которые поды читают через `envFrom`. |
 | `app.extraVolumes` / `app.extraVolumeMounts` | `[]` / `[]` | Дополнительные тома пода и монтирования в приложение и воркер (Secret с файлами Casbin). |
+
+**Перед первым запуском (по исполнению 2026-12-24).** Первый администратор не
+создаётся штатной командой — `manage.py bootstrap-admin` падает на реальной
+PostgreSQL (F-03). RLS действует только для роли БД без суперпривилегий:
+пользователь из `POSTGRES_USER` официального образа PostgreSQL —
+суперпользователь и обходит её (F-18). Подробности — в
+[строгой оценке готовности](../../docs/analysis/2026-12-24-functional-readiness.md).
+
 
 ### Особенности
 

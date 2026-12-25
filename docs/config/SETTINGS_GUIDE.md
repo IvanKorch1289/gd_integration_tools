@@ -202,6 +202,13 @@ prod/staging поднимает **CRITICAL**, если
 `config_profiles/`:
 - `base.yml` (994 lines, 69 top-level keys) — defaults для всех
 - `dev.yml` (198 lines, 15 keys) — dev environment overrides
+  - по исполнению (2026-12-24, F-01): `ssl_mode: "prefer"` ломает старт на базе без SSL — нужен `DB_SSL_MODE=disable`;
+- Обязательные без умолчаний: `DADATA_API_KEY` (не менее 32 символов),
+  `SKB_API_KEY`, адрес и учётные данные Mongo (`MONGO_*`) — без них настройка
+  не проходит валидацию, хотя интеграции необязательные; Mongo — обязательная
+  операция старта, `MONGO_ENABLED=false` её отключает (по исполнению
+  2026-12-24, F-01)
+
 - `dev_light.yml` (226 lines, 23 keys) — sqlite/aiosqlite dev mode
 - `staging.yml` (277 lines, 22 keys) — staging-specific
 - `prod.yml` (330 lines, 23 keys) — production overrides

@@ -30,6 +30,10 @@ Fail-closed: нет tenant-идентичности (`X-Tenant-ID` header → `s
 resource_type (checker = async `(resource_id, tenant_id) -> bool`,
 опирающийся на реальный tenant-scoped стор):
 
+Статус по исполнению (2026-12-24): RLS-слушатель обрывает транзакцию в каждом
+запросе с тенантным контекстом (F-02); principal без аутентифицированного
+тенанта (JWT входа по паролю) работает в ``default`` и читает его данные (F-05).
+
 ```python
 middleware.register_ownership_checker("order", my_order_ownership_checker)
 ```
