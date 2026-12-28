@@ -23,6 +23,7 @@ import importlib
 import warnings
 from typing import Any, Literal
 
+from extensions.core_entities.users.domain.models import hash_password
 from extensions.core_entities.users.schemas.route import (
     UserSchemaIn,
     UserSchemaOut,
@@ -38,6 +39,19 @@ __all__ = ("UserService", "get_user_service", "AuthMethod")
 # === Auth method type (Literal для type hints + OpenAPI generation) ===
 
 AuthMethod = Literal["password", "ldap"]
+
+
+def _with_hashed_password(data: dict[str, Any]) -> dict[str, Any]:
+    """Копия ``data`` с захешированным ``password``; без пароля — как есть.
+
+    Пароль приходит из схемы входа как ``SecretStr``; репозиторий разворачивает
+    ``SecretStr`` в строку — без хеширования пароль попадал в таблицу открытым
+    текстом.
+    """
+    password = data.get("password")
+    if not password:
+        return data
+    return {**data, "password": hash_password(password)}
 
 
 _REPO_USERS_MOD = "extensions.core_entities.users.repositories.users"
@@ -68,7 +82,7 @@ class UserService(
             raise ServiceError from exc
 
     async def add(self, data: dict[str, Any]) -> UserSchemaOut | None:
-        """Добавляет нового пользователя.
+        """Добавляет нового пользователя (пароль хешируется).
 
         Args:
             data: Данные для создания пользователя.
@@ -84,11 +98,26 @@ class UserService(
             user = await self._get_user_by_username(data=data)
             if user:
                 raise ValueError("The user with the specified login already exists.")
-            return await super().add(data=data)
+            return await super().add(data=_with_hashed_password(data))
         except ValueError:
             raise
         except Exception as exc:
             raise ServiceError from exc
+
+    async def update(self, key: str, value: int, data: dict[str, Any]) -> Any | None:
+        """Обновляет пользователя (пароль, если передан, хешируется).
+
+        Args:
+            key: Название поля для поиска.
+            value: Значение поля для поиска.
+            data: Данные для обновления.
+
+        Returns:
+            ``UserSchemaOut`` с обновлённым пользователем.
+        """
+        return await super().update(
+            key=key, value=value, data=_with_hashed_password(data)
+        )
 
     # === Legacy password auth (DEPRECATED) ===
 

@@ -30,10 +30,10 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from src.backend.core.api import (
     BaseModel,  # from src.backend.core.domain.models.base (not .base)
+    TenantMixin,
 )
-from src.backend.core.api import TenantMixin
 
-__all__ = ("User",)
+__all__ = ("User", "hash_password")
 
 
 @lru_cache(maxsize=1)
@@ -48,6 +48,19 @@ def _get_password_hasher() -> PasswordHasher:
     return PasswordHasher(
         time_cost=3, memory_cost=64 * 1024, parallelism=4, hash_len=32, salt_len=16
     )
+
+
+def hash_password(password: str | SecretStr) -> str:
+    """Хеширует пароль тем же argon2-хешером, что и :meth:`User.set_password`.
+
+    Args:
+        password: Открытый пароль или ``SecretStr`` из схемы входа.
+
+    Returns:
+        Argon2-хеш в PHC-формате (начинается с ``$argon2``).
+    """
+    raw = password.get_secret_value() if isinstance(password, SecretStr) else password
+    return _get_password_hasher().hash(raw)
 
 
 class User(BaseModel, TenantMixin):
@@ -69,10 +82,7 @@ class User(BaseModel, TenantMixin):
 
     def set_password(self, password: str | SecretStr) -> None:
         """Хеширует пароль и сохраняет в поле ``password``."""
-        raw = (
-            password.get_secret_value() if isinstance(password, SecretStr) else password
-        )
-        self.password = _get_password_hasher().hash(raw)
+        self.password = hash_password(password)
 
     def verify_password(self, password: SecretStr | str) -> bool:
         """Проверяет пароль; ``True``, если совпадает с хранимым хешем."""
