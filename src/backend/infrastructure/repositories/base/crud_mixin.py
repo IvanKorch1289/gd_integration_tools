@@ -233,7 +233,10 @@ class CRUDMixin[ConcreteTable: BaseModel](AbstractRepository[ConcreteTable]):
         """
         query = select(self.model).where(getattr(self.model, key) == value)
         result = await session.execute(query)
-        existing_object = result.scalar_one_or_none()
+        # Модели с joined-коллекциями (lazy="joined") дублируют строки —
+        # без unique() scalar_one_or_none роняет запрос
+        # InvalidRequestError «The unique() method must be invoked».
+        existing_object = result.unique().scalar_one_or_none()
         if not existing_object:
             raise NotFoundError(message="Object not found")
 

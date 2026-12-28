@@ -16,9 +16,11 @@ from extensions.core_entities.orderkinds.repositories.orderkinds import (
     get_order_kind_repo,
 )
 from extensions.core_entities.orders.domain.models import Order
-from src.backend.core.api import main_session_manager
-from src.backend.core.api import NotFoundError
-from src.backend.core.api import SQLAlchemyRepository
+from src.backend.core.api import (
+    NotFoundError,
+    SQLAlchemyRepository,
+    main_session_manager,
+)
 
 __all__ = ("OrderRepository", "get_order_repo")
 
@@ -30,19 +32,27 @@ class OrderRepository(SQLAlchemyRepository):
         """Вспомогательные методы валидации order_kind_id."""
 
         async def _validate_order_kind(self, data: dict[str, Any]) -> dict[str, Any]:
-            """Резолвит ``order_kind_id`` через OrderKind репозиторий.
+            """Проверяет ``order_kind_id`` по числовому ``id`` вида запроса.
+
+            Поле объявлено ``int`` в схеме входа; поиск вида заказа шёл по
+            строковой колонке ``skb_uuid`` и падал на сравнении varchar с
+            integer, а при отсутствии поля — на ``KeyError``.
 
             Args:
-                data: Данные заказа со ссылкой на kind через ``skb_uuid``.
+                data: Данные заказа; ``order_kind_id`` — числовой ``id``
+                    вида запроса.
 
             Returns:
-                Обновлённые данные с подменённым ``order_kind_id``.
+                Обновлённые данные с подтверждённым ``order_kind_id``.
 
             Raises:
-                NotFoundError: Если соответствующий kind не найден.
+                NotFoundError: ``order_kind_id`` отсутствует либо вид не найден.
             """
+            kind_id = data.get("order_kind_id")
+            if kind_id is None:
+                raise NotFoundError(message="order_kind_id is required")
             kind = await self.order_kind_repo.get(  # type: ignore[attr-defined]
-                key="skb_uuid", value=data["order_kind_id"]
+                key="id", value=kind_id
             )
             if not kind:
                 raise NotFoundError(message="Order kind not found")
