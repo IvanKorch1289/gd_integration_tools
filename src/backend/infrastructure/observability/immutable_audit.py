@@ -71,7 +71,10 @@ logger = get_logger("observability.immutable_audit")
 
 _TABLE = "audit_log_immutable"
 _GENESIS_HASH = "0" * 64  # prev_hash для первого события цепи
-_ADVISORY_LOCK_KEY = 0x61756469745F6C6F67  # int64 от b"audit_log" (хэш-подобный)
+# Ключ pg_advisory_xact_lock — bigint: старшее значение из первых 8 байт
+# b"audit_log" (полные 9 байт не помещаются в int64, и append падал
+# DataError «value out of range» на каждом событии).
+_ADVISORY_LOCK_KEY = 0x61756469745F6C6F
 # Строк за один запрос проверки цепочки. Между запросами цикл отдаёт
 # управление event loop: большая таблица не блокирует приложение, а в памяти
 # держится одна пачка. Меньше пачка — больше запросов, больше — дольше пауза.

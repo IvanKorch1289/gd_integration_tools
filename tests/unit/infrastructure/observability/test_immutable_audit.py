@@ -34,3 +34,13 @@ def test_invalid_table_name_rejected(bad_name: str) -> None:
 def test_valid_table_name_accepted() -> None:
     """Валидное имя таблицы принимается без изменений."""
     assert _store("audit_log_immutable")._table == "audit_log_immutable"
+
+
+def test_advisory_lock_key_fits_int64() -> None:
+    """Ключ advisory-замка помещается в PG bigint — иначе каждый append
+    падает DataError «value out of range»."""
+    from src.backend.infrastructure.observability.immutable_audit import (
+        _ADVISORY_LOCK_KEY,
+    )
+
+    assert -(2**63) <= _ADVISORY_LOCK_KEY <= 2**63 - 1
