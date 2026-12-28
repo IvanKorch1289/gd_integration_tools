@@ -1463,6 +1463,13 @@
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">body</span><span class="p">:</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${body.greeting}</span>
 </span></code></pre></div>
+<blockquote>
+<p><strong>Статус по исполнению (2026-12-24).</strong> Маршрут с HTTP-источником не
+выставляется по объявленному пути — проверено на <code>/api/v1/composition/demo</code>
+(404, F-11). Загруженный маршрут вызывается через
+<code>POST /api/v1/dsl/execute-registered</code> (<code>route_id</code> берётся из <code>route.toml</code>
+каталога маршрута).</p>
+</blockquote>
 <h2 id="4">Шаг 4: Проверьте регистрацию<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>make<span class="w"> </span>routes
 </span></code></pre></div>

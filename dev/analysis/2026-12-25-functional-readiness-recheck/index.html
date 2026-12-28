@@ -1,0 +1,1912 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universal domain-agnostic integration platform (Python 3.14+)">
+      
+      
+        <meta name="author" content="Korch Development">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Повторная проверка готовности функционала к проду (2026-12-25) - gd_integration_tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2026-12-25" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gd_integration_tools" class="md-header__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gd_integration_tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Повторная проверка готовности функционала к проду (2026-12-25)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/00_getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-to/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How-to Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cookbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explanation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explanation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../dsl/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Domain DSL
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Platform
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../entrypoints/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  EntryPoints
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../ops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../migration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../adr/INDEX/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ADRs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture Details
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../config/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Analysis
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons Learned
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gd_integration_tools" class="md-nav__button md-logo" aria-label="gd_integration_tools" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gd_integration_tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/00_getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrypoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EntryPoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Что изменилось с 2026-12-24
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Уточнение к отчёту от 2026-12-24
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Новые находки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Новые находки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f-25-master-500-f-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-25. На master вход по паролю отвечает 500 — блокер (уточнение F-02)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-26. Инвалидация кэша по шаблону и по тегу ничего не делает — серьёзно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-27-saml-503" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-27. SAML-вход всегда 503 — серьёзно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-28-hitl-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-28. HITL-эндпоинты недостижимы — серьёзно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-29. Инвентарь плагинов читает другой атрибут — замечание
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-30-include-extends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-30. include в файле с extends отбрасывается — замечание
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Кандидаты по коду — исполнением не проверялись
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Кандидаты по коду — исполнением не проверялись">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверены и не подтвердились
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Документация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Переработанные функции
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Решения за владельцем
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Метод и что не проверено
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2026-12-25">Повторная проверка готовности функционала к проду (2026-12-25)<a class="headerlink" href="#2026-12-25" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Вердикт не изменился: к проду не готов.</strong> С <a href="../2026-12-24-functional-readiness/">проверки исполнением от
+2026-12-24</a> код приложения не менялся:
+ни одна из F-01…F-24 не исправлена, решения 1–11 не выбраны. Этот проход
+добавил шесть находок (F-25 уточняет прежнюю таблицу, F-26…F-30 новые),
+привёл документацию в соответствие с исполнением и переработал четыре
+трудночитаемые функции без изменения поведения.</p>
+</blockquote>
+<h2 id="1-2026-12-24">1. Что изменилось с 2026-12-24<a class="headerlink" href="#1-2026-12-24" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Состояние</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Код приложения</td>
+<td>Не менялся</td>
+<td><code>git diff --stat 558006112..dbdafa27c -- src extensions routes manage.py alembic config_profiles tools</code> пуст</td>
+</tr>
+<tr>
+<td>Живой контур</td>
+<td>Приложение перезапускается</td>
+<td><code>compose-app-1</code> — 4022 перезапуска; в журнале <code>LifecycleStartupError</code> на обязательной операции старта и «Остановка приложения из-за ошибки инициализации»; 4 воркера и ClickHouse healthy</td>
+</tr>
+<tr>
+<td>CI на <code>dbdafa27c</code></td>
+<td>3 запуска из 20 красные</td>
+<td><code>lint</code> — «Service .get(id) without tenant filter: 130 → Many service lookups without tenant filter»; <code>security</code> — pip-audit: 19 известных уязвимостей и 1 неблагоприятный статус проекта в 690 пакетах (14 уязвимостей в 2 пакетах), contract-diff: «GraphQL auto-schema не построена (нет actions?)» и «ActionMatrix: 1 validation error for DatabaseConnectionSettings»; <code>release-gate</code> — агрегат обязательных статусов</td>
+</tr>
+<tr>
+<td>Документация</td>
+<td>Согласована с исполнением</td>
+<td>ветка <code>docs/readiness-2026-12-25</code>, раздел 5</td>
+</tr>
+<tr>
+<td>Трудночитаемые функции</td>
+<td>Переработаны, поведение сохранено</td>
+<td>ветка <code>refactor/readable-functions</code>, раздел 6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-2026-12-24">2. Уточнение к отчёту от 2026-12-24<a class="headerlink" href="#2-2026-12-24" title="Permanent link">&para;</a></h2>
+<p>Строка «Вход по паролю — Работает» в разделе 3 верна только за временной
+диагностической правкой RLS-слушателя. На немодифицированном <code>master</code> вход
+по паролю недоступен — см. F-25. Формулировки в README и <code>docs/security/AUTH.md</code>
+исправлены.</p>
+<h2 id="3">3. Новые находки<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="f-25-master-500-f-02">F-25. На <code>master</code> вход по паролю отвечает 500 — блокер (уточнение F-02)<a class="headerlink" href="#f-25-master-500-f-02" title="Permanent link">&para;</a></h3>
+<p>Тот же дефект, что F-02: RLS-слушатель выполняет
+<code>SELECT set_config('app.tenant_id', %s, true)</code> через <code>exec_driver_sql</code>
+(<code>src/backend/infrastructure/database/rls_listener.py:86</code>), asyncpg не
+подставляет <code>%s</code>, транзакция обрывается. Исполнением на четвёртом стенде
+(код <code>master</code> без правок, слушатель включён): <code>POST /api/v1/auth/login</code> с
+step-up токеном → 500 без заголовка <code>X-Tenant-ID</code>, с <code>X-Tenant-ID: default</code>
+и с <code>X-Tenant-ID: tenant-b</code>; в журнале — <code>syntax error at or near "%"</code> и
+<code>current transaction is aborted</code>. Следствие: без правки кода JWT-вход
+недоступен, а с ним — все защищённые эндпоинты для человека. Закрывается
+решением по F-02; отдельного решения не требует.</p>
+<h3 id="f-26">F-26. Инвалидация кэша по шаблону и по тегу ничего не делает — серьёзно<a class="headerlink" href="#f-26" title="Permanent link">&para;</a></h3>
+<p>Действия <code>admin.invalidate_cache_by_pattern</code> и
+<code>admin.invalidate_cache_by_tag</code> (<code>src/backend/services/core/admin.py:155,170</code>)
+отвечают 200 с <code>removed: 0</code>, пока в процессе не создан <code>UnifiedCacheFacade</code>.
+<code>CacheInvalidator</code> при пустом списке бэкендов возвращает 0
+(<code>src/backend/infrastructure/cache/invalidator.py:200</code>); бэкенды регистрирует
+только фабрика кэша (<code>src/backend/infrastructure/cache/factory.py:76</code>), а её
+вызывает ленивая svcs-фабрика фасада
+(<code>src/backend/plugins/composition/service_setup.py:182,197,214</code>).</p>
+<p>Исполнением: ключи <code>probe:s01:key</code> (в том числе с префиксом тенанта) лежали
+в базах 0–3 Redis; <code>{"pattern": "probe:s01:*"}</code> → <code>{"removed": 0}</code>, ключи на
+месте. В отдельном процессе на том же Redis: до <code>create_cache_backend()</code> —
+<code>_backends == []</code>, удалено 0; после — <code>['TenantCacheBackend']</code>, удалён 1 ключ.</p>
+<p>Побочный вывод: блокировки этот путь не стирает — обёртка добавляет к шаблону
+префикс тенанта, поэтому <code>lock:*</code> недостижим. Стирает блокировки только
+<code>admin.invalidate_cache</code> (F-10).</p>
+<h3 id="f-27-saml-503">F-27. SAML-вход всегда 503 — серьёзно<a class="headerlink" href="#f-27-saml-503" title="Permanent link">&para;</a></h3>
+<p><code>GET /auth/saml/login</code> и <code>POST /auth/saml/acs</code> отвечают 503 «SAML
+SP-initiated flow disabled or not configured». Эндпоинты читают
+<code>app.state.saml_sp_handler</code> и <code>app.state.saml_validator_factory</code>
+(<code>src/backend/entrypoints/api/v1/endpoints/auth_saml.py:39,152</code>); ни одно из
+имён не присваивается в <code>src</code>, <code>extensions</code>, <code>routes</code>, конструктор
+<code>SamlSpHandler(</code> не вызывается нигде. Runbook
+<code>docs/runbooks/saml-troubleshooting.md</code> описывает диагностику входа, который
+на <code>master</code> не работает.</p>
+<h3 id="f-28-hitl-">F-28. HITL-эндпоинты недостижимы — серьёзно<a class="headerlink" href="#f-28-hitl-" title="Permanent link">&para;</a></h3>
+<p>Четыре эндпоинта <code>/api/v1/hitl/*</code> читают <code>app.state.hitl_service</code>
+(<code>src/backend/entrypoints/api/v1/endpoints/hitl.py:93</code>); атрибут нигде не
+присваивается — за проверкой прав всегда 503 «HITL service not configured».
+Исполнением суперпользователь получает 403 «Permission 'hitl.resolve'
+required»: разрешение не выдаётся даже <code>is_superuser</code> (класс F-15).
+Runbook <code>docs/runbooks/hitl-stuck-workflow.md</code> опирается на эти эндпоинты.</p>
+<h3 id="f-29">F-29. Инвентарь плагинов читает другой атрибут — замечание<a class="headerlink" href="#f-29" title="Permanent link">&para;</a></h3>
+<p>Загрузчик плагинов кладётся в <code>app.state.plugin_loader</code>
+(<code>src/backend/plugins/composition/lifecycle/plugin_loader.py:75</code>,
+<code>src/backend/plugins/composition/lifecycle/startup_phases/services.py:223</code>),
+а читатели ищут <code>plugin_loader_v1</code>
+(<code>entrypoints/api/v1/endpoints/plugin_inventory.py:43</code>,
+<code>admin_plugins/helpers.py:123</code>) и <code>plugin_loader_v11</code>
+(<code>src/backend/cli/plugin.py:69</code>). Загрузчик по умолчанию выключен, поэтому
+исполнением ответ <code>{"enabled": false, "reason": "V11_PLUGIN_LOADER_ENABLED=false"}</code>
+совпадает с ожидаемым; при включении флага инвентарь и админка плагинов
+продолжат сообщать, что загрузчик выключен (по коду).</p>
+<h3 id="f-30-include-extends">F-30. <code>include</code> в файле с <code>extends</code> отбрасывается — замечание<a class="headerlink" href="#f-30-include-extends" title="Permanent link">&para;</a></h3>
+<p>При слиянии родителя с ребёнком из результата исключаются обе директивы
+(<code>src/backend/dsl/yaml_loader/resolve.py:141,145</code>), поэтому
+<code>include</code> того же файла не обрабатывается: шаги включённого файла в маршрут
+не попадают, ошибки нет. Закреплено характеризационным тестом
+<code>test_include_is_dropped_when_file_also_extends</code> (ветка
+<code>refactor/readable-functions</code>, текущее поведение сохранено).
+В поставляемых <code>routes/</code> и blueprint'ах файлов с обеими директивами нет.</p>
+<h2 id="4">4. Кандидаты по коду — исполнением не проверялись<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>Статический просмотр родственников F-01…F-24. Каждому нужна проверка на
+стенде или тест, прежде чем включать в список дефектов.</p>
+<table>
+<thead>
+<tr>
+<th>Где</th>
+<th>Что видно по коду</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entrypoints/stream/subscribers.py:23,64</code></td>
+<td>декораторы <code>@…router.subscriber</code> на роутерах, равных <code>None</code> (класс F-01)</td>
+</tr>
+<tr>
+<td><code>config_profiles/dev.yml:116,86</code></td>
+<td><code>mongo.enabled: true</code> без сервиса, <code>redis.enabled: false</code> (класс F-01)</td>
+</tr>
+<tr>
+<td><code>manage.py:90</code></td>
+<td><code>http3-serve</code> ставит переменные окружения внутри команды, дубль <code>src/backend/cli/runtime.py:101</code> (класс F-08)</td>
+</tr>
+<tr>
+<td><code>entrypoints/middlewares/api_key.py:139</code></td>
+<td>тенант ключа API зашит как <code>default</code></td>
+</tr>
+<tr>
+<td><code>entrypoints/middlewares/tenant.py:209</code>, <code>entrypoints/websocket/ws_auth.py:64</code></td>
+<td><code>TenantMiddleware</code> пропускает websocket; сессия WS без тенанта — всегда <code>default</code> (класс F-05)</td>
+</tr>
+<tr>
+<td><code>core/auth/auth_selector.py:116,213,246</code></td>
+<td>вход по API-ключу и экспресс-вход без тенанта в контексте (класс F-05)</td>
+</tr>
+<tr>
+<td><code>infrastructure/repositories/base/helpers.py:105,173</code>, <code>base/versioning_mixin.py:84</code></td>
+<td><code>scalars().first()</code> без <code>unique()</code> для сущности с joined-коллекцией (класс F-23)</td>
+</tr>
+<tr>
+<td><code>extensions/core_entities/users/admin.py:35</code></td>
+<td>sqladmin: создание без пароля, редактирование пишет пароль как есть (класс F-24)</td>
+</tr>
+<tr>
+<td><code>entrypoints/sse/handler.py:57,320</code></td>
+<td><code>_to_primitive</code> не сериализует ORM-объект</td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/workflow/workflow_subprocess.py:79</code></td>
+<td><code>app.state.workflow_backend</code>, <code>current_workflow_handle</code>, <code>workflow_namespace</code>, <code>workflow_task_queue</code> читаются, но нигде не присваиваются: дочерний workflow всегда без связи с родителем</td>
+</tr>
+<tr>
+<td><code>services/ai/ai_agent/__init__.py:131</code></td>
+<td><code>app.state.ai_agent_service</code> читается, но нигде не присваивается: всегда строится «голый» <code>AIAgentService</code></td>
+</tr>
+<tr>
+<td><code>dsl/engine/processors/streaming/operations.py:75</code></td>
+<td><code>broker.purge(channel)</code></td>
+</tr>
+<tr>
+<td><code>services/ops/notification_adapters.py:127</code></td>
+<td><code>TELEGRAM_BOT_TOKEN</code> читается из окружения напрямую</td>
+</tr>
+<tr>
+<td><code>infrastructure/secrets/vault_backend.py:62</code></td>
+<td>креды Vault читаются из окружения напрямую, минуя настройки</td>
+</tr>
+<tr>
+<td><code>observability/sentry_init.py:57</code>, <code>observability/otel_auto.py:103</code>, <code>services/ai/gateway_adapter.py:232</code></td>
+<td><code>APP_ENVIRONMENT</code> читается из окружения напрямую</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">Проверены и не подтвердились<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>«Второй путь стирания блокировок через <code>invalidate_cache_by_pattern</code>» —
+  блокировки не затрагивает (F-26), но выявил тихий no-op.</li>
+<li>«Ошибки при штатной остановке» (<code>plugins/composition/lifecycle/shutdown.py:121,199</code>) —
+  остановка по SIGTERM на стенде прошла без ошибок: «Приложение
+  остановлено», «Application shutdown complete».</li>
+<li>«Файлы с формой <code>except A, B:</code>» — это допустимый синтаксис Python 3.14
+  (PEP 758), не дефект.</li>
+</ul>
+<h2 id="5">5. Документация<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>Ветка <code>docs/readiness-2026-12-25</code>. В точках входа добавлен статус по
+исполнению со ссылкой на отчёт от 2026-12-24, чтобы заявленные возможности не
+читались как работающие.</p>
+<ul>
+<li><code>README.md</code>: блок статуса перед значками; таблица «Статус по исполнению»
+  вместо абзаца от 2026-12-01 (добавлена строка «Вход по паролю»); верное имя
+  переменной <code>MCP_HTTP_ENABLED</code>; предупреждение перед «Доступные сервисы»;
+  примечание после примера REST и в таблице сервисов.</li>
+<li><code>ARCHITECTURE.md</code>, <code>CLAUDE.md</code>, <code>docs/index.md</code>: статус gRPC, MCP, SOAP,
+  WebSocket, DSL-маршрутов, RLS-слушателя и тенанта в JWT.</li>
+<li>Учебники <code>00_getting_started</code>, <code>01_first_route</code>, <code>07_rag_pipeline</code>,
+  <code>12_mcp_server</code>: предупреждения о старте, <code>bootstrap-admin</code>, маршрутах по
+  HTTP-пути, действиях <code>rag.*</code> и HTTP-транспорте MCP; для <code>mcp_http_enabled</code>
+  исправлено умолчание (<code>False</code>) и указан верный путь к <code>mcp_settings</code>.</li>
+<li><code>docs/security/AUTH.md</code>, <code>AUTH_PROTOCOL_MATRIX.md</code>, <code>docs/middleware/MIDDLEWARE.md</code>:
+  заголовок <code>X-Tenant-ID</code>, отсутствие эндпоинта «текущий субъект», 500 на
+  входе, WebSocket и ключ API, RLS-слушатель.</li>
+<li>Runbook'и и инструкции: <code>docs/runbooks/blue-green-rollback.md</code>,
+  <code>saml-troubleshooting.md</code> (последствия <code>FLUSHDB</code>), <code>docs/deployment/</code>,
+  <code>docs/ops/infra-release-checklist.md</code>, <code>docs/config/SETTINGS_GUIDE.md</code>
+  (обязательные ключи, <code>ssl_mode</code>), <code>docs/integration/INTEGRATION_GUIDE.md</code>,
+  <code>src/backend/infrastructure/README.md</code>, <code>deploy/k8s/README.md</code>.</li>
+</ul>
+<p>Независимое ревью ветки: первый раунд MAJOR=5, MINOR=7 (лишняя колонка в
+таблице, неточности про <code>X-Tenant-ID</code> и SOAP, две битые ссылки) — исправлены;
+повторный раунд — MAJOR=0, MINOR=5 (имена и формулировки), замечания устранены.
+<code>mkdocs build --strict</code> — rc=0.</p>
+<h2 id="6">6. Переработанные функции<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>Ветка <code>refactor/readable-functions</code>. Изменена только структура: сигнатуры,
+тексты ошибок и журналов, порядок операций сохранены; новых классов и
+зависимостей нет. Поведение закреплено тестами до правки.</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Цикломатическая сложность</th>
+<th>Покрытие модуля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_materialize_control_flow_params</code> (<code>dsl/yaml_loader/control_flow.py</code>)</td>
+<td>30 → 7</td>
+<td>47% → 100%</td>
+</tr>
+<tr>
+<td><code>run_hub_notebook</code> (<code>services/jupyter/hub_run_orchestrator.py</code>)</td>
+<td>18 → 8</td>
+<td>98% → 99%</td>
+</tr>
+<tr>
+<td><code>GZipCompressionExcludingMiddleware._compress</code></td>
+<td>16 → 9</td>
+<td>90% → 100%</td>
+</tr>
+<tr>
+<td><code>_resolve_include_extends</code> (<code>dsl/yaml_loader/resolve.py</code>)</td>
+<td>самая сложная функция модуля теперь <code>_apply_includes</code> — 7</td>
+<td>20% → 100%</td>
+</tr>
+</tbody>
+</table>
+<p>Сложность — по <code>crapper --no-coverage</code>; ни одна функция четырёх модулей не
+превышает 9. Добавлено 56 тестов (характеризационные — до правки). Удалены
+четыре неиспользуемые sentinel-константы <code>_MISSING</code> в пакете загрузчика YAML.</p>
+<p>Остальные функции с высокой сложностью (<code>SagaLRAProcessor.process</code>,
+<code>PollCDCBackend.subscribe</code>, <code>_patch_rpc_methods</code>, <code>init_application_logging</code>)
+не трогались: у них средний и высокий риск, нужны отдельные характеризационные
+тесты и решение владельца.</p>
+<p>Независимое ревью рефакторинга: MAJOR=0, MINOR=3 — момент замера длительности
+и позиция <code>import yaml</code> возвращены к исходным последующим коммитом; третье
+замечание — перенесённый старый комментарий в неизменённой функции.</p>
+<h2 id="7">7. Решения за владельцем<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>Решения 1–11 — в отчёте от 2026-12-24, раздел 7; все остаются открытыми.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Вопрос</th>
+<th>Варианты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>F-26, инвалидация кэша</td>
+<td>A) создавать бэкенд кэша при старте и отвечать ошибкой, если бэкендов нет; B) убрать оба действия до ADR; C) оставить, пометить «не работает»</td>
+</tr>
+<tr>
+<td>13</td>
+<td>F-27, SAML</td>
+<td>A) собирать <code>SamlSpHandler</code> и фабрику валидатора в lifespan при включённом SAML; B) не публиковать <code>/auth/saml/login</code> и <code>/acs</code> до ADR; C) оставить, пометить в runbook</td>
+</tr>
+<tr>
+<td>14</td>
+<td>F-28, HITL</td>
+<td>A) регистрировать <code>hitl_service</code> в lifespan и выдать <code>hitl.resolve</code> суперпользователю; B) отключить роутер до ADR</td>
+</tr>
+<tr>
+<td>15</td>
+<td>F-29, инвентарь плагинов</td>
+<td>A) привести читателей к <code>app.state.plugin_loader</code> и добавить тест с включённым загрузчиком; B) оставить до решения по загрузчику плагинов</td>
+</tr>
+<tr>
+<td>16</td>
+<td>F-30, <code>include</code> с <code>extends</code></td>
+<td>A) обрабатывать <code>include</code> до слияния; B) ошибка загрузки при обеих директивах в одном файле; C) оставить, задокументировать</td>
+</tr>
+<tr>
+<td>17</td>
+<td>CI</td>
+<td>A) чинить <code>lint</code>, <code>security</code> и <code>release-gate</code> до каких-либо исправлений продукта; B) сначала блокеры F-01…F-24, CI после</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. Метод и что не проверено<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<p><strong>Стенд (четвёртый подъём).</strong> Рабочее дерево без <code>.env</code>, профиль <code>dev</code>;
+<code>postgres:16-alpine</code>, <code>redis:7-alpine</code>, <code>rabbitmq:3.13-management-alpine</code>;
+миграции до head <code>c4f8a2d6b9e1</code>; Mongo выключена, заглушки ключей,
+<code>DB_SSL_MODE=disable</code> (конфигурация F-01). RLS-слушатель выключен штатным
+флагом <code>FEATURE_RLS_POSTGRES_ENFORCE=false</code> — иначе вход даёт 500 (F-25).
+Пользователь создан скриптом тем же путём, что <code>bootstrap-admin</code> (команда
+падает — F-03). Стенд демонтирован, исходники не правились.</p>
+<p><strong>Не проверено:</strong> вход по API-ключу и LDAP; кандидаты раздела 4 исполнением;
+действия по F-07 повторно (код не менялся); профиль <code>prod</code>; портал
+разработчика; CI локально — использованы журнали GitHub на <code>dbdafa27c</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.index", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

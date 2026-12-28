@@ -1669,8 +1669,19 @@ allowlist. Защищён <code>X-Step-Up-Token</code> header + per-IP rate-limi
 <td>—</td>
 <td>Первый IP используется для rate-limit (за reverse proxy).</td>
 </tr>
+<tr>
+<td><code>X-Tenant-ID</code></td>
+<td>требуется</td>
+<td>Без него вход не удаётся — 401 <code>Invalid credentials</code>.</td>
+</tr>
 </tbody>
 </table>
+<p>По исполнению (2026-12-24, F-05): JWT входа по паролю не несёт тенант — все
+запросы пользователя выполняются в тенанте <code>default</code>, а заголовок
+<code>X-Tenant-ID</code> с другим значением даёт 403 <code>tenant_mismatch</code>. Эндпоинта
+«текущий субъект» нет — узнать тенант и роли по токену нельзя (F-20). На
+текущем <code>master</code> вход по паролю отвечает 500: запрос к базе обрывает
+RLS-слушатель (F-02).</p>
 <p><strong>Response codes:</strong></p>
 <table>
 <thead>

@@ -1549,6 +1549,11 @@
 <p><strong>Проверка.</strong> <code>docker image inspect</code> показывает свежую дату; после старта
 <code>GET /health</code> → 200, <code>GET /ready</code> → 200 (либо 503 с перечнем отсутствующих
 сервисов), в логах нет <code>Traceback</code> на импортах.</p>
+<blockquote>
+<p>По исполнению (2026-12-24, профиль <code>dev</code>; F-16): без S3 <code>/ready</code> отвечает
+503 при исправных базе и Redis — учитывайте при проверке (профиль <code>prod</code> не
+проверялся).</p>
+</blockquote>
 <hr />
 <h2 id="3-prometheus-sladlq">3. Prometheus-правила SLA/DLQ (код готов)<a class="headerlink" href="#3-prometheus-sladlq" title="Permanent link">&para;</a></h2>
 <p><strong>Код.</strong> <code>deploy/helm/gd-integration-tools/templates/prometheusrule.yaml</code>

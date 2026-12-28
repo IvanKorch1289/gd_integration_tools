@@ -1531,6 +1531,9 @@ Fail-closed: нет tenant-идентичности (<code>X-Tenant-ID</code> he
 Без зарегистрированных checker'ов — pass-through; включение per
 resource_type (checker = async <code>(resource_id, tenant_id) -&gt; bool</code>,
 опирающийся на реальный tenant-scoped стор):</p>
+<p>Статус по исполнению (2026-12-24): RLS-слушатель обрывает транзакцию в каждом
+запросе с тенантным контекстом (F-02); principal без аутентифицированного
+тенанта (JWT входа по паролю) работает в <code>default</code> и читает его данные (F-05).</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">middleware</span><span class="o">.</span><span class="n">register_ownership_checker</span><span class="p">(</span><span class="s2">"order"</span><span class="p">,</span> <span class="n">my_order_ownership_checker</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Note: per-route декоратор

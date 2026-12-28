@@ -1458,6 +1458,10 @@
 <h2 id="_1">Цель<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>Построить RAG pipeline: upload документов → векторизация → search
 top_k → augment prompt с freshness-фильтрацией → LLM ответ.</p>
+<blockquote>
+<p><strong>Статус по исполнению (2026-12-24).</strong> Действия <code>rag.*</code> и <code>search.*</code> не
+зарегистрированы при старте приложения — запросы ниже отвечают 500 (F-07).</p>
+</blockquote>
 <h2 id="_2">Шаги<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <h3 id="1-upload">1. Upload документ<a class="headerlink" href="#1-upload" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v1/rag/upload<span class="w"> </span><span class="se">\</span>

@@ -1511,6 +1511,11 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># {"status":"ok","timestamp":"...","mode":"fast","components":{...}}</span>
 </span></code></pre></div>
 <p><strong>Зависит от <code>HealthAggregator</code></strong> который параллельно проверяет зарегистрированные components.</p>
+<p><strong>Статус по исполнению (2026-12-24, профиль <code>dev</code>).</strong> <code>/health/ready</code> отвечает
+503 <code>down</code>, пока не доступен S3, при исправных базе и Redis — под не станет
+ready (F-16; профиль <code>prod</code> не проверялся). Действия <code>tech.check_database</code> и
+<code>tech.check_redis</code> отвечают <code>false</code> на исправных сервисах — не использовать
+их как проверку (F-14).</p>
 <p><strong>K8s readinessProbe</strong> (cycle 30+):
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">readinessProbe</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">httpGet</span><span class="p">:</span>

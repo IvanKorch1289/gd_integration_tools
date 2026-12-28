@@ -1678,6 +1678,9 @@ middleware facades, per-route policies, security.</strong></p>
 </tr>
 </tbody>
 </table>
+<p>Статус по исполнению (2026-12-24, <a href="../../analysis/2026-12-24-functional-readiness/">строгая оценка</a>): gRPC не проходит
+аутентификацию ни с одним ключом (F-08), MCP выключен и при включении отвечает
+500 (F-09), WebSocket не принимает ключ API (F-12).</p>
 <h2 id="entity-crud-auto-generation">Entity CRUD auto-generation<a class="headerlink" href="#entity-crud-auto-generation" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># src/backend/dsl/builders/entity.py</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">route</span> <span class="o">=</span> <span class="p">(</span>

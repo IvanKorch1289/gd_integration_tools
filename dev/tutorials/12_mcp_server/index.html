@@ -1541,6 +1541,12 @@
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Проверить health</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>smcp<span class="w"> </span>tools<span class="w"> </span>call<span class="w"> </span>system_health
 </span></code></pre></div>
+<blockquote>
+<p><strong>Статус по исполнению (2026-12-24).</strong> HTTP-транспорт MCP по умолчанию
+выключен (<code>/mcp</code> → 404); при включении <code>MCP_HTTP_ENABLED=true</code> инициализация
+сессии по <code>/mcp</code> отвечает 500 — вызовы через HTTP-транспорт приложения не
+выполняются (F-09).</p>
+</blockquote>
 <h2 id="feature-flags">Feature flags<a class="headerlink" href="#feature-flags" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1563,8 +1569,8 @@
 </tr>
 <tr>
 <td><code>mcp_http_enabled</code></td>
-<td><code>True</code></td>
-<td>HTTP transport</td>
+<td><code>False</code></td>
+<td>HTTP transport; включается переменной окружения <code>MCP_HTTP_ENABLED=true</code></td>
 </tr>
 <tr>
 <td><code>mcp_stdio_enabled</code></td>
@@ -1573,7 +1579,7 @@
 </tr>
 </tbody>
 </table>
-<p>Настройки — <code>src/backend/core/config/ai_2026.py::mcp_settings</code>.</p>
+<p>Настройки — <code>src/backend/core/config/ai_stack.py::mcp_settings</code>.</p>
 <h2 id="_3">Тестирование<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s2">from src.backend.entrypoints.mcp.mcp_server import create_mcp_server</span>
