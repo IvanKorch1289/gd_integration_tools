@@ -145,12 +145,13 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | `secrets.extraSecrets` | `[gd-app-credentials]` | Secret'ы оператора, которые поды читают через `envFrom`. |
 | `app.extraVolumes` / `app.extraVolumeMounts` | `[]` / `[]` | Дополнительные тома пода и монтирования в приложение и воркер (Secret с файлами Casbin). |
 
-**Перед первым запуском (по исполнению 2026-12-24).** Первый администратор не
-создаётся штатной командой — `manage.py bootstrap-admin` падает на реальной
-PostgreSQL (F-03). RLS действует только для роли БД без суперпривилегий:
-пользователь из `POSTGRES_USER` официального образа PostgreSQL —
-суперпользователь и обходит её (F-18). Подробности — в
-[строгой оценке готовности](../../docs/analysis/2026-12-24-functional-readiness.md).
+**Перед первым запуском (обновлено 2026-12-30).** Первый администратор
+создаётся штатной командой `manage.py bootstrap-admin` — падение на реальной
+PostgreSQL исправлено и проверено. RLS действует только для роли БД без
+суперпривилегий: пользователь из `POSTGRES_USER` официального образа
+PostgreSQL — суперпользователь и обходит её (F-18). Подробности — в
+[строгой оценке готовности](../../docs/analysis/2026-12-24-functional-readiness.md)
+и [закрытии блокеров](../../docs/analysis/2026-12-30-blocker-fixes.md).
 
 
 ### Особенности
