@@ -15,8 +15,18 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 from extensions.core_entities.files.domain.models import File
 from extensions.core_entities.orderkinds.domain.models import OrderKind
 from extensions.core_entities.orders.domain.models import Order
+from extensions.core_entities.orders.schemas.route import OrderSchemaOut
+from src.backend.core.utils.converters import transfer_model_to_schema
+from src.backend.infrastructure.repositories.base.helpers import RepositoryHelper
 
-pytestmark = [pytest.mark.integration, pytest.mark.postgres, pytest.mark.timeout(180)]
+# loop_scope="session": фикстура pg_engine_with_alembic сессионная, пул
+# соединений привязан к event loop'у — тесты файла должны жить на одном цикле.
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.postgres,
+    pytest.mark.asyncio(loop_scope="session"),
+    pytest.mark.timeout(180),
+]
 
 
 class TestSelectOneWithJoinedCollection:
@@ -50,3 +60,43 @@ class TestSelectOneWithJoinedCollection:
         assert fetched is not None
         assert fetched.id == order.id
         assert len(fetched.files) == 3
+
+
+class TestAddTransferWithRelationships:
+    """Создание через хелпер репозитория и перенос в схему после закрытия сессии.
+
+    Схема ответа читает ``order_kind``/``files`` через ``from_attributes`` —
+    непрогруженные связи у detached-объекта роняли перенос
+    (DetachedInstanceError) и создание заказа отвечало 500 при записанной
+    строке.
+    """
+
+    async def test_prepare_and_save_loads_relationships_for_schema_transfer(
+        self, pg_engine_with_alembic
+    ) -> None:
+        maker = async_sessionmaker(pg_engine_with_alembic, expire_on_commit=False)
+        async with maker() as session:
+            kind = OrderKind(name="kind-transfer-probe", skb_uuid="probe-uuid-2")
+            session.add(kind)
+            await session.flush()
+
+            helper: RepositoryHelper[Order] = RepositoryHelper(
+                model=Order, main_class=Order, load_joined_models=True
+            )
+            obj = await helper._prepare_and_save_object(
+                session,
+                data={
+                    "order_kind_id": kind.id,
+                    "pledge_gd_id": 7,
+                    "pledge_cadastral_number": "77:01:0001:777",
+                    "email_for_answer": "probe2@example.com",
+                    "tenant_id": "default",
+                },
+            )
+            await session.commit()
+
+        # Сессия закрыта — объект detached; перенос в схему не должен падать.
+        schema = transfer_model_to_schema(obj, OrderSchemaOut, from_attributes=True)
+        assert schema.order_kind is not None
+        assert schema.order_kind.name == "kind-transfer-probe"
+        assert schema.files == []

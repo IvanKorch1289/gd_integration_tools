@@ -74,9 +74,18 @@ class RepositoryHelper[ConcreteTable: BaseModel]:
             # attrs, и оставшиеся attrs остаются loaded после commit.
             # Это безопаснее чем expire_on_commit=False (глобально
             # для session) и не ломает concurrent sessions.
+            # Связи тоже подгружаются: схема ответа читает их через
+            # from_attributes — непрогруженная связь у detached-объекта
+            # роняла перенос модели в схему (DetachedInstanceError).
             mapper = inspect(obj.__class__)
-            all_column_names = [c.key for c in mapper.columns]
-            await session.refresh(instance=obj, attribute_names=all_column_names)
+            refresh_attrs = [c.key for c in mapper.columns]
+            refresh_attrs += [
+                rel.key
+                for rel in mapper.relationships
+                if rel.key not in getattr(self.model, "EXCLUDED_RELATIONSHIPS", set())
+                and rel.key != "versions"
+            ]
+            await session.refresh(instance=obj, attribute_names=refresh_attrs)
 
         return obj
 
