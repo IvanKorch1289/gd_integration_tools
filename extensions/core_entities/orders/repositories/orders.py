@@ -21,6 +21,7 @@ from src.backend.core.api import (
     SQLAlchemyRepository,
     main_session_manager,
 )
+from src.backend.core.errors import UnprocessableError
 
 __all__ = ("OrderRepository", "get_order_repo")
 
@@ -46,11 +47,13 @@ class OrderRepository(SQLAlchemyRepository):
                 Обновлённые данные с подтверждённым ``order_kind_id``.
 
             Raises:
-                NotFoundError: ``order_kind_id`` отсутствует либо вид не найден.
+                UnprocessableError: ``order_kind_id`` отсутствует (422 — поле
+                    обязательное, колонка NOT NULL).
+                NotFoundError: вид заказа не найден.
             """
             kind_id = data.get("order_kind_id")
             if kind_id is None:
-                raise NotFoundError(message="order_kind_id is required")
+                raise UnprocessableError(message="order_kind_id is required")
             kind = await self.order_kind_repo.get(  # type: ignore[attr-defined]
                 key="id", value=kind_id
             )

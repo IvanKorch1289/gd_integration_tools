@@ -97,6 +97,14 @@ class TestPasswordHashingOnWrite:
         await service.update(key="id", value=7, data={"email": "u@example.com"})
         assert capture["data"] == {"email": "u@example.com"}
 
+    def test_empty_string_password_is_hashed_not_passed_through(self) -> None:
+        """Пустая строка от внутреннего вызывающего (минуя схему) хешируется:
+        в колонке не должен оказаться открытый текст ни при каких данных."""
+        from extensions.core_entities.users.services.users import _with_hashed_password
+
+        result = _with_hashed_password({"username": "u5", "password": ""})
+        assert result["password"].startswith("$argon2")
+
 
 class TestHashPasswordHelper:
     """hash_password: формат и совместимость с User.verify_password."""

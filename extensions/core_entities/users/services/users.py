@@ -46,10 +46,13 @@ def _with_hashed_password(data: dict[str, Any]) -> dict[str, Any]:
 
     Пароль приходит из схемы входа как ``SecretStr``; репозиторий разворачивает
     ``SecretStr`` в строку — без хеширования пароль попадал в таблицу открытым
-    текстом.
+    текстом. Инвариант: любое непустое значение пароля (включая ``SecretStr``)
+    хешируется — в колонке не должно оказаться открытого текста; схема входа
+    гарантирует непустоту (``min_length``), пустая строка от внутреннего
+    вызывающего без схемы хешируется, а не пишется как есть.
     """
     password = data.get("password")
-    if not password:
+    if password is None:
         return data
     return {**data, "password": hash_password(password)}
 

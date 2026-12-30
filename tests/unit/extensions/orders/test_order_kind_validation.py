@@ -16,6 +16,7 @@ import pytest
 from extensions.core_entities.orders.domain.models import Order
 from extensions.core_entities.orders.repositories.orders import OrderRepository
 from src.backend.core.api import NotFoundError
+from src.backend.core.errors import UnprocessableError
 
 
 def _repo(kind: Any) -> OrderRepository:
@@ -39,9 +40,10 @@ class TestValidateOrderKind:
         )
         assert data["order_kind_id"] == 5
 
-    async def test_missing_order_kind_id_raises_not_found(self) -> None:
+    async def test_missing_order_kind_id_is_unprocessable(self) -> None:
+        """Отсутствующее обязательное поле — 422, а не «ресурс не найден»."""
         repo = _repo(kind=None)
-        with pytest.raises(NotFoundError, match="order_kind_id is required"):
+        with pytest.raises(UnprocessableError, match="order_kind_id is required"):
             await repo.helper._validate_order_kind({})
         repo.helper.order_kind_repo.get.assert_not_awaited()  # type: ignore[attr-defined]
 
